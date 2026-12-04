@@ -1,0 +1,7 @@
+tools/node_modules/
+build/
+dist/
+deliver/
+__pycache__/
+*.pyc
+.DS_Store
