@@ -114,8 +114,8 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:ADES_Logo_Pantone_V2020.svg"
     },
     "Saipem": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Saipem_logo.svg/250px-Saipem_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Saipem_logo.svg"
+      "src": "https://www.saipem.com/themes/custom/saipem_theme/overrides-logo-colored.svg",
+      "source_url": "https://www.saipem.com/en"
     },
     "TechnipFMC": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TechnipFMC_logo.svg/250px-TechnipFMC_logo.svg.png",
@@ -204,6 +204,10 @@
     "GIMLi developers": {
       "src": "https://avatars.githubusercontent.com/gimli-org?s=96",
       "source_url": "https://github.com/gimli-org"
+    },
+    "Helmerich & Payne": {
+      "src": "https://www.hpinc.com/wp-content/uploads/2025/06/HP.svg",
+      "source_url": "https://www.hpinc.com/"
     }
   },
   "tools": {
