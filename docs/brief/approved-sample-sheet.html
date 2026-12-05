@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PetroPath sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's drawing set, explained to a first-year student; exact, calm, human.
+   IDEA: every page is a sheet in a drawing set: border zones, title block, sheet numbers.
+   PICTURE: a to-scale well schematic (casing program, cement, packer, perforations) beside a log track.
+   COLOUR and TYPE: paper white, drafting ink, blue for annotations, orange only for the target zone; Inter, Source Serif 4, IBM Plex Mono.
+   LAYOUT: nav, hero sheet (text + schematic + title block), basics chapter, drawing index as the specialties list. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1012);--warm:light-dark(#faf9f6,#16171a);--chalk:light-dark(#f1eee9,#1d1e21);
+--ink:light-dark(#111111,#f2f1ee);--pale:light-dark(#a0a0a0,#7d7d7d);--sec:light-dark(#585858,#b4b4b4);
+--edge:light-dark(#dedbd6,#2c2d31);--blue:light-dark(#0007cb,#7c82ff);--orange:#ff5600;
+--pay:light-dark(#ffe6d8,#3d2216);--grid:light-dark(#eef0f6,#1b1d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.03em}
+.pale{color:var(--pale)}
+.serif{font:300 17px/1.5 "Source Serif 4",Georgia,serif;color:var(--sec)}
+.mono{font:400 12px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--sec)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+nav{display:flex;align-items:center;gap:24px;min-height:66px;padding:0 max(16px,3vw);border-bottom:1px solid var(--edge);flex-wrap:wrap}
+nav .links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav .links a{font-size:14px;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:6px}
+nav .links a:hover{background:var(--warm)}
+.logo{height:34px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;font:400 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.s{color:var(--ink)}.btn.s:hover{opacity:.75}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sheet{position:relative;margin:clamp(16px,3vw,40px) auto 0;border:1.5px solid var(--ink);padding:22px;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.zones{position:absolute;display:flex;justify-content:space-around;font:400 11px "IBM Plex Mono",monospace;color:var(--sec)}
+.zones.t{top:3px;left:22px;right:22px}.zones.b{bottom:3px;left:22px;right:22px}
+.zones.l,.zones.r{flex-direction:column;top:22px;bottom:22px}.zones.l{left:7px}.zones.r{right:7px}
+.inner{border:1px solid var(--ink);background:var(--bg);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--edge)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.draw{padding:12px 12px 0;display:flex;flex-direction:column;justify-content:space-between}
+.draw svg{width:100%;height:auto;display:block}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 -12px}
+.tb div{padding:8px 10px;border-right:1px solid var(--edge)}.tb div:last-child{border-right:0}
+.tb span{display:block;color:var(--sec);font:400 10px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+.tb b{font:500 13px "IBM Plex Mono",monospace}
+.band{padding:clamp(48px,7vw,96px) 0}
+.warm{background:var(--warm)}
+.chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.chap .serif{margin-top:22px}
+.rev{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg)}
+.rev th,.rev td{border:1px solid var(--ink);padding:10px 12px;text-align:left;vertical-align:top}
+.rev th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;background:var(--chalk)}
+.rev td.n{font:400 22px Inter;letter-spacing:-.02em;white-space:nowrap}
+.idx{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+.idx th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:10px 12px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink)}
+.idx td{padding:14px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+.idx tr:hover td{background:var(--warm)}
+.idx .sh{font:500 13px "IBM Plex Mono",monospace;white-space:nowrap;color:var(--blue)}
+.idx .nm{font-size:20px;letter-spacing:-.01em}
+.idx .tl{font:400 13px "IBM Plex Mono",monospace;color:var(--sec)}
+.note{font:400 12px "IBM Plex Mono",monospace;color:var(--sec);margin:12px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--edge);color:var(--sec);font-size:14px}
+@media(max-width:900px){.inner{grid-template-columns:minmax(0,1fr)}.copy{border-right:0;border-bottom:1px solid var(--edge)}.chap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.sheet{padding:12px}.zones{display:none}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(2){border-right:0}.tb div:nth-child(-n+2){border-bottom:1px solid var(--edge)}
+ .idx thead{display:none}.idx tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}.idx td{border:0;padding:2px 0}.idx td.sh{grid-row:span 3}}
+</style>
+</head>
+<body>
+<nav>
+ <a href="#top" aria-label="PetroPath home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <div class="links"><a href="#what">What is PE</a><a href="#index">Specialties</a><a href="#index">Tools</a><a href="#index">Leaders</a><a href="#index">Future and AI</a></div>
+</nav>
+
+<main id="top" class="wrap">
+ <div class="sheet">
+  <div class="zones t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">A free guide for petroleum engineering students</p>
+    <h1>One well, <span class="pale">seven specialties, a whole career.</span></h1>
+    <p class="serif" style="margin:0">This is how a real well is drawn. Every line on it was designed by a petroleum engineer: the geologist picked the target, the driller set each casing string, the completion engineer placed the packer and perforations, and the production engineer keeps it flowing. PetroPath explains each of those jobs, the software behind them, who leads the industry and where it is heading.</p>
+    <div class="acts"><a class="btn p" href="#index">Open the drawing index</a><a class="btn s" href="#what">Start with the basics</a></div>
+   </div>
+   <div class="draw">
+    <div id="well"></div>
+    <div class="tb">
+     <div><span>Project</span><b>PetroPath</b></div>
+     <div><span>Sheet</span><b>01 of 10</b></div>
+     <div><span>Title</span><b>Typical well</b></div>
+     <div><span>Scale / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p class="note">Sheet 01 is an illustrative offshore well design. Depths and log curves are realistic but not from a real well.</p>
+</main>
+
+<section class="band warm" id="what" style="margin-top:56px">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Sheet 02 · The basics</p>
+   <h2 style="margin-top:22px">What is petroleum engineering? <span class="pale">Getting energy out of rock, safely and at a profit.</span></h2>
+   <p class="serif">Petroleum engineers find, drill and produce oil and gas from reservoirs that are often thousands of metres underground. The work mixes geology, fluid mechanics, thermodynamics and economics. The same skills now power carbon capture and storage, geothermal wells and underground hydrogen storage.</p>
+  </div>
+  <table class="rev">
+   <thead><tr><th>Figure</th><th>What it means</th></tr></thead>
+   <tbody>
+    <tr><td class="n">2–4 km</td><td>Typical depth range of many producing reservoirs, like the one on sheet 01. Some wells go deeper than 10 km.</td></tr>
+    <tr><td class="n">5 strings</td><td>Casing sizes in a typical deep well, each smaller than the last, from 30 inches down to 7.</td></tr>
+    <tr><td class="n">7</td><td>Specialties covered by PetroPath, from geoscience to HSE.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band" id="index">
+ <div class="wrap">
+  <p class="mono">Drawing index · Specialties</p>
+  <h2 style="margin-top:22px;max-width:780px">Each specialty owns <span class="pale">a different drawing.</span></h2>
+  <table class="idx"><thead><tr><th>Sheet</th><th>Specialty</th><th>The drawing you'll learn to read</th><th>Key software</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note">Sample layout. In the full site each sheet opens a specialty page with tools, leading companies and opportunities.</p>
+ </div>
+</section>
+<footer><div class="wrap">PetroPath · free for every petroleum engineering student · sample sheet set, December 2026</div></footer>
+
+<script>
+{
+const R=[['03','Geoscience','Seismic section and well-log correlation','Petrel, Techlog, OpendTect'],['04','Reservoir','Simulation grid and pressure map','ECLIPSE, CMG, tNavigator'],['05','Drilling','Well trajectory and casing design','COMPASS, WellPlan, DrillPlan'],['06','Completions','Completion schematic and frac stage plan','PROSPER, Kinetix, WellCat'],['07','Production','Nodal analysis plot and artificial lift','PIPESIM, OLGA, IPM'],['08','Midstream and refining','Process flow diagram (PFD)','Aspen HYSYS, UniSim, Petro-SIM'],['09','HSE','Bow-tie diagram and HAZOP worksheet','Phast, FLACS, BowTieXP']];
+document.getElementById('rows').innerHTML=R.map(r=>`<tr><td class="sh">${r[0]}</td><td class="nm">${r[1]}</td><td>${r[2]}</td><td class="tl">${r[3]}</td></tr>`).join('');
+
+const D=3500,top=40,h=560,y=d=>top+d/D*h,cx=170;
+const mono='font-family="IBM Plex Mono,monospace"';
+const lab=(x1,y1,ly,t,sub,col)=>`<line x1="${x1}" y1="${y1}" x2="282" y2="${ly}" stroke="${col}" stroke-width=".8"/><circle cx="${x1}" cy="${y1}" r="2" fill="${col}"/><text x="286" y="${ly+4}" font-size="11" ${mono} fill="${col==='var(--orange)'?col:'var(--ink)'}">${t}<tspan fill="var(--sec)"> · ${sub}</tspan></text>`;
+const C=[['30" conductor',58,0,80,52],['20" surface casing',44,0,600,136],['13⅜" intermediate',32,0,1800,328],['9⅝" production',24,0,2900,494],['7" liner',17,2800,3400,598]];
+let s=`<rect x="40" y="${y(3100)}" width="700" height="${y(3260)-y(3100)}" fill="var(--pay)"/>`;
+[1200,3050,3100,3260].forEach(d=>{s+=`<line x1="56" x2="740" y1="${y(d)}" y2="${y(d)}" stroke="var(--sec)" stroke-dasharray="4 5" stroke-width=".7"/>`});
+for(let d=0;d<=D;d+=500)s+=`<line x1="44" x2="54" y1="${y(d)}" y2="${y(d)}" stroke="var(--ink)"/><text x="40" y="${y(d)+4}" text-anchor="end" font-size="10" ${mono} fill="var(--sec)">${d}</text>`;
+s+=`<line x1="54" x2="54" y1="${top}" y2="${top+h}" stroke="var(--ink)"/><text x="10" y="${top-14}" font-size="10" ${mono} fill="var(--sec)">MD (m)</text>`;
+s+=`<line x1="80" x2="260" y1="${top}" y2="${top}" stroke="var(--blue)" stroke-width="1.5"/><text x="80" y="${top-8}" font-size="10" ${mono} fill="var(--blue)">SEABED</text>`;
+s+=`<rect x="${cx-21}" y="${y(3400)}" width="42" height="${y(3480)-y(3400)}" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+C.forEach(([t,w,a,b,ly],i)=>{const hw=w+7,cs=i===0?a:Math.max(a,b-(i===4?600:500));
+ s+=`<rect x="${cx-hw}" y="${y(cs)}" width="7" height="${y(b)-y(cs)}" fill="url(#hatch)"/><rect x="${cx+w}" y="${y(cs)}" width="7" height="${y(b)-y(cs)}" fill="url(#hatch)"/>`;
+ s+=`<line x1="${cx-w}" x2="${cx-w}" y1="${y(a)}" y2="${y(b)}" stroke="var(--ink)" stroke-width="2.4"/><line x1="${cx+w}" x2="${cx+w}" y1="${y(a)}" y2="${y(b)}" stroke="var(--ink)" stroke-width="2.4"/>`;
+ s+=`<path d="M${cx-w} ${y(b)} l-6 0 l6 -7Z M${cx+w} ${y(b)} l6 0 l-6 -7Z" fill="var(--ink)"/>`;
+ s+=lab(cx+w+8,y(b)-3,ly,t,(a?a+'–':'')+b+' m','var(--blue)');
+});
+s+=`<path d="M${cx-24} ${y(2800)} L${cx-17} ${y(2800)+8} M${cx+24} ${y(2800)} L${cx+17} ${y(2800)+8}" stroke="var(--ink)" stroke-width="2"/>`;
+s+=`<line x1="${cx-8}" x2="${cx-8}" y1="${top}" y2="${y(3080)}" stroke="var(--blue)" stroke-width="1.6"/><line x1="${cx+8}" x2="${cx+8}" y1="${top}" y2="${y(3080)}" stroke="var(--blue)" stroke-width="1.6"/>`;
+s+=`<rect x="${cx-17}" y="${y(3050)-5}" width="9" height="10" fill="var(--ink)"/><rect x="${cx+8}" y="${y(3050)-5}" width="9" height="10" fill="var(--ink)"/>`;
+s+=lab(cx+19,y(3050),542,'4½" tubing + packer','3050 m','var(--blue)');
+for(let d=3130;d<=3240;d+=18)s+=`<path d="M${cx+17} ${y(d)} l16 0 M${cx-17} ${y(d)} l-16 0" stroke="var(--orange)" stroke-width="2.2"/>`;
+s+=lab(cx+36,y(3185),568,'Perforations','3130–3240 m','var(--orange)');
+const g0=520,gw=100,r0=632,rw=108;
+s+=`<rect x="${g0}" y="${top}" width="${gw}" height="${h}" fill="none" stroke="var(--ink)"/><rect x="${r0}" y="${top}" width="${rw}" height="${h}" fill="none" stroke="var(--ink)"/>`;
+for(let k=1;k<4;k++)s+=`<line x1="${g0+k*gw/4}" x2="${g0+k*gw/4}" y1="${top}" y2="${top+h}" stroke="var(--edge)"/>`;
+for(let k=1;k<3;k++)s+=`<line x1="${r0+k*rw/3}" x2="${r0+k*rw/3}" y1="${top}" y2="${top+h}" stroke="var(--edge)"/>`;
+s+=`<text x="${g0}" y="${top-20}" font-size="10" ${mono} fill="var(--ink)">GAMMA RAY</text><text x="${g0}" y="${top-8}" font-size="9" ${mono} fill="var(--sec)">0–150 API</text>`;
+s+=`<text x="${r0}" y="${top-20}" font-size="10" ${mono} fill="var(--blue)">RESISTIVITY</text><text x="${r0}" y="${top-8}" font-size="9" ${mono} fill="var(--sec)">0.2–200 ohm·m</text>`;
+const n=d=>Math.sin(d/37)*.5+Math.sin(d/11+1.3)*.3+Math.sin(d/5.3+.4)*.2;
+let gp='',rp='';
+for(let d=0;d<=D;d+=8){
+ const sand=d>=3100&&d<3300,chalk=d>=1200&&d<1700;
+ const gr=sand?32+n(d)*10:chalk?25+n(d)*6:92+n(d)*18;
+ const rs=sand?(d<3260?45*Math.exp(n(d)*.5):1.2*Math.exp(n(d)*.2)):chalk?8*Math.exp(n(d)*.4):2.2*Math.exp(n(d)*.35);
+ const gx=g0+Math.min(150,Math.max(0,gr))/150*gw,rx=r0+(Math.log10(Math.max(.2,Math.min(200,rs)))-Math.log10(.2))/3*rw;
+ gp+=(d?'L':'M')+gx.toFixed(1)+' '+y(d).toFixed(1);rp+=(d?'L':'M')+rx.toFixed(1)+' '+y(d).toFixed(1);
+}
+s+=`<path d="${gp}" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="${rp}" fill="none" stroke="var(--blue)" stroke-width="1.2"/>`;
+s+=`<text x="${g0+gw-4}" y="${y(3185)+4}" text-anchor="end" font-size="10" ${mono} fill="var(--orange)">PAY</text>`;
+document.getElementById('well').innerHTML=`<svg viewBox="0 0 760 640" role="img" aria-label="Well schematic with five casing strings, tubing, packer and perforations in a reservoir sand, beside gamma-ray and resistivity log tracks"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--sec)" stroke-width="1"/></pattern></defs>${s}</svg>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+{
+  "as_of": "2026-12-05",
+  "what_is": {
+    "definition": "Petroleum engineering applies engineering principles to find, evaluate, develop and produce oil and natural gas from subsurface reservoirs. It draws on geology, fluid mechanics, thermodynamics, reservoir simulation, drilling and well completion, and production operations.",
+    "history_milestones": [
+      {"year": 1859, "event": "Drake well, Pennsylvania: first commercial oil well drilled in the US, which started the modern petroleum industry"},
+      {"year": 1901, "event": "Spindletop gusher, Texas: a major discovery that helped launch the Texas oil boom"},
+      {"year": 1947, "event": "Kerr-McGee's Ship Shoal well: first offshore well drilled out of sight of land, in the Gulf of Mexico"},
+      {"year": 1959, "event": "Groningen gas field discovered in the Netherlands, one of the largest gas fields in Europe"},
+      {"year": 1969, "event": "Ekofisk field discovered in the Norwegian North Sea, opening the modern North Sea oil and gas province"},
+      {"year": 1973, "event": "Oil embargo and price shock: a turning point for energy security and for non-OPEC exploration"}
+    ],
+    "facts": [
+      {
+        "claim": "Global energy-related methane emissions have stayed above 120 Mt per year (IEA Global Methane Tracker 2025; the report describes emissions as not yet reaching a definitive peak)",
+        "value": "above 120 Mt per year (floor, not a precise total)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "claim": "Global gas flaring reached 151 bcm in 2024, up 3 bcm from 2023 (World Bank Global Gas Flaring Tracker, July 2025)",
+        "value": "151 bcm in 2024",
+        "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "claim": "Global gas flaring in 2025 reached 167 bcm, the highest since 2019 and rising for the third consecutive year (World Bank 2026 Global Gas Flaring Tracker)",
+        "value": "167 bcm in 2025",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "claim": "Median annual wage for petroleum engineers in the US",
+        "value": "$144,910 (May 2025)",
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ]
+  },
+  "opportunities": {
+    "career_paths": [
+      {"role": "Petroleum engineer (reservoir, drilling or production)", "description": "Designs wells, plans recovery, and optimises production from oil and gas fields. BLS projects about 2% employment growth for 2025-35 and about 1,000 openings per year on average over the decade.", "verified": true},
+      {"role": "Reservoir engineer", "description": "Models how fluids move through rock, forecasts production, and advises on field development. Often works with geoscientists and reservoir simulation software.", "verified": false},
+      {"role": "Drilling engineer", "description": "Plans and supervises drilling operations, including well design, safety and cost control. Increasingly uses real-time data and automation.", "verified": false},
+      {"role": "Subsurface and CCS engineer", "description": "Works on storage site characterisation, injection and monitoring for carbon capture and storage projects, using many of the same subsurface skills as oil and gas work.", "verified": false}
+    ],
+    "salary_examples": [
+      {
+        "place": "USA (BLS median petroleum engineers)",
+        "value": "$144,910 median annual wage",
+        "year": 2025,
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ],
+    "student_programs": [
+      {
+        "name": "SPE student chapters and membership",
+        "what": "Society of Petroleum Engineers student chapters run technical events, networking and career activities at universities. Student membership is available.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      },
+      {
+        "name": "SPE PetroBowl",
+        "what": "SPE's academic quiz competition for petroleum engineering student teams, with regional and international championships.",
+        "url": "https://spe.org/students/petrobowl/",
+        "verified": true
+      },
+      {
+        "name": "AAPG Imperial Barrel Award",
+        "what": "AAPG's student geoscience competition in which teams study a basin dataset and present an exploration play. Regional semi-finals feed into an international final; Institut Teknologi Bandung (Indonesia) won the 2026 award.",
+        "url": "https://iba.aapg.org",
+        "verified": true
+      },
+      {
+        "name": "SPE scholarships",
+        "what": "SPE offers scholarships for petroleum engineering students. Eligibility and amounts were not checked in this run.",
+        "url": "https://www.spe.org/students/",
+        "verified": false
+      }
+    ],
+    "skills_in_demand": [
+      "Reservoir simulation and numerical modelling",
+      "Python and data analysis",
+      "Machine learning basics for production and maintenance data",
+      "Well design and drilling fundamentals",
+      "Production operations and well integrity",
+      "Subsurface data interpretation (seismic and well logs)",
+      "Economics and project risk analysis",
+      "Safety and environmental management"
+    ],
+    "adjacent_fields": ["CCS", "geothermal", "hydrogen storage", "lithium brine", "data science"]
+  },
+  "future": {
+    "scenarios": [
+      {
+        "name": "IEA World Energy Outlook 2025: Stated Policies Scenario (STEPS)",
+        "oil_demand_outlook": "Oil demand flattens by the end of the decade and peaks around 2030 under current stated policies; the IEA says the data still points to a peak in demand this decade. No mb/d figure for 2030 was retrieved.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/stated-policies-scenario",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Current Policies Scenario (CPS)",
+        "oil_demand_outlook": "Oil and natural gas demand continue to grow to mid-century. No peak year is given for oil under CPS. No mb/d figure was retrieved from the IEA page.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Net Zero Emissions by 2050 Scenario (NZE)",
+        "oil_demand_outlook": "Not verified in this run. No oil demand figure for NZE was retrieved.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": false
+      }
+    ],
+    "trends": [
+      {
+        "trend": "Oil demand growth is slowing: IEA Oil 2025 projects demand reaching a plateau around 105.5 mb/d by the end of the decade, after growth of roughly 700 kb/d in 2025 and 2026",
+        "why_it_matters_for_students": "Field development decisions increasingly depend on how long a field can remain economic, so skills in economics, decline analysis and low-cost production become more important.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Oil production capacity is forecast to rise by 5.1 mb/d by 2030, to 114.7 mb/d (IEA Oil 2025)",
+        "why_it_matters_for_students": "Supply growth alongside slowing demand means markets may be more volatile, so students should understand both supply-side and price-risk analysis.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Energy-related methane emissions have not yet reached a definitive peak, and satellite data shows super-emitting events at oil and gas facilities hit a record high in 2024",
+        "why_it_matters_for_students": "Methane measurement, leak detection and reduction are growing engineering specialties in operations and in regulated reporting.",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      }
+    ],
+    "workforce": [
+      {
+        "claim": "Ageing workforce and the 'great crew change': many experienced petroleum professionals are nearing retirement, and SPE has published on the issue. No retirement or headcount figures were verified in this run.",
+        "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
+        "verified": false
+      },
+      {
+        "claim": "Petroleum and geoscience enrolment trends: an AAPG student campaign cites a decline in geoscience enrolment. The figure was taken from a secondary news item and not from a primary AAPG or university source.",
+        "source_url": "https://www.aapg.org/about/programs/",
+        "verified": false
+      }
+    ]
+  },
+  "influence": {
+    "points": [
+      {
+        "topic": "energy security",
+        "claim": "The IEA frames the 2025 outlook around energy security: 'In a volatile world, energy security takes centre stage'",
+        "value": "",
+        "source_name": "IEA World Energy Outlook 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "development",
+        "claim": "The World Bank says record flaring undermines energy security, access and emissions goals",
+        "value": "151 bcm of flaring in 2024",
+        "source_name": "World Bank press release (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "topic": "economy",
+        "claim": "Oil demand growth is expected to slow to 'a trickle' after 2026, which affects investment and job markets for oil and gas",
+        "value": "roughly 700 kb/d annual growth in 2025 and 2026",
+        "source_name": "IEA Oil 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "geopolitics",
+        "claim": "The IEA says that rising geopolitical strains are changing the drivers of oil supply and demand",
+        "value": "",
+        "source_name": "IEA news: Amid rising geopolitical strains, oil markets face new uncertainties",
+        "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
+        "verified": false
+      }
+    ]
+  },
+  "sustainability": {
+    "points": [
+      {
+        "topic": "methane",
+        "claim": "Abandoned wells and mines contributed around 8 Mt of methane emissions in 2024, and the IEA says emissions remain far too high",
+        "value": "about 8 Mt (2024)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "topic": "flaring",
+        "claim": "Global gas flaring rose to 151 bcm in 2024 and to 167 bcm in 2025, despite available capture technologies",
+        "value": "151 bcm (2024); 167 bcm (2025)",
+        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "topic": "CCS",
+        "claim": "The Northern Lights CCS project in Norway injected its first CO2 volumes in August 2025 and has a phase 1 capacity of 1.5 million tonnes of CO2 per year",
+        "value": "1.5 Mtpa",
+        "source_name": "Equinor news, First CO2 volumes stored at Northern Lights (25 August 2025)",
+        "source_url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights",
+        "verified": true
+      }
+    ],
+    "initiatives": [
+      {
+        "name": "Global Methane Pledge",
+        "what": "A voluntary international pledge to cut global methane emissions. It is tracked in the IEA policy database.",
+        "url": "https://www.iea.org/policies/14258-global-methane-pledge",
+        "verified": true
+      },
+      {
+        "name": "World Bank Global Gas Flaring Reduction (GGFR) partnership, now the Global Flaring and Methane Reduction (GFMR) Partnership",
+        "what": "Tracks gas flaring each year and supports countries and operators to reduce flaring and methane. The 2025 and 2026 flaring trackers are published on its site.",
+        "url": "https://www.worldbank.org/en/topic/gas-flaring-reduction",
+        "verified": true
+      },
+      {
+        "name": "Northern Lights CCS",
+        "what": "Norway's offshore CO2 transport and storage project, operated with Equinor and partners. It stores CO2 in a North Sea reservoir, with an initial capacity of 1.5 Mtpa.",
+        "url": "https://www.equinor.com/energy/northern-lights",
+        "verified": true
+      },
+      {
+        "name": "Sleipner CO2 storage",
+        "what": "Offshore Norway project that has stored CO2 in a saline formation under the seabed since 1996, a long-running reference for CCS.",
+        "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/",
+        "verified": true
+      }
+    ]
+  },
+  "ai": {
+    "uses": [
+      {
+        "area": "seismic interpretation",
+        "example": "Equinor's AI seismic interpretation tool increased interpretation capacity tenfold, and in 2025 2 million square kilometres were interpreted with it (Equinor, 2026)",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "predictive maintenance",
+        "example": "Equinor monitors over 700 rotating machines across its facilities with AI to predict failures; the company reports about USD 120 million of value since 2020",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "drilling automation",
+        "example": "ADNOC and SLB deployed an AI-enabled Real-Time Operations Center across more than 120 rigs using SLB DrillOps (August 2026). ADNOC reports 30-40% less engineering effort; these are company claims and were not independently checked.",
+        "source_url": "https://adnoc.ae/en/news-and-media/press-releases/2026/adnoc-and-slb-deploy-ai-platform-across-over-120-drilling-rigs-to-strengthen-upstream-performance",
+        "verified": true
+      },
+      {
+        "area": "generative AI assistants",
+        "example": "SLB launched Lumi, a data and AI platform that includes generative AI, to bring AI tools into energy workflows (2024). Aramco reports training more than 6,000 AI developers with partner universities.",
+        "source_url": "https://www.slb.com/newsroom/press-release/2024/slb-launches-ai-powered-lumi-platform",
+        "verified": true
+      },
+      {
+        "area": "production optimisation",
+        "example": "ADNOC and SLB announced an AI system to optimise oil production across all fields (2025). Details of performance were not verified in this run.",
+        "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
+        "verified": false
+      }
+    ],
+    "skills_for_students": [
+      "Python",
+      "Data handling with SQL and pandas",
+      "Machine learning fundamentals (regression, classification, time series)",
+      "Statistics and uncertainty quantification",
+      "Reservoir simulation and modelling",
+      "Working with real operational data and data quality checks"
+    ],
+    "risks_and_limits": [
+      "Company AI results are often press-release claims; check them against peer-reviewed or independent evidence before relying on them",
+      "Models trained on limited or biased data can fail outside their training range",
+      "Black-box models can be hard to explain to regulators and to field teams, so results need engineering judgement",
+      "Operational AI brings cybersecurity and data-governance risks, especially with connected rigs and facilities",
+      "Automation can reduce entry-level tasks, so students should keep building core physics and engineering fundamentals"
+    ]
+  }
+}

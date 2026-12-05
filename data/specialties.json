@@ -1,0 +1,560 @@
+{
+  "as_of": "2026-12-05",
+  "specialties": [
+    {
+      "id": "geoscience",
+      "name": "Geoscience & petrophysics",
+      "summary": "Geoscientists and petrophysicists work out where hydrocarbons may be trapped and how much pore space the rock has to hold them. They interpret seismic data, well logs and core samples to build a picture of the subsurface. Their maps and models decide where wells are drilled.",
+      "what_you_do": [
+        "Interpret seismic data to map faults and geological horizons",
+        "Analyse well logs to estimate porosity, water saturation and net pay",
+        "Correlate formations between wells and build stratigraphic models",
+        "Build 3D geological models that reservoir engineers can use",
+        "Plan coring and logging programmes with drilling and reservoir teams"
+      ],
+      "key_courses": [
+        "Petrophysics",
+        "Structural geology",
+        "Seismic interpretation",
+        "Sedimentology and stratigraphy"
+      ],
+      "signature_drawing": "Composite well log plot (gamma ray, resistivity and density-neutron logs in tracks) with interpreted lithology and fluid columns",
+      "typical_employers": [
+        "Oil and gas operators (exploration and subsurface teams)",
+        "Oilfield service companies (logging and interpretation)",
+        "Geoscience software and consulting firms",
+        "National oil companies",
+        "Government geological surveys"
+      ],
+      "software": [
+        {
+          "name": "Petrel",
+          "vendor": "SLB",
+          "use": "Integrated seismic-to-simulation interpretation and 3D geological modelling",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Techlog",
+          "vendor": "SLB",
+          "use": "Wellbore data management and petrophysical log analysis",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Interactive Petrophysics (IP)",
+          "vendor": "LR (Lloyd's Register)",
+          "use": "Well log analysis and petrophysical interpretation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "LR IP well analysis software page",
+          "source_url": "https://www.lr.org/en/ip-well-analysis-software/"
+        },
+        {
+          "name": "OpendTect",
+          "vendor": "dGB Earth Sciences",
+          "use": "Open seismic interpretation platform with attribute analysis",
+          "free_for_students": true,
+          "verified": true,
+          "source_name": "dGB Earth Sciences OpendTect page",
+          "source_url": "https://www.dgbes.com/software/opendtect/"
+        },
+        {
+          "name": "PaleoScan",
+          "vendor": "Eliis",
+          "use": "Seismic interpretation with automated horizon and stratigraphic modelling",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Eliis company site",
+          "source_url": "https://eliis-geo.com/about-us"
+        },
+        {
+          "name": "Kingdom",
+          "vendor": "S&P Global Commodity Insights (sale to SLB announced April 2026, not closed as of last check)",
+          "use": "Seismic and geological interpretation",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB newsroom: acquisition of S&P Global upstream software portfolio",
+          "source_url": "https://www.slb.com/newsroom/updates/2026/2026-0423-sp-global-acquisition"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "reservoir",
+      "name": "Reservoir engineering",
+      "summary": "Reservoir engineers estimate how much oil and gas a field holds and how much of it can be recovered. They build computer simulation models and check them against production history. Their forecasts guide decisions on well count, recovery methods and investment.",
+      "what_you_do": [
+        "Build and history-match reservoir simulation models",
+        "Estimate original hydrocarbons in place and recoverable reserves",
+        "Design waterflood, gas injection and other recovery schemes",
+        "Forecast production and recommend well count and placement",
+        "Analyse pressure transient tests and production rate data"
+      ],
+      "key_courses": [
+        "Reservoir engineering",
+        "Reservoir simulation",
+        "Well testing",
+        "Enhanced oil recovery"
+      ],
+      "signature_drawing": "History-match plot comparing simulated and measured production rates and bottomhole pressure over time",
+      "typical_employers": [
+        "Oil and gas operators",
+        "Reservoir engineering consultancies",
+        "National oil companies",
+        "Reservoir simulation software vendors"
+      ],
+      "software": [
+        {
+          "name": "ECLIPSE",
+          "vendor": "SLB",
+          "use": "Black-oil and compositional reservoir simulation",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "INTERSECT",
+          "vendor": "SLB",
+          "use": "High-resolution reservoir simulation for complex models",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "CMG IMEX / GEM / STARS",
+          "vendor": "Computer Modelling Group (CMG)",
+          "use": "Black-oil (IMEX), compositional (GEM) and thermal (STARS) reservoir simulators",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "CMG downloads and brand pages",
+          "source_url": "https://www.cmgl.ca/sdm_downloads"
+        },
+        {
+          "name": "tNavigator",
+          "vendor": "Rock Flow Dynamics",
+          "use": "Reservoir simulation with integrated modelling workflows",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Rock Flow Dynamics licence donation page",
+          "source_url": "https://www.rfdyn.com/rfd-tnavlicensedonation"
+        },
+        {
+          "name": "Nexus",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Reservoir simulation and production forecasting",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton software page",
+          "source_url": "https://halliburton.com/en/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "drilling",
+      "name": "Drilling engineering",
+      "summary": "Drilling engineers plan and supervise the wells that reach the reservoir. They decide how deep to go, what casing to run, what drilling fluid to use and where the well should be steered. Keeping the well under control and on target is central to the job.",
+      "what_you_do": [
+        "Design casing and cementing programmes",
+        "Select drilling fluids and manage mud weight against pore and fracture pressure",
+        "Plan well trajectories, including directional and horizontal wells",
+        "Write drilling programmes and authorisations for expenditure (AFEs) and track time and cost",
+        "Supervise rig operations and respond to kicks and other well control events"
+      ],
+      "key_courses": [
+        "Drilling engineering",
+        "Well control",
+        "Drilling fluids",
+        "Well design and casing design"
+      ],
+      "signature_drawing": "Casing design and well schematic showing pore pressure, fracture gradient and the mud weight window",
+      "typical_employers": [
+        "Oil and gas operators",
+        "Drilling contractors",
+        "Drilling service companies",
+        "Well planning consultancies"
+      ],
+      "software": [
+        {
+          "name": "DrillPlan",
+          "vendor": "SLB",
+          "use": "Well planning and drilling operations planning",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB DrillPlan product page",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/delfi/delfi-solutions/drillplan"
+        },
+        {
+          "name": "WellPlan",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Well trajectory and drilling hydraulics and torque-and-drag analysis",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Halliburton Landmark page",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "COMPASS",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Well design and drilling engineering analysis",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Halliburton Landmark page",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "WellCat",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Well planning and casing and tubing design",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Halliburton Landmark page",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        },
+        {
+          "name": "WellSharp",
+          "body": "International Association of Drilling Contractors (IADC)",
+          "verified": true,
+          "source_url": "https://iadc.org/accreditation/wellsharp"
+        }
+      ]
+    },
+    {
+      "id": "completions",
+      "name": "Completions & stimulation",
+      "summary": "Completions engineers design the equipment that connects the wellbore to the reservoir so fluids can flow safely. Stimulation engineers use hydraulic fracturing and acid treatments to improve that flow. Their designs largely determine how a well performs after it is drilled.",
+      "what_you_do": [
+        "Design tubing, packers, perforating and sand-control equipment",
+        "Design hydraulic fracturing and acid stimulation treatments",
+        "Model fracture geometry and proppant placement",
+        "Select completion types such as open-hole, cased-hole and multistage",
+        "Evaluate treatment results using pressure and production data"
+      ],
+      "key_courses": [
+        "Completions engineering",
+        "Hydraulic fracturing",
+        "Well stimulation",
+        "Sand control"
+      ],
+      "signature_drawing": "Completion schematic (tubing, packers and perforations) alongside a hydraulic fracture geometry plot",
+      "typical_employers": [
+        "Oil and gas operators",
+        "Stimulation and completion service companies",
+        "Completion tool manufacturers",
+        "Fracturing design consultancies"
+      ],
+      "software": [
+        {
+          "name": "GOHFER",
+          "vendor": "Halliburton (per a university software catalogue; current status not confirmed)",
+          "use": "Hydraulic fracture design and simulation",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "University of Texas Permian Basin software catalogue entry",
+          "source_url": "https://software.utpb.edu/index.php/Home/detail/220"
+        },
+        {
+          "name": "FracPro",
+          "vendor": "Unconfirmed (CARBO Ceramics acquired it earlier; CARBO has since been restructured, current owner not confirmed)",
+          "use": "Hydraulic fracture design and modelling",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Mergr transaction record (secondary source)",
+          "source_url": "https://mergr.com/transaction/carbo-ceramics-acquires-fracpropt-software"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Steady-state multiphase flow modelling for wells and networks",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "DecisionSpace 365",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Subsurface platform used across well planning and stimulation workflows",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Halliburton Landmark page",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        },
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "Production engineering",
+      "summary": "Production engineers keep wells and surface facilities producing at the best achievable rate. They diagnose problems such as scale, sand and liquid loading, and choose artificial lift when natural flow slows. Their work turns reservoir potential into daily barrels.",
+      "what_you_do": [
+        "Run nodal analysis to size tubing, chokes and artificial lift",
+        "Select and monitor artificial lift such as gas lift, ESPs and rod pumps",
+        "Diagnose well problems such as scale, wax and sand production",
+        "Optimise rates and well testing programmes",
+        "Plan well interventions and workovers"
+      ],
+      "key_courses": [
+        "Production engineering",
+        "Artificial lift",
+        "Multiphase flow",
+        "Nodal analysis"
+      ],
+      "signature_drawing": "Nodal analysis plot showing inflow performance (IPR) and tubing outflow (VLP) curves crossing at the operating point",
+      "typical_employers": [
+        "Oil and gas operators",
+        "Artificial lift service companies",
+        "Production optimisation consultancies",
+        "Oilfield service companies"
+      ],
+      "software": [
+        {
+          "name": "PROSPER",
+          "vendor": "Petroleum Experts",
+          "use": "Well and production system modelling, including nodal analysis",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "GAP",
+          "vendor": "Petroleum Experts",
+          "use": "Production network and facilities modelling",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "MBAL",
+          "vendor": "Petroleum Experts",
+          "use": "Material balance and reservoir performance analysis",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "OLGA",
+          "vendor": "SLB",
+          "use": "Dynamic multiphase flow simulation for pipelines and wells",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB Software OLGA product page",
+          "source_url": "https://software.slb.com/products/olga/olga-pipeline-management/core-system"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Steady-state production system modelling and optimisation",
+          "free_for_students": null,
+          "verified": false,
+          "source_name": "SLB software portfolio (vendor hub)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "midstream",
+      "name": "Midstream, processing & refining",
+      "summary": "Midstream and processing engineers move hydrocarbons from the wellhead to market and turn raw crude and gas into usable products. They design and run pipelines, separators, gas plants and refineries. Throughput, energy use and integrity are their main concerns.",
+      "what_you_do": [
+        "Design and simulate separation, compression and treatment processes",
+        "Size pipelines and model multiphase and gas flow",
+        "Optimise gas plant or refinery operation for yield and energy use",
+        "Run process simulations to check design and operating changes",
+        "Monitor pipeline integrity and corrosion"
+      ],
+      "key_courses": [
+        "Process thermodynamics",
+        "Separation processes",
+        "Pipeline design",
+        "Refinery operations"
+      ],
+      "signature_drawing": "Process flow diagram (PFD) and P&ID; distillation design is often shown on a McCabe-Thiele diagram",
+      "typical_employers": [
+        "Midstream pipeline companies",
+        "Gas processing plant operators",
+        "Refineries and petrochemical companies",
+        "Engineering, procurement and construction (EPC) firms"
+      ],
+      "software": [
+        {
+          "name": "Aspen HYSYS",
+          "vendor": "Emerson (AspenTech; Emerson completed its acquisition of the remaining AspenTech shares in March 2025)",
+          "use": "Steady-state and dynamic process simulation for oil, gas and refining",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Emerson press release on completing AspenTech acquisition (2025-03-12)",
+          "source_url": "https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech"
+        },
+        {
+          "name": "Aspen Plus",
+          "vendor": "Emerson (AspenTech; Emerson completed its acquisition of the remaining AspenTech shares in March 2025)",
+          "use": "Chemical process simulation and thermodynamic property modelling",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "AspenTech academic program page",
+          "source_url": "https://www.aspentech.com/en/academic-program"
+        },
+        {
+          "name": "UniSim Design",
+          "vendor": "Honeywell",
+          "use": "Steady-state process simulation for plants and refineries",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Honeywell UniSim Design free trial page",
+          "source_url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite/unisim-design-free-trial"
+        },
+        {
+          "name": "Petro-SIM",
+          "vendor": "Yokogawa (KBC)",
+          "use": "Refinery and petrochemical process simulation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Yokogawa Petro-SIM brief (2019; currency not re-confirmed)",
+          "source_url": "https://yokogawa.com/ro/news/briefs/2019/petro-sim"
+        },
+        {
+          "name": "Synergi Pipeline",
+          "vendor": "DNV",
+          "use": "Pipeline integrity management and risk analysis",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV Synergi product page",
+          "source_url": "https://www.dnv.com/software/products/synergi-products.html"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "hse",
+      "name": "HSE",
+      "summary": "HSE (health, safety and environment) engineers find the hazards in oil and gas operations and work to reduce the risk to people, assets and the environment. They use risk models to estimate how likely an incident is and how severe it could be. Their analyses shape how every facility is designed and run.",
+      "what_you_do": [
+        "Lead hazard identification studies such as HAZOP",
+        "Build quantitative risk assessments (QRA)",
+        "Model fire, explosion and gas release consequences",
+        "Prepare safety cases and environmental permit submissions",
+        "Investigate incidents and track corrective actions"
+      ],
+      "key_courses": [
+        "Process safety",
+        "Risk assessment and QRA",
+        "Environmental engineering",
+        "Occupational health and safety"
+      ],
+      "signature_drawing": "Bow-tie diagram linking a hazard and top event to preventive barriers on one side and mitigation barriers on the other",
+      "typical_employers": [
+        "Oil and gas operators",
+        "Regulators and government safety agencies",
+        "HSE and risk consultancies",
+        "Engineering and risk consultancies"
+      ],
+      "software": [
+        {
+          "name": "Phast",
+          "vendor": "DNV",
+          "use": "Consequence analysis for releases, fires and explosions",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV Phast product page",
+          "source_url": "https://www.dnv.com/services/phast/"
+        },
+        {
+          "name": "Safeti",
+          "vendor": "DNV",
+          "use": "Quantitative risk analysis (QRA) for major hazard facilities",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV Safeti product page",
+          "source_url": "https://www.dnv.com/services/safeti/"
+        },
+        {
+          "name": "FLACS",
+          "vendor": "Gexcon",
+          "use": "CFD modelling of explosion, fire and gas dispersion",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Gexcon FLACS-CFD solvers page",
+          "source_url": "https://www.gexcon.com/software/flacs-cfd/solvers/"
+        },
+        {
+          "name": "BowTieXP",
+          "vendor": "Wolters Kluwer (Enablon; developed by CGE Risk)",
+          "use": "Bow-tie risk analysis and barrier management",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Wolters Kluwer Enablon BowTieXP page",
+          "source_url": "https://www.wolterskluwer.com/en/solutions/enablon/bowtie/bowtiexp"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "NEBOSH International General Certificate in Occupational Health and Safety",
+          "body": "NEBOSH",
+          "verified": true,
+          "source_url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/"
+        }
+      ]
+    }
+  ]
+}

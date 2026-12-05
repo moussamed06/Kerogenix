@@ -1,0 +1,909 @@
+{
+  "as_of": "2026-12-05",
+  "companies": [
+    {
+      "name": "Saudi Aramco",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Dhahran, Saudi Arabia",
+      "main_regions": [
+        "Saudi Arabia"
+      ],
+      "countries_count_claim": "more than 50",
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website states it operates in more than 50 countries; HQ city not stated on that page",
+      "graduate_program": null,
+      "careers_url": "https://www.aramco.com/en/careers",
+      "verified": false,
+      "source_name": "Saudi Aramco website (About us)",
+      "source_url": "https://www.aramco.com/en/about-us"
+    },
+    {
+      "name": "ADNOC",
+      "former_names": [
+        "Abu Dhabi National Oil Company"
+      ],
+      "type": "National oil company",
+      "hq": "Abu Dhabi, UAE",
+      "main_regions": [
+        "UAE"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "QatarEnergy",
+      "former_names": [
+        "Qatar Petroleum"
+      ],
+      "type": "National oil company",
+      "hq": "Doha, Qatar",
+      "main_regions": [
+        "Qatar"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Sonatrach",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Algiers, Algeria",
+      "main_regions": [
+        "Algeria"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Kuwait Petroleum Corporation",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Kuwait City, Kuwait",
+      "main_regions": [
+        "Kuwait"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "refining"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "NIOC (National Iranian Oil Company)",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Tehran, Iran",
+      "main_regions": [
+        "Iran"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Petrobras",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Rio de Janeiro, Brazil",
+      "main_regions": [
+        "Brazil"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "geoscience",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Petronas",
+      "former_names": [
+        "Petroliam Nasional Berhad"
+      ],
+      "type": "National oil company",
+      "hq": "Kuala Lumpur, Malaysia",
+      "main_regions": [
+        "Malaysia"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "refining"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "CNPC / PetroChina",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "Beijing, China",
+      "main_regions": [
+        "China",
+        "Central Asia"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Sinopec",
+      "former_names": [
+        "China Petroleum & Chemical Corporation"
+      ],
+      "type": "National oil company",
+      "hq": "Beijing, China",
+      "main_regions": [
+        "China"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "refining",
+        "midstream",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "CNOOC",
+      "former_names": [
+        "China National Offshore Oil Corporation"
+      ],
+      "type": "National oil company",
+      "hq": "Beijing, China",
+      "main_regions": [
+        "China",
+        "offshore Southeast Asia",
+        "Guyana"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Equinor",
+      "former_names": [
+        "Statoil"
+      ],
+      "type": "International major",
+      "hq": "Stavanger, Norway",
+      "main_regions": [
+        "Norway",
+        "Brazil",
+        "United States"
+      ],
+      "countries_count_claim": "20+ (offices)",
+      "specialties": [
+        "production",
+        "geoscience",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website: core positions in Norway, US, Brazil, Angola, UK, Canada; offices in 20+ countries; HQ city not stated",
+      "graduate_program": null,
+      "careers_url": "https://www.equinor.com/careers",
+      "verified": false,
+      "source_name": "Equinor website (About us)",
+      "source_url": "https://www.equinor.com/about-us"
+    },
+    {
+      "name": "ExxonMobil",
+      "former_names": [],
+      "type": "International major",
+      "hq": "Spring, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Guyana",
+        "Qatar"
+      ],
+      "countries_count_claim": "more than 56",
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website states operations in more than 56 countries; HQ and regions not stated on that page",
+      "graduate_program": null,
+      "careers_url": "https://corporate.exxonmobil.com/careers",
+      "verified": false,
+      "source_name": "ExxonMobil website (Who we are)",
+      "source_url": "https://corporate.exxonmobil.com/who-we-are"
+    },
+    {
+      "name": "Chevron",
+      "former_names": [],
+      "type": "International major",
+      "hq": "San Ramon, California, USA",
+      "main_regions": [
+        "United States",
+        "Kazakhstan",
+        "Australia",
+        "Guyana"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Completed Hess acquisition, July 2025 (about $53bn)",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2025/7/18/chevron-completes-53-billion-hess-takeover-following-lengthy-exxon-arbitration/"
+    },
+    {
+      "name": "Shell",
+      "former_names": [],
+      "type": "International major",
+      "hq": "London, UK",
+      "main_regions": [
+        "Nigeria",
+        "Brazil",
+        "Qatar",
+        "United States"
+      ],
+      "countries_count_claim": "more than 70",
+      "specialties": [
+        "production",
+        "midstream",
+        "geoscience"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website states it employs 85,000 people across more than 70 countries; HQ and regions not stated on that page",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "Shell website (About us)",
+      "source_url": "https://www.shell.com/about-us.html"
+    },
+    {
+      "name": "TotalEnergies",
+      "former_names": [
+        "Total",
+        "Total S.A."
+      ],
+      "type": "International major",
+      "hq": "Courbevoie, France",
+      "main_regions": [
+        "France",
+        "Nigeria",
+        "Brazil",
+        "Oman"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "BP",
+      "former_names": [
+        "British Petroleum"
+      ],
+      "type": "International major",
+      "hq": "London, UK",
+      "main_regions": [
+        "United States",
+        "Egypt",
+        "Iraq",
+        "Azerbaijan"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "geoscience"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Careers link confirmed on BP website; HQ, regions and country count not stated on that page",
+      "graduate_program": null,
+      "careers_url": "https://careers.bp.com/",
+      "verified": false,
+      "source_name": "BP website (Who we are)",
+      "source_url": "https://www.bp.com/en/global/corporate/who-we-are.html"
+    },
+    {
+      "name": "Eni",
+      "former_names": [
+        "Ente Nazionale Idrocarburi"
+      ],
+      "type": "International major",
+      "hq": "Rome, Italy",
+      "main_regions": [
+        "Italy",
+        "Libya",
+        "Egypt",
+        "Indonesia"
+      ],
+      "countries_count_claim": "62",
+      "specialties": [
+        "production",
+        "reservoir",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website: registered head office Piazzale Enrico Mattei 1, Rome; operations in 62 countries (data at 31.12.2025); type stated as energy tech company",
+      "graduate_program": null,
+      "careers_url": "https://www.eni.com/en-IT/careers.html",
+      "verified": true,
+      "source_name": "Eni website (About us)",
+      "source_url": "https://www.eni.com/en-IT/about-us.html"
+    },
+    {
+      "name": "ConocoPhillips",
+      "former_names": [],
+      "type": "Independent",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Norway",
+        "Canada",
+        "Qatar"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "completions"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Completed Marathon Oil acquisition, November 2024 (about $22.5bn)",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2024/11/22/conocophillips-completes-22-5-billion-acquisition-of-marathon-oil"
+    },
+    {
+      "name": "SLB",
+      "former_names": [
+        "Schlumberger"
+      ],
+      "type": "Oilfield services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "Saudi Arabia",
+        "United States",
+        "Norway",
+        "Brazil"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir",
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Completed ChampionX acquisition, July 2025 (about $7.8bn)",
+      "graduate_program": null,
+      "careers_url": "https://careers.slb.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2025/7/16/slb-completes-7-8-billion-championx-acquisition/"
+    },
+    {
+      "name": "Halliburton",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Saudi Arabia",
+        "Middle East"
+      ],
+      "countries_count_claim": "70+",
+      "specialties": [
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Website states founded 1919 and 70+ countries; HQ city and regions not stated on that page",
+      "graduate_program": null,
+      "careers_url": "https://careers.halliburton.com/",
+      "verified": false,
+      "source_name": "Halliburton website (About us)",
+      "source_url": "https://www.halliburton.com/en/about-us"
+    },
+    {
+      "name": "Baker Hughes",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Middle East",
+        "Europe"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "completions",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Closed Chart Industries acquisition, July 2026 (about $13.6bn); adds a third segment",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/7/16/baker-hughes-closes-chart-acquisition-adds-third-operating-segment/"
+    },
+    {
+      "name": "Weatherford",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "Middle East",
+        "United States",
+        "Latin America"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Reported full-year 2025 results (Feb 2026); figures not extracted",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "NOV (National Oilwell Varco)",
+      "former_names": [
+        "National Oilwell Varco"
+      ],
+      "type": "Oilfield services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Middle East",
+        "Global"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling",
+        "production",
+        "completions"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Transocean",
+      "former_names": [],
+      "type": "Offshore driller",
+      "hq": "Steinhausen, Switzerland",
+      "main_regions": [
+        "Gulf of Mexico",
+        "North Sea",
+        "Brazil",
+        "Middle East"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Closed Valaris acquisition, 1 Dec 2026 (announced Feb 2026, about $5.8bn all-stock); fleet of 68 drilling units",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/12/1/transocean-closes-valaris-acquisition-bringing-fleet-to-68-drilling-units/"
+    },
+    {
+      "name": "Valaris",
+      "former_names": [
+        "Ensco"
+      ],
+      "type": "Offshore driller",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "Gulf of Mexico",
+        "North Sea",
+        "Middle East",
+        "Brazil"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Acquired by Transocean (closed 1 Dec 2026); Valaris no longer independent",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/12/1/transocean-closes-valaris-acquisition-bringing-fleet-to-68-drilling-units/"
+    },
+    {
+      "name": "Nabors",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States",
+        "Saudi Arabia",
+        "Middle East"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Helmerich & Payne",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "Tulsa, Oklahoma, USA",
+      "main_regions": [
+        "United States",
+        "Latin America"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "ADES Holding",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "Riyadh, Saudi Arabia",
+      "main_regions": [
+        "Saudi Arabia",
+        "Middle East"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Saipem",
+      "former_names": [],
+      "type": "Engineering contractor",
+      "hq": "San Donato Milanese, Italy",
+      "main_regions": [
+        "Italy",
+        "Middle East",
+        "Offshore worldwide"
+      ],
+      "countries_count_claim": "more than 50",
+      "specialties": [
+        "drilling",
+        "production",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Subsea7 merger not completed as of Nov 2026: 13 of 16 antitrust approvals, combined company Saipem7, completion targeted early 2027 (OE Digital, 19 Nov 2026)",
+      "graduate_program": null,
+      "careers_url": "https://www.saipem.com/en/people/careers",
+      "verified": false,
+      "source_name": "Saipem website (About us)",
+      "source_url": "https://www.saipem.com/en/about-us"
+    },
+    {
+      "name": "TechnipFMC",
+      "former_names": [
+        "FMC Technologies",
+        "Technip"
+      ],
+      "type": "Oilfield services",
+      "hq": "London, UK",
+      "main_regions": [
+        "Brazil",
+        "North Sea",
+        "Gulf of Mexico"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Technip Energies",
+      "former_names": [
+        "Technip (spin-off from TechnipFMC, 2021)"
+      ],
+      "type": "Engineering contractor",
+      "hq": "Nanterre, France",
+      "main_regions": [
+        "Europe",
+        "Middle East",
+        "Asia"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Viridien",
+      "former_names": [
+        "CGG"
+      ],
+      "type": "Geoscience services",
+      "hq": "Massy, France",
+      "main_regions": [
+        "Global marine seismic acquisition",
+        "Middle East",
+        "North Sea"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Rebranded from CGG to Viridien in 2025",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "Marine Technology News",
+      "source_url": "https://www.marinetechnologynews.com/news/rebrands-viridien-636825"
+    },
+    {
+      "name": "TGS",
+      "former_names": [
+        "TGS-NOPEC Geophysical Company",
+        "PGS (merged in)"
+      ],
+      "type": "Geoscience services",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "North America",
+        "Norway",
+        "Global multi-client"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Merged with PGS, completed 1 July 2024",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": true,
+      "source_name": "Nasdaq (GlobeNewswire release)",
+      "source_url": "https://www.nasdaq.com/press-release/tgs-and-pgs-merger-completed-2024-07-01"
+    },
+    {
+      "name": "Enbridge",
+      "former_names": [],
+      "type": "Midstream",
+      "hq": "Calgary, Alberta, Canada",
+      "main_regions": [
+        "Canada",
+        "United States"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Kinder Morgan",
+      "former_names": [],
+      "type": "Midstream",
+      "hq": "Houston, Texas, USA",
+      "main_regions": [
+        "United States"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "Not verified in this pass",
+      "graduate_program": null,
+      "careers_url": "",
+      "verified": false,
+      "source_name": "",
+      "source_url": ""
+    }
+  ]
+}
