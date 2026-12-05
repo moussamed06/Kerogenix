@@ -84,7 +84,7 @@ PP.logos=function(el,items,logoMap,opts){
     var key=it.key||it.name,m=logoMap[key],href=PP.url(it.url),d=((i*0.37)%3).toFixed(2);
     var mark='<i class="sq" aria-hidden="true"></i><span>'+PP.esc(it.name)+'</span>';
     var src=m&&m.src?(/^https:\/\//.test(m.src)?m.src:root+m.src):'';
-    var inner=src?'<img src="'+PP.esc(src)+'" alt="'+PP.esc(it.name)+' logo" loading="lazy" referrerpolicy="no-referrer" data-fallback="'+PP.esc(it.name)+'"><span class="lg-n">'+PP.esc(it.name)+'</span>':mark;
+    var inner=src?'<img src="'+PP.esc(src)+'" alt="'+PP.esc(it.name)+' logo" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="'+PP.esc(it.name)+'"><span class="lg-n">'+PP.esc(it.name)+'</span>':mark;
     var lab=it.label?' <small>'+PP.esc(it.label)+'</small>':'';
     return (href?'<a class="lg" href="'+PP.esc(href)+'" target="_blank" rel="noopener"':'<span class="lg"')+' data-k="'+PP.esc(it.kind||'')+'" style="--d:-'+d+'s">'+inner+lab+(href?'</a>':'</span>');
   }).join('');
