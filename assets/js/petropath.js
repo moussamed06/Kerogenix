@@ -9,10 +9,18 @@ PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){re
 
 /* Fetch JSON relative to the site root. <html data-root=""> or "../". */
 PP.load=function(path){
+ /* Data is bundled in assets/js/data.js (window.PP_DATA); fall back to fetching the JSON file. */
+ var bundled=window.PP_DATA&&window.PP_DATA[path];
+ if(bundled)return Promise.resolve(JSON.parse(JSON.stringify(bundled)));
  var base=root.getAttribute('data-root')||'';
  return fetch(base+path).then(function(r){
   if(!r.ok)throw new Error('Could not load '+path+' ('+r.status+')');
   return r.json();
+ }).catch(function(e){
+  /* never leave a "Loading" placeholder on screen */
+  document.querySelectorAll('.noscript-note').forEach(function(n){if(/^Loading/.test(n.textContent.trim()))n.textContent='This part could not load. Please refresh the page.'});
+  var st=document.getElementById('src-total');if(st&&/^Loading/.test(st.textContent))st.textContent='Sources could not load. Please refresh the page.';
+  throw e;
  });
 };
 
