@@ -166,3 +166,11 @@ footer.site p{max-width:760px}
  .pn a{padding:14px 10px}.pn .nm{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* creator credit */
+footer.site .credit{display:flex;align-items:center;gap:14px;max-width:1240px;margin:28px auto 0;padding:20px 16px 0;border-top:1px solid var(--edge)}
+footer.site .credit img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--edge);flex:none}
+footer.site .credit div{display:flex;flex-direction:column;gap:2px}
+footer.site .credit-k{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
+footer.site .credit b{font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+footer.site .credit-s{font-size:13px;color:var(--sec)}

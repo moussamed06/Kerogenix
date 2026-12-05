@@ -70,7 +70,13 @@ PP.nav=function(){
  });
 };
 
-function init(){PP.nav();PP.stackLabels()}
+/* Creator credit, added to the footer of every page */
+PP.credit=function(){
+ var f=document.querySelector('footer.site');if(!f||f.querySelector('.credit'))return;
+ var root=document.documentElement.getAttribute('data-root')||'';
+ f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">Created by</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">Founder of PetroPath</span></div></div>');
+};
+function init(){PP.nav();PP.stackLabels();PP.credit()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
