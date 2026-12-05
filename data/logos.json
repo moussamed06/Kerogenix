@@ -1,6 +1,115 @@
 {
   "as_of": "2026-12-05",
-  "companies": {},
+  "companies": {
+    "SLB": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "Halliburton": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "Baker Hughes": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Baker_Hughes_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg"
+    },
+    "Shell": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Shell_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shell_logo.svg"
+    },
+    "BP": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/BP_Helios_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BP_Helios_logo.svg"
+    },
+    "Chevron": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Chevron_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg"
+    },
+    "ConocoPhillips": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/0/0c/ConocoPhillips_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ConocoPhillips_Logo.svg"
+    },
+    "Petrobras": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Petrobras_horizontal_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg"
+    },
+    "Petronas": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Petronas_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Petronas_Logo.svg"
+    },
+    "ExxonMobil": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/Exxon_Mobil_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Exxon_Mobil_Logo.svg"
+    },
+    "TotalEnergies": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d1/TotalEnergies_wordmark_%282021-present%29.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TotalEnergies_wordmark_%282021-present%29.svg"
+    },
+    "Equinor": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Equinor.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg"
+    },
+    "Eni": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Eni_SpA_%28logo%29.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eni_SpA_%28logo%29.svg"
+    },
+    "Saudi Aramco": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Saudi_Aramco_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saudi_Aramco_logo.svg"
+    },
+    "ADNOC": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/7a/ADNOC_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ADNOC_Logo.svg"
+    },
+    "Sonatrach": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Sonatrach.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sonatrach.svg"
+    },
+    "Sinopec": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Sinopec_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sinopec_logo.svg"
+    },
+    "CNOOC": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/CNOOC_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:CNOOC_logo.svg"
+    },
+    "QatarEnergy": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/QatarEnergy_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:QatarEnergy_logo.svg"
+    },
+    "Weatherford": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/49/Weatherford_International_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Weatherford_International_logo.svg"
+    },
+    "Transocean": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/78/Transocean_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Transocean_logo.svg"
+    },
+    "Saipem": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Saipem_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saipem_logo.svg"
+    },
+    "TechnipFMC": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/57/TechnipFMC_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TechnipFMC_logo.svg"
+    },
+    "Enbridge": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/38/Enbridge_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Enbridge_logo.svg"
+    },
+    "Kinder Morgan": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kinder_Morgan_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kinder_Morgan_logo.svg"
+    },
+    "CNPC / PetroChina": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/PetroChina_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PetroChina_logo.svg"
+    },
+    "NOV (National Oilwell Varco)": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/20/NOV_Inc_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NOV_Inc_logo.svg"
+    }
+  },
   "tools": {
     "pandas": {
       "src": "assets/logos/tools/pandas.svg",
@@ -9,7 +118,115 @@
     "scikit-learn": {
       "src": "assets/logos/tools/scikit-learn.svg",
       "source_url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/logos/scikit-learn-logo.svg"
+    },
+    "python": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Python-logo-notext.svg"
+    },
+    "jupyterlab": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jupyter_logo.svg"
+    },
+    "qgis": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c2/QGIS_logo%2C_2017.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:QGIS_logo%2C_2017.svg"
+    },
+    "jutuldarcy": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Julia_Programming_Language_Logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Julia_Programming_Language_Logo.svg"
+    },
+    "unisim-design": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Honeywell_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Honeywell_logo.svg"
+    },
+    "arcgis": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Esri_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Esri_logo.svg"
+    },
+    "openfoam": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/48/OpenFOAM_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg"
+    },
+    "petrel": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "techlog": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "eclipse": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "intersect": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "pipesim": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "olga": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "ofm": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "drillplan": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "drillbench": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "decisionspace-365": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "nexus": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "compass": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "wellplan": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "wellcat": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "stresscheck": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "kingdom": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "gohfer": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Halliburton_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+    },
+    "segyio": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Equinor.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg"
+    },
+    "mfrac": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Baker_Hughes_logo.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg"
+    },
+    "kinetix": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/SLB_Logo_2022.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
     }
   },
-  "note": "Logos are trademarks of their owners, shown for identification only."
+  "note": "Logos are trademarks of their owners, shown for identification only. Images load from Wikimedia Commons; when one is unavailable the name is shown instead."
 }

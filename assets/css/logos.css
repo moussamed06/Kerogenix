@@ -13,3 +13,6 @@
  .logo-field:hover .lg{animation-play-state:paused}
 }
 @keyframes pp-float{0%{transform:translate(0,0)}50%{transform:translate(3px,-7px)}100%{transform:translate(-2px,4px)}}
+
+.lg img{background:#fff;padding:3px 5px;border-radius:2px}
+.lg img+.lg-n{font-size:14px}
