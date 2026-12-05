@@ -1,0 +1,50 @@
+/* World pages: leaders, countries, influence. Page-specific only; shared tokens come from petropath.css. */
+.logo-wrap{padding:8px 0 4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--edge);background:var(--bg)}
+.logo-legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:0;padding:0 0 18px;list-style:none;font:400 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--sec)}
+.logo-legend i{display:inline-block;width:8px;height:8px;margin-right:6px}
+.logo-field{padding:20px 0 14px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:end;margin-bottom:24px}
+.sec-head .serif{margin:0}
+.co.rev td{font-size:14px;line-height:1.45}
+.co.rev td.nm{font-size:16px;font-weight:500;min-width:150px}
+.co.rev td.nm a{text-underline-offset:3px}
+.co.rev .none{color:var(--pale)}
+.co.rev a{text-underline-offset:3px;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto}
+.noscript-note{padding:12px;border:1px dashed var(--pale);font:400 13px var(--mono);color:var(--sec)}
+/* bar charts */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.chart{margin:0;background:var(--bg);border:1px solid var(--ink);padding:16px 16px 12px}
+.chart h3{font-size:20px;margin:6px 0 12px}
+.bars{border-top:1.5px solid var(--ink)}
+.bar-row{display:grid;grid-template-columns:minmax(84px,138px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--edge);font-size:14px}
+.bar-row .rk{font:400 11px var(--mono);color:var(--pale);margin-right:6px}
+.bar-row .trk{height:14px;background:var(--chalk)}
+.bar-row .fill{display:block;height:100%;background:var(--blue)}
+.bar-row:first-child .fill{background:var(--ink)}
+.bar-row .val{font:500 13px var(--mono);text-align:right;white-space:nowrap}
+.bar-row .val small{font:400 11px var(--mono);color:var(--sec);margin-left:3px}
+.chart figcaption{font:400 12px/1.5 var(--mono);color:var(--sec);margin-top:10px}
+.chart figcaption a{text-underline-offset:3px;overflow-wrap:anywhere}
+.demand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:14px}
+.demand .big{font:400 clamp(48px,8vw,88px)/1 Inter,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.demand .u{font:500 14px var(--mono);white-space:nowrap}
+.notes{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.notes li{padding:12px 0 12px 22px;border-bottom:1px solid var(--edge);position:relative;font-size:15px}
+.notes li:before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;border:1.5px solid var(--blue)}
+/* influence */
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.topic{background:var(--bg);border:1px solid var(--ink)}
+.topic>header{padding:12px 16px;border-bottom:1px solid var(--ink);background:var(--chalk)}
+.topic ul{margin:0;padding:0;list-style:none}
+.topic li{padding:14px 16px;border-bottom:1px solid var(--edge)}
+.topic li:last-child{border-bottom:0}
+.topic .v{display:block;font:500 15px var(--mono);color:var(--blue);margin-top:8px;overflow-wrap:anywhere}
+.topic .s{display:block;font:400 12px/1.5 var(--mono);color:var(--sec);margin-top:6px}
+.topic .s a{text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:900px){.charts,.topics,.sec-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .chart{padding:12px 10px}
+ .bar-row{grid-template-columns:84px minmax(0,1fr) 82px;gap:8px;font-size:13px}
+ .co.rev td.nm{min-width:0}
+}

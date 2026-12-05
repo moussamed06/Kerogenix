@@ -1,0 +1,25 @@
+/* Outlook pages: opportunities, future, sustainability, ai, sources */
+.lead{margin:22px 0 32px;max-width:760px}
+.pagehead{padding:clamp(32px,5vw,64px) 0 0}
+.pagehead .serif{max-width:760px;margin-top:18px}
+.band h3{font:500 15px Inter,sans-serif;margin:0 0 10px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{border:1px solid var(--ink);background:var(--bg);padding:16px 18px}
+.card h3{font:400 20px/1.25 Inter,sans-serif;letter-spacing:-.01em}
+.card p{margin:8px 0 0;font-size:15px;color:var(--sec)}
+.card p:first-child{margin-top:0;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--ink);padding:6px 12px;font-size:14px;background:var(--bg)}
+.chips.alt li{border-color:var(--blue);color:var(--blue)}
+.linkgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0;border-top:1.5px solid var(--ink)}
+.linkgrid a{display:flex;flex-direction:column;gap:2px;min-height:56px;padding:12px 4px;border-bottom:1px solid var(--edge);text-decoration:none;color:var(--ink)}
+.linkgrid a b{font-weight:500}
+.linkgrid a span{font:400 12px var(--mono);color:var(--sec)}
+.linkgrid a:hover b{color:var(--blue);text-decoration:underline}
+.srcgrp{margin-top:36px}
+.srcgrp h3{font:500 13px var(--mono);letter-spacing:.04em;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.srcgrp .sources{margin-top:6px}
+.srcgrp .asof{overflow-wrap:anywhere}
+.rev td a,.card a,.sources a{overflow-wrap:anywhere}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:24px}}

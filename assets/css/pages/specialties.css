@@ -1,0 +1,16 @@
+/* Specialty pages (Sheets 02, 02.1-02.7) */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:1.5px solid var(--ink);margin-top:32px}
+.spec-grid>div{padding:18px 16px 18px 0}
+.spec-grid h3{margin:0 0 8px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.tools-wrap{margin-top:32px}
+.tools-wrap table td a{overflow-wrap:anywhere}
+.tools-wrap .rev td.n{font-size:18px;white-space:normal}
+.lf-h{margin-top:40px}
+.lf-h:first-of-type{margin-top:32px}
+.chip-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.chip-list li{border:1px solid var(--edge);padding:6px 10px;font-size:14px;background:var(--bg)}
+.dwg .tgt{fill:var(--pay)}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}}
+.rev td{overflow-wrap:anywhere}
+.rev td.n{white-space:normal}
