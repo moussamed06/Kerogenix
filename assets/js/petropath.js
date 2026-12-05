@@ -1,0 +1,75 @@
+/* PetroPath shared helpers. All JSON values are inserted as escaped text. */
+(function(){
+'use strict';
+var PP=window.PP=window.PP||{};
+var root=document.documentElement;
+root.classList.add('js');
+
+PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* Fetch JSON relative to the site root. <html data-root=""> or "../". */
+PP.load=function(path){
+ var base=root.getAttribute('data-root')||'';
+ return fetch(base+path).then(function(r){
+  if(!r.ok)throw new Error('Could not load '+path+' ('+r.status+')');
+  return r.json();
+ });
+};
+
+/* Safe URL: only http(s) links are rendered as links. */
+PP.url=function(u){return /^https?:\/\//i.test(u||'')?u:''};
+
+/* "to confirm" tag for unverified items. Returns an HTML string ('' when verified). */
+PP.confirm=function(item){
+ return item&&item.verified===false?' <span class="tag-confirm" title="Not yet checked against a primary source">to confirm</span>':'';
+};
+
+/* Render a de-duplicated sources list. Items: {source_name|name, source_url|url, as_of, verified}. */
+PP.sources=function(listEl,items){
+ if(!listEl)return;
+ var seen={},out=[];
+ (items||[]).forEach(function(it){
+  var name=it.source_name||it.name,url=PP.url(it.source_url||it.url);
+  if(!name)return;
+  var key=url||name;
+  if(seen[key])return;
+  seen[key]=1;
+  out.push('<li><span>'+(url?'<a href="'+PP.esc(url)+'" rel="noopener">'+PP.esc(name)+'</a>':PP.esc(name))+PP.confirm(it)+
+   (it.as_of?'<span class="asof">As of '+PP.esc(it.as_of)+'</span>':'')+'</span></li>');
+ });
+ listEl.innerHTML=out.join('');
+};
+
+/* Stack tables: copy header text into data-l on each cell. */
+PP.stackLabels=function(scope){
+ (scope||document).querySelectorAll('table.stack').forEach(function(t){
+  var heads=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim()});
+  t.querySelectorAll('tbody tr').forEach(function(tr){
+   [].forEach.call(tr.children,function(td,i){if(!td.hasAttribute('data-l')&&heads[i])td.setAttribute('data-l',heads[i])});
+  });
+ });
+};
+
+/* Mobile nav toggle. */
+PP.nav=function(){
+ var nav=document.querySelector('nav.top');if(!nav)return;
+ var btn=nav.querySelector('.menu-btn'),links=nav.querySelector('.links');
+ if(btn&&links){
+  btn.addEventListener('click',function(){
+   var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('keydown',function(e){
+   if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}
+  });
+ }
+ /* current-page highlighting */
+ var here=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
+ (links?links.querySelectorAll('a'):[]).forEach(function(a){
+  var p=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
+  if(p===here||(/\/specialties\/$/.test(p)&&here.indexOf(p)===0))a.setAttribute('aria-current','page');
+ });
+};
+
+function init(){PP.nav();PP.stackLabels()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
