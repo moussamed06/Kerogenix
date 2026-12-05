@@ -181,14 +181,6 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/OpenFOAM_logo.svg/250px-OpenFOAM_logo.svg.png",
       "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg"
     },
-    "_jutuldarcy": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Julia_Programming_Language_Logo.svg/250px-Julia_Programming_Language_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Julia_Programming_Language_Logo.svg"
-    },
-    "_mrst": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Matlab_Logo.png/250px-Matlab_Logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Matlab_Logo.png"
-    },
     "pandas development team": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pandas_logo.svg/250px-Pandas_logo.svg.png",
       "source_url": "https://commons.wikimedia.org/wiki/File:Pandas_logo.svg"
@@ -196,6 +188,22 @@
     "scikit-learn developers": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/250px-Scikit_learn_logo_small.svg.png",
       "source_url": "https://commons.wikimedia.org/wiki/File:Scikit_learn_logo_small.svg"
+    },
+    "Open Porous Media Initiative": {
+      "src": "https://avatars.githubusercontent.com/OPM?s=96",
+      "source_url": "https://github.com/OPM"
+    },
+    "dGB Earth Sciences": {
+      "src": "https://avatars.githubusercontent.com/dgbes?s=96",
+      "source_url": "https://github.com/dgbes"
+    },
+    "Devito Codes": {
+      "src": "https://avatars.githubusercontent.com/devitocodes?s=96",
+      "source_url": "https://github.com/devitocodes"
+    },
+    "GIMLi developers": {
+      "src": "https://avatars.githubusercontent.com/gimli-org?s=96",
+      "source_url": "https://github.com/gimli-org"
     }
   },
   "tools": {
@@ -295,17 +303,9 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ArcGIS_Logo_2026.svg/250px-ArcGIS_Logo_2026.svg.png",
       "source_url": "https://commons.wikimedia.org/wiki/File:ArcGIS_Logo_2026.svg"
     },
-    "mrst": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Matlab_Logo.png/250px-Matlab_Logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Matlab_Logo.png"
-    },
-    "segyio": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Equinor.svg/250px-Equinor.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg"
-    },
     "jutuldarcy": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Julia_Programming_Language_Logo.svg/250px-Julia_Programming_Language_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Julia_Programming_Language_Logo.svg"
+      "src": "https://raw.githubusercontent.com/sintefmath/JutulDarcy.jl/main/docs/src/assets/logo.png",
+      "source_url": "https://github.com/sintefmath/JutulDarcy.jl"
     },
     "qgis": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/QGIS_logo%2C_2017.svg/250px-QGIS_logo%2C_2017.svg.png",
@@ -338,6 +338,34 @@
     "kinetix": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
       "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+    },
+    "opm-flow": {
+      "src": "https://avatars.githubusercontent.com/OPM?s=96",
+      "source_url": "https://github.com/OPM"
+    },
+    "resinsight": {
+      "src": "https://raw.githubusercontent.com/OPM/ResInsight/dev/ApplicationExeCode/Resources/AppLogo48x48.png",
+      "source_url": "https://github.com/OPM/ResInsight"
+    },
+    "opendtect": {
+      "src": "https://avatars.githubusercontent.com/dgbes?s=96",
+      "source_url": "https://github.com/dgbes"
+    },
+    "madagascar": {
+      "src": "https://avatars.githubusercontent.com/ahay?s=96",
+      "source_url": "https://github.com/ahay"
+    },
+    "devito": {
+      "src": "https://avatars.githubusercontent.com/devitocodes?s=96",
+      "source_url": "https://github.com/devitocodes"
+    },
+    "gempy": {
+      "src": "https://avatars.githubusercontent.com/gempy-project?s=96",
+      "source_url": "https://github.com/gempy-project"
+    },
+    "pygimli": {
+      "src": "https://avatars.githubusercontent.com/gimli-org?s=96",
+      "source_url": "https://github.com/gimli-org"
     }
   },
   "vendors": {},

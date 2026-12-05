@@ -19,3 +19,9 @@
 /* hard size limits so a logo never overflows its tile, whatever page CSS says */
 .logo-field .lg img{height:28px!important;width:auto!important;max-width:120px!important;max-height:28px!important;object-fit:contain;flex:none;background:#fff;padding:3px 6px;border-radius:2px}
 .logo-field .lg{overflow:hidden;max-width:100%}
+
+/* tool tiles: one uniform icon slot, name stays primary */
+.logo-field .lg .ic{flex:none;width:64px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--edge);border-radius:3px;overflow:hidden}
+.logo-field .lg .ic img{height:24px!important;max-height:24px!important;width:auto!important;max-width:56px!important;padding:0!important;background:none!important;border-radius:0!important}
+.logo-field .lg .ic b{font:500 13px var(--mono);letter-spacing:.04em;color:#111}
+.logo-field .lg[data-k=tool] .ic b{color:var(--blue)}

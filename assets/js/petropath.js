@@ -84,9 +84,13 @@ PP.logos=function(el,items,logoMap,opts){
     var key=it.key||it.name,m=logoMap[key],href=PP.url(it.url),d=((i*0.37)%3).toFixed(2);
     var mark='<i class="sq" aria-hidden="true"></i><span>'+PP.esc(it.name)+'</span>';
     var src=m&&m.src?(/^https:\/\//.test(m.src)?m.src:root+m.src):'';
-    var inner=src?'<img src="'+PP.esc(src)+'" alt="'+PP.esc(it.name)+' logo" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="'+PP.esc(it.name)+'"><span class="lg-n">'+PP.esc(it.name)+'</span>':mark;
+    var inner;
+    if(it.kind==='tool'){
+      var w=String(it.name).replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/),mono=(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();
+      inner='<span class="ic" data-m="'+PP.esc(mono)+'">'+(src?'<img src="'+PP.esc(src)+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="1">':'<b>'+PP.esc(mono)+'</b>')+'</span><span>'+PP.esc(it.name)+'</span>';
+    } else inner=src?'<img src="'+PP.esc(src)+'" alt="'+PP.esc(it.name)+' logo" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="'+PP.esc(it.name)+'"><span class="lg-n">'+PP.esc(it.name)+'</span>':mark;
     var lab=it.label?' <small>'+PP.esc(it.label)+'</small>':'';
     return (href?'<a class="lg" href="'+PP.esc(href)+'" target="_blank" rel="noopener"':'<span class="lg"')+' data-k="'+PP.esc(it.kind||'')+'" style="--d:-'+d+'s">'+inner+lab+(href?'</a>':'</span>');
   }).join('');
-  el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var sp=document.createElement('i');sp.className='sq';sp.setAttribute('aria-hidden','true');img.replaceWith(sp);});});
+  el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList.contains('ic')){var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';sp.setAttribute('aria-hidden','true');img.replaceWith(sp);});});
 };

@@ -198,13 +198,9 @@ document.addEventListener('DOMContentLoaded',function(){
    var u=PP.url(t.url);
    return '<li><h3>'+(u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'</a>':PP.esc(t.name))+'</h3><span class="mono">'+PP.esc((t.licence_name||'open-source').split(' (')[0])+' · '+PP.esc(t.specialties.map(spn).join(', '))+'</span><p>'+PP.esc(t.what_it_does)+PP.confirm(t)+'</p></li>';
   }).join('');
-  /* logo field: one per vendor */
+  /* logo field: one tile per tool, own logo or vendor mark, else monogram */
   PP.load('data/logos.json').then(function(lg){return lg.tools||{}},function(){return {}}).then(function(map){
-   var seen={},items=[];
-   tools.forEach(function(t){if(seen[t.vendor])return;seen[t.vendor]=1;
-    var key=t.vendor;if(!map[key]){var m=tools.filter(function(x){return x.vendor===t.vendor&&map[x.id]})[0];if(m){map[t.vendor]=map[m.id]}}
-    items.push({name:t.vendor,key:key,url:t.url,kind:'tool'});});
-   PP.logos(document.getElementById('logo-field'),items,map);
+   PP.logos(document.getElementById('logo-field'),tools.map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool',label:t.vendor.split(' (')[0]}}),map);
   });
   PP.sources(document.getElementById('sources-list'),tools);
  }).catch(function(e){console.warn(e.message)});
