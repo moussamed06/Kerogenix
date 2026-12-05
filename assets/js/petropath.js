@@ -73,3 +73,17 @@ PP.nav=function(){
 function init(){PP.nav();PP.stackLabels()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* PP.logos(el, items, logoMap, opts): render a floating logo field.
+   items: [{name, url, kind:'major'|'noc'|'service'|'tool', label}] ; logoMap: data/logos.json section (name/id -> {src}).
+   Uses the real logo file when logoMap has one, else a drafted name mark. */
+PP.logos=function(el,items,logoMap,opts){
+  if(!el)return;opts=opts||{};var root=document.documentElement.getAttribute('data-root')||'';logoMap=logoMap||{};
+  el.classList.add('logo-field');
+  el.innerHTML=items.map(function(it,i){
+    var key=it.key||it.name,m=logoMap[key],href=PP.url(it.url),d=((i*0.37)%3).toFixed(2);
+    var inner=m&&m.src?'<img src="'+PP.esc(root+m.src)+'" alt="'+PP.esc(it.name)+' logo" loading="lazy">':'<i class="sq" aria-hidden="true"></i><span>'+PP.esc(it.name)+'</span>';
+    var lab=it.label?' <small>'+PP.esc(it.label)+'</small>':'';
+    return (href?'<a class="lg" href="'+PP.esc(href)+'" target="_blank" rel="noopener"':'<span class="lg"')+' data-k="'+PP.esc(it.kind||'')+'" style="--d:-'+d+'s">'+inner+lab+(href?'</a>':'</span>');
+  }).join('');
+};

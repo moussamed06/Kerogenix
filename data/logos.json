@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-05",
+  "companies": {},
+  "tools": {
+    "pandas": {
+      "src": "assets/logos/tools/pandas.svg",
+      "source_url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/web/pandas/static/img/pandas_mark.svg"
+    },
+    "scikit-learn": {
+      "src": "assets/logos/tools/scikit-learn.svg",
+      "source_url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/logos/scikit-learn-logo.svg"
+    }
+  },
+  "note": "Logos are trademarks of their owners, shown for identification only."
+}

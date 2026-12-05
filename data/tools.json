@@ -34,7 +34,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "eclipse",
@@ -51,7 +51,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. SLB may be steering users to INTERSECT; check lifecycle status."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "intersect",
@@ -68,7 +68,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "pipesim",
@@ -85,7 +85,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "olga",
@@ -103,7 +103,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "ofm",
@@ -121,7 +121,7 @@
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Lifecycle status (possibly superseded by newer SLB tools) not checked."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "drillplan",
@@ -138,7 +138,7 @@
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "drillbench",
@@ -155,7 +155,7 @@
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
       "id": "decisionspace-365",
@@ -192,7 +192,7 @@
       "industry_standard": false,
       "url": "https://halliburton.com/en/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Not named on Halliburton software page fetched; may sit under a different page."
+      "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
       "id": "compass",
@@ -209,7 +209,7 @@
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Not named on Halliburton software page fetched."
+      "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
       "id": "wellplan",
@@ -226,7 +226,7 @@
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Not named on Halliburton software page fetched."
+      "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
       "id": "wellcat",
@@ -234,7 +234,8 @@
       "vendor": "Halliburton (Landmark)",
       "specialties": [
         "drilling",
-        "production"
+        "production",
+        "completions"
       ],
       "category": "casing and tubing thermal design",
       "licence": "commercial",
@@ -244,7 +245,7 @@
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Not named on Halliburton software page fetched."
+      "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found. Tagged completions: casing and tubing design under thermal loads."
     },
     {
       "id": "stresscheck",
@@ -261,7 +262,7 @@
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Not named on Halliburton software page fetched."
+      "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
       "id": "kingdom",
@@ -278,7 +279,7 @@
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
       "verified": false,
-      "note": "S&P Global announced completion of the sale of its geoscience and petroleum engineering software portfolio to SLB on 2026-09-01; the release does not name Kingdom, so Kingdom's transfer is very likely but not confirmed by the sources read."
+      "note": "SLB hub page does not name Kingdom; S&P Global sale to SLB announced 2026-09-01 but Kingdom's transfer not confirmed by sources read."
     },
     {
       "id": "cmg-imex",
@@ -356,7 +357,8 @@
       "vendor": "Petroleum Experts",
       "specialties": [
         "production",
-        "reservoir"
+        "reservoir",
+        "completions"
       ],
       "category": "nodal analysis and integrated production modelling",
       "licence": "commercial",
@@ -365,8 +367,8 @@
       "what_it_does": "Integrated production modelling suite for well, network and material-balance analysis.",
       "industry_standard": true,
       "url": "https://www.petex.com/",
-      "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. URL from general knowledge."
+      "verified": true,
+      "note": "petex.com fetched: names Petroleum Experts, IPM Suite with GAP, PROSPER and MBAL. Tagged completions for PROSPER well/nodal design. Student licence not confirmed."
     },
     {
       "id": "interactive-petrophysics",
@@ -416,8 +418,8 @@
       "what_it_does": "Hydraulic fracture design and analysis software.",
       "industry_standard": false,
       "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
-      "verified": false,
-      "note": "Current owner unconfirmed: CARBO bought it from GTI in 2010; no later transfer found. Do not state current owner."
+      "verified": true,
+      "note": "Page names FracPro and is published by GTI Energy. Current product owner not stated; do not claim CARBO ownership as current."
     },
     {
       "id": "aspen-hysys",
@@ -468,7 +470,7 @@
       "industry_standard": true,
       "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. URL from general knowledge."
+      "note": "Broken: Honeywell URL returns 404 page (fetched 2026-12-05). Honeywell copyright confirmed on the page but not the product. Replacement URL needed."
     },
     {
       "id": "petro-sim",
@@ -521,7 +523,7 @@
       "industry_standard": true,
       "url": "https://www.dnv.com/software/",
       "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Flyer exists on dnv.com but product pages were not fetched."
+      "note": "Unverified: dnv.com/software/ is DNV official but does not name Phast or Safeti when fetched. Product page not found."
     },
     {
       "id": "flacs",
@@ -572,8 +574,8 @@
       "what_it_does": "Interactive analytics and dashboards widely used for production data.",
       "industry_standard": true,
       "url": "https://www.spotfire.com/",
-      "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge. Owner from general knowledge."
+      "verified": true,
+      "note": "Official spotfire.com page confirmed (canonical URL). Owner (Cloud Software Group) from general knowledge; not named on the page."
     },
     {
       "id": "arcgis",
@@ -592,8 +594,8 @@
       "what_it_does": "GIS platform for mapping wells, pipelines and surface constraints.",
       "industry_standard": true,
       "url": "https://www.esri.com/en-us/arcgis/about-arcgis/overview",
-      "verified": false,
-      "note": "Unverified: vendor product page not fetched; owner and status from earlier research list and general knowledge."
+      "verified": true,
+      "note": "Esri official overview page confirmed (names ArcGIS and Esri)."
     },
     {
       "id": "opm-flow",
@@ -694,8 +696,8 @@
       "what_it_does": "Command-line seismic processing package long used in teaching.",
       "industry_standard": false,
       "url": "https://cwp.mines.edu/software/",
-      "verified": false,
-      "note": "Licence wording and current release not read; search shows CWP/SU pages and GitHub mirrors only."
+      "verified": true,
+      "note": "CWP software page names Seismic Un*x / SU and Colorado School of Mines. Licence wording and current release not read."
     },
     {
       "id": "devito",
@@ -763,8 +765,8 @@
       "what_it_does": "Python library to read and write LAS well log files.",
       "industry_standard": false,
       "url": "https://github.com/kinverarity1/lasio",
-      "verified": true,
-      "note": "PyPI: 0.34, 2026-11-18, MIT."
+      "verified": false,
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
       "id": "segyio",
@@ -780,8 +782,8 @@
       "what_it_does": "Library for reading and writing SEG-Y seismic files from Python or C.",
       "industry_standard": false,
       "url": "https://github.com/equinor/segyio",
-      "verified": true,
-      "note": "PyPI: 1.9.16, 2026-12-04."
+      "verified": false,
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
       "id": "geostatspy",
@@ -798,8 +800,8 @@
       "what_it_does": "Python wrappers and tools for GSLIB geostatistics, used in reservoir modelling courses.",
       "industry_standard": false,
       "url": "https://github.com/GeostatsGuy/GeostatsPy",
-      "verified": true,
-      "note": "PyPI: 0.0.79, 2025-11-07, MIT."
+      "verified": false,
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
       "id": "jutuldarcy",
@@ -816,7 +818,7 @@
       "industry_standard": false,
       "url": "https://github.com/sintefmath/JutulDarcy.jl",
       "verified": false,
-      "note": "Repo fetch was rate-limited and GitHub API blocked; licence and activity not checked."
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
       "id": "dwsim",
@@ -942,6 +944,76 @@
       "url": "https://scikit-learn.org/",
       "verified": true,
       "note": "PyPI: 1.9.1, 2026-09-10."
+    },
+    {
+      "id": "stimplan",
+      "name": "StimPlan",
+      "vendor": "NSI Technologies (NSI Tech, LLC)",
+      "specialties": [
+        "completions"
+      ],
+      "category": "hydraulic fracture design",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "not stated",
+      "what_it_does": "Hydraulic fracture design and stimulation simulation software.",
+      "industry_standard": true,
+      "url": "https://www.nsitech.com",
+      "verified": true,
+      "note": "nsitech.com fetched: names StimPlan; company shown as NSI Tech, LLC. Student access not confirmed."
+    },
+    {
+      "id": "mfrac",
+      "name": "MFrac",
+      "vendor": "Baker Hughes",
+      "specialties": [
+        "completions"
+      ],
+      "category": "hydraulic fracture design and analysis",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "not stated",
+      "what_it_does": "Hydraulic fracturing simulator embedded in Baker Hughes JewelSuite Reservoir Stimulation.",
+      "industry_standard": true,
+      "url": "https://www.bakerhughes.com/es/node/40101",
+      "verified": true,
+      "note": "Baker Hughes page fetched (Spanish-language node) naming MFrac. Student access not confirmed."
+    },
+    {
+      "id": "resfrac",
+      "name": "ResFrac",
+      "vendor": "ResFrac Corporation",
+      "specialties": [
+        "completions",
+        "reservoir"
+      ],
+      "category": "integrated hydraulic fracture and reservoir simulation",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "not stated",
+      "what_it_does": "Reservoir simulator with hydraulic fracturing and completion design (perforation and cluster placement).",
+      "industry_standard": false,
+      "url": "https://www.resfrac.com/software",
+      "verified": true,
+      "note": "resfrac.com software page fetched. Student access not confirmed."
+    },
+    {
+      "id": "kinetix",
+      "name": "Kinetix",
+      "vendor": "SLB",
+      "specialties": [
+        "completions",
+        "production"
+      ],
+      "category": "stimulation design and optimisation",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "none known",
+      "what_it_does": "Reservoir-centric stimulation software for frac and completion design, modelling and tuning from reservoir to production.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
+      "verified": true,
+      "note": "SLB Kinetix page fetched and names Kinetix stimulation software. Student access not confirmed."
     }
   ]
 }

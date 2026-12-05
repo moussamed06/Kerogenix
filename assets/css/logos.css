@@ -1,0 +1,15 @@
+/* Floating logo field. Markup comes from PP.logos(); real logo files from data/logos.json when present,
+   otherwise a drafted "mark": a square tile with the name set in Inter, like a stamp on a drawing. */
+.logo-field{position:relative;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:28px 0}
+.lg{--d:0s;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);text-decoration:none;font:400 16px Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.lg:hover,.lg:focus-visible{border-color:var(--ink)}
+.lg img{height:28px;width:auto;max-width:120px;display:block}
+.lg .sq{width:8px;height:8px;background:var(--blue);flex:none}
+.lg[data-k=service] .sq{background:var(--orange)}
+.lg[data-k=noc] .sq{background:var(--ink)}
+.lg small{font:400 11px var(--mono);color:var(--sec);text-transform:uppercase;letter-spacing:.05em}
+@media(prefers-reduced-motion:no-preference){
+ .logo-field .lg{animation:pp-float 7s ease-in-out var(--d) infinite alternate}
+ .logo-field:hover .lg{animation-play-state:paused}
+}
+@keyframes pp-float{0%{transform:translate(0,0)}50%{transform:translate(3px,-7px)}100%{transform:translate(-2px,4px)}}
