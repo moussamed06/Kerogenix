@@ -174,3 +174,16 @@ footer.site .credit div{display:flex;flex-direction:column;gap:2px}
 footer.site .credit-k{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
 footer.site .credit b{font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 footer.site .credit-s{font-size:13px;color:var(--sec)}
+
+/* theme switch: gas flame (light) / oil drop (dark) */
+.theme-sw{display:inline-flex;flex:none;margin-left:10px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.theme-sw button{display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:0;border:0;background:transparent;color:var(--sec);cursor:pointer}
+.theme-sw button+button{border-left:1px solid var(--ink)}
+.theme-sw button svg{width:20px;height:20px}
+.theme-sw button[data-t=light][aria-pressed=true]{background:var(--ink);color:var(--orange)}
+.theme-sw button[data-t=dark][aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.theme-sw button[aria-pressed=true] svg path[fill="var(--bg)"]{fill:var(--ink)}
+.theme-sw button[aria-pressed=true] svg path[stroke="var(--bg)"]{stroke:var(--ink)}
+.theme-sw button:hover{color:var(--ink)}
+.theme-sw button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

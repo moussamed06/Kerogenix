@@ -76,7 +76,23 @@ PP.credit=function(){
  var root=document.documentElement.getAttribute('data-root')||'';
  f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">Created by</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">Founder of PetroPath</span></div></div>');
 };
-function init(){PP.nav();PP.stackLabels();PP.credit()}
+
+/* Theme switch: gas flame = light mode, oil drop = dark mode. Choice is kept in localStorage. */
+PP.theme=function(){
+ var nav=document.querySelector('nav.top');if(!nav||nav.querySelector('.theme-sw'))return;
+ var root=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+ function cur(){var t=root.getAttribute('data-theme');return t||(mq&&mq.matches?'dark':'light')}
+ var gas='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.4A4.8 4.8 0 0 1 12 17.7a4.8 4.8 0 0 1-4.8-4.8c0-2.2 1.2-3.6 2.2-4.8.3 1.6 1 2.6 2 3.1-.5-3.2.2-6 .6-8.7z" fill="currentColor"/><path d="M12 11.2c.9 1.5 2.2 2.4 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.1.7-1.8 1.3-2.4.2.6.5.9.9 1.1z" fill="var(--bg)"/><path d="M7 21.5h10" stroke="currentColor" stroke-width="1.6"/></svg>';
+ var oil='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9.6 7 6 10.6 6 15a6 6 0 0 0 12 0c0-4.4-3.6-8-6-12.5z" fill="currentColor"/><path d="M9.2 15.4a2.9 2.9 0 0 0 2.4 2.8" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/></svg>';
+ var g=document.createElement('div');g.className='theme-sw';g.setAttribute('role','group');g.setAttribute('aria-label','Colour mode');
+ g.innerHTML='<button type="button" data-t="light" title="Gas: light mode">'+gas+'<span class="vh">Gas (light mode)</span></button><button type="button" data-t="dark" title="Oil: dark mode">'+oil+'<span class="vh">Oil (dark mode)</span></button>';
+ function paint(){var c=cur();g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===c?'true':'false')})}
+ g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');root.setAttribute('data-theme',t);try{localStorage.setItem('pp-theme',t)}catch(x){}paint()});
+ if(mq&&mq.addEventListener)mq.addEventListener('change',paint);
+ nav.appendChild(g);paint();
+};
+
+function init(){PP.theme();PP.nav();PP.stackLabels();PP.credit()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
