@@ -3,7 +3,7 @@
    Type: Inter 400 headlines (pale framing clauses), Source Serif 4 300 intros, IBM Plex Mono labels. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1012);--warm:light-dark(#faf9f6,#16171a);--chalk:light-dark(#f1eee9,#1d1e21);
---ink:light-dark(#111111,#f2f1ee);--pale:light-dark(#858585,#7d7d7d);--sec:light-dark(#585858,#b4b4b4);
+--ink:light-dark(#111111,#f2f1ee);--pale:light-dark(#707070,#959595);--sec:light-dark(#585858,#b4b4b4);
 --edge:light-dark(#dedbd6,#2c2d31);--blue:light-dark(#0007cb,#7c82ff);--orange:#ff5600;
 --orange-t:light-dark(#b83b00,#ff7a3d);--pay:light-dark(#ffe6d8,#3d2216);--grid:light-dark(#eef0f6,#1b1d24);
 --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
