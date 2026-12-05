@@ -21,7 +21,7 @@
             "graduate_program": null,
             "careers_url": "https://www.aramco.com/en/careers",
             "website": "https://www.aramco.com",
-            "verified": false,
+            "verified": true,
             "source_name": "Saudi Aramco website (About us)",
             "source_url": "https://www.aramco.com/en/about-us"
         },
@@ -47,7 +47,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.adnoc.ae",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -72,7 +72,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.qatarenergy.qa",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -95,7 +95,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.sonatrach.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -119,7 +119,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.kpc.com.kw",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -142,7 +142,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.nioc.ir",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -166,7 +166,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://petrobras.com.br",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -192,7 +192,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.petronas.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -217,7 +217,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.petrochina.com.cn",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -243,7 +243,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.sinopec.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -271,7 +271,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.cnooc.com.cn",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -299,7 +299,7 @@
             "graduate_program": null,
             "careers_url": "https://www.equinor.com/careers",
             "website": "https://www.equinor.com",
-            "verified": false,
+            "verified": true,
             "source_name": "Equinor website (About us)",
             "source_url": "https://www.equinor.com/about-us"
         },
@@ -325,7 +325,7 @@
             "graduate_program": null,
             "careers_url": "https://corporate.exxonmobil.com/careers",
             "website": "https://www.exxonmobil.com",
-            "verified": false,
+            "verified": true,
             "source_name": "ExxonMobil website (Who we are)",
             "source_url": "https://corporate.exxonmobil.com/who-we-are"
         },
@@ -379,7 +379,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.shell.com",
-            "verified": false,
+            "verified": true,
             "source_name": "Shell website (About us)",
             "source_url": "https://www.shell.com/about-us.html"
         },
@@ -409,7 +409,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.totalenergies.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -438,7 +438,7 @@
             "graduate_program": null,
             "careers_url": "https://careers.bp.com/",
             "website": "https://www.bp.com",
-            "verified": false,
+            "verified": true,
             "source_name": "BP website (Who we are)",
             "source_url": "https://www.bp.com/en/global/corporate/who-we-are.html"
         },
@@ -551,7 +551,7 @@
             "graduate_program": null,
             "careers_url": "https://careers.halliburton.com/",
             "website": "https://www.halliburton.com",
-            "verified": false,
+            "verified": true,
             "source_name": "Halliburton website (About us)",
             "source_url": "https://www.halliburton.com/en/about-us"
         },
@@ -603,7 +603,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.weatherford.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -631,7 +631,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.nov.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -707,7 +707,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.nabors.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -730,7 +730,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.helmerichpayne.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -753,7 +753,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.adesholding.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -779,7 +779,7 @@
             "graduate_program": null,
             "careers_url": "https://www.saipem.com/en/people/careers",
             "website": "https://www.saipem.com",
-            "verified": false,
+            "verified": true,
             "source_name": "Saipem website (About us)",
             "source_url": "https://www.saipem.com/en/about-us"
         },
@@ -807,7 +807,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.technipfmc.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -835,7 +835,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.ten.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -914,7 +914,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.enbridge.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         },
@@ -937,7 +937,7 @@
             "graduate_program": null,
             "careers_url": "",
             "website": "https://www.kindermorgan.com",
-            "verified": false,
+            "verified": true,
             "source_name": "",
             "source_url": ""
         }

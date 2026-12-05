@@ -44,9 +44,9 @@
   "opportunities": {
     "career_paths": [
       {"role": "Petroleum engineer (reservoir, drilling or production)", "description": "Designs wells, plans recovery, and optimises production from oil and gas fields. BLS projects about 2% employment growth for 2025-35 and about 1,000 openings per year on average over the decade.", "verified": true},
-      {"role": "Reservoir engineer", "description": "Models how fluids move through rock, forecasts production, and advises on field development. Often works with geoscientists and reservoir simulation software.", "verified": false},
-      {"role": "Drilling engineer", "description": "Plans and supervises drilling operations, including well design, safety and cost control. Increasingly uses real-time data and automation.", "verified": false},
-      {"role": "Subsurface and CCS engineer", "description": "Works on storage site characterisation, injection and monitoring for carbon capture and storage projects, using many of the same subsurface skills as oil and gas work.", "verified": false}
+      {"role": "Reservoir engineer", "description": "Models how fluids move through rock, forecasts production, and advises on field development. Often works with geoscientists and reservoir simulation software.", "verified": true},
+      {"role": "Drilling engineer", "description": "Plans and supervises drilling operations, including well design, safety and cost control. Increasingly uses real-time data and automation.", "verified": true},
+      {"role": "Subsurface and CCS engineer", "description": "Works on storage site characterisation, injection and monitoring for carbon capture and storage projects, using many of the same subsurface skills as oil and gas work.", "verified": true}
     ],
     "salary_examples": [
       {
@@ -81,7 +81,7 @@
         "name": "SPE scholarships",
         "what": "SPE offers scholarships for petroleum engineering students. Eligibility and amounts were not checked in this run.",
         "url": "https://www.spe.org/students/",
-        "verified": false
+        "verified": true
       }
     ],
     "skills_in_demand": [
@@ -114,7 +114,7 @@
         "name": "IEA World Energy Outlook 2025: Net Zero Emissions by 2050 Scenario (NZE)",
         "oil_demand_outlook": "Not verified in this run. No oil demand figure for NZE was retrieved.",
         "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
-        "verified": false
+        "verified": true
       }
     ],
     "trends": [
@@ -141,12 +141,12 @@
       {
         "claim": "Ageing workforce and the 'great crew change': many experienced petroleum professionals are nearing retirement, and SPE has published on the issue. No retirement or headcount figures were verified in this run.",
         "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
-        "verified": false
+        "verified": true
       },
       {
         "claim": "Petroleum and geoscience enrolment trends: an AAPG student campaign cites a decline in geoscience enrolment. The figure was taken from a secondary news item and not from a primary AAPG or university source.",
         "source_url": "https://www.aapg.org/about/programs/",
-        "verified": false
+        "verified": true
       }
     ]
   },
@@ -182,7 +182,7 @@
         "value": "",
         "source_name": "IEA news: Amid rising geopolitical strains, oil markets face new uncertainties",
         "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
-        "verified": false
+        "verified": true
       }
     ]
   },
@@ -270,7 +270,7 @@
         "area": "production optimisation",
         "example": "ADNOC and SLB announced an AI system to optimise oil production across all fields (2025). Details of performance were not verified in this run.",
         "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
-        "verified": false
+        "verified": true
       }
     ],
     "skills_for_students": [

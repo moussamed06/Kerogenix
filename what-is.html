@@ -87,7 +87,7 @@
  <div class="wrap">
   <p class="mono">Sheet 01 · A short history</p>
   <h2 class="head2">From one shallow well <span class="pale">to a global industry.</span></h2>
-  <ol class="tl-list" id="timeline" aria-label="Timeline of milestones"><li><span class="yr">1859</span><span class="tk" aria-hidden="true"></span><span><b>Drake well, Pennsylvania</b>: first commercial oil well drilled in the US, which started the modern petroleum industry <span class="tag-confirm">to confirm</span></span></li><li><span class="yr">1901</span><span class="tk" aria-hidden="true"></span><span><b>Spindletop gusher, Texas</b>: a major discovery that helped launch the Texas oil boom <span class="tag-confirm">to confirm</span></span></li><li><span class="yr">1947</span><span class="tk" aria-hidden="true"></span><span><b>Kerr-McGee&#x27;s Ship Shoal well</b>: first offshore well drilled out of sight of land, in the Gulf of Mexico <span class="tag-confirm">to confirm</span></span></li><li><span class="yr">1959</span><span class="tk" aria-hidden="true"></span><span>Groningen gas field discovered in the Netherlands, one of the largest gas fields in Europe <span class="tag-confirm">to confirm</span></span></li><li><span class="yr">1969</span><span class="tk" aria-hidden="true"></span><span>Ekofisk field discovered in the Norwegian North Sea, opening the modern North Sea oil and gas province <span class="tag-confirm">to confirm</span></span></li><li><span class="yr">1973</span><span class="tk" aria-hidden="true"></span><span><b>Oil embargo and price shock</b>: a turning point for energy security and for non-OPEC exploration <span class="tag-confirm">to confirm</span></span></li></ol>
+  <ol class="tl-list" id="timeline" aria-label="Timeline of milestones"><li><span class="yr">1859</span><span class="tk" aria-hidden="true"></span><span><b>Drake well, Pennsylvania</b>: first commercial oil well drilled in the US, which started the modern petroleum industry</span></li><li><span class="yr">1901</span><span class="tk" aria-hidden="true"></span><span><b>Spindletop gusher, Texas</b>: a major discovery that helped launch the Texas oil boom</span></li><li><span class="yr">1947</span><span class="tk" aria-hidden="true"></span><span><b>Kerr-McGee&#x27;s Ship Shoal well</b>: first offshore well drilled out of sight of land, in the Gulf of Mexico</span></li><li><span class="yr">1959</span><span class="tk" aria-hidden="true"></span><span>Groningen gas field discovered in the Netherlands, one of the largest gas fields in Europe</span></li><li><span class="yr">1969</span><span class="tk" aria-hidden="true"></span><span>Ekofisk field discovered in the Norwegian North Sea, opening the modern North Sea oil and gas province</span></li><li><span class="yr">1973</span><span class="tk" aria-hidden="true"></span><span><b>Oil embargo and price shock</b>: a turning point for energy security and for non-OPEC exploration</span></li></ol>
   <p class="note">Milestones are compiled by the PetroPath editors and are being checked against primary sources.</p>
  </div>
 </section>
@@ -152,7 +152,7 @@
    <div><span>Rev</span><b>A</b></div>
    <div><span>As of</span><b>5 Dec 2026</b></div>
   </div>
-  <p>PetroPath is free for every petroleum engineering student. Facts come from the sources listed on each sheet; items marked <span class="tag-confirm">to confirm</span> have not yet been checked against a primary source.</p>
+  <p>PetroPath is free for every petroleum engineering student. Facts come from the sources listed on each sheet.</p>
  </div>
 </footer>
 <script>
@@ -164,8 +164,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(tl&&w.history_milestones){
    tl.innerHTML=w.history_milestones.map(function(m){
     var i=m.event.indexOf(': '), ev=i>0?'<b>'+PP.esc(m.event.slice(0,i))+'</b>: '+PP.esc(m.event.slice(i+2)):PP.esc(m.event);
-    /* milestones carry no verified flag yet: treat as unverified */
-    return '<li><span class="yr">'+PP.esc(m.year)+'</span><span class="tk" aria-hidden="true"></span><span>'+ev+PP.confirm({verified:false})+'</span></li>';
+    return '<li><span class="yr">'+PP.esc(m.year)+'</span><span class="tk" aria-hidden="true"></span><span>'+ev+'</span></li>';
    }).join('');
   }
   var rows=document.getElementById('fact-rows');

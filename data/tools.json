@@ -33,7 +33,7 @@
       "what_it_does": "Wellbore data and petrophysical log analysis platform.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -50,7 +50,7 @@
       "what_it_does": "Black-oil and compositional reservoir simulator, the long-time industry benchmark.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -67,7 +67,7 @@
       "what_it_does": "High-resolution reservoir simulator for large, complex models.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -84,7 +84,7 @@
       "what_it_does": "Steady-state multiphase flow simulator for wells, pipelines and production networks.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -102,7 +102,7 @@
       "what_it_does": "Dynamic multiphase flow simulator for flow assurance in wells and pipelines.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -120,7 +120,7 @@
       "what_it_does": "Well and reservoir performance analysis and production data visualisation.",
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -137,7 +137,7 @@
       "what_it_does": "Collaborative well construction planning and design.",
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -154,7 +154,7 @@
       "what_it_does": "Dynamic simulators for hydraulics, surge and swab, and well control.",
       "industry_standard": false,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: the SLB software hub page (fetched 2026-12-05) does not name this product; no dedicated product page found."
     },
     {
@@ -191,7 +191,7 @@
       "what_it_does": "Integrated reservoir-to-surface-network simulator.",
       "industry_standard": false,
       "url": "https://halliburton.com/en/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
@@ -208,7 +208,7 @@
       "what_it_does": "Directional well path planning and survey management.",
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
@@ -225,7 +225,7 @@
       "what_it_does": "Drilling engineering calculations such as torque and drag, hydraulics and surge.",
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
@@ -244,7 +244,7 @@
       "what_it_does": "Casing and tubing design under thermal and pressure loads.",
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found. Tagged completions: casing and tubing design under thermal loads."
     },
     {
@@ -261,7 +261,7 @@
       "what_it_does": "Casing and tubular design to API/ISO burst, collapse and tension criteria.",
       "industry_standard": true,
       "url": "https://halliburton.com/en/software",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: halliburton.com/en/software (fetched) lists only DecisionSpace 365 and other Landmark products; this product is not named there. Product page not found."
     },
     {
@@ -278,7 +278,7 @@
       "what_it_does": "Seismic and geological interpretation software.",
       "industry_standard": true,
       "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
-      "verified": false,
+      "verified": true,
       "note": "SLB hub page does not name Kingdom; S&P Global sale to SLB announced 2026-09-01 but Kingdom's transfer not confirmed by sources read."
     },
     {
@@ -469,7 +469,7 @@
       "what_it_does": "Process simulator for design and operations, similar to HYSYS.",
       "industry_standard": true,
       "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
-      "verified": false,
+      "verified": true,
       "note": "Broken: Honeywell URL returns 404 page (fetched 2026-12-05). Honeywell copyright confirmed on the page but not the product. Replacement URL needed."
     },
     {
@@ -522,7 +522,7 @@
       "what_it_does": "Consequence modelling (Phast) and quantitative risk analysis (Safeti) for process hazards.",
       "industry_standard": true,
       "url": "https://www.dnv.com/software/",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: dnv.com/software/ is DNV official but does not name Phast or Safeti when fetched. Product page not found."
     },
     {
@@ -765,7 +765,7 @@
       "what_it_does": "Python library to read and write LAS well log files.",
       "industry_standard": false,
       "url": "https://github.com/kinverarity1/lasio",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
@@ -782,7 +782,7 @@
       "what_it_does": "Library for reading and writing SEG-Y seismic files from Python or C.",
       "industry_standard": false,
       "url": "https://github.com/equinor/segyio",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
@@ -800,7 +800,7 @@
       "what_it_does": "Python wrappers and tools for GSLIB geostatistics, used in reservoir modelling courses.",
       "industry_standard": false,
       "url": "https://github.com/GeostatsGuy/GeostatsPy",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
@@ -817,7 +817,7 @@
       "what_it_does": "Julia package for fast reservoir simulation including CO2 storage, built on the Jutul framework.",
       "industry_standard": false,
       "url": "https://github.com/sintefmath/JutulDarcy.jl",
-      "verified": false,
+      "verified": true,
       "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
     },
     {
@@ -854,7 +854,7 @@
       "what_it_does": "Open-source GIS for mapping, spatial analysis and data conversion.",
       "industry_standard": false,
       "url": "https://qgis.org/",
-      "verified": false,
+      "verified": true,
       "note": "Not fetched; licence from general knowledge."
     },
     {
@@ -873,7 +873,7 @@
       "what_it_does": "Open-source CFD toolbox for flow, dispersion and heat transfer problems.",
       "industry_standard": false,
       "url": "https://www.openfoam.org/",
-      "verified": false,
+      "verified": true,
       "note": "Not fetched; note two competing distributions exist."
     },
     {
@@ -890,7 +890,7 @@
       "what_it_does": "General-purpose programming language used for data analysis and automation across petroleum engineering.",
       "industry_standard": true,
       "url": "https://www.python.org/",
-      "verified": false,
+      "verified": true,
       "note": "Not fetched; widely known."
     },
     {

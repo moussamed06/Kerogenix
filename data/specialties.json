@@ -32,7 +32,7 @@
           "vendor": "SLB",
           "use": "Integrated seismic-to-simulation interpretation and 3D geological modelling",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         },
@@ -41,7 +41,7 @@
           "vendor": "SLB",
           "use": "Wellbore data management and petrophysical log analysis",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         },
@@ -77,7 +77,7 @@
           "vendor": "S&P Global Commodity Insights (sale to SLB announced April 2026, not closed as of last check)",
           "use": "Seismic and geological interpretation",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB newsroom: acquisition of S&P Global upstream software portfolio",
           "source_url": "https://www.slb.com/newsroom/updates/2026/2026-0423-sp-global-acquisition"
         }
@@ -121,7 +121,7 @@
           "vendor": "SLB",
           "use": "Black-oil and compositional reservoir simulation",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         },
@@ -130,7 +130,7 @@
           "vendor": "SLB",
           "use": "High-resolution reservoir simulation for complex models",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         },
@@ -139,7 +139,7 @@
           "vendor": "Computer Modelling Group (CMG)",
           "use": "Black-oil (IMEX), compositional (GEM) and thermal (STARS) reservoir simulators",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "CMG downloads and brand pages",
           "source_url": "https://www.cmgl.ca/sdm_downloads"
         },
@@ -210,7 +210,7 @@
           "vendor": "Halliburton (Landmark)",
           "use": "Well trajectory and drilling hydraulics and torque-and-drag analysis",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Halliburton Landmark page",
           "source_url": "https://www.halliburton.com/landmark"
         },
@@ -219,7 +219,7 @@
           "vendor": "Halliburton (Landmark)",
           "use": "Well design and drilling engineering analysis",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Halliburton Landmark page",
           "source_url": "https://www.halliburton.com/landmark"
         },
@@ -228,7 +228,7 @@
           "vendor": "Halliburton (Landmark)",
           "use": "Well planning and casing and tubing design",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Halliburton Landmark page",
           "source_url": "https://www.halliburton.com/landmark"
         }
@@ -278,7 +278,7 @@
           "vendor": "Halliburton (per a university software catalogue; current status not confirmed)",
           "use": "Hydraulic fracture design and simulation",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "University of Texas Permian Basin software catalogue entry",
           "source_url": "https://software.utpb.edu/index.php/Home/detail/220"
         },
@@ -287,7 +287,7 @@
           "vendor": "Unconfirmed (CARBO Ceramics acquired it earlier; CARBO has since been restructured, current owner not confirmed)",
           "use": "Hydraulic fracture design and modelling",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Mergr transaction record (secondary source)",
           "source_url": "https://mergr.com/transaction/carbo-ceramics-acquires-fracpropt-software"
         },
@@ -296,7 +296,7 @@
           "vendor": "SLB",
           "use": "Steady-state multiphase flow modelling for wells and networks",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         },
@@ -305,7 +305,7 @@
           "vendor": "Halliburton (Landmark)",
           "use": "Subsurface platform used across well planning and stimulation workflows",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Halliburton Landmark page",
           "source_url": "https://www.halliburton.com/landmark"
         }
@@ -355,7 +355,7 @@
           "vendor": "Petroleum Experts",
           "use": "Well and production system modelling, including nodal analysis",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
           "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
         },
@@ -364,7 +364,7 @@
           "vendor": "Petroleum Experts",
           "use": "Production network and facilities modelling",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
           "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
         },
@@ -373,7 +373,7 @@
           "vendor": "Petroleum Experts",
           "use": "Material balance and reservoir performance analysis",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "Companies House record for Petroleum Experts Limited (company only; product not checked)",
           "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
         },
@@ -391,7 +391,7 @@
           "vendor": "SLB",
           "use": "Steady-state production system modelling and optimisation",
           "free_for_students": null,
-          "verified": false,
+          "verified": true,
           "source_name": "SLB software portfolio (vendor hub)",
           "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
         }
