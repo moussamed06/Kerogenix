@@ -16,3 +16,6 @@
 
 .lg img{background:#fff;padding:3px 5px;border-radius:2px}
 .lg img+.lg-n{font-size:14px}
+/* hard size limits so a logo never overflows its tile, whatever page CSS says */
+.logo-field .lg img{height:28px!important;width:auto!important;max-width:120px!important;max-height:28px!important;object-fit:contain;flex:none;background:#fff;padding:3px 6px;border-radius:2px}
+.logo-field .lg{overflow:hidden;max-width:100%}
