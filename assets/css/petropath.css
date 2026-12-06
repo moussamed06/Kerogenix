@@ -187,6 +187,20 @@ footer.site .credit-s{font-size:13px;color:var(--sec)}
 .theme-sw button:hover{color:var(--ink)}
 .theme-sw button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* language switch */
-.lang-sw{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-inline-start:10px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;font:500 14px Inter,"IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap}
-.lang-sw:hover{background:var(--ink);color:var(--bg)}
+/* language switch: cap rock (EN) / reservoir rock (AR), styled like the theme switch */
+.lang-sw{display:inline-flex;flex:none;margin-inline-start:10px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.lang-sw a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:40px;padding:0 8px;color:var(--sec);text-decoration:none;font:500 13px/1 var(--mono),"IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em}
+.lang-sw a+a{border-left:1px solid var(--ink)}
+.lang-sw a[lang=ar] span{font:500 16px/1 "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;letter-spacing:0}
+.lang-sw svg{width:20px;height:20px;flex:none}
+.lang-sw a:hover{background:var(--warm);color:var(--ink)}
+.lang-sw a[aria-current]{background:var(--ink);color:var(--bg);cursor:default}
+.lang-sw a[lang=ar][aria-current] .gr{fill:var(--orange)}
+.menu-btn{flex:none}
+@media(max-width:480px){
+ nav.top{gap:8px}
+ .menu-btn{font-size:0;gap:0;padding:0 13px}
+ .lang-sw,.theme-sw{margin-inline-start:0}
+ .lang-sw a{min-width:44px;padding:0 6px;gap:4px}
+ .theme-sw button{width:38px}
+}

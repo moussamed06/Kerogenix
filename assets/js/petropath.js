@@ -116,9 +116,14 @@ PP.lang=function(){
  var rel=path.indexOf(base)===0?path.slice(base.length):path.replace(/^\//,'');
  if(isAr)rel=rel.replace(/^ar\//,'');
  var href=base+(isAr?'':'ar/')+rel+location.hash;
- var a=document.createElement('a');a.className='lang-sw';a.href=href;
- if(isAr){a.lang='en';a.hreflang='en';a.textContent='English'}else{a.lang='ar';a.hreflang='ar';a.setAttribute('dir','rtl');a.textContent='\u0627\u0644\u0639\u0631\u0628\u064a\u0629'}
- a.addEventListener('click',function(){try{localStorage.setItem('pp-lang',isAr?'en':'ar')}catch(x){}});
+ var hEn=isAr?href:'#',hAr=isAr?'#':href;
+ /* Cap rock (shale: thin laminations) = English, reservoir rock (sandstone: grains) = Arabic */
+ var cap='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8h5M13 8h5.5M5.5 11.5h8M15.5 11.5h3M5.5 15h3M10.5 15h8" stroke="currentColor" stroke-width="1.4"/></svg>';
+ var res='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><g class="gr" fill="currentColor"><circle cx="7" cy="8" r="1.3"/><circle cx="12" cy="8.5" r="1.3"/><circle cx="17" cy="8" r="1.3"/><circle cx="9.5" cy="12" r="1.3"/><circle cx="14.5" cy="12" r="1.3"/><circle cx="7" cy="16" r="1.3"/><circle cx="12" cy="15.5" r="1.3"/><circle cx="17" cy="16" r="1.3"/></g></svg>';
+ var a=document.createElement('div');a.className='lang-sw';a.setAttribute('role','group');a.setAttribute('aria-label',isAr?'\u0627\u0644\u0644\u063a\u0629':'Language');a.setAttribute('dir','ltr');
+ a.innerHTML='<a href="'+hEn+'" lang="en" hreflang="en" data-l="en" title="English: cap rock"'+(isAr?'':' aria-current="true"')+'>'+cap+'<span>EN</span></a>'+
+  '<a href="'+hAr+'" lang="ar" hreflang="ar" data-l="ar" title="\u0627\u0644\u0639\u0631\u0628\u064a\u0629: \u0635\u062e\u0631 \u0627\u0644\u0645\u0643\u0645\u0646"'+(isAr?' aria-current="true"':'')+'>'+res+'<span>\u0639</span><span class="vh">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</span></a>';
+ a.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(e){if(l.hasAttribute('aria-current')){e.preventDefault();return}try{localStorage.setItem('pp-lang',l.getAttribute('data-l'))}catch(x){}})});
  var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(a,sw);else nav.appendChild(a);
 };
 
