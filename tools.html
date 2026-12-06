@@ -22,7 +22,7 @@
 <nav class="top" aria-label="Main">
  <a class="brand" href="index.html" aria-label="PetroPath home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
- <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li></ul>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html">Quiz</a></li></ul>
 </nav>
 <main id="main">
 <div class="wrap">
@@ -60,7 +60,7 @@
     </div>
     <div class="tb">
      <div><span>Project</span><b>PetroPath</b></div>
-     <div><span>Sheet</span><b>03 of 10</b></div>
+     <div><span>Sheet</span><b>03 of 13</b></div>
      <div><span>Title</span><b>Toolchain</b></div>
      <div><span>Scale / Rev</span><b>NTS · A</b></div>
     </div>
@@ -100,7 +100,7 @@
  <div class="wrap">
   <p class="mono">Sheet 03 · Open-source starter kit</p>
   <h2 class="head2">Free tools you can install today, <span class="pale">no licence request needed.</span></h2>
-  <p class="serif" style="max-width:760px">Commercial packages such as Petrel or ECLIPSE usually need a university licence. These open-source projects do not. Start with Python and Jupyter for data, OPM Flow for reservoir simulation, and DWSIM for process simulation, then add the rest as your courses need them.</p>
+  <p class="serif" style="max-width:760px">Commercial packages such as Petrel or ECLIPSE usually need a university licence. These open-source projects do not. Start with Python and Jupyter for data, OPM Flow for reservoir simulation, and DWSIM for process simulation, then add the rest as your courses need them. Python packages show the exact install command from their official docs: copy it into a terminal.</p>
   <ul class="kit" id="kit-list"></ul>
  </div>
 </section>
@@ -145,7 +145,7 @@
  <div class="wrap">
   <div class="tb five" role="group" aria-label="Title block">
    <div><span>Project</span><b>PetroPath</b></div>
-   <div><span>Sheet</span><b>03 of 10</b></div>
+   <div><span>Sheet</span><b>03 of 13</b></div>
    <div><span>Title</span><b>Tools by specialty</b></div>
    <div><span>Rev</span><b>A</b></div>
    <div><span>As of</span><b>5 Dec 2026</b></div>
@@ -169,8 +169,20 @@ document.addEventListener('DOMContentLoaded',function(){
  function row(t){
   var u=PP.url(t.url),nm=u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'<span class="sr" style="position:absolute;left:-999px"> (opens in a new tab)</span></a>':PP.esc(t.name);
   var os=t.licence==='open-source';
-  return '<tr><td class="nm" data-l="Tool">'+nm+PP.confirm(t)+'</td><td data-l="Vendor">'+PP.esc(t.vendor)+'</td><td class="sp" data-l="Specialties">'+PP.esc(t.specialties.map(spn).join(', '))+'</td><td data-l="What it does">'+PP.esc(t.what_it_does)+'</td><td class="lic'+(os?' os':'')+'" data-l="Licence"><span><i aria-hidden="true"></i>'+PP.esc(t.licence_name?t.licence+' ('+t.licence_name.split(' (')[0]+')':t.licence)+'</span></td><td class="ac" data-l="Student access">'+PP.esc(t.student_access)+'</td></tr>';
+  return '<tr><td class="nm" data-l="Tool">'+nm+PP.confirm(t)+'</td><td data-l="Vendor">'+PP.esc(t.vendor)+'</td><td class="sp" data-l="Specialties">'+PP.esc(t.specialties.map(spn).join(', '))+'</td><td data-l="What it does">'+PP.esc(t.what_it_does)+(t.install&&t.install.cmd?'<div class="cmd sm"><code>'+PP.esc(t.install.cmd)+'</code><button type="button" class="cp" data-c="'+PP.esc(t.install.cmd)+'">'+TI.copy+'</button></div>':'')+'</td><td class="lic'+(os?' os':'')+'" data-l="Licence"><span><i aria-hidden="true"></i>'+PP.esc(t.licence_name?t.licence+' ('+t.licence_name.split(' (')[0]+')':t.licence)+'</span></td><td class="ac" data-l="Student access">'+PP.esc(t.student_access)+'</td></tr>';
  }
+ var TI={label:'Install',copy:'Copy',copied:'Copied',orConda:'or with conda',docs:'install docs'};
+ function inst(t){
+  var i=t.install;if(!i||!i.cmd)return '';
+  function line(c){return '<div class="cmd"><code>'+PP.esc(c)+'</code><button type="button" class="cp" data-c="'+PP.esc(c)+'">'+TI.copy+'</button></div>'}
+  var d=PP.url(i.docs);
+  return '<div class="inst"><span class="mono">'+TI.label+(d?' · <a href="'+PP.esc(d)+'" target="_blank" rel="noopener">'+TI.docs+'</a>':'')+'</span>'+line(i.cmd)+(i.alt?'<span class="mono or">'+TI.orConda+'</span>'+line(i.alt):'')+(i.note?'<p class="inote">'+PP.esc(i.note)+'</p>':'')+'</div>';
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('button.cp');if(!b)return;var c=b.getAttribute('data-c');
+  function done(){b.textContent=TI.copied;setTimeout(function(){b.textContent=TI.copy},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=c;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}ta.remove()}
+ });
  function render(){
   var l=tools.filter(match),b=document.getElementById('tool-rows');
   b.innerHTML=l.length?l.map(row).join(''):'<tr class="empty"><td colspan="6">No tools match these filters. Clear the search or choose All.</td></tr>';
@@ -198,7 +210,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var kit=tools.filter(function(t){return t.licence==='open-source'});
   document.getElementById('kit-list').innerHTML=kit.map(function(t){
    var u=PP.url(t.url);
-   return '<li><h3>'+(u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'</a>':PP.esc(t.name))+'</h3><span class="mono">'+PP.esc((t.licence_name||'open-source').split(' (')[0])+' · '+PP.esc(t.specialties.map(spn).join(', '))+'</span><p>'+PP.esc(t.what_it_does)+PP.confirm(t)+'</p></li>';
+   return '<li><h3>'+(u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'</a>':PP.esc(t.name))+'</h3><span class="mono">'+PP.esc((t.licence_name||'open-source').split(' (')[0])+' · '+PP.esc(t.specialties.map(spn).join(', '))+'</span><p>'+PP.esc(t.what_it_does)+PP.confirm(t)+'</p>'+inst(t)+'</li>';
   }).join('');
   /* logo field: one tile per tool, own logo or vendor mark, else monogram */
   PP.load('data/logos.json').then(function(lg){return lg.tools||{}},function(){return {}}).then(function(map){

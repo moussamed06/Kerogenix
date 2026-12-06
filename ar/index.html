@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>PetroPath | التمرير يحفر البئر</title>
+<meta name="description" content="دليل مجاني لطلاب هندسة البترول. انزل في بئر حقيقية: كل أنبوب تغليف يعلّمك جزءًا من العمل.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/logos.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../assets/css/rtl.css">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-ar.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/home.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<nav class="top" aria-label="التنقل الرئيسي">
+ <a class="brand" href="index.html" aria-label="PetroPath، الصفحة الرئيسية"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>القائمة</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l" aria-current="page">الرئيسية</a></li><li><a href="what-is.html">ما هي هندسة البترول</a></li><li><a href="specialties/index.html">التخصصات</a></li><li><a href="tools.html">الأدوات</a></li><li><a href="opportunities.html">الفرص</a></li><li><a href="leaders.html">الشركات الرائدة</a></li><li><a href="countries.html">الدول</a></li><li><a href="future.html">المستقبل</a></li><li><a href="influence.html">التأثير</a></li><li><a href="sustainability.html">الاستدامة</a></li><li><a href="ai.html">الذكاء الاصطناعي</a></li><li><a href="roadmap.html">خارطة التعلّم</a></li><li><a href="glossary.html">المصطلحات</a></li><li><a href="quiz.html">الاختبار</a></li></ul>
+</nav>
+
+<main id="main">
+<section class="drill" id="drill" aria-label="حفر البئر">
+ <div class="stick">
+  <div class="stick-in">
+   <div class="readout" aria-hidden="true">
+    <p class="mono">العمق المقاس (MD)</p>
+    <p class="depth"><b id="depth">0</b><span>م</span></p>
+    <p class="stage mono" id="stage">السطح</p>
+   </div>
+   <div class="well" id="well" role="img" aria-label="مخطط بئر بمقياس رسم يرسم نفسه أثناء التمرير: خمس سلاسل تغليف من الأنبوب التوجيهي 30 بوصة إلى البطانة 7 بوصة، ومنطقة منتجة بين 3100 و3260 مترًا، ومساري سجل أشعة غاما والمقاومية إلى جانبها."></div>
+   <div class="tb" aria-hidden="true">
+    <div><span>المشروع</span><b>PetroPath</b></div>
+    <div><span>اللوحة</span><b>00 الرئيسية</b></div>
+    <div><span>العنوان</span><b>بئر نموذجية</b></div>
+    <div><span>المقياس</span><b>1 : 3500 م</b></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="track">
+  <article class="ch hero" data-dev="kin">
+   <span class="mk" data-d="0"></span>
+   <div class="card">
+    <p class="mono">اللوحة 00 · السطح · 0 م</p>
+    <h1><span class="kw">التمرير يحفر البئر.</span> <span class="pale kw">كل أنبوب تغليف يعلّمك جزءًا من العمل.</span></h1>
+    <p class="serif">PetroPath دليل مجاني لطلاب هندسة البترول. واصل التمرير: يهبط لقم الحفر، وتُنزَل أنابيب التغليف، ويرسم السجل نفسه، ويبدأ كل فصل عند حذاء تغليف حقيقي، أي قاع سلسلة الأنابيب.</p>
+    <p class="mono cue"><i aria-hidden="true"></i>مرّر للحفر</p>
+   </div>
+  </article>
+
+  <article class="ch" id="c1" data-dev="wipe">
+   <span class="mk" data-d="80"></span>
+   <div class="card">
+    <p class="mono">اللوحة 01 · الأنبوب التوجيهي 30&Prime; · الحذاء عند 80 م</p>
+    <h2>ما هي هندسة البترول؟ <span class="pale">استخراج الطاقة من الصخر بأمان.</span></h2>
+    <p class="serif">الأنبوب التوجيهي (Conductor) هو أول أنبوب وأوسعه، يُدفع في التربة الرخوة كي لا تنهار الحفرة. وتبدأ المهنة ببساطة مماثلة: إيجاد النفط والغاز وحفرهما وإنتاجهما من صخور تقع على عمق آلاف الأمتار، وصارت تشمل اليوم تخزين الكربون واستثمار حرارة باطن الأرض.</p>
+    <a class="btn p" href="what-is.html">افتح اللوحة 01</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c2" data-dev="kin">
+   <span class="mk" data-d="600"></span>
+   <div class="card">
+    <p class="mono">اللوحة 02 · أنابيب التغليف السطحية 20&Prime; · الحذاء عند 600 م</p>
+    <h2><span class="kw">سبعة تخصصات،</span> <span class="pale kw">بئر واحدة.</span></h2>
+    <p class="serif">تحمي أنابيب التغليف السطحية المياه الجوفية وتحمل مانع الانفجار (BOP)، وهو صمام الأمان الرئيسي. وكل تخصص من علوم الأرض والمكامن والحفر وإكمال الآبار والإنتاج والقطاع الأوسط (Midstream) والصحة والسلامة والبيئة (HSE) يتولى جزءًا مختلفًا من العمل.</p>
+    <a class="btn p" href="specialties/index.html">افتح اللوحة 02</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c3" data-dev="count">
+   <span class="mk" data-d="1800"></span>
+   <div class="card">
+    <p class="mono">اللوحة 03 · أنابيب التغليف الوسيطة 13&#8539;&Prime; · الحذاء عند 1800 م</p>
+    <h2>الأدوات. <span class="pale">البرمجيات خلف كل سطر.</span></h2>
+    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">أداة مصنّفة حسب التخصص</span></p>
+    <p class="serif">تعزل سلسلة التغليف الوسيطة الصخور الضعيفة ليتمكن البئر من النزول أعمق. ويفعل المهندسون الشيء نفسه بالبرمجيات: برنامج لكل مهمة، من تفسير المسح الزلزالي إلى تصميم البئر إلى توقعات الإنتاج.</p>
+    <a class="btn p" href="tools.html">افتح اللوحة 03</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c4" data-dev="par">
+   <span class="mk" data-d="2900"></span>
+   <div class="card">
+    <span class="px" aria-hidden="true">2900</span>
+    <div class="fg">
+     <p class="mono">اللوحة 04 · أنابيب تغليف الإنتاج 9&#8541;&Prime; · الحذاء عند 2900 م</p>
+     <h2>الفرص. <span class="pale">مكان لك في هذه المهنة.</span></h2>
+     <p class="serif">أنابيب تغليف الإنتاج هي العمود الفقري طويل الأمد للبئر، وتُثبَّت فوق الهدف مباشرة. الوظائف والتدريب الصيفي وبرامج الخريجين والمهارات التي ينبغي بناؤها والفروع الطلابية لجمعية مهندسي البترول (SPE) والمنح الدراسية: من أين تبدأ.</p>
+     <a class="btn p" href="opportunities.html">افتح اللوحة 04</a>
+    </div>
+   </div>
+  </article>
+
+  <article class="ch peak" id="peak" data-dev="stag">
+   <span class="mk" data-d="3100" style="top:22%"></span>
+   <span class="mk" data-d="3260" style="top:78%"></span>
+   <div class="card">
+    <p class="mono or">المكمن · المنطقة المنتجة 3100&ndash;3260 م</p>
+    <h2>المكمن. <span class="pale">لهذا وُجدت البئر.</span></h2>
+    <p class="serif">المنطقة المنتجة هي الصخر الذي يحتوي النفط أو الغاز. سبعة تخصصات أوصلت البئر إلى هنا. اختر أحدها.</p>
+    <ol class="sp">
+     <li style="--i:0"><a href="specialties/geoscience.html"><b>علوم الأرض</b><span>تحدد الهدف داخل الصخر</span></a></li>
+     <li style="--i:1"><a href="specialties/reservoir.html"><b>المكامن</b><span>تتنبأ بالكمية وبسرعة الإنتاج</span></a></li>
+     <li style="--i:2"><a href="specialties/drilling.html"><b>الحفر</b><span>يبني الحفرة بأمان</span></a></li>
+     <li style="--i:3"><a href="specialties/completions.html"><b>إكمال الآبار</b><span>يصل الصخر بالأنبوب</span></a></li>
+     <li style="--i:4"><a href="specialties/production.html"><b>الإنتاج</b><span>يُبقي البئر متدفقة</span></a></li>
+     <li style="--i:5"><a href="specialties/midstream.html"><b>القطاع الأوسط (Midstream)</b><span>ينقل الموائع ويعالجها</span></a></li>
+     <li style="--i:6"><a href="specialties/hse.html"><b>الصحة والسلامة والبيئة (HSE)</b><span>تحمي الناس والمكان</span></a></li>
+    </ol>
+   </div>
+  </article>
+
+  <article class="ch" id="c5" data-dev="pan">
+   <span class="mk" data-d="3400"></span>
+   <div class="card">
+    <p class="mono">اللوحة 05 · البطانة 7&Prime; (Liner) · الحذاء عند 3400 م</p>
+    <h2>القادة. <span class="pale">من يبني الآبار على نطاق واسع.</span></h2>
+    <p class="serif">تتعلق البطانة بالسلسلة التي فوقها وتمتد عبر المكمن. وفي أنحاء العالم يتقاسم العمل عدة أنواع من الشركات.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>شركات النفط الوطنية</i><i>الشركات الكبرى</i><i>خدمات حقول النفط</i><i>مقاولو الحفر</i><i>القطاع الأوسط</i><i>خدمات علوم الأرض</i></div></div>
+    <a class="btn p" href="leaders.html">افتح اللوحة 05</a>
+   </div>
+  </article>
+
+  <article class="ch end">
+   <span class="mk" data-d="3480"></span>
+   <div class="card">
+    <p class="mono">العمق الكلي · 3480 م</p>
+    <h2>اكتمل حفر البئر. <span class="pale">والآن انظر إلى ما حولها.</span></h2>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="world" aria-label="العالم الأوسع">
+ <div class="wrap">
+  <p class="mono">بعد البئر · اللوحات 06 إلى 10</p>
+  <article class="wch" id="c6" data-dev="count">
+   <div class="card">
+    <p class="mono">اللوحة 06</p>
+    <h2>الدول. <span class="pale">من أين تأتي البراميل.</span></h2>
+    <p class="big"><b data-count="10" id="ctrycount">10</b><span class="mono">من كبرى الدول المنتجة للنفط مرتبة، مع الاحتياطيات والغاز</span></p>
+    <p class="serif">يتركز الإنتاج والاحتياطي في عدد قليل من الدول، ويتغير الترتيب بتغير التقنية والسياسة. وتحمل المخططات مصادرها وتواريخها.</p>
+    <a class="btn p" href="countries.html">افتح اللوحة 06</a>
+   </div>
+  </article>
+  <article class="wch" id="c7" data-dev="kin">
+   <div class="card">
+    <p class="mono">اللوحة 07</p>
+    <h2><span class="kw">المستقبل.</span> <span class="pale kw">مهنة تتغير ولا تنتهي.</span></h2>
+    <p class="serif">تنتقل مهارات باطن الأرض والآبار إلى تخزين الكربون والطاقة الحرارية الأرضية والهيدروجين الجوفي والعمليات الرقمية. اطّلع على ما تقوله التوقعات وعلى المهارات القابلة للانتقال.</p>
+    <a class="btn p" href="future.html">افتح اللوحة 07</a>
+   </div>
+  </article>
+  <article class="wch" id="c8" data-dev="par">
+   <div class="card">
+    <span class="px" aria-hidden="true">العالم</span>
+    <div class="fg">
+     <p class="mono">اللوحة 08</p>
+     <h2>التأثير العالمي. <span class="pale">الطاقة تشكّل الاقتصاد والسياسة.</span></h2>
+     <p class="serif">يمس النفط والغاز التجارة والموازنات العامة وأمن الطاقة والدبلوماسية. وفهم هذا السياق يجعلك مهندسًا أفضل.</p>
+     <a class="btn p" href="influence.html">افتح اللوحة 08</a>
+    </div>
+   </div>
+  </article>
+  <article class="wch" id="c9" data-dev="wipe">
+   <div class="card">
+    <p class="mono">اللوحة 09</p>
+    <h2>الاستدامة. <span class="pale">خفض الانبعاثات من الداخل.</span></h2>
+    <p class="serif">التحكم في الميثان وتقليل الحرق في الشعلات واحتجاز الكربون وتخزينه (CCS) والطاقة الحرارية الأرضية والهيدروجين. تُعرض سيناريوهات وكالة الطاقة الدولية (IEA) جنبًا إلى جنب، ويُعالَج دور الصناعة في التحول بإنصاف.</p>
+    <a class="btn p" href="sustainability.html">افتح اللوحة 09</a>
+   </div>
+  </article>
+  <article class="wch" id="c10" data-dev="pan">
+   <div class="card">
+    <p class="mono">اللوحة 10</p>
+    <h2>الذكاء الاصطناعي. <span class="pale">أدوات جديدة، والحكم الهندسي نفسه.</span></h2>
+    <p class="serif">يساعد تعلّم الآلة (Machine learning) اليوم في تفسير السجلات وتحسين الحفر والتنبؤ بالصيانة. تعرّف على مواضع فائدته ومواضع إخفاقه ولماذا لا يزال المهندسون هم من يعتمدون القرار.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>تفسير السجلات</i><i>تحسين الحفر</i><i>الصيانة التنبؤية</i><i>التنبؤ بالإنتاج</i><i>التصوير الزلزالي</i></div></div>
+    <a class="btn p" href="ai.html">افتح اللوحة 10</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="field-band" id="leaders-field">
+ <div class="wrap">
+  <p class="mono">قادة القطاع</p>
+  <h2>الشركات <span class="pale">التي تحفر الآبار.</span></h2>
+  <p class="serif">شركات النفط الوطنية والشركات الكبرى وشركات الخدمات ومقاولو الحفر ومشغلو القطاع الأوسط. وكل بطاقة تفتح موقع الشركة نفسها.</p>
+  <div id="co-field" class="ff" role="list" aria-label="شركات قادة القطاع"></div>
+ </div>
+</section>
+<section class="field-band warm" id="tools-field">
+ <div class="wrap">
+  <p class="mono">أدوات المهنة</p>
+  <h2>البرمجيات <span class="pale">على كل مكتب.</span></h2>
+  <p class="serif">كل بطاقة تفتح صفحة الأداة نفسها. <a href="tools.html">اطّلع على الجدول الكامل حسب التخصص</a>.</p>
+  <div id="tl-field" class="ff" role="list" aria-label="الأدوات الهندسية"></div>
+ </div>
+</section>
+<section class="field-band" id="start-learning">
+ <div class="wrap">
+  <p class="mono">ابدأ التعلّم</p>
+  <h2>اعرف تخصصك، <span class="pale">ثم تعلّمه مجانًا.</span></h2>
+  <p class="serif">أجب عن <a href="quiz.html">اختبار المسار المهني</a> المكوّن من ثمانية أسئلة، واتبع <a href="roadmap.html">خريطة التعلّم</a> المجانية لتخصصك، وابحث عن أي مصطلح في <a href="glossary.html">المسرد</a>.</p>
+  <div class="acts"><a class="btn p" href="quiz.html">ابدأ اختبار المسار المهني</a> <a class="btn s" href="roadmap.html">افتح خريطة التعلّم</a> <a class="btn s" href="glossary.html">افتح المسرد</a></div>
+ </div>
+</section>
+</main>
+
+<footer class="site home-foot" id="index">
+ <div class="wrap">
+  <div class="fl">
+   <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg>
+   <p>مجاني لكل طالب في هندسة البترول. تأتي المعلومات من المصادر المذكورة في كل لوحة.</p>
+  </div>
+  <p class="mono">اللوحات الثلاث عشرة</p>
+  <ol class="sheets">
+   <li><a href="what-is.html"><span>01</span>ما هي هندسة البترول</a></li>
+   <li><a href="specialties/index.html"><span>02</span>التخصصات</a></li>
+   <li><a href="tools.html"><span>03</span>الأدوات</a></li>
+   <li><a href="opportunities.html"><span>04</span>الفرص</a></li>
+   <li><a href="leaders.html"><span>05</span>القادة</a></li>
+   <li><a href="countries.html"><span>06</span>الدول</a></li>
+   <li><a href="future.html"><span>07</span>المستقبل</a></li>
+   <li><a href="influence.html"><span>08</span>التأثير</a></li>
+   <li><a href="sustainability.html"><span>09</span>الاستدامة</a></li>
+   <li><a href="ai.html"><span>10</span>الذكاء الاصطناعي</a></li>
+   <li><a href="glossary.html"><span>11</span>المسرد</a></li>
+   <li><a href="roadmap.html"><span>12</span>خريطة التعلّم</a></li>
+   <li><a href="quiz.html"><span>13</span>اختبار المسار المهني</a></li>
+  </ol>
+  <p class="mono">PetroPath · اللوحة 00 · الرئيسية · المراجعة A · 5 ديسمبر 2026</p>
+ </div>
+</footer>
+</body>
+</html>

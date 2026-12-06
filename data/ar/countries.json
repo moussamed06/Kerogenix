@@ -1,0 +1,306 @@
+{
+  "as_of": "2026-12-05",
+  "oil_production_top10": [
+    {
+      "country": "الولايات المتحدة",
+      "mbpd": 20.135,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "السعودية",
+      "mbpd": 10.856,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "روسيا",
+      "mbpd": 10.752,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "كندا",
+      "mbpd": 5.888,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "إيران",
+      "mbpd": 5.062,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "العراق",
+      "mbpd": 4.398,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "الصين",
+      "mbpd": 4.264,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "الإمارات العربية المتحدة",
+      "mbpd": 4.006,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "البرازيل",
+      "mbpd": 3.466,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    },
+    {
+      "country": "الكويت",
+      "mbpd": 2.719,
+      "year": 2024,
+      "source_name": "Energy Institute Statistical Review of World Energy 2025 (نسخة الجدول على موقع KPMG)",
+      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+    }
+  ],
+  "gas_production_top10": [
+    {
+      "country": "الولايات المتحدة",
+      "bcm": 1069.4,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "روسيا",
+      "bcm": 642.0,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "إيران",
+      "bcm": 279.0,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "الصين",
+      "bcm": 258.4,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "كندا",
+      "bcm": 199.0,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "قطر",
+      "bcm": 170.0,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "أستراليا",
+      "bcm": 152.2,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "النرويج",
+      "bcm": 130.9,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "السعودية",
+      "bcm": 123.4,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    },
+    {
+      "country": "الجزائر",
+      "bcm": 98.8,
+      "year": 2024,
+      "source_name": "EIA International Energy Statistics (2024)، كما نُشرت على موقع Worldometers؛ حُوّلت من القدم المكعبة بمعدل 35.3147 قدم مكعبة لكل م3",
+      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+    }
+  ],
+  "oil_reserves_top10": [
+    {
+      "country": "فنزويلا",
+      "billion_bbl": 303.701,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "السعودية",
+      "billion_bbl": 267.2,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "إيران",
+      "billion_bbl": 208.6,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "العراق",
+      "billion_bbl": 140.0,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "الإمارات العربية المتحدة",
+      "billion_bbl": 120.0,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "الكويت",
+      "billion_bbl": 101.5,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "روسيا",
+      "billion_bbl": 80.0,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "ليبيا",
+      "billion_bbl": 48.363,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "الولايات المتحدة",
+      "billion_bbl": 41.909,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    },
+    {
+      "country": "نيجيريا",
+      "billion_bbl": 37.01,
+      "year": 2025,
+      "source_name": "OPEC Annual Statistical Bulletin 2026، الجدول 3.1 (احتياطيات النفط الخام المؤكدة في نهاية 2025)، كما نُشرت على موقع StatRanker",
+      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+    }
+  ],
+  "gas_reserves_top10": [
+    {
+      "country": "روسيا",
+      "tcm": 46.8,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "إيران",
+      "tcm": 34.0,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "قطر",
+      "tcm": 23.8,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "الولايات المتحدة",
+      "tcm": 16.0,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "تركمانستان",
+      "tcm": 13.9,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "السعودية",
+      "tcm": 9.7,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "الإمارات العربية المتحدة",
+      "tcm": 8.2,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "نيجيريا",
+      "tcm": 6.0,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "كندا",
+      "tcm": 5.6,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    },
+    {
+      "country": "فنزويلا",
+      "tcm": 5.5,
+      "year": 2025,
+      "source_name": "Eni World Energy Review 2026 (الاحتياطيات المؤكدة في نهاية 2025)، كما نُشرت على موقع businesstats.com",
+      "source_url": "https://businesstats.com/?p=7608"
+    }
+  ],
+  "world_oil_demand": {
+    "mbpd": 103.0,
+    "year": 2025,
+    "source_name": "Energy Institute Statistical Review 2026 (نص أبرز النقاط: استهلاك النفط «يرفع إجمالي الطلب إلى 103 ملايين برميل يوميا»؛ رقم مقرَّب ولم يُستخرج قيمة دقيقة من الجداول)",
+    "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  "notes": [
+    "أكبر 10 منتجين للنفط (Energy Institute Statistical Review 2025، بيانات 2024، نسخة جدول KPMG) بقيت المصدر الوحيد للإنتاج؛ ولم تُشاهد قيم 2025 من Energy Institute إلا للولايات المتحدة (21,065 ألف برميل يوميا).",
+    "استُبدلت قائمة أكبر 10 منتجين للغاز بمصدر واحد (EIA عبر Worldometers، 2024) محوَّلة إلى مليار م3 (bcm). تختلف قيم Energy Institute لعام 2025 للولايات المتحدة (1,033 bcm) وروسيا (630 bcm) عن القيم المبنية على EIA؛ ولم يمكن استرجاع صفوف الجدول للمراتب 6-10.",
+    "احتياطيات الغاز (نهاية 2025) من Eni World Energy Review 2026 كما نُشرت على businesstats.com؛ ولم يمكن استرجاع جداول الاحتياطيات الخاصة بـ Energy Institute.",
+    "احتياطيات النفط (نهاية 2025) من OPEC ASB 2026 الجدول 3.1 كما نُشرت على StatRanker؛ وهي تحل محل القائمة السابقة غير المؤرخة المأخوذة من EIA/Wikipedia.",
+    "الطلب العالمي على النفط: نص Energy Institute 2026 يذكر 103 ملايين برميل يوميا لعام 2025 (رقم مقرَّب)؛ ولم تُستخرج قيمة دقيقة من جداول IEA أو Energy Institute.",
+    "نسخ PDF الكاملة لمراجعة Energy Institute Statistical Review 2026 كانت مقتطعة؛ ولم يمكن الوصول إلى جداول الإنتاج والاحتياطيات لعام 2025."
+  ],
+  "verified": true
+}

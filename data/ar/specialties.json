@@ -1,0 +1,560 @@
+{
+  "as_of": "2026-12-05",
+  "specialties": [
+    {
+      "id": "geoscience",
+      "name": "علوم الأرض والبتروفيزياء (Petrophysics)",
+      "summary": "يحدد الجيولوجيون والبتروفيزيائيون الأماكن التي قد تحتجز فيها الهيدروكربونات، ومقدار الحيز المسامي الذي تملكه الصخور لاحتوائها. ويفسرون البيانات الزلزالية وسجلات الآبار وعينات اللب لبناء صورة لباطن الأرض. وتحدد خرائطهم ونماذجهم أماكن حفر الآبار.",
+      "what_you_do": [
+        "تفسير البيانات الزلزالية لرسم خرائط الصدوع والآفاق الجيولوجية",
+        "تحليل سجلات الآبار لتقدير المسامية وتشبع الماء وصافي الطبقة المنتجة (Net pay)",
+        "ربط التكوينات بين الآبار وبناء نماذج طباقية",
+        "بناء نماذج جيولوجية ثلاثية الأبعاد يستخدمها مهندسو المكامن",
+        "التخطيط لبرامج أخذ اللب وتسجيل الآبار مع فرق الحفر والمكامن"
+      ],
+      "key_courses": [
+        "البتروفيزياء",
+        "الجيولوجيا البنيوية",
+        "التفسير الزلزالي",
+        "علم الرسوبيات وعلم الطبقات"
+      ],
+      "signature_drawing": "مخطط سجل بئر مركّب (سجلات أشعة غاما والمقاومية والكثافة-النيوترون في مسارات) مع أعمدة تفسير الصخور والموائع",
+      "typical_employers": [
+        "مشغّلو النفط والغاز (فرق الاستكشاف وباطن الأرض)",
+        "شركات خدمات حقول النفط (التسجيل والتفسير)",
+        "شركات برمجيات علوم الأرض والاستشارات",
+        "شركات النفط الوطنية",
+        "الهيئات الجيولوجية الحكومية"
+      ],
+      "software": [
+        {
+          "name": "Petrel",
+          "vendor": "SLB",
+          "use": "تكامل التفسير الزلزالي والمحاكاة ونمذجة جيولوجية ثلاثية الأبعاد",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Techlog",
+          "vendor": "SLB",
+          "use": "إدارة بيانات حفرة البئر وتحليل سجلات البتروفيزياء",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Interactive Petrophysics (IP)",
+          "vendor": "LR (Lloyd's Register)",
+          "use": "تحليل سجلات الآبار والتفسير البتروفيزيائي",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة LR لبرنامج IP لتحليل الآبار",
+          "source_url": "https://www.lr.org/en/ip-well-analysis-software/"
+        },
+        {
+          "name": "OpendTect",
+          "vendor": "dGB Earth Sciences",
+          "use": "منصة مفتوحة للتفسير الزلزالي مع تحليل السمات الزلزالية",
+          "free_for_students": true,
+          "verified": true,
+          "source_name": "صفحة OpendTect لدى dGB Earth Sciences",
+          "source_url": "https://www.dgbes.com/software/opendtect/"
+        },
+        {
+          "name": "PaleoScan",
+          "vendor": "Eliis",
+          "use": "تفسير زلزالي مع نمذجة آلية للآفاق والطبقات",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "موقع شركة Eliis",
+          "source_url": "https://eliis-geo.com/about-us"
+        },
+        {
+          "name": "Kingdom",
+          "vendor": "S&P Global Commodity Insights (أُعلن عن بيعها لشركة SLB في أبريل 2026 ولم تُغلق الصفقة حتى آخر تحقق)",
+          "use": "التفسير الزلزالي والجيولوجي",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "نشرة SLB الإخبارية: الاستحواذ على محفظة برمجيات S&P Global لقطاع التنقيب والإنتاج",
+          "source_url": "https://www.slb.com/newsroom/updates/2026/2026-0423-sp-global-acquisition"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "reservoir",
+      "name": "هندسة المكامن",
+      "summary": "يقدّر مهندسو المكامن كمية النفط والغاز التي يحتويها الحقل، وما يمكن استخلاصه منها. ويبنون نماذج محاكاة حاسوبية ويقارنونها بتاريخ الإنتاج. وتوجّه توقعاتهم القرارات المتعلقة بعدد الآبار وطرق الاستخلاص والاستثمار.",
+      "what_you_do": [
+        "بناء نماذج محاكاة المكامن ومطابقتها مع تاريخ الإنتاج (History matching)",
+        "تقدير الهيدروكربونات الأصلية في المكان والاحتياطيات القابلة للاستخلاص",
+        "تصميم برامج الحقن المائي وحقن الغاز وغيرها من مخططات الاستخلاص",
+        "توقع الإنتاج والتوصية بعدد الآبار ومواقعها",
+        "تحليل اختبارات الضغط العابر وبيانات معدلات الإنتاج"
+      ],
+      "key_courses": [
+        "هندسة المكامن",
+        "محاكاة المكامن",
+        "اختبار الآبار",
+        "الاستخلاص المعزز للنفط (EOR)"
+      ],
+      "signature_drawing": "مخطط مطابقة التاريخ يقارن معدلات الإنتاج المحاكاة والمقاسة وضغط قاع البئر عبر الزمن",
+      "typical_employers": [
+        "مشغّلو النفط والغاز",
+        "شركات استشارات هندسة المكامن",
+        "شركات النفط الوطنية",
+        "موردو برمجيات محاكاة المكامن"
+      ],
+      "software": [
+        {
+          "name": "ECLIPSE",
+          "vendor": "SLB",
+          "use": "محاكاة المكامن للنفط الثقيل (Black-oil) والمكوّنات (Compositional)",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "INTERSECT",
+          "vendor": "SLB",
+          "use": "محاكاة مكامن عالية الدقة للنماذج المعقدة",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "CMG IMEX / GEM / STARS",
+          "vendor": "Computer Modelling Group (CMG)",
+          "use": "محاكيات المكامن للنفط الخام (IMEX) والمكوّنات (GEM) والحرارية (STARS)",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحات التنزيلات والعلامة التجارية لدى CMG",
+          "source_url": "https://www.cmgl.ca/sdm_downloads"
+        },
+        {
+          "name": "tNavigator",
+          "vendor": "Rock Flow Dynamics",
+          "use": "محاكاة المكامن مع مسارات عمل نمذجة متكاملة",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منح التراخيص لدى Rock Flow Dynamics",
+          "source_url": "https://www.rfdyn.com/rfd-tnavlicensedonation"
+        },
+        {
+          "name": "Nexus",
+          "vendor": "Halliburton (Landmark)",
+          "use": "محاكاة المكامن وتوقع الإنتاج",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة برمجيات Halliburton",
+          "source_url": "https://halliburton.com/en/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "drilling",
+      "name": "هندسة الحفر",
+      "summary": "يخطط مهندسو الحفر للآبار التي تصل إلى المكمن ويشرفون عليها. فهم يقررون عمق الحفر، وأنابيب التغليف التي تُنزَّل، وسائل الحفر المستخدم، والاتجاه الذي يُوجَّه إليه البئر. ويقع في صميم عملهم إبقاء البئر تحت السيطرة وعلى المسار المطلوب.",
+      "what_you_do": [
+        "تصميم برامج أنابيب التغليف والتسمنت",
+        "اختيار سوائل الحفر وإدارة وزن الطين بالنسبة لضغط المسام وضغط التكسر",
+        "تخطيط مسارات الآبار، بما فيها الآبار الموجّهة والأفقية",
+        "كتابة برامج الحفر وتفويضات الإنفاق (AFE) ومتابعة الوقت والتكلفة",
+        "الإشراف على عمليات منصة الحفر والتعامل مع حالات التدفق المفاجئ (Kick) وغيرها من أحداث التحكم في البئر"
+      ],
+      "key_courses": [
+        "هندسة الحفر",
+        "التحكم في البئر",
+        "سوائل الحفر",
+        "تصميم الآبار وتصميم أنابيب التغليف"
+      ],
+      "signature_drawing": "تصميم أنابيب التغليف ومخطط البئر يبيّن ضغط المسام وتدرج التكسر ونافذة وزن الطين",
+      "typical_employers": [
+        "مشغّلو النفط والغاز",
+        "مقاولو الحفر",
+        "شركات خدمات الحفر",
+        "شركات استشارات تخطيط الآبار"
+      ],
+      "software": [
+        {
+          "name": "DrillPlan",
+          "vendor": "SLB",
+          "use": "تخطيط الآبار وتخطيط عمليات الحفر",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منتج DrillPlan لدى SLB",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/delfi/delfi-solutions/drillplan"
+        },
+        {
+          "name": "WellPlan",
+          "vendor": "Halliburton (Landmark)",
+          "use": "تحليل مسار البئر وهيدروليكا الحفر والعزم والسحب",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة Halliburton Landmark",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "COMPASS",
+          "vendor": "Halliburton (Landmark)",
+          "use": "تصميم الآبار وتحليل هندسة الحفر",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة Halliburton Landmark",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "WellCat",
+          "vendor": "Halliburton (Landmark)",
+          "use": "تخطيط الآبار وتصميم أنابيب التغليف وأنابيب الإنتاج",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة Halliburton Landmark",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        },
+        {
+          "name": "WellSharp",
+          "body": "International Association of Drilling Contractors (IADC)",
+          "verified": true,
+          "source_url": "https://iadc.org/accreditation/wellsharp"
+        }
+      ]
+    },
+    {
+      "id": "completions",
+      "name": "إكمال الآبار والتحفيز",
+      "summary": "يصمم مهندسو الإكمال المعدات التي تربط حفرة البئر بالمكمن ليتدفق المائع بأمان. ويستخدم مهندسو التحفيز التكسير الهيدروليكي ومعالجات الحمض لتحسين هذا التدفق. وتحدد تصاميمهم إلى حد كبير أداء البئر بعد حفره.",
+      "what_you_do": [
+        "تصميم أنابيب الإنتاج والحشوات (Packers) ومعدات التثقيب والتحكم في الرمال",
+        "تصميم معالجات التكسير الهيدروليكي والتحفيز بالحمض",
+        "نمذجة هندسة الكسر وتوزيع مادة الدعم (Proppant)",
+        "اختيار أنواع الإكمال مثل الحفرة المكشوفة والحفرة المبطنة ومتعدد المراحل",
+        "تقييم نتائج المعالجة باستخدام بيانات الضغط والإنتاج"
+      ],
+      "key_courses": [
+        "هندسة الإكمال",
+        "التكسير الهيدروليكي",
+        "تحفيز الآبار",
+        "التحكم في الرمال"
+      ],
+      "signature_drawing": "مخطط الإكمال (أنابيب الإنتاج والحشوات والتثقيبات) إلى جانب مخطط هندسة الكسر الهيدروليكي",
+      "typical_employers": [
+        "مشغّلو النفط والغاز",
+        "شركات خدمات التحفيز والإكمال",
+        "مصنّعو أدوات الإكمال",
+        "شركات استشارات تصميم التكسير"
+      ],
+      "software": [
+        {
+          "name": "GOHFER",
+          "vendor": "Halliburton (بحسب كتالوج برمجيات جامعي؛ الوضع الحالي غير مؤكد)",
+          "use": "تصميم الكسر الهيدروليكي ومحاكاته",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "سجل في كتالوج برمجيات جامعة تكساس - حوض بيرميان",
+          "source_url": "https://software.utpb.edu/index.php/Home/detail/220"
+        },
+        {
+          "name": "FracPro",
+          "vendor": "غير مؤكد (استحوذت عليها CARBO Ceramics سابقًا؛ أُعيدت هيكلة CARBO منذ ذلك الحين، والمالك الحالي غير مؤكد)",
+          "use": "تصميم الكسر الهيدروليكي ونمذجته",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "سجل صفقة في Mergr (مصدر ثانوي)",
+          "source_url": "https://mergr.com/transaction/carbo-ceramics-acquires-fracpropt-software"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "نمذجة التدفق متعدد الأطوار في الحالة المستقرة للآبار والشبكات",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "DecisionSpace 365",
+          "vendor": "Halliburton (Landmark)",
+          "use": "منصة لباطن الأرض تُستخدم في مسارات تخطيط الآبار والتحفيز",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة Halliburton Landmark",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        },
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "هندسة الإنتاج",
+      "summary": "يُبقي مهندسو الإنتاج الآبار والمرافق السطحية تنتج بأفضل معدل ممكن. ويشخّصون مشكلات مثل الترسبات والرمال وتراكم السوائل، ويختارون الرفع الاصطناعي (Artificial lift) حين يتباطأ التدفق الطبيعي. ويحوّل عملهم إمكانات المكمن إلى براميل يومية.",
+      "what_you_do": [
+        "إجراء التحليل العقدي (Nodal analysis) لتحديد أحجام أنابيب الإنتاج والخانقات والرفع الاصطناعي",
+        "اختيار ومراقبة طرق الرفع الاصطناعي مثل رفع الغاز والمضخات الغاطسة الكهربائية (ESP) والمضخات ذات القضبان",
+        "تشخيص مشكلات الآبار مثل الترسبات والشمع وإنتاج الرمال",
+        "تحسين المعدلات وبرامج اختبار الآبار",
+        "تخطيط تدخلات الآبار وأعمال الصيانة (Workovers)"
+      ],
+      "key_courses": [
+        "هندسة الإنتاج",
+        "الرفع الاصطناعي",
+        "التدفق متعدد الأطوار",
+        "التحليل العقدي"
+      ],
+      "signature_drawing": "مخطط التحليل العقدي يبيّن منحنيي أداء التدفق الداخل (IPR) والتدفق الخارج في أنابيب الإنتاج (VLP) وتقاطعهما عند نقطة التشغيل",
+      "typical_employers": [
+        "مشغّلو النفط والغاز",
+        "شركات خدمات الرفع الاصطناعي",
+        "شركات استشارات تحسين الإنتاج",
+        "شركات خدمات حقول النفط"
+      ],
+      "software": [
+        {
+          "name": "PROSPER",
+          "vendor": "Petroleum Experts",
+          "use": "نمذجة الآبار ومنظومات الإنتاج، بما فيها التحليل العقدي",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "سجل Companies House لشركة Petroleum Experts Limited (الشركة فقط؛ لم يُفحص المنتج)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "GAP",
+          "vendor": "Petroleum Experts",
+          "use": "نمذجة شبكات الإنتاج والمرافق",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "سجل Companies House لشركة Petroleum Experts Limited (الشركة فقط؛ لم يُفحص المنتج)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "MBAL",
+          "vendor": "Petroleum Experts",
+          "use": "موازنة المادة وتحليل أداء المكمن",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "سجل Companies House لشركة Petroleum Experts Limited (الشركة فقط؛ لم يُفحص المنتج)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "OLGA",
+          "vendor": "SLB",
+          "use": "محاكاة ديناميكية للتدفق متعدد الأطوار في خطوط الأنابيب والآبار",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منتج OLGA لدى SLB Software",
+          "source_url": "https://software.slb.com/products/olga/olga-pipeline-management/core-system"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "نمذجة منظومة الإنتاج وتحسينها في الحالة المستقرة",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "محفظة برمجيات SLB (صفحة المورّد)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "midstream",
+      "name": "القطاع الأوسط والمعالجة والتكرير",
+      "summary": "ينقل مهندسو القطاع الأوسط (Midstream) والمعالجة الهيدروكربونات من رأس البئر إلى السوق، ويحوّلون النفط الخام والغاز الخام إلى منتجات قابلة للاستخدام. ويصممون خطوط الأنابيب والفواصل ومحطات الغاز والمصافي ويشغّلونها. وتتركز اهتماماتهم على معدل التدفق واستهلاك الطاقة وسلامة المنشآت.",
+      "what_you_do": [
+        "تصميم ومحاكاة عمليات الفصل والضغط والمعالجة",
+        "تحديد أحجام خطوط الأنابيب ونمذجة التدفق متعدد الأطوار وتدفق الغاز",
+        "تحسين تشغيل محطة الغاز أو المصفاة من حيث المردود واستهلاك الطاقة",
+        "تشغيل محاكاة العمليات للتحقق من التصميم والتغييرات التشغيلية",
+        "مراقبة سلامة خطوط الأنابيب والتآكل"
+      ],
+      "key_courses": [
+        "الديناميكا الحرارية للعمليات",
+        "عمليات الفصل",
+        "تصميم خطوط الأنابيب",
+        "عمليات التكرير"
+      ],
+      "signature_drawing": "مخطط انسيابية العمليات (PFD) ومخطط P&ID؛ ويُعرض تصميم التقطير غالبًا على مخطط ماكيب-ثيل",
+      "typical_employers": [
+        "شركات خطوط الأنابيب في القطاع الأوسط",
+        "مشغّلو محطات معالجة الغاز",
+        "المصافي وشركات البتروكيماويات",
+        "شركات الهندسة والمشتريات والإنشاءات (EPC)"
+      ],
+      "software": [
+        {
+          "name": "Aspen HYSYS",
+          "vendor": "Emerson (AspenTech؛ أتمت Emerson الاستحواذ على بقية أسهم AspenTech في مارس 2025)",
+          "use": "محاكاة العمليات في الحالتين المستقرة والديناميكية للنفط والغاز والتكرير",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "بيان Emerson الصحفي عن إتمام الاستحواذ على AspenTech (2025-03-12)",
+          "source_url": "https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech"
+        },
+        {
+          "name": "Aspen Plus",
+          "vendor": "Emerson (AspenTech؛ أتمت Emerson الاستحواذ على بقية أسهم AspenTech في مارس 2025)",
+          "use": "محاكاة العمليات الكيميائية ونمذجة الخصائص الديناميكية الحرارية",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة البرنامج الأكاديمي لدى AspenTech",
+          "source_url": "https://www.aspentech.com/en/academic-program"
+        },
+        {
+          "name": "UniSim Design",
+          "vendor": "Honeywell",
+          "use": "محاكاة العمليات في الحالة المستقرة للمحطات والمصافي",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة النسخة التجريبية المجانية من UniSim Design لدى Honeywell",
+          "source_url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite/unisim-design-free-trial"
+        },
+        {
+          "name": "Petro-SIM",
+          "vendor": "Yokogawa (KBC)",
+          "use": "محاكاة عمليات المصافي والبتروكيماويات",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "نشرة Yokogawa عن Petro-SIM (2019؛ لم يُعاد تأكيد حداثتها)",
+          "source_url": "https://yokogawa.com/ro/news/briefs/2019/petro-sim"
+        },
+        {
+          "name": "Synergi Pipeline",
+          "vendor": "DNV",
+          "use": "إدارة سلامة خطوط الأنابيب وتحليل المخاطر",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منتج Synergi لدى DNV",
+          "source_url": "https://www.dnv.com/software/products/synergi-products.html"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "hse",
+      "name": "الصحة والسلامة والبيئة (HSE)",
+      "summary": "يحدد مهندسو الصحة والسلامة والبيئة (HSE) المخاطر في عمليات النفط والغاز ويعملون على تقليل الخطر على الأفراد والأصول والبيئة. ويستخدمون نماذج المخاطر لتقدير احتمال وقوع حادث وشدته. وتشكّل تحليلاتهم طريقة تصميم كل منشأة وتشغيلها.",
+      "what_you_do": [
+        "قيادة دراسات تحديد المخاطر مثل HAZOP",
+        "إعداد تقييمات المخاطر الكمية (QRA)",
+        "نمذجة عواقب الحرائق والانفجارات وتسرب الغاز",
+        "إعداد ملفات السلامة وطلبات التصاريح البيئية",
+        "التحقيق في الحوادث ومتابعة الإجراءات التصحيحية"
+      ],
+      "key_courses": [
+        "سلامة العمليات",
+        "تقييم المخاطر وتقييم المخاطر الكمي (QRA)",
+        "الهندسة البيئية",
+        "الصحة والسلامة المهنية"
+      ],
+      "signature_drawing": "مخطط ربطة العنق (Bow-tie) يربط الخطر والحدث الأعلى بحواجز وقائية من جانب وحواجز تخفيفية من الجانب الآخر",
+      "typical_employers": [
+        "مشغّلو النفط والغاز",
+        "الجهات التنظيمية ووكالات السلامة الحكومية",
+        "شركات استشارات الصحة والسلامة والبيئة والمخاطر",
+        "شركات استشارات الهندسة والمخاطر"
+      ],
+      "software": [
+        {
+          "name": "Phast",
+          "vendor": "DNV",
+          "use": "تحليل عواقب التسربات والحرائق والانفجارات",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منتج Phast لدى DNV",
+          "source_url": "https://www.dnv.com/services/phast/"
+        },
+        {
+          "name": "Safeti",
+          "vendor": "DNV",
+          "use": "تحليل المخاطر الكمي (QRA) للمنشآت ذات المخاطر الجسيمة",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة منتج Safeti لدى DNV",
+          "source_url": "https://www.dnv.com/services/safeti/"
+        },
+        {
+          "name": "FLACS",
+          "vendor": "Gexcon",
+          "use": "نمذجة ديناميكا الموائع الحسابية للانفجار والحريق وتشتت الغاز",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة محللات FLACS-CFD لدى Gexcon",
+          "source_url": "https://www.gexcon.com/software/flacs-cfd/solvers/"
+        },
+        {
+          "name": "BowTieXP",
+          "vendor": "Wolters Kluwer (Enablon؛ طوّرتها CGE Risk)",
+          "use": "تحليل مخاطر ربطة العنق وإدارة الحواجز",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "صفحة BowTieXP لدى Wolters Kluwer Enablon",
+          "source_url": "https://www.wolterskluwer.com/en/solutions/enablon/bowtie/bowtiexp"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "NEBOSH International General Certificate in Occupational Health and Safety",
+          "body": "NEBOSH",
+          "verified": true,
+          "source_url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/"
+        }
+      ]
+    }
+  ]
+}
