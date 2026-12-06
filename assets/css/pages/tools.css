@@ -62,3 +62,5 @@
 .cmd.sm code{font-size:12px;padding:6px 8px}
 .inote{margin:6px 0 0!important;font-size:13px!important}
 html[dir=rtl] .cmd code{direction:ltr;text-align:left}
+/* phone card layout: install block spans the full card width instead of falling into the label column */
+@media(max-width:600px){.stack td>.cmd{grid-column:1/-1;width:100%;min-width:0}}

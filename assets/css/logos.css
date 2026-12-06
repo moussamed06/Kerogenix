@@ -26,5 +26,5 @@
 .logo-field .lg .ic b{font:500 13px var(--mono);letter-spacing:.04em;color:#111}
 .logo-field .lg[data-k=tool] .ic b{color:var(--blue)}
 /* tools with no logo file: each monogram gets its own colour (golden-angle hues) */
-.logo-field .lg .ic.mk{background:hsl(var(--h,220) 62% 38%);border-color:transparent}
-.logo-field .lg[data-k=tool] .ic.mk b{color:#fff;font-weight:600}
+.logo-field .lg .ic.tint{background:hsl(var(--h,220) 62% 38%);border-color:transparent}
+.logo-field .lg[data-k=tool] .ic.tint b{color:#fff;font-weight:600}

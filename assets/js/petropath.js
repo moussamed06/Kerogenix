@@ -85,6 +85,16 @@ PP.nav=function(){
  });
 };
 
+
+/* Sources board: a slow horizontal ticker of the organisations this site cites, at the top of every footer */
+PP.board=function(){
+ var f=document.querySelector('footer.site');if(!f||document.querySelector('.src-board'))return;
+ var S=[['SPE','Society of Petroleum Engineers','https://www.spe.org'],['OnePetro','SPE technical library','https://onepetro.org'],['IEA','International Energy Agency','https://www.iea.org'],['World Bank','Energy data','https://www.worldbank.org'],['AAPG','Petroleum geologists','https://www.aapg.org'],['SEG','Exploration geophysicists','https://seg.org'],['IADC','Drilling contractors','https://www.iadc.org'],['IOGP','Oil and gas producers','https://www.iogp.org'],['IWCF','Well control','https://www.iwcf.org'],['NEBOSH','Safety training','https://www.nebosh.org.uk'],['DNV','Risk and assurance','https://www.dnv.com'],['World Oil','Industry news','https://worldoil.com'],['KPMG','Industry reports','https://kpmg.com'],['US BLS','Jobs and pay data','https://www.bls.gov'],['Wikimedia Commons','Logo files','https://commons.wikimedia.org'],['GitHub','Open-source tools','https://github.com']];
+ var SA=["جمعية مهندسي البترول", "مكتبة SPE التقنية", "وكالة الطاقة الدولية", "بيانات الطاقة", "الجيولوجيون البتروليون", "الجيوفيزيائيون", "مقاولو الحفر", "منتجو النفط والغاز", "التحكم في الآبار", "تدريب السلامة", "المخاطر والضمان", "أخبار القطاع", "تقارير القطاع", "بيانات الوظائف والأجور", "ملفات الشعارات", "أدوات مفتوحة المصدر"];
+ function items(hidden){return S.map(function(x,i){return '<a class="sb-i" href="'+x[2]+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+' style="--h:'+Math.round((i*137.508+215)%360)+'"><i aria-hidden="true">'+x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()+'</i><b>'+x[0]+'</b><span>'+(AR?SA[i]:x[1])+'</span></a>'}).join('')}
+ f.insertAdjacentHTML('beforebegin','<section class="src-board" aria-label="'+(AR?'مصادرنا':'Sources we use')+'"><p class="mono sb-k">'+(AR?'مصادرنا':'Sources we use')+'</p><div class="sb-win"><div class="sb-track">'+items(false)+items(true)+'</div></div></section>');
+};
+
 /* Creator credit, added to the footer of every page */
 PP.credit=function(){
  var f=document.querySelector('footer.site');if(!f||f.querySelector('.credit'))return;
@@ -127,7 +137,7 @@ PP.lang=function(){
  var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(a,sw);else nav.appendChild(a);
 };
 
-function init(){PP.theme();PP.lang();PP.nav();PP.stackLabels();PP.credit()}
+function init(){PP.theme();PP.lang();PP.nav();PP.stackLabels();PP.board();PP.credit()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
@@ -146,10 +156,10 @@ PP.logos=function(el,items,logoMap,opts){
     if(it.kind==='tool'){
       var w=String(it.name).replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/),mono=(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();
       var hue=Math.round((tk++*137.508+215)%360);
-      inner='<span class="ic'+(src?'':' mk')+'" style="--h:'+hue+'" data-m="'+PP.esc(mono)+'">'+(src?'<img src="'+PP.esc(src)+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="1">':'<b>'+PP.esc(mono)+'</b>')+'</span><span>'+PP.esc(it.name)+'</span>';
+      inner='<span class="ic'+(src?'':' tint')+'" style="--h:'+hue+'" data-m="'+PP.esc(mono)+'">'+(src?'<img src="'+PP.esc(src)+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="1">':'<b>'+PP.esc(mono)+'</b>')+'</span><span>'+PP.esc(it.name)+'</span>';
     } else inner=src?'<img src="'+PP.esc(src)+'" alt="'+PP.esc(it.name)+' logo" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="'+PP.esc(it.name)+'"><span class="lg-n">'+PP.esc(it.name)+'</span>':mark;
     var lab=it.label?' <small>'+PP.esc(it.label)+'</small>':'';
     return (href?'<a class="lg" href="'+PP.esc(href)+'" target="_blank" rel="noopener"':'<span class="lg"')+' data-k="'+PP.esc(it.kind||'')+'" style="--d:-'+d+'s">'+inner+lab+(href?'</a>':'</span>');
   }).join('');
-  el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList.contains('ic')){ic.classList.add('mk');var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';sp.setAttribute('aria-hidden','true');img.replaceWith(sp);});});
+  el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList.contains('ic')){ic.classList.add('tint');var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';sp.setAttribute('aria-hidden','true');img.replaceWith(sp);});});
 };
