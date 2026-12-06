@@ -212,7 +212,9 @@ footer.site .credit-s{font-size:13px;color:var(--sec)}
 .sb-track{display:flex;width:max-content;padding:4px 0}
 .sb-i{flex:none;margin-right:14px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);text-decoration:none;border-radius:3px}
 .sb-i:hover,.sb-i:focus-visible{border-color:var(--ink)}
-.sb-i i{flex:none;width:44px;height:34px;border-radius:3px;background:hsl(var(--h) 62% 38%);color:#fff;font:600 13px/34px var(--mono);font-style:normal;text-align:center;letter-spacing:.04em}
+.sb-i i{flex:none;width:76px;height:40px;border-radius:3px;background:#fff;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-style:normal}
+.sb-i i img{max-width:66px;max-height:32px;width:auto;height:auto;object-fit:contain;display:block}
+.sb-i i.tint{background:hsl(var(--h) 62% 38%);border-color:transparent;color:#fff;font:600 13px var(--mono);letter-spacing:.04em}
 .sb-i b{font:600 15px Inter,system-ui,sans-serif;white-space:nowrap}
 .sb-i span{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--sec);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
