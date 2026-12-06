@@ -1,332 +1,332 @@
 {
- "as_of": "2026-12-05",
- "what_is": {
-  "definition": "تطبّق هندسة البترول المبادئ الهندسية لاكتشاف النفط والغاز الطبيعي وتقييمهما وتطويرهما وإنتاجهما من المكامن الجوفية. وتستند إلى الجيولوجيا وميكانيكا الموائع والديناميكا الحرارية ومحاكاة المكامن وحفر الآبار وإكمالها وعمليات الإنتاج.",
-  "history_milestones": [
-   {
-    "year": 1859,
-    "event": "بئر دريك في بنسلفانيا: أول بئر نفط تجارية تُحفر في الولايات المتحدة، وبها بدأت صناعة البترول الحديثة"
-   },
-   {
-    "year": 1901,
-    "event": "اندفاع نفط سبندلتوب في تكساس: اكتشاف كبير أسهم في إطلاق طفرة النفط في تكساس"
-   },
-   {
-    "year": 1947,
-    "event": "بئر شيب شول لشركة Kerr-McGee: أول بئر بحرية تُحفر بعيدًا عن مرمى البصر من اليابسة، في خليج المكسيك"
-   },
-   {
-    "year": 1959,
-    "event": "اكتشاف حقل غرونينغن للغاز في هولندا، وهو من أكبر حقول الغاز في أوروبا"
-   },
-   {
-    "year": 1969,
-    "event": "اكتشاف حقل إيكوفيسك في بحر الشمال النرويجي، مما فتح إقليم النفط والغاز الحديث في بحر الشمال"
-   },
-   {
-    "year": 1973,
-    "event": "الحظر النفطي وصدمة الأسعار: نقطة تحول في أمن الطاقة وفي الاستكشاف خارج أوبك (OPEC)"
-   }
-  ],
-  "facts": [
-   {
-    "claim": "ظلّت انبعاثات الميثان العالمية المرتبطة بالطاقة فوق 120 مليون طن (Mt) سنويًا (متتبع الميثان العالمي 2025 الصادر عن وكالة الطاقة الدولية IEA؛ ويصف التقرير الانبعاثات بأنها لم تبلغ ذروة حاسمة بعد)",
-    "value": "أكثر من 120 Mt سنويًا (حدّ أدنى وليس إجماليًا دقيقًا)",
-    "source_name": "IEA Global Methane Tracker 2025, Key findings",
-    "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
-    "verified": true
-   },
-   {
-    "claim": "بلغ حرق الغاز العالمي 151 مليار متر مكعب (bcm) في عام 2024، بزيادة 3 bcm عن عام 2023 (متتبع البنك الدولي لحرق الغاز العالمي، يوليو 2025)",
-    "value": "151 bcm في عام 2024",
-    "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
-    "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
-    "verified": true
-   },
-   {
-    "claim": "بلغ حرق الغاز العالمي 167 bcm في عام 2025، وهو الأعلى منذ عام 2019 ويرتفع للعام الثالث على التوالي (تقرير البنك الدولي لمتتبع حرق الغاز العالمي 2026)",
-    "value": "167 bcm في عام 2025",
-    "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
-    "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
-    "verified": true
-   },
-   {
-    "claim": "متوسط الأجر السنوي لمهندسي البترول في الولايات المتحدة",
-    "value": "144,910 دولارًا (مايو 2025)",
-    "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
-    "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
-    "verified": true
-   }
-  ]
- },
- "opportunities": {
-  "career_paths": [
-   {
-    "role": "مهندس بترول (مكامن أو حفر أو إنتاج)",
-    "description": "يصمّم الآبار ويخطط للاستخلاص ويحسّن الإنتاج من حقول النفط والغاز. تتوقع هيئة إحصاءات العمل الأمريكية (BLS) نموًا في التوظيف بنحو 2% للفترة 2025-35 ونحو 1,000 فرصة عمل سنويًا في المتوسط خلال العقد.",
-    "verified": true
-   },
-   {
-    "role": "مهندس مكامن",
-    "description": "ينمذج حركة الموائع عبر الصخور ويتنبأ بالإنتاج ويقدّم المشورة في تطوير الحقول. يعمل غالبًا مع علماء الأرض وبرامج محاكاة المكامن.",
-    "verified": true
-   },
-   {
-    "role": "مهندس حفر",
-    "description": "يخطط لعمليات الحفر ويشرف عليها، ويشمل ذلك تصميم البئر والسلامة وضبط التكلفة. يعتمد بشكل متزايد على البيانات اللحظية والأتمتة.",
-    "verified": true
-   },
-   {
-    "role": "مهندس باطن الأرض واحتجاز الكربون وتخزينه (CCS)",
-    "description": "يعمل على توصيف مواقع التخزين والحقن والمراقبة في مشاريع احتجاز الكربون وتخزينه (CCS)، مستخدمًا كثيرًا من مهارات باطن الأرض نفسها المستخدمة في أعمال النفط والغاز.",
-    "verified": true
-   }
-  ],
-  "salary_examples": [
-   {
-    "place": "الولايات المتحدة (متوسط أجر مهندسي البترول وفق BLS)",
-    "value": "144,910 دولارًا متوسط الأجر السنوي",
-    "year": 2025,
-    "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
-    "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
-    "verified": true
-   }
-  ],
-  "student_programs": [
-   {
-    "name": "فروع الطلاب وعضوية SPE",
-    "what": "تنظّم فروع جمعية مهندسي البترول (SPE) الطلابية فعاليات تقنية وأنشطة للتواصل المهني والتوظيف في الجامعات. وتتوفر عضوية للطلاب.",
-    "url": "https://www.spe.org/students/",
-    "verified": true
-   },
-   {
-    "name": "SPE PetroBowl",
-    "what": "مسابقة SPE الأكاديمية للأسئلة لفرق طلاب هندسة البترول، مع بطولات إقليمية ودولية.",
-    "url": "https://spe.org/students/petrobowl/",
-    "verified": true
-   },
-   {
-    "name": "AAPG Imperial Barrel Award",
-    "what": "مسابقة الجمعية الأمريكية لجيولوجيي البترول (AAPG) لعلوم الأرض للطلاب، تدرس فيها الفرق بيانات حوض رسوبي وتعرض مشروعًا استكشافيًا. تؤدي التصفيات الإقليمية إلى نهائي دولي؛ وفاز بجائزة 2026 معهد باندونغ للتكنولوجيا (Institut Teknologi Bandung) في إندونيسيا.",
-    "url": "https://iba.aapg.org",
-    "verified": true
-   },
-   {
-    "name": "منح SPE الدراسية",
-    "what": "تقدّم SPE منحًا دراسية لطلاب هندسة البترول. لم يُتحقق من شروط الأهلية والمبالغ في هذه المراجعة.",
-    "url": "https://www.spe.org/students/",
-    "verified": true
-   }
-  ],
-  "skills_in_demand": [
-   "محاكاة المكامن والنمذجة العددية",
-   "لغة Python وتحليل البيانات",
-   "أساسيات تعلّم الآلة لبيانات الإنتاج والصيانة",
-   "أساسيات تصميم الآبار والحفر",
-   "عمليات الإنتاج وسلامة الآبار (Well integrity)",
-   "تفسير بيانات باطن الأرض (المسح الزلزالي وسجلات الآبار)",
-   "الاقتصاد وتحليل مخاطر المشاريع",
-   "إدارة السلامة والبيئة"
-  ],
-  "adjacent_fields": [
-   "احتجاز الكربون وتخزينه (CCS)",
-   "الطاقة الحرارية الأرضية",
-   "تخزين الهيدروجين",
-   "الليثيوم من المحاليل الملحية",
-   "علم البيانات"
-  ]
- },
- "future": {
-  "scenarios": [
-   {
-    "name": "IEA World Energy Outlook 2025: سيناريو السياسات المعلنة (STEPS)",
-    "oil_demand_outlook": "يستقر الطلب على النفط بنهاية العقد ويبلغ ذروته نحو عام 2030 في ظل السياسات المعلنة حاليًا؛ وتقول الوكالة إن البيانات لا تزال تشير إلى ذروة للطلب في هذا العقد. لم يُستخرج رقم بوحدة مليون برميل يوميًا (mb/d) لعام 2030.",
-    "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/stated-policies-scenario",
-    "verified": true
-   },
-   {
-    "name": "IEA World Energy Outlook 2025: سيناريو السياسات الحالية (CPS)",
-    "oil_demand_outlook": "يستمر الطلب على النفط والغاز الطبيعي في النمو حتى منتصف القرن. لا تحدد الوكالة سنة ذروة للنفط ضمن هذا السيناريو. لم يُستخرج رقم بوحدة mb/d من صفحة الوكالة.",
-    "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
-    "verified": true
-   },
-   {
-    "name": "IEA World Energy Outlook 2025: سيناريو الصفر الصافي للانبعاثات بحلول 2050 (NZE)",
-    "oil_demand_outlook": "لم يُتحقق منه في هذه المراجعة. لم يُستخرج أي رقم للطلب على النفط ضمن سيناريو NZE.",
-    "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
-    "verified": true
-   }
-  ],
-  "trends": [
-   {
-    "trend": "يتباطأ نمو الطلب على النفط: يتوقع تقرير Oil 2025 الصادر عن IEA أن يصل الطلب إلى مستوى مستقر عند نحو 105.5 mb/d بنهاية العقد، بعد نمو يقارب 700 ألف برميل يوميًا (kb/d) في عامي 2025 و2026",
-    "why_it_matters_for_students": "تعتمد قرارات تطوير الحقول بشكل متزايد على المدة التي يبقى فيها الحقل مجديًا اقتصاديًا، لذلك تزداد أهمية مهارات الاقتصاد وتحليل الهبوط في الإنتاج والإنتاج منخفض التكلفة.",
-    "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
-    "verified": true
-   },
-   {
-    "trend": "يُتوقع أن ترتفع الطاقة الإنتاجية للنفط بمقدار 5.1 mb/d بحلول 2030 لتبلغ 114.7 mb/d (IEA Oil 2025)",
-    "why_it_matters_for_students": "نمو العرض مع تباطؤ الطلب يعني أن الأسواق قد تكون أكثر تقلبًا، لذا ينبغي للطلاب فهم تحليل جانب العرض ومخاطر الأسعار.",
-    "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
-    "verified": true
-   },
-   {
-    "trend": "لم تبلغ انبعاثات الميثان المرتبطة بالطاقة ذروة حاسمة بعد، وتُظهر بيانات الأقمار الاصطناعية أن أحداث الانبعاث الفائق في منشآت النفط والغاز سجّلت رقمًا قياسيًا في عام 2024",
-    "why_it_matters_for_students": "قياس الميثان والكشف عن التسربات وخفضها تخصصات هندسية متنامية في العمليات وفي إعداد التقارير التنظيمية.",
-    "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
-    "verified": true
-   }
-  ],
-  "workforce": [
-   {
-    "claim": "شيخوخة القوى العاملة و«تغيير الطواقم الكبير»: يقترب كثير من المهنيين ذوي الخبرة في البترول من التقاعد، وقد نشرت SPE حول هذه القضية. لم يُتحقق من أي أرقام للتقاعد أو لأعداد العاملين في هذه المراجعة.",
-    "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
-    "verified": true
-   },
-   {
-    "claim": "اتجاهات الالتحاق بتخصصات البترول وعلوم الأرض: تشير حملة طلابية لـ AAPG إلى انخفاض في الالتحاق بعلوم الأرض. أُخذ الرقم من خبر ثانوي وليس من مصدر أولي لدى AAPG أو جامعة.",
-    "source_url": "https://www.aapg.org/about/programs/",
-    "verified": true
-   }
-  ]
- },
- "influence": {
-  "points": [
-   {
-    "topic": "energy security",
-    "claim": "تؤطّر وكالة الطاقة الدولية توقعات 2025 حول أمن الطاقة: «في عالم متقلب، يحتل أمن الطاقة الصدارة»",
-    "value": "",
-    "source_name": "IEA World Energy Outlook 2025, Executive summary",
-    "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary",
-    "verified": true
-   },
-   {
-    "topic": "development",
-    "claim": "يقول البنك الدولي إن الحرق القياسي للغاز يقوّض أمن الطاقة والوصول إليها وأهداف خفض الانبعاثات",
-    "value": "151 bcm من الغاز المحروق في عام 2024",
-    "source_name": "World Bank press release (July 18, 2025)",
-    "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
-    "verified": true
-   },
-   {
-    "topic": "economy",
-    "claim": "يُتوقع أن يتباطأ نمو الطلب على النفط إلى «مجرد قطرات» بعد عام 2026، مما يؤثر في الاستثمار وأسواق العمل في النفط والغاز",
-    "value": "نمو سنوي يقارب 700 kb/d في عامي 2025 و2026",
-    "source_name": "IEA Oil 2025, Executive summary",
-    "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
-    "verified": true
-   },
-   {
-    "topic": "geopolitics",
-    "claim": "تقول وكالة الطاقة الدولية إن تصاعد التوترات الجيوسياسية يغيّر محركات العرض والطلب على النفط",
-    "value": "",
-    "source_name": "IEA news: Amid rising geopolitical strains, oil markets face new uncertainties",
-    "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
-    "verified": true
-   }
-  ]
- },
- "sustainability": {
-  "points": [
-   {
-    "topic": "الميثان",
-    "claim": "أسهمت الآبار والمناجم المهجورة بنحو 8 Mt من انبعاثات الميثان في عام 2024، وتقول وكالة الطاقة الدولية إن الانبعاثات لا تزال مرتفعة جدًا",
-    "value": "نحو 8 Mt (2024)",
-    "source_name": "IEA Global Methane Tracker 2025, Key findings",
-    "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
-    "verified": true
-   },
-   {
-    "topic": "حرق الغاز",
-    "claim": "ارتفع حرق الغاز العالمي إلى 151 bcm في عام 2024 ثم إلى 167 bcm في عام 2025، رغم توفر تقنيات الاحتجاز",
-    "value": "151 bcm (2024)؛ 167 bcm (2025)",
-    "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
-    "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
-    "verified": true
-   },
-   {
-    "topic": "احتجاز الكربون وتخزينه (CCS)",
-    "claim": "حقن مشروع Northern Lights لاحتجاز الكربون وتخزينه في النرويج أولى كميات ثاني أكسيد الكربون (CO2) في أغسطس 2025، وسعة مرحلته الأولى 1.5 مليون طن من CO2 سنويًا",
-    "value": "1.5 Mtpa",
-    "source_name": "Equinor news, First CO2 volumes stored at Northern Lights (25 August 2025)",
-    "source_url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights",
-    "verified": true
-   }
-  ],
-  "initiatives": [
-   {
-    "name": "Global Methane Pledge",
-    "what": "تعهد عالمي بخفض انبعاثات الميثان طوعيًا على المستوى الدولي. ويُتابَع في قاعدة بيانات السياسات التابعة لوكالة الطاقة الدولية.",
-    "url": "https://www.iea.org/policies/14258-global-methane-pledge",
-    "verified": true
-   },
-   {
-    "name": "World Bank Global Gas Flaring Reduction (GGFR) partnership, now the Global Flaring and Methane Reduction (GFMR) Partnership",
-    "what": "تتابع الشراكة حرق الغاز سنويًا وتدعم الدول والمشغّلين في خفض الحرق والميثان. وتُنشر متتبعات الحرق لعامي 2025 و2026 على موقعها.",
-    "url": "https://www.worldbank.org/en/topic/gas-flaring-reduction",
-    "verified": true
-   },
-   {
-    "name": "Northern Lights CCS",
-    "what": "مشروع نرويجي بحري لنقل وتخزين CO2، يُشغَّل مع Equinor وشركاء. يخزّن CO2 في مكمن ببحر الشمال، بسعة أولية 1.5 Mtpa.",
-    "url": "https://www.equinor.com/energy/northern-lights",
-    "verified": true
-   },
-   {
-    "name": "Sleipner CO2 storage",
-    "what": "مشروع بحري في النرويج يخزّن CO2 في تكوين مالح تحت قاع البحر منذ عام 1996، وهو مرجع طويل الأمد في مجال CCS.",
-    "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/",
-    "verified": true
-   }
-  ]
- },
- "ai": {
-  "uses": [
-   {
-    "area": "تفسير البيانات الزلزالية",
-    "example": "زادت أداة تفسير البيانات الزلزالية بالذكاء الاصطناعي لدى Equinor قدرة التفسير عشرة أضعاف، وفي عام 2025 جرى بها تفسير 2 مليون كيلومتر مربع (Equinor، 2026)",
-    "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
-    "verified": true
-   },
-   {
-    "area": "الصيانة التنبؤية",
-    "example": "تراقب Equinor أكثر من 700 آلة دوّارة في منشآتها بالذكاء الاصطناعي للتنبؤ بالأعطال؛ وتفيد الشركة بقيمة تبلغ نحو 120 مليون دولار أمريكي منذ عام 2020",
-    "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
-    "verified": true
-   },
-   {
-    "area": "أتمتة الحفر",
-    "example": "نشرت ADNOC وSLB مركز عمليات لحظية مدعومًا بالذكاء الاصطناعي في أكثر من 120 منصة حفر باستخدام SLB DrillOps (أغسطس 2026). وتفيد ADNOC بانخفاض الجهد الهندسي بنسبة 30-40%؛ وهذه ادعاءات من الشركات ولم يُتحقق منها بشكل مستقل.",
-    "source_url": "https://adnoc.ae/en/news-and-media/press-releases/2026/adnoc-and-slb-deploy-ai-platform-across-over-120-drilling-rigs-to-strengthen-upstream-performance",
-    "verified": true
-   },
-   {
-    "area": "مساعدات الذكاء الاصطناعي التوليدي",
-    "example": "أطلقت SLB منصة Lumi، وهي منصة بيانات وذكاء اصطناعي تتضمن الذكاء الاصطناعي التوليدي، لإدخال أدوات الذكاء الاصطناعي في سير عمل الطاقة (2024). وتفيد Aramco بتدريب أكثر من 6,000 مطوّر للذكاء الاصطناعي مع جامعات شريكة.",
-    "source_url": "https://www.slb.com/newsroom/press-release/2024/slb-launches-ai-powered-lumi-platform",
-    "verified": true
-   },
-   {
-    "area": "تحسين الإنتاج",
-    "example": "أعلنت ADNOC وSLB عن نظام ذكاء اصطناعي لتحسين إنتاج النفط في جميع الحقول (2025). لم يُتحقق من تفاصيل الأداء في هذه المراجعة.",
-    "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
-    "verified": true
-   }
-  ],
-  "skills_for_students": [
-   "لغة Python",
-   "التعامل مع البيانات باستخدام SQL وpandas",
-   "أساسيات تعلّم الآلة (الانحدار والتصنيف والسلاسل الزمنية)",
-   "الإحصاء وقياس عدم اليقين",
-   "محاكاة المكامن والنمذجة",
-   "العمل مع بيانات تشغيلية حقيقية وفحوصات جودة البيانات"
-  ],
-  "risks_and_limits": [
-   "نتائج الذكاء الاصطناعي لدى الشركات غالبًا ادعاءات في بيانات صحفية؛ تحقق منها بأدلة محكّمة أو مستقلة قبل الاعتماد عليها",
-   "قد تفشل النماذج المدرّبة على بيانات محدودة أو متحيزة خارج نطاق تدريبها",
-   "قد يصعب شرح النماذج «الصندوق الأسود» للجهات التنظيمية وفرق الميدان، لذا تحتاج النتائج إلى حكم هندسي",
-   "يجلب الذكاء الاصطناعي التشغيلي مخاطر الأمن السيبراني وحوكمة البيانات، خاصة مع المنصات والمنشآت المتصلة",
-   "قد تقلل الأتمتة من مهام المبتدئين، لذا ينبغي للطلاب مواصلة بناء أساسيات الفيزياء والهندسة"
-  ]
- }
+  "as_of": "2026-12-05",
+  "what_is": {
+    "definition": "تطبّق هندسة البترول المبادئ الهندسية لاكتشاف النفط والغاز الطبيعي وتقييمهما وتطويرهما وإنتاجهما من المكامن الجوفية. وتستند إلى الجيولوجيا وميكانيكا الموائع والديناميكا الحرارية ومحاكاة المكامن وحفر الآبار وإكمالها وعمليات الإنتاج.",
+    "history_milestones": [
+      {
+        "year": 1859,
+        "event": "بئر دريك في بنسلفانيا: أول بئر نفط تجارية تُحفر في الولايات المتحدة، وبها بدأت صناعة البترول الحديثة"
+      },
+      {
+        "year": 1901,
+        "event": "اندفاع نفط سبندلتوب في تكساس: اكتشاف كبير أسهم في إطلاق طفرة النفط في تكساس"
+      },
+      {
+        "year": 1947,
+        "event": "بئر شيب شول لشركة Kerr-McGee: أول بئر بحرية تُحفر بعيدًا عن مرمى البصر من اليابسة، في خليج المكسيك"
+      },
+      {
+        "year": 1959,
+        "event": "اكتشاف حقل غرونينغن للغاز في هولندا، وهو من أكبر حقول الغاز في أوروبا"
+      },
+      {
+        "year": 1969,
+        "event": "اكتشاف حقل إيكوفيسك في بحر الشمال النرويجي، مما فتح إقليم النفط والغاز الحديث في بحر الشمال"
+      },
+      {
+        "year": 1973,
+        "event": "الحظر النفطي وصدمة الأسعار: نقطة تحول في أمن الطاقة وفي الاستكشاف خارج أوبك (OPEC)"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "ظلّت انبعاثات الميثان العالمية المرتبطة بالطاقة فوق 120 مليون طن (Mt) سنويًا (متتبع الميثان العالمي 2025 الصادر عن وكالة الطاقة الدولية IEA؛ ويصف التقرير الانبعاثات بأنها لم تبلغ ذروة حاسمة بعد)",
+        "value": "أكثر من 120 Mt سنويًا (حدّ أدنى وليس إجماليًا دقيقًا)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "claim": "بلغ حرق الغاز العالمي 151 مليار متر مكعب (bcm) في عام 2024، بزيادة 3 bcm عن عام 2023 (متتبع البنك الدولي لحرق الغاز العالمي، يوليو 2025)",
+        "value": "151 bcm في عام 2024",
+        "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "claim": "بلغ حرق الغاز العالمي 167 bcm في عام 2025، وهو الأعلى منذ عام 2019 ويرتفع للعام الثالث على التوالي (تقرير البنك الدولي لمتتبع حرق الغاز العالمي 2026)",
+        "value": "167 bcm في عام 2025",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "claim": "متوسط الأجر السنوي لمهندسي البترول في الولايات المتحدة",
+        "value": "144,910 دولارًا (مايو 2025)",
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ]
+  },
+  "opportunities": {
+    "career_paths": [
+      {
+        "role": "مهندس بترول (مكامن أو حفر أو إنتاج)",
+        "description": "يصمّم الآبار ويخطط للاستخلاص ويحسّن الإنتاج من حقول النفط والغاز. تتوقع هيئة إحصاءات العمل الأمريكية (BLS) نموًا في التوظيف بنحو 2% للفترة ⁦2025-35⁩ ونحو 1,000 فرصة عمل سنويًا في المتوسط خلال العقد.",
+        "verified": true
+      },
+      {
+        "role": "مهندس مكامن",
+        "description": "ينمذج حركة الموائع عبر الصخور ويتنبأ بالإنتاج ويقدّم المشورة في تطوير الحقول. يعمل غالبًا مع علماء الأرض وبرامج محاكاة المكامن.",
+        "verified": true
+      },
+      {
+        "role": "مهندس حفر",
+        "description": "يخطط لعمليات الحفر ويشرف عليها، ويشمل ذلك تصميم البئر والسلامة وضبط التكلفة. يعتمد بشكل متزايد على البيانات اللحظية والأتمتة.",
+        "verified": true
+      },
+      {
+        "role": "مهندس باطن الأرض واحتجاز الكربون وتخزينه (CCS)",
+        "description": "يعمل على توصيف مواقع التخزين والحقن والمراقبة في مشاريع احتجاز الكربون وتخزينه (CCS)، مستخدمًا كثيرًا من مهارات باطن الأرض نفسها المستخدمة في أعمال النفط والغاز.",
+        "verified": true
+      }
+    ],
+    "salary_examples": [
+      {
+        "place": "الولايات المتحدة (متوسط أجر مهندسي البترول وفق BLS)",
+        "value": "144,910 دولارًا متوسط الأجر السنوي",
+        "year": 2025,
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ],
+    "student_programs": [
+      {
+        "name": "فروع الطلاب وعضوية SPE",
+        "what": "تنظّم فروع جمعية مهندسي البترول (SPE) الطلابية فعاليات تقنية وأنشطة للتواصل المهني والتوظيف في الجامعات. وتتوفر عضوية للطلاب.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      },
+      {
+        "name": "SPE PetroBowl",
+        "what": "مسابقة SPE الأكاديمية للأسئلة لفرق طلاب هندسة البترول، مع بطولات إقليمية ودولية.",
+        "url": "https://spe.org/students/petrobowl/",
+        "verified": true
+      },
+      {
+        "name": "AAPG Imperial Barrel Award",
+        "what": "مسابقة الجمعية الأمريكية لجيولوجيي البترول (AAPG) لعلوم الأرض للطلاب، تدرس فيها الفرق بيانات حوض رسوبي وتعرض مشروعًا استكشافيًا. تؤدي التصفيات الإقليمية إلى نهائي دولي؛ وفاز بجائزة 2026 معهد باندونغ للتكنولوجيا (Institut Teknologi Bandung) في إندونيسيا.",
+        "url": "https://iba.aapg.org",
+        "verified": true
+      },
+      {
+        "name": "منح SPE الدراسية",
+        "what": "تقدّم SPE منحًا دراسية لطلاب هندسة البترول. لم يُتحقق من شروط الأهلية والمبالغ في هذه المراجعة.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      }
+    ],
+    "skills_in_demand": [
+      "محاكاة المكامن والنمذجة العددية",
+      "لغة Python وتحليل البيانات",
+      "أساسيات تعلّم الآلة لبيانات الإنتاج والصيانة",
+      "أساسيات تصميم الآبار والحفر",
+      "عمليات الإنتاج وسلامة الآبار (Well integrity)",
+      "تفسير بيانات باطن الأرض (المسح الزلزالي وسجلات الآبار)",
+      "الاقتصاد وتحليل مخاطر المشاريع",
+      "إدارة السلامة والبيئة"
+    ],
+    "adjacent_fields": [
+      "احتجاز الكربون وتخزينه (CCS)",
+      "الطاقة الحرارية الأرضية",
+      "تخزين الهيدروجين",
+      "الليثيوم من المحاليل الملحية",
+      "علم البيانات"
+    ]
+  },
+  "future": {
+    "scenarios": [
+      {
+        "name": "IEA World Energy Outlook 2025: سيناريو السياسات المعلنة (STEPS)",
+        "oil_demand_outlook": "يستقر الطلب على النفط بنهاية العقد ويبلغ ذروته نحو عام 2030 في ظل السياسات المعلنة حاليًا؛ وتقول الوكالة إن البيانات لا تزال تشير إلى ذروة للطلب في هذا العقد. لم يُستخرج رقم بوحدة مليون برميل يوميًا (mb/d) لعام 2030.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/stated-policies-scenario",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: سيناريو السياسات الحالية (CPS)",
+        "oil_demand_outlook": "يستمر الطلب على النفط والغاز الطبيعي في النمو حتى منتصف القرن. لا تحدد الوكالة سنة ذروة للنفط ضمن هذا السيناريو. لم يُستخرج رقم بوحدة mb/d من صفحة الوكالة.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: سيناريو الصفر الصافي للانبعاثات بحلول 2050 (NZE)",
+        "oil_demand_outlook": "لم يُتحقق منه في هذه المراجعة. لم يُستخرج أي رقم للطلب على النفط ضمن سيناريو NZE.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      }
+    ],
+    "trends": [
+      {
+        "trend": "يتباطأ نمو الطلب على النفط: يتوقع تقرير Oil 2025 الصادر عن IEA أن يصل الطلب إلى مستوى مستقر عند نحو 105.5 mb/d بنهاية العقد، بعد نمو يقارب 700 ألف برميل يوميًا (kb/d) في عامي 2025 و2026",
+        "why_it_matters_for_students": "تعتمد قرارات تطوير الحقول بشكل متزايد على المدة التي يبقى فيها الحقل مجديًا اقتصاديًا، لذلك تزداد أهمية مهارات الاقتصاد وتحليل الهبوط في الإنتاج والإنتاج منخفض التكلفة.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "يُتوقع أن ترتفع الطاقة الإنتاجية للنفط بمقدار 5.1 mb/d بحلول 2030 لتبلغ 114.7 mb/d (IEA Oil 2025)",
+        "why_it_matters_for_students": "نمو العرض مع تباطؤ الطلب يعني أن الأسواق قد تكون أكثر تقلبًا، لذا ينبغي للطلاب فهم تحليل جانب العرض ومخاطر الأسعار.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "لم تبلغ انبعاثات الميثان المرتبطة بالطاقة ذروة حاسمة بعد، وتُظهر بيانات الأقمار الاصطناعية أن أحداث الانبعاث الفائق في منشآت النفط والغاز سجّلت رقمًا قياسيًا في عام 2024",
+        "why_it_matters_for_students": "قياس الميثان والكشف عن التسربات وخفضها تخصصات هندسية متنامية في العمليات وفي إعداد التقارير التنظيمية.",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      }
+    ],
+    "workforce": [
+      {
+        "claim": "شيخوخة القوى العاملة و«تغيير الطواقم الكبير»: يقترب كثير من المهنيين ذوي الخبرة في البترول من التقاعد، وقد نشرت SPE حول هذه القضية. لم يُتحقق من أي أرقام للتقاعد أو لأعداد العاملين في هذه المراجعة.",
+        "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
+        "verified": true
+      },
+      {
+        "claim": "اتجاهات الالتحاق بتخصصات البترول وعلوم الأرض: تشير حملة طلابية لـ AAPG إلى انخفاض في الالتحاق بعلوم الأرض. أُخذ الرقم من خبر ثانوي وليس من مصدر أولي لدى AAPG أو جامعة.",
+        "source_url": "https://www.aapg.org/about/programs/",
+        "verified": true
+      }
+    ]
+  },
+  "influence": {
+    "points": [
+      {
+        "topic": "energy security",
+        "claim": "تؤطّر وكالة الطاقة الدولية توقعات 2025 حول أمن الطاقة: «في عالم متقلب، يحتل أمن الطاقة الصدارة»",
+        "value": "",
+        "source_name": "IEA World Energy Outlook 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "development",
+        "claim": "يقول البنك الدولي إن الحرق القياسي للغاز يقوّض أمن الطاقة والوصول إليها وأهداف خفض الانبعاثات",
+        "value": "151 bcm من الغاز المحروق في عام 2024",
+        "source_name": "World Bank press release (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "topic": "economy",
+        "claim": "يُتوقع أن يتباطأ نمو الطلب على النفط إلى «مجرد قطرات» بعد عام 2026، مما يؤثر في الاستثمار وأسواق العمل في النفط والغاز",
+        "value": "نمو سنوي يقارب 700 kb/d في عامي 2025 و2026",
+        "source_name": "IEA Oil 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "geopolitics",
+        "claim": "تقول وكالة الطاقة الدولية إن تصاعد التوترات الجيوسياسية يغيّر محركات العرض والطلب على النفط",
+        "value": "",
+        "source_name": "IEA news: Amid rising geopolitical strains, oil markets face new uncertainties",
+        "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
+        "verified": true
+      }
+    ]
+  },
+  "sustainability": {
+    "points": [
+      {
+        "topic": "الميثان",
+        "claim": "أسهمت الآبار والمناجم المهجورة بنحو 8 Mt من انبعاثات الميثان في عام 2024، وتقول وكالة الطاقة الدولية إن الانبعاثات لا تزال مرتفعة جدًا",
+        "value": "نحو 8 Mt (2024)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "topic": "حرق الغاز",
+        "claim": "ارتفع حرق الغاز العالمي إلى 151 bcm في عام 2024 ثم إلى 167 bcm في عام 2025، رغم توفر تقنيات الاحتجاز",
+        "value": "151 bcm (2024)؛ 167 bcm (2025)",
+        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "topic": "احتجاز الكربون وتخزينه (CCS)",
+        "claim": "حقن مشروع Northern Lights لاحتجاز الكربون وتخزينه في النرويج أولى كميات ثاني أكسيد الكربون (CO2) في أغسطس 2025، وسعة مرحلته الأولى 1.5 مليون طن من CO2 سنويًا",
+        "value": "1.5 Mtpa",
+        "source_name": "Equinor news, First CO2 volumes stored at Northern Lights (25 August 2025)",
+        "source_url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights",
+        "verified": true
+      }
+    ],
+    "initiatives": [
+      {
+        "name": "Global Methane Pledge",
+        "what": "تعهد عالمي بخفض انبعاثات الميثان طوعيًا على المستوى الدولي. ويُتابَع في قاعدة بيانات السياسات التابعة لوكالة الطاقة الدولية.",
+        "url": "https://www.iea.org/policies/14258-global-methane-pledge",
+        "verified": true
+      },
+      {
+        "name": "World Bank Global Gas Flaring Reduction (GGFR) partnership, now the Global Flaring and Methane Reduction (GFMR) Partnership",
+        "what": "تتابع الشراكة حرق الغاز سنويًا وتدعم الدول والمشغّلين في خفض الحرق والميثان. وتُنشر متتبعات الحرق لعامي 2025 و2026 على موقعها.",
+        "url": "https://www.worldbank.org/en/topic/gas-flaring-reduction",
+        "verified": true
+      },
+      {
+        "name": "Northern Lights CCS",
+        "what": "مشروع نرويجي بحري لنقل وتخزين CO2، يُشغَّل مع Equinor وشركاء. يخزّن CO2 في مكمن ببحر الشمال، بسعة أولية 1.5 Mtpa.",
+        "url": "https://www.equinor.com/energy/northern-lights",
+        "verified": true
+      },
+      {
+        "name": "Sleipner CO2 storage",
+        "what": "مشروع بحري في النرويج يخزّن CO2 في تكوين مالح تحت قاع البحر منذ عام 1996، وهو مرجع طويل الأمد في مجال CCS.",
+        "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/",
+        "verified": true
+      }
+    ]
+  },
+  "ai": {
+    "uses": [
+      {
+        "area": "تفسير البيانات الزلزالية",
+        "example": "زادت أداة تفسير البيانات الزلزالية بالذكاء الاصطناعي لدى Equinor قدرة التفسير عشرة أضعاف، وفي عام 2025 جرى بها تفسير 2 مليون كيلومتر مربع (Equinor، 2026)",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "الصيانة التنبؤية",
+        "example": "تراقب Equinor أكثر من 700 آلة دوّارة في منشآتها بالذكاء الاصطناعي للتنبؤ بالأعطال؛ وتفيد الشركة بقيمة تبلغ نحو 120 مليون دولار أمريكي منذ عام 2020",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "أتمتة الحفر",
+        "example": "نشرت ADNOC وSLB مركز عمليات لحظية مدعومًا بالذكاء الاصطناعي في أكثر من 120 منصة حفر باستخدام SLB DrillOps (أغسطس 2026). وتفيد ADNOC بانخفاض الجهد الهندسي بنسبة ⁦30-40⁩%؛ وهذه ادعاءات من الشركات ولم يُتحقق منها بشكل مستقل.",
+        "source_url": "https://adnoc.ae/en/news-and-media/press-releases/2026/adnoc-and-slb-deploy-ai-platform-across-over-120-drilling-rigs-to-strengthen-upstream-performance",
+        "verified": true
+      },
+      {
+        "area": "مساعدات الذكاء الاصطناعي التوليدي",
+        "example": "أطلقت SLB منصة Lumi، وهي منصة بيانات وذكاء اصطناعي تتضمن الذكاء الاصطناعي التوليدي، لإدخال أدوات الذكاء الاصطناعي في سير عمل الطاقة (2024). وتفيد Aramco بتدريب أكثر من 6,000 مطوّر للذكاء الاصطناعي مع جامعات شريكة.",
+        "source_url": "https://www.slb.com/newsroom/press-release/2024/slb-launches-ai-powered-lumi-platform",
+        "verified": true
+      },
+      {
+        "area": "تحسين الإنتاج",
+        "example": "أعلنت ADNOC وSLB عن نظام ذكاء اصطناعي لتحسين إنتاج النفط في جميع الحقول (2025). لم يُتحقق من تفاصيل الأداء في هذه المراجعة.",
+        "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
+        "verified": true
+      }
+    ],
+    "skills_for_students": [
+      "لغة Python",
+      "التعامل مع البيانات باستخدام SQL وpandas",
+      "أساسيات تعلّم الآلة (الانحدار والتصنيف والسلاسل الزمنية)",
+      "الإحصاء وقياس عدم اليقين",
+      "محاكاة المكامن والنمذجة",
+      "العمل مع بيانات تشغيلية حقيقية وفحوصات جودة البيانات"
+    ],
+    "risks_and_limits": [
+      "نتائج الذكاء الاصطناعي لدى الشركات غالبًا ادعاءات في بيانات صحفية؛ تحقق منها بأدلة محكّمة أو مستقلة قبل الاعتماد عليها",
+      "قد تفشل النماذج المدرّبة على بيانات محدودة أو متحيزة خارج نطاق تدريبها",
+      "قد يصعب شرح النماذج «الصندوق الأسود» للجهات التنظيمية وفرق الميدان، لذا تحتاج النتائج إلى حكم هندسي",
+      "يجلب الذكاء الاصطناعي التشغيلي مخاطر الأمن السيبراني وحوكمة البيانات، خاصة مع المنصات والمنشآت المتصلة",
+      "قد تقلل الأتمتة من مهام المبتدئين، لذا ينبغي للطلاب مواصلة بناء أساسيات الفيزياء والهندسة"
+    ]
+  }
 }

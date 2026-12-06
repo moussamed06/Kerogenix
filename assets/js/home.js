@@ -69,6 +69,8 @@ for(d=0;d<=D;d+=8){
 s+='<g clip-path="url(#cb)"><path d="'+gp+'" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="'+rp+'" fill="none" stroke="var(--blue)" stroke-width="1.2"/></g>';
 s+='<text x="'+(g0+gw-3)+'" y="'+(y(3185)+3)+'" text-anchor="end" font-size="9" '+mono+' fill="var(--orange-t)">'+L.pay.toUpperCase()+'</text>';
 var wellEl=document.getElementById('well');
+/* Arabic labels: right-to-left text, anchored on the same side as the English ones */
+if(AR)s=s.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/g,function(m,a,b){if(!/[\u0600-\u06FF]/.test(b.replace(/<[^>]+>/g,'')))return m;var an=(a.match(/text-anchor="(\w+)"/)||[0,'start'])[1],nw=an==='start'?'end':an==='end'?'start':an;a=/text-anchor=/.test(a)?a.replace(/text-anchor="\w+"/,'text-anchor="'+nw+'"'):a+' text-anchor="'+nw+'"';return '<text'+a+' direction="rtl">'+b+'</text>'});
 wellEl.innerHTML='<svg viewBox="0 0 520 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+s+'</svg>';
 var cbr=document.getElementById('cbr'),bit=document.getElementById('bit'),payEl=document.getElementById('pay');
 var casEls=CAS.map(function(c,i){return document.getElementById('cas'+i)}),cmp=document.getElementById('cmp');
