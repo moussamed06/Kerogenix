@@ -1,0 +1,336 @@
+{
+ "as_of": "2026-12-06",
+ "questions": [
+  {
+   "q": "Where would you most like to spend your working days?",
+   "options": [
+    {
+     "t": "On a rig or at a wellsite, in boots and a hard hat",
+     "w": {
+      "drilling": 2,
+      "completions": 1,
+      "hse": 1
+     }
+    },
+    {
+     "t": "In an office with big screens, building models",
+     "w": {
+      "reservoir": 2,
+      "geoscience": 1
+     }
+    },
+    {
+     "t": "In a plant or control room, watching a process run",
+     "w": {
+      "midstream": 2,
+      "production": 1
+     }
+    },
+    {
+     "t": "Split between site visits and the desk, depending on the day",
+     "w": {
+      "production": 2,
+      "hse": 1,
+      "completions": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Which school or university subject do you enjoy most?",
+   "options": [
+    {
+     "t": "Geology and earth science",
+     "w": {
+      "geoscience": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "Maths and physics",
+     "w": {
+      "reservoir": 2,
+      "completions": 1
+     }
+    },
+    {
+     "t": "Chemistry",
+     "w": {
+      "midstream": 2,
+      "completions": 1
+     }
+    },
+    {
+     "t": "Mechanics and engineering drawing",
+     "w": {
+      "drilling": 2,
+      "completions": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Which kind of problem sounds most fun?",
+   "options": [
+    {
+     "t": "Working out what is underground from incomplete clues",
+     "w": {
+      "geoscience": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "Finding out why something stopped working today and fixing it",
+     "w": {
+      "production": 2,
+      "drilling": 1
+     }
+    },
+    {
+     "t": "Finding what could go wrong and making the job safer",
+     "w": {
+      "hse": 2,
+      "midstream": 1
+     }
+    },
+    {
+     "t": "Designing something complex that has to work the first time",
+     "w": {
+      "completions": 2,
+      "drilling": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "How do you like to work with other people?",
+   "options": [
+    {
+     "t": "Alone or in a small team, deep in the data for hours",
+     "w": {
+      "geoscience": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "Leading a crew and making fast decisions",
+     "w": {
+      "drilling": 2,
+      "hse": 1
+     }
+    },
+    {
+     "t": "Talking to many teams and getting them to agree",
+     "w": {
+      "hse": 2,
+      "completions": 1
+     }
+    },
+    {
+     "t": "Steady monitoring and tuning, checking results every day",
+     "w": {
+      "production": 2,
+      "midstream": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Pick a university project you would enjoy.",
+   "options": [
+    {
+     "t": "Interpret rock samples, well logs and seismic images",
+     "w": {
+      "geoscience": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "Code a simulation that predicts 20 years of flow",
+     "w": {
+      "reservoir": 2,
+      "production": 1
+     }
+    },
+    {
+     "t": "Test fluids, chemicals and treatments in a lab",
+     "w": {
+      "completions": 2,
+      "midstream": 1
+     }
+    },
+    {
+     "t": "Investigate an accident report and find what failed",
+     "w": {
+      "hse": 2,
+      "drilling": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "What are you most curious about?",
+   "options": [
+    {
+     "t": "Heavy machinery, pumps and steel under pressure",
+     "w": {
+      "drilling": 2,
+      "production": 1
+     }
+    },
+    {
+     "t": "Chemistry and how plants turn raw fluids into products",
+     "w": {
+      "midstream": 2,
+      "completions": 1
+     }
+    },
+    {
+     "t": "Data, dashboards and spotting patterns in sensors",
+     "w": {
+      "production": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "People, safety and the environment",
+     "w": {
+      "hse": 2,
+      "midstream": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "What pace of work suits you?",
+   "options": [
+    {
+     "t": "Intense and high stakes, with decisions made on the spot",
+     "w": {
+      "drilling": 2,
+      "completions": 1
+     }
+    },
+    {
+     "t": "Long projects where the payoff comes years later",
+     "w": {
+      "reservoir": 2,
+      "geoscience": 1
+     }
+    },
+    {
+     "t": "A steady routine with results you can measure each week",
+     "w": {
+      "production": 2,
+      "midstream": 1
+     }
+    },
+    {
+     "t": "Careful and methodical, with every check done before going ahead",
+     "w": {
+      "hse": 2,
+      "midstream": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Which sentence sounds most like you?",
+   "options": [
+    {
+     "t": "I want to find the oil and gas in the first place",
+     "w": {
+      "geoscience": 2,
+      "reservoir": 1
+     }
+    },
+    {
+     "t": "I want to turn what comes out of the ground into fuels and products",
+     "w": {
+      "midstream": 2,
+      "hse": 1
+     }
+    },
+    {
+     "t": "I want to design the well and the equipment that gets it flowing",
+     "w": {
+      "completions": 2,
+      "drilling": 1
+     }
+    },
+    {
+     "t": "I want to keep every well running at its best, day after day",
+     "w": {
+      "production": 2,
+      "completions": 1
+     }
+    }
+   ]
+  }
+ ],
+ "results": {
+  "geoscience": {
+   "why": "Geoscience and petrophysics fit you because you like reading clues in rock. Day to day you interpret seismic images and well logs to decide where the oil and gas may be and how much pore space the rock has.",
+   "day": "Interpreting a seismic survey in the morning, then comparing well logs from two wells to see whether a sandstone layer continues between them.",
+   "first_steps": [
+    "Take an introductory geology or sedimentology course, and learn to read a well log.",
+    "Practise on free seismic and well-log datasets, such as the Volve field data from Equinor.",
+    "Join a student geoscience society and look for a field trip or geology summer internship."
+   ]
+  },
+  "reservoir": {
+   "why": "Reservoir engineering fits you because you enjoy maths, models and long-term thinking. Day to day you build simulation models of the reservoir and use them to forecast how much oil and gas can be recovered and how.",
+   "day": "Updating a reservoir simulation model with new production data, then presenting forecast scenarios to the asset team.",
+   "first_steps": [
+    "Strengthen fluid flow in porous media, material balance and decline-curve analysis.",
+    "Learn basic Python and try a small simulation, such as a tank model or a decline-curve fit.",
+    "Study how reserves are estimated and join an SPE student chapter to hear reservoir engineers talk."
+   ]
+  },
+  "drilling": {
+   "why": "Drilling engineering fits you because you like machines, planning and fast decisions. Day to day you design the well path, casing and mud programme, then support the rig crew while it is drilled.",
+   "day": "Reviewing the overnight drilling report, adjusting the mud weight with the rig team, and planning the next casing run.",
+   "first_steps": [
+    "Learn the main rig parts, the casing programme and how mud weight controls pressure.",
+    "Work through free well-control and drilling-fundamentals material, then try a well-planning exercise.",
+    "Look for a rig or field internship and join a student chapter visit to a drilling site."
+   ]
+  },
+  "completions": {
+   "why": "Completions and stimulation fit you because you like designing equipment and treatments that must work first time. Day to day you design the tubing, perforations and fracture treatments that connect the well to the reservoir.",
+   "day": "Designing a fracture treatment, checking the proppant and fluid plan, and then reviewing results from last week's job.",
+   "first_steps": [
+    "Review rock mechanics, fluid chemistry and how hydraulic fracturing works.",
+    "Study a completion diagram: tubing, packer, perforations and sand control.",
+    "Look for lab-based research or a service-company internship in stimulation."
+   ]
+  },
+  "production": {
+   "why": "Production engineering fits you because you like diagnosing live problems and tuning systems with data. Day to day you monitor wells, choose artificial lift and fix issues such as scale, wax or falling rates.",
+   "day": "Checking well rates and pressures on a dashboard, spotting a pump that is underperforming, and agreeing a fix with the field team.",
+   "first_steps": [
+    "Learn nodal analysis and the main artificial lift methods: gas lift, ESPs and rod pumps.",
+    "Practise with spreadsheets or Python on well test and production data.",
+    "Visit a producing field if you can, and ask production engineers what a normal day looks like."
+   ]
+  },
+  "midstream": {
+   "why": "Midstream, processing and refining fit you because you like chemistry and process design. Day to day you size pipelines and separators and tune plants so they make products efficiently.",
+   "day": "Checking a plant simulation against operating data, then adjusting compressor settings to cut energy use.",
+   "first_steps": [
+    "Revise thermodynamics, mass and energy balances and fluid mechanics.",
+    "Try a free process-simulation tool to model a simple separator or pipeline.",
+    "Look for a plant, refinery or gas-processing internship, or a pipeline-design project."
+   ]
+  },
+  "hse": {
+   "why": "HSE fits you because you care about people and like finding what could go wrong before it does. Day to day you lead hazard studies, assess risk and help teams work safely and protect the environment.",
+   "day": "Leading a hazard review with the operations team, then writing up actions to reduce the risk and checking that earlier ones are closed.",
+   "first_steps": [
+    "Learn basic risk assessment, including HAZOP (hazard and operability study) and how incidents are investigated.",
+    "Read public incident investigation reports and write down what failed and how to prevent it.",
+    "Take a free safety course or student-chapter workshop, and ask HSE engineers about their careers."
+   ]
+  }
+ }
+}

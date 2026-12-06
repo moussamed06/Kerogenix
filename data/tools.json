@@ -612,7 +612,13 @@
       "industry_standard": false,
       "url": "https://opm-project.org/",
       "verified": true,
-      "note": "OPM site fetched; release 2026.10 announced 2026-12-01. Page links to GPL but does not name version."
+      "note": "OPM site fetched; release 2026.10 announced 2026-12-01. Page links to GPL but does not name version.",
+      "install": {
+        "cmd": "pip install opm",
+        "docs": "https://pypi.org/project/opm/",
+        "note": "Python bindings only. Wheels exist for Linux and Apple Silicon Macs; on Windows use WSL2.",
+        "alt": ""
+      }
     },
     {
       "id": "resinsight",
@@ -629,7 +635,13 @@
       "industry_standard": false,
       "url": "https://opm-project.org/",
       "verified": true,
-      "note": "Described on the OPM site; exact GPL version and ownership of the repo not checked."
+      "note": "Described on the OPM site; exact GPL version and ownership of the repo not checked.",
+      "install": {
+        "cmd": "pip install rips",
+        "docs": "https://api.resinsight.org/en/main/Installation.html",
+        "note": "This installs rips, the Python API for ResInsight; install ResInsight itself from its site.",
+        "alt": ""
+      }
     },
     {
       "id": "opendtect",
@@ -714,7 +726,13 @@
       "industry_standard": false,
       "url": "https://www.devitoproject.org/",
       "verified": true,
-      "note": "PyPI: 4.8.23, 2026-08-07, MIT. Project site URL from general knowledge."
+      "note": "PyPI: 4.8.23, 2026-08-07, MIT. Project site URL from general knowledge.",
+      "install": {
+        "cmd": "pip install devito",
+        "docs": "https://www.devitoproject.org/download.html",
+        "note": "Needs a C compiler; the docs also offer Docker images.",
+        "alt": ""
+      }
     },
     {
       "id": "gempy",
@@ -731,7 +749,13 @@
       "industry_standard": false,
       "url": "https://www.gempy.org/",
       "verified": true,
-      "note": "PyPI: 2026.0.3, 2026-06-18, EUPL-1.2. Site URL from general knowledge."
+      "note": "PyPI: 2026.0.3, 2026-06-18, EUPL-1.2. Site URL from general knowledge.",
+      "install": {
+        "cmd": "pip install gempy",
+        "docs": "https://docs.gempy.org/installation.html",
+        "note": "",
+        "alt": ""
+      }
     },
     {
       "id": "pygimli",
@@ -748,7 +772,13 @@
       "industry_standard": false,
       "url": "https://www.pygimli.org/",
       "verified": true,
-      "note": "PyPI: 1.6.1, 2026-09-18, Apache-2.0. Site URL from general knowledge."
+      "note": "PyPI: 1.6.1, 2026-09-18, Apache-2.0. Site URL from general knowledge.",
+      "install": {
+        "cmd": "pip install pygimli",
+        "alt": "conda install -c gimli -c conda-forge pygimli",
+        "docs": "https://www.pygimli.org/user-guide/getting-started/installation/",
+        "note": "Use pip or conda, not both in one environment."
+      }
     },
     {
       "id": "lasio",
@@ -766,7 +796,13 @@
       "industry_standard": false,
       "url": "https://github.com/kinverarity1/lasio",
       "verified": true,
-      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched.",
+      "install": {
+        "cmd": "pip install lasio",
+        "docs": "https://pypi.org/project/lasio/",
+        "note": "Python 3.9 or newer.",
+        "alt": ""
+      }
     },
     {
       "id": "segyio",
@@ -783,7 +819,13 @@
       "industry_standard": false,
       "url": "https://github.com/equinor/segyio",
       "verified": true,
-      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched.",
+      "install": {
+        "cmd": "pip install segyio",
+        "docs": "https://github.com/equinor/segyio",
+        "note": "Python 3.10 or newer.",
+        "alt": ""
+      }
     },
     {
       "id": "geostatspy",
@@ -801,7 +843,13 @@
       "industry_standard": false,
       "url": "https://github.com/GeostatsGuy/GeostatsPy",
       "verified": true,
-      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched."
+      "note": "Unverified: GitHub returned 403 to automated checks in this session; page not fetched.",
+      "install": {
+        "cmd": "pip install geostatspy",
+        "docs": "https://pypi.org/project/geostatspy/",
+        "note": "",
+        "alt": ""
+      }
     },
     {
       "id": "jutuldarcy",
@@ -908,7 +956,13 @@
       "industry_standard": true,
       "url": "https://jupyter.org/",
       "verified": true,
-      "note": "PyPI: 4.6.7, 2026-12-03, BSD."
+      "note": "PyPI: 4.6.7, 2026-12-03, BSD.",
+      "install": {
+        "cmd": "pip install jupyterlab",
+        "alt": "conda install -c conda-forge jupyterlab",
+        "docs": "https://jupyter.org/install",
+        "note": ""
+      }
     },
     {
       "id": "pandas",
@@ -926,7 +980,13 @@
       "industry_standard": true,
       "url": "https://pandas.pydata.org/",
       "verified": true,
-      "note": "PyPI: 3.1.2, 2026-11-30."
+      "note": "PyPI: 3.1.2, 2026-11-30.",
+      "install": {
+        "cmd": "pip install pandas",
+        "alt": "conda install -c conda-forge pandas",
+        "docs": "https://pandas.pydata.org/docs/getting_started/install.html",
+        "note": ""
+      }
     },
     {
       "id": "scikit-learn",
@@ -943,7 +1003,13 @@
       "industry_standard": true,
       "url": "https://scikit-learn.org/",
       "verified": true,
-      "note": "PyPI: 1.9.1, 2026-09-10."
+      "note": "PyPI: 1.9.1, 2026-09-10.",
+      "install": {
+        "cmd": "pip install -U scikit-learn",
+        "alt": "conda install -c conda-forge scikit-learn",
+        "docs": "https://scikit-learn.org/stable/install.html",
+        "note": "The docs recommend a virtual environment."
+      }
     },
     {
       "id": "stimplan",

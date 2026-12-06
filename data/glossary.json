@@ -1,0 +1,2258 @@
+{
+ "as_of": "2026-12-06",
+ "terms": [
+  {
+   "term": "Abandonment",
+   "abbr": "P&A",
+   "def": "Permanently closing a well at the end of its life by placing cement plugs so that fluids cannot flow to surface or between formations. Also called plugging and abandonment.",
+   "specialty": "drilling",
+   "see": [
+    "Cement plug"
+   ]
+  },
+  {
+   "term": "Accumulator",
+   "abbr": "",
+   "def": "A vessel of pressurised hydraulic fluid on a drilling rig that supplies the power to close the blowout preventers quickly, even if rig power fails.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout preventer"
+   ]
+  },
+  {
+   "term": "Acidizing",
+   "abbr": "",
+   "def": "Pumping acid into a well to dissolve rock or damage near the wellbore and so improve flow. Hydrochloric acid is common in carbonates, and hydrofluoric acid blends are used in sandstones.",
+   "specialty": "completions",
+   "see": [
+    "Matrix stimulation",
+    "Skin"
+   ]
+  },
+  {
+   "term": "Annulus",
+   "abbr": "",
+   "def": "The ring-shaped space between two concentric pipes, or between a pipe and the borehole wall, such as between tubing and casing.",
+   "specialty": "general",
+   "see": [
+    "Casing",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "API gravity",
+   "abbr": "",
+   "def": "A scale from the American Petroleum Institute that expresses how heavy or light a crude oil is compared with water. Water is 10 degrees API, and the higher the number, the lighter the oil.",
+   "specialty": "general",
+   "see": [
+    "Specific gravity"
+   ]
+  },
+  {
+   "term": "Aquifer",
+   "abbr": "",
+   "def": "A water-bearing rock body. An aquifer connected to an oil or gas reservoir can push water in as the reservoir pressure falls, supporting production.",
+   "specialty": "reservoir",
+   "see": [
+    "Water drive"
+   ]
+  },
+  {
+   "term": "Artificial lift",
+   "abbr": "",
+   "def": "Any method used to bring fluids to surface when the reservoir pressure alone is too low, such as pumps, gas lift or plunger lift.",
+   "specialty": "production",
+   "see": [
+    "Electric submersible pump",
+    "Gas lift",
+    "Rod pump"
+   ]
+  },
+  {
+   "term": "Associated gas",
+   "abbr": "",
+   "def": "Natural gas that is produced together with crude oil from the same reservoir, either dissolved in the oil or as a gas cap.",
+   "specialty": "production",
+   "see": [
+    "Gas-oil ratio",
+    "Flaring"
+   ]
+  },
+  {
+   "term": "Azimuth",
+   "abbr": "",
+   "def": "The compass direction of a wellbore, measured clockwise from north in the horizontal plane. It is used with inclination to describe the well path.",
+   "specialty": "drilling",
+   "see": [
+    "Inclination",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Barrel",
+   "abbr": "bbl",
+   "def": "The standard oil-field volume unit, equal to 42 US gallons or about 159 litres.",
+   "specialty": "general",
+   "see": [
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Barrier",
+   "abbr": "",
+   "def": "Any physical element, such as a fluid column, cement or a valve, that stops well fluids from flowing uncontrolled. Good practice calls for at least two independent barriers.",
+   "specialty": "hse",
+   "see": [
+    "Blowout preventer",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Basin",
+   "abbr": "",
+   "def": "A large low area of the Earth's crust where thick layers of sediment have collected over millions of years, often holding source rocks and petroleum.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock"
+   ]
+  },
+  {
+   "term": "Bit",
+   "abbr": "",
+   "def": "The cutting tool at the bottom of the drill string that breaks rock. Common types are roller-cone and polycrystalline diamond compact (PDC) bits.",
+   "specialty": "drilling",
+   "see": [
+    "Drill string"
+   ]
+  },
+  {
+   "term": "Black oil",
+   "abbr": "",
+   "def": "A common type of liquid oil with a modest amount of dissolved gas. Its properties change mainly with pressure and dissolved gas, and it is modelled with simple PVT correlations.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Volatile oil"
+   ]
+  },
+  {
+   "term": "Blowout",
+   "abbr": "",
+   "def": "An uncontrolled flow of formation fluids from a well to surface or into another formation after pressure control has been lost.",
+   "specialty": "hse",
+   "see": [
+    "Kick",
+    "Blowout preventer",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Blowout preventer",
+   "abbr": "BOP",
+   "def": "A stack of large valves and rams on top of the wellhead that can close around the drill pipe or seal the well to stop an influx of formation fluid.",
+   "specialty": "drilling",
+   "see": [
+    "Kick",
+    "Well control",
+    "Accumulator"
+   ]
+  },
+  {
+   "term": "Bottomhole pressure",
+   "abbr": "BHP",
+   "def": "The pressure measured at the bottom of a well, at the depth of the producing formation. It is a key measure of reservoir energy and well performance.",
+   "specialty": "reservoir",
+   "see": [
+    "Flowing bottomhole pressure",
+    "Static pressure"
+   ]
+  },
+  {
+   "term": "Bottoms-up",
+   "abbr": "",
+   "def": "The time taken to circulate drilling fluid from the bit at the bottom of the hole back up to surface. Cuttings from the bit arrive at surface at the end of it.",
+   "specialty": "drilling",
+   "see": [
+    "Circulation",
+    "Cuttings"
+   ]
+  },
+  {
+   "term": "Bubble point",
+   "abbr": "",
+   "def": "The pressure at a given temperature at which the first bubble of gas comes out of solution from a liquid oil. Below it, gas forms in the reservoir.",
+   "specialty": "reservoir",
+   "see": [
+    "Solution gas",
+    "PVT",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Build rate",
+   "abbr": "",
+   "def": "How quickly a directional well increases its inclination, usually expressed in degrees per 30 metres or per 100 feet.",
+   "specialty": "drilling",
+   "see": [
+    "Dogleg severity",
+    "Inclination"
+   ]
+  },
+  {
+   "term": "Cap rock",
+   "abbr": "",
+   "def": "A tight, low-permeability layer such as shale or salt lying above a reservoir that stops petroleum from rising further.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap",
+    "Seal"
+   ]
+  },
+  {
+   "term": "Capillary pressure",
+   "abbr": "",
+   "def": "The pressure difference across the curved boundary between two fluids, such as oil and water, in tiny rock pores. It controls how fluids are spread through a reservoir.",
+   "specialty": "reservoir",
+   "see": [
+    "Wettability",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Carbonate",
+   "abbr": "",
+   "def": "A sedimentary rock made mainly of calcium carbonate, such as limestone or dolostone. Carbonate reservoirs often have complex pore systems, including fractures and vugs.",
+   "specialty": "geoscience",
+   "see": [
+    "Sandstone",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Casing",
+   "abbr": "",
+   "def": "Steel pipe lowered into the drilled hole and cemented in place to hold the hole open, isolate formations and provide a path for the well.",
+   "specialty": "drilling",
+   "see": [
+    "Cementing",
+    "Liner",
+    "Annulus"
+   ]
+  },
+  {
+   "term": "Casing shoe",
+   "abbr": "",
+   "def": "The reinforced bottom end of a casing string, which guides the casing down and where the next hole section is drilled out from.",
+   "specialty": "drilling",
+   "see": [
+    "Casing",
+    "Leak-off test"
+   ]
+  },
+  {
+   "term": "Cement plug",
+   "abbr": "",
+   "def": "A column of set cement placed inside a wellbore to block flow or to provide a base for sidetracking or abandonment.",
+   "specialty": "drilling",
+   "see": [
+    "Abandonment",
+    "Cementing"
+   ]
+  },
+  {
+   "term": "Cementing",
+   "abbr": "",
+   "def": "Pumping cement slurry into the annulus behind the casing so that it hardens, fixes the casing in place and seals off formations.",
+   "specialty": "drilling",
+   "see": [
+    "Casing",
+    "Annulus",
+    "Cement plug"
+   ]
+  },
+  {
+   "term": "Choke",
+   "abbr": "",
+   "def": "A restriction in a flowline that controls the flow rate and pressure of a well. Fixed chokes have a set opening, and adjustable chokes can be changed.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Xmas tree"
+   ]
+  },
+  {
+   "term": "Circulation",
+   "abbr": "",
+   "def": "Pumping drilling fluid down the drill string, out through the bit and back up the annulus to carry cuttings to surface and control pressure.",
+   "specialty": "drilling",
+   "see": [
+    "Mud",
+    "Bottoms-up"
+   ]
+  },
+  {
+   "term": "Coiled tubing",
+   "abbr": "CT",
+   "def": "A long continuous steel tube stored on a reel and pushed into a well for jobs such as cleanouts, acidizing or logging, without pulling the tubing.",
+   "specialty": "completions",
+   "see": [
+    "Workover",
+    "Intervention"
+   ]
+  },
+  {
+   "term": "Completion",
+   "abbr": "",
+   "def": "The set of equipment and operations that prepare a drilled well for production or injection, including casing, tubing, perforations and valves.",
+   "specialty": "completions",
+   "see": [
+    "Tubing",
+    "Perforation",
+    "Wellhead"
+   ]
+  },
+  {
+   "term": "Compressibility",
+   "abbr": "",
+   "def": "The fractional change in volume of a rock or fluid for each unit change in pressure. It determines how much fluid is released as reservoir pressure drops.",
+   "specialty": "reservoir",
+   "see": [
+    "Material balance"
+   ]
+  },
+  {
+   "term": "Condensate",
+   "abbr": "",
+   "def": "A light liquid hydrocarbon that comes out of gas as it cools or loses pressure on its way to surface. It is made of components like pentane and heavier.",
+   "specialty": "reservoir",
+   "see": [
+    "Retrograde condensation",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Connate water",
+   "abbr": "",
+   "def": "Water that was trapped in the pores of a rock when it was deposited and has stayed there since.",
+   "specialty": "reservoir",
+   "see": [
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Conventional reservoir",
+   "abbr": "",
+   "def": "A reservoir whose rock is permeable enough for oil or gas to flow to wells at economic rates without special stimulation such as fracturing.",
+   "specialty": "reservoir",
+   "see": [
+    "Unconventional reservoir",
+    "Permeability"
+   ]
+  },
+  {
+   "term": "Core",
+   "abbr": "",
+   "def": "A cylindrical sample of rock cut and brought to surface from a well. It is tested in laboratories to measure porosity, permeability and other properties.",
+   "specialty": "geoscience",
+   "see": [
+    "Porosity",
+    "Permeability",
+    "Wireline logging"
+   ]
+  },
+  {
+   "term": "Cricondentherm",
+   "abbr": "",
+   "def": "The highest temperature at which liquid and vapour can exist together for a hydrocarbon mixture. Above it, only gas is present at any pressure.",
+   "specialty": "reservoir",
+   "see": [
+    "Dew point",
+    "Phase envelope"
+   ]
+  },
+  {
+   "term": "Crude oil",
+   "abbr": "",
+   "def": "A natural liquid mixture of hydrocarbons that comes out of the ground and is refined into fuels and other products.",
+   "specialty": "general",
+   "see": [
+    "Hydrocarbon",
+    "API gravity"
+   ]
+  },
+  {
+   "term": "Cuttings",
+   "abbr": "",
+   "def": "Small pieces of rock broken by the bit and carried to surface in the drilling fluid. They give geologists direct evidence of the formations being drilled.",
+   "specialty": "drilling",
+   "see": [
+    "Bit",
+    "Circulation"
+   ]
+  },
+  {
+   "term": "Darcy",
+   "abbr": "",
+   "def": "The unit of permeability. One darcy lets a one-centipoise fluid flow at one cubic centimetre per second through one square centimetre under a pressure gradient of one atmosphere per centimetre. Most reservoirs are measured in millidarcies.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Darcy's law"
+   ]
+  },
+  {
+   "term": "Darcy's law",
+   "abbr": "",
+   "def": "The basic equation of flow through porous rock. Flow rate is proportional to permeability, flow area and pressure difference, and inversely proportional to fluid viscosity and flow length.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Viscosity"
+   ]
+  },
+  {
+   "term": "Decline curve analysis",
+   "abbr": "DCA",
+   "def": "A method of fitting a trend to a well's falling production rate over time and extending it to forecast future rates and reserves.",
+   "specialty": "production",
+   "see": [
+    "Estimated ultimate recovery",
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Deepwater",
+   "abbr": "",
+   "def": "Offshore fields usually defined as water depths beyond roughly 300 to 500 metres. They need floating production systems and subsea equipment.",
+   "specialty": "general",
+   "see": [
+    "Subsea"
+   ]
+  },
+  {
+   "term": "Dehydration",
+   "abbr": "",
+   "def": "Removing water from natural gas, usually with glycol or solid desiccants, so that hydrates and corrosion do not form in pipelines.",
+   "specialty": "midstream",
+   "see": [
+    "Hydrate",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Depletion",
+   "abbr": "",
+   "def": "The fall in reservoir pressure and fluid content as oil and gas are produced.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Dew point",
+   "abbr": "",
+   "def": "The pressure at a given temperature at which the first drop of liquid forms from a gas. It is the equivalent of the bubble point for gas mixtures.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Directional drilling",
+   "abbr": "",
+   "def": "Drilling a well along a planned path that is not vertical, so that it can reach targets to the side, or run horizontally through a reservoir.",
+   "specialty": "drilling",
+   "see": [
+    "Horizontal well",
+    "Azimuth",
+    "Inclination"
+   ]
+  },
+  {
+   "term": "Dogleg severity",
+   "abbr": "DLS",
+   "def": "The rate of change of a well's direction, combining inclination and azimuth changes, usually in degrees per 30 metres or per 100 feet. High values stress the pipe.",
+   "specialty": "drilling",
+   "see": [
+    "Build rate",
+    "Azimuth"
+   ]
+  },
+  {
+   "term": "Downhole",
+   "abbr": "",
+   "def": "Anything located inside the well below the surface, such as a tool, gauge or valve.",
+   "specialty": "general",
+   "see": [
+    "Wellbore"
+   ]
+  },
+  {
+   "term": "Downhole gauge",
+   "abbr": "",
+   "def": "A sensor installed in a well that records pressure and temperature at depth, often permanently, to monitor the reservoir and well behaviour.",
+   "specialty": "production",
+   "see": [
+    "Bottomhole pressure"
+   ]
+  },
+  {
+   "term": "Downstream",
+   "abbr": "",
+   "def": "The part of the oil and gas business that refines crude oil and sells products such as fuels and petrochemicals.",
+   "specialty": "general",
+   "see": [
+    "Upstream",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Drawdown",
+   "abbr": "",
+   "def": "The difference between the average reservoir pressure and the flowing bottomhole pressure. It is the pressure push that moves fluid into the well.",
+   "specialty": "production",
+   "see": [
+    "Flowing bottomhole pressure",
+    "Productivity index"
+   ]
+  },
+  {
+   "term": "Drill pipe",
+   "abbr": "",
+   "def": "Heavy steel pipe that connects the rig to the bottom hole assembly, transmits rotation and carries drilling fluid down to the bit.",
+   "specialty": "drilling",
+   "see": [
+    "Drill string",
+    "Bit"
+   ]
+  },
+  {
+   "term": "Drill stem test",
+   "abbr": "DST",
+   "def": "A temporary test in which a formation is opened to flow through the drill pipe to measure pressures, fluid type and flow capacity before the well is completed.",
+   "specialty": "reservoir",
+   "see": [
+    "Well test",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Drill string",
+   "abbr": "",
+   "def": "The complete assembly of drill pipe, collars and tools run in the hole, from the rig down to the bit.",
+   "specialty": "drilling",
+   "see": [
+    "Drill pipe",
+    "Bit"
+   ]
+  },
+  {
+   "term": "Drilling fluid",
+   "abbr": "",
+   "def": "The liquid, gas or mixture circulated in a well during drilling. It cleans the hole, controls pressure and cools the bit. It is commonly called mud.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Circulation"
+   ]
+  },
+  {
+   "term": "Drillship",
+   "abbr": "",
+   "def": "A ship-shaped vessel with a drilling rig in the middle, able to drill in very deep water and move between locations under its own power.",
+   "specialty": "drilling",
+   "see": [
+    "Semi-submersible",
+    "Jackup rig",
+    "Riser"
+   ]
+  },
+  {
+   "term": "Drive mechanism",
+   "abbr": "",
+   "def": "The natural source of energy that pushes oil to the wellbore, such as solution gas, gas cap, water drive or rock compaction.",
+   "specialty": "reservoir",
+   "see": [
+    "Water drive",
+    "Solution gas drive",
+    "Gas cap"
+   ]
+  },
+  {
+   "term": "Dry gas",
+   "abbr": "",
+   "def": "Natural gas that is mostly methane and produces little or no liquid at surface conditions.",
+   "specialty": "reservoir",
+   "see": [
+    "Wet gas",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Electric submersible pump",
+   "abbr": "ESP",
+   "def": "A multistage centrifugal pump driven by an electric motor, installed at the bottom of a well on the tubing to lift large volumes of liquid.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Enhanced oil recovery",
+   "abbr": "EOR",
+   "def": "Methods that recover oil beyond what pressure maintenance can, by changing the oil or rock properties, such as with gas, chemicals or heat injection.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Recovery factor",
+    "Secondary recovery"
+   ]
+  },
+  {
+   "term": "Estimated ultimate recovery",
+   "abbr": "EUR",
+   "def": "The total amount of oil or gas expected to be produced from a well over its whole life.",
+   "specialty": "production",
+   "see": [
+    "Decline curve analysis",
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Facies",
+   "abbr": "",
+   "def": "A body of rock with distinctive features, such as grain size or fossils, that reflect the environment in which it was deposited.",
+   "specialty": "geoscience",
+   "see": [
+    "Sandstone"
+   ]
+  },
+  {
+   "term": "Fault",
+   "abbr": "",
+   "def": "A fracture in rock along which the two sides have moved. Faults can form traps or can seal or leak depending on the rock on each side.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap",
+    "Seal"
+   ]
+  },
+  {
+   "term": "Fishing",
+   "abbr": "",
+   "def": "Operations to retrieve lost or stuck objects, such as broken pipe or tools, from a well.",
+   "specialty": "drilling",
+   "see": [
+    "Stuck pipe"
+   ]
+  },
+  {
+   "term": "Flaring",
+   "abbr": "",
+   "def": "Burning unwanted gas at a well or plant. Routine flaring wastes energy and emits carbon dioxide, and many countries now restrict it.",
+   "specialty": "hse",
+   "see": [
+    "Associated gas",
+    "Methane emissions"
+   ]
+  },
+  {
+   "term": "Flow assurance",
+   "abbr": "",
+   "def": "Making sure that fluids can flow from the reservoir to the processing facility without blockages from hydrates, wax, scale or asphaltenes.",
+   "specialty": "production",
+   "see": [
+    "Hydrate",
+    "Wax",
+    "Scale"
+   ]
+  },
+  {
+   "term": "Flowing bottomhole pressure",
+   "abbr": "FBHP",
+   "def": "The pressure at the bottom of a well while it is producing. Lower values mean more drawdown.",
+   "specialty": "production",
+   "see": [
+    "Bottomhole pressure",
+    "Drawdown"
+   ]
+  },
+  {
+   "term": "Flowline",
+   "abbr": "",
+   "def": "The pipe that carries produced fluids from the wellhead to the first processing equipment such as a separator or manifold.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Separator"
+   ]
+  },
+  {
+   "term": "Fluid contact",
+   "abbr": "",
+   "def": "The surface between two fluids in a reservoir, such as the gas-oil contact or the oil-water contact.",
+   "specialty": "reservoir",
+   "see": [
+    "Oil-water contact",
+    "Gas cap"
+   ]
+  },
+  {
+   "term": "Formation",
+   "abbr": "",
+   "def": "A layer of rock with consistent characteristics that can be mapped. In well work, the word often just means the rock around the well.",
+   "specialty": "geoscience",
+   "see": [
+    "Facies"
+   ]
+  },
+  {
+   "term": "Formation damage",
+   "abbr": "",
+   "def": "A reduction in permeability near the wellbore caused by drilling, cementing or completion fluids, or by production, that restricts flow into the well.",
+   "specialty": "completions",
+   "see": [
+    "Skin",
+    "Acidizing"
+   ]
+  },
+  {
+   "term": "Formation evaluation",
+   "abbr": "",
+   "def": "Using logs, cores and tests to find out what rocks, fluids and pressures a well has penetrated and whether they can be produced.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Core",
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Formation volume factor",
+   "abbr": "FVF",
+   "def": "The ratio of the volume a fluid occupies at reservoir conditions to its volume at surface standard conditions. Oil is Bo, gas is Bg and water is Bw.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Frac sand",
+   "abbr": "",
+   "def": "Sand or ceramic grains pumped with fracturing fluid to prop the fractures open after pumping stops. Also called proppant.",
+   "specialty": "completions",
+   "see": [
+    "Hydraulic fracturing",
+    "Proppant"
+   ]
+  },
+  {
+   "term": "Fracture gradient",
+   "abbr": "",
+   "def": "The pressure per unit depth at which a formation will crack. Drilling mud weight must stay below it to avoid lost circulation.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Leak-off test",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Gas cap",
+   "abbr": "",
+   "def": "A free-gas zone sitting above the oil in a reservoir. Its expansion drives oil toward the wells as pressure drops.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism",
+    "Fluid contact"
+   ]
+  },
+  {
+   "term": "Gas hydrate inhibitor",
+   "abbr": "",
+   "def": "A chemical, such as methanol or glycol, injected into a gas stream to lower the temperature at which hydrates form.",
+   "specialty": "production",
+   "see": [
+    "Hydrate",
+    "Glycol"
+   ]
+  },
+  {
+   "term": "Gas lift",
+   "abbr": "",
+   "def": "An artificial lift method that injects gas into the tubing to lighten the fluid column so the well can flow.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Gas processing",
+   "abbr": "",
+   "def": "Treating raw natural gas to remove water, acid gases and heavier hydrocarbons so that it meets pipeline and sales specifications.",
+   "specialty": "midstream",
+   "see": [
+    "Dehydration",
+    "Natural gas liquids",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Gas-oil contact",
+   "abbr": "GOC",
+   "def": "The depth in a reservoir that separates the gas cap above from the oil zone below.",
+   "specialty": "reservoir",
+   "see": [
+    "Gas cap",
+    "Fluid contact"
+   ]
+  },
+  {
+   "term": "Gas-oil ratio",
+   "abbr": "GOR",
+   "def": "The volume of gas produced for each volume of oil produced, both at surface conditions. It is usually quoted in standard cubic feet per stock tank barrel.",
+   "specialty": "production",
+   "see": [
+    "Solution gas",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Gathering system",
+   "abbr": "",
+   "def": "The network of small pipelines and equipment that collects production from many wells and delivers it to a processing plant or main pipeline.",
+   "specialty": "midstream",
+   "see": [
+    "Flowline",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Geomechanics",
+   "abbr": "",
+   "def": "The study of how rocks stress, deform and fail. It helps predict wellbore stability, fracture behaviour and compaction.",
+   "specialty": "geoscience",
+   "see": [
+    "Fracture gradient",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Geophysics",
+   "abbr": "",
+   "def": "The use of physical measurements, mainly seismic waves, gravity and magnetism, to study the structure and properties of the subsurface.",
+   "specialty": "geoscience",
+   "see": [
+    "Seismic survey"
+   ]
+  },
+  {
+   "term": "Glycol",
+   "abbr": "",
+   "def": "A liquid, usually triethylene glycol (TEG), used to absorb water from natural gas or to prevent hydrates when injected into pipelines.",
+   "specialty": "midstream",
+   "see": [
+    "Dehydration",
+    "Hydrate"
+   ]
+  },
+  {
+   "term": "Gravel pack",
+   "abbr": "",
+   "def": "A sand control method that places graded gravel around a screen in the wellbore to filter out formation sand while letting fluid pass.",
+   "specialty": "completions",
+   "see": [
+    "Sand control",
+    "Screen"
+   ]
+  },
+  {
+   "term": "Heavy oil",
+   "abbr": "",
+   "def": "Crude oil with high density, generally below about 20 degrees API, and high viscosity. It often needs heat or dilution to flow.",
+   "specialty": "reservoir",
+   "see": [
+    "API gravity",
+    "Viscosity"
+   ]
+  },
+  {
+   "term": "Horizontal well",
+   "abbr": "",
+   "def": "A well drilled to roughly 90 degrees inclination so that it runs through a reservoir layer for a long distance, exposing more rock to the well.",
+   "specialty": "drilling",
+   "see": [
+    "Directional drilling",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Hydrate",
+   "abbr": "",
+   "def": "An ice-like solid that forms when water and light gas molecules combine at high pressure and low temperature. It can block pipelines and valves.",
+   "specialty": "production",
+   "see": [
+    "Flow assurance",
+    "Glycol"
+   ]
+  },
+  {
+   "term": "Hydraulic fracturing",
+   "abbr": "",
+   "def": "Pumping fluid at pressure high enough to crack the rock, then propping the cracks open with sand so oil and gas can flow into the well more easily.",
+   "specialty": "completions",
+   "see": [
+    "Proppant",
+    "Unconventional reservoir",
+    "Fracture gradient"
+   ]
+  },
+  {
+   "term": "Hydrocarbon",
+   "abbr": "",
+   "def": "A compound made only of hydrogen and carbon. Crude oil and natural gas are mixtures of hydrocarbons.",
+   "specialty": "general",
+   "see": [
+    "Crude oil"
+   ]
+  },
+  {
+   "term": "Hydrogen sulphide",
+   "abbr": "H2S",
+   "def": "A toxic, flammable, corrosive gas that smells like rotten eggs at low levels but can deaden the sense of smell at higher levels. Oil and gas with it are called sour.",
+   "specialty": "hse",
+   "see": [
+    "Sour gas",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Hydrostatic pressure",
+   "abbr": "",
+   "def": "The pressure produced by the weight of a column of fluid at rest. It equals fluid density times gravity times vertical height.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Inclination",
+   "abbr": "",
+   "def": "The angle of a wellbore from vertical. A vertical hole is zero degrees and a horizontal one is 90 degrees.",
+   "specialty": "drilling",
+   "see": [
+    "Azimuth",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Infill drilling",
+   "abbr": "",
+   "def": "Drilling extra wells between existing wells in a field to reach unproduced oil, speed up production or improve recovery.",
+   "specialty": "reservoir",
+   "see": [
+    "Recovery factor"
+   ]
+  },
+  {
+   "term": "Inflow performance relationship",
+   "abbr": "IPR",
+   "def": "A curve showing how a well's flow rate varies with flowing bottomhole pressure. It describes what the reservoir can deliver to the well.",
+   "specialty": "production",
+   "see": [
+    "Nodal analysis",
+    "Productivity index",
+    "Vogel equation"
+   ]
+  },
+  {
+   "term": "Injection well",
+   "abbr": "",
+   "def": "A well used to put fluids, such as water, gas or carbon dioxide, into a reservoir to maintain pressure or push oil toward producers.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Pressure maintenance"
+   ]
+  },
+  {
+   "term": "Intervention",
+   "abbr": "",
+   "def": "Any operation carried out on a producing or completed well to repair it, test it or increase production, without drilling a new well.",
+   "specialty": "completions",
+   "see": [
+    "Workover",
+    "Coiled tubing",
+    "Wireline"
+   ]
+  },
+  {
+   "term": "Jackup rig",
+   "abbr": "",
+   "def": "A mobile offshore drilling platform with legs that are lowered to the seabed to lift the hull above the waves. It is used in shallow water, typically less than about 120 metres.",
+   "specialty": "drilling",
+   "see": [
+    "Semi-submersible",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Joule-Thomson effect",
+   "abbr": "",
+   "def": "The temperature change of a real gas when it expands through a restriction such as a choke. Most natural gases cool as they expand.",
+   "specialty": "production",
+   "see": [
+    "Choke",
+    "Hydrate"
+   ]
+  },
+  {
+   "term": "Kelly bushing",
+   "abbr": "KB",
+   "def": "A fitting on the rig floor that serves as the standard reference point from which well depths are measured, often written as depth below KB.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth",
+    "True vertical depth"
+   ]
+  },
+  {
+   "term": "Kerogen",
+   "abbr": "",
+   "def": "Solid organic matter in sedimentary rock. With enough heat and time, it turns into oil and gas.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Maturity"
+   ]
+  },
+  {
+   "term": "Kick",
+   "abbr": "",
+   "def": "An unwanted flow of formation fluid into the wellbore because the pressure in the formation is higher than the mud pressure. It must be controlled before it becomes a blowout.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout",
+    "Well control",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Kill fluid",
+   "abbr": "",
+   "def": "A heavy fluid pumped into a well to stop it flowing by raising the pressure of the fluid column above the formation pressure.",
+   "specialty": "drilling",
+   "see": [
+    "Well control",
+    "Kick"
+   ]
+  },
+  {
+   "term": "Lateral",
+   "abbr": "",
+   "def": "The horizontal or near-horizontal section of a well that runs through the reservoir.",
+   "specialty": "drilling",
+   "see": [
+    "Horizontal well"
+   ]
+  },
+  {
+   "term": "Leak-off test",
+   "abbr": "LOT",
+   "def": "A test in which pressure is raised in a short open section below a casing shoe until the formation begins to take fluid. It finds the maximum safe mud weight.",
+   "specialty": "drilling",
+   "see": [
+    "Fracture gradient",
+    "Casing shoe"
+   ]
+  },
+  {
+   "term": "Lift curve",
+   "abbr": "",
+   "def": "A curve showing the pressure needed at the bottom of the well to lift a given flow rate up the tubing to surface. It is also called a vertical lift performance curve.",
+   "specialty": "production",
+   "see": [
+    "Nodal analysis",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "Liner",
+   "abbr": "",
+   "def": "A string of casing that hangs from inside the previous casing instead of extending to surface.",
+   "specialty": "drilling",
+   "see": [
+    "Casing"
+   ]
+  },
+  {
+   "term": "Liquefied natural gas",
+   "abbr": "LNG",
+   "def": "Natural gas cooled to about minus 162 degrees Celsius, where it becomes liquid and takes up about 600 times less volume, so that it can be shipped by tanker.",
+   "specialty": "midstream",
+   "see": [
+    "Midstream",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Lithology",
+   "abbr": "",
+   "def": "The type of rock, such as sandstone, limestone or shale, described by its minerals, grain size and texture.",
+   "specialty": "geoscience",
+   "see": [
+    "Facies"
+   ]
+  },
+  {
+   "term": "Logging while drilling",
+   "abbr": "LWD",
+   "def": "Formation measurements such as resistivity and gamma ray made by tools in the drill string as the well is being drilled, and sent to surface in real time.",
+   "specialty": "drilling",
+   "see": [
+    "Measurement while drilling",
+    "Wireline logging"
+   ]
+  },
+  {
+   "term": "Lost circulation",
+   "abbr": "",
+   "def": "The loss of drilling fluid into the formation instead of returning to surface, usually through fractures or very permeable zones.",
+   "specialty": "drilling",
+   "see": [
+    "Fracture gradient",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Manifold",
+   "abbr": "",
+   "def": "A set of pipes and valves that combines or distributes flow from several wells or lines.",
+   "specialty": "production",
+   "see": [
+    "Flowline",
+    "Gathering system"
+   ]
+  },
+  {
+   "term": "Material balance",
+   "abbr": "",
+   "def": "A reservoir method that treats the reservoir as a tank and balances fluid produced against changes in pressure and fluid expansion to estimate original hydrocarbons in place.",
+   "specialty": "reservoir",
+   "see": [
+    "Compressibility",
+    "Original oil in place"
+   ]
+  },
+  {
+   "term": "Matrix stimulation",
+   "abbr": "",
+   "def": "Injecting acid or other fluids into the rock pores below fracturing pressure to remove damage and restore natural permeability near the well.",
+   "specialty": "completions",
+   "see": [
+    "Acidizing",
+    "Formation damage"
+   ]
+  },
+  {
+   "term": "Maturity",
+   "abbr": "",
+   "def": "How far organic matter in a source rock has been heated and turned toward oil and gas. Immature rock has not yet generated much, and overmature rock mainly makes dry gas.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Kerogen"
+   ]
+  },
+  {
+   "term": "Measured depth",
+   "abbr": "MD",
+   "def": "The distance along the actual path of the wellbore from a surface reference point such as the kelly bushing. It is always equal to or greater than true vertical depth.",
+   "specialty": "drilling",
+   "see": [
+    "True vertical depth",
+    "Kelly bushing"
+   ]
+  },
+  {
+   "term": "Measurement while drilling",
+   "abbr": "MWD",
+   "def": "Tools in the drill string that measure well direction, such as inclination and azimuth, and sometimes pressure and vibration, while drilling, and send the data to surface.",
+   "specialty": "drilling",
+   "see": [
+    "Logging while drilling",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Methane emissions",
+   "abbr": "",
+   "def": "Methane released to the air from leaks, venting and incomplete flaring. Methane is a potent greenhouse gas, so its control is a major focus of the industry.",
+   "specialty": "hse",
+   "see": [
+    "Flaring"
+   ]
+  },
+  {
+   "term": "Midstream",
+   "abbr": "",
+   "def": "The part of the oil and gas business that moves and processes petroleum between wells and consumers, including pipelines, storage, shipping and gas plants.",
+   "specialty": "midstream",
+   "see": [
+    "Upstream",
+    "Downstream"
+   ]
+  },
+  {
+   "term": "Millidarcy",
+   "abbr": "mD",
+   "def": "One thousandth of a darcy. It is the common unit for reservoir permeability. Conventional reservoirs range from about 1 to 1000 mD, and shales are measured in nanodarcies.",
+   "specialty": "reservoir",
+   "see": [
+    "Darcy",
+    "Permeability"
+   ]
+  },
+  {
+   "term": "Mud",
+   "abbr": "",
+   "def": "The common name for drilling fluid.",
+   "specialty": "drilling",
+   "see": [
+    "Drilling fluid"
+   ]
+  },
+  {
+   "term": "Mud logging",
+   "abbr": "",
+   "def": "Continuous monitoring and recording of cuttings, drilling fluid and gas readings during drilling to identify formations and hydrocarbon shows.",
+   "specialty": "geoscience",
+   "see": [
+    "Cuttings",
+    "Formation evaluation"
+   ]
+  },
+  {
+   "term": "Mud weight",
+   "abbr": "MW",
+   "def": "The density of the drilling fluid, usually in pounds per gallon or kilograms per cubic metre. It is set so that the fluid pressure holds back formation pressure without fracturing the rock.",
+   "specialty": "drilling",
+   "see": [
+    "Hydrostatic pressure",
+    "Pore pressure",
+    "Fracture gradient"
+   ]
+  },
+  {
+   "term": "Natural gas liquids",
+   "abbr": "NGL",
+   "def": "Ethane, propane, butanes and pentanes plus that are separated from natural gas in processing and sold as separate products.",
+   "specialty": "midstream",
+   "see": [
+    "Gas processing",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Net pay",
+   "abbr": "",
+   "def": "The thickness of reservoir rock that can produce hydrocarbons at economic rates, after excluding rock that fails cutoffs for porosity, water saturation or permeability.",
+   "specialty": "geoscience",
+   "see": [
+    "Net-to-gross",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Net-to-gross",
+   "abbr": "NTG",
+   "def": "The fraction of a gross rock interval that is reservoir quality, as opposed to non-reservoir rock such as shale.",
+   "specialty": "geoscience",
+   "see": [
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Nodal analysis",
+   "abbr": "",
+   "def": "A method for analysing a producing well by splitting it at a node, usually the bottom of the well, and matching the pressure the reservoir can deliver with the pressure the tubing needs, to find the flow rate.",
+   "specialty": "production",
+   "see": [
+    "Inflow performance relationship",
+    "Lift curve"
+   ]
+  },
+  {
+   "term": "Offset well",
+   "abbr": "",
+   "def": "An existing nearby well whose data on pressures, rocks and drilling problems is used to plan a new well.",
+   "specialty": "drilling",
+   "see": [
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Oil-water contact",
+   "abbr": "OWC",
+   "def": "The depth in a reservoir below which water fills the pores and above which oil is found.",
+   "specialty": "reservoir",
+   "see": [
+    "Fluid contact",
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Open hole",
+   "abbr": "",
+   "def": "A section of well with no casing, where the rock face is exposed to the wellbore.",
+   "specialty": "completions",
+   "see": [
+    "Casing"
+   ]
+  },
+  {
+   "term": "Original gas in place",
+   "abbr": "OGIP",
+   "def": "The total amount of gas in a reservoir before production, expressed at standard surface conditions.",
+   "specialty": "reservoir",
+   "see": [
+    "Original oil in place",
+    "Z-factor"
+   ]
+  },
+  {
+   "term": "Original oil in place",
+   "abbr": "OOIP",
+   "def": "The total volume of oil in a reservoir before any production, measured at surface conditions. Only a fraction of it can be recovered.",
+   "specialty": "reservoir",
+   "see": [
+    "Recovery factor",
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Packer",
+   "abbr": "",
+   "def": "A downhole device that expands against the casing to seal the annulus between the tubing and the casing.",
+   "specialty": "completions",
+   "see": [
+    "Annulus",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "Paraffin",
+   "abbr": "",
+   "def": "Waxy solids that come out of some crude oils as they cool and can deposit in tubing and flowlines. Also called wax.",
+   "specialty": "production",
+   "see": [
+    "Wax",
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Perforation",
+   "abbr": "",
+   "def": "A hole punched through casing and cement, usually with shaped charges, so that reservoir fluids can enter the well.",
+   "specialty": "completions",
+   "see": [
+    "Casing",
+    "Completion"
+   ]
+  },
+  {
+   "term": "Permeability",
+   "abbr": "",
+   "def": "A rock's ability to let fluids flow through its connected pores. It is measured in darcies, and the higher the permeability, the easier it flows.",
+   "specialty": "reservoir",
+   "see": [
+    "Porosity",
+    "Darcy",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Petrophysics",
+   "abbr": "",
+   "def": "The study of the physical properties of rocks and their fluids, mainly from logs and cores, to find porosity, saturation and permeability.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Core"
+   ]
+  },
+  {
+   "term": "Phase envelope",
+   "abbr": "",
+   "def": "A plot of pressure against temperature that shows where a hydrocarbon mixture is liquid, gas or both. Its shape tells you what type of reservoir fluid you have.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Dew point",
+    "Cricondentherm"
+   ]
+  },
+  {
+   "term": "Pigging",
+   "abbr": "",
+   "def": "Sending a device called a pig through a pipeline to clean it, separate fluids or inspect the pipe.",
+   "specialty": "midstream",
+   "see": [
+    "Gathering system"
+   ]
+  },
+  {
+   "term": "Pipeline",
+   "abbr": "",
+   "def": "A long pipe, normally buried, that moves oil, gas or products over long distances.",
+   "specialty": "midstream",
+   "see": [
+    "Gathering system",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Plunger lift",
+   "abbr": "",
+   "def": "A low-cost artificial lift method in which a free piston travels up and down the tubing, using well pressure to carry liquid to surface and clear it from the well.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Pore pressure",
+   "abbr": "",
+   "def": "The pressure of the fluid inside the pores of a rock. If drilling mud pressure falls below it, a kick can occur.",
+   "specialty": "drilling",
+   "see": [
+    "Hydrostatic pressure",
+    "Kick",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Porosity",
+   "abbr": "",
+   "def": "The fraction of a rock's volume that is empty pore space where fluids can be stored. It is given as a percentage or a decimal.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Pressure buildup",
+   "abbr": "",
+   "def": "A test in which a flowing well is shut in and the rising bottomhole pressure is recorded. It is analysed to find permeability, skin and reservoir pressure.",
+   "specialty": "reservoir",
+   "see": [
+    "Skin",
+    "Well test",
+    "Drill stem test"
+   ]
+  },
+  {
+   "term": "Pressure maintenance",
+   "abbr": "",
+   "def": "Injecting water or gas to keep reservoir pressure up, which slows decline and often raises recovery.",
+   "specialty": "reservoir",
+   "see": [
+    "Injection well",
+    "Waterflooding"
+   ]
+  },
+  {
+   "term": "Primary recovery",
+   "abbr": "",
+   "def": "Oil production using only the reservoir's natural energy, without injecting any fluid from surface.",
+   "specialty": "reservoir",
+   "see": [
+    "Secondary recovery",
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Process safety",
+   "abbr": "",
+   "def": "Preventing large accidents such as fires, explosions and toxic releases from plants and wells, through good design, maintenance and operating practices.",
+   "specialty": "hse",
+   "see": [
+    "Barrier",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Produced water",
+   "abbr": "",
+   "def": "Water that comes to surface with oil and gas. It must be separated, treated and either reinjected or disposed of safely.",
+   "specialty": "production",
+   "see": [
+    "Water cut",
+    "Separator"
+   ]
+  },
+  {
+   "term": "Production logging",
+   "abbr": "PLT",
+   "def": "Running tools into a flowing well to measure the flow rate, fluid type and pressure at different depths, showing which zones are producing.",
+   "specialty": "production",
+   "see": [
+    "Wireline"
+   ]
+  },
+  {
+   "term": "Productivity index",
+   "abbr": "PI",
+   "def": "The flow rate of a well for each unit of drawdown, such as barrels per day per psi. A higher value means a more productive well.",
+   "specialty": "production",
+   "see": [
+    "Drawdown",
+    "Inflow performance relationship"
+   ]
+  },
+  {
+   "term": "Proppant",
+   "abbr": "",
+   "def": "Sand or ceramic beads pumped into a fracture to keep it open once the pumping pressure is released.",
+   "specialty": "completions",
+   "see": [
+    "Hydraulic fracturing",
+    "Frac sand"
+   ]
+  },
+  {
+   "term": "Proved reserves",
+   "abbr": "1P",
+   "def": "Quantities of oil and gas that data show can be recovered from known reservoirs under current economic and operating conditions with high certainty (often taken as at least a 90 percent chance that the amount is reached or exceeded).",
+   "specialty": "general",
+   "see": [
+    "Reserves"
+   ]
+  },
+  {
+   "term": "PVT",
+   "abbr": "PVT",
+   "def": "Pressure, volume and temperature. PVT analysis measures how a reservoir fluid's volume, density and phases change with pressure and temperature.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation volume factor",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Rate of penetration",
+   "abbr": "ROP",
+   "def": "How fast the bit drills ahead, usually in metres or feet per hour.",
+   "specialty": "drilling",
+   "see": [
+    "Bit"
+   ]
+  },
+  {
+   "term": "Recovery factor",
+   "abbr": "RF",
+   "def": "The fraction of the original oil or gas in place that is, or will be, produced. Oil fields commonly have recovery factors from 20 to 50 percent.",
+   "specialty": "reservoir",
+   "see": [
+    "Original oil in place",
+    "Enhanced oil recovery"
+   ]
+  },
+  {
+   "term": "Relative permeability",
+   "abbr": "",
+   "def": "The permeability to one fluid when other fluids are also present in the pores, as a fraction of the rock's absolute permeability. It governs how oil, water and gas flow together.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Capillary pressure"
+   ]
+  },
+  {
+   "term": "Reserves",
+   "abbr": "",
+   "def": "The part of the petroleum in the ground that can be recovered commercially from known accumulations under defined conditions. They are grouped as proved, probable and possible.",
+   "specialty": "general",
+   "see": [
+    "Proved reserves",
+    "Resources"
+   ]
+  },
+  {
+   "term": "Reservoir",
+   "abbr": "",
+   "def": "A rock body that is porous and permeable enough to hold and release oil, gas or water, and that is covered by a seal.",
+   "specialty": "geoscience",
+   "see": [
+    "Porosity",
+    "Permeability",
+    "Trap"
+   ]
+  },
+  {
+   "term": "Reservoir pressure",
+   "abbr": "",
+   "def": "The pressure of the fluids in the pores of the reservoir rock, measured at a reference depth. It is the main source of energy for production.",
+   "specialty": "reservoir",
+   "see": [
+    "Static pressure",
+    "Depletion"
+   ]
+  },
+  {
+   "term": "Reservoir simulation",
+   "abbr": "",
+   "def": "Using a computer model of a reservoir, divided into many cells, to predict how pressure and fluids will move and how a field will produce under different plans.",
+   "specialty": "reservoir",
+   "see": [
+    "Material balance",
+    "Recovery factor"
+   ]
+  },
+  {
+   "term": "Resistivity",
+   "abbr": "",
+   "def": "How strongly a rock and its fluids resist electric current. Hydrocarbon-bearing rock is more resistive than rock filled with salty water, so resistivity logs help find pay.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Resources",
+   "abbr": "",
+   "def": "The total quantity of petroleum estimated to exist, including volumes that are not yet commercially recoverable. Reserves are the commercial part of it.",
+   "specialty": "general",
+   "see": [
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Retrograde condensation",
+   "abbr": "",
+   "def": "The unusual formation of liquid from a gas as pressure falls, which happens in gas condensate reservoirs between the dew point and a lower pressure.",
+   "specialty": "reservoir",
+   "see": [
+    "Condensate",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Riser",
+   "abbr": "",
+   "def": "A large pipe that connects a floating rig to the seabed wellhead, carrying drilling fluid and the drill string through the water.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout preventer",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Rod pump",
+   "abbr": "",
+   "def": "An artificial lift method in which a surface unit, often a pumpjack, moves a string of rods up and down to drive a pump at the bottom of the well.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Rotary steerable system",
+   "abbr": "RSS",
+   "def": "A downhole tool that steers the bit in a chosen direction while the whole drill string rotates, giving smoother, faster directional drilling.",
+   "specialty": "drilling",
+   "see": [
+    "Directional drilling",
+    "Measurement while drilling"
+   ]
+  },
+  {
+   "term": "Roughneck",
+   "abbr": "",
+   "def": "A member of the rig floor crew who handles pipe and drilling tools.",
+   "specialty": "drilling",
+   "see": [
+    "Drill pipe"
+   ]
+  },
+  {
+   "term": "Safety data sheet",
+   "abbr": "SDS",
+   "def": "A standard document that describes the hazards of a chemical and how to handle, store and respond to spills or exposure.",
+   "specialty": "hse"
+  },
+  {
+   "term": "Salt dome",
+   "abbr": "",
+   "def": "A mass of salt that has risen through overlying rock, bending layers upward and often forming traps around its edges.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap"
+   ]
+  },
+  {
+   "term": "Sand control",
+   "abbr": "",
+   "def": "Methods such as screens and gravel packs that stop formation sand from being produced with the fluids, as it can damage equipment.",
+   "specialty": "completions",
+   "see": [
+    "Gravel pack",
+    "Screen"
+   ]
+  },
+  {
+   "term": "Sandstone",
+   "abbr": "",
+   "def": "A sedimentary rock made mostly of sand grains cemented together. It is one of the most common reservoir rocks.",
+   "specialty": "geoscience",
+   "see": [
+    "Carbonate",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Saturation",
+   "abbr": "",
+   "def": "The fraction of a rock's pore space that is filled by a particular fluid, such as oil, gas or water. The saturations add up to one.",
+   "specialty": "reservoir",
+   "see": [
+    "Water saturation",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Scale",
+   "abbr": "",
+   "def": "Mineral deposits, such as calcium carbonate or barium sulphate, that form on equipment and in pores when produced water changes pressure or temperature or mixes with other water.",
+   "specialty": "production",
+   "see": [
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Screen",
+   "abbr": "",
+   "def": "A slotted or wire-wrapped pipe run in the well to hold back formation sand while allowing fluid to enter.",
+   "specialty": "completions",
+   "see": [
+    "Sand control",
+    "Gravel pack"
+   ]
+  },
+  {
+   "term": "Seal",
+   "abbr": "",
+   "def": "A rock layer, such as shale or evaporite, that is impermeable enough to stop hydrocarbons moving out of a reservoir.",
+   "specialty": "geoscience",
+   "see": [
+    "Cap rock",
+    "Trap"
+   ]
+  },
+  {
+   "term": "Secondary recovery",
+   "abbr": "",
+   "def": "Injecting water or gas into a reservoir to maintain pressure and push more oil to the wells, once natural energy has been used.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Primary recovery"
+   ]
+  },
+  {
+   "term": "Seismic survey",
+   "abbr": "",
+   "def": "A method that sends sound waves into the earth and records their echoes from rock layers, giving an image of subsurface structure.",
+   "specialty": "geoscience",
+   "see": [
+    "Geophysics"
+   ]
+  },
+  {
+   "term": "Semi-submersible",
+   "abbr": "",
+   "def": "A floating offshore drilling rig whose deck sits on columns above submerged pontoons, giving it stability in rough seas and deep water.",
+   "specialty": "drilling",
+   "see": [
+    "Jackup rig",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Separator",
+   "abbr": "",
+   "def": "A pressure vessel that splits well fluids into gas, oil and water by gravity and pressure.",
+   "specialty": "production",
+   "see": [
+    "Flowline",
+    "Produced water"
+   ]
+  },
+  {
+   "term": "Shale",
+   "abbr": "",
+   "def": "A fine-grained sedimentary rock made of clay and silt-sized particles. It can be a source rock, a seal, or, when it holds oil and gas in very tight pores, a reservoir itself.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Unconventional reservoir"
+   ]
+  },
+  {
+   "term": "Shut-in",
+   "abbr": "",
+   "def": "To close a well so that it stops flowing, for testing, maintenance or because of low demand or safety concerns.",
+   "specialty": "production",
+   "see": [
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Sidetrack",
+   "abbr": "",
+   "def": "A new wellbore drilled out from an existing hole, usually to bypass an obstruction or to reach a different target.",
+   "specialty": "drilling",
+   "see": [
+    "Cement plug",
+    "Fishing"
+   ]
+  },
+  {
+   "term": "Skin",
+   "abbr": "",
+   "def": "A number describing extra flow resistance near the wellbore. A positive skin means damage that reduces flow, and a negative skin means stimulation that improves it.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation damage",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Solution gas",
+   "abbr": "",
+   "def": "Natural gas dissolved in crude oil under reservoir pressure. It comes out of solution as pressure falls.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Gas-oil ratio"
+   ]
+  },
+  {
+   "term": "Solution gas drive",
+   "abbr": "",
+   "def": "A drive mechanism in which gas coming out of solution from the oil as pressure falls expands and pushes oil toward the well.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Sour gas",
+   "abbr": "",
+   "def": "Natural gas containing hydrogen sulphide, and sometimes carbon dioxide, in amounts above specifications. It is toxic and corrosive and needs special materials and procedures.",
+   "specialty": "hse",
+   "see": [
+    "Hydrogen sulphide",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Source rock",
+   "abbr": "",
+   "def": "A rock rich in organic matter that, under heat and pressure, generates oil and gas.",
+   "specialty": "geoscience",
+   "see": [
+    "Kerogen",
+    "Maturity"
+   ]
+  },
+  {
+   "term": "Specific gravity",
+   "abbr": "SG",
+   "def": "The ratio of a substance's density to the density of a reference, which is water for liquids and air for gases.",
+   "specialty": "general",
+   "see": [
+    "API gravity"
+   ]
+  },
+  {
+   "term": "Spud",
+   "abbr": "",
+   "def": "To begin drilling a new well. The spud date is when drilling starts.",
+   "specialty": "drilling",
+   "see": [
+    "Drill string"
+   ]
+  },
+  {
+   "term": "Static pressure",
+   "abbr": "",
+   "def": "The pressure in a reservoir or well when there is no flow, at a given time and depth.",
+   "specialty": "reservoir",
+   "see": [
+    "Bottomhole pressure",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Stimulation",
+   "abbr": "",
+   "def": "Any treatment such as acidizing or hydraulic fracturing that is meant to improve a well's ability to produce.",
+   "specialty": "completions",
+   "see": [
+    "Acidizing",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Stock tank barrel",
+   "abbr": "STB",
+   "def": "A barrel of oil measured at standard surface conditions, after dissolved gas has left it. Reservoir volumes are converted to this basis using the formation volume factor.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation volume factor",
+    "Barrel"
+   ]
+  },
+  {
+   "term": "Stuck pipe",
+   "abbr": "",
+   "def": "A situation in which the drill string cannot be moved freely up, down or in rotation, because of cuttings, differential sticking or a collapsing hole.",
+   "specialty": "drilling",
+   "see": [
+    "Fishing"
+   ]
+  },
+  {
+   "term": "Subsea",
+   "abbr": "",
+   "def": "Equipment and wells on the seabed, such as trees, manifolds and flowlines, connected to a distant platform or vessel.",
+   "specialty": "production",
+   "see": [
+    "Deepwater",
+    "Xmas tree"
+   ]
+  },
+  {
+   "term": "Sweetening",
+   "abbr": "",
+   "def": "Removing hydrogen sulphide and carbon dioxide from gas or liquids, usually with amine solutions.",
+   "specialty": "midstream",
+   "see": [
+    "Sour gas",
+    "Hydrogen sulphide",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Tight gas",
+   "abbr": "",
+   "def": "Natural gas in reservoirs with very low permeability, typically less than 0.1 millidarcy, that normally need fracturing to produce at economic rates.",
+   "specialty": "reservoir",
+   "see": [
+    "Unconventional reservoir",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Total depth",
+   "abbr": "TD",
+   "def": "The final depth reached by a well, from where drilling stops.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth"
+   ]
+  },
+  {
+   "term": "Trap",
+   "abbr": "",
+   "def": "A geometry of rock layers and seals that stops migrating hydrocarbons and collects them in a reservoir. Types include anticlines, fault traps and stratigraphic traps.",
+   "specialty": "geoscience",
+   "see": [
+    "Seal",
+    "Reservoir"
+   ]
+  },
+  {
+   "term": "True vertical depth",
+   "abbr": "TVD",
+   "def": "The straight-down vertical distance from a surface reference to a point in the well, regardless of the well's path. Pressures depend on TVD.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth",
+    "Hydrostatic pressure"
+   ]
+  },
+  {
+   "term": "Tubing",
+   "abbr": "",
+   "def": "The pipe run inside the casing through which oil and gas are produced to surface, or fluids are injected.",
+   "specialty": "completions",
+   "see": [
+    "Casing",
+    "Packer",
+    "Annulus"
+   ]
+  },
+  {
+   "term": "Unconventional reservoir",
+   "abbr": "",
+   "def": "A reservoir, such as shale or tight sandstone, with such low permeability that wells need horizontal drilling and hydraulic fracturing to produce economically.",
+   "specialty": "reservoir",
+   "see": [
+    "Conventional reservoir",
+    "Shale",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Underbalanced drilling",
+   "abbr": "UBD",
+   "def": "Drilling with the mud pressure kept lower than the formation pressure so that the well flows while drilling. It reduces formation damage but needs special equipment for control.",
+   "specialty": "drilling",
+   "see": [
+    "Pore pressure",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Upstream",
+   "abbr": "",
+   "def": "The exploration and production part of the oil and gas business, covering finding, drilling and producing hydrocarbons.",
+   "specialty": "general",
+   "see": [
+    "Midstream",
+    "Downstream"
+   ]
+  },
+  {
+   "term": "Viscosity",
+   "abbr": "",
+   "def": "A fluid's resistance to flow. Thick fluids like heavy oil have high viscosity, and gases have low viscosity. It is commonly measured in centipoise.",
+   "specialty": "reservoir",
+   "see": [
+    "Heavy oil",
+    "Darcy's law"
+   ]
+  },
+  {
+   "term": "Vogel equation",
+   "abbr": "",
+   "def": "An empirical equation for the inflow performance of a solution gas drive well producing below its bubble point, which gives a curved relation between rate and pressure.",
+   "specialty": "production",
+   "see": [
+    "Inflow performance relationship",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Volatile oil",
+   "abbr": "",
+   "def": "A light oil with a high amount of dissolved gas that shrinks strongly when it is brought to surface and lies between black oil and gas condensate.",
+   "specialty": "reservoir",
+   "see": [
+    "Black oil",
+    "Phase envelope"
+   ]
+  },
+  {
+   "term": "Water cut",
+   "abbr": "",
+   "def": "The fraction of a well's total liquid production that is water, expressed as a percentage.",
+   "specialty": "production",
+   "see": [
+    "Produced water",
+    "Water drive"
+   ]
+  },
+  {
+   "term": "Water drive",
+   "abbr": "",
+   "def": "A drive mechanism in which water from an aquifer moves into a reservoir as oil and gas are produced, pushing hydrocarbons toward the wells.",
+   "specialty": "reservoir",
+   "see": [
+    "Aquifer",
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Water saturation",
+   "abbr": "Sw",
+   "def": "The fraction of a rock's pore volume filled with water. Hydrocarbon saturation is one minus water saturation.",
+   "specialty": "reservoir",
+   "see": [
+    "Saturation",
+    "Connate water",
+    "Resistivity"
+   ]
+  },
+  {
+   "term": "Waterflooding",
+   "abbr": "",
+   "def": "Injecting water into a reservoir through injection wells to hold pressure and sweep oil toward producing wells. It is the most common secondary recovery method.",
+   "specialty": "reservoir",
+   "see": [
+    "Secondary recovery",
+    "Injection well"
+   ]
+  },
+  {
+   "term": "Wax",
+   "abbr": "",
+   "def": "Heavy paraffin hydrocarbons that solidify from crude oil as temperature falls and may build up inside tubing and pipelines.",
+   "specialty": "production",
+   "see": [
+    "Paraffin",
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Well control",
+   "abbr": "",
+   "def": "The methods and equipment used to keep formation fluids from flowing into a well uncontrollably, by managing pressure with fluid weight and barriers such as the blowout preventer.",
+   "specialty": "hse",
+   "see": [
+    "Kick",
+    "Blowout preventer",
+    "Barrier"
+   ]
+  },
+  {
+   "term": "Well test",
+   "abbr": "",
+   "def": "A flow and shut-in test of a well, recording rates and pressures to find reservoir properties such as permeability and skin and the deliverability of the well.",
+   "specialty": "reservoir",
+   "see": [
+    "Pressure buildup",
+    "Drill stem test"
+   ]
+  },
+  {
+   "term": "Wellbore",
+   "abbr": "",
+   "def": "The hole drilled by the bit, including any casing or liner installed in it.",
+   "specialty": "general",
+   "see": [
+    "Casing",
+    "Downhole"
+   ]
+  },
+  {
+   "term": "Wellhead",
+   "abbr": "",
+   "def": "The equipment at the surface of a well that supports the casing and tubing and contains the valves that control flow and pressure.",
+   "specialty": "production",
+   "see": [
+    "Xmas tree",
+    "Choke"
+   ]
+  },
+  {
+   "term": "Wet gas",
+   "abbr": "",
+   "def": "Natural gas that contains enough heavier components to produce some liquid at surface, even though it is gas in the reservoir.",
+   "specialty": "reservoir",
+   "see": [
+    "Dry gas",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Wettability",
+   "abbr": "",
+   "def": "The tendency of a rock surface to be coated by one fluid, such as water or oil, in the presence of another. It affects how oil is held and displaced.",
+   "specialty": "reservoir",
+   "see": [
+    "Capillary pressure",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Wireline",
+   "abbr": "",
+   "def": "A thin cable used to lower tools, gauges and logging instruments into a well. A slickline is a single strand, and an electric line carries signals.",
+   "specialty": "completions",
+   "see": [
+    "Wireline logging",
+    "Intervention"
+   ]
+  },
+  {
+   "term": "Wireline logging",
+   "abbr": "",
+   "def": "Lowering measuring tools on an electric cable into an open well to record rock properties such as resistivity, density, porosity and natural radioactivity.",
+   "specialty": "geoscience",
+   "see": [
+    "Formation evaluation",
+    "Logging while drilling"
+   ]
+  },
+  {
+   "term": "Workover",
+   "abbr": "",
+   "def": "Major maintenance on an existing well, such as replacing tubing or repairing a pump, that often needs a rig to be placed over the well.",
+   "specialty": "completions",
+   "see": [
+    "Intervention",
+    "Coiled tubing"
+   ]
+  },
+  {
+   "term": "X-ray diffraction",
+   "abbr": "XRD",
+   "def": "A laboratory method that identifies the minerals in a rock sample by how it scatters X-rays. It is used to understand clays and reservoir quality.",
+   "specialty": "geoscience",
+   "see": [
+    "Core",
+    "Lithology"
+   ]
+  },
+  {
+   "term": "Xmas tree",
+   "abbr": "",
+   "def": "The assembly of valves, spools and fittings on top of a wellhead that controls the flow of oil and gas from the well. It is also called a Christmas tree.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Choke",
+    "Subsea"
+   ]
+  },
+  {
+   "term": "Yield point",
+   "abbr": "YP",
+   "def": "A measure of the resisting force in a drilling fluid at flow, which indicates its ability to carry cuttings upward.",
+   "specialty": "drilling",
+   "see": [
+    "Drilling fluid",
+    "Cuttings"
+   ]
+  },
+  {
+   "term": "Z-factor",
+   "abbr": "Z",
+   "def": "The gas deviation factor, a number that corrects the ideal gas law for the real behaviour of natural gas at high pressure and temperature. It is close to one at low pressure.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Formation volume factor"
+   ]
+  },
+  {
+   "term": "Zonal isolation",
+   "abbr": "",
+   "def": "Keeping different formation layers sealed from each other behind the casing, usually with cement, so that fluids from one zone cannot flow into another.",
+   "specialty": "completions",
+   "see": [
+    "Cementing",
+    "Casing"
+   ]
+  }
+ ]
+}

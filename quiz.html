@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  PETROPATH INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Career quiz | PetroPath</title>
+<meta name="description" content="A short quiz that points you to the petroleum engineering specialty that may fit you best, with first steps and a free learning roadmap.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/petropath.css">
+<link rel="stylesheet" href="assets/css/pages/quiz.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/petropath.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="index.html" aria-label="PetroPath home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html" aria-current="page">Quiz</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Sheet 13 · Career quiz</p>
+    <h1>Which specialty <span class="pale">fits you?</span></h1>
+    <p class="serif">Answer eight short questions about how you like to work, where, and on what. The quiz points to the petroleum engineering specialty that matches best, with first steps you can take this week. It is a starting point, not a verdict.</p>
+    <div class="acts"><a class="btn p" href="#quiz">Start the quiz</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Scroll the drawing sideways</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Decision tree drawing, scrollable" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="qt qd"><title id="qt">Decision tree from your preferences to a specialty</title><desc id="qd">A flowchart. A first decision asks whether you prefer the office, the field or the plant. Three more decisions lead to seven boxes, one for each specialty. The drilling box is marked in orange as the example target.</desc><defs><marker id="qa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><path d="M308 56 H115 V126" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M380 92 V126" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M452 56 H645 V126" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M67 162 H62 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M163 162 H168 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M332 162 H274 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M380 198 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M428 162 H486 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M597 162 H592 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M693 162 H698 V288" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#qa)"/><path d="M380 20.0 L455.0 56 L380 92.0 L305.0 56Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="380" y="54" text-anchor="middle">Where do you</text><text x="380" y="67" text-anchor="middle">work best?</text><path d="M115 126.0 L180.0 162 L115 198.0 L50.0 162Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="160" text-anchor="middle">Rocks and</text><text x="115" y="173" text-anchor="middle">models?</text><path d="M380 126.0 L445.0 162 L380 198.0 L315.0 162Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="380" y="160" text-anchor="middle">Hands-on</text><text x="380" y="173" text-anchor="middle">kit?</text><path d="M645 126.0 L710.0 162 L645 198.0 L580.0 162Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="645" y="160" text-anchor="middle">Plants and</text><text x="645" y="173" text-anchor="middle">people?</text><rect x="16" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="22" y="304" style="font-size:9px">01</text><text x="62" y="323" text-anchor="middle">Geoscience</text><rect x="122" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="128" y="304" style="font-size:9px">02</text><text x="168" y="323" text-anchor="middle">Reservoir</text><rect x="228" y="290" width="92" height="44" fill="var(--pay)" stroke="var(--orange)" stroke-width="2"/><text class="bl" x="234" y="304" style="font-size:9px">03</text><text x="274" y="323" text-anchor="middle" class="or">Drilling</text><rect x="334" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="340" y="304" style="font-size:9px">04</text><text x="380" y="323" text-anchor="middle">Completions</text><rect x="440" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="446" y="304" style="font-size:9px">05</text><text x="486" y="323" text-anchor="middle">Production</text><rect x="546" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="552" y="304" style="font-size:9px">06</text><text x="592" y="323" text-anchor="middle">Midstream</text><rect x="652" y="290" width="92" height="44" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text class="bl" x="658" y="304" style="font-size:9px">07</text><text x="698" y="323" text-anchor="middle">HSE</text><text class="sm bl" x="296" y="40" text-anchor="end">office</text><text class="sm bl" x="388" y="114">field</text><text class="sm bl" x="464" y="40">plant or site</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Project</span><b>PetroPath</b></div>
+     <div><span>Sheet</span><b>13 of 13</b></div>
+     <div><span>Title</span><b>Career quiz</b></div>
+     <div><span>Scale / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Sheet 13 is a schematic of the idea. The quiz scores all eight answers together, so it is not a strict tree.</p>
+</div>
+
+<section class="band warm" id="quiz" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Sheet 13 · The quiz</p>
+  <h2 class="head2">Eight questions, <span class="pale">no right answers.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">Pick the option that sounds most like you, even if none is perfect. Nothing is sent anywhere. Your last result is kept only in this browser.</p>
+  <div class="quiz" id="quiz-app" aria-live="off">
+   <p class="noscript-note">Loading the quiz. It needs JavaScript. Without it, browse the <a href="specialties/index.html">seven specialty sheets</a> instead.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Key takeaways for students</p><h2 class="head2">How to use <span class="pale">your result.</span></h2></div>
+  <ul class="bullets"><li><span>The result shows a match of interests, not a prediction of your career. Many engineers change specialty over time.</span></li><li><span>Read the sheet for your top two matches and compare. The runner-up is often a close second.</span></li><li><span>Use the free learning roadmap to try a first small project before you commit to a choice.</span></li></ul>
+ </div>
+</section>
+<nav class="wrap" aria-label="Previous and next sheet" style="margin-top:56px">
+ <div class="pn">
+  <a href="roadmap.html" rel="prev"><span class="mono">Previous sheet · 12</span><span class="nm">Learning roadmap</span></a>
+  <a href="index.html" rel="next"><span class="mono">Next sheet · Home</span><span class="nm">Home</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Title block">
+   <div><span>Project</span><b>PetroPath</b></div>
+   <div><span>Sheet</span><b>13 of 13</b></div>
+   <div><span>Title</span><b>CAREER QUIZ</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>As of</span><b>6 Dec 2026</b></div>
+  </div>
+  <p>PetroPath is free for every petroleum engineering student. Facts come from the sources listed on each sheet.</p>
+ </div>
+</footer>
+<script>
+(function(){
+var T={
+ qOf:'Question {i} of {n}',
+ back:'Back',next:'Next',seeResult:'See my result',retake:'Retake quiz',
+ pickOne:'Choose one option to continue.',
+ loadErr:'The quiz could not load. Please refresh the page.',
+ resultKicker:'Your top match',
+ runnerUp:'Runner-up',
+ why:'Why it fits',day:'A typical day',steps:'Three first steps',
+ sheetLink:'Read the {name} sheet',roadmapLink:'See its free learning roadmap',
+ runnerLink:'Read the {name} sheet',
+ scoresH:'How all seven scored',
+ pct:'{p}%',
+ disclaimer:'This is a guide to your interests, not a prediction. Try the runner-up too.',
+ names:{geoscience:'Geoscience & petrophysics',reservoir:'Reservoir engineering',drilling:'Drilling engineering',completions:'Completions & stimulation',production:'Production engineering',midstream:'Midstream, processing & refining',hse:'HSE'}
+};
+var ORDER=['geoscience','reservoir','drilling','completions','production','midstream','hse'];
+var KEY='pp-quiz-v1';
+var app=document.getElementById('quiz-app'),Q,answers=[],step=0;
+function fmt(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]})}
+function nm(id){return T.names[id]||id}
+function score(){
+ var s={},tot=0;ORDER.forEach(function(k){s[k]=0});
+ answers.forEach(function(a,i){var w=Q.questions[i].options[a].w;Object.keys(w).forEach(function(k){if(k in s){s[k]+=w[k];tot+=w[k]}})});
+ var rank=ORDER.slice().sort(function(a,b){return s[b]-s[a]||ORDER.indexOf(a)-ORDER.indexOf(b)});
+ return {s:s,tot:tot||1,rank:rank};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function restore(){
+ try{var a=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(Array.isArray(a)&&a.length===Q.questions.length&&a.every(function(v,i){return Number.isInteger(v)&&v>=0&&v<Q.questions[i].options.length}))return a}catch(e){}
+ return null;
+}
+function focusEl(sel){var e=app.querySelector(sel);if(e)e.focus({preventScroll:false})}
+function renderQ(){
+ var n=Q.questions.length,q=Q.questions[step],cur=answers[step];
+ var h='<div class="q-top"><p class="mono" id="q-prog" aria-live="polite">'+PP.esc(fmt(T.qOf,{i:step+1,n:n}))+'</p>'+
+  '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+(step+1)+'" aria-label="'+PP.esc(fmt(T.qOf,{i:step+1,n:n}))+'"><i style="width:'+Math.round((step+1)/n*100)+'%"></i></div></div>'+
+  '<form class="q-form" novalidate><fieldset><legend tabindex="-1">'+PP.esc(q.q)+'</legend><div class="opts">';
+ q.options.forEach(function(o,i){
+  h+='<div class="opt"><input type="radio" name="q'+step+'" id="q'+step+'o'+i+'" value="'+i+'"'+(cur===i?' checked':'')+'><label for="q'+step+'o'+i+'"><span class="k" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="t">'+PP.esc(o.t)+'</span></label></div>';
+ });
+ h+='</div></fieldset><p class="q-hint" id="q-hint" role="status"></p><div class="acts q-nav"><button type="button" class="btn s" data-a="back"'+(step===0?' disabled':'')+'>'+PP.esc(T.back)+'</button>'+
+  '<button type="submit" class="btn p" data-a="next">'+PP.esc(step===n-1?T.seeResult:T.next)+'</button></div></form>';
+ app.innerHTML=h;
+ var f=app.querySelector('form');
+ f.addEventListener('change',function(e){if(e.target.name==='q'+step){answers[step]=+e.target.value;app.querySelector('#q-hint').textContent=''}});
+ f.addEventListener('submit',function(e){e.preventDefault();
+  if(answers[step]==null){app.querySelector('#q-hint').textContent=T.pickOne;return}
+  if(step<n-1){step++;renderQ();focusEl('legend')}else{answers.length=n;save();renderResult();focusEl('.res h2')}
+ });
+ f.querySelector('[data-a=back]').addEventListener('click',function(){if(step>0){step--;renderQ();focusEl('legend')}});
+}
+function renderResult(){
+ var r=score(),top=r.rank[0],run=r.rank[1],R=Q.results[top]||{};
+ var pc=function(k){return Math.round(r.s[k]/r.tot*100)};
+ var steps=(R.first_steps||[]).map(function(s){return '<li>'+PP.esc(s)+'</li>'}).join('');
+ var bars=r.rank.map(function(k,i){return '<li'+(i===0?' class="top"':'')+'><span class="nm">'+PP.esc(nm(k))+'</span><span class="trk"><i style="width:'+pc(k)+'%"></i></span><span class="val">'+PP.esc(fmt(T.pct,{p:pc(k)}))+'</span></li>'}).join('');
+ app.innerHTML='<div class="res"><p class="mono">'+PP.esc(T.resultKicker)+'</p><h2 tabindex="-1">'+PP.esc(nm(top))+'</h2>'+
+  '<div class="res-grid"><div><h3>'+PP.esc(T.why)+'</h3><p class="serif">'+PP.esc(R.why)+'</p><h3>'+PP.esc(T.day)+'</h3><p class="serif">'+PP.esc(R.day)+'</p></div>'+
+  '<div><h3>'+PP.esc(T.steps)+'</h3><ol class="steps">'+steps+'</ol></div></div>'+
+  '<div class="acts"><a class="btn p" href="specialties/'+PP.esc(top)+'.html">'+PP.esc(fmt(T.sheetLink,{name:nm(top)}))+'</a><a class="btn s" href="roadmap.html#'+PP.esc(top)+'">'+PP.esc(T.roadmapLink)+'</a></div>'+
+  '<p class="runner"><span class="mono">'+PP.esc(T.runnerUp)+'</span> <b>'+PP.esc(nm(run))+'</b> <span class="pale">('+PP.esc(fmt(T.pct,{p:pc(run)}))+')</span> <a href="specialties/'+PP.esc(run)+'.html">'+PP.esc(fmt(T.runnerLink,{name:nm(run)}))+'</a></p>'+
+  '<h3 class="scores-h">'+PP.esc(T.scoresH)+'</h3><ul class="scores">'+bars+'</ul>'+
+  '<p class="note">'+PP.esc(T.disclaimer)+'</p>'+
+  '<div class="acts"><button type="button" class="btn s" data-a="retake">'+PP.esc(T.retake)+'</button></div></div>';
+ app.querySelector('[data-a=retake]').addEventListener('click',function(){answers=[];step=0;clear();renderQ();focusEl('legend')});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ PP.load('data/quiz.json').then(function(d){
+  Q=d;var saved=restore();
+  if(saved){answers=saved;renderResult()}else renderQ();
+ }).catch(function(e){console.warn(e.message);app.innerHTML='<p class="noscript-note">'+PP.esc(T.loadErr)+'</p>'});
+});
+})();
+</script>
+</body>
+</html>

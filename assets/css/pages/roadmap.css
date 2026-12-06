@@ -1,0 +1,61 @@
+/* Sheet 12 · Learning roadmap */
+.dwg .bx{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 5}
+.dwg .ln{stroke:var(--ink);stroke-width:1;fill:none}
+.dwg .wp{stroke:var(--ink);stroke-width:3;fill:none}
+.dwg .cs{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+.dwg .tk{stroke:var(--blue);stroke-width:1.5;fill:none}
+.dwg .lb{font:500 12px var(--mono);fill:var(--blue);letter-spacing:.04em}
+.dwg .su{fill:var(--blue)}
+.dwg .tg{fill:var(--orange)}
+.dwg .tgl{fill:none;stroke:var(--orange);stroke-width:2}
+.rm-jump{display:grid;gap:12px;margin:26px 0 8px}
+.fg{display:flex;flex-wrap:wrap;gap:8px}
+.fb{min-height:44px;min-width:44px;padding:0 14px;font:400 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:4px;cursor:pointer}
+.fb:hover{border-color:var(--ink)}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rm-list{margin:28px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.rm-list li{padding:14px 0;border-bottom:1px solid var(--edge)}
+.rm-list .t{font:500 17px/1.3 Inter,sans-serif}
+.rm-list .t a{text-underline-offset:3px;color:var(--blue)}
+.rm-spec{padding-block:36px;border-top:1.5px solid var(--ink);margin-top:36px;scroll-margin-top:16px}
+.rm-spec:first-child{margin-top:0}
+.rm-spec:target,.rm-spec.on{box-shadow:inset 3px 0 0 var(--blue);padding-inline-start:16px}
+.rm-spec h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
+.rm-spec .serif{margin-top:10px;max-width:760px}
+.rm-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.rm-stage{border-top:1.5px solid var(--ink)}
+.rm-stage h4{margin:10px 0 12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.rm-cards{display:grid;gap:12px}
+.rm-card{padding:12px 14px;background:var(--bg);border:1px solid var(--edge);border-radius:4px}
+.rm-card h5{margin:0;font:500 16px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
+.rm-card h5 a{color:var(--ink);text-underline-offset:3px}
+.rm-card h5 a:hover{color:var(--blue)}
+.rm-card .prov{margin-top:2px;font-size:14px;color:var(--sec)}
+.rm-lab{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rm-lab span{padding:1px 6px;border:1px solid var(--edge);font:400 11px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--sec)}
+.rm-lab .free{border-color:var(--blue);color:var(--blue)}
+.rm-lab .paid{background:var(--pay);border-color:var(--orange-t);color:var(--orange-t)}
+.rm-card .cost{margin-top:6px;font:400 12px/1.4 var(--mono);color:var(--sec);overflow-wrap:anywhere}
+.rm-card .why{margin-top:8px;font-size:15px;line-height:1.45}
+.rm-card .cv{margin-top:8px;font-size:13px;line-height:1.4;color:var(--pale)}
+.rm-empty{padding:14px;border:1px dashed var(--pale);color:var(--sec);font-size:15px}
+.rm-prac{margin-top:28px}
+.rm-prac h4{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.rm-prac .rm-cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rm-read{margin-top:24px}
+.rm-err{padding:24px;border:1px dashed var(--pale);color:var(--sec)}
+.rm-tbl .paidtag{display:inline-block;margin-inline-end:8px;padding:1px 6px;background:var(--pay);border:1px solid var(--orange-t);color:var(--orange-t);font:500 11px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.rm-tbl .freetag{display:inline-block;margin-inline-end:8px;padding:1px 6px;border:1px solid var(--blue);color:var(--blue);font:500 11px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.rm-tbl tr.pd td:first-child{box-shadow:inset 3px 0 0 var(--orange-t)}
+.rm-tbl td a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+.rm-tbl .note2{display:block;margin-top:4px;font-size:13px;color:var(--pale)}
+@media(max-width:900px){
+ .rm-stages{grid-template-columns:minmax(0,1fr)}
+ .rm-prac .rm-cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .fb{flex:1 1 auto}
+}
+.rm-card p,.rm-list p,.rm-tbl td{overflow-wrap:anywhere}
+.rm-tbl td a{word-break:break-word}
+.rm-tbl td:last-child,.rm-tbl td:last-child a{overflow-wrap:normal;word-break:normal;white-space:nowrap}
