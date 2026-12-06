@@ -1,0 +1,945 @@
+{
+  "as_of": "2026-12-05",
+  "companies": [
+    {
+      "name": "Saudi Aramco",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "الظهران، السعودية",
+      "main_regions": [
+        "السعودية"
+      ],
+      "countries_count_claim": "أكثر من 50",
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "يذكر الموقع أنها تعمل في أكثر من 50 دولة؛ ولم تُذكر مدينة المقر في تلك الصفحة",
+      "graduate_program": null,
+      "careers_url": "https://www.aramco.com/en/careers",
+      "website": "https://www.aramco.com",
+      "verified": true,
+      "source_name": "موقع Saudi Aramco (من نحن)",
+      "source_url": "https://www.aramco.com/en/about-us"
+    },
+    {
+      "name": "ADNOC",
+      "former_names": [
+        "Abu Dhabi National Oil Company"
+      ],
+      "type": "National oil company",
+      "hq": "أبوظبي، الإمارات",
+      "main_regions": [
+        "الإمارات"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.adnoc.ae",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "QatarEnergy",
+      "former_names": [
+        "Qatar Petroleum"
+      ],
+      "type": "National oil company",
+      "hq": "الدوحة، قطر",
+      "main_regions": [
+        "قطر"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.qatarenergy.qa",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Sonatrach",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "الجزائر العاصمة، الجزائر",
+      "main_regions": [
+        "الجزائر"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.sonatrach.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Kuwait Petroleum Corporation",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "مدينة الكويت، الكويت",
+      "main_regions": [
+        "الكويت"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "refining"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.kpc.com.kw",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "NIOC (National Iranian Oil Company)",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "طهران، إيران",
+      "main_regions": [
+        "إيران"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.nioc.ir",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Petrobras",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "ريو دي جانيرو، البرازيل",
+      "main_regions": [
+        "البرازيل"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "geoscience",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://petrobras.com.br",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Petronas",
+      "former_names": [
+        "Petroliam Nasional Berhad"
+      ],
+      "type": "National oil company",
+      "hq": "كوالالمبور، ماليزيا",
+      "main_regions": [
+        "ماليزيا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "refining"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.petronas.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "CNPC / PetroChina",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "بكين، الصين",
+      "main_regions": [
+        "الصين",
+        "آسيا الوسطى"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.petrochina.com.cn",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Sinopec",
+      "former_names": [
+        "China Petroleum & Chemical Corporation"
+      ],
+      "type": "National oil company",
+      "hq": "بكين، الصين",
+      "main_regions": [
+        "الصين"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "refining",
+        "midstream",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.sinopec.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "CNOOC",
+      "former_names": [
+        "China National Offshore Oil Corporation"
+      ],
+      "type": "National oil company",
+      "hq": "بكين، الصين",
+      "main_regions": [
+        "الصين",
+        "المياه البحرية في جنوب شرق آسيا",
+        "غيانا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.cnooc.com.cn",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Equinor",
+      "former_names": [
+        "Statoil"
+      ],
+      "type": "International major",
+      "hq": "ستافنغر، النرويج",
+      "main_regions": [
+        "النرويج",
+        "البرازيل",
+        "الولايات المتحدة"
+      ],
+      "countries_count_claim": "أكثر من 20 (مكاتب)",
+      "specialties": [
+        "production",
+        "geoscience",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "الموقع: مراكز قوة أساسية في النرويج والولايات المتحدة والبرازيل وأنغولا والمملكة المتحدة وكندا؛ ومكاتب في أكثر من 20 دولة؛ ولم تُذكر مدينة المقر",
+      "graduate_program": null,
+      "careers_url": "https://www.equinor.com/careers",
+      "website": "https://www.equinor.com",
+      "verified": true,
+      "source_name": "موقع Equinor (من نحن)",
+      "source_url": "https://www.equinor.com/about-us"
+    },
+    {
+      "name": "ExxonMobil",
+      "former_names": [],
+      "type": "International major",
+      "hq": "سبرينغ، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "غيانا",
+        "قطر"
+      ],
+      "countries_count_claim": "أكثر من 56",
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "يذكر الموقع عمليات في أكثر من 56 دولة؛ ولم يُذكر المقر والمناطق في تلك الصفحة",
+      "graduate_program": null,
+      "careers_url": "https://corporate.exxonmobil.com/careers",
+      "website": "https://www.exxonmobil.com",
+      "verified": true,
+      "source_name": "موقع ExxonMobil (من نحن)",
+      "source_url": "https://corporate.exxonmobil.com/who-we-are"
+    },
+    {
+      "name": "Chevron",
+      "former_names": [],
+      "type": "International major",
+      "hq": "سان رامون، كاليفورنيا، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "كازاخستان",
+        "أستراليا",
+        "غيانا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أتمّت الاستحواذ على Hess في يوليو 2025 (نحو 53 مليار دولار)",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.chevron.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2025/7/18/chevron-completes-53-billion-hess-takeover-following-lengthy-exxon-arbitration/"
+    },
+    {
+      "name": "Shell",
+      "former_names": [],
+      "type": "International major",
+      "hq": "لندن، المملكة المتحدة",
+      "main_regions": [
+        "نيجيريا",
+        "البرازيل",
+        "قطر",
+        "الولايات المتحدة"
+      ],
+      "countries_count_claim": "أكثر من 70",
+      "specialties": [
+        "production",
+        "midstream",
+        "geoscience"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "يذكر الموقع أنها توظف 85,000 شخص في أكثر من 70 دولة؛ ولم يُذكر المقر والمناطق في تلك الصفحة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.shell.com",
+      "verified": true,
+      "source_name": "موقع Shell (من نحن)",
+      "source_url": "https://www.shell.com/about-us.html"
+    },
+    {
+      "name": "TotalEnergies",
+      "former_names": [
+        "Total",
+        "Total S.A."
+      ],
+      "type": "International major",
+      "hq": "كوربفوا، فرنسا",
+      "main_regions": [
+        "فرنسا",
+        "نيجيريا",
+        "البرازيل",
+        "عُمان"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.totalenergies.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "BP",
+      "former_names": [
+        "British Petroleum"
+      ],
+      "type": "International major",
+      "hq": "لندن، المملكة المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "مصر",
+        "العراق",
+        "أذربيجان"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "geoscience"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "تأكد رابط الوظائف على موقع BP؛ ولم يُذكر المقر والمناطق وعدد الدول في تلك الصفحة",
+      "graduate_program": null,
+      "careers_url": "https://careers.bp.com/",
+      "website": "https://www.bp.com",
+      "verified": true,
+      "source_name": "موقع BP (من نحن)",
+      "source_url": "https://www.bp.com/en/global/corporate/who-we-are.html"
+    },
+    {
+      "name": "Eni",
+      "former_names": [
+        "Ente Nazionale Idrocarburi"
+      ],
+      "type": "International major",
+      "hq": "روما، إيطاليا",
+      "main_regions": [
+        "إيطاليا",
+        "ليبيا",
+        "مصر",
+        "إندونيسيا"
+      ],
+      "countries_count_claim": "62",
+      "specialties": [
+        "production",
+        "reservoir",
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "الموقع: المقر الرئيسي المسجل في Piazzale Enrico Mattei 1 بروما؛ وعمليات في 62 دولة (بيانات 31.12.2025)؛ ووُصفت بأنها شركة تقنيات طاقة",
+      "graduate_program": null,
+      "careers_url": "https://www.eni.com/en-IT/careers.html",
+      "website": "https://www.eni.com",
+      "verified": true,
+      "source_name": "موقع Eni (من نحن)",
+      "source_url": "https://www.eni.com/en-IT/about-us.html"
+    },
+    {
+      "name": "ConocoPhillips",
+      "former_names": [],
+      "type": "International major",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "النرويج",
+        "كندا",
+        "قطر"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "reservoir",
+        "completions"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أتمّت الاستحواذ على Marathon Oil في نوفمبر 2024 (نحو 22.5 مليار دولار)",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.conocophillips.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2024/11/22/conocophillips-completes-22-5-billion-acquisition-of-marathon-oil"
+    },
+    {
+      "name": "SLB",
+      "former_names": [
+        "Schlumberger"
+      ],
+      "type": "Oilfield services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "السعودية",
+        "الولايات المتحدة",
+        "النرويج",
+        "البرازيل"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir",
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أتمّت الاستحواذ على ChampionX في يوليو 2025 (نحو 7.8 مليارات دولار)",
+      "graduate_program": null,
+      "careers_url": "https://careers.slb.com",
+      "website": "https://www.slb.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2025/7/16/slb-completes-7-8-billion-championx-acquisition/"
+    },
+    {
+      "name": "Halliburton",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "السعودية",
+        "الشرق الأوسط"
+      ],
+      "countries_count_claim": "أكثر من 70",
+      "specialties": [
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "يذكر الموقع أنها تأسست عام 1919 وتعمل في أكثر من 70 دولة؛ ولم تُذكر مدينة المقر والمناطق في تلك الصفحة",
+      "graduate_program": null,
+      "careers_url": "https://careers.halliburton.com/",
+      "website": "https://www.halliburton.com",
+      "verified": true,
+      "source_name": "موقع Halliburton (من نحن)",
+      "source_url": "https://www.halliburton.com/en/about-us"
+    },
+    {
+      "name": "Baker Hughes",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "الشرق الأوسط",
+        "أوروبا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "completions",
+        "midstream"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أتمّت صفقة الاستحواذ على Chart Industries في يوليو 2026 (نحو 13.6 مليار دولار)؛ وتضيف قطاعا ثالثا",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.bakerhughes.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/7/16/baker-hughes-closes-chart-acquisition-adds-third-operating-segment/"
+    },
+    {
+      "name": "Weatherford",
+      "former_names": [],
+      "type": "Oilfield services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الشرق الأوسط",
+        "الولايات المتحدة",
+        "أمريكا اللاتينية"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling",
+        "completions",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أعلنت نتائج السنة الكاملة 2025 (فبراير 2026)؛ ولم تُستخرج الأرقام",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.weatherford.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "NOV (National Oilwell Varco)",
+      "former_names": [
+        "National Oilwell Varco"
+      ],
+      "type": "Oilfield services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "الشرق الأوسط",
+        "عالميا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling",
+        "production",
+        "completions"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.nov.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Transocean",
+      "former_names": [],
+      "type": "Offshore driller",
+      "hq": "شتاينهاوزن، سويسرا",
+      "main_regions": [
+        "خليج المكسيك",
+        "بحر الشمال",
+        "البرازيل",
+        "الشرق الأوسط"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أتمّت الاستحواذ على Valaris في 1 ديسمبر 2026 (أُعلن في فبراير 2026، نحو 5.8 مليارات دولار بالأسهم بالكامل)؛ وأسطول من 68 وحدة حفر",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.transocean.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/12/1/transocean-closes-valaris-acquisition-bringing-fleet-to-68-drilling-units/"
+    },
+    {
+      "name": "Valaris",
+      "former_names": [
+        "Ensco"
+      ],
+      "type": "Offshore driller",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "خليج المكسيك",
+        "بحر الشمال",
+        "الشرق الأوسط",
+        "البرازيل"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "استحوذت عليها Transocean (اكتمل في 1 ديسمبر 2026)؛ ولم تعد Valaris شركة مستقلة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.valaris.com",
+      "verified": true,
+      "source_name": "World Oil",
+      "source_url": "https://worldoil.com/news/2026/12/1/transocean-closes-valaris-acquisition-bringing-fleet-to-68-drilling-units/"
+    },
+    {
+      "name": "Nabors",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "السعودية",
+        "الشرق الأوسط"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.nabors.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Helmerich & Payne",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "تولسا، أوكلاهوما، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة",
+        "أمريكا اللاتينية"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.helmerichpayne.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "ADES Holding",
+      "former_names": [],
+      "type": "Land driller",
+      "hq": "الرياض، السعودية",
+      "main_regions": [
+        "السعودية",
+        "الشرق الأوسط"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "drilling"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.adesholding.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Saipem",
+      "former_names": [],
+      "type": "Engineering contractor",
+      "hq": "سان دوناتو ميلانيزي، إيطاليا",
+      "main_regions": [
+        "إيطاليا",
+        "الشرق الأوسط",
+        "المياه البحرية حول العالم"
+      ],
+      "countries_count_claim": "أكثر من 50",
+      "specialties": [
+        "drilling",
+        "production",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يكتمل اندماج Subsea7 حتى نوفمبر 2026: 13 موافقة من أصل 16 من جهات مكافحة الاحتكار، والشركة المدمجة Saipem7، والإتمام مستهدف مطلع 2027 (OE Digital، 19 نوفمبر 2026)",
+      "graduate_program": null,
+      "careers_url": "https://www.saipem.com/en/people/careers",
+      "website": "https://www.saipem.com",
+      "verified": true,
+      "source_name": "موقع Saipem (من نحن)",
+      "source_url": "https://www.saipem.com/en/about-us"
+    },
+    {
+      "name": "TechnipFMC",
+      "former_names": [
+        "FMC Technologies",
+        "Technip"
+      ],
+      "type": "Oilfield services",
+      "hq": "لندن، المملكة المتحدة",
+      "main_regions": [
+        "البرازيل",
+        "بحر الشمال",
+        "خليج المكسيك"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.technipfmc.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Technip Energies",
+      "former_names": [
+        "Technip (انفصال عن TechnipFMC، 2021)"
+      ],
+      "type": "Engineering contractor",
+      "hq": "نانتير، فرنسا",
+      "main_regions": [
+        "أوروبا",
+        "الشرق الأوسط",
+        "آسيا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.ten.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Viridien",
+      "former_names": [
+        "CGG"
+      ],
+      "type": "Geoscience services",
+      "hq": "ماسي، فرنسا",
+      "main_regions": [
+        "المسح الزلزالي البحري عالميا",
+        "الشرق الأوسط",
+        "بحر الشمال"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "غيّرت اسمها من CGG إلى Viridien في 2025",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.viridien.com",
+      "verified": true,
+      "source_name": "Marine Technology News",
+      "source_url": "https://www.marinetechnologynews.com/news/rebrands-viridien-636825"
+    },
+    {
+      "name": "TGS",
+      "former_names": [
+        "TGS-NOPEC Geophysical Company",
+        "PGS (اندمجت فيها)"
+      ],
+      "type": "Geoscience services",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "أمريكا الشمالية",
+        "النرويج",
+        "بيانات متعددة العملاء عالميا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "اندمجت مع PGS، واكتمل الاندماج في 1 يوليو 2024",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.tgs.com",
+      "verified": true,
+      "source_name": "Nasdaq (بيان صحفي من GlobeNewswire)",
+      "source_url": "https://www.nasdaq.com/press-release/tgs-and-pgs-merger-completed-2024-07-01"
+    },
+    {
+      "name": "Enbridge",
+      "former_names": [],
+      "type": "Midstream",
+      "hq": "كالغاري، ألبرتا، كندا",
+      "main_regions": [
+        "كندا",
+        "الولايات المتحدة"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.enbridge.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    },
+    {
+      "name": "Kinder Morgan",
+      "former_names": [],
+      "type": "Midstream",
+      "hq": "هيوستن، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "الولايات المتحدة"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "midstream",
+        "hse"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "لم يُتحقق منه في هذه الجولة",
+      "graduate_program": null,
+      "careers_url": "",
+      "website": "https://www.kindermorgan.com",
+      "verified": true,
+      "source_name": "",
+      "source_url": ""
+    }
+  ]
+}

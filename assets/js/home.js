@@ -5,22 +5,31 @@
 (function(){
 'use strict';
 var root=document.documentElement,rm=root.classList.contains('rm');
+var AR=root.getAttribute('lang')==='ar';
+var L=AR?{
+ md:'MD (م)',surface:'السطح',pay:'المكمن',perfs:'تثقيب',m:'م',liner:'بطانة',
+ stages:[[0,'السطح'],[1,'حفر فتحة 36″'],[80,'إنزال أنبوب التغليف التوجيهي 30″'],[600,'إنزال أنابيب التغليف السطحية 20″'],[1800,'إنزال أنابيب التغليف 13⅜″'],[2900,'إنزال أنابيب تغليف الإنتاج 9⅝″'],[3100,'داخل المنطقة المنتجة'],[3260,'أسفل المنطقة المنتجة، تثبيت البطانة 7″'],[3400,'الوصول إلى العمق الكلي'],[3480,'تم بلوغ العمق الكلي']]
+}:{
+ md:'MD (m)',surface:'SURFACE',pay:'PAY',perfs:'Perfs',m:'m',liner:'liner',
+ stages:[[0,'Surface'],[1,'Drilling 36″ hole'],[80,'Running 30″ conductor'],[600,'Running 20″ surface casing'],[1800,'Running 13⅜″ casing'],[2900,'Running 9⅝″ production casing'],[3100,'In the pay zone'],[3260,'Below the pay, setting 7″ liner'],[3400,'Reaching total depth'],[3480,'Total depth reached']]
+};
+var LR=AR?'\u200E':'';
 var D=3500,TOP=40,H=640,CX=110,NS='http://www.w3.org/2000/svg';
 var y=function(d){return TOP+d/D*H};
 var home=document.body,drill=document.getElementById('drill');
 if(!drill)return;
 
 /* ---------- build the schematic ---------- */
-var mono='font-family="IBM Plex Mono,monospace"';
-var CAS=[['30"',40,0,80],['20"',31,0,600],['13⅜"',23,0,1800],['9⅝"',17,0,2900],['7" liner',12,2800,3400]];
+var mono='font-family="IBM Plex Mono,IBM Plex Sans Arabic,monospace"';
+var CAS=[['30"',40,0,80],['20"',31,0,600],['13⅜"',23,0,1800],['9⅝"',17,0,2900],['7" '+L.liner,12,2800,3400]];
 var CASN=['30″ conductor','20″ surface','13⅜″ intermediate','9⅝″ production','7″ liner'];
 var s='<defs><pattern id="hh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--sec)" stroke-width="1"/></pattern>'
  +'<clipPath id="cb"><rect id="cbr" x="0" y="'+TOP+'" width="520" height="0"/></clipPath></defs>';
 s+='<rect id="pay" x="30" y="'+y(3100)+'" width="480" height="'+(y(3260)-y(3100))+'" fill="var(--orange)" opacity="0"/>';
 [3100,3260].forEach(function(d){s+='<line x1="34" x2="510" y1="'+y(d)+'" y2="'+y(d)+'" stroke="var(--sec)" stroke-dasharray="4 5" stroke-width=".7"/>'});
 for(var d=0;d<=D;d+=500)s+='<line x1="28" x2="36" y1="'+y(d)+'" y2="'+y(d)+'" stroke="var(--ink)"/><text x="24" y="'+(y(d)+3.5)+'" text-anchor="end" font-size="9.5" '+mono+' fill="var(--sec)">'+d+'</text>';
-s+='<line x1="36" x2="36" y1="'+TOP+'" y2="'+(TOP+H)+'" stroke="var(--ink)"/><text x="4" y="'+(TOP-14)+'" font-size="10" '+mono+' fill="var(--sec)">MD (m)</text>';
-s+='<line x1="46" x2="'+(CX+60)+'" y1="'+TOP+'" y2="'+TOP+'" stroke="var(--blue)" stroke-width="1.5"/><text x="46" y="'+(TOP-6)+'" font-size="9.5" '+mono+' fill="var(--blue)">SURFACE</text>';
+s+='<line x1="36" x2="36" y1="'+TOP+'" y2="'+(TOP+H)+'" stroke="var(--ink)"/><text x="4" y="'+(TOP-14)+'" font-size="10" '+mono+' fill="var(--sec)">'+L.md+'</text>';
+s+='<line x1="46" x2="'+(CX+60)+'" y1="'+TOP+'" y2="'+TOP+'" stroke="var(--blue)" stroke-width="1.5"/><text x="46" y="'+(TOP-6)+'" font-size="9.5" '+mono+' fill="var(--blue)">'+L.surface.toUpperCase()+'</text>';
 /* open hole, drawn to the bit */
 s+='<g clip-path="url(#cb)"><rect x="'+(CX-6)+'" y="'+TOP+'" width="12" height="'+H+'" fill="var(--warm)" stroke="var(--ink)" stroke-width="1"/></g>';
 /* casing strings: appear when the shoe is passed */
@@ -32,13 +41,13 @@ CAS.forEach(function(c,i){
   +'<line x1="'+(CX-w)+'" x2="'+(CX-w)+'" y1="'+y(a)+'" y2="'+y(b)+'" stroke="var(--ink)" stroke-width="2.2"/><line x1="'+(CX+w)+'" x2="'+(CX+w)+'" y1="'+y(a)+'" y2="'+y(b)+'" stroke="var(--ink)" stroke-width="2.2"/>'
   +'<path d="M'+(CX-w)+' '+y(b)+' l-5 0 l5 -6Z M'+(CX+w)+' '+y(b)+' l5 0 l-5 -6Z" fill="var(--ink)"/></g>'
   +'<g class="lbl"><line x1="'+(CX+w+8)+'" y1="'+(y(b)-3)+'" x2="162" y2="'+(ly-3)+'" stroke="var(--blue)" stroke-width=".8"/><circle cx="'+(CX+w+8)+'" cy="'+(y(b)-3)+'" r="2" fill="var(--blue)"/>'
-  +'<text x="166" y="'+(ly+1)+'" font-size="9.5" '+mono+' fill="var(--ink)">'+c[0]+'<tspan fill="var(--sec)"> '+b+' m</tspan></text></g></g>';
+  +'<text x="166" y="'+(ly+1)+'" font-size="9.5" '+mono+' fill="var(--ink)">'+c[0]+'<tspan fill="var(--sec)"> '+LR+b+' '+L.m+'</tspan></text></g></g>';
 });
 /* completion appears at the reservoir */
 s+='<g class="cas" id="cmp"><g class="cg">';
 for(var p=3130;p<=3240;p+=18)s+='<path d="M'+(CX+12)+' '+y(p)+' l15 0 M'+(CX-12)+' '+y(p)+' l-15 0" stroke="var(--orange)" stroke-width="2.2"/>';
-s+='</g><g class="lbl"><line x1="'+(CX+28)+'" y1="'+y(3185)+'" x2="162" y2="'+(y(3185)+8)+'" stroke="var(--orange)" stroke-width=".8"/><text x="166" y="'+(y(3185)+12)+'" font-size="9.5" '+mono+' fill="var(--orange-t)">Perfs 3130–3240 m</text></g></g>';
-s+='<g class="lbl"><text x="166" y="'+(y(3100)-5)+'" font-size="9" '+mono+' fill="var(--orange-t)">PAY 3100–3260</text></g>';
+s+='</g><g class="lbl"><line x1="'+(CX+28)+'" y1="'+y(3185)+'" x2="162" y2="'+(y(3185)+8)+'" stroke="var(--orange)" stroke-width=".8"/><text x="166" y="'+(y(3185)+12)+'" font-size="9.5" '+mono+' fill="var(--orange-t)">'+L.perfs+' '+LR+'3130–3240 '+L.m+'</text></g></g>';
+s+='<g class="lbl"><text x="166" y="'+(y(3100)-5)+'" font-size="9" '+mono+' fill="var(--orange-t)">'+L.pay.toUpperCase()+' '+LR+'3100–3260</text></g>';
 /* bit */
 s+='<g id="bit"><path d="M'+(CX-9)+' 0 L'+(CX+9)+' 0 L'+(CX+5)+' 9 L'+(CX-5)+' 9Z" fill="var(--ink)"/><path d="M'+(CX-5)+' 9 L'+CX+' 14 L'+(CX+5)+' 9Z" fill="var(--blue)"/></g>';
 /* log tracks drawn alongside, clipped to bit depth */
@@ -58,7 +67,7 @@ for(d=0;d<=D;d+=8){
  gp+=(d?'L':'M')+gx.toFixed(1)+' '+y(d).toFixed(1);rp+=(d?'L':'M')+rx.toFixed(1)+' '+y(d).toFixed(1);
 }
 s+='<g clip-path="url(#cb)"><path d="'+gp+'" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="'+rp+'" fill="none" stroke="var(--blue)" stroke-width="1.2"/></g>';
-s+='<text x="'+(g0+gw-3)+'" y="'+(y(3185)+3)+'" text-anchor="end" font-size="9" '+mono+' fill="var(--orange-t)">PAY</text>';
+s+='<text x="'+(g0+gw-3)+'" y="'+(y(3185)+3)+'" text-anchor="end" font-size="9" '+mono+' fill="var(--orange-t)">'+L.pay.toUpperCase()+'</text>';
 var wellEl=document.getElementById('well');
 wellEl.innerHTML='<svg viewBox="0 0 520 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+s+'</svg>';
 var cbr=document.getElementById('cbr'),bit=document.getElementById('bit'),payEl=document.getElementById('pay');
@@ -69,7 +78,7 @@ style.textContent='.cas .cg{transform-box:fill-box;transform-origin:50% 0;transi
 document.head.appendChild(style);
 
 /* ---------- wording for each depth band ---------- */
-var STAGES=[[0,'Surface'],[1,'Drilling 36″ hole'],[80,'Running 30″ conductor'],[600,'Running 20″ surface casing'],[1800,'Running 13⅜″ casing'],[2900,'Running 9⅝″ production casing'],[3100,'In the pay zone'],[3260,'Below the pay, setting 7″ liner'],[3400,'Reaching total depth'],[3480,'Total depth reached']];
+var STAGES=L.stages;
 var stage=document.getElementById('stage'),depthEl=document.getElementById('depth');
 function stageFor(d){var t=STAGES[0][1];for(var i=0;i<STAGES.length;i++)if(d>=STAGES[i][0])t=STAGES[i][1];return t}
 
@@ -153,12 +162,13 @@ else{
 }
 
 /* ---------- data: counts and floating fields ---------- */
-function kindOf(t){t=(t||'').toLowerCase();if(t.indexOf('national')>-1)return 'noc';if(t.indexOf('major')>-1||t.indexOf('midstream')>-1)return 'major';return 'service'}
+function kindOf(t){t=(t||'').toLowerCase();if(t.indexOf('national')>-1||t.indexOf('وطني')>-1)return 'noc';if(t.indexOf('major')>-1||t.indexOf('midstream')>-1||t.indexOf('كبرى')>-1||t.indexOf('الأوسط')>-1)return 'major';return 'service'}
 function boot(){
  if(!window.PP)return setTimeout(boot,30);
  Promise.all([PP.load('data/companies.json'),PP.load('data/tools.json'),PP.load('data/logos.json').catch(function(){return {}}),PP.load('data/countries.json').catch(function(){return null})]).then(function(r){
   var co=(r[0].companies||[]).filter(function(c){return PP.url(c.website)}),tl=(r[1].tools||[]).filter(function(t){return PP.url(t.url)}),lg=r[2]||{};
-  var items=co.map(function(c){return {name:c.name,url:c.website,kind:kindOf(c.type),label:c.type}});
+  var TL=document.documentElement.lang==='ar'?{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط'}:{};
+  var items=co.map(function(c){return {name:c.name,url:c.website,kind:kindOf(c.type),label:TL[c.type]||c.type}});
   PP.logos(document.getElementById('co-field'),items,lg.companies||{});
   PP.logos(document.getElementById('tl-field'),tl.map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});
   document.querySelectorAll('.ff .lg').forEach(function(a){a.setAttribute('role','listitem')});

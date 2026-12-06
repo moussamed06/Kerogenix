@@ -4,12 +4,19 @@
 var PP=window.PP=window.PP||{};
 var root=document.documentElement;
 root.classList.add('js');
+/* Shared UI strings; Arabic pages (<html lang="ar">) get the Arabic set. */
+var AR=root.getAttribute('lang')==='ar';
+PP.t=AR?{confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',founder:'مؤسس PetroPath',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)'}
+ :{confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',founder:'Founder of PetroPath',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)'};
 
 PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 
 /* Fetch JSON relative to the site root. <html data-root=""> or "../". */
 PP.load=function(path){
  /* Data is bundled in assets/js/data.js (window.PP_DATA); fall back to fetching the JSON file. */
+ /* Arabic pages (<html lang="ar">) use data/ar/*.json, bundled in assets/js/data-ar.js, and fall back to English. */
+ var ar=root.getAttribute('lang')==='ar'&&window.PP_DATA_AR&&window.PP_DATA_AR[path];
+ if(ar)return Promise.resolve(JSON.parse(JSON.stringify(ar)));
  var bundled=window.PP_DATA&&window.PP_DATA[path];
  if(bundled)return Promise.resolve(JSON.parse(JSON.stringify(bundled)));
  var base=root.getAttribute('data-root')||'';
@@ -18,8 +25,8 @@ PP.load=function(path){
   return r.json();
  }).catch(function(e){
   /* never leave a "Loading" placeholder on screen */
-  document.querySelectorAll('.noscript-note').forEach(function(n){if(/^Loading/.test(n.textContent.trim()))n.textContent='This part could not load. Please refresh the page.'});
-  var st=document.getElementById('src-total');if(st&&/^Loading/.test(st.textContent))st.textContent='Sources could not load. Please refresh the page.';
+  document.querySelectorAll('.noscript-note').forEach(function(n){if(/^Loading/.test(n.textContent.trim()))n.textContent=PP.t.loadFail});
+  var st=document.getElementById('src-total');if(st&&/^Loading/.test(st.textContent))st.textContent=PP.t.srcFail;
   throw e;
  });
 };
@@ -29,7 +36,7 @@ PP.url=function(u){return /^https?:\/\//i.test(u||'')?u:''};
 
 /* "to confirm" tag for unverified items. Returns an HTML string ('' when verified). */
 PP.confirm=function(item){
- return item&&item.verified===false?' <span class="tag-confirm" title="Not yet checked against a primary source">to confirm</span>':'';
+ return item&&item.verified===false?' <span class="tag-confirm" title="'+PP.t.confirmTitle+'">'+PP.t.confirm+'</span>':'';
 };
 
 /* Render a de-duplicated sources list. Items: {source_name|name, source_url|url, as_of, verified}. */
@@ -43,7 +50,7 @@ PP.sources=function(listEl,items){
   if(seen[key])return;
   seen[key]=1;
   out.push('<li><span>'+(url?'<a href="'+PP.esc(url)+'" rel="noopener">'+PP.esc(name)+'</a>':PP.esc(name))+PP.confirm(it)+
-   (it.as_of?'<span class="asof">As of '+PP.esc(it.as_of)+'</span>':'')+'</span></li>');
+   (it.as_of?'<span class="asof">'+PP.t.asOf+PP.esc(it.as_of)+'</span>':'')+'</span></li>');
  });
  listEl.innerHTML=out.join('');
 };
@@ -82,7 +89,7 @@ PP.nav=function(){
 PP.credit=function(){
  var f=document.querySelector('footer.site');if(!f||f.querySelector('.credit'))return;
  var root=document.documentElement.getAttribute('data-root')||'';
- f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">Created by</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">Founder of PetroPath</span></div></div>');
+ f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">'+PP.t.createdBy+'</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">'+PP.t.founder+'</span></div></div>');
 };
 
 /* Theme switch: gas flame = light mode, oil drop = dark mode. Choice is kept in localStorage. */
@@ -92,15 +99,30 @@ PP.theme=function(){
  function cur(){var t=root.getAttribute('data-theme');return t||(mq&&mq.matches?'dark':'light')}
  var gas='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.4A4.8 4.8 0 0 1 12 17.7a4.8 4.8 0 0 1-4.8-4.8c0-2.2 1.2-3.6 2.2-4.8.3 1.6 1 2.6 2 3.1-.5-3.2.2-6 .6-8.7z" fill="currentColor"/><path d="M12 11.2c.9 1.5 2.2 2.4 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.1.7-1.8 1.3-2.4.2.6.5.9.9 1.1z" fill="var(--bg)"/><path d="M7 21.5h10" stroke="currentColor" stroke-width="1.6"/></svg>';
  var oil='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9.6 7 6 10.6 6 15a6 6 0 0 0 12 0c0-4.4-3.6-8-6-12.5z" fill="currentColor"/><path d="M9.2 15.4a2.9 2.9 0 0 0 2.4 2.8" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/></svg>';
- var g=document.createElement('div');g.className='theme-sw';g.setAttribute('role','group');g.setAttribute('aria-label','Colour mode');
- g.innerHTML='<button type="button" data-t="light" title="Gas: light mode">'+gas+'<span class="vh">Gas (light mode)</span></button><button type="button" data-t="dark" title="Oil: dark mode">'+oil+'<span class="vh">Oil (dark mode)</span></button>';
+ var g=document.createElement('div');g.className='theme-sw';g.setAttribute('role','group');g.setAttribute('aria-label',PP.t.mode);
+ g.innerHTML='<button type="button" data-t="light" title="'+PP.t.gas+'">'+gas+'<span class="vh">'+PP.t.gasVh+'</span></button><button type="button" data-t="dark" title="'+PP.t.oil+'">'+oil+'<span class="vh">'+PP.t.oilVh+'</span></button>';
  function paint(){var c=cur();g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===c?'true':'false')})}
  g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');root.setAttribute('data-theme',t);try{localStorage.setItem('pp-theme',t)}catch(x){}paint()});
  if(mq&&mq.addEventListener)mq.addEventListener('change',paint);
  nav.appendChild(g);paint();
 };
 
-function init(){PP.theme();PP.nav();PP.stackLabels();PP.credit()}
+/* Language switch: English pages live at the site root, Arabic copies under ar/ with the same file names.
+   data-root on <html> always points to the site root, so the twin page is found from the path. */
+PP.lang=function(){
+ var nav=document.querySelector('nav.top');if(!nav||nav.querySelector('.lang-sw'))return;
+ var r=document.documentElement,isAr=r.getAttribute('lang')==='ar';
+ var base=new URL(r.getAttribute('data-root')||'./',location.href).pathname,path=location.pathname;
+ var rel=path.indexOf(base)===0?path.slice(base.length):path.replace(/^\//,'');
+ if(isAr)rel=rel.replace(/^ar\//,'');
+ var href=base+(isAr?'':'ar/')+rel+location.hash;
+ var a=document.createElement('a');a.className='lang-sw';a.href=href;
+ if(isAr){a.lang='en';a.hreflang='en';a.textContent='English'}else{a.lang='ar';a.hreflang='ar';a.setAttribute('dir','rtl');a.textContent='\u0627\u0644\u0639\u0631\u0628\u064a\u0629'}
+ a.addEventListener('click',function(){try{localStorage.setItem('pp-lang',isAr?'en':'ar')}catch(x){}});
+ var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(a,sw);else nav.appendChild(a);
+};
+
+function init(){PP.theme();PP.lang();PP.nav();PP.stackLabels();PP.credit()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 

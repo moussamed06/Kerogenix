@@ -1,0 +1,96 @@
+/* PetroPath Arabic (RTL) overrides. Loaded only by Arabic pages, after every other stylesheet.
+   Everything is scoped to html[dir=rtl]. Drawings (svg), code and URLs stay LTR. */
+
+/* ---------- type ---------- */
+html[dir=rtl]{--mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --serif:"Noto Naskh Arabic","Source Serif 4",Georgia,serif;--ar-sans:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+html[dir=rtl] body{font-family:var(--ar-sans);line-height:1.65}
+html[dir=rtl] :is(h1,h2,h3,h4,h5,.btn,.lg,.fb,input,button,select,textarea,.kit h3,.rm-card h5,.rm-list .t,.gl-g dt,.gl-l,.quiz legend,.ctr b,.dwg .mn,.dwg .ttl,.pn .nm,.idx .nm,.rev td.n,.demand .big,footer.site .credit b,.card h3,.card p,.depth,.big b,.gl-g dt .ab){font-family:var(--ar-sans)}
+html[dir=rtl] :is(.mono,.tb span,.tb b,.rev th,.idx th,.idx .sh,.idx .tl,.tag-confirm,.rm-lab span,.rm-tbl .paidtag,.rm-tbl .freetag,.strip i,.lg small,.logo-legend,.ctr span,.quiz .res h3,.rm-stage h4,.rm-prac h4,.cmd .cp,.menu-btn,.credit-k,.note,.sp span,.q-hint,.linkgrid a span,.srcgrp h3,.sources .asof,.sources li:before,.fcount){font-family:var(--mono);text-transform:none}
+html[dir=rtl] .mono{font-size:13px;line-height:1.5}
+html[dir=rtl] .serif{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.8}
+html[dir=rtl] .depth,html[dir=rtl] .big b,html[dir=rtl] .px,html[dir=rtl] .az a,html[dir=rtl] .az span{font-family:var(--mono)}
+html[dir=rtl] .depth{font-family:Inter,var(--ar-sans);direction:ltr}
+
+/* Arabic letters join: no tracking anywhere (SVG attributes such as the logo keep theirs) */
+html[dir=rtl] :is(h1,h2,h3,h4,h5,.head2,.mono,.btn,.lg,.kw,.kw .w,.card *,.idx .nm,.pn .nm,.rev th,.rev td.n,.gl-l,.gl-g dt,.quiz legend,.ctr b,.menu-btn,.depth,.big b,.px,.strip i,.tb span,.idx th,.tag-confirm,.cmd .cp,.credit b,.credit-k,.kit h3,.card h3,.rm-spec h3,.rm-stage h4,.rm-prac h4,.rm-lab span,.logo-legend,.ctr span,.quiz .res h3,.lg small,.demand .big,.tl-list .yr,.sp span){letter-spacing:0}
+html[dir=rtl] h1,html[dir=rtl] h2{line-height:1.3}
+html[dir=rtl] h3{line-height:1.4}
+html[dir=rtl] .card h1{line-height:1.35}
+html[dir=rtl] .card h2{line-height:1.4}
+
+/* drawings, code and urls stay left-to-right */
+html[dir=rtl] svg{direction:ltr}
+html[dir=rtl] :is(code,pre,.cmd code,.cmd,kbd,samp){direction:ltr;text-align:left}
+html[dir=rtl] .logo{direction:ltr}
+
+/* ---------- shared layout ---------- */
+html[dir=rtl] .skip{left:auto;right:-999px}
+html[dir=rtl] .skip:focus{left:auto;right:8px}
+html[dir=rtl] nav.top .links{margin-left:0;margin-right:auto}
+html[dir=rtl] .menu-btn{margin-left:0;margin-right:auto}
+html[dir=rtl] .theme-sw{margin-left:0;margin-right:10px}
+html[dir=rtl] .theme-sw button+button{border-left:0;border-right:1px solid var(--ink)}
+html[dir=rtl] .copy{border-right:0;border-left:1px solid var(--edge)}
+html[dir=rtl] .tb div{border-right:0;border-left:1px solid var(--edge)}
+html[dir=rtl] .tb div:last-child{border-left:0}
+html[dir=rtl] .rev th,html[dir=rtl] .rev td,html[dir=rtl] .idx th{text-align:right}
+html[dir=rtl] .tag-confirm{margin-left:0;margin-right:8px}
+html[dir=rtl] .tl-list .tk:before{left:auto;right:8px;border-left:0;border-right:1px solid var(--ink)}
+html[dir=rtl] .tl-list .tk:after{left:auto;right:3px}
+html[dir=rtl] .pn a+a{border-left:0;border-right:1px solid var(--edge);text-align:left}
+html[dir=rtl] .pn a{text-align:right}
+html[dir=rtl] .pn a+a{text-align:left}
+html[dir=rtl] .lang-sw{margin-inline-start:10px}
+@media(max-width:1320px){
+ html[dir=rtl] nav.top .links a[aria-current=page]{box-shadow:inset -3px 0 0 var(--blue);padding-left:4px;padding-right:12px}
+ html:not(.js)[dir=rtl] nav.top .links{margin-right:0}
+}
+@media(max-width:900px){
+ html[dir=rtl] .copy{border-left:0}
+}
+@media(max-width:600px){
+ html[dir=rtl] .tb div{border-left:1px solid var(--edge)}
+ html[dir=rtl] .tb div:nth-child(2n){border-left:0}
+}
+
+/* ---------- home ---------- */
+html[dir=rtl] .px{right:auto;left:-4px;letter-spacing:0;direction:ltr}
+html[dir=rtl] .sp li{transform:translateX(calc((1 - clamp(0,calc(var(--pay)*9 - var(--i)),1))*-24px))}
+html[dir=rtl] .sp a{border-left:1px solid var(--edge);border-right:4px solid var(--orange)}
+html[dir=rtl] .sp a:hover,html[dir=rtl] .sp a:focus-visible{border-color:var(--ink);border-right-color:var(--orange)}
+html[dir=rtl] .dev[data-dev=wipe] .card{clip-path:inset(0 0 0 calc((1 - var(--p))*100%))}
+html[dir=rtl] .strip{transform:translateX(calc((1 - var(--sy))*130px))}
+html[dir=rtl] .wch:nth-of-type(odd) .card{margin-left:auto;margin-right:0}
+html[dir=rtl] .wch:nth-of-type(even) .card{margin-right:auto;margin-left:0}
+html[dir=rtl] .home-foot .logo{margin-left:0;margin-right:-8px}
+html[dir=rtl] .mk{left:auto;right:0}
+html[dir=rtl] .kw .w{letter-spacing:0}
+@media(max-width:800px){
+ html[dir=rtl] .well{padding:6px 0 6px 8px}
+ html[dir=rtl] .serif{font-size:18px}
+ html[dir=rtl] .wch .card{margin-left:0!important;margin-right:0!important}
+}
+
+/* ---------- glossary / roadmap / quiz / tools / world / specialties ---------- */
+html[dir=rtl] .gl-t:target{box-shadow:inset -3px 0 0 var(--blue);padding-left:0;padding-right:12px}
+html[dir=rtl] .gl-g dt .ab{margin-left:0;margin-right:6px}
+html[dir=rtl] .rm-spec:target,html[dir=rtl] .rm-spec.on{box-shadow:inset -3px 0 0 var(--blue)}
+html[dir=rtl] .rm-tbl tr.pd td:first-child{box-shadow:inset -3px 0 0 var(--orange-t)}
+html[dir=rtl] .quiz .scores .val,html[dir=rtl] .bar-row .val{text-align:left}
+html[dir=rtl] .bar-row .rk{margin-right:0;margin-left:6px}
+html[dir=rtl] .bar-row .val small{margin-left:0;margin-right:3px}
+html[dir=rtl] .quiz .res .acts .btn{text-align:center}
+html[dir=rtl] .lic i,html[dir=rtl] .logo-legend i{margin-right:0;margin-left:6px}
+html[dir=rtl] .notes li{padding:12px 22px 12px 0}
+html[dir=rtl] .notes li:before{left:auto;right:0}
+html[dir=rtl] .spec-grid>div{padding:18px 0 18px 16px}
+html[dir=rtl] .kit{border-left:0;border-right:1px solid var(--edge);margin-right:0;padding-right:0}
+html[dir=rtl] .ctr div{border-right:0;border-left:1px solid var(--edge)}
+html[dir=rtl] .ctr div:last-child{border-left:0}
+html[dir=rtl] .tl-t .empty td{text-align:center}
+html[dir=rtl] .gl-empty{text-align:center}
+@media(max-width:600px){
+ html[dir=rtl] .ctr div{border-left:0}
+}
+html[dir=rtl] .home-foot .logo{align-self:flex-start}
