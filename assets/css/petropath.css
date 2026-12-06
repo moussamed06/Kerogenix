@@ -174,6 +174,15 @@ footer.site .credit div{display:flex;flex-direction:column;gap:2px}
 footer.site .credit-k{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
 footer.site .credit b{font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 footer.site .credit-s{font-size:13px;color:var(--sec)}
+/* special thanks: the last strip on every page */
+footer.site .thanks{max-width:1240px;margin:20px auto 0;padding:16px 16px 0;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+footer.site .th-k{margin:0;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
+footer.site .th-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+footer.site .th-i{display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font:500 13px Inter,system-ui,sans-serif;min-height:32px}
+footer.site a.th-i:hover b,footer.site a.th-i:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+footer.site .th-i i{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
+footer.site .th-i svg{width:20px;height:20px;display:block}
+footer.site .th-i img{width:22px;height:22px;border-radius:50%;display:block}
 
 /* theme switch: gas flame (light) / oil drop (dark) */
 .theme-sw{display:inline-flex;flex:none;margin-left:10px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
