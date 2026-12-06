@@ -113,8 +113,9 @@ PP.thanks=function(){
   ['U.N.','https://www.univ-nkc.mr/','<img src="'+root+'assets/img/thanks/un.png" alt="" width="28" height="28" loading="lazy">','University of Nouakchott','\u062c\u0627\u0645\u0639\u0629 \u0646\u0648\u0627\u0643\u0634\u0648\u0637'],
   ['UGEM','https://ugem-fst.vercel.app/','<img src="'+root+'assets/img/thanks/ugem.png" alt="" width="28" height="28" loading="lazy">','Union G\u00e9n\u00e9rale des \u00c9tudiants Mauritaniens','\u0627\u0644\u0627\u062a\u062d\u0627\u062f \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0637\u0644\u0627\u0628 \u0627\u0644\u0645\u0648\u0631\u064a\u062a\u0627\u0646\u064a\u064a\u0646']
  ];
- var h=T.map(function(x){var t=x[3]?' title="'+(AR?x[4]:x[3])+'"':'';var inner='<i>'+x[2]+'</i><b>'+x[0]+'</b>';
+ var h=T.map(function(x){var t=x[3]?' title="'+(AR?x[4]:x[3])+'"':'';var inner='<i>'+x[2]+'</i><b dir="ltr">'+x[0]+'</b>';
   return x[1]?'<a class="th-i" href="'+x[1]+'" target="_blank" rel="noopener"'+t+'>'+inner+'</a>':'<span class="th-i"'+t+'>'+inner+'</span>'}).join('');
+ h+='<a class="th-join mono" href="https://ugem-members.vercel.app/" target="_blank" rel="noopener"><img src="'+root+'assets/img/thanks/ugem.png" alt="" width="20" height="20">'+(AR?'\u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0625\u0644\u0649 UGEM':'Join UGEM')+' <span aria-hidden="true">'+(AR?'\u2196':'\u2197')+'</span></a>';
  f.insertAdjacentHTML('beforeend','<section class="thanks" aria-label="'+PP.t.thanks+'"><p class="th-k">'+PP.t.thanks+'</p><div class="th-row">'+h+'</div></section>');
 };
 
