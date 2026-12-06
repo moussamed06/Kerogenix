@@ -48,3 +48,6 @@
  .bar-row{grid-template-columns:84px minmax(0,1fr) 82px;gap:8px;font-size:13px}
  .co.rev td.nm{min-width:0}
 }
+/* company logo badge in the leaders tables: white plate so dark logos stay visible in oil (dark) mode */
+.co-logo{display:flex;align-items:center;justify-content:center;width:96px;height:48px;margin-bottom:10px;padding:6px 8px;background:#fff;border:1px solid var(--edge);border-radius:4px}
+.co-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
