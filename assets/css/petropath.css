@@ -234,4 +234,4 @@ footer.site .th-join:hover,footer.site .th-join:focus-visible{border-color:var(-
 }
 @media(prefers-reduced-motion:reduce){.sb-win{overflow-x:auto}}
 @keyframes sb-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-html[dir=rtl] .sb-track{direction:ltr}
+html[dir=rtl] .sb-win,html[dir=rtl] .sb-track{direction:ltr}
