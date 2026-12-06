@@ -228,7 +228,7 @@
   <p class="serif">مقطع قصير لإنستغرام أو تيك توك أو مجموعة الدفعة. ينتهي بعنوان الموقع ورمز QR، فيستطيع أي شخص فتح الموقع منه.</p>
   <div class="acts"><a class="btn s" href="../assets/video/petropath-reel.mp4" download>نزّل الفيديو (MP4، ‏6 ميغابايت)</a></div>
   </div>
-  <video controls playsinline preload="none" poster="../assets/video/petropath-reel-poster.jpg" aria-label="فيديو تعريفي بموقع PetroPath، مدته 19 ثانية">
+  <video controls playsinline muted loop preload="metadata" poster="../assets/video/petropath-reel-poster.jpg" aria-label="فيديو تعريفي بموقع PetroPath، مدته 19 ثانية">
    <source src="../assets/video/petropath-reel.mp4" type="video/mp4">
   </video>
  </div>
@@ -260,5 +260,11 @@
   <p class="mono">PetroPath · اللوحة 00 · الرئيسية · المراجعة A · 5 ديسمبر 2026</p>
  </div>
 </footer>
+<script>
+(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
+v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
+
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
+</script>
 </body>
 </html>
