@@ -51,3 +51,5 @@
 /* company logo badge in the leaders tables: white plate so dark logos stay visible in oil (dark) mode */
 .co-logo{display:flex;align-items:center;justify-content:center;width:96px;height:48px;margin-bottom:10px;padding:6px 8px;background:#fff;border:1px solid var(--edge);border-radius:4px}
 .co-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+td a.src{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;white-space:nowrap}
+html[dir=rtl] td a.src{font-family:inherit;text-transform:none;font-size:12px}

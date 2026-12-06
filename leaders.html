@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var lsrc=lg[c.name]&&PP.url(lg[c.name].src);
     if(lsrc)nm='<span class="co-logo"><img src="'+PP.esc(lsrc)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>'+nm;
     var fm=(c.former_names&&c.former_names.length)?'<br><span class="none">formerly '+PP.esc(c.former_names.join(', '))+'</span>':'';
-    var nr=c.notable_recent&&!/^Not verified/.test(c.notable_recent)?PP.esc(c.notable_recent):'<span class="none">Not checked yet</span>';
+    var nr=c.notable_recent&&!/^Not verified/.test(c.notable_recent)?PP.esc(c.notable_recent)+(PP.url(c.recent_url)?' <a class="src" href="'+PP.esc(PP.url(c.recent_url))+'" rel="noopener">'+'source'+'</a>':''):'<span class="none">Not checked yet</span>';
     return '<tr><td class="nm" data-l="Company">'+nm+PP.confirm(c)+fm+'</td><td>'+PP.esc(c.hq||'')+'</td><td>'+PP.esc((c.main_regions||[]).join(', '))+'</td><td>'+(c.countries_count_claim?PP.esc(c.countries_count_claim)+' (company claim)':'<span class="none">Not stated</span>')+'</td><td>'+nr+'</td><td>'+(cu?'<a href="'+PP.esc(cu)+'" rel="noopener">Careers page</a>':'<span class="none">Not listed</span>')+'</td></tr>';
    }).join('');
   });
