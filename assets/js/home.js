@@ -164,12 +164,12 @@ else{
 }
 
 /* ---------- data: counts and floating fields ---------- */
-function kindOf(t){t=(t||'').toLowerCase();if(t.indexOf('national')>-1||t.indexOf('وطني')>-1)return 'noc';if(t.indexOf('major')>-1||t.indexOf('midstream')>-1||t.indexOf('كبرى')>-1||t.indexOf('الأوسط')>-1)return 'major';return 'service'}
+function kindOf(t){t=(t||'').toLowerCase();if(t.indexOf('national')>-1||t.indexOf('وطني')>-1)return 'noc';if(t.indexOf('major')>-1||t.indexOf('midstream')>-1||t.indexOf('independent')>-1||t.indexOf('كبرى')>-1||t.indexOf('الأوسط')>-1)return 'major';return 'service'}
 function boot(){
  if(!window.PP)return setTimeout(boot,30);
  Promise.all([PP.load('data/companies.json'),PP.load('data/tools.json'),PP.load('data/logos.json').catch(function(){return {}}),PP.load('data/countries.json').catch(function(){return null})]).then(function(r){
   var co=(r[0].companies||[]).filter(function(c){return PP.url(c.website)}),tl=(r[1].tools||[]).filter(function(t){return PP.url(t.url)}),lg=r[2]||{};
-  var TL=document.documentElement.lang==='ar'?{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط'}:{};
+  var TL=document.documentElement.lang==='ar'?{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط','Independent producer':'منتج مستقل'}:{};
   var items=co.map(function(c){return {name:c.name,url:c.website,kind:kindOf(c.type),label:TL[c.type]||c.type}});
   PP.logos(document.getElementById('co-field'),items,lg.companies||{});
   PP.logos(document.getElementById('tl-field'),tl.map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});

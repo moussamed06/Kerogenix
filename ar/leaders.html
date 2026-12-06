@@ -130,6 +130,12 @@
   <div class="tbl-wrap"><table class="rev stack co"><thead><tr><th>الشركة</th><th>المقر</th><th>المناطق الرئيسية</th><th>الدول</th><th>أبرز المستجدات</th><th>الوظائف</th></tr></thead><tbody data-types="Midstream"><tr><td colspan="6"><span class="noscript-note">جارٍ تحميل بيانات الشركات</span></td></tr></tbody></table></div>
  </div>
 </section>
+<section class="band" id="indep">
+ <div class="wrap">
+  <div class="sec-head"><div><p class="mono">اللوحة 05.8 · المنتجون المستقلون</p><h2 class="head2">المنتجون المستقلون <span class="pale">شركات خاصة تستكشف النفط والغاز وتنتجه، غالبًا في أحواض جديدة.</span></h2></div></div>
+  <div class="tbl-wrap"><table class="rev stack co"><thead><tr><th>الشركة</th><th>المقر</th><th>المناطق الرئيسية</th><th>الدول</th><th>أبرز المستجدات</th><th>الوظائف</th></tr></thead><tbody data-types="Independent producer"><tr><td colspan="6"><span class="noscript-note">جارٍ تحميل بيانات الشركات</span></td></tr></tbody></table></div>
+ </div>
+</section>
 <section class="band" id="takeaways">
  <div class="wrap chap">
   <div><p class="mono">أهم ما يجب أن يتذكره الطلاب</p><h2 class="head2">ما الذي تتذكره <span class="pale">من هذه اللوحة.</span></h2></div>
@@ -165,8 +171,8 @@
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- var T={'National oil company':'noc','International major':'major'};
- var TL={'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط'};
+ var T={'National oil company':'noc','International major':'major','Independent producer':'major'};
+ var TL={'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط','Independent producer':'منتج مستقل'};
  Promise.all([PP.load('data/companies.json'),PP.load('data/logos.json').catch(function(){return {}})]).then(function(r){
   var d=r[0],lg=(r[1]&&r[1].companies)||{},cs=d.companies||[];
   PP.logos(document.getElementById('logo-field'),cs.map(function(c){return {name:c.name,url:c.website,kind:T[c.type]||'service',label:TL[c.type]||c.type}}),lg);

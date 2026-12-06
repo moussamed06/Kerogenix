@@ -126,6 +126,12 @@
   <div class="tbl-wrap"><table class="rev stack co"><thead><tr><th>Company</th><th>HQ</th><th>Main regions</th><th>Countries</th><th>Notable recent</th><th>Careers</th></tr></thead><tbody data-types="Midstream"><tr><td colspan="6"><span class="noscript-note">Loading company data</span></td></tr></tbody></table></div>
  </div>
 </section>
+<section class="band" id="indep">
+ <div class="wrap">
+  <div class="sec-head"><div><p class="mono">Sheet 05.8 · INDEPENDENT PRODUCERS</p><h2 class="head2">Independent producers <span class="pale">Privately owned companies that find and produce oil and gas, often in frontier basins.</span></h2></div></div>
+  <div class="tbl-wrap"><table class="rev stack co"><thead><tr><th>Company</th><th>HQ</th><th>Main regions</th><th>Countries</th><th>Notable recent</th><th>Careers</th></tr></thead><tbody data-types="Independent producer"><tr><td colspan="6"><span class="noscript-note">Loading company data</span></td></tr></tbody></table></div>
+ </div>
+</section>
 <section class="band" id="takeaways">
  <div class="wrap chap">
   <div><p class="mono">Key takeaways for students</p><h2 class="head2">What to remember <span class="pale">from this sheet.</span></h2></div>
@@ -161,7 +167,7 @@
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- var T={'National oil company':'noc','International major':'major'};
+ var T={'National oil company':'noc','International major':'major','Independent producer':'major'};
  Promise.all([PP.load('data/companies.json'),PP.load('data/logos.json').catch(function(){return {}})]).then(function(r){
   var d=r[0],lg=(r[1]&&r[1].companies)||{},cs=d.companies||[];
   PP.logos(document.getElementById('logo-field'),cs.map(function(c){return {name:c.name,url:c.website,kind:T[c.type]||'service',label:c.type}}),lg);
