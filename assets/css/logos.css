@@ -28,3 +28,10 @@
 /* tools with no logo file: each monogram gets its own colour (golden-angle hues) */
 .logo-field .lg .ic.tint{background:hsl(var(--h,220) 62% 38%);border-color:transparent}
 .logo-field .lg[data-k=tool] .ic.tint b{color:#fff;font-weight:600}
+
+/* escalator rows (PP.escalator) */
+.logo-field.esc{display:block;padding:24px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.esc-row{position:relative;height:72px;overflow:hidden;direction:ltr}
+.esc-row+.esc-row{border-top:1px dashed var(--edge)}
+.logo-field.esc .lg{position:absolute;left:0;top:8px;animation:none!important;white-space:nowrap;max-width:none;will-change:transform}
+@media(max-width:800px){.esc-row{height:62px}.logo-field.esc .lg{top:7px}}

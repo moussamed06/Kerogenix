@@ -162,3 +162,42 @@ PP.logos=function(el,items,logoMap,opts){
   }).join('');
   el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList.contains('ic')){ic.classList.add('tint');var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';sp.setAttribute('aria-hidden','true');img.replaceWith(sp);});});
 };
+
+/* PP.escalator(el, rows): turn a logo field into an "escalator" of moving rows.
+   Tiles run right to left along row 1; when one leaves on the left it comes back in on the right of row 2, and so on.
+   After the last row it returns to the first. Pauses on hover, keyboard focus, or when off screen. Reduced motion keeps the static wall. */
+PP.escalator=function(el,rows,speed){
+  if(!el||el.classList.contains('esc'))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  speed=speed||38;var GAP=14;
+  var src=[].slice.call(el.querySelectorAll('.lg'));if(!src.length)return;
+  el.classList.add('esc');el.innerHTML='';
+  var rowEls=[];for(var r=0;r<rows;r++){var d=document.createElement('div');d.className='esc-row';el.appendChild(d);rowEls.push(d)}
+  var items=[],L=0,W=0,s0=0,last=0,paused=false,visible=true;
+  function mk(node,hidden){var n=node.cloneNode(true);if(hidden){n.setAttribute('aria-hidden','true');n.setAttribute('tabindex','-1')}return n}
+  function build(){
+    items.forEach(function(it){it.a.remove();it.b.remove()});items=[];W=el.clientWidth;
+    var set=0;L=0;
+    while(set<1||L<rows*W+600){src.forEach(function(t){var a=mk(t,set>0),b=mk(t,true);rowEls[0].appendChild(a);rowEls[0].appendChild(b);items.push({a:a,b:b,w:0,r:0,rb:0})});set++;
+      measure();if(set>6)break}
+    // fix up fallback-image errors on clones
+    el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList&&ic.classList.contains('ic')){ic.classList.add('tint');var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';img.replaceWith(sp)})});
+    place();
+  }
+  function measure(){L=0;items.forEach(function(it){it.w=Math.max(it.a.offsetWidth,it.b.offsetWidth);L+=it.w+GAP;it.off=L})}
+  var mt;function remeasure(){clearTimeout(mt);mt=setTimeout(function(){measure();place()},60)}
+  function put(n,row,x,show){if(!show){n.style.visibility='hidden';return}
+    if(n.parentNode!==rowEls[row])rowEls[row].appendChild(n);n.style.visibility='';n.style.transform='translate3d('+x.toFixed(1)+'px,0,0)'}
+  function place(){
+    for(var i=0;i<items.length;i++){var it=items[i];var s=((it.off+s0)%L+L)%L;var r=Math.floor(s/W),x=W-(s-r*W);
+      put(it.a,Math.min(r,rows-1),x,r<rows);
+      var rp=r-1,xp=x-W;put(it.b,Math.max(0,Math.min(rp,rows-1)),xp,rp>=0&&rp<rows&&xp>-it.w)}
+  }
+  function frame(t){var dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(!paused&&visible){s0+=speed*dt;place()}requestAnimationFrame(frame)}
+  el.addEventListener('mouseenter',function(){paused=true});el.addEventListener('mouseleave',function(){paused=false});
+  el.addEventListener('focusin',function(){paused=true});el.addEventListener('focusout',function(){paused=false});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(el);
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(el.clientWidth!==W)build()},200)});
+  build();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  requestAnimationFrame(frame);
+};

@@ -165,6 +165,10 @@ else{
 
 /* ---------- data: counts and floating fields ---------- */
 function kindOf(t){t=(t||'').toLowerCase();if(t.indexOf('national')>-1||t.indexOf('وطني')>-1)return 'noc';if(t.indexOf('major')>-1||t.indexOf('midstream')>-1||t.indexOf('independent')>-1||t.indexOf('كبرى')>-1||t.indexOf('الأوسط')>-1)return 'major';return 'service'}
+/* order tools so two programs from the same vendor never sit next to each other */
+function spread(list){var g={},o=[];list.forEach(function(t){var v=String(t.vendor||t.name).split(/[\s(]/)[0].toLowerCase();(g[v]=g[v]||[]).push(t)});
+ Object.keys(g).forEach(function(k,ki){var n=g[k].length,ph=((ki*0.618)%1);g[k].forEach(function(t,j){o.push({t:t,p:(j+ph)/n})})});
+ o.sort(function(a,b){return a.p-b.p});return o.map(function(x){return x.t})}
 function boot(){
  if(!window.PP)return setTimeout(boot,30);
  Promise.all([PP.load('data/companies.json'),PP.load('data/tools.json'),PP.load('data/logos.json').catch(function(){return {}}),PP.load('data/countries.json').catch(function(){return null})]).then(function(r){
@@ -172,8 +176,9 @@ function boot(){
   var TL=document.documentElement.lang==='ar'?{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط','Independent producer':'منتج مستقل'}:{};
   var items=co.map(function(c){return {name:c.name,url:c.website,kind:kindOf(c.type),label:TL[c.type]||c.type}});
   PP.logos(document.getElementById('co-field'),items,lg.companies||{});
-  PP.logos(document.getElementById('tl-field'),tl.map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});
+  PP.logos(document.getElementById('tl-field'),spread(tl).map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});
   document.querySelectorAll('.ff .lg').forEach(function(a){a.setAttribute('role','listitem')});
+  if(PP.escalator){PP.escalator(document.getElementById('co-field'),4,40);PP.escalator(document.getElementById('tl-field'),6,40)}
   var tc=document.querySelector('#toolcount');if(tc&&r[1].tools){tc.setAttribute('data-count',r[1].tools.length);if(rm)tc.textContent=r[1].tools.length;measure();req()}
   if(r[3]&&r[3].oil_production_top10){var cc=document.querySelector('#ctrycount');cc.setAttribute('data-count',r[3].oil_production_top10.length);if(rm)cc.textContent=cc.getAttribute('data-count');measure();req()}
  }).catch(function(){});
