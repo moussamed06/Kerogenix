@@ -208,6 +208,22 @@
     "Helmerich & Payne": {
       "src": "https://www.hpinc.com/wp-content/uploads/2025/06/HP.svg",
       "source_url": "https://www.hpinc.com/"
+    },
+    "SMH (Société Mauritanienne des Hydrocarbures)": {
+      "src": "https://smh.mr/wp-content/uploads/2024/02/Logo-SMH-1.png",
+      "source_url": "https://smh.mr/"
+    },
+    "Gazprom": {
+      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/11/Gazprom-Logo.svg/250px-Gazprom-Logo.svg.png",
+      "source_url": "https://en.wikipedia.org/wiki/File:Gazprom-Logo.svg"
+    },
+    "Kosmos Energy": {
+      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Kosmos-Energy-logo.png/250px-Kosmos-Energy-logo.png",
+      "source_url": "https://en.wikipedia.org/wiki/File:Kosmos-Energy-logo.png"
+    },
+    "Novatek": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Novatek_Logo_latin.svg/250px-Novatek_Logo_latin.svg.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Novatek_Logo_latin.svg"
     }
   },
   "tools": {

@@ -940,6 +940,114 @@
       "verified": true,
       "source_name": "",
       "source_url": ""
+    },
+    {
+      "name": "SMH (Société Mauritanienne des Hydrocarbures)",
+      "former_names": [],
+      "type": "National oil company",
+      "hq": "نواكشوط، موريتانيا",
+      "main_regions": [
+        "موريتانيا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "شريك مع bp وKosmos Energy وPETROSEN في مشروع الغاز الطبيعي المسال السلحفاة الكبرى أحميم (GTA)، الذي حمّل أول شحنة تصدير في أبريل 2025.",
+      "graduate_program": null,
+      "careers_url": null,
+      "website": "https://smh.mr/",
+      "verified": true,
+      "source_name": "بيان صحفي من bp (أول شحنة من GTA، 17 أبريل 2025)",
+      "source_url": "https://www.bp.com/press-and-publications/press-releases/bp-completes-loading-first-cargo-from-greater-tortue-ahmeyim-lng-project"
+    },
+    {
+      "name": "Gazprom",
+      "former_names": [
+        "Gazprom Gas Concern"
+      ],
+      "type": "National oil company",
+      "hq": "سانت بطرسبرغ، روسيا",
+      "main_regions": [
+        "روسيا",
+        "الصين",
+        "تركيا",
+        "أوروبا"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "بدأ خط أنابيب «قوة سيبيريا» إلى الصين العمل بكامل طوله في 21 ديسمبر 2022.",
+      "graduate_program": null,
+      "careers_url": null,
+      "website": "https://www.gazprom.com",
+      "verified": true,
+      "source_name": "موقع Gazprom (لمحة عن تاريخ الشركة)",
+      "source_url": "https://www.gazprom.com/about/history/company"
+    },
+    {
+      "name": "Kosmos Energy",
+      "former_names": [],
+      "type": "Independent producer",
+      "hq": "دالاس، تكساس، الولايات المتحدة",
+      "main_regions": [
+        "غانا",
+        "غينيا الاستوائية",
+        "خليج المكسيك الأمريكي",
+        "موريتانيا",
+        "السنغال"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "geoscience",
+        "reservoir",
+        "production"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "اكتشفت حقل غاز السلحفاة الكبرى أحميم عام 2015، وحمّلت مع bp أول شحنة غاز مسال من المشروع في أبريل 2025.",
+      "graduate_program": null,
+      "careers_url": "https://www.kosmosenergy.com/join-the-team/",
+      "website": "https://www.kosmosenergy.com/",
+      "verified": true,
+      "source_name": "موقع Kosmos Energy (من نحن)",
+      "source_url": "https://www.kosmosenergy.com/?p=2823"
+    },
+    {
+      "name": "Novatek",
+      "former_names": [
+        "Novafininvest"
+      ],
+      "type": "Independent producer",
+      "hq": "موسكو، روسيا (مسجّلة في تاركو-سالي)",
+      "main_regions": [
+        "روسيا (منطقة يامال-نينيتس)",
+        "شبه جزيرتا يامال وغيدان"
+      ],
+      "countries_count_claim": null,
+      "specialties": [
+        "production",
+        "midstream",
+        "reservoir"
+      ],
+      "latest_revenue_usd_bn": null,
+      "revenue_year": null,
+      "notable_recent": "أكبر منتج مستقل للغاز في روسيا؛ تدير مشروع Yamal LNG واتخذت قرار الاستثمار النهائي في Arctic LNG 2 عام 2019.",
+      "graduate_program": null,
+      "careers_url": null,
+      "website": "https://www.novatek.ru/en/",
+      "verified": true,
+      "source_name": "موقع Novatek (من نحن)",
+      "source_url": "https://www.novatek.ru/en/about/"
     }
   ]
 }
