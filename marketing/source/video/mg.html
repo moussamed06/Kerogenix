@@ -1,0 +1,370 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Source+Serif+4:ital,wght@0,300;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:IDB;src:url('file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf');font-weight:900}
+:root{--ink:#111;--or:#ff5600;--bl:#0007cb;--ww:#faf9f6;--hud:rgba(255,255,255,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#111}
+body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:'Source Serif 4',serif;font-weight:300;font-style:italic}
+.grid{background-image:linear-gradient(rgba(17,17,17,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.07) 1px,transparent 1px);background-size:24px 24px}
+/* HUD */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50;color:var(--hud)}
+#pill{position:absolute;left:22px;top:22px;background:#111;color:#fff;font:800 11px Inter;letter-spacing:.06em;padding:6px 9px 5px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+#pill i{display:inline-block;width:7px;height:7px;background:var(--or);margin-right:6px;vertical-align:0}
+#tc{position:absolute;right:30px;top:28px;font-size:8.5px}
+.cb{position:absolute;width:10px;height:10px;border:1px solid var(--hud)}
+.cb.a{left:14px;top:14px;border-right:0;border-bottom:0}.cb.b{right:14px;top:14px;border-left:0;border-bottom:0}
+.cb.c{left:14px;bottom:14px;border-right:0;border-top:0}.cb.d{right:14px;bottom:14px;border-left:0;border-top:0}
+#chap{position:absolute;left:30px;bottom:28px;font-size:8.5px}
+#spec{position:absolute;right:30px;bottom:28px;font-size:8.5px}
+#prog{position:absolute;left:30px;right:30px;bottom:48px;display:flex;gap:4px}
+#prog b{flex:1;height:2px;background:var(--hud);opacity:.35;position:relative;overflow:hidden}
+#prog b u{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:40;pointer-events:none}
+/* S1 */
+#s1 .w{position:absolute;left:0;right:0;top:50%;text-align:center;font:900 172px/1 Inter;letter-spacing:-.065em;transform:translateY(-58%);white-space:nowrap}
+#s1 .w .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .01em}
+#s1 .w span{display:inline-block}
+#dot{position:absolute;left:263px;top:473px;width:14px;height:14px;background:var(--or)}
+#ring{position:absolute;left:250px;top:460px;width:40px;height:40px;border:1.5px solid var(--or);border-radius:50%}
+#itx{position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff;font-size:10px}
+#sub1{position:absolute;left:0;right:0;top:600px;text-align:center;font-size:25px;color:#111}
+/* S2 well */
+#s2{background:var(--ww)}
+.band{position:absolute;left:0;right:0;border-top:1px solid rgba(17,17,17,.5)}
+.band .lb{position:absolute;left:30px;top:5px;font-size:7.5px;color:#444}
+#well{position:absolute;left:358px;width:5px;background:#111;top:300px}
+#bit{position:absolute;left:352px;width:0;height:0;border-left:8.5px solid transparent;border-right:8.5px solid transparent;border-top:12px solid #111}
+.cas{position:absolute;top:300px;border-left:2.5px solid #111;border-right:2.5px solid #111;transform-origin:top}
+.cas:after{content:"";position:absolute;bottom:-2px;left:-7px;right:-7px;height:0;border-bottom:2.5px solid #111}
+.tag{position:absolute;left:400px;font-size:7.5px;color:#111;white-space:nowrap;line-height:1.3}
+.tag:before{content:"";position:absolute;left:-26px;top:6px;width:20px;border-top:1px solid #111}
+#rig{position:absolute;left:310px;top:206px}
+#ctr{position:absolute;left:28px;top:84px;color:#111}
+#ctr .l{font-size:9.5px;color:#444}
+#odo{display:flex;font:900 96px/1 Inter;letter-spacing:-.05em;height:96px;overflow:hidden;margin-top:6px}
+#odo .d{height:96px;overflow:hidden;width:.6em;text-align:center}
+#odo .d div{display:flex;flex-direction:column}
+#odo .d div span{height:96px;display:block}
+#odo .u{font:400 24px Inter;align-self:flex-end;margin:0 0 10px 8px;letter-spacing:0}
+#stg{font-size:9px;color:var(--bl);margin-top:8px;height:12px}
+#s2h{position:absolute;right:30px;top:96px;text-align:right;color:#111}
+#s2h .serif{font-size:20px;margin-top:6px;line-height:1.15}
+#stamp{position:absolute;left:50%;top:560px;border:4px solid var(--or);color:var(--or);font:900 44px/1 Inter;letter-spacing:-.03em;padding:10px 16px 8px;background:rgba(250,249,246,.92);white-space:nowrap;opacity:0}
+#stamp small{display:block;font:500 10px 'IBM Plex Mono';letter-spacing:.1em;margin-top:6px}
+/* S3 */
+#s3{background:var(--or);color:#111}
+#seven{position:absolute;left:-18px;top:78px;font:900 600px/.8 Inter;letter-spacing:-.06em}
+#s3 .hd{position:absolute;left:30px;top:600px;font:900 70px/1 Inter;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.6px #111;font-family:IDB;white-space:nowrap}
+#s3 .hd span{display:inline-block}
+#slot{position:absolute;left:30px;right:30px;top:688px;height:66px;overflow:hidden;border-top:2px solid #111;border-bottom:2px solid #111}
+#slotin{position:absolute;left:84px;top:0}
+#slotin div{height:62px;font:900 50px/62px Inter;letter-spacing:-.04em;white-space:nowrap}
+#sidx{position:absolute;left:0;top:23px;font-size:11px}
+#ticks{position:absolute;left:30px;right:30px;top:784px;display:flex;justify-content:space-between}
+#ticks b{width:14px;height:14px;border:2px solid #111}
+#onew{position:absolute;left:30px;top:820px;font-size:34px}
+#s3 .sh{position:absolute;right:30px;top:84px;font-size:9.5px;text-align:right}
+/* S4 */
+#s4{background:#0b0b0b;color:#fff}
+#plane{position:absolute;left:-180px;top:-200px;width:900px;transform-origin:50% 50%}
+#plane .t{position:absolute;width:200px;height:48px;background:#191919;border:1px solid #2c2c2c;display:flex;align-items:center;gap:10px;padding:0 9px;font:500 14px Inter;white-space:nowrap;overflow:hidden}
+#plane .t b{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font:800 11px Inter;color:#fff}
+#s4 .vg{position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 30%,rgba(11,11,11,.92) 30%,rgba(11,11,11,.35) 75%)}
+#n58{position:absolute;left:24px;top:128px;font:900 250px/.85 Inter;letter-spacing:-.06em}
+#s4 .tl{position:absolute;left:30px;top:360px;font:900 74px/1 Inter;letter-spacing:-.04em}
+#s4 .tl2{position:absolute;left:30px;top:442px;font-size:24px;color:#bbb}
+#term{position:absolute;left:28px;right:28px;top:600px;background:var(--ww);color:#111;border:1.5px solid #fff;box-shadow:8px 8px 0 var(--or)}
+#term .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid #111;font-size:8.5px}
+#term .bar i{width:8px;height:8px;display:block}
+#term .bar span{margin-left:8px;color:#444}
+#term pre{font:500 15px/1.6 'IBM Plex Mono';padding:14px 14px 16px;white-space:pre-wrap;min-height:94px}
+#term pre em{font-style:normal;color:var(--or)}
+.cur{display:inline-block;width:9px;height:17px;background:#111;vertical-align:-3px}
+/* S5 */
+#s5{background:var(--ww)}
+.row{position:absolute;left:0;white-space:nowrap;font:900 84px/1 IDB;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px rgba(17,17,17,.55)}
+.row .f{color:var(--or);-webkit-text-stroke:0}
+#card{position:absolute;left:30px;right:30px;top:470px;background:#fff;border:1.5px solid #111;box-shadow:9px 9px 0 #111;padding:18px 20px 20px;transform-origin:50% 50%}
+#card .mono{font-size:9.5px;color:#444;display:flex;align-items:center;gap:8px}
+#card .mono i{width:9px;height:9px;background:var(--or);display:block}
+#n227{font:900 128px/.9 Inter;letter-spacing:-.05em;margin-top:10px}
+#card .serif{font-size:34px;margin-top:2px}
+#defs{position:relative;height:44px;overflow:hidden;margin-top:16px;border-top:1px solid #111}
+#defsin{position:absolute;left:0;top:0;right:0}
+#defsin div{height:44px;display:flex;align-items:center;gap:12px;font:400 19px Inter}
+#defsin b{font:500 15px 'IBM Plex Mono';border:1.5px solid var(--or);color:var(--or);padding:3px 7px}
+/* S6 */
+#s6{background:#0b0b0b;color:#fff;perspective:900px}
+#floor{position:absolute;left:-600px;right:-600px;top:560px;height:900px;transform:rotateX(78deg);transform-origin:top;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:60px 60px}
+#streaks i{position:absolute;left:270px;top:420px;height:1.2px;background:rgba(255,255,255,.55);transform-origin:0 50%}
+#cubew{position:absolute;left:155px;top:300px;width:230px;height:230px;perspective:1000px}
+#cube{position:absolute;inset:0;transform-style:preserve-3d}
+#cube .f{position:absolute;width:230px;height:230px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+#cube .f1{background:var(--or);color:#111;font:900 40px Inter;letter-spacing:-.04em;transform:translateZ(115px)}
+#cube .f2{background:var(--bl);color:#fff;font:900 62px Inter;letter-spacing:-.04em;transform:rotateY(90deg) translateZ(115px)}
+#cube .f3{background:var(--ww);color:#111;font:700 76px 'IBM Plex Sans Arabic';transform:rotateY(180deg) translateZ(115px)}
+#cube .f4{background:#151515;color:var(--or);font:900 58px Inter;letter-spacing:-.04em;transform:rotateY(270deg) translateZ(115px);box-shadow:inset 0 0 0 2px #fff}
+#cube .f5{background:#e9e6df;transform:rotateX(90deg) translateZ(115px)}
+#cube .f6{background:#000;transform:rotateX(-90deg) translateZ(115px)}
+#code6{position:absolute;left:0;right:0;top:600px;text-align:center;font-size:9px;color:rgba(255,255,255,.5)}
+#feat{position:absolute;left:30px;right:30px;top:660px;height:120px;overflow:hidden}
+#featin{position:absolute;left:0;right:0;top:0}
+#featin div{height:120px;text-align:center}
+#featin b{display:block;font:900 52px/1 Inter;letter-spacing:-.04em}
+#featin span{display:block;font-size:22px;margin-top:10px;color:#ccc}
+/* S7 */
+#s7{background:var(--or)}
+#blob{position:absolute;left:270px;top:480px;width:10px;height:10px;background:var(--ww)}
+#endw{position:absolute;inset:0;opacity:0}
+#logo{position:absolute;left:50%;top:118px;margin-left:-78px}
+#pp{position:absolute;top:290px;width:100%;text-align:center;font:400 68px/1 Inter;letter-spacing:-2.2px;color:#111}
+#pp span{display:inline-block}
+#pp .g{color:#a0a0a0}
+#tagl{position:absolute;top:378px;width:100%;text-align:center;font-size:25px;line-height:1.2;padding:0 50px;color:#111}
+#featl{position:absolute;top:452px;width:100%;text-align:center;color:#444;font-size:10px}
+#qr{position:absolute;top:490px;left:50%;width:220px;height:220px;margin-left:-110px;background:#fff;border:1.5px solid #111;padding:10px}
+#qr .c{position:absolute;left:50%;top:50%;width:21%;height:21%;transform:translate(-50%,-50%);background:#fff;display:flex;align-items:center;justify-content:center}
+#qrb i{position:absolute;width:16px;height:16px;border:2.5px solid var(--or)}
+#url{position:absolute;top:734px;width:100%;text-align:center;font:500 25px 'IBM Plex Mono';color:#111}
+#url b{display:inline-block;width:12px;height:12px;background:var(--bl);margin-right:10px;vertical-align:1px}
+#cta{position:absolute;top:776px;width:100%;text-align:center;font-size:20px;color:#333}
+#tb{position:absolute;left:18px;right:18px;bottom:66px;border:1.5px solid #111;display:grid;grid-template-columns:1.7fr 1fr;background:var(--ww)}
+#tb div{padding:9px 13px;font-size:8.5px;color:#444}#tb div+div{border-left:1.5px solid #111}
+#tb .v{font:500 14px Inter;color:#111;letter-spacing:0;text-transform:none;margin-top:4px}
+</style></head><body><div id="stage">
+
+<div class="scene" id="s1">
+ <div id="ring"></div><div id="dot"></div>
+ <div id="itx" class="mono"></div>
+ <div class="w" id="w1"></div><div class="w" id="w2"></div><div class="w" id="w3"></div>
+ <div id="sub1" class="serif">explained, sheet by sheet.</div>
+</div>
+
+<div class="scene grid" id="s2">
+ <svg id="rig" width="100" height="96" viewBox="0 0 100 96"><path id="rigp" d="M50 2 L22 94 M50 2 L78 94 M30 66 H70 M36 44 H64 M42 24 H58 M30 66 L64 44 M36 44 L58 24 M10 94 H90" fill="none" stroke="#111" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+ <div id="bands"></div>
+ <div id="cass"></div>
+ <div id="well"></div><div id="bit"></div>
+ <div id="tags"></div>
+ <div id="ctr"><div class="l mono">Measured depth</div><div id="odo"></div><div id="stg" class="mono"></div></div>
+ <div id="s2h"><div class="mono" style="font-size:9.5px;color:#444">Sheet 01 · The well</div><div class="serif">Scroll the site.<br>Drill the well.</div></div>
+ <div id="stamp">PAY ZONE REACHED<small>Total depth · 3480 m</small></div>
+</div>
+
+<div class="scene" id="s3">
+ <div class="sh mono">Sheet 02 · Specialties</div>
+ <div id="seven">7</div>
+ <div class="hd" id="hd3"></div>
+ <div id="slot"><div id="sidx" class="mono"></div><div id="slotin"></div></div>
+ <div id="ticks"></div>
+ <div id="onew" class="serif">…one well, rock to market.</div>
+</div>
+
+<div class="scene" id="s4">
+ <div id="plane"></div><div class="vg"></div>
+ <div id="n58">0</div>
+ <div class="tl">TOOLS</div>
+ <div class="tl2 serif">industry-standard &amp; open-source.</div>
+ <div id="term"><div class="bar mono"><i style="background:#ff5600"></i><i style="background:#0007cb"></i><i style="background:#111"></i><span>petropath-env — powershell</span></div><pre id="tpre"></pre></div>
+</div>
+
+<div class="scene grid" id="s5">
+ <div id="rows"></div>
+ <div id="card"><div class="mono"><i></i>Sheet 11 · Glossary</div><div id="n227">0</div><div class="serif">terms, A to Z.</div>
+ <div id="defs"><div id="defsin"></div></div></div>
+</div>
+
+<div class="scene" id="s6">
+ <div id="floor"></div><div id="streaks"></div>
+ <div id="cubew"><div id="cube"><div class="f f1">ROADMAP</div><div class="f f2">QUIZ</div><div class="f f3">عربي</div><div class="f f4">FREE</div><div class="f f5"></div><div class="f f6"></div></div></div>
+ <div id="code6" class="mono"></div>
+ <div id="feat"><div id="featin"></div></div>
+</div>
+
+<div class="scene" id="s7">
+ <div id="blob"></div>
+ <div id="endw" class="grid"></div>
+ <svg id="logo" width="156" height="170" viewBox="0 0 84 92"><g transform="translate(6 6)">
+  <path id="lp" d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="#111" stroke-width="7" stroke-linecap="square" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+  <rect id="lq1" width="16" height="16" fill="#0007cb" style="transform-box:fill-box;transform-origin:center"/>
+  <rect id="lq2" x="24" y="58" width="16" height="16" fill="#ff5600"/></g></svg>
+ <div id="pp"></div>
+ <div id="tagl" class="serif">The free guide for petroleum engineering students.</div>
+ <div id="featl" class="mono"></div>
+ <div id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330" width="100%" height="100%" class="segno"><path transform="scale(10)" class="qrline" stroke="#111" d="M0 0.5h7m2 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m1 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m6 0h2m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m6 0h5m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m3 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h2m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h4m1 0h3m1 0h1m3 0h2m-23 1h1m2 0h4m5 0h1m7 0h1m1 0h2m1 0h5m-30 1h2m1 0h1m4 0h1m2 0h1m1 0h1m2 0h1m4 0h5m1 0h2m1 0h1m-33 1h3m1 0h3m1 0h1m1 0h1m3 0h2m2 0h2m1 0h3m1 0h5m2 0h1m-33 1h1m2 0h2m2 0h1m4 0h3m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m-28 1h1m1 0h4m1 0h3m2 0h3m3 0h5m1 0h3m2 0h2m-33 1h1m1 0h2m3 0h3m1 0h1m1 0h2m3 0h7m1 0h1m5 0h1m-33 1h1m2 0h1m1 0h2m2 0h1m3 0h2m2 0h1m1 0h2m2 0h8m1 0h1m-33 1h1m1 0h3m2 0h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m-30 1h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m3 0h1m1 0h2m2 0h1m-27 1h2m7 0h1m1 0h1m3 0h1m2 0h3m2 0h1m2 0h2m2 0h3m-30 1h1m1 0h2m2 0h1m1 0h1m4 0h1m4 0h1m1 0h1m4 0h3m1 0h1m-31 1h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h2m4 0h1m2 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m2 0h2m2 0h1m1 0h1m4 0h2m4 0h1m7 0h2m-29 1h2m2 0h1m1 0h6m4 0h2m5 0h1m1 0h1m2 0h1m-33 1h2m2 0h6m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h4m1 0h3m-30 1h1m4 0h2m1 0h1m2 0h1m1 0h2m2 0h1m6 0h1m1 0h1m-30 1h2m1 0h6m3 0h2m3 0h3m3 0h6m2 0h1m-24 1h1m1 0h1m1 0h2m3 0h2m1 0h2m2 0h1m3 0h2m1 0h2m-33 1h7m1 0h4m1 0h2m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m2 0h1m-33 1h1m5 0h1m1 0h1m3 0h1m1 0h1m2 0h5m1 0h2m3 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m6 0h1m2 0h3m1 0h2m1 0h7m-30 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m2 0h4m1 0h3m1 0h2m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h3m3 0h5m-33 1h1m5 0h1m2 0h3m1 0h3m3 0h2m1 0h5m-27 1h7m2 0h1m1 0h2m3 0h5m3 0h1m3 0h3m1 0h1"/></svg><div class="c"><svg width="30" height="34" viewBox="0 0 76 88"><g transform="translate(4 4)"><rect width="16" height="16" fill="#0007cb"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="#111" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="#ff5600"/></g></svg></div><div id="qrb"></div></div>
+ <div id="url"><b></b><span id="urlt"></span></div>
+ <div id="cta" class="serif">Scan, scroll, start drilling.</div>
+ <div id="tb" class="mono"><div>Made by<div class="v">Moussa Mohamed Sid'Ahmed</div></div><div>Project<div class="v">PetroPath · free</div></div></div>
+</div>
+
+<div id="flash"></div>
+<div id="hud"><div id="pill"><i></i>PETROPATH</div><div id="tc" class="mono"></div>
+ <div class="cb a"></div><div class="cb b"></div><div class="cb c"></div><div class="cb d"></div>
+ <div id="prog"></div><div id="chap" class="mono"></div><div id="spec" class="mono"></div></div>
+</div>
+<script>
+const FPS=60,DUR=19;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const eOE=p=>p>=1?1:1-Math.pow(2,-10*p);
+const eOC=p=>1-Math.pow(1-p,3);
+const eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eOB=(p,s=1.9)=>{p=cl(p);return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)};
+const hash=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+// chapters [start,end,name,dark]
+const CH=[[0,2,'Intro'],[2,6,'The well'],[6,8,'Specialties'],[8,10.5,'Tools'],[10.5,12.5,'Glossary'],[12.5,14.5,'Features'],[14.5,19,'PetroPath']];
+const CUTS=[0.5,1,1.5,2,6,8,10.5,12.5,14.5];
+// build helpers
+function letters(el,txt,cls){el.innerHTML=[...txt].map(c=>`<span class="m"><span>${c===' '?'&nbsp;':c}</span></span>`).join('')}
+letters($('w1'),'ROCK.');letters($('w2'),'WELL.');letters($('w3'),'OIL.');
+$('prog').innerHTML=CH.map(()=>'<b><u></u></b>').join('');
+// S2 build
+const B=[[0,350,'Soil & clay','#f3f0e8','none'],[350,1150,'Sandstone','#efe9dc','radial-gradient(rgba(17,17,17,.55) .9px,transparent 1.2px) 0 0/9px 9px'],
+[1150,1800,'Shale','#e7e4dc','repeating-linear-gradient(0deg,transparent 0 7px,rgba(17,17,17,.3) 7px 8px)'],
+[1800,2600,'Limestone','#f1efe9','linear-gradient(90deg,rgba(17,17,17,.28) 1px,transparent 1px) 0 0/22px 11px,repeating-linear-gradient(0deg,transparent 0 10px,rgba(17,17,17,.28) 10px 11px)'],
+[2600,3100,'Shale','#e7e4dc','repeating-linear-gradient(0deg,transparent 0 7px,rgba(17,17,17,.3) 7px 8px)'],
+[3100,3260,'Reservoir · pay zone','#ffd9c4','repeating-linear-gradient(45deg,rgba(255,86,0,.55) 0 1.5px,transparent 1.5px 7px)'],
+[3260,3500,'Basement','#dedad1','repeating-linear-gradient(45deg,rgba(17,17,17,.25) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(17,17,17,.25) 0 1px,transparent 1px 9px)']];
+const Y0=300,YH=560,dy=d=>Y0+d/3500*YH;
+$('bands').innerHTML=B.map((b,i)=>`<div class="band" id="bd${i}" style="top:${dy(b[0])}px;height:${dy(b[1])-dy(b[0])}px;background:${b[4]==='none'?'':b[4]+','}${b[3]}"><div class="lb mono">${b[2]} · ${b[0]} m</div></div>`).join('');
+const CAS=[[30,54,'30" conductor'],[600,40,'20" surface'],[1800,28,'13⅜" intermediate'],[3025,17,'9⅝" production']];
+$('cass').innerHTML=CAS.map((c,i)=>`<div class="cas" id="cs${i}" style="left:${360.5-c[1]/2-2.5}px;width:${c[1]+5}px;height:${dy(c[0])-Y0}px"></div>`).join('');
+$('tags').innerHTML=CAS.map((c,i)=>`<div class="tag mono" id="tg${i}" style="top:${dy(c[0])-7}px">${c[2]}<br><span style="color:#0007cb">shoe · ${c[0]} m</span></div>`).join('');
+$('odo').innerHTML=[0,1,2,3].map(i=>`<div class="d"><div id="od${i}">${[...'01234567890'].map(c=>'<span>'+c+'</span>').join('')}</div></div>`).join('')+'<div class="u">m</div>';
+// S3
+$('hd3').innerHTML=[...'SPECIALTIES'].map(c=>`<span>${c}</span>`).join('');
+const SP=['Geoscience','Reservoir','Drilling','Completions','Production','Midstream','HSE'];
+$('slotin').innerHTML=SP.map(s=>`<div>${s}</div>`).join('');
+$('ticks').innerHTML=SP.map(()=>'<b></b>').join('');
+// S4 tiles
+const TN=['Petrel','Techlog','ECLIPSE','INTERSECT','PIPESIM','OLGA','OFM','DrillPlan','Drillbench','DecisionSpace','Nexus','COMPASS','WellPlan','WellCat','StressCheck','Kingdom','IMEX','GEM','STARS','tNavigator','IPM','IP','GOHFER','FracPro','Aspen HYSYS','Aspen Plus','UniSim','Petro-SIM','Synergi','Phast','FLACS-CFD','BowTieXP','Spotfire','ArcGIS','OPM Flow','ResInsight','OpendTect','MRST','Madagascar','Seismic Un*x','Devito','GemPy','pyGIMLi','lasio','segyio','GeostatsPy','JutulDarcy','DWSIM','QGIS','OpenFOAM','Python','JupyterLab','pandas','scikit-learn','StimPlan','MFrac','ResFrac','Kinetix'];
+const TC=['#2d3a9e','#a3263a','#1f8f4a','#6a2a9a','#9a7a1d','#1b8a8f','#a32a8a','#c2481a','#2a6fb0'];
+let th='';for(let i=0;i<64;i++){const n=TN[i%TN.length];const r=Math.floor(i/4),c=i%4;th+=`<div class="t" id="tt${i}" style="left:${c*216}px;top:${r*60}px"><b style="background:${TC[(i*5)%TC.length]}">${n.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()}</b>${n}</div>`}
+$('plane').innerHTML=th;$('plane').style.height='960px';
+// S5 rows
+const TR=['BHP · TVD · GOR · ESP · ','PVT · BOP · IPR · NPV · ','ROP · WOB · MD · ECD · ','API · EOR · CCS · LWD · ','FPSO · NGL · LNG · OWC · '];
+$('rows').innerHTML=TR.map((r,i)=>`<div class="row" id="rw${i}" style="top:${92+i*76}px">${(r+r+r).replace(/(TVD|BOP|WOB|EOR|LNG)/,'<span class="f">$1</span>')}</div>`).join('');
+const DF=[['BHP','Bottomhole pressure'],['TVD','True vertical depth'],['GOR','Gas-oil ratio'],['ROP','Rate of penetration'],['EOR','Enhanced oil recovery']];
+$('defsin').innerHTML=DF.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('');
+// S6
+let sk='';for(let i=0;i<46;i++)sk+=`<i id="sk${i}"></i>`;$('streaks').innerHTML=sk;
+const FT=[['ROADMAP','Free learning roadmap, step by step.'],['QUIZ','Which specialty fits you?'],['عربي','The full site, in Arabic too.'],['FREE','Open to every student. Always.']];
+$('featin').innerHTML=FT.map(f=>`<div><b ${f[0]==='عربي'?'style="font-family:IBM Plex Sans Arabic;font-weight:700"':''}>${f[0]}</b><span class="serif">${f[1]}</span></div>`).join('');
+// S7
+$('pp').innerHTML=[...'Petro'].map(c=>`<span>${c}</span>`).join('')+[...'Path'].map(c=>`<span class="g">${c}</span>`).join('');
+$('qrb').innerHTML='<i style="left:-9px;top:-9px;border-right:0;border-bottom:0"></i><i style="right:-9px;top:-9px;border-left:0;border-bottom:0"></i><i style="left:-9px;bottom:-9px;border-right:0;border-top:0"></i><i style="right:-9px;bottom:-9px;border-left:0;border-top:0"></i>';
+
+function show(id){document.querySelectorAll('.scene').forEach(s=>s.style.display=s.id===id?'block':'none')}
+function hud(dark){document.documentElement.style.setProperty('--hud',dark?'rgba(255,255,255,.55)':'rgba(17,17,17,.55)')}
+function typed(s,p){return s.slice(0,Math.floor(s.length*cl(p)))}
+function odoSet(d){const v=Math.max(0,d);for(let k=0;k<4;k++){const p=Math.pow(10,k);const val=v/p;let pos=Math.floor(val)%10;
+ if(k===0)pos+=val-Math.floor(val);else{const low=v%p;const th=p-1;if(low>th)pos+=low-th}$('od'+(3-k)).style.transform=`translateY(${-pos*96}px)`}}
+
+function render(t){
+ const f=Math.round(t*FPS);
+ // HUD
+ const ss=Math.floor(t),ff=f%FPS;$('tc').textContent=`TC 00:00:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+ const ci=CH.findIndex(c=>t>=c[0]&&t<c[1]);const ch=ci<0?CH.length-1:ci;
+ $('chap').textContent=`0${ch+1} / ${CH[ch][2]}`;$('spec').textContent=`Frame ${String(f).padStart(4,'0')} · 1080 × 1920 · 60 fps`;
+ document.querySelectorAll('#prog u').forEach((u,i)=>u.style.transform=`scaleX(${seg(t,CH[i][0],CH[i][1])})`);
+ // glitch
+ let g=0;for(const c of CUTS){const d=t-c;if(d>=-1/60&&d<3/60)g=1-(d+1/60)/(4/60)}
+ const st=$('stage');
+ if(g>0){const j=(hash(f)-.5)*28*g;st.style.transform=`translateX(${j}px) skewX(${(hash(f+7)-.5)*8*g}deg)`;st.style.filter=`drop-shadow(${-7*g}px 0 rgba(0,7,203,.85)) drop-shadow(${7*g}px 0 rgba(255,86,0,.85))`}
+ else{st.style.transform='';st.style.filter=''}
+ $('flash').style.opacity=0;
+ if(t<2)S1(t);else if(t<6)S2(t-2);else if(t<8)S3(t-6);else if(t<10.5)S4(t-8);else if(t<12.5)S5(t-10.5);else if(t<14.5)S6(t-12.5);else S7(t-14.5);
+}
+function wordIn(id,u,mode){const sp=[...$(id).querySelectorAll('.m>span')];sp.forEach((s,i)=>{const p=seg(u,i*.035,i*.035+.2);
+ if(mode===0)s.style.transform=`translateY(${(1-eOE(p))*105}%)`;
+ if(mode===1)s.style.transform=`scaleY(${eOB(p,2.4)}) translateY(${(1-p)*20}%)`,s.style.transformOrigin='bottom';
+ if(mode===2)s.style.transform=`translateX(${(1-eOE(p))*-140}%) skewX(${(1-eOE(p))*-25}deg)`;
+ s.style.opacity=mode===2?cl(p*3):1})}
+function S1(t){show('s1');const s=$('s1');
+ ['w1','w2','w3'].forEach(w=>$(w).style.display='none');$('sub1').style.opacity=0;
+ if(t<.5){s.style.background='#111';hud(1);const p=seg(t,0,.22);$('dot').style.transform=`scale(${eOB(p,3)}) rotate(${(1-eOC(p))*90}deg)`;
+  const r=seg(t,.08,.5);$('ring').style.transform=`scale(${1+eOC(r)*7})`;$('ring').style.opacity=1-r;
+  $('itx').textContent=typed('Petroleum engineering · for students',seg(t,.1,.42));$('dot').style.display=$('ring').style.display=$('itx').style.display='block';return}
+ $('dot').style.display=$('ring').style.display=$('itx').style.display='none';
+ if(t<1){s.style.background='#111';hud(1);const w=$('w1');w.style.display='block';w.style.color='#faf9f6';wordIn('w1',t-.5,0);w.style.transform=`translateY(-58%) scale(${1+seg(t,.7,1)*.06})`}
+ else if(t<1.5){s.style.background='#ff5600';hud(0);const w=$('w2');w.style.display='block';w.style.color='#111';wordIn('w2',t-1,1);w.style.transform=`translateY(-58%) scale(${1+seg(t,1.2,1.5)*.06})`}
+ else{s.style.background='#faf9f6';hud(0);const w=$('w3');w.style.display='block';w.style.color='#0007cb';wordIn('w3',t-1.5,2);w.style.transform=`translateY(-58%) scale(${1+seg(t,1.7,2)*.06})`;
+  const p=seg(t,1.62,1.85);$('sub1').style.opacity=p;$('sub1').style.transform=`translateY(${(1-eOC(p))*16}px)`}}
+function S2(u){show('s2');hud(0);
+ B.forEach((b,i)=>{const p=eIO(seg(u,i*.05,i*.05+.35));$('bd'+i).style.clipPath=`inset(0 ${100-p*100}% 0 0)`});
+ $('rigp').setAttribute('stroke-dashoffset',100-100*eOC(seg(u,.05,.45)));
+ const d=3480*eIO(seg(u,.4,3.45));
+ $('well').style.height=(dy(d)-Y0)+'px';$('bit').style.top=(dy(d)-1)+'px';$('bit').style.transform=`translateY(${Math.sin(u*90)*1}px)`;
+ CAS.forEach((c,i)=>{const tr=d>=c[0];let p=0;if(tr){const ut=uAtDepth(c[0]);p=eOE(seg(u,ut,ut+.22))}
+  $('cs'+i).style.transform=`scaleY(${p})`;$('cs'+i).style.opacity=p>0?1:0;
+  const tg=$('tg'+i);tg.style.opacity=p;tg.style.transform=`translateX(${(1-p)*30}px)`});
+ odoSet(d);
+ let sg='Spudding in';CAS.forEach(c=>{if(d>=c[0])sg='Running '+c[2]+' casing'});if(d>3100)sg='Entering the reservoir';if(u>3.45)sg='Total depth reached';$('stg').textContent=sg;
+ // reservoir pulse
+ $('bd5').style.boxShadow=d>3100?`inset 0 0 0 ${2+2*Math.sin(u*30)}px rgba(255,86,0,.9)`:'none';
+ // impact at u=3.5
+ const k=u-3.5;const s=$('stamp');
+ if(k>=0){const p=seg(k,0,.18);s.style.opacity=1;s.style.transform=`translateX(-50%) rotate(-7deg) scale(${lerp(1.9,1,eOB(p,1.4))})`;
+  $('flash').style.opacity=cl(.85-k*6);const sh=cl(1-k*4)*9;$('s2').style.transform=`translate(${(hash(Math.round(u*60))-.5)*sh}px,${(hash(Math.round(u*60)+3)-.5)*sh}px)`}
+ else{s.style.opacity=0;$('s2').style.transform=''}
+ $('s2h').style.opacity=seg(u,.2,.45);$('ctr').style.opacity=seg(u,.15,.35)}
+function uAtDepth(dd){let lo=.4,hi=3.45;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(3480*eIO(seg(m,.4,3.45))<dd)lo=m;else hi=m}return lo}
+function S3(u){show('s3');hud(0);
+ const p=seg(u,0,.28);$('seven').style.transform=`translateY(${(1-eOB(p,1.6))*-110}%) skewY(${(1-eOC(p))*-12}deg)`;
+ [...$('hd3').children].forEach((s,i)=>{const q=seg(u,.12+i*.025,.3+i*.025);s.style.transform=`translateY(${(1-eOE(q))*60}px)`;s.style.opacity=q>0?1:0});
+ const st=.42,step=.21;const idx=cl((u-st)/step,0,6);const i0=Math.floor(idx),fr=idx-i0;const pos=i0+eOE(cl(fr/0.55));
+ $('slotin').style.transform=`translateY(${-pos*62}px)`;$('slot').style.opacity=seg(u,.3,.42);
+ const cur=Math.min(6,Math.round(pos));$('sidx').textContent=`02.${cur+1}`;
+ [...$('ticks').children].forEach((b,i)=>{b.style.background=i<=cur&&u>st?'#111':'transparent';b.style.transform=`scale(${i===cur&&u>st?1.25:1})`});
+ $('seven').style.letterSpacing='-.06em';
+ const q=seg(u,1.7,1.9);$('onew').style.opacity=q;$('onew').style.transform=`translateY(${(1-eOC(q))*16}px)`}
+function S4(u){show('s4');hud(1);
+ $('plane').style.transform=`perspective(900px) rotateX(52deg) rotateZ(-24deg) translateY(${120-u*170}px)`;
+ for(let i=0;i<64;i++){const r=Math.floor(i/4),c=i%4;const p=seg(u,r*.035+c*.02,r*.035+c*.02+.25);$('tt'+i).style.transform=`scale(${eOB(p,2)})`;$('tt'+i).style.opacity=p>0?1:0}
+ const np=seg(u,.3,.85);$('n58').textContent=Math.round(58*eOC(np));
+ $('n58').style.transform=`translateY(${(1-eOE(seg(u,.28,.5)))*80}px)`;$('n58').style.opacity=seg(u,.28,.36);
+ const a=seg(u,.45,.65);document.querySelector('#s4 .tl').style.cssText=`opacity:${a};transform:translateX(${(1-eOE(a))*-60}px)`;
+ const b=seg(u,.6,.8);document.querySelector('#s4 .tl2').style.cssText=`opacity:${b};transform:translateY(${(1-eOC(b))*14}px)`;
+ const c=seg(u,1.05,1.3);$('term').style.transform=`translateY(${(1-eOB(c,1.5))*140}px)`;$('term').style.opacity=c>0?1:0;
+ const cmd='> pip install lasio segyio welly';const ty=typed(cmd,seg(u,1.3,1.85));const blink=Math.floor(u*4)%2===0;
+ let html=ty+(u<2.0&&(blink||u<1.85)?'<span class="cur"></span>':'');
+ if(u>1.98)html+=`\n<em>■</em> Successfully installed lasio segyio welly`;$('tpre').innerHTML=html}
+function S5(u){show('s5');hud(0);
+ TR.forEach((r,i)=>{const dir=i%2?1:-1;$('rw'+i).style.transform=`translateX(${dir*(u*260)-(i%2?900:120)}px)`;$('rw'+i).style.opacity=seg(u,i*.04,i*.04+.2)});
+ const p=seg(u,0,.24);$('card').style.transform=`scale(${lerp(.6,1,eOB(p,1.8))}) rotate(${(1-eOC(p))*-6}deg)`;$('card').style.opacity=p>0?1:0;
+ $('n227').textContent=Math.round(227*eOC(seg(u,.08,.6)));
+ const idx=cl((u-.6)/.3,0,4);const i0=Math.floor(idx),fr=idx-i0;$('defsin').style.transform=`translateY(${-(i0+eOE(cl(fr/.5)))*44}px)`}
+function S6(u){show('s6');hud(1);
+ $('floor').style.backgroundPosition=`0 ${u*240}px`;
+ for(let i=0;i<46;i++){const a=hash(i)*Math.PI*2,sp=.6+hash(i+9)*1.2;const ph=((u*sp+hash(i+3))%1);const r=40+ph*520,len=10+ph*90;
+  const e=$('sk'+i);e.style.width=len+'px';e.style.transform=`rotate(${a}rad) translateX(${r}px)`;e.style.opacity=(ph<.1?ph*10:1)*(.25+hash(i+5)*.6)}
+ const enter=seg(u,0,.3);let k=cl(Math.floor((u-.15)/.5),0,3);if(u<.65)k=0;
+ const kk=[.65,1.15,1.65];let rot=0;for(const s of kk)rot+=eOB(seg(u,s,s+.22),1.7);
+ const ry=-90*rot+(1-eOC(enter))*200+Math.sin(u*2)*4;
+ $('cube').style.transform=`scale(${eOB(enter,1.5)}) rotateX(-20deg) rotateY(${ry}deg)`;
+ const fi=Math.round(rot);$('code6').textContent=`rotateY(${Math.round(ry)}°) · rotateX(-20°) · feature ${fi+1}/4`;
+ $('featin').style.transform=`translateY(${-rot*120}px)`;$('feat').style.opacity=seg(u,.2,.4)}
+function S7(u){show('s7');hud(0);
+ const p=eIO(seg(u,0,.5));const sz=10+p*2300;const bl=$('blob');bl.style.width=bl.style.height=sz+'px';bl.style.left=(270-sz/2)+'px';bl.style.top=(480-sz/2)+'px';
+ const m=u*6;bl.style.borderRadius=`${50+8*Math.sin(m)}% ${50-8*Math.sin(m+1)}% ${50+9*Math.sin(m+2)}% ${50-7*Math.sin(m+3)}% / ${50+7*Math.cos(m)}% ${50-9*Math.cos(m+1)}% ${50+8*Math.cos(m+2)}% ${50-6*Math.cos(m+3)}%`;
+ $('endw').style.opacity=seg(u,.4,.6);$('endw').style.backgroundPosition=`0 ${u*8}px`;
+ const q1=seg(u,.38,.55);$('lq1').style.transform=`scale(${eOB(q1,2.5)})`;
+ $('lp').setAttribute('stroke-dashoffset',100-100*eOC(seg(u,.5,1.0)));
+ const q2=seg(u,.95,1.15);$('lq2').style.transform=`translateY(${(1-eOB(q2,2))*-60}px)`;$('lq2').style.opacity=q2>0?1:0;
+ [...$('pp').children].forEach((s,i)=>{const q=seg(u,.85+i*.035,1.1+i*.035);s.style.transform=`translateY(${(1-eOE(q))*50}px)`;s.style.opacity=q>0?q*1.5:0});
+ const a=seg(u,1.15,1.4);$('tagl').style.cssText=`opacity:${a};transform:translateY(${(1-eOC(a))*14}px)`;
+ $('featl').textContent=typed('7 specialties · 58 tools · 40 companies · 227 terms · EN / ع',seg(u,1.3,1.75));
+ const qq=seg(u,1.4,1.7);$('qr').style.transform=`scale(${eOB(qq,1.6)})`;$('qr').style.opacity=qq>0?1:0;
+ const pu=1+.04*Math.sin(u*7);[...$('qrb').children].forEach(i=>i.style.transform=`scale(${pu})`);$('qrb').style.opacity=seg(u,1.7,1.85);
+ $('urlt').innerHTML=typed('petropath.vercel.app',seg(u,1.7,2.15))+(u<2.6&&Math.floor(u*4)%2===0?'<span class="cur" style="height:20px;width:11px"></span>':'');$('url').style.opacity=u>1.68?1:0;
+ const c=seg(u,2.15,2.4);$('cta').style.cssText=`opacity:${c};transform:translateY(${(1-eOC(c))*12}px)`;
+ const d=seg(u,2.25,2.55);$('tb').style.transform=`translateY(${(1-eOE(d))*140}px)`}
+window.render=render;
+</script></body></html>
