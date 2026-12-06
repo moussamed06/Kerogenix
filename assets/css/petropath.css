@@ -183,6 +183,8 @@ footer.site a.th-i:hover b,footer.site a.th-i:focus-visible b{text-decoration:un
 footer.site .th-i i{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
 footer.site .th-i svg{width:20px;height:20px;display:block}
 footer.site .th-i img{width:22px;height:22px;border-radius:50%;display:block}
+footer.site .th-join{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--edge);border-radius:4px;color:var(--ink);text-decoration:none}
+footer.site .th-join:hover,footer.site .th-join:focus-visible{border-color:var(--ink)}
 
 /* theme switch: gas flame (light) / oil drop (dark) */
 .theme-sw{display:inline-flex;flex:none;margin-left:10px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
