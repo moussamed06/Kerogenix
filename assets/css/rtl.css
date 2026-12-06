@@ -94,3 +94,11 @@ html[dir=rtl] .gl-empty{text-align:center}
  html[dir=rtl] .ctr div{border-left:0}
 }
 html[dir=rtl] .home-foot .logo{align-self:flex-start}
+/* Arabic letters must join: any letter-spacing (HTML or SVG text, incl. table labels) splits them apart,
+   and Safari also reverses letter-spaced Arabic inside SVG. Only the Latin logo keeps its tracking. */
+html[dir=rtl] *,html[dir=rtl] *::before,html[dir=rtl] *::after{letter-spacing:0!important}
+html[dir=rtl] .logo text{letter-spacing:-1.4px!important}
+/* wide drawings scroll from the left edge, as in English */
+html[dir=rtl] .dwg-scroll{direction:ltr}
+/* Arabic drawing labels: use the Arabic face directly (the mono face's wide spaces stretch Arabic words apart) */
+html[dir=rtl] svg text[direction=rtl]{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif}
