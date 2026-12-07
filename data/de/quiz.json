@@ -1,0 +1,336 @@
+{
+  "as_of": "2026-12-06",
+  "questions": [
+    {
+      "q": "Wo würdest du am liebsten deine Arbeitstage verbringen?",
+      "options": [
+        {
+          "t": "Auf einer Bohranlage oder an einer Bohrstelle, in Arbeitsstiefeln und mit Schutzhelm",
+          "w": {
+            "drilling": 2,
+            "completions": 1,
+            "hse": 1
+          }
+        },
+        {
+          "t": "In einem Büro mit großen Bildschirmen, wo ich Modelle baue",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "In einer Anlage oder Leitwarte, wo ich einen Prozess beobachte",
+          "w": {
+            "midstream": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Je nach Tag aufgeteilt zwischen Einsätzen vor Ort und dem Schreibtisch",
+          "w": {
+            "production": 2,
+            "hse": 1,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Welches Schul- oder Studienfach gefällt dir am meisten?",
+      "options": [
+        {
+          "t": "Geologie und Geowissenschaften",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Mathematik und Physik",
+          "w": {
+            "reservoir": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Chemie",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Mechanik und technisches Zeichnen",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Welche Art von Problem klingt für dich am spannendsten?",
+      "options": [
+        {
+          "t": "Aus unvollständigen Hinweisen herausfinden, was im Untergrund liegt",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Herausfinden, warum heute etwas ausgefallen ist, und es reparieren",
+          "w": {
+            "production": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Herausfinden, was schiefgehen könnte, und die Arbeit sicherer machen",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Etwas Komplexes entwerfen, das gleich beim ersten Mal funktionieren muss",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Wie arbeitest du gern mit anderen Menschen zusammen?",
+      "options": [
+        {
+          "t": "Allein oder in einem kleinen Team, stundenlang tief in den Daten",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Ein Team anführen und schnelle Entscheidungen treffen",
+          "w": {
+            "drilling": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Mit vielen Teams sprechen und sie auf eine gemeinsame Linie bringen",
+          "w": {
+            "hse": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Stetig überwachen und feinjustieren und jeden Tag die Ergebnisse prüfen",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Wähle ein Uni-Projekt, das dir Spaß machen würde.",
+      "options": [
+        {
+          "t": "Gesteinsproben, Bohrlochmessungen (Logs) und Seismikbilder interpretieren",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Eine Simulation programmieren, die 20 Jahre Fördergeschehen vorhersagt",
+          "w": {
+            "reservoir": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Fluide, Chemikalien und Behandlungen im Labor testen",
+          "w": {
+            "completions": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Einen Unfallbericht untersuchen und herausfinden, was versagt hat",
+          "w": {
+            "hse": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Worauf bist du am meisten neugierig?",
+      "options": [
+        {
+          "t": "Schwere Maschinen, Pumpen und Stahl unter Druck",
+          "w": {
+            "drilling": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Chemie und wie Anlagen aus rohen Fluiden Produkte machen",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Daten, Dashboards und Muster in Sensordaten erkennen",
+          "w": {
+            "production": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Menschen, Sicherheit und Umwelt",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Welches Arbeitstempo passt zu dir?",
+      "options": [
+        {
+          "t": "Intensiv und mit viel auf dem Spiel, Entscheidungen werden auf der Stelle getroffen",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Lange Projekte, deren Ertrag erst Jahre später kommt",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "Eine stetige Routine mit Ergebnissen, die du jede Woche messen kannst",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Sorgfältig und methodisch, mit allen Prüfungen, bevor es weitergeht",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Welcher Satz klingt am meisten nach dir?",
+      "options": [
+        {
+          "t": "Ich möchte überhaupt erst das Öl und Gas finden",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Ich möchte das, was aus dem Boden kommt, in Kraftstoffe und Produkte verwandeln",
+          "w": {
+            "midstream": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Ich möchte die Bohrung und die Ausrüstung entwerfen, die sie zum Fördern bringt",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Ich möchte jede Bohrung Tag für Tag auf Bestleistung halten",
+          "w": {
+            "production": 2,
+            "completions": 1
+          }
+        }
+      ]
+    }
+  ],
+  "results": {
+    "geoscience": {
+      "why": "Geowissenschaften und Petrophysik passen zu dir, weil du gern Hinweise im Gestein liest. Im Alltag interpretierst du Seismikbilder und Bohrlochmessungen (Logs), um zu entscheiden, wo Öl und Gas liegen könnten und wie viel Porenraum das Gestein hat.",
+      "day": "Morgens eine seismische Messung (Seismic Survey) interpretieren, dann die Bohrlochmessungen (Logs) zweier Bohrungen vergleichen, um zu sehen, ob sich eine Sandsteinschicht dazwischen fortsetzt.",
+      "first_steps": [
+        "Belege einen einführenden Kurs in Geologie oder Sedimentologie und lerne, eine Bohrlochmessung (Log) zu lesen.",
+        "Übe mit kostenlosen Seismik- und Log-Datensätzen, zum Beispiel den Volve-Felddaten von Equinor.",
+        "Tritt einer studentischen Geowissenschaftsgesellschaft bei und suche eine Exkursion oder ein Sommerpraktikum in der Geologie."
+      ]
+    },
+    "reservoir": {
+      "why": "Lagerstättentechnik passt zu dir, weil du Mathematik, Modelle und langfristiges Denken magst. Im Alltag baust du Simulationsmodelle der Lagerstätte und prognostizierst damit, wie viel Öl und Gas gewonnen werden kann und wie.",
+      "day": "Ein Lagerstättensimulationsmodell mit neuen Produktionsdaten aktualisieren und anschließend dem Asset-Team Prognoseszenarien vorstellen.",
+      "first_steps": [
+        "Vertiefe Strömung in porösen Medien, Materialbilanz und Decline-Curve-Analyse.",
+        "Lerne grundlegendes Python und probiere eine kleine Simulation aus, etwa ein Tankmodell oder einen Decline-Curve-Fit.",
+        "Beschäftige dich damit, wie Reserven geschätzt werden, und tritt einem SPE Student Chapter bei, um Vorträge von Lagerstättentechnikern zu hören."
+      ]
+    },
+    "drilling": {
+      "why": "Bohrtechnik passt zu dir, weil du Maschinen, Planung und schnelle Entscheidungen magst. Im Alltag entwirfst du den Bohrpfad, die Verrohrung (Casing) und das Spülungsprogramm und unterstützt dann die Bohrmannschaft, während gebohrt wird.",
+      "day": "Den Bohrbericht der Nacht durchgehen, mit dem Rig-Team die Spülungsdichte anpassen und die nächste Verrohrungsfahrt (Casing Run) planen.",
+      "first_steps": [
+        "Lerne die wichtigsten Teile einer Bohranlage, das Verrohrungsprogramm (Casing) und wie die Spülungsdichte den Druck steuert.",
+        "Arbeite kostenloses Material zur Bohrlochkontrolle (Well Control) und zu Bohrgrundlagen durch und probiere dann eine Bohrungsplanungsübung aus.",
+        "Suche ein Praktikum auf einer Bohranlage oder in einem Feld und nimm an einem Besuch deines Student Chapters auf einer Bohrstelle teil."
+      ]
+    },
+    "completions": {
+      "why": "Komplettierung und Stimulation passen zu dir, weil du gern Ausrüstung und Behandlungen entwirfst, die gleich beim ersten Mal funktionieren müssen. Im Alltag entwirfst du das Steigrohr (Tubing), die Perforationen und die Frac-Behandlungen, die die Bohrung mit der Lagerstätte verbinden.",
+      "day": "Eine Frac-Behandlung entwerfen, den Stützmittel- und Fluidplan prüfen und dann die Ergebnisse des Einsatzes der letzten Woche auswerten.",
+      "first_steps": [
+        "Wiederhole Gesteinsmechanik, Fluidchemie und die Funktionsweise des hydraulischen Aufbrechens (Fracking).",
+        "Studiere ein Komplettierungsschema: Steigrohr (Tubing), Packer, Perforationen und Sandkontrolle.",
+        "Suche nach laborbasierter Forschung oder einem Praktikum bei einer Servicegesellschaft im Bereich Stimulation."
+      ]
+    },
+    "production": {
+      "why": "Produktionstechnik passt zu dir, weil du gern laufende Probleme diagnostizierst und Systeme anhand von Daten feinjustierst. Im Alltag überwachst du Bohrungen, wählst künstliche Förderhilfen (Artificial Lift) aus und behebst Probleme wie Scale, Wachs oder sinkende Förderraten.",
+      "day": "Auf einem Dashboard Förderraten und Drücke der Bohrungen prüfen, eine schwächelnde Pumpe entdecken und mit dem Feldteam eine Lösung vereinbaren.",
+      "first_steps": [
+        "Lerne Nodal Analysis und die wichtigsten Verfahren der künstlichen Förderhilfe (Artificial Lift): Gaslift, ESPs und Gestängetiefpumpen.",
+        "Übe mit Tabellenkalkulation oder Python an Bohrlochtest- und Produktionsdaten.",
+        "Besuche, wenn möglich, ein produzierendes Feld und frag Produktionsingenieure, wie ein normaler Tag aussieht."
+      ]
+    },
+    "midstream": {
+      "why": "Midstream, Aufbereitung und Raffination passen zu dir, weil du Chemie und Verfahrensentwurf magst. Im Alltag dimensionierst du Pipelines und Separatoren und optimierst Anlagen, damit sie effizient Produkte herstellen.",
+      "day": "Eine Anlagensimulation mit Betriebsdaten abgleichen und dann die Verdichtereinstellungen anpassen, um den Energieverbrauch zu senken.",
+      "first_steps": [
+        "Wiederhole Thermodynamik, Stoff- und Energiebilanzen sowie Strömungsmechanik.",
+        "Probiere ein kostenloses Prozesssimulationsprogramm aus, um einen einfachen Separator oder eine Pipeline zu modellieren.",
+        "Suche ein Praktikum in einer Anlage, Raffinerie oder Gasaufbereitung oder ein Projekt zur Pipeline-Auslegung."
+      ]
+    },
+    "hse": {
+      "why": "HSE passt zu dir, weil dir Menschen wichtig sind und du gern herausfindest, was schiefgehen könnte, bevor es passiert. Im Alltag leitest du Gefahrenanalysen, bewertest Risiken und hilfst Teams, sicher zu arbeiten und die Umwelt zu schützen.",
+      "day": "Mit dem Betriebsteam eine Gefahrenprüfung leiten, dann Maßnahmen zur Risikominderung ausarbeiten und kontrollieren, ob frühere Maßnahmen abgeschlossen sind.",
+      "first_steps": [
+        "Lerne grundlegende Risikobewertung, darunter HAZOP (Gefahren- und Betriebsfähigkeitsstudie), und wie Vorfälle untersucht werden.",
+        "Lies öffentliche Untersuchungsberichte zu Vorfällen und schreibe auf, was versagt hat und wie man es verhindern kann.",
+        "Belege einen kostenlosen Sicherheitskurs oder einen Workshop eines Student Chapters und frag HSE-Ingenieure nach ihrem Werdegang."
+      ]
+    }
+  }
+}

@@ -212,7 +212,7 @@ PP.LANGS=[
  /* Reservoir rock (sandstone: grains) = Arabic */
  {l:'ar',code:'ع',name:'العربية',rock:'صخر المكمن',on:true},
  /* Source rock (dark organic-rich shale) = German */
- {l:'de',code:'DE',name:'Deutsch',rock:'Muttergestein',on:false},
+ {l:'de',code:'DE',name:'Deutsch',rock:'Muttergestein',on:true},
  /* Underburden (tight limestone below the reservoir) = Spanish */
  {l:'es',code:'ES',name:'Español',rock:'Roca infrayacente',on:false}
 ];

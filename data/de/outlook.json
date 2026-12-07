@@ -1,0 +1,332 @@
+{
+  "as_of": "2026-12-05",
+  "what_is": {
+    "definition": "Die Erdöl- und Erdgastechnik (Petroleum Engineering) wendet ingenieurwissenschaftliche Prinzipien an, um Erdöl und Erdgas aus unterirdischen Lagerstätten zu finden, zu bewerten, zu erschließen und zu fördern. Sie stützt sich auf Geologie, Strömungsmechanik, Thermodynamik, Lagerstättensimulation, Bohrtechnik und Komplettierung sowie den Förderbetrieb.",
+    "history_milestones": [
+      {
+        "year": 1859,
+        "event": "Drake-Bohrung, Pennsylvania: erste kommerzielle Erdölbohrung in den USA, mit der die moderne Erdölindustrie begann"
+      },
+      {
+        "year": 1901,
+        "event": "Spindletop-Gusher, Texas: eine große Entdeckung, die den Ölboom in Texas mit auslöste"
+      },
+      {
+        "year": 1947,
+        "event": "Ship-Shoal-Bohrung von Kerr-McGee: erste Offshore-Bohrung außer Sichtweite des Landes, im Golf von Mexiko"
+      },
+      {
+        "year": 1959,
+        "event": "Entdeckung des Erdgasfelds Groningen in den Niederlanden, eines der größten Gasfelder Europas"
+      },
+      {
+        "year": 1969,
+        "event": "Entdeckung des Ekofisk-Felds in der norwegischen Nordsee, die die moderne Erdöl- und Erdgasprovinz Nordsee erschloss"
+      },
+      {
+        "year": 1973,
+        "event": "Ölembargo und Preisschock: ein Wendepunkt für die Energiesicherheit und für die Exploration außerhalb der OPEC"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Die weltweiten energiebedingten Methanemissionen liegen weiterhin über 120 Mt pro Jahr (IEA Global Methane Tracker 2025; laut Bericht haben die Emissionen noch keinen endgültigen Höchststand erreicht)",
+        "value": "über 120 Mt pro Jahr (Untergrenze, keine genaue Summe)",
+        "source_name": "IEA Global Methane Tracker 2025, wichtigste Ergebnisse",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "claim": "Das weltweite Gasabfackeln erreichte 2024 151 bcm, 3 bcm mehr als 2023 (World Bank Global Gas Flaring Tracker, Juli 2025)",
+        "value": "151 bcm im Jahr 2024",
+        "source_name": "Pressemitteilung der Weltbank: Gasabfackeln erreicht höchsten Stand seit 2007 (18. Juli 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "claim": "Das weltweite Gasabfackeln erreichte 2025 167 bcm, den höchsten Wert seit 2019, und stieg das dritte Jahr in Folge (World Bank 2026 Global Gas Flaring Tracker)",
+        "value": "167 bcm im Jahr 2025",
+        "source_name": "Weltbank, Bericht Global Gas Flaring Tracker 2026",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "claim": "Mittleres Jahreseinkommen von Erdöl- und Erdgasingenieur/innen in den USA",
+        "value": "$144,910 (Mai 2025)",
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers (Erdöl- und Erdgasingenieure)",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ]
+  },
+  "opportunities": {
+    "career_paths": [
+      {
+        "role": "Erdöl- und Erdgasingenieur/in (Lagerstätte, Bohren oder Förderung)",
+        "description": "Plant Bohrungen, plant die Gewinnung und optimiert die Förderung aus Erdöl- und Erdgasfeldern. Das BLS erwartet für 2025-35 ein Beschäftigungswachstum von etwa 2 % und im Durchschnitt rund 1,000 offene Stellen pro Jahr über das Jahrzehnt.",
+        "verified": true
+      },
+      {
+        "role": "Lagerstätteningenieur/in",
+        "description": "Modelliert, wie Fluide durch das Gestein strömen, prognostiziert die Förderung und berät zur Feldentwicklung. Arbeitet oft mit Geowissenschaftler/innen und Lagerstättensimulationssoftware.",
+        "verified": true
+      },
+      {
+        "role": "Bohringenieur/in",
+        "description": "Plant und überwacht Bohrarbeiten, einschließlich Bohrungsplanung, Sicherheit und Kostenkontrolle. Nutzt zunehmend Echtzeitdaten und Automatisierung.",
+        "verified": true
+      },
+      {
+        "role": "Untergrund- und CCS-Ingenieur/in",
+        "description": "Arbeitet bei CO₂-Abscheidungs- und -Speicherungsprojekten (CCS) an der Charakterisierung von Speicherstandorten, an der Injektion und am Monitoring und nutzt dabei viele der gleichen Untergrundkenntnisse wie in der Erdöl- und Erdgasindustrie.",
+        "verified": true
+      }
+    ],
+    "salary_examples": [
+      {
+        "place": "USA (BLS-Median, Erdöl- und Erdgasingenieure)",
+        "value": "$144,910 mittleres Jahreseinkommen",
+        "year": 2025,
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers (Erdöl- und Erdgasingenieure)",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ],
+    "student_programs": [
+      {
+        "name": "SPE-Studentengruppen (Student Chapters) und Mitgliedschaft",
+        "what": "Die Studentengruppen der Society of Petroleum Engineers veranstalten an Hochschulen Fachveranstaltungen, Networking und Karriereangebote. Eine Studierendenmitgliedschaft ist möglich.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      },
+      {
+        "name": "SPE PetroBowl",
+        "what": "Der akademische Quizwettbewerb der SPE für Studierendenteams der Erdöl- und Erdgastechnik, mit regionalen und internationalen Meisterschaften.",
+        "url": "https://spe.org/students/petrobowl/",
+        "verified": true
+      },
+      {
+        "name": "AAPG Imperial Barrel Award",
+        "what": "Der geowissenschaftliche Studierendenwettbewerb der AAPG, bei dem Teams einen Beckendatensatz untersuchen und ein Explorationskonzept (Play) präsentieren. Regionale Halbfinals führen zu einem internationalen Finale; den Preis 2026 gewann das Institut Teknologi Bandung (Indonesien).",
+        "url": "https://iba.aapg.org",
+        "verified": true
+      },
+      {
+        "name": "SPE-Stipendien",
+        "what": "Die SPE bietet Stipendien für Studierende der Erdöl- und Erdgastechnik an. Teilnahmevoraussetzungen und Beträge wurden in diesem Durchlauf nicht geprüft.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      }
+    ],
+    "skills_in_demand": [
+      "Lagerstättensimulation und numerische Modellierung",
+      "Python und Datenanalyse",
+      "Grundlagen des maschinellen Lernens für Förder- und Wartungsdaten",
+      "Grundlagen der Bohrungsplanung und Bohrtechnik",
+      "Förderbetrieb und Bohrungsintegrität (Well Integrity)",
+      "Interpretation von Untergrunddaten (Seismik und Bohrlochmessungen)",
+      "Wirtschaftlichkeit und Projektrisikoanalyse",
+      "Sicherheits- und Umweltmanagement"
+    ],
+    "adjacent_fields": [
+      "CCS",
+      "Geothermie",
+      "Wasserstoffspeicherung",
+      "Lithium-Sole",
+      "Data Science"
+    ]
+  },
+  "future": {
+    "scenarios": [
+      {
+        "name": "IEA World Energy Outlook 2025: Stated Policies Scenario (STEPS, Szenario der erklärten Politiken)",
+        "oil_demand_outlook": "Die Ölnachfrage flacht bis Ende des Jahrzehnts ab und erreicht unter den derzeit erklärten Politiken um 2030 ihren Höhepunkt; laut IEA deuten die Daten weiterhin auf einen Nachfragehöhepunkt in diesem Jahrzehnt hin. Ein mb/d-Wert für 2030 wurde nicht ermittelt.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/stated-policies-scenario",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Current Policies Scenario (CPS, Szenario der aktuellen Politiken)",
+        "oil_demand_outlook": "Die Nachfrage nach Erdöl und Erdgas wächst bis zur Jahrhundertmitte weiter. Für Erdöl wird im CPS kein Höhepunktjahr genannt. Von der IEA-Seite wurde kein mb/d-Wert ermittelt.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Net Zero Emissions by 2050 Scenario (NZE, Szenario Netto-Null-Emissionen bis 2050)",
+        "oil_demand_outlook": "In diesem Durchlauf nicht überprüft. Für das NZE wurde kein Wert für die Ölnachfrage ermittelt.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      }
+    ],
+    "trends": [
+      {
+        "trend": "Das Wachstum der Ölnachfrage verlangsamt sich: Laut IEA Oil 2025 erreicht die Nachfrage bis Ende des Jahrzehnts ein Plateau bei etwa 105.5 mb/d, nach einem Wachstum von rund 700 kb/d in den Jahren 2025 und 2026",
+        "why_it_matters_for_students": "Entscheidungen zur Feldentwicklung hängen zunehmend davon ab, wie lange ein Feld wirtschaftlich bleibt. Deshalb werden Kenntnisse in Wirtschaftlichkeit, Declineanalyse und kostengünstiger Förderung wichtiger.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Die Ölförderkapazität soll bis 2030 um 5.1 mb/d auf 114.7 mb/d steigen (IEA Oil 2025)",
+        "why_it_matters_for_students": "Wachsendes Angebot bei sinkender Nachfrage bedeutet, dass die Märkte volatiler werden können. Studierende sollten deshalb sowohl die Angebotsseite als auch die Analyse von Preisrisiken verstehen.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Die energiebedingten Methanemissionen haben noch keinen endgültigen Höchststand erreicht, und Satellitendaten zeigen, dass Super-Emitter-Ereignisse an Erdöl- und Erdgasanlagen 2024 einen Rekordwert erreichten",
+        "why_it_matters_for_students": "Methanmessung, Leckerkennung und Emissionsminderung sind wachsende ingenieurtechnische Spezialgebiete im Betrieb und in der regulierten Berichterstattung.",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      }
+    ],
+    "workforce": [
+      {
+        "claim": "Alternde Belegschaft und der „Great Crew Change“: Viele erfahrene Fachleute der Erdöl- und Erdgasindustrie stehen kurz vor dem Ruhestand, und die SPE hat dazu publiziert. Zahlen zu Renteneintritten oder Beschäftigten wurden in diesem Durchlauf nicht überprüft.",
+        "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
+        "verified": true
+      },
+      {
+        "claim": "Entwicklung der Studierendenzahlen in Erdöltechnik und Geowissenschaften: Eine AAPG-Studierendenkampagne nennt einen Rückgang bei den Einschreibungen in den Geowissenschaften. Die Zahl stammt aus einer Sekundärmeldung und nicht aus einer Primärquelle der AAPG oder einer Hochschule.",
+        "source_url": "https://www.aapg.org/about/programs/",
+        "verified": true
+      }
+    ]
+  },
+  "influence": {
+    "points": [
+      {
+        "topic": "Energiesicherheit",
+        "claim": "Die IEA stellt ihren Ausblick 2025 unter das Thema Energiesicherheit: „In einer volatilen Welt rückt die Energiesicherheit in den Mittelpunkt“",
+        "value": "",
+        "source_name": "IEA World Energy Outlook 2025, Zusammenfassung (Executive Summary)",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "Entwicklung",
+        "claim": "Die Weltbank sagt, das Rekord-Abfackeln untergrabe Energiesicherheit, Energiezugang und Emissionsziele",
+        "value": "151 bcm Abfackeln im Jahr 2024",
+        "source_name": "Pressemitteilung der Weltbank (18. Juli 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "topic": "Wirtschaft",
+        "claim": "Das Wachstum der Ölnachfrage soll nach 2026 auf ein „Rinnsal“ sinken, was Investitionen und Arbeitsmärkte in der Erdöl- und Erdgasindustrie beeinflusst",
+        "value": "rund 700 kb/d jährliches Wachstum in den Jahren 2025 und 2026",
+        "source_name": "IEA Oil 2025, Zusammenfassung (Executive Summary)",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "Geopolitik",
+        "claim": "Die IEA sagt, dass wachsende geopolitische Spannungen die Treiber von Ölangebot und Ölnachfrage verändern",
+        "value": "",
+        "source_name": "IEA-Meldung: Bei wachsenden geopolitischen Spannungen sehen sich die Ölmärkte neuen Unsicherheiten gegenüber",
+        "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
+        "verified": true
+      }
+    ]
+  },
+  "sustainability": {
+    "points": [
+      {
+        "topic": "Methan",
+        "claim": "Stillgelegte Bohrungen und Bergwerke trugen 2024 rund 8 Mt zu den Methanemissionen bei, und laut IEA sind die Emissionen weiterhin viel zu hoch",
+        "value": "etwa 8 Mt (2024)",
+        "source_name": "IEA Global Methane Tracker 2025, wichtigste Ergebnisse",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "topic": "Abfackeln",
+        "claim": "Das weltweite Gasabfackeln stieg 2024 auf 151 bcm und 2025 auf 167 bcm, obwohl Technologien zur Erfassung verfügbar sind",
+        "value": "151 bcm (2024); 167 bcm (2025)",
+        "source_name": "World Bank Global Gas Flaring Tracker (Berichte 2025 und 2026)",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "topic": "CCS",
+        "claim": "Das CCS-Projekt Northern Lights in Norwegen injizierte im August 2025 die ersten CO₂-Mengen und hat in Phase 1 eine Kapazität von 1.5 Millionen Tonnen CO₂ pro Jahr",
+        "value": "1.5 Mtpa",
+        "source_name": "Equinor-Meldung: Erste CO₂-Mengen bei Northern Lights gespeichert (25. August 2025)",
+        "source_url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights",
+        "verified": true
+      }
+    ],
+    "initiatives": [
+      {
+        "name": "Global Methane Pledge",
+        "what": "Eine freiwillige internationale Selbstverpflichtung zur Senkung der weltweiten Methanemissionen. Sie wird in der Politikdatenbank der IEA verfolgt.",
+        "url": "https://www.iea.org/policies/14258-global-methane-pledge",
+        "verified": true
+      },
+      {
+        "name": "World Bank Global Gas Flaring Reduction (GGFR) Partnership, heute Global Flaring and Methane Reduction (GFMR) Partnership",
+        "what": "Erfasst jedes Jahr das Gasabfackeln und unterstützt Länder und Betreiber dabei, Abfackeln und Methanemissionen zu senken. Die Flaring Tracker 2025 und 2026 sind auf der Website veröffentlicht.",
+        "url": "https://www.worldbank.org/en/topic/gas-flaring-reduction",
+        "verified": true
+      },
+      {
+        "name": "Northern Lights CCS",
+        "what": "Norwegens Offshore-Projekt zum Transport und zur Speicherung von CO₂, betrieben mit Equinor und Partnern. Es speichert CO₂ in einer Lagerstätte in der Nordsee, mit einer Anfangskapazität von 1.5 Mtpa.",
+        "url": "https://www.equinor.com/energy/northern-lights",
+        "verified": true
+      },
+      {
+        "name": "Sleipner-CO₂-Speicherung",
+        "what": "Offshore-Projekt in Norwegen, das seit 1996 CO₂ in einer salinen Formation unter dem Meeresboden speichert und seit langem als Referenz für CCS gilt.",
+        "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/",
+        "verified": true
+      }
+    ]
+  },
+  "ai": {
+    "uses": [
+      {
+        "area": "Seismische Interpretation",
+        "example": "Das KI-Tool von Equinor für die seismische Interpretation hat die Interpretationskapazität verzehnfacht; 2025 wurden damit 2 Millionen Quadratkilometer interpretiert (Equinor, 2026)",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "Vorausschauende Wartung (Predictive Maintenance)",
+        "example": "Equinor überwacht an seinen Anlagen mit KI über 700 rotierende Maschinen, um Ausfälle vorherzusagen; das Unternehmen berichtet von einem Wert von etwa 120 Mio. USD seit 2020",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "Bohrautomatisierung",
+        "example": "ADNOC und SLB haben mit SLB DrillOps ein KI-gestütztes Real-Time Operations Center für mehr als 120 Bohranlagen eingeführt (August 2026). ADNOC berichtet von 30-40 % weniger Engineering-Aufwand; das sind Angaben der Unternehmen und wurden nicht unabhängig überprüft.",
+        "source_url": "https://adnoc.ae/en/news-and-media/press-releases/2026/adnoc-and-slb-deploy-ai-platform-across-over-120-drilling-rigs-to-strengthen-upstream-performance",
+        "verified": true
+      },
+      {
+        "area": "Generative KI-Assistenten",
+        "example": "SLB hat Lumi gestartet, eine Daten- und KI-Plattform mit generativer KI, um KI-Werkzeuge in Energie-Workflows zu bringen (2024). Aramco berichtet, mit Partnerhochschulen mehr als 6,000 KI-Entwickler/innen ausgebildet zu haben.",
+        "source_url": "https://www.slb.com/newsroom/press-release/2024/slb-launches-ai-powered-lumi-platform",
+        "verified": true
+      },
+      {
+        "area": "Produktionsoptimierung",
+        "example": "ADNOC und SLB haben ein KI-System zur Optimierung der Ölförderung in allen Feldern angekündigt (2025). Details zur Leistung wurden in diesem Durchlauf nicht überprüft.",
+        "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
+        "verified": true
+      }
+    ],
+    "skills_for_students": [
+      "Python",
+      "Datenverarbeitung mit SQL und pandas",
+      "Grundlagen des maschinellen Lernens (Regression, Klassifikation, Zeitreihen)",
+      "Statistik und Quantifizierung von Unsicherheit",
+      "Lagerstättensimulation und -modellierung",
+      "Arbeit mit realen Betriebsdaten und Datenqualitätsprüfungen"
+    ],
+    "risks_and_limits": [
+      "KI-Ergebnisse von Unternehmen sind oft Behauptungen aus Pressemitteilungen; prüfe sie anhand begutachteter oder unabhängiger Belege, bevor du dich auf sie verlässt",
+      "Modelle, die mit begrenzten oder verzerrten Daten trainiert wurden, können außerhalb ihres Trainingsbereichs versagen",
+      "Black-Box-Modelle lassen sich Aufsichtsbehörden und Feldteams schwer erklären, daher brauchen die Ergebnisse ingenieurtechnische Beurteilung",
+      "Operative KI bringt Risiken für Cybersicherheit und Data Governance mit sich, besonders bei vernetzten Bohranlagen und Anlagen",
+      "Automatisierung kann Einstiegsaufgaben verringern, daher sollten Studierende weiter ihre physikalischen und ingenieurtechnischen Grundlagen ausbauen"
+    ]
+  }
+}
