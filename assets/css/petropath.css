@@ -245,6 +245,7 @@ html[dir=rtl] footer.site .eb-x{transform:scaleX(-1)}
 .src-board .sb-k{max-width:1200px;margin:0 auto 12px;padding:0 24px}
 .sb-win{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .sb-track{display:flex;width:max-content;padding:4px 0}
+.sb-win+.sb-win{margin-top:8px}
 .sb-i{flex:none;margin-right:14px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);text-decoration:none;border-radius:3px}
 .sb-i:hover,.sb-i:focus-visible{border-color:var(--ink)}
 .sb-i i{flex:none;width:76px;height:40px;border-radius:3px;background:#fff;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-style:normal}
@@ -253,9 +254,11 @@ html[dir=rtl] footer.site .eb-x{transform:scaleX(-1)}
 .sb-i b{font:600 15px Inter,system-ui,sans-serif;white-space:nowrap}
 .sb-i span{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--sec);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
- .sb-track{animation:sb-run 80s linear infinite}
+ .sb-track{animation:sb-run 50s linear infinite}
+ .sb-track.sb-rev{animation-name:sb-rev;animation-duration:56s}
  .src-board:hover .sb-track,.src-board:focus-within .sb-track{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){.sb-win{overflow-x:auto}}
 @keyframes sb-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sb-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 html[dir=rtl] .sb-win,html[dir=rtl] .sb-track{direction:ltr}
