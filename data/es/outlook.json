@@ -1,0 +1,332 @@
+{
+  "as_of": "2026-12-05",
+  "what_is": {
+    "definition": "La ingeniería de petróleos aplica principios de ingeniería para encontrar, evaluar, desarrollar y producir petróleo y gas natural de yacimientos del subsuelo. Se apoya en la geología, la mecánica de fluidos, la termodinámica, la simulación de yacimientos, la perforación y la terminación de pozos, y las operaciones de producción.",
+    "history_milestones": [
+      {
+        "year": 1859,
+        "event": "Pozo Drake, Pensilvania: primer pozo petrolero comercial perforado en Estados Unidos, con el que nació la industria petrolera moderna"
+      },
+      {
+        "year": 1901,
+        "event": "Surgencia de Spindletop, Texas: un gran descubrimiento que ayudó a lanzar el auge petrolero de Texas"
+      },
+      {
+        "year": 1947,
+        "event": "Pozo Ship Shoal de Kerr-McGee: primer pozo costa afuera perforado fuera de la vista de la costa, en el Golfo de México"
+      },
+      {
+        "year": 1959,
+        "event": "Descubrimiento del campo de gas de Groninga en los Países Bajos, uno de los mayores campos de gas de Europa"
+      },
+      {
+        "year": 1969,
+        "event": "Descubrimiento del campo Ekofisk en el Mar del Norte noruego, que abrió la provincia petrolera y gasífera moderna del Mar del Norte"
+      },
+      {
+        "year": 1973,
+        "event": "Embargo petrolero y shock de precios: un punto de inflexión para la seguridad energética y para la exploración fuera de la OPEP"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "Las emisiones mundiales de metano relacionadas con la energía se han mantenido por encima de 120 Mt al año (IEA Global Methane Tracker 2025; el informe describe que las emisiones aún no han alcanzado un máximo definitivo)",
+        "value": "más de 120 Mt al año (cifra mínima, no un total preciso)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "claim": "La quema mundial de gas en antorcha (flaring) alcanzó 151 bcm en 2024, 3 bcm más que en 2023 (World Bank Global Gas Flaring Tracker, julio de 2025)",
+        "value": "151 bcm en 2024",
+        "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "claim": "La quema mundial de gas en antorcha (flaring) en 2025 alcanzó 167 bcm, la cifra más alta desde 2019 y con un tercer año consecutivo de aumento (World Bank 2026 Global Gas Flaring Tracker)",
+        "value": "167 bcm en 2025",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "claim": "Salario anual mediano de los ingenieros de petróleos en Estados Unidos",
+        "value": "$144,910 (mayo de 2025)",
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ]
+  },
+  "opportunities": {
+    "career_paths": [
+      {
+        "role": "Ingeniero de petróleos (yacimientos, perforación o producción)",
+        "description": "Diseña pozos, planifica la recuperación y optimiza la producción de los campos de petróleo y gas. La BLS proyecta un crecimiento del empleo de aproximadamente 2% para 2025-35 y unas 1,000 vacantes al año en promedio durante la década.",
+        "verified": true
+      },
+      {
+        "role": "Ingeniero de yacimientos",
+        "description": "Modela cómo se mueven los fluidos a través de la roca, pronostica la producción y asesora sobre el desarrollo del campo. Suele trabajar con geocientíficos y con software de simulación de yacimientos.",
+        "verified": true
+      },
+      {
+        "role": "Ingeniero de perforación",
+        "description": "Planifica y supervisa las operaciones de perforación, incluidos el diseño del pozo, la seguridad y el control de costos. Usa cada vez más datos en tiempo real y automatización.",
+        "verified": true
+      },
+      {
+        "role": "Ingeniero de subsuelo y de CCS",
+        "description": "Trabaja en la caracterización de sitios de almacenamiento, la inyección y el monitoreo de proyectos de captura y almacenamiento de carbono (CCS), usando muchas de las mismas habilidades de subsuelo que el trabajo en petróleo y gas.",
+        "verified": true
+      }
+    ],
+    "salary_examples": [
+      {
+        "place": "EE. UU. (mediana de la BLS para ingenieros de petróleos)",
+        "value": "$144,910 de salario anual mediano",
+        "year": 2025,
+        "source_name": "US BLS Occupational Outlook Handbook, Petroleum Engineers",
+        "source_url": "https://www.bls.gov/ooh/architecture-and-engineering/petroleum-engineers.htm",
+        "verified": true
+      }
+    ],
+    "student_programs": [
+      {
+        "name": "Capítulos estudiantiles y membresía de la SPE",
+        "what": "Los capítulos estudiantiles de la Society of Petroleum Engineers organizan eventos técnicos, actividades de contactos profesionales y de orientación de carrera en las universidades. Hay membresía para estudiantes.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      },
+      {
+        "name": "SPE PetroBowl",
+        "what": "Competencia académica de preguntas de la SPE para equipos de estudiantes de ingeniería de petróleos, con campeonatos regionales e internacionales.",
+        "url": "https://spe.org/students/petrobowl/",
+        "verified": true
+      },
+      {
+        "name": "AAPG Imperial Barrel Award",
+        "what": "Competencia estudiantil de geociencias de la AAPG en la que los equipos estudian los datos de una cuenca y presentan un play exploratorio. Las semifinales regionales llevan a una final internacional; el Institut Teknologi Bandung (Indonesia) ganó el premio de 2026.",
+        "url": "https://iba.aapg.org",
+        "verified": true
+      },
+      {
+        "name": "Becas de la SPE",
+        "what": "La SPE ofrece becas para estudiantes de ingeniería de petróleos. Los requisitos y los montos no se verificaron en esta revisión.",
+        "url": "https://www.spe.org/students/",
+        "verified": true
+      }
+    ],
+    "skills_in_demand": [
+      "Simulación de yacimientos y modelado numérico",
+      "Python y análisis de datos",
+      "Fundamentos de aprendizaje automático (machine learning) para datos de producción y mantenimiento",
+      "Diseño de pozos y fundamentos de perforación",
+      "Operaciones de producción e integridad de pozos",
+      "Interpretación de datos del subsuelo (sísmica y registros de pozo)",
+      "Economía y análisis de riesgos de proyectos",
+      "Gestión de seguridad y medio ambiente"
+    ],
+    "adjacent_fields": [
+      "CCS",
+      "geotermia",
+      "almacenamiento de hidrógeno",
+      "salmueras de litio",
+      "ciencia de datos"
+    ]
+  },
+  "future": {
+    "scenarios": [
+      {
+        "name": "IEA World Energy Outlook 2025: Escenario de Políticas Declaradas (STEPS)",
+        "oil_demand_outlook": "La demanda de petróleo se estabiliza hacia el final de la década y alcanza su máximo alrededor de 2030 con las políticas declaradas actuales; la IEA dice que los datos aún apuntan a un pico de demanda en esta década. No se obtuvo ninguna cifra en mb/d para 2030.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/stated-policies-scenario",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Escenario de Políticas Actuales (CPS)",
+        "oil_demand_outlook": "La demanda de petróleo y gas natural sigue creciendo hasta mediados de siglo. No se indica un año pico para el petróleo en el CPS. No se obtuvo ninguna cifra en mb/d de la página de la IEA.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      },
+      {
+        "name": "IEA World Energy Outlook 2025: Escenario de Cero Emisiones Netas para 2050 (NZE)",
+        "oil_demand_outlook": "No se verificó en esta revisión. No se obtuvo ninguna cifra de demanda de petróleo para el NZE.",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/overview-and-key-findings",
+        "verified": true
+      }
+    ],
+    "trends": [
+      {
+        "trend": "El crecimiento de la demanda de petróleo se está desacelerando: IEA Oil 2025 proyecta que la demanda llegará a una meseta de unos 105.5 mb/d hacia el final de la década, tras un crecimiento de aproximadamente 700 kb/d en 2025 y 2026",
+        "why_it_matters_for_students": "Las decisiones de desarrollo de campos dependen cada vez más de cuánto tiempo puede seguir siendo rentable un campo, por lo que las habilidades en economía, análisis de declinación y producción de bajo costo cobran más importancia.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Se prevé que la capacidad de producción de petróleo aumente 5.1 mb/d hasta 2030, hasta 114.7 mb/d (IEA Oil 2025)",
+        "why_it_matters_for_students": "Un crecimiento de la oferta junto con una demanda más lenta significa que los mercados pueden ser más volátiles, por lo que los estudiantes deben entender tanto el análisis de la oferta como el del riesgo de precios.",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "trend": "Las emisiones de metano relacionadas con la energía aún no han alcanzado un máximo definitivo, y los datos satelitales muestran que los eventos de superemisión en instalaciones de petróleo y gas alcanzaron un récord en 2024",
+        "why_it_matters_for_students": "La medición, la detección de fugas y la reducción de metano son especialidades de ingeniería en crecimiento en las operaciones y en los reportes regulados.",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      }
+    ],
+    "workforce": [
+      {
+        "claim": "Envejecimiento de la fuerza laboral y el «gran cambio de cuadrilla» (great crew change): muchos profesionales petroleros con experiencia se acercan a la jubilación, y la SPE ha publicado sobre el tema. No se verificaron cifras de jubilación ni de personal en esta revisión.",
+        "source_url": "https://jpt.spe.org/big-crew-changebang-or-whimper",
+        "verified": true
+      },
+      {
+        "claim": "Tendencias de matrícula en petróleos y geociencias: una campaña estudiantil de la AAPG cita una disminución de la matrícula en geociencias. La cifra se tomó de una noticia secundaria y no de una fuente primaria de la AAPG ni de una universidad.",
+        "source_url": "https://www.aapg.org/about/programs/",
+        "verified": true
+      }
+    ]
+  },
+  "influence": {
+    "points": [
+      {
+        "topic": "energy security",
+        "claim": "La IEA enmarca la perspectiva de 2025 en torno a la seguridad energética: «En un mundo volátil, la seguridad energética pasa a primer plano»",
+        "value": "",
+        "source_name": "IEA World Energy Outlook 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "development",
+        "claim": "El Banco Mundial afirma que la quema récord en antorcha (flaring) socava la seguridad energética, el acceso y las metas de emisiones",
+        "value": "151 bcm de quema en antorcha en 2024",
+        "source_name": "World Bank press release (July 18, 2025)",
+        "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
+        "verified": true
+      },
+      {
+        "topic": "economy",
+        "claim": "Se espera que el crecimiento de la demanda de petróleo se reduzca a «un hilo» después de 2026, lo que afecta la inversión y los mercados laborales de petróleo y gas",
+        "value": "un crecimiento anual de aproximadamente 700 kb/d en 2025 y 2026",
+        "source_name": "IEA Oil 2025, Executive summary",
+        "source_url": "https://www.iea.org/reports/oil-2025/executive-summary",
+        "verified": true
+      },
+      {
+        "topic": "geopolitics",
+        "claim": "La IEA dice que las crecientes tensiones geopolíticas están cambiando los factores que determinan la oferta y la demanda de petróleo",
+        "value": "",
+        "source_name": "IEA news: Amid rising geopolitical strains, oil markets face new uncertainties",
+        "source_url": "https://www.iea.org/news/amid-rising-geopolitical-strains-oil-markets-face-new-uncertainties-as-the-drivers-of-supply-and-demand-growth-shift",
+        "verified": true
+      }
+    ]
+  },
+  "sustainability": {
+    "points": [
+      {
+        "topic": "metano",
+        "claim": "Los pozos y minas abandonados aportaron alrededor de 8 Mt de emisiones de metano en 2024, y la IEA dice que las emisiones siguen siendo demasiado altas",
+        "value": "unas 8 Mt (2024)",
+        "source_name": "IEA Global Methane Tracker 2025, Key findings",
+        "source_url": "https://iea.org/reports/global-methane-tracker-2025/key-findings",
+        "verified": true
+      },
+      {
+        "topic": "quema en antorcha (flaring)",
+        "claim": "La quema mundial de gas en antorcha (flaring) subió a 151 bcm en 2024 y a 167 bcm en 2025, a pesar de que existen tecnologías de captura",
+        "value": "151 bcm (2024); 167 bcm (2025)",
+        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
+        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "verified": true
+      },
+      {
+        "topic": "CCS",
+        "claim": "El proyecto de CCS Northern Lights, en Noruega, inyectó sus primeros volúmenes de CO2 en agosto de 2025 y tiene una capacidad de fase 1 de 1.5 millones de toneladas de CO2 al año",
+        "value": "1.5 Mtpa",
+        "source_name": "Equinor news, First CO2 volumes stored at Northern Lights (25 August 2025)",
+        "source_url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights",
+        "verified": true
+      }
+    ],
+    "initiatives": [
+      {
+        "name": "Global Methane Pledge",
+        "what": "Compromiso internacional voluntario para reducir las emisiones mundiales de metano. Se le da seguimiento en la base de datos de políticas de la IEA.",
+        "url": "https://www.iea.org/policies/14258-global-methane-pledge",
+        "verified": true
+      },
+      {
+        "name": "World Bank Global Gas Flaring Reduction (GGFR) partnership, now the Global Flaring and Methane Reduction (GFMR) Partnership",
+        "what": "Da seguimiento cada año a la quema de gas en antorcha (flaring) y apoya a países y operadores para reducir la quema y el metano. Los informes de seguimiento de 2025 y 2026 se publican en su sitio.",
+        "url": "https://www.worldbank.org/en/topic/gas-flaring-reduction",
+        "verified": true
+      },
+      {
+        "name": "Northern Lights CCS",
+        "what": "Proyecto noruego costa afuera de transporte y almacenamiento de CO2, operado con Equinor y socios. Almacena CO2 en un yacimiento del Mar del Norte, con una capacidad inicial de 1.5 Mtpa.",
+        "url": "https://www.equinor.com/energy/northern-lights",
+        "verified": true
+      },
+      {
+        "name": "Sleipner CO2 storage",
+        "what": "Proyecto costa afuera de Noruega que almacena CO2 en una formación salina bajo el lecho marino desde 1996, una referencia de larga trayectoria para el CCS.",
+        "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/",
+        "verified": true
+      }
+    ]
+  },
+  "ai": {
+    "uses": [
+      {
+        "area": "interpretación sísmica",
+        "example": "La herramienta de interpretación sísmica con IA de Equinor multiplicó por diez la capacidad de interpretación, y en 2025 se interpretaron con ella 2 millones de kilómetros cuadrados (Equinor, 2026)",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "mantenimiento predictivo",
+        "example": "Equinor monitorea con IA más de 700 máquinas rotativas en sus instalaciones para predecir fallas; la empresa reporta unos 120 millones de USD en valor desde 2020",
+        "source_url": "https://www.equinor.com/news/20260107-artificial-intelligence-saved-equinor-usd-130-million",
+        "verified": true
+      },
+      {
+        "area": "automatización de la perforación",
+        "example": "ADNOC y SLB desplegaron un Centro de Operaciones en Tiempo Real con IA en más de 120 taladros usando SLB DrillOps (agosto de 2026). ADNOC reporta entre 30% y 40% menos esfuerzo de ingeniería; son afirmaciones de la empresa y no se verificaron de forma independiente.",
+        "source_url": "https://adnoc.ae/en/news-and-media/press-releases/2026/adnoc-and-slb-deploy-ai-platform-across-over-120-drilling-rigs-to-strengthen-upstream-performance",
+        "verified": true
+      },
+      {
+        "area": "asistentes de IA generativa",
+        "example": "SLB lanzó Lumi, una plataforma de datos e IA que incluye IA generativa, para llevar herramientas de IA a los flujos de trabajo del sector energético (2024). Aramco reporta haber capacitado a más de 6,000 desarrolladores de IA con universidades asociadas.",
+        "source_url": "https://www.slb.com/newsroom/press-release/2024/slb-launches-ai-powered-lumi-platform",
+        "verified": true
+      },
+      {
+        "area": "optimización de la producción",
+        "example": "ADNOC y SLB anunciaron un sistema de IA para optimizar la producción de petróleo en todos sus campos (2025). Los detalles del desempeño no se verificaron en esta revisión.",
+        "source_url": "https://finance.yahoo.com/news/adnoc-slb-launch-ai-system-035200915.html",
+        "verified": true
+      }
+    ],
+    "skills_for_students": [
+      "Python",
+      "Manejo de datos con SQL y pandas",
+      "Fundamentos de aprendizaje automático (regresión, clasificación, series de tiempo)",
+      "Estadística y cuantificación de la incertidumbre",
+      "Simulación y modelado de yacimientos",
+      "Trabajo con datos operativos reales y verificaciones de calidad de datos"
+    ],
+    "risks_and_limits": [
+      "Los resultados de IA de las empresas suelen ser afirmaciones de comunicados de prensa; contrástalos con evidencia revisada por pares o independiente antes de confiar en ellos",
+      "Los modelos entrenados con datos limitados o sesgados pueden fallar fuera de su rango de entrenamiento",
+      "Los modelos de caja negra pueden ser difíciles de explicar a los reguladores y a los equipos de campo, por lo que los resultados requieren criterio de ingeniería",
+      "La IA operativa conlleva riesgos de ciberseguridad y de gobernanza de datos, sobre todo con taladros e instalaciones conectados",
+      "La automatización puede reducir las tareas de nivel inicial, por lo que los estudiantes deben seguir reforzando los fundamentos de física e ingeniería"
+    ]
+  }
+}

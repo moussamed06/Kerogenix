@@ -1,0 +1,336 @@
+{
+  "as_of": "2026-12-06",
+  "questions": [
+    {
+      "q": "¿Dónde te gustaría pasar la mayor parte de tus días de trabajo?",
+      "options": [
+        {
+          "t": "En un taladro o en la locación de un pozo, con botas y casco",
+          "w": {
+            "drilling": 2,
+            "completions": 1,
+            "hse": 1
+          }
+        },
+        {
+          "t": "En una oficina con pantallas grandes, construyendo modelos",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "En una planta o sala de control, vigilando el funcionamiento de un proceso",
+          "w": {
+            "midstream": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Repartido entre visitas a campo y el escritorio, según el día",
+          "w": {
+            "production": 2,
+            "hse": 1,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Qué materia del colegio o de la universidad disfrutas más?",
+      "options": [
+        {
+          "t": "Geología y ciencias de la Tierra",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Matemáticas y física",
+          "w": {
+            "reservoir": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Química",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Mecánica y dibujo técnico",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Qué tipo de problema te parece más divertido?",
+      "options": [
+        {
+          "t": "Deducir qué hay bajo tierra a partir de pistas incompletas",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Descubrir por qué algo dejó de funcionar hoy y repararlo",
+          "w": {
+            "production": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Encontrar lo que podría salir mal y hacer el trabajo más seguro",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Diseñar algo complejo que tiene que funcionar a la primera",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Cómo te gusta trabajar con otras personas?",
+      "options": [
+        {
+          "t": "Solo o en un equipo pequeño, sumergido en los datos durante horas",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Liderando una cuadrilla y tomando decisiones rápidas",
+          "w": {
+            "drilling": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Hablando con muchos equipos y logrando que se pongan de acuerdo",
+          "w": {
+            "hse": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Con un monitoreo y ajuste constantes, revisando resultados todos los días",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Elige un proyecto universitario que disfrutarías.",
+      "options": [
+        {
+          "t": "Interpretar muestras de roca, registros de pozo e imágenes sísmicas",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Programar una simulación que prediga 20 años de flujo",
+          "w": {
+            "reservoir": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Probar fluidos, productos químicos y tratamientos en un laboratorio",
+          "w": {
+            "completions": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Investigar el informe de un accidente y descubrir qué falló",
+          "w": {
+            "hse": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Qué es lo que más te da curiosidad?",
+      "options": [
+        {
+          "t": "La maquinaria pesada, las bombas y el acero bajo presión",
+          "w": {
+            "drilling": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "La química y cómo las plantas convierten fluidos sin procesar en productos",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Los datos, los tableros de control y la detección de patrones en sensores",
+          "w": {
+            "production": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Las personas, la seguridad y el medio ambiente",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Qué ritmo de trabajo te conviene?",
+      "options": [
+        {
+          "t": "Intenso y de alto riesgo, con decisiones tomadas en el momento",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Proyectos largos cuyos frutos llegan años después",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "Una rutina estable con resultados que puedes medir cada semana",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Cuidadoso y metódico, con cada verificación hecha antes de avanzar",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "¿Qué frase se parece más a ti?",
+      "options": [
+        {
+          "t": "Quiero encontrar el petróleo y el gas desde el principio",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Quiero convertir lo que sale del subsuelo en combustibles y productos",
+          "w": {
+            "midstream": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Quiero diseñar el pozo y los equipos que lo ponen a fluir",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Quiero mantener cada pozo funcionando al máximo, día tras día",
+          "w": {
+            "production": 2,
+            "completions": 1
+          }
+        }
+      ]
+    }
+  ],
+  "results": {
+    "geoscience": {
+      "why": "Las geociencias y la petrofísica son para ti porque te gusta leer pistas en la roca. En el día a día interpretas imágenes sísmicas y registros de pozo para decidir dónde puede haber petróleo y gas y cuánto espacio poroso tiene la roca.",
+      "day": "Interpretar un estudio sísmico por la mañana y luego comparar los registros de dos pozos para ver si una capa de arenisca continúa entre ellos.",
+      "first_steps": [
+        "Toma un curso introductorio de geología o sedimentología y aprende a leer un registro de pozo.",
+        "Practica con conjuntos de datos gratuitos de sísmica y registros de pozo, como los datos del campo Volve de Equinor.",
+        "Únete a una sociedad estudiantil de geociencias y busca una salida de campo o una pasantía de verano en geología."
+      ]
+    },
+    "reservoir": {
+      "why": "La ingeniería de yacimientos es para ti porque disfrutas las matemáticas, los modelos y pensar a largo plazo. En el día a día construyes modelos de simulación del yacimiento y los usas para pronosticar cuánto petróleo y gas se puede recuperar y cómo.",
+      "day": "Actualizar un modelo de simulación de yacimientos con nuevos datos de producción y luego presentar escenarios de pronóstico al equipo del activo.",
+      "first_steps": [
+        "Refuerza flujo de fluidos en medios porosos, balance de materiales y análisis de curvas de declinación.",
+        "Aprende Python básico y prueba una simulación pequeña, como un modelo de tanque o el ajuste de una curva de declinación.",
+        "Estudia cómo se estiman las reservas y únete a un capítulo estudiantil de la SPE para escuchar a ingenieros de yacimientos."
+      ]
+    },
+    "drilling": {
+      "why": "La ingeniería de perforación es para ti porque te gustan las máquinas, la planificación y las decisiones rápidas. En el día a día diseñas la trayectoria del pozo, la tubería de revestimiento (casing) y el programa de lodos, y luego apoyas a la cuadrilla del taladro mientras se perfora.",
+      "day": "Revisar el reporte de perforación de la noche, ajustar la densidad del lodo con el equipo del taladro y planificar la siguiente corrida de tubería de revestimiento.",
+      "first_steps": [
+        "Aprende las partes principales del taladro, el programa de tubería de revestimiento (casing) y cómo la densidad del lodo controla la presión.",
+        "Revisa material gratuito de control de pozos y fundamentos de perforación, y luego prueba un ejercicio de planificación de pozos.",
+        "Busca una pasantía en un taladro o en campo y únete a una visita de un capítulo estudiantil a un sitio de perforación."
+      ]
+    },
+    "completions": {
+      "why": "La terminación de pozos y la estimulación son para ti porque te gusta diseñar equipos y tratamientos que deben funcionar a la primera. En el día a día diseñas la tubería de producción (tubing), los disparos y los tratamientos de fractura que conectan el pozo con el yacimiento.",
+      "day": "Diseñar un tratamiento de fractura, revisar el plan de apuntalante y fluido, y luego analizar los resultados del trabajo de la semana pasada.",
+      "first_steps": [
+        "Repasa mecánica de rocas, química de fluidos y cómo funciona el fracturamiento hidráulico.",
+        "Estudia un diagrama de terminación: tubería de producción (tubing), empacador (packer), disparos y control de arena.",
+        "Busca una investigación de laboratorio o una pasantía en una empresa de servicios petroleros en estimulación."
+      ]
+    },
+    "production": {
+      "why": "La ingeniería de producción es para ti porque te gusta diagnosticar problemas en vivo y ajustar sistemas con datos. En el día a día monitoreas pozos, eliges el levantamiento artificial (artificial lift) y resuelves problemas como incrustaciones (scale), parafinas o caídas de producción.",
+      "day": "Revisar las tasas y presiones de los pozos en un tablero, detectar una bomba con bajo rendimiento y acordar una solución con el equipo de campo.",
+      "first_steps": [
+        "Aprende el análisis nodal y los principales métodos de levantamiento artificial: gas lift, bombas electrosumergibles (ESP) y bombeo mecánico.",
+        "Practica con hojas de cálculo o Python usando datos de pruebas de pozo y de producción.",
+        "Visita un campo en producción si puedes y pregunta a los ingenieros de producción cómo es un día normal."
+      ]
+    },
+    "midstream": {
+      "why": "El midstream, el procesamiento y la refinación son para ti porque te gustan la química y el diseño de procesos. En el día a día dimensionas ductos y separadores y ajustas plantas para que fabriquen productos de forma eficiente.",
+      "day": "Comparar una simulación de planta con los datos de operación y luego ajustar la configuración de los compresores para reducir el consumo de energía.",
+      "first_steps": [
+        "Repasa termodinámica, balances de masa y energía y mecánica de fluidos.",
+        "Prueba una herramienta gratuita de simulación de procesos para modelar un separador o un ducto sencillo.",
+        "Busca una pasantía en una planta, refinería o planta de procesamiento de gas, o un proyecto de diseño de ductos."
+      ]
+    },
+    "hse": {
+      "why": "HSE es para ti porque te importan las personas y te gusta encontrar lo que podría salir mal antes de que ocurra. En el día a día diriges estudios de peligros, evalúas riesgos y ayudas a los equipos a trabajar de forma segura y a proteger el medio ambiente.",
+      "day": "Dirigir una revisión de peligros con el equipo de operaciones y luego redactar acciones para reducir el riesgo y comprobar que las anteriores estén cerradas.",
+      "first_steps": [
+        "Aprende evaluación básica de riesgos, incluido el HAZOP (estudio de peligros y operabilidad), y cómo se investigan los incidentes.",
+        "Lee informes públicos de investigación de incidentes y anota qué falló y cómo prevenirlo.",
+        "Toma un curso gratuito de seguridad o un taller de un capítulo estudiantil, y pregunta a ingenieros de HSE sobre sus carreras."
+      ]
+    }
+  }
+}

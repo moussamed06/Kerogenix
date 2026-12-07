@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Todas las fuentes | PetroPath</title>
+<meta name="description" content="Todos los enlaces de fuentes usados en PetroPath, agrupados por archivo de datos con sus fechas de actualización.">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/sources.html">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/sources.html">
+<link rel="alternate" hreflang="es" href="https://petropath.vercel.app/es/sources.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/outlook.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-es.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="top" aria-label="Principal">
+ <a class="brand" href="index.html" aria-label="Inicio de PetroPath"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menú</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Inicio</a></li><li><a href="what-is.html">Qué es la IP</a></li><li><a href="specialties/index.html">Especialidades</a></li><li><a href="tools.html">Herramientas</a></li><li><a href="opportunities.html">Oportunidades</a></li><li><a href="leaders.html">Líderes</a></li><li><a href="countries.html">Países</a></li><li><a href="future.html">Futuro</a></li><li><a href="influence.html">Influencia</a></li><li><a href="sustainability.html">Sostenibilidad</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Hoja de ruta</a></li><li><a href="glossary.html">Glosario</a></li><li><a href="quiz.html">Cuestionario</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap pagehead"><p class="mono">Índice · Fuentes</p><h1>Fuentes: <span class="pale">de dónde sale cada dato.</span></h1><p class="serif">Los datos de PetroPath viven en unos pocos archivos de datos. Esta página enumera cada enlace de fuente que contienen, agrupados por archivo, con la fecha de la última actualización de cada uno.</p></div>
+<section class="band warm" id="content" style="margin-top:40px">
+ <div class="wrap">
+  <p class="mono">Índice de fuentes</p>
+  <h2 class="head2">Cada enlace detrás de los datos, <span class="pale">agrupado por archivo de datos.</span></h2>
+  <p class="note" id="src-total">Cargando fuentes.</p>
+  <div id="src-groups"><noscript><p class="note">El índice de fuentes se construye a partir de la carpeta de datos y necesita JavaScript.</p></noscript></div>
+  <p class="note">Dentro de cada archivo, los enlaces repetidos se listan una sola vez.</p>
+ </div>
+</section>
+<section class="band" id="trademarks">
+ <div class="wrap">
+  <p class="mono">Marcas registradas</p>
+  <h2 class="head2">Los logotipos y nombres <span class="pale">pertenecen a sus propietarios.</span></h2>
+  <p class="serif">Los logotipos son marcas de sus propietarios, mostrados solo con fines de identificación.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Lámina anterior y siguiente" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Lámina anterior · 13</span><span class="nm">Cuestionario de carrera</span></a>
+  <a href="index.html" rel="next"><span class="mono">Siguiente · Inicio</span><span class="nm">Inicio de PetroPath</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cuadro de rotulación">
+   <div><span>Proyecto</span><b>PetroPath</b></div>
+   <div><span>Lámina</span><b>Índice</b></div>
+   <div><span>Título</span><b>ÍNDICE DE FUENTES</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>Al</span><b>5 dic 2026</b></div>
+  </div>
+  <p>PetroPath es gratis para todo estudiante de ingeniería de petróleos. Los datos provienen de las fuentes indicadas en cada lámina.</p>
+ </div>
+</footer>
+<script>
+function link(u,t){u=PP.url(u);return u?'<a href="'+PP.esc(u)+'" rel="noopener">'+PP.esc(t)+'</a>':PP.esc(t)}
+function fill(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;PP.stackLabels(e||document)}
+function fail(e){console.warn(e.message);var s=document.getElementById('sources-list');if(s)s.innerHTML='<li><span>No se pudieron cargar las fuentes. Consulta la carpeta de datos.</span></li>'}
+var FILES=['outlook','companies','tools','countries','specialties','logos'];
+function walk(o,out,ctx){
+ if(Array.isArray(o)){o.forEach(function(x){walk(x,out,ctx)});return}
+ if(!o||typeof o!=='object')return;
+ var u=o.source_url||o.url;
+ if(typeof u==='string'&&/^https?:\/\//i.test(u)){var n=o.source_name||o.name||o.claim||o.topic||o.trend||o.role||u;out.push({name:String(n).slice(0,110),url:u,verified:o.verified})}
+ if(typeof o.careers_url==='string'&&/^https?:\/\//i.test(o.careers_url)){out.push({name:(o.name||'Empresa')+' página de empleo',url:o.careers_url,verified:o.verified})}
+ Object.keys(o).forEach(function(k){var v=o[k];if(v&&typeof v==='object')walk(v,out,ctx)});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ var host=document.getElementById('src-groups'),total=0;
+ Promise.all(FILES.map(function(f){return PP.load('data/'+f+'.json').then(function(d){return {f:f,d:d}}).catch(function(e){console.warn(e.message);return {f:f,d:null}})})).then(function(res){
+  var html='';
+  res.forEach(function(r){
+   if(!r.d){html+='<section class="srcgrp"><h3>'+PP.esc(r.f)+'.json</h3><p class="note">No se pudo cargar.</p></section>';return}
+   var out=[];walk(r.d,out);var seen={},uniq=out.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return true});
+   total+=uniq.length;
+   html+='<section class="srcgrp" id="g-'+PP.esc(r.f)+'"><h3>data/'+PP.esc(r.f)+'.json <span class="pale">· al '+PP.esc(r.d.as_of||'no indicado')+' · '+uniq.length+' enlaces</span></h3><ol class="sources">'+uniq.map(function(x){return '<li><span>'+link(x.url,x.name)+PP.confirm(x)+'<span class="asof">'+PP.esc(x.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</span></span></li>'}).join('')+'</ol></section>';
+  });
+  host.innerHTML=html;
+  var t=document.getElementById('src-total');if(t)t.textContent=total+' enlaces únicos en '+FILES.length+' archivos de datos.';
+ });
+});
+</script>
+</body>
+</html>
