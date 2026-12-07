@@ -6,13 +6,31 @@
 'use strict';
 var root=document.documentElement,rm=root.classList.contains('rm');
 var AR=root.getAttribute('lang')==='ar';
-var L=AR?{
+var LG=(root.getAttribute('lang')||'en').slice(0,2);
+var L=({ar:{
  md:'MD (م)',surface:'السطح',pay:'المكمن',perfs:'تثقيب',m:'م',liner:'بطانة',
  stages:[[0,'السطح'],[1,'حفر فتحة 36″'],[80,'إنزال أنبوب التغليف التوجيهي 30″'],[600,'إنزال أنابيب التغليف السطحية 20″'],[1800,'إنزال أنابيب التغليف 13⅜″'],[2900,'إنزال أنابيب تغليف الإنتاج 9⅝″'],[3100,'داخل المنطقة المنتجة'],[3260,'أسفل المنطقة المنتجة، تثبيت البطانة 7″'],[3400,'الوصول إلى العمق الكلي'],[3480,'تم بلوغ العمق الكلي']]
-}:{
+},
+en:{
  md:'MD (m)',surface:'SURFACE',pay:'PAY',perfs:'Perfs',m:'m',liner:'liner',
  stages:[[0,'Surface'],[1,'Drilling 36″ hole'],[80,'Running 30″ conductor'],[600,'Running 20″ surface casing'],[1800,'Running 13⅜″ casing'],[2900,'Running 9⅝″ production casing'],[3100,'In the pay zone'],[3260,'Below the pay, setting 7″ liner'],[3400,'Reaching total depth'],[3480,'Total depth reached']]
-};
+},
+fr:{
+ md:'MD (m)',surface:'SURFACE',pay:'RÉSERVOIR',perfs:'Perfos',m:'m',liner:'liner',
+ stages:[[0,'Surface'],[1,'Forage du trou 36″'],[80,'Descente du tube guide 30″'],[600,'Descente du cuvelage de surface 20″'],[1800,'Descente du cuvelage 13⅜″'],[2900,'Descente du cuvelage de production 9⅝″'],[3100,'Dans la zone productrice'],[3260,'Sous la zone productrice, pose du liner 7″'],[3400,'Approche de la profondeur finale'],[3480,'Profondeur finale atteinte']]
+},
+de:{
+ md:'MD (m)',surface:'OBERFLÄCHE',pay:'SPEICHER',perfs:'Perfs',m:'m',liner:'Liner',
+ stages:[[0,'Oberfläche'],[1,'Bohren des 36″-Lochs'],[80,'Einbau des 30″-Standrohrs'],[600,'Einbau der 20″-Oberflächenrohrtour'],[1800,'Einbau der 13⅜″-Rohrtour'],[2900,'Einbau der 9⅝″-Produktionsrohrtour'],[3100,'In der Lagerstätte'],[3260,'Unter der Lagerstätte, Setzen des 7″-Liners'],[3400,'Endteufe in Sicht'],[3480,'Endteufe erreicht']]
+},
+es:{
+ md:'MD (m)',surface:'SUPERFICIE',pay:'YACIMIENTO',perfs:'Perfs',m:'m',liner:'liner',
+ stages:[[0,'Superficie'],[1,'Perforando hoyo de 36″'],[80,'Bajando conductor de 30″'],[600,'Bajando revestimiento superficial de 20″'],[1800,'Bajando revestimiento de 13⅜″'],[2900,'Bajando revestimiento de producción de 9⅝″'],[3100,'En la zona productora'],[3260,'Bajo la zona productora, asentando liner de 7″'],[3400,'Llegando a la profundidad total'],[3480,'Profundidad total alcanzada']]
+}})[LG]||null;
+if(!L)L=({en:{
+ md:'MD (m)',surface:'SURFACE',pay:'PAY',perfs:'Perfs',m:'m',liner:'liner',
+ stages:[[0,'Surface'],[1,'Drilling 36″ hole'],[80,'Running 30″ conductor'],[600,'Running 20″ surface casing'],[1800,'Running 13⅜″ casing'],[2900,'Running 9⅝″ production casing'],[3100,'In the pay zone'],[3260,'Below the pay, setting 7″ liner'],[3400,'Reaching total depth'],[3480,'Total depth reached']]
+}}).en;
 var LR=AR?'\u200E':'';
 var D=3500,TOP=40,H=640,CX=110,NS='http://www.w3.org/2000/svg';
 var y=function(d){return TOP+d/D*H};
@@ -173,7 +191,10 @@ function boot(){
  if(!window.PP)return setTimeout(boot,30);
  Promise.all([PP.load('data/companies.json'),PP.load('data/tools.json'),PP.load('data/logos.json').catch(function(){return {}}),PP.load('data/countries.json').catch(function(){return null})]).then(function(r){
   var co=(r[0].companies||[]).filter(function(c){return PP.url(c.website)}),tl=(r[1].tools||[]).filter(function(t){return PP.url(t.url)}),lg=r[2]||{};
-  var TL=document.documentElement.lang==='ar'?{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط','Independent producer':'منتج مستقل'}:{};
+  var TL=({ar:{'National oil company':'شركة نفط وطنية','International major':'شركة كبرى عالمية','Oilfield services':'خدمات حقول النفط','Offshore driller':'حفر بحري','Land driller':'حفر برّي','Engineering contractor':'مقاول هندسي','Geoscience services':'خدمات علوم الأرض','Midstream':'القطاع الأوسط','Independent producer':'منتج مستقل'},
+   fr:{'National oil company':'Compagnie pétrolière nationale','International major':'Major internationale','Oilfield services':'Services pétroliers','Offshore driller':'Foreur offshore','Land driller':'Foreur terrestre','Engineering contractor':'Entrepreneur d’ingénierie','Geoscience services':'Services géoscientifiques','Midstream':'Midstream','Independent producer':'Producteur indépendant'},
+   de:{'National oil company':'Nationale Ölgesellschaft','International major':'Internationaler Major','Oilfield services':'Ölfelddienstleister','Offshore driller':'Offshore-Bohrunternehmen','Land driller':'Onshore-Bohrunternehmen','Engineering contractor':'Engineering-Auftragnehmer','Geoscience services':'Geowissenschaftliche Dienste','Midstream':'Midstream','Independent producer':'Unabhängiger Produzent'},
+   es:{'National oil company':'Compañía petrolera nacional','International major':'Major internacional','Oilfield services':'Servicios petroleros','Offshore driller':'Perforador costa afuera','Land driller':'Perforador terrestre','Engineering contractor':'Contratista de ingeniería','Geoscience services':'Servicios de geociencias','Midstream':'Midstream','Independent producer':'Productor independiente'}})[LG]||{};
   var items=co.map(function(c){return {name:c.name,url:c.website,kind:kindOf(c.type),label:TL[c.type]||c.type}});
   PP.logos(document.getElementById('co-field'),items,lg.companies||{});
   PP.logos(document.getElementById('tl-field'),spread(tl).map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});

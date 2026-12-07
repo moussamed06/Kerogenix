@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Bundle data/*.json into assets/js/data.js and data/ar/*.json into assets/js/data-ar.js,
+"""Bundle data/*.json into assets/js/data.js, and each translation folder data/<code>/*.json
+(ar, fr, de, es, ...) into assets/js/data-<code>.js as window.PP_DATA_<CODE>,
 so pages need no runtime JSON requests. The JSON files stay the source of truth: edit them,
-then run `python3 tools/build-data.py`. Arabic files use the same keys ("data/NAME.json")."""
+then run `python3 tools/build-data.py`. Translations use the same keys ("data/NAME.json")."""
 import json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 
@@ -14,4 +15,5 @@ def bundle(src, out, var):
     print("wrote", out, "with", len(data), "files")
 
 bundle(root / "data", "assets/js/data.js", "PP_DATA")
-bundle(root / "data/ar", "assets/js/data-ar.js", "PP_DATA_AR")
+for d in sorted(p for p in (root / "data").iterdir() if p.is_dir() and len(p.name) == 2):
+    bundle(d, f"assets/js/data-{d.name}.js", f"PP_DATA_{d.name.upper()}")
