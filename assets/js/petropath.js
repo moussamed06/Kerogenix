@@ -115,8 +115,48 @@ PP.thanks=function(){
  ];
  var h=T.map(function(x){var t=x[3]?' title="'+(AR?x[4]:x[3])+'"':'';var inner='<i>'+x[2]+'</i><b dir="ltr">'+x[0]+'</b>';
   return x[1]?'<a class="th-i" href="'+x[1]+'" target="_blank" rel="noopener"'+t+'>'+inner+'</a>':'<span class="th-i"'+t+'>'+inner+'</span>'}).join('');
- h+='<a class="th-join mono" href="https://ugem-members.vercel.app/" target="_blank" rel="noopener">'+(AR?'\u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0625\u0644\u0649 UGEM':'Join UGEM')+' <span aria-hidden="true">'+(AR?'\u2196':'\u2197')+'</span></a>';
- f.insertAdjacentHTML('beforeend','<section class="thanks" aria-label="'+PP.t.thanks+'"><p class="th-k">'+PP.t.thanks+'</p><div class="th-row">'+h+'</div></section>');
+ var join='<a class="th-join mono" href="https://ugem-members.vercel.app/" target="_blank" rel="noopener">'+(AR?'الانضمام إلى UGEM':'Join UGEM')+' <span aria-hidden="true">'+(AR?'↖':'↗')+'</span></a>';
+ /* two clean rows of three, with the Join button in the header line */
+ f.insertAdjacentHTML('beforeend','<section class="thanks" aria-label="'+PP.t.thanks+'"><div class="th-head"><p class="th-k">'+PP.t.thanks+'</p>'+join+'</div><div class="th-row">'+h+'</div></section>');
+ PP.endband(f);
+};
+
+/* Closing band: a cross-section drawn under the footer. The well spuds at the surface,
+   drills through the strata and lands in the reservoir: the page has reached TD. */
+PP.endband=function(f){
+ if(f.querySelector('.endband'))return;
+ var L=AR?{td:'العمق النهائي — نهاية اللوحة',up:'العودة إلى السطح',free:'مجاني لكل طالب',lay:['رمل','طين صفحي','حجر جيري','المكمن']}
+  :{td:'TD reached — end of sheet',up:'Back to surface',free:'Free for every student',lay:['Sand','Shale','Limestone','Reservoir']};
+ var W=1200,H=200;
+ var svg='<svg class="eb-x" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><defs>'+
+  '<pattern id="eb-sand" width="14" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" style="fill:var(--pale)"/><circle cx="10" cy="7.5" r="1.1" style="fill:var(--pale)"/></pattern>'+
+  '<pattern id="eb-shale" width="28" height="8" patternUnits="userSpaceOnUse"><path d="M2 4h12M18 4h8" style="stroke:var(--pale)" stroke-width="1"/></pattern>'+
+  '<pattern id="eb-lime" width="36" height="16" patternUnits="userSpaceOnUse"><path d="M0 .5h36M0 8.5h36M12 0v8M30 8v8" style="stroke:var(--pale)" fill="none" stroke-width="1"/></pattern>'+
+  '<pattern id="eb-res" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" style="fill:var(--blue)" opacity=".55"/><circle cx="9" cy="9" r="1.6" style="fill:var(--blue)" opacity=".55"/></pattern>'+
+  '</defs>'+
+  '<rect x="0" y="40" width="'+W+'" height="34" fill="url(#eb-sand)" opacity=".7"/>'+
+  '<path d="M0 74 C300 66 600 84 900 74 S1150 70 1200 76 V118 C900 126 600 108 300 120 S60 116 0 112Z" fill="url(#eb-shale)" opacity=".8"/>'+
+  '<path d="M0 112 C60 116 300 120 300 120 C600 108 900 126 1200 118 V150 C900 156 500 140 0 148Z" fill="url(#eb-lime)" opacity=".7"/>'+
+  '<path d="M0 148 C500 140 900 156 1200 150 V200 H0Z" fill="url(#eb-res)"/>'+
+  '<path d="M0 148 C500 140 900 156 1200 150" fill="none" style="stroke:var(--blue)" stroke-width="1.2"/>'+
+  '<g fill="none" style="stroke:var(--edge)" stroke-width="1"><path d="M0 74 C300 66 600 84 900 74 S1150 70 1200 76"/><path d="M0 112 C60 116 300 120 300 120 C600 108 900 126 1200 118"/></g>'+
+  '<path d="M0 40H'+W+'" style="stroke:var(--ink)" stroke-width="1.5"/>'+
+  /* rig */
+  '<g style="stroke:var(--ink)" fill="none" stroke-width="1.4"><path d="M150 40 L162 6 L174 40 M154 30h16 M157 20h10 M162 6v-4"/><path d="M138 40h48"/></g>'+
+  '<rect x="157" y="34" width="10" height="6" style="fill:var(--blue)"/>'+
+  /* well path: vertical, build, then horizontal through the reservoir */
+  '<path class="eb-well" d="M162 40 V110 C162 150 200 170 260 170 H1010" fill="none" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="square" pathLength="1000"/>'+
+  '<g style="stroke:var(--orange)" stroke-width="1.4"><path d="M420 164v12M560 164v12M700 164v12M840 164v12"/></g>'+
+  '<rect class="eb-tgt" x="1010" y="163" width="14" height="14" style="fill:var(--orange)"/>'+
+  /* depth ticks */
+  '<g style="stroke:var(--pale)" stroke-width="1"><path d="M1160 40v150M1154 40h12M1156 70h8M1156 100h8M1156 130h8M1156 160h8M1154 190h12"/></g>'+
+  '</svg>';
+ var lay=L.lay.map(function(n,i){return '<span style="--y:'+[28,47,66,94][i]+'%"'+(i===3?' class="res"':'')+'>'+n+'</span>'}).join('');
+ f.insertAdjacentHTML('beforeend','<div class="endband"><div class="eb-fig">'+svg+'<div class="eb-lay mono" aria-hidden="true">'+lay+'</div></div>'+
+  '<div class="eb-foot mono"><span class="eb-td"><i aria-hidden="true"></i>'+L.td+'</span><span class="eb-free">PetroPath · '+L.free+' · 2026</span><a class="eb-up" href="#top">'+L.up+' <span aria-hidden="true">↑</span></a></div></div>');
+ var up=f.querySelector('.eb-up');up.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ var fig=f.querySelector('.endband');
+ if('IntersectionObserver' in window){fig.classList.add('eb-wait');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){fig.classList.add('eb-go');o.disconnect()}})},{threshold:.35}).observe(fig)}
 };
 
 /* Theme switch: gas flame = light mode, oil drop = dark mode. Choice is kept in localStorage. */

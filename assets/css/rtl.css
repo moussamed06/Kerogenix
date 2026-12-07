@@ -102,3 +102,5 @@ html[dir=rtl] .logo text{letter-spacing:-1.4px!important}
 html[dir=rtl] .dwg-scroll{direction:ltr}
 /* Arabic drawing labels: use the Arabic face directly (the mono face's wide spaces stretch Arabic words apart) */
 html[dir=rtl] svg text[direction=rtl]{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif}
+html[dir=rtl] footer.site :is(.endband,.endband *,.th-join,.th-k){letter-spacing:0}
+html[dir=rtl] footer.site .endband :is(.eb-foot,.eb-lay span){font-family:var(--ar-sans);font-size:12px}
