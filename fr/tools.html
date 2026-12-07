@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Outils par spécialité | PetroPath</title>
+<meta name="description" content="Les logiciels utilisés par les ingénieurs pétroliers, classés par spécialité et par licence, avec les outils gratuits et open source qu’un étudiant peut installer dès aujourd’hui.">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/tools.html">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/tools.html">
+<link rel="alternate" hreflang="fr" href="https://petropath.vercel.app/fr/tools.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/logos.css">
+<link rel="stylesheet" href="../assets/css/pages/tools.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-fr.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+ <a class="brand" href="index.html" aria-label="Accueil PetroPath"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html" aria-current="page">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Planche 03 · Outils par spécialité</p>
+    <h1>Les logiciels derrière chaque décision. <span class="pale">Connaissez leurs noms avant de les rencontrer.</span></h1>
+    <p class="serif">Les ingénieurs pétroliers travaillent rarement sur papier. Ils construisent des modèles informatiques de la roche, des puits et des unités, et transmettent les résultats d’un programme au suivant. La plupart de ces logiciels sont chers, mais un nombre croissant d’outils gratuits et open source permet de commencer à apprendre dès aujourd’hui. Le dessin montre comment les principaux programmes s’échangent les données.</p>
+    <div class="acts"><a class="btn p" href="#kit">Kit de démarrage gratuit</a><a class="btn s" href="#all-tools">Parcourir tous les outils</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Faites défiler le dessin latéralement</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Schéma de la chaîne d’outils, de la sismique à la simulation de procédés, défilement horizontal" tabindex="0">
+     <svg viewBox="0 0 760 510" role="img" aria-labelledby="tc-t tc-d"><title id="tc-t">La chaîne d’outils : six étapes, des données sismiques à la simulation de procédés</title><desc id="tc-d">Six blocs reliés par des flèches. L’interprétation sismique (OpendTect, Kingdom) alimente le modèle géologique (Petrel, GemPy), qui alimente la simulation de réservoir (ECLIPSE, OPM Flow). Les résultats passent ensuite à la conception de puits (WellPlan, COMPASS), puis au modèle de production (PIPESIM, PROSPER), puis à la simulation de procédés (Aspen HYSYS, DWSIM).</desc>
+      <defs><marker id="tcA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--blue)"/></marker></defs>
+      <text class="sm" x="30" y="30">FLUX DE DONNÉES, DU SOUS-SOL À LA SURFACE</text>
+      <g>
+<rect class="bx" x="30" y="50" width="200" height="160"/><text class="bl" x="42" y="76">01</text><text class="ttl" x="42" y="104">Sismique</text><text class="tl" x="42" y="134">OpendTect</text><text class="tl" x="42" y="156">Kingdom</text><text class="sm" x="42" y="192">transmet : horizons, failles</text>
+<rect class="bx" x="280" y="50" width="200" height="160"/><text class="bl" x="292" y="76">02</text><text class="ttl" x="292" y="104">Modèle géologique</text><text class="tl" x="292" y="134">Petrel</text><text class="tl" x="292" y="156">GemPy</text><text class="sm" x="292" y="192">transmet : maillage, porosité</text>
+<rect class="bx tg" x="530" y="50" width="200" height="160"/><text class="or" x="542" y="76">03 · CIBLE</text><text class="ttl" x="542" y="104">Simulation de réservoir</text><text class="tl" x="542" y="134">ECLIPSE</text><text class="tl" x="542" y="156">OPM Flow</text><text class="sm" x="542" y="192">transmet : débits, pressions</text>
+<rect class="bx" x="30" y="290" width="200" height="160"/><text class="bl" x="42" y="316">04</text><text class="ttl" x="42" y="344">Conception de puits</text><text class="tl" x="42" y="374">WellPlan</text><text class="tl" x="42" y="396">COMPASS</text><text class="sm" x="42" y="432">transmet : tubing, trajectoire</text>
+<rect class="bx" x="280" y="290" width="200" height="160"/><text class="bl" x="292" y="316">05</text><text class="ttl" x="292" y="344">Modèle de production</text><text class="tl" x="292" y="374">PIPESIM</text><text class="tl" x="292" y="396">PROSPER</text><text class="sm" x="292" y="432">transmet : débit, perte de charge</text>
+<rect class="bx" x="530" y="290" width="200" height="160"/><text class="bl" x="542" y="316">06</text><text class="ttl" x="542" y="344">Simulation de procédés</text><text class="tl" x="542" y="374">Aspen HYSYS</text><text class="tl" x="542" y="396">DWSIM</text><text class="sm" x="542" y="432">fin : conception d’unité</text>
+</g>
+<path class="flow" d="M230 130 H278" marker-end="url(#tcA)"/>
+      <path class="flow" d="M480 130 H528" marker-end="url(#tcA)"/>
+      <path class="flow" d="M630 210 V250 H130 V288" marker-end="url(#tcA)"/>
+      <path class="flow" d="M230 370 H278" marker-end="url(#tcA)"/>
+      <path class="flow" d="M480 370 H528" marker-end="url(#tcA)"/>
+      <text class="sm halo" x="380" y="245" text-anchor="middle">puits et prévisions</text>
+      <text class="sm" x="30" y="486">Les données sismiques et de roche deviennent un modèle ; le modèle devient des puits ; les puits alimentent l’unité.</text>
+     </svg>
+    </div>
+    <div class="tb">
+     <div><span>Projet</span><b>PetroPath</b></div>
+     <div><span>Planche</span><b>03 sur 13</b></div>
+     <div><span>Titre</span><b>Chaîne d’outils</b></div>
+     <div><span>Échelle / Rév.</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Le dessin est un schéma simplifié. Dans les vrais projets, on revient en arrière de nombreuses fois ; les outils cités ne sont que deux exemples parmi beaucoup par étape.</p>
+</div>
+
+<section class="band warm" id="all-tools" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Planche 03 · Registre complet</p>
+  <h2 class="head2">Tous les outils dans un seul tableau, <span class="pale">filtrés à votre façon.</span></h2>
+  <p class="serif">Choisissez une spécialité, un type de licence, ou saisissez un nom. Chaque nom renvoie vers la page officielle et s’ouvre dans un nouvel onglet.</p>
+  <div class="ctr" role="group" aria-label="Compteurs">
+   <div><b id="c-total">58</b><span>Outils recensés</span></div>
+   <div><b id="c-os">20</b><span>Open source</span></div>
+   <div><b id="c-spec">8</b><span>Spécialités couvertes</span></div>
+  </div>
+  <div class="flt">
+   <div><label class="mono" for="q">Rechercher par nom, éditeur ou usage</label><input type="search" id="q" autocomplete="off" placeholder="par exemple : sismique"></div>
+   <div><span class="mono" id="sp-l" style="display:block;margin-bottom:8px">Spécialité</span><div class="fg" id="sp-b" role="group" aria-labelledby="sp-l"></div></div>
+   <div><span class="mono" id="li-l" style="display:block;margin-bottom:8px">Licence</span><div class="fg" id="li-b" role="group" aria-labelledby="li-l"></div></div>
+  </div>
+  <p class="mono fcount" id="fcount" role="status" aria-live="polite"></p>
+  <div class="tw">
+  <table class="rev stack tl-t">
+   <thead><tr><th>Outil</th><th>Éditeur</th><th>Spécialités</th><th>À quoi il sert</th><th>Licence</th><th>Accès étudiant</th></tr></thead>
+   <tbody id="tool-rows"></tbody>
+  </table>
+  </div>
+  <noscript><p class="note">Le registre des outils se charge depuis data/tools.json et nécessite JavaScript.</p></noscript>
+ </div>
+</section>
+
+<section class="band" id="kit">
+ <div class="wrap">
+  <p class="mono">Planche 03 · Kit de démarrage open source</p>
+  <h2 class="head2">Des outils gratuits à installer dès aujourd’hui, <span class="pale">sans demande de licence.</span></h2>
+  <p class="serif" style="max-width:760px">Les logiciels commerciaux comme Petrel ou ECLIPSE exigent en général une licence universitaire. Ces projets open source, non. Commencez par Python et Jupyter pour les données, OPM Flow pour la simulation de réservoir et DWSIM pour la simulation de procédés, puis ajoutez le reste selon les besoins de vos cours. Les paquets Python affichent la commande d’installation exacte de leur documentation officielle : copiez-la dans un terminal.</p>
+  <ul class="kit" id="kit-list"></ul>
+ </div>
+</section>
+
+<section class="band warm" id="logos">
+ <div class="wrap">
+  <p class="mono">Qui les fabrique</p>
+  <h2 class="head2">Les éditeurs et projets <span class="pale">derrière les outils.</span></h2>
+  <div class="lgw" id="logo-field"></div>
+  <p class="note">Les logos sont des marques déposées de leurs propriétaires, affichés pour identification uniquement. Chacun renvoie vers la page officielle de l’un de ses outils.</p>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">À retenir pour les étudiants</p><h2 class="head2">À retenir <span class="pale">de la planche 03.</span></h2></div>
+  <ul class="bullets">
+   <li><span>Les outils forment une chaîne : sismique, modèle géologique, simulation de réservoir, conception de puits, modèle de production, simulation de procédés. Chaque étape transmet ses données à la suivante.</span></li>
+   <li><span>Les grands noms (Petrel, ECLIPSE, Aspen HYSYS) sont commerciaux. Demandez à votre département quelles licences il détient avant d’acheter quoi que ce soit.</span></li>
+   <li><span>Les outils open source comme Python, OPM Flow et DWSIM sont gratuits et couvrent chaque étape de la chaîne assez bien pour apprendre les idées.</span></li>
+   <li><span>Les concepts se transposent d’un programme à l’autre. Apprenez ce que fait un modèle et pourquoi, et une nouvelle interface se maîtrise en quelques jours, pas en quelques mois.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">D’où viennent <span class="pale">ces faits.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">La page officielle de chaque outil, depuis data/tools.json. Données à jour au 5 déc. 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Planche précédente et suivante" style="margin-top:56px">
+ <div class="pn">
+  <a href="what-is.html" rel="prev"><span class="mono">Planche précédente · 01</span><span class="nm">L’ingénierie pétrolière</span></a>
+  <a href="opportunities.html" rel="next"><span class="mono">Planche suivante · 04</span><span class="nm">Débouchés</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cartouche">
+   <div><span>Projet</span><b>PetroPath</b></div>
+   <div><span>Planche</span><b>03 sur 13</b></div>
+   <div><span>Titre</span><b>Outils par spécialité</b></div>
+   <div><span>Rév.</span><b>A</b></div>
+   <div><span>À jour au</span><b>5 déc. 2026</b></div>
+  </div>
+  <p>PetroPath est gratuit pour tous les étudiants en ingénierie pétrolière. Les faits proviennent des sources indiquées sur chaque planche.</p>
+ </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var SPN={geoscience:'Géosciences',reservoir:'Réservoir',drilling:'Forage',completions:'Complétion',production:'Production',midstream:'Midstream',hse:'HSE',data:'Données'};
+ var LIC=[['all','Toutes'],['commercial','Commerciale'],['open-source','Open source'],['free','Gratuite']];
+ var LICFR={'open-source':'open source',commercial:'commerciale',free:'gratuite'};
+ var st={q:'',sp:'all',li:'all'},tools=[];
+ function spn(s){return SPN[s]||s}
+ function isFree(t){return t.licence==='open-source'||t.licence==='free'||/^(free|gratuit|téléchargement gratuit|essai gratuit)/i.test(t.student_access||'')}
+ function match(t){
+  if(st.sp!=='all'&&t.specialties.indexOf(st.sp)<0)return false;
+  if(st.li==='free'){if(!isFree(t))return false}else if(st.li!=='all'&&t.licence!==st.li)return false;
+  if(st.q){var h=[t.name,t.vendor,t.category,t.what_it_does,t.specialties.map(spn).join(' ')].join(' ').toLowerCase();if(h.indexOf(st.q)<0)return false}
+  return true;
+ }
+ function row(t){
+  var u=PP.url(t.url),nm=u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'<span class="sr" style="position:absolute;left:-999px"> (s’ouvre dans un nouvel onglet)</span></a>':PP.esc(t.name);
+  var os=t.licence==='open-source';
+  return '<tr><td class="nm" data-l="Outil">'+nm+PP.confirm(t)+'</td><td data-l="Éditeur">'+PP.esc(t.vendor)+'</td><td class="sp" data-l="Spécialités">'+PP.esc(t.specialties.map(spn).join(', '))+'</td><td data-l="À quoi il sert">'+PP.esc(t.what_it_does)+(t.install&&t.install.cmd?'<div class="cmd sm"><code>'+PP.esc(t.install.cmd)+'</code><button type="button" class="cp" data-c="'+PP.esc(t.install.cmd)+'">'+TI.copy+'</button></div>':'')+'</td><td class="lic'+(os?' os':'')+'" data-l="Licence"><span><i aria-hidden="true"></i>'+PP.esc((LICFR[t.licence]||t.licence)+(t.licence_name?' ('+t.licence_name.split(' (')[0]+')':''))+'</span></td><td class="ac" data-l="Accès étudiant">'+PP.esc(t.student_access)+'</td></tr>';
+ }
+ var TI={label:'Installation',copy:'Copier',copied:'Copié',orConda:'ou avec conda',docs:'documentation d’installation'};
+ function inst(t){
+  var i=t.install;if(!i||!i.cmd)return '';
+  function line(c){return '<div class="cmd"><code>'+PP.esc(c)+'</code><button type="button" class="cp" data-c="'+PP.esc(c)+'">'+TI.copy+'</button></div>'}
+  var d=PP.url(i.docs);
+  return '<div class="inst"><span class="mono">'+TI.label+(d?' · <a href="'+PP.esc(d)+'" target="_blank" rel="noopener">'+TI.docs+'</a>':'')+'</span>'+line(i.cmd)+(i.alt?'<span class="mono or">'+TI.orConda+'</span>'+line(i.alt):'')+(i.note?'<p class="inote">'+PP.esc(i.note)+'</p>':'')+'</div>';
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('button.cp');if(!b)return;var c=b.getAttribute('data-c');
+  function done(){b.textContent=TI.copied;setTimeout(function(){b.textContent=TI.copy},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=c;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}ta.remove()}
+ });
+ function render(){
+  var l=tools.filter(match),b=document.getElementById('tool-rows');
+  b.innerHTML=l.length?l.map(row).join(''):'<tr class="empty"><td colspan="6">Aucun outil ne correspond à ces filtres. Effacez la recherche ou choisissez « Toutes ».</td></tr>';
+  document.getElementById('fcount').textContent='Affichage de '+l.length+' sur '+tools.length+' outils';
+ }
+ function buttons(el,items,key){
+  el.innerHTML=items.map(function(i){return '<button type="button" class="fb" data-v="'+PP.esc(i[0])+'" aria-pressed="'+(st[key]===i[0])+'">'+PP.esc(i[1])+'</button>'}).join('');
+  el.addEventListener('click',function(e){
+   var b=e.target.closest('button');if(!b)return;st[key]=b.getAttribute('data-v');
+   Array.prototype.forEach.call(el.children,function(c){c.setAttribute('aria-pressed',String(c===b))});render();
+  });
+ }
+ PP.load('data/tools.json').then(function(d){
+  tools=d.tools||[];
+  var specs=[];tools.forEach(function(t){t.specialties.forEach(function(s){if(specs.indexOf(s)<0)specs.push(s)})});
+  var order=Object.keys(SPN);specs.sort(function(a,b){return order.indexOf(a)-order.indexOf(b)});
+  document.getElementById('c-total').textContent=tools.length;
+  document.getElementById('c-os').textContent=tools.filter(function(t){return t.licence==='open-source'}).length;
+  document.getElementById('c-spec').textContent=specs.length;
+  buttons(document.getElementById('sp-b'),[['all','Toutes']].concat(specs.map(function(s){return [s,spn(s)]})),'sp');
+  buttons(document.getElementById('li-b'),LIC,'li');
+  document.getElementById('q').addEventListener('input',function(e){st.q=e.target.value.trim().toLowerCase();render()});
+  render();
+  /* starter kit */
+  var kit=tools.filter(function(t){return t.licence==='open-source'});
+  document.getElementById('kit-list').innerHTML=kit.map(function(t){
+   var u=PP.url(t.url);
+   return '<li><h3>'+(u?'<a href="'+PP.esc(u)+'" target="_blank" rel="noopener">'+PP.esc(t.name)+'</a>':PP.esc(t.name))+'</h3><span class="mono">'+PP.esc((t.licence_name||'open-source').split(' (')[0])+' · '+PP.esc(t.specialties.map(spn).join(', '))+'</span><p>'+PP.esc(t.what_it_does)+PP.confirm(t)+'</p>'+inst(t)+'</li>';
+  }).join('');
+  /* logo field: one tile per tool, own logo or vendor mark, else monogram */
+  PP.load('data/logos.json').then(function(lg){return lg.tools||{}},function(){return {}}).then(function(map){
+   PP.logos(document.getElementById('logo-field'),tools.map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool',label:t.vendor.split(' (')[0]}}),map);
+  });
+  PP.sources(document.getElementById('sources-list'),tools);
+ }).catch(function(e){console.warn(e.message)});
+});
+</script>
+</body>
+</html>

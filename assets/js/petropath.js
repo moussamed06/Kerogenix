@@ -206,7 +206,7 @@ PP.theme=function(){
    `on` turns a language on once its pages exist. Each entry stays on its own line so the language PRs never collide. */
 PP.LANGS=[
  /* Overburden (sands and pebbles above the trap) = French */
- {l:'fr',code:'FR',name:'Français',rock:'Terrains sus-jacents',on:false},
+ {l:'fr',code:'FR',name:'Français',rock:'Terrains sus-jacents',on:true},
  /* Cap rock (shale: thin laminations) = English */
  {l:'en',code:'EN',name:'English',rock:'Cap rock',on:true},
  /* Reservoir rock (sandstone: grains) = Arabic */

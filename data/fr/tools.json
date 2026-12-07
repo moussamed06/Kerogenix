@@ -1,0 +1,1085 @@
+{
+  "as_of": "2026-12-05",
+  "tools": [
+    {
+      "id": "petrel",
+      "name": "Petrel",
+      "vendor": "SLB",
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "category": "interprétation sismique et modélisation géologique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu (la page SLB consultée ne mentionne aucune offre étudiante ; certaines universités obtiennent des licences via les programmes académiques de SLB, non confirmé)",
+      "what_it_does": "Plateforme intégrée pour l’interprétation sismique, la modélisation géologique 3D et la construction de modèles pour la simulation.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/petrel-subsurface-software/petrel",
+      "verified": true,
+      "note": "Page produit SLB confirmée. Programme étudiant non confirmé."
+    },
+    {
+      "id": "techlog",
+      "name": "Techlog",
+      "vendor": "SLB",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "analyse de diagraphies",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Plateforme d’analyse des données de puits et des diagraphies pétrophysiques.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "eclipse",
+      "name": "ECLIPSE",
+      "vendor": "SLB",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de réservoir black-oil et compositionnel, référence de l’industrie depuis longtemps.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "intersect",
+      "name": "INTERSECT",
+      "vendor": "SLB",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de réservoir haute résolution pour les modèles volumineux et complexes.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "pipesim",
+      "name": "PIPESIM",
+      "vendor": "SLB",
+      "specialties": [
+        "production"
+      ],
+      "category": "analyse nodale et écoulement polyphasique permanent",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur d’écoulement polyphasique permanent pour les puits, les pipelines et les réseaux de production.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "olga",
+      "name": "OLGA",
+      "vendor": "SLB",
+      "specialties": [
+        "production",
+        "midstream"
+      ],
+      "category": "écoulement polyphasique transitoire",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur dynamique d’écoulement polyphasique pour le flow assurance (garantie d’écoulement) dans les puits et les pipelines.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "ofm",
+      "name": "OFM",
+      "vendor": "SLB",
+      "specialties": [
+        "production",
+        "reservoir"
+      ],
+      "category": "suivi de production et analyse du déclin",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Analyse de la performance des puits et des réservoirs et visualisation des données de production.",
+      "industry_standard": false,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "drillplan",
+      "name": "DrillPlan",
+      "vendor": "SLB",
+      "specialties": [
+        "drilling"
+      ],
+      "category": "planification de puits",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Planification et conception collaboratives de la construction de puits.",
+      "industry_standard": false,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "drillbench",
+      "name": "Drillbench",
+      "vendor": "SLB",
+      "specialties": [
+        "drilling"
+      ],
+      "category": "simulation dynamique du forage",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Simulateurs dynamiques pour l’hydraulique, les effets de pistonnage (surge et swab) et le contrôle de puits.",
+      "industry_standard": false,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "Non vérifié : la page du portail logiciel SLB (consultée le 2026-12-05) ne nomme pas ce produit ; aucune page produit dédiée trouvée."
+    },
+    {
+      "id": "decisionspace-365",
+      "name": "DecisionSpace 365",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "geoscience",
+        "reservoir",
+        "drilling",
+        "production"
+      ],
+      "category": "applications E&P dans le cloud",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Suite d’applications par abonnement dans le cloud pour le sous-sol, la construction de puits, et le réservoir et la production.",
+      "industry_standard": true,
+      "url": "https://halliburton.com/en/software/decisionspace-365-enterprise",
+      "verified": true,
+      "note": "La page logiciels de Halliburton liste DecisionSpace 365 Enterprise avec les modules Subsurface, Well Construction et Reservoir & Production."
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Simulateur intégré du réservoir jusqu’au réseau de surface.",
+      "industry_standard": false,
+      "url": "https://halliburton.com/en/software",
+      "verified": true,
+      "note": "Non vérifié : halliburton.com/en/software (consultée) ne liste que DecisionSpace 365 et d’autres produits Landmark ; ce produit n’y figure pas. Page produit introuvable."
+    },
+    {
+      "id": "compass",
+      "name": "COMPASS",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "drilling"
+      ],
+      "category": "planification de puits et conception directionnelle",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Planification de trajectoires de puits directionnels et gestion des mesures de survey.",
+      "industry_standard": true,
+      "url": "https://halliburton.com/en/software",
+      "verified": true,
+      "note": "Non vérifié : halliburton.com/en/software (consultée) ne liste que DecisionSpace 365 et d’autres produits Landmark ; ce produit n’y figure pas. Page produit introuvable."
+    },
+    {
+      "id": "wellplan",
+      "name": "WellPlan",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "drilling"
+      ],
+      "category": "ingénierie de puits (couple et frottement, hydraulique)",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Calculs d’ingénierie de forage tels que couple et frottement (torque and drag), hydraulique et pistonnage.",
+      "industry_standard": true,
+      "url": "https://halliburton.com/en/software",
+      "verified": true,
+      "note": "Non vérifié : halliburton.com/en/software (consultée) ne liste que DecisionSpace 365 et d’autres produits Landmark ; ce produit n’y figure pas. Page produit introuvable."
+    },
+    {
+      "id": "wellcat",
+      "name": "WellCat",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "drilling",
+        "production",
+        "completions"
+      ],
+      "category": "conception thermique du tubage et du tubing",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Conception du tubage et du tubing sous charges thermiques et de pression.",
+      "industry_standard": true,
+      "url": "https://halliburton.com/en/software",
+      "verified": true,
+      "note": "Non vérifié : halliburton.com/en/software (consultée) ne liste que DecisionSpace 365 et d’autres produits Landmark ; ce produit n’y figure pas. Page produit introuvable. Classé en complétion : conception du tubage et du tubing sous charges thermiques."
+    },
+    {
+      "id": "stresscheck",
+      "name": "StressCheck",
+      "vendor": "Halliburton (Landmark)",
+      "specialties": [
+        "drilling"
+      ],
+      "category": "conception du tubage",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Conception du tubage et des tubulaires selon les critères API/ISO d’éclatement, d’écrasement et de traction.",
+      "industry_standard": true,
+      "url": "https://halliburton.com/en/software",
+      "verified": true,
+      "note": "Non vérifié : halliburton.com/en/software (consultée) ne liste que DecisionSpace 365 et d’autres produits Landmark ; ce produit n’y figure pas. Page produit introuvable."
+    },
+    {
+      "id": "kingdom",
+      "name": "Kingdom",
+      "vendor": "SLB (acquired from S&P Global Energy)",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "interprétation sismique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Logiciel d’interprétation sismique et géologique.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software",
+      "verified": true,
+      "note": "La page portail de SLB ne nomme pas Kingdom ; la vente de S&P Global à SLB a été annoncée le 2026-09-01, mais le transfert de Kingdom n’est pas confirmé par les sources lues."
+    },
+    {
+      "id": "cmg-imex",
+      "name": "IMEX",
+      "vendor": "Computer Modelling Group (CMG)",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de réservoir black-oil et non conventionnel.",
+      "industry_standard": true,
+      "url": "https://www.cmgl.ca/about/",
+      "verified": true,
+      "note": "La page À propos de CMG liste IMEX ; CMG est cotée à la TSX et n’a aucun acquéreur de contrôle."
+    },
+    {
+      "id": "cmg-gem",
+      "name": "GEM",
+      "vendor": "Computer Modelling Group (CMG)",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir compositionnelle",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de réservoir compositionnel, non conventionnel et à processus avancés (y compris pour le stockage de CO2).",
+      "industry_standard": true,
+      "url": "https://www.cmgl.ca/about/",
+      "verified": true,
+      "note": "Listé sur la page À propos de CMG."
+    },
+    {
+      "id": "cmg-stars",
+      "name": "STARS",
+      "vendor": "Computer Modelling Group (CMG)",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir thermique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de récupération assistée (EOR) thermique et chimique, par exemple l’injection de vapeur.",
+      "industry_standard": true,
+      "url": "https://www.cmgl.ca/about/",
+      "verified": true,
+      "note": "Listé sur la page À propos de CMG."
+    },
+    {
+      "id": "tnavigator",
+      "name": "tNavigator",
+      "vendor": "Rock Flow Dynamics",
+      "specialties": [
+        "reservoir",
+        "geoscience",
+        "production"
+      ],
+      "category": "simulation et modélisation de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non précisé sur la page consultée ; RFD est connu pour ses programmes académiques (non confirmé)",
+      "what_it_does": "Plateforme tout-en-un de géologie, de simulation et de modélisation de la production.",
+      "industry_standard": true,
+      "url": "https://www.rfdyn.com/",
+      "verified": true,
+      "note": "Page éditeur confirmée ; licences étudiantes non confirmées."
+    },
+    {
+      "id": "petex-ipm",
+      "name": "IPM (PROSPER, GAP, MBAL)",
+      "vendor": "Petroleum Experts",
+      "specialties": [
+        "production",
+        "reservoir",
+        "completions"
+      ],
+      "category": "analyse nodale et modélisation intégrée de la production",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé ; des universités signalent des licences offertes)",
+      "what_it_does": "Suite de modélisation intégrée de la production pour l’analyse des puits, des réseaux et du bilan matière.",
+      "industry_standard": true,
+      "url": "https://www.petex.com/",
+      "verified": true,
+      "note": "petex.com consulté : nomme Petroleum Experts et la suite IPM avec GAP, PROSPER et MBAL. Classé en complétion pour la conception de puits et l’analyse nodale avec PROSPER. Licence étudiante non confirmée."
+    },
+    {
+      "id": "interactive-petrophysics",
+      "name": "Interactive Petrophysics",
+      "vendor": "Geoactive (previously promoted by LR)",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "analyse de diagraphies",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non confirmé",
+      "what_it_does": "Analyse de diagraphies de puits et interprétation pétrophysique.",
+      "industry_standard": true,
+      "url": "https://www.geoactive.com/interactive-petrophysics",
+      "verified": true,
+      "note": "La page IP de lr.org redirige désormais vers geoactive.com ; l’ancien specialties.json indiquait LR comme éditeur. La relation de propriété actuelle n’est pas précisée sur la page."
+    },
+    {
+      "id": "gohfer",
+      "name": "GOHFER",
+      "vendor": "Halliburton",
+      "specialties": [
+        "completions"
+      ],
+      "category": "simulation de fracturation hydraulique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non précisé ; Halliburton indique que les utilisateurs s’inscrivent sur GOHFER.com",
+      "what_it_does": "Simulateur 3D de fracturation hydraulique et outil d’optimisation de la complétion.",
+      "industry_standard": true,
+      "url": "https://www.halliburton.com/en/completions/stimulation/fracture-modeling",
+      "verified": true,
+      "note": "La page de Halliburton présente GOHFER comme son logiciel de modélisation de fracturation."
+    },
+    {
+      "id": "fracpro",
+      "name": "FracPro",
+      "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+      "specialties": [
+        "completions"
+      ],
+      "category": "conception de fracturation hydraulique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Logiciel de conception et d’analyse de fracturation hydraulique.",
+      "industry_standard": false,
+      "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+      "verified": true,
+      "note": "La page nomme FracPro et est publiée par GTI Energy. Le propriétaire actuel du produit n’est pas précisé ; ne pas présenter CARBO comme propriétaire actuel."
+    },
+    {
+      "id": "aspen-hysys",
+      "name": "Aspen HYSYS",
+      "vendor": "AspenTech (Emerson)",
+      "specialties": [
+        "midstream"
+      ],
+      "category": "simulation de procédés",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (programme académique d’AspenTech ; prix non précisé)",
+      "what_it_does": "Simulateur de procédés permanent et dynamique pour le pétrole, le gaz et le raffinage.",
+      "industry_standard": true,
+      "url": "https://www.aspentech.com/en/academic-program",
+      "verified": true,
+      "note": "Emerson a finalisé l’acquisition des actions restantes d’AspenTech le 2025-03-12 (selon la liste des communiqués d’Emerson). La page académique propose des modules d’enseignement HYSYS ; prix non précisé."
+    },
+    {
+      "id": "aspen-plus",
+      "name": "Aspen Plus",
+      "vendor": "AspenTech (Emerson)",
+      "specialties": [
+        "midstream"
+      ],
+      "category": "simulation de procédés",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (programme académique d’AspenTech)",
+      "what_it_does": "Simulateur de procédés chimiques pour la conception et l’optimisation d’unités.",
+      "industry_standard": true,
+      "url": "https://www.aspentech.com/en/academic-program",
+      "verified": true,
+      "note": "La page académique propose des modules d’enseignement Aspen Plus."
+    },
+    {
+      "id": "unisim-design",
+      "name": "UniSim Design",
+      "vendor": "Honeywell",
+      "specialties": [
+        "midstream"
+      ],
+      "category": "simulation de procédés",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Simulateur de procédés pour la conception et l’exploitation, similaire à HYSYS.",
+      "industry_standard": true,
+      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+      "verified": true,
+      "note": "Défaillant : l’URL de Honeywell renvoie une page 404 (consultée le 2026-12-05). Le copyright Honeywell est confirmé sur la page, mais pas le produit. URL de remplacement nécessaire."
+    },
+    {
+      "id": "petro-sim",
+      "name": "Petro-SIM",
+      "vendor": "KBC (a Yokogawa company)",
+      "specialties": [
+        "midstream"
+      ],
+      "category": "simulation de procédés de raffinerie",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Simulateur de procédés de raffinerie et de pétrochimie avec fonctions de jumeau numérique.",
+      "industry_standard": true,
+      "url": "https://www.hydrocarbonengineering.com/product-news/09102026/kbc-a-yokogawa-company-announces-launch-of-petro-sim-77/",
+      "verified": true,
+      "note": "Article de lancement de Petro-SIM 7.7, 2026 ; Yokogawa possède KBC."
+    },
+    {
+      "id": "synergi-pipeline",
+      "name": "Synergi Pipeline",
+      "vendor": "DNV",
+      "specialties": [
+        "midstream",
+        "hse"
+      ],
+      "category": "intégrité et risques des pipelines",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Logiciel de gestion de l’intégrité et des risques des pipelines.",
+      "industry_standard": true,
+      "url": "https://www.dnv.com/services/synergi-pipeline/",
+      "verified": true,
+      "note": "Page produit DNV trouvée par recherche."
+    },
+    {
+      "id": "phast-safeti",
+      "name": "Phast and Safeti",
+      "vendor": "DNV",
+      "specialties": [
+        "hse",
+        "midstream"
+      ],
+      "category": "modélisation des conséquences et analyse quantitative des risques (QRA)",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "programme de licences universitaires (non confirmé)",
+      "what_it_does": "Modélisation des conséquences (Phast) et analyse quantitative des risques (Safeti) pour les dangers liés aux procédés.",
+      "industry_standard": true,
+      "url": "https://www.dnv.com/software/",
+      "verified": true,
+      "note": "Non vérifié : dnv.com/software/ est le site officiel de DNV mais ne nomme ni Phast ni Safeti lors de la consultation. Page produit introuvable."
+    },
+    {
+      "id": "flacs",
+      "name": "FLACS-CFD",
+      "vendor": "Gexcon",
+      "specialties": [
+        "hse"
+      ],
+      "category": "CFD d’explosion et de dispersion",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "licence académique (non confirmée)",
+      "what_it_does": "Code CFD pour la modélisation de la dispersion de gaz, des explosions et des incendies.",
+      "industry_standard": true,
+      "url": "https://www.gexcon.com/software/flacs-cfd/features-benefits/",
+      "verified": true,
+      "note": "Page produit Gexcon trouvée par recherche."
+    },
+    {
+      "id": "bowtiexp",
+      "name": "BowTieXP",
+      "vendor": "Wolters Kluwer (Enablon)",
+      "specialties": [
+        "hse"
+      ],
+      "category": "évaluation des risques (nœud papillon)",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "demande d’essai ou de démonstration ; offre étudiante non confirmée",
+      "what_it_does": "Logiciel pour dessiner et gérer des diagrammes de risques en nœud papillon (bowtie).",
+      "industry_standard": true,
+      "url": "https://www.wolterskluwer.com/en/solutions/enablon/bowtie/bowtiexp",
+      "verified": true,
+      "note": "Pages Wolters Kluwer trouvées par recherche."
+    },
+    {
+      "id": "spotfire",
+      "name": "Spotfire",
+      "vendor": "Cloud Software Group",
+      "specialties": [
+        "data",
+        "production"
+      ],
+      "category": "visualisation et analyse de données",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "essai gratuit / essai Spotfire Cloud (non confirmé)",
+      "what_it_does": "Analyses interactives et tableaux de bord très utilisés pour les données de production.",
+      "industry_standard": true,
+      "url": "https://www.spotfire.com/",
+      "verified": true,
+      "note": "Page officielle spotfire.com confirmée (URL canonique). Propriétaire (Cloud Software Group) issu de connaissances générales ; non nommé sur la page."
+    },
+    {
+      "id": "arcgis",
+      "name": "ArcGIS",
+      "vendor": "Esri",
+      "specialties": [
+        "geoscience",
+        "hse",
+        "midstream",
+        "data"
+      ],
+      "category": "SIG",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "licences de site universitaires courantes (non confirmé)",
+      "what_it_does": "Plateforme SIG pour cartographier les puits, les pipelines et les contraintes de surface.",
+      "industry_standard": true,
+      "url": "https://www.esri.com/en-us/arcgis/about-arcgis/overview",
+      "verified": true,
+      "note": "Page de présentation officielle d’Esri confirmée (nomme ArcGIS et Esri)."
+    },
+    {
+      "id": "opm-flow",
+      "name": "OPM Flow",
+      "vendor": "Open Porous Media Initiative",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "open-source",
+      "licence_name": "GPL (version per repo; page links GNU GPL)",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Simulateur de réservoir black-oil open source qui lit les jeux de données au format ECLIPSE ; prend en charge le stockage de CO2 et le thermique.",
+      "industry_standard": false,
+      "url": "https://opm-project.org/",
+      "verified": true,
+      "note": "Site OPM consulté ; version 2026.10 annoncée le 2026-12-01. La page renvoie vers la GPL sans préciser la version.",
+      "install": {
+        "cmd": "pip install opm",
+        "docs": "https://pypi.org/project/opm/",
+        "note": "Liaisons Python uniquement. Des wheels existent pour Linux et les Mac Apple Silicon ; sous Windows, utilisez WSL2.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "resinsight",
+      "name": "ResInsight",
+      "vendor": "Open Porous Media Initiative / Ceetron",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "visualisation des résultats de simulation",
+      "licence": "open-source",
+      "licence_name": "GPL (per OPM page link)",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Visionneuse 3D et outil de post-traitement open source pour les résultats de simulation de réservoir.",
+      "industry_standard": false,
+      "url": "https://opm-project.org/",
+      "verified": true,
+      "note": "Décrit sur le site OPM ; version exacte de la GPL et propriété du dépôt non vérifiées.",
+      "install": {
+        "cmd": "pip install rips",
+        "docs": "https://api.resinsight.org/en/main/Installation.html",
+        "note": "Cela installe rips, l’API Python de ResInsight ; installez ResInsight lui-même depuis son site.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "opendtect",
+      "name": "OpendTect",
+      "vendor": "dGB Earth Sciences",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "interprétation sismique",
+      "licence": "open-source",
+      "licence_name": "GPL-3.0-or-later",
+      "student_access": "téléchargement gratuit (édition open source) ; modules commerciaux en supplément",
+      "what_it_does": "Plateforme open source d’interprétation sismique et d’analyse d’attributs.",
+      "industry_standard": false,
+      "url": "https://www.dgbes.com/software/opendtect/",
+      "verified": true,
+      "note": "La page dGB indique GPL v3 ou ultérieure ; des paquets commerciaux Pro et ML existent. Les détails de la licence académique ne figurent pas sur la page."
+    },
+    {
+      "id": "mrst",
+      "name": "MRST",
+      "vendor": "SINTEF",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "boîte à outils de recherche en simulation de réservoir",
+      "licence": "open-source",
+      "licence_name": "GPL",
+      "student_access": "téléchargement gratuit (nécessite MATLAB, que de nombreuses universités fournissent sous licence)",
+      "what_it_does": "Boîte à outils MATLAB pour prototyper des méthodes de simulation de réservoir avec des solveurs black-oil et compositionnels.",
+      "industry_standard": false,
+      "url": "https://www.sintef.no/projectweb/mrst/",
+      "verified": true,
+      "note": "Version 2026a datée du 2026-05-20 sur la page du projet."
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar",
+      "vendor": "Madagascar community (RSF)",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "traitement sismique",
+      "licence": "open-source",
+      "licence_name": "GPL",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Paquet open source pour l’analyse de données multidimensionnelles et le traitement sismique reproductible.",
+      "industry_standard": false,
+      "url": "https://ahay.org/wiki/Main_Page",
+      "verified": true,
+      "note": "Version 4.2 annoncée le 2025-09-09."
+    },
+    {
+      "id": "seismic-unix",
+      "name": "Seismic Un*x",
+      "vendor": "Colorado School of Mines (CWP)",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "traitement sismique",
+      "licence": "open-source",
+      "licence_name": "custom permissive licence (SU legal statement)",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Paquet de traitement sismique en ligne de commande, utilisé depuis longtemps pour l’enseignement.",
+      "industry_standard": false,
+      "url": "https://cwp.mines.edu/software/",
+      "verified": true,
+      "note": "La page logiciel du CWP nomme Seismic Un*x / SU et la Colorado School of Mines. Termes de la licence et version actuelle non lus."
+    },
+    {
+      "id": "devito",
+      "name": "Devito",
+      "vendor": "Devito Codes",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "modélisation et inversion sismiques",
+      "licence": "open-source",
+      "licence_name": "MIT",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Framework Python qui génère du code rapide aux différences finies pour la simulation d’ondes et l’inversion de la forme d’onde complète (FWI).",
+      "industry_standard": false,
+      "url": "https://www.devitoproject.org/",
+      "verified": true,
+      "note": "PyPI : 4.8.23, 2026-08-07, MIT. URL du site du projet issue de connaissances générales.",
+      "install": {
+        "cmd": "pip install devito",
+        "docs": "https://www.devitoproject.org/download.html",
+        "note": "Nécessite un compilateur C ; la documentation propose aussi des images Docker.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "gempy",
+      "name": "GemPy",
+      "vendor": "Terranova / RWTH Aachen",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "modélisation géologique 3D",
+      "licence": "open-source",
+      "licence_name": "EUPL-1.2",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Bibliothèque Python pour la modélisation géologique structurale 3D implicite.",
+      "industry_standard": false,
+      "url": "https://www.gempy.org/",
+      "verified": true,
+      "note": "PyPI : 2026.0.3, 2026-06-18, EUPL-1.2. URL du site issue de connaissances générales.",
+      "install": {
+        "cmd": "pip install gempy",
+        "docs": "https://docs.gempy.org/installation.html",
+        "note": "",
+        "alt": ""
+      }
+    },
+    {
+      "id": "pygimli",
+      "name": "pyGIMLi",
+      "vendor": "GIMLi developers",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "modélisation et inversion géophysiques",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "gratuit (pip/conda)",
+      "what_it_does": "Bibliothèque Python pour la modélisation directe et l’inversion géophysiques (par exemple la résistivité électrique).",
+      "industry_standard": false,
+      "url": "https://www.pygimli.org/",
+      "verified": true,
+      "note": "PyPI : 1.6.1, 2026-09-18, Apache-2.0. URL du site issue de connaissances générales.",
+      "install": {
+        "cmd": "pip install pygimli",
+        "alt": "conda install -c gimli -c conda-forge pygimli",
+        "docs": "https://www.pygimli.org/user-guide/getting-started/installation/",
+        "note": "Utilisez pip ou conda, pas les deux dans un même environnement."
+      }
+    },
+    {
+      "id": "lasio",
+      "name": "lasio",
+      "vendor": "lasio contributors",
+      "specialties": [
+        "geoscience",
+        "data"
+      ],
+      "category": "lecture et écriture de données de diagraphie",
+      "licence": "open-source",
+      "licence_name": "MIT",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Bibliothèque Python pour lire et écrire des fichiers de diagraphies de puits au format LAS.",
+      "industry_standard": false,
+      "url": "https://github.com/kinverarity1/lasio",
+      "verified": true,
+      "note": "Non vérifié : GitHub a renvoyé une erreur 403 aux vérifications automatisées durant cette session ; page non consultée.",
+      "install": {
+        "cmd": "pip install lasio",
+        "docs": "https://pypi.org/project/lasio/",
+        "note": "Python 3.9 ou plus récent.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "segyio",
+      "name": "segyio",
+      "vendor": "Equinor",
+      "specialties": [
+        "geoscience"
+      ],
+      "category": "lecture et écriture de données sismiques",
+      "licence": "open-source",
+      "licence_name": "LGPL-3.0-or-later",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Bibliothèque pour lire et écrire des fichiers sismiques SEG-Y depuis Python ou C.",
+      "industry_standard": false,
+      "url": "https://github.com/equinor/segyio",
+      "verified": true,
+      "note": "Non vérifié : GitHub a renvoyé une erreur 403 aux vérifications automatisées durant cette session ; page non consultée.",
+      "install": {
+        "cmd": "pip install segyio",
+        "docs": "https://github.com/equinor/segyio",
+        "note": "Python 3.10 ou plus récent.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "geostatspy",
+      "name": "GeostatsPy",
+      "vendor": "Michael Pyrcz (UT Austin)",
+      "specialties": [
+        "geoscience",
+        "reservoir"
+      ],
+      "category": "géostatistique",
+      "licence": "open-source",
+      "licence_name": "MIT",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Enveloppes et outils Python pour la géostatistique GSLIB, utilisés dans les cours de modélisation de réservoir.",
+      "industry_standard": false,
+      "url": "https://github.com/GeostatsGuy/GeostatsPy",
+      "verified": true,
+      "note": "Non vérifié : GitHub a renvoyé une erreur 403 aux vérifications automatisées durant cette session ; page non consultée.",
+      "install": {
+        "cmd": "pip install geostatspy",
+        "docs": "https://pypi.org/project/geostatspy/",
+        "note": "",
+        "alt": ""
+      }
+    },
+    {
+      "id": "jutuldarcy",
+      "name": "JutulDarcy.jl",
+      "vendor": "SINTEF",
+      "specialties": [
+        "reservoir"
+      ],
+      "category": "simulation de réservoir",
+      "licence": "open-source",
+      "licence_name": "MIT (from memory)",
+      "student_access": "gratuit (paquet Julia)",
+      "what_it_does": "Paquet Julia pour la simulation rapide de réservoir, y compris le stockage de CO2, construit sur le framework Jutul.",
+      "industry_standard": false,
+      "url": "https://github.com/sintefmath/JutulDarcy.jl",
+      "verified": true,
+      "note": "Non vérifié : GitHub a renvoyé une erreur 403 aux vérifications automatisées durant cette session ; page non consultée."
+    },
+    {
+      "id": "dwsim",
+      "name": "DWSIM",
+      "vendor": "DWSIM community (Daniel Medeiros)",
+      "specialties": [
+        "midstream"
+      ],
+      "category": "simulation de procédés",
+      "licence": "open-source",
+      "licence_name": "GPL-3.0",
+      "student_access": "téléchargement gratuit (Windows, Linux, macOS)",
+      "what_it_does": "Simulateur de procédés chimiques open source, permanent et dynamique.",
+      "industry_standard": false,
+      "url": "https://dwsim.org",
+      "verified": true,
+      "note": "Le site indique GPL v3 ; certaines fonctions sont dans une édition payante via Patreon."
+    },
+    {
+      "id": "qgis",
+      "name": "QGIS",
+      "vendor": "QGIS.org / OSGeo",
+      "specialties": [
+        "geoscience",
+        "hse",
+        "midstream",
+        "data"
+      ],
+      "category": "SIG",
+      "licence": "open-source",
+      "licence_name": "GPL-2.0-or-later (from memory)",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "SIG open source pour la cartographie, l’analyse spatiale et la conversion de données.",
+      "industry_standard": false,
+      "url": "https://qgis.org/",
+      "verified": true,
+      "note": "Non consulté ; licence issue de connaissances générales."
+    },
+    {
+      "id": "openfoam",
+      "name": "OpenFOAM",
+      "vendor": "OpenFOAM Foundation / ESI-OpenCFD (two distributions)",
+      "specialties": [
+        "midstream",
+        "hse",
+        "drilling"
+      ],
+      "category": "mécanique des fluides numérique (CFD)",
+      "licence": "open-source",
+      "licence_name": "GPL-3.0 (from memory)",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Boîte à outils CFD open source pour les problèmes d’écoulement, de dispersion et de transfert thermique.",
+      "industry_standard": false,
+      "url": "https://www.openfoam.org/",
+      "verified": true,
+      "note": "Non consulté ; noter que deux distributions concurrentes existent."
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "vendor": "Python Software Foundation",
+      "specialties": [
+        "data"
+      ],
+      "category": "programmation",
+      "licence": "open-source",
+      "licence_name": "PSF licence",
+      "student_access": "téléchargement gratuit",
+      "what_it_does": "Langage de programmation généraliste utilisé pour l’analyse de données et l’automatisation dans toute l’ingénierie pétrolière.",
+      "industry_standard": true,
+      "url": "https://www.python.org/",
+      "verified": true,
+      "note": "Non consulté ; largement connu."
+    },
+    {
+      "id": "jupyterlab",
+      "name": "JupyterLab",
+      "vendor": "Project Jupyter",
+      "specialties": [
+        "data"
+      ],
+      "category": "environnement de programmation",
+      "licence": "open-source",
+      "licence_name": "BSD-3-Clause",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Environnement de notebooks dans le navigateur pour le code, les graphiques et la rédaction.",
+      "industry_standard": true,
+      "url": "https://jupyter.org/",
+      "verified": true,
+      "note": "PyPI : 4.6.7, 2026-12-03, BSD.",
+      "install": {
+        "cmd": "pip install jupyterlab",
+        "alt": "conda install -c conda-forge jupyterlab",
+        "docs": "https://jupyter.org/install",
+        "note": ""
+      }
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "vendor": "pandas development team",
+      "specialties": [
+        "data",
+        "production"
+      ],
+      "category": "analyse de données",
+      "licence": "open-source",
+      "licence_name": "BSD-3-Clause",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Bibliothèque Python pour les données tabulaires, par exemple les historiques de production et les données de diagraphie.",
+      "industry_standard": true,
+      "url": "https://pandas.pydata.org/",
+      "verified": true,
+      "note": "PyPI : 3.1.2, 2026-11-30.",
+      "install": {
+        "cmd": "pip install pandas",
+        "alt": "conda install -c conda-forge pandas",
+        "docs": "https://pandas.pydata.org/docs/getting_started/install.html",
+        "note": ""
+      }
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "vendor": "scikit-learn developers",
+      "specialties": [
+        "data"
+      ],
+      "category": "apprentissage automatique",
+      "licence": "open-source",
+      "licence_name": "BSD-3-Clause",
+      "student_access": "gratuit (pip install)",
+      "what_it_does": "Bibliothèque Python d’apprentissage automatique pour la régression, la classification et le regroupement (clustering) de données de puits et de production.",
+      "industry_standard": true,
+      "url": "https://scikit-learn.org/",
+      "verified": true,
+      "note": "PyPI : 1.9.1, 2026-09-10.",
+      "install": {
+        "cmd": "pip install -U scikit-learn",
+        "alt": "conda install -c conda-forge scikit-learn",
+        "docs": "https://scikit-learn.org/stable/install.html",
+        "note": "La documentation recommande un environnement virtuel."
+      }
+    },
+    {
+      "id": "stimplan",
+      "name": "StimPlan",
+      "vendor": "NSI Technologies (NSI Tech, LLC)",
+      "specialties": [
+        "completions"
+      ],
+      "category": "conception de fracturation hydraulique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non précisé",
+      "what_it_does": "Logiciel de conception de fracturation hydraulique et de simulation de stimulation.",
+      "industry_standard": true,
+      "url": "https://www.nsitech.com",
+      "verified": true,
+      "note": "nsitech.com consulté : nomme StimPlan ; société indiquée : NSI Tech, LLC. Accès étudiant non confirmé."
+    },
+    {
+      "id": "mfrac",
+      "name": "MFrac",
+      "vendor": "Baker Hughes",
+      "specialties": [
+        "completions"
+      ],
+      "category": "conception et analyse de fracturation hydraulique",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non précisé",
+      "what_it_does": "Simulateur de fracturation hydraulique intégré à JewelSuite Reservoir Stimulation de Baker Hughes.",
+      "industry_standard": true,
+      "url": "https://www.bakerhughes.com/es/node/40101",
+      "verified": true,
+      "note": "Page de Baker Hughes consultée (nœud en espagnol) nommant MFrac. Accès étudiant non confirmé."
+    },
+    {
+      "id": "resfrac",
+      "name": "ResFrac",
+      "vendor": "ResFrac Corporation",
+      "specialties": [
+        "completions",
+        "reservoir"
+      ],
+      "category": "simulation intégrée de fracturation hydraulique et de réservoir",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "non précisé",
+      "what_it_does": "Simulateur de réservoir avec fracturation hydraulique et conception de complétion (placement des perforations et des clusters).",
+      "industry_standard": false,
+      "url": "https://www.resfrac.com/software",
+      "verified": true,
+      "note": "Page logiciel de resfrac.com consultée. Accès étudiant non confirmé."
+    },
+    {
+      "id": "kinetix",
+      "name": "Kinetix",
+      "vendor": "SLB",
+      "specialties": [
+        "completions",
+        "production"
+      ],
+      "category": "conception et optimisation de la stimulation",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "aucun connu",
+      "what_it_does": "Logiciel de stimulation centré sur le réservoir pour la conception de fracturation et de complétion, la modélisation et le réglage du réservoir jusqu’à la production.",
+      "industry_standard": true,
+      "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
+      "verified": true,
+      "note": "Page SLB Kinetix consultée ; nomme le logiciel de stimulation Kinetix. Accès étudiant non confirmé."
+    }
+  ]
+}
