@@ -1,0 +1,560 @@
+{
+  "as_of": "2026-12-05",
+  "specialties": [
+    {
+      "id": "geoscience",
+      "name": "Géosciences et pétrophysique",
+      "summary": "Les géoscientifiques et les pétrophysiciens déterminent où des hydrocarbures peuvent être piégés et quel volume poreux la roche offre pour les contenir. Ils interprètent les données sismiques, les diagraphies (well logs) et les carottes pour construire une image du sous-sol. Leurs cartes et leurs modèles décident de l’emplacement des puits à forer.",
+      "what_you_do": [
+        "Interpréter les données sismiques pour cartographier les failles et les horizons géologiques",
+        "Analyser les diagraphies pour estimer la porosité, la saturation en eau et l’épaisseur utile (net pay)",
+        "Corréler les formations entre les puits et construire des modèles stratigraphiques",
+        "Construire des modèles géologiques 3D utilisables par les ingénieurs de réservoir",
+        "Planifier les programmes de carottage et de diagraphie avec les équipes de forage et de réservoir"
+      ],
+      "key_courses": [
+        "Pétrophysique",
+        "Géologie structurale",
+        "Interprétation sismique",
+        "Sédimentologie et stratigraphie"
+      ],
+      "signature_drawing": "Diagraphie composite (rayons gamma, résistivité et densité-neutron en pistes) avec colonnes de lithologie et de fluides interprétées",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers (équipes d’exploration et de sous-sol)",
+        "Sociétés de services parapétroliers (diagraphie et interprétation)",
+        "Sociétés de logiciels et de conseil en géosciences",
+        "Compagnies pétrolières nationales",
+        "Services géologiques publics"
+      ],
+      "software": [
+        {
+          "name": "Petrel",
+          "vendor": "SLB",
+          "use": "Interprétation intégrée de la sismique à la simulation et modélisation géologique 3D",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Techlog",
+          "vendor": "SLB",
+          "use": "Gestion des données de puits et analyse pétrophysique des diagraphies",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Interactive Petrophysics (IP)",
+          "vendor": "LR (Lloyd's Register)",
+          "use": "Analyse des diagraphies et interprétation pétrophysique",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page LR sur le logiciel d’analyse de puits IP",
+          "source_url": "https://www.lr.org/en/ip-well-analysis-software/"
+        },
+        {
+          "name": "OpendTect",
+          "vendor": "dGB Earth Sciences",
+          "use": "Plateforme ouverte d’interprétation sismique avec analyse d’attributs",
+          "free_for_students": true,
+          "verified": true,
+          "source_name": "Page OpendTect de dGB Earth Sciences",
+          "source_url": "https://www.dgbes.com/software/opendtect/"
+        },
+        {
+          "name": "PaleoScan",
+          "vendor": "Eliis",
+          "use": "Interprétation sismique avec modélisation automatisée des horizons et stratigraphique",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Site de l’entreprise Eliis",
+          "source_url": "https://eliis-geo.com/about-us"
+        },
+        {
+          "name": "Kingdom",
+          "vendor": "S&P Global Commodity Insights (vente à SLB annoncée en avril 2026, non finalisée à la dernière vérification)",
+          "use": "Interprétation sismique et géologique",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Salle de presse de SLB : acquisition du portefeuille de logiciels amont de S&P Global",
+          "source_url": "https://www.slb.com/newsroom/updates/2026/2026-0423-sp-global-acquisition"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "reservoir",
+      "name": "Ingénierie de réservoir",
+      "summary": "Les ingénieurs de réservoir estiment la quantité de pétrole et de gaz que contient un champ et la part qui peut en être récupérée. Ils construisent des modèles de simulation numérique et les confrontent à l’historique de production. Leurs prévisions orientent les décisions sur le nombre de puits, les méthodes de récupération et l’investissement.",
+      "what_you_do": [
+        "Construire et caler sur l’historique (history-match) des modèles de simulation de réservoir",
+        "Estimer les hydrocarbures en place et les réserves récupérables",
+        "Concevoir des schémas de récupération par injection d’eau, injection de gaz et autres",
+        "Prévoir la production et recommander le nombre et l’emplacement des puits",
+        "Analyser les essais de pression transitoire et les données de débit de production"
+      ],
+      "key_courses": [
+        "Ingénierie de réservoir",
+        "Simulation de réservoir",
+        "Essais de puits",
+        "Récupération assistée du pétrole"
+      ],
+      "signature_drawing": "Courbe de calage sur l’historique comparant, au cours du temps, les débits de production et la pression de fond simulés et mesurés",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers",
+        "Cabinets de conseil en ingénierie de réservoir",
+        "Compagnies pétrolières nationales",
+        "Éditeurs de logiciels de simulation de réservoir"
+      ],
+      "software": [
+        {
+          "name": "ECLIPSE",
+          "vendor": "SLB",
+          "use": "Simulation de réservoir de type black-oil et compositionnelle",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "INTERSECT",
+          "vendor": "SLB",
+          "use": "Simulation de réservoir haute résolution pour modèles complexes",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "CMG IMEX / GEM / STARS",
+          "vendor": "Computer Modelling Group (CMG)",
+          "use": "Simulateurs de réservoir black-oil (IMEX), compositionnel (GEM) et thermique (STARS)",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Téléchargements et pages de marque de CMG",
+          "source_url": "https://www.cmgl.ca/sdm_downloads"
+        },
+        {
+          "name": "tNavigator",
+          "vendor": "Rock Flow Dynamics",
+          "use": "Simulation de réservoir avec flux de modélisation intégrés",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page de don de licences de Rock Flow Dynamics",
+          "source_url": "https://www.rfdyn.com/rfd-tnavlicensedonation"
+        },
+        {
+          "name": "Nexus",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Simulation de réservoir et prévision de production",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page logiciel de Halliburton",
+          "source_url": "https://halliburton.com/en/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "drilling",
+      "name": "Ingénierie du forage",
+      "summary": "Les ingénieurs de forage planifient et supervisent les puits qui atteignent le réservoir. Ils décident de la profondeur à atteindre, du tubage (casing) à descendre, de la boue de forage à utiliser et de la direction à donner au puits. Garder le puits sous contrôle et sur la cible est au cœur du métier.",
+      "what_you_do": [
+        "Concevoir les programmes de tubage et de cimentation",
+        "Choisir les fluides de forage et gérer la densité de la boue par rapport à la pression de pores et à la pression de fracturation",
+        "Planifier les trajectoires de puits, y compris les puits dirigés et horizontaux",
+        "Rédiger les programmes de forage et les autorisations de dépenses (AFE) et suivre les délais et les coûts",
+        "Superviser les opérations de l’appareil de forage et réagir aux venues (kicks) et autres événements de contrôle de puits"
+      ],
+      "key_courses": [
+        "Ingénierie du forage",
+        "Contrôle de puits",
+        "Fluides de forage",
+        "Conception des puits et du tubage"
+      ],
+      "signature_drawing": "Schéma de conception du tubage et du puits montrant la pression de pores, le gradient de fracturation et la fenêtre de densité de boue",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers",
+        "Entrepreneurs de forage",
+        "Sociétés de services de forage",
+        "Cabinets de conseil en planification de puits"
+      ],
+      "software": [
+        {
+          "name": "DrillPlan",
+          "vendor": "SLB",
+          "use": "Planification de puits et des opérations de forage",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page produit DrillPlan de SLB",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/delfi/delfi-solutions/drillplan"
+        },
+        {
+          "name": "WellPlan",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Trajectoire de puits, hydraulique de forage et analyse couple-frottement (torque and drag)",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page Landmark de Halliburton",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "COMPASS",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Conception de puits et analyse d’ingénierie du forage",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page Landmark de Halliburton",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "WellCat",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Planification de puits et conception du tubage et du tubing",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page Landmark de Halliburton",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        },
+        {
+          "name": "WellSharp",
+          "body": "International Association of Drilling Contractors (IADC)",
+          "verified": true,
+          "source_url": "https://iadc.org/accreditation/wellsharp"
+        }
+      ]
+    },
+    {
+      "id": "completions",
+      "name": "Complétion et stimulation",
+      "summary": "Les ingénieurs de complétion conçoivent les équipements qui relient le trou de forage au réservoir pour que les fluides circulent en toute sécurité. Les ingénieurs de stimulation utilisent la fracturation hydraulique et les traitements à l’acide pour améliorer cet écoulement. Leurs conceptions déterminent en grande partie les performances d’un puits une fois foré.",
+      "what_you_do": [
+        "Concevoir le tubing (colonne de production), les packers, la perforation et les équipements de contrôle des sables",
+        "Concevoir les traitements de fracturation hydraulique et de stimulation à l’acide",
+        "Modéliser la géométrie des fractures et le placement de l’agent de soutènement (proppant)",
+        "Choisir les types de complétion tels que trou nu, trou tubé et multi-étages",
+        "Évaluer les résultats des traitements à partir des données de pression et de production"
+      ],
+      "key_courses": [
+        "Ingénierie de complétion",
+        "Fracturation hydraulique",
+        "Stimulation des puits",
+        "Contrôle des sables"
+      ],
+      "signature_drawing": "Schéma de complétion (tubing, packers et perforations) accompagné d’un tracé de la géométrie d’une fracture hydraulique",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers",
+        "Sociétés de services de stimulation et de complétion",
+        "Fabricants d’outils de complétion",
+        "Cabinets de conseil en conception de fracturation"
+      ],
+      "software": [
+        {
+          "name": "GOHFER",
+          "vendor": "Halliburton (d’après un catalogue de logiciels universitaire ; statut actuel non confirmé)",
+          "use": "Conception et simulation de fracturation hydraulique",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Entrée du catalogue de logiciels de l’University of Texas Permian Basin",
+          "source_url": "https://software.utpb.edu/index.php/Home/detail/220"
+        },
+        {
+          "name": "FracPro",
+          "vendor": "Non confirmé (acquis auparavant par CARBO Ceramics ; CARBO a depuis été restructurée, propriétaire actuel non confirmé)",
+          "use": "Modélisation de fractures hydrauliques et de leur conception",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Fiche de transaction Mergr (source secondaire)",
+          "source_url": "https://mergr.com/transaction/carbo-ceramics-acquires-fracpropt-software"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Modélisation de l’écoulement polyphasique en régime permanent pour les puits et les réseaux",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "DecisionSpace 365",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Plateforme de sous-sol utilisée dans les flux de planification de puits et de stimulation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page Landmark de Halliburton",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        },
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "Ingénierie de production",
+      "summary": "Les ingénieurs de production maintiennent les puits et les installations de surface au meilleur débit possible. Ils diagnostiquent des problèmes comme les dépôts (scale), le sable et l’accumulation de liquide, et choisissent l’activation des puits (artificial lift) quand l’écoulement naturel ralentit. Leur travail transforme le potentiel du réservoir en barils quotidiens.",
+      "what_you_do": [
+        "Réaliser une analyse nodale pour dimensionner le tubing, les duses (chokes) et l’activation des puits",
+        "Choisir et surveiller l’activation des puits : gas lift, pompes électriques submersibles (ESP) et pompes à tiges",
+        "Diagnostiquer les problèmes de puits tels que les dépôts, la paraffine et la production de sable",
+        "Optimiser les débits et les programmes d’essais de puits",
+        "Planifier les interventions et les reconditionnements (workovers) de puits"
+      ],
+      "key_courses": [
+        "Ingénierie de production",
+        "Activation des puits (artificial lift)",
+        "Écoulement polyphasique",
+        "Analyse nodale"
+      ],
+      "signature_drawing": "Tracé d’analyse nodale montrant les courbes de performance d’afflux (IPR) et d’écoulement dans le tubing (VLP) qui se croisent au point de fonctionnement",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers",
+        "Sociétés de services d’activation des puits",
+        "Cabinets de conseil en optimisation de la production",
+        "Sociétés de services parapétroliers"
+      ],
+      "software": [
+        {
+          "name": "PROSPER",
+          "vendor": "Petroleum Experts",
+          "use": "Modélisation des puits et du système de production, y compris l’analyse nodale",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Fiche Companies House de Petroleum Experts Limited (entreprise uniquement ; produit non vérifié)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "GAP",
+          "vendor": "Petroleum Experts",
+          "use": "Modélisation du réseau de production et des installations",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Fiche Companies House de Petroleum Experts Limited (entreprise uniquement ; produit non vérifié)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "MBAL",
+          "vendor": "Petroleum Experts",
+          "use": "Bilan matière et analyse des performances du réservoir",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Fiche Companies House de Petroleum Experts Limited (entreprise uniquement ; produit non vérifié)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "OLGA",
+          "vendor": "SLB",
+          "use": "Simulation dynamique d’écoulement polyphasique pour les pipelines et les puits",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page produit OLGA de SLB Software",
+          "source_url": "https://software.slb.com/products/olga/olga-pipeline-management/core-system"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Modélisation et optimisation du système de production en régime permanent",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Portefeuille logiciel de SLB (page fournisseur)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "midstream",
+      "name": "Midstream, traitement et raffinage",
+      "summary": "Les ingénieurs du midstream et du traitement acheminent les hydrocarbures de la tête de puits au marché et transforment le brut et le gaz bruts en produits utilisables. Ils conçoivent et exploitent des pipelines, des séparateurs, des usines à gaz et des raffineries. Le débit, la consommation d’énergie et l’intégrité sont leurs principales préoccupations.",
+      "what_you_do": [
+        "Concevoir et simuler les procédés de séparation, de compression et de traitement",
+        "Dimensionner les pipelines et modéliser l’écoulement polyphasique et gazeux",
+        "Optimiser l’exploitation d’une usine à gaz ou d’une raffinerie pour le rendement et la consommation d’énergie",
+        "Réaliser des simulations de procédés pour vérifier la conception et les changements d’exploitation",
+        "Surveiller l’intégrité des pipelines et la corrosion"
+      ],
+      "key_courses": [
+        "Thermodynamique des procédés",
+        "Procédés de séparation",
+        "Conception de pipelines",
+        "Exploitation des raffineries"
+      ],
+      "signature_drawing": "Schéma de procédé (PFD) et P&ID ; la conception de la distillation est souvent représentée sur un diagramme de McCabe-Thiele",
+      "typical_employers": [
+        "Sociétés de pipelines midstream",
+        "Exploitants d’usines de traitement du gaz",
+        "Raffineries et sociétés pétrochimiques",
+        "Sociétés d’ingénierie, d’approvisionnement et de construction (EPC)"
+      ],
+      "software": [
+        {
+          "name": "Aspen HYSYS",
+          "vendor": "Emerson (AspenTech ; Emerson a finalisé l’acquisition des actions restantes d’AspenTech en mars 2025)",
+          "use": "Simulation de procédés en régime permanent et dynamique pour le pétrole, le gaz et le raffinage",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Communiqué de presse d’Emerson sur la finalisation de l’acquisition d’AspenTech (2025-03-12)",
+          "source_url": "https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech"
+        },
+        {
+          "name": "Aspen Plus",
+          "vendor": "Emerson (AspenTech ; Emerson a finalisé l’acquisition des actions restantes d’AspenTech en mars 2025)",
+          "use": "Simulation de procédés chimiques et modélisation des propriétés thermodynamiques",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page du programme académique d’AspenTech",
+          "source_url": "https://www.aspentech.com/en/academic-program"
+        },
+        {
+          "name": "UniSim Design",
+          "vendor": "Honeywell",
+          "use": "Simulation de procédés en régime permanent pour les usines et les raffineries",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page d’essai gratuit de Honeywell UniSim Design",
+          "source_url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite/unisim-design-free-trial"
+        },
+        {
+          "name": "Petro-SIM",
+          "vendor": "Yokogawa (KBC)",
+          "use": "Simulation de procédés de raffinage et de pétrochimie",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Fiche synthétique Yokogawa Petro-SIM (2019 ; actualité non reconfirmée)",
+          "source_url": "https://yokogawa.com/ro/news/briefs/2019/petro-sim"
+        },
+        {
+          "name": "Synergi Pipeline",
+          "vendor": "DNV",
+          "use": "Gestion de l’intégrité des pipelines et analyse des risques",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page produit DNV Synergi",
+          "source_url": "https://www.dnv.com/software/products/synergi-products.html"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "hse",
+      "name": "HSE (hygiène, sécurité, environnement)",
+      "summary": "Les ingénieurs HSE (hygiène, sécurité, environnement) repèrent les dangers des opérations pétrolières et gazières et travaillent à réduire le risque pour les personnes, les actifs et l’environnement. Ils utilisent des modèles de risque pour estimer la probabilité d’un incident et sa gravité possible. Leurs analyses façonnent la conception et l’exploitation de chaque installation.",
+      "what_you_do": [
+        "Diriger les études d’identification des dangers comme l’HAZOP",
+        "Réaliser des analyses quantitatives des risques (QRA)",
+        "Modéliser les conséquences d’incendies, d’explosions et de rejets de gaz",
+        "Préparer les dossiers de sécurité et les demandes de permis environnementaux",
+        "Investiguer les incidents et suivre les actions correctives"
+      ],
+      "key_courses": [
+        "Sécurité des procédés",
+        "Évaluation des risques et QRA",
+        "Ingénierie de l’environnement",
+        "Santé et sécurité au travail"
+      ],
+      "signature_drawing": "Diagramme en nœud papillon (bow-tie) reliant un danger et un événement redouté aux barrières de prévention d’un côté et aux barrières d’atténuation de l’autre",
+      "typical_employers": [
+        "Opérateurs pétroliers et gaziers",
+        "Régulateurs et agences publiques de sécurité",
+        "Cabinets de conseil en HSE et en risques",
+        "Cabinets d’ingénierie et de conseil en risques"
+      ],
+      "software": [
+        {
+          "name": "Phast",
+          "vendor": "DNV",
+          "use": "Analyse des conséquences des rejets, des incendies et des explosions",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page produit DNV Phast",
+          "source_url": "https://www.dnv.com/services/phast/"
+        },
+        {
+          "name": "Safeti",
+          "vendor": "DNV",
+          "use": "Analyse quantitative des risques (QRA) pour les installations à risques majeurs",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page produit DNV Safeti",
+          "source_url": "https://www.dnv.com/services/safeti/"
+        },
+        {
+          "name": "FLACS",
+          "vendor": "Gexcon",
+          "use": "Modélisation CFD des explosions, des incendies et de la dispersion des gaz",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page des solveurs FLACS-CFD de Gexcon",
+          "source_url": "https://www.gexcon.com/software/flacs-cfd/solvers/"
+        },
+        {
+          "name": "BowTieXP",
+          "vendor": "Wolters Kluwer (Enablon ; développé par CGE Risk)",
+          "use": "Analyse des risques en nœud papillon (bow-tie) et gestion des barrières",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Page BowTieXP de Wolters Kluwer Enablon",
+          "source_url": "https://www.wolterskluwer.com/en/solutions/enablon/bowtie/bowtiexp"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "NEBOSH International General Certificate in Occupational Health and Safety",
+          "body": "NEBOSH",
+          "verified": true,
+          "source_url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/"
+        }
+      ]
+    }
+  ]
+}
