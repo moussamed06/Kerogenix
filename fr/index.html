@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>PetroPath | Faites défiler pour forer le puits</title>
+<meta name="description" content="Un guide gratuit pour les étudiants en ingénierie pétrolière. Descendez un vrai puits : chaque colonne de tubage vous enseigne une partie du métier.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/">
+<link rel="alternate" hreflang="fr" href="https://petropath.vercel.app/fr/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/logos.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-fr.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/home.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+ <a class="brand" href="index.html" aria-label="PetroPath, accueil"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l" aria-current="page">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li></ul>
+</nav>
+
+<main id="main">
+<section class="drill" id="drill" aria-label="Forage du puits">
+ <div class="stick">
+  <div class="stick-in">
+   <div class="readout" aria-hidden="true">
+    <p class="mono">Profondeur mesurée (MD)</p>
+    <p class="depth"><b id="depth">0</b><span>m</span></p>
+    <p class="stage mono" id="stage">Surface</p>
+   </div>
+   <div class="well" id="well" role="img" aria-label="Schéma de puits à l’échelle qui se dessine au fil du défilement : cinq colonnes de tubage, du tube conducteur de 30 pouces au liner de 7 pouces, une zone productrice entre 3 100 et 3 260 mètres, et les pistes de diagraphie gamma ray et de résistivité à côté."></div>
+   <div class="tb" aria-hidden="true">
+    <div><span>Projet</span><b>PetroPath</b></div>
+    <div><span>Planche</span><b>00 Accueil</b></div>
+    <div><span>Titre</span><b>Puits type</b></div>
+    <div><span>Échelle</span><b>1 : 3500 m</b></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="track">
+  <article class="ch hero" data-dev="kin">
+   <span class="mk" data-d="0"></span>
+   <div class="card">
+    <p class="mono">Planche 00 · Surface · 0 m</p>
+    <h1><span class="kw">Faire défiler, c’est forer le puits.</span> <span class="pale kw">Chaque colonne de tubage vous enseigne une partie du métier.</span></h1>
+    <p class="serif">PetroPath est un guide gratuit pour les étudiants en ingénierie pétrolière. Continuez à faire défiler : l’outil de forage descend, le tubage (casing) est mis en place, la diagraphie se dessine d’elle-même, et chaque chapitre s’ouvre à un vrai sabot de tubage, l’extrémité basse d’une colonne de tubes.</p>
+    <p class="mono cue"><i aria-hidden="true"></i>Faites défiler pour forer</p>
+   </div>
+  </article>
+
+  <article class="ch" id="c1" data-dev="wipe">
+   <span class="mk" data-d="80"></span>
+   <div class="card">
+    <p class="mono">Planche 01 · conducteur 30&Prime; · sabot à 80 m</p>
+    <h2>Qu’est-ce que l’ingénierie pétrolière ? <span class="pale">Extraire l’énergie de la roche, en toute sécurité.</span></h2>
+    <p class="serif">Le tube conducteur (conductor) est le premier tube, le plus large, enfoncé dans le sol meuble pour que le trou ne s’effondre pas. Le métier commence aussi simplement : trouver, forer et produire du pétrole et du gaz dans une roche située à des milliers de mètres de profondeur, et désormais aussi stocker du carbone et exploiter la chaleur du sous-sol.</p>
+    <a class="btn p" href="what-is.html">Ouvrir la planche 01</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c2" data-dev="kin">
+   <span class="mk" data-d="600"></span>
+   <div class="card">
+    <p class="mono">Planche 02 · tubage de surface 20&Prime; · sabot à 600 m</p>
+    <h2><span class="kw">Sept spécialités,</span> <span class="pale kw">un seul puits.</span></h2>
+    <p class="serif">Le tubage de surface protège les nappes phréatiques et porte l’obturateur anti-éruption (BOP), la principale vanne de sécurité. Les géosciences, le réservoir, le forage, la complétion, la production, le midstream (transport et stockage) et la HSE (hygiène, sécurité, environnement) ont chacun une part différente du travail.</p>
+    <a class="btn p" href="specialties/index.html">Ouvrir la planche 02</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c3" data-dev="count">
+   <span class="mk" data-d="1800"></span>
+   <div class="card">
+    <p class="mono">Planche 03 · tubage intermédiaire 13&#8539;&Prime; · sabot à 1 800 m</p>
+    <h2>Outils. <span class="pale">Les logiciels derrière chaque ligne.</span></h2>
+    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">outils classés par spécialité</span></p>
+    <p class="serif">Le tubage intermédiaire isole les roches fragiles pour que le puits puisse aller plus profond. Les ingénieurs font de même avec les logiciels : un programme par tâche, de l’interprétation sismique à la conception du puits, jusqu’aux prévisions de production.</p>
+    <a class="btn p" href="tools.html">Ouvrir la planche 03</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c4" data-dev="par">
+   <span class="mk" data-d="2900"></span>
+   <div class="card">
+    <span class="px" aria-hidden="true">2900</span>
+    <div class="fg">
+     <p class="mono">Planche 04 · tubage de production 9&#8541;&Prime; · sabot à 2 900 m</p>
+     <h2>Opportunités. <span class="pale">Une place pour vous dans ce métier.</span></h2>
+     <p class="serif">Le tubage de production est l’épine dorsale du puits à long terme, posé juste au-dessus de la cible. Carrières, stages, programmes pour jeunes diplômés, compétences à développer, sections étudiantes de la SPE (Society of Petroleum Engineers) et bourses : par où commencer.</p>
+     <a class="btn p" href="opportunities.html">Ouvrir la planche 04</a>
+    </div>
+   </div>
+  </article>
+
+  <article class="ch peak" id="peak" data-dev="stag">
+   <span class="mk" data-d="3100" style="top:22%"></span>
+   <span class="mk" data-d="3260" style="top:78%"></span>
+   <div class="card">
+    <p class="mono or">Réservoir · zone productrice 3 100&ndash;3 260 m</p>
+    <h2>Le réservoir. <span class="pale">C’est la raison d’être du puits.</span></h2>
+    <p class="serif">La zone productrice est la roche qui contient le pétrole ou le gaz. Sept spécialités ont mené le puits jusqu’ici. Choisissez-en une.</p>
+    <ol class="sp">
+     <li style="--i:0"><a href="specialties/geoscience.html"><b>Géosciences</b><span>Repèrent la cible dans la roche</span></a></li>
+     <li style="--i:1"><a href="specialties/reservoir.html"><b>Réservoir</b><span>Prévoit combien, et à quel rythme</span></a></li>
+     <li style="--i:2"><a href="specialties/drilling.html"><b>Forage</b><span>Construit le trou en toute sécurité</span></a></li>
+     <li style="--i:3"><a href="specialties/completions.html"><b>Complétion</b><span>Relie la roche au tubage</span></a></li>
+     <li style="--i:4"><a href="specialties/production.html"><b>Production</b><span>Maintient l’écoulement du puits</span></a></li>
+     <li style="--i:5"><a href="specialties/midstream.html"><b>Midstream</b><span>Transporte et traite les fluides</span></a></li>
+     <li style="--i:6"><a href="specialties/hse.html"><b>HSE</b><span>Protège les personnes et les lieux</span></a></li>
+    </ol>
+   </div>
+  </article>
+
+  <article class="ch" id="c5" data-dev="pan">
+   <span class="mk" data-d="3400"></span>
+   <div class="card">
+    <p class="mono">Planche 05 · liner 7&Prime; · sabot à 3 400 m</p>
+    <h2>Acteurs majeurs. <span class="pale">Qui construit des puits à grande échelle.</span></h2>
+    <p class="serif">Le liner est suspendu à la colonne située au-dessus et traverse le réservoir. Dans le monde entier, le travail est réparti entre quelques types d’entreprises.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>Compagnies pétrolières nationales</i><i>Majors internationales</i><i>Services pétroliers</i><i>Entreprises de forage</i><i>Midstream</i><i>Services géoscientifiques</i></div></div>
+    <a class="btn p" href="leaders.html">Ouvrir la planche 05</a>
+   </div>
+  </article>
+
+  <article class="ch end">
+   <span class="mk" data-d="3480"></span>
+   <div class="card">
+    <p class="mono">Profondeur finale · 3 480 m</p>
+    <h2>Le puits est foré. <span class="pale">Levez maintenant les yeux.</span></h2>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="world" aria-label="Le monde au sens large">
+ <div class="wrap">
+  <p class="mono">Après le puits · planches 06 à 10</p>
+  <article class="wch" id="c6" data-dev="count">
+   <div class="card">
+    <p class="mono">Planche 06</p>
+    <h2>Pays. <span class="pale">D’où viennent les barils.</span></h2>
+    <p class="big"><b data-count="10" id="ctrycount">10</b><span class="mono">premiers pays producteurs de pétrole classés, avec réserves et gaz</span></p>
+    <p class="serif">La production et les réserves se concentrent dans une poignée de pays, et le classement évolue avec la technologie et la politique. Les graphiques indiquent leurs sources et leurs dates.</p>
+    <a class="btn p" href="countries.html">Ouvrir la planche 06</a>
+   </div>
+  </article>
+  <article class="wch" id="c7" data-dev="kin">
+   <div class="card">
+    <p class="mono">Planche 07</p>
+    <h2><span class="kw">L’avenir.</span> <span class="pale kw">Un métier qui change, mais ne disparaît pas.</span></h2>
+    <p class="serif">Les compétences en sous-sol et en puits se transposent au stockage du carbone, à la géothermie, à l’hydrogène souterrain et aux opérations numériques. Découvrez ce que disent les perspectives et quelles compétences se transfèrent.</p>
+    <a class="btn p" href="future.html">Ouvrir la planche 07</a>
+   </div>
+  </article>
+  <article class="wch" id="c8" data-dev="par">
+   <div class="card">
+    <span class="px" aria-hidden="true">GLOBE</span>
+    <div class="fg">
+     <p class="mono">Planche 08</p>
+     <h2>Influence mondiale. <span class="pale">L’énergie façonne les économies et la politique.</span></h2>
+     <p class="serif">Le pétrole et le gaz touchent au commerce, aux budgets publics, à la sécurité énergétique et à la diplomatie. Comprendre ce contexte fait de vous un meilleur ingénieur.</p>
+     <a class="btn p" href="influence.html">Ouvrir la planche 08</a>
+    </div>
+   </div>
+  </article>
+  <article class="wch" id="c9" data-dev="wipe">
+   <div class="card">
+    <p class="mono">Planche 09</p>
+    <h2>Durabilité. <span class="pale">Réduire les émissions de l’intérieur.</span></h2>
+    <p class="serif">Maîtrise du méthane, moins de torchage, captage et stockage du carbone (CSC/CCS), géothermie et hydrogène. Les scénarios de l’AIE (Agence internationale de l’énergie) sont présentés côte à côte, et le rôle de l’industrie dans la transition est traité avec équité.</p>
+    <a class="btn p" href="sustainability.html">Ouvrir la planche 09</a>
+   </div>
+  </article>
+  <article class="wch" id="c10" data-dev="pan">
+   <div class="card">
+    <p class="mono">Planche 10</p>
+    <h2>IA. <span class="pale">De nouveaux outils, le même jugement d’ingénieur.</span></h2>
+    <p class="serif">L’apprentissage automatique (machine learning) aide déjà à interpréter les diagraphies, à optimiser le forage et à prévoir la maintenance. Apprenez où il aide, où il échoue et pourquoi les ingénieurs valident toujours.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>Interprétation des diagraphies</i><i>Optimisation du forage</i><i>Maintenance prédictive</i><i>Prévision de production</i><i>Imagerie sismique</i></div></div>
+    <a class="btn p" href="ai.html">Ouvrir la planche 10</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="field-band" id="leaders-field">
+ <div class="wrap">
+  <p class="mono">Acteurs du secteur</p>
+  <h2>Les entreprises <span class="pale">qui forent les puits.</span></h2>
+  <p class="serif">Compagnies pétrolières nationales, majors, sociétés de services, entreprises de forage et opérateurs du midstream. Chaque vignette ouvre le site de l’entreprise.</p>
+  <div id="co-field" class="ff" role="list" aria-label="Entreprises leaders du secteur"></div>
+ </div>
+</section>
+<section class="field-band warm" id="tools-field">
+ <div class="wrap">
+  <p class="mono">Les outils du métier</p>
+  <h2>Les logiciels <span class="pale">sur chaque bureau.</span></h2>
+  <p class="serif">Chaque vignette ouvre la page de l’outil. <a href="tools.html">Voir le tableau complet par spécialité</a>.</p>
+  <div id="tl-field" class="ff" role="list" aria-label="Outils d’ingénierie"></div>
+ </div>
+</section>
+<section class="field-band" id="start-learning">
+ <div class="wrap">
+  <p class="mono">Commencer à apprendre</p>
+  <h2>Trouvez votre spécialité, <span class="pale">puis apprenez-la gratuitement.</span></h2>
+  <p class="serif">Faites le <a href="quiz.html">quiz d’orientation</a> en huit questions, suivez le <a href="roadmap.html">parcours d’apprentissage</a> gratuit de votre spécialité et cherchez n’importe quel mot dans le <a href="glossary.html">glossaire</a>.</p>
+  <div class="acts"><a class="btn p" href="quiz.html">Faire le quiz d’orientation</a> <a class="btn s" href="roadmap.html">Ouvrir le parcours</a> <a class="btn s" href="glossary.html">Ouvrir le glossaire</a></div>
+ </div>
+</section>
+<section class="field-band warm" id="promo">
+ <div class="wrap vgrid">
+  <div>
+  <p class="mono">PetroPath en 20 secondes</p>
+  <h2>Partagez-le avec votre promotion. <span class="pale">La vidéo peut être publiée librement.</span></h2>
+  <p class="serif">Un court film pour YouTube, Facebook ou le groupe de discussion de la classe. Il se termine sur l’adresse du site et un code QR, pour que chacun puisse ouvrir le site.</p>
+  <div class="acts"><a class="btn s" href="../assets/video/petropath-reel.mp4" download>Télécharger la vidéo (MP4, 4 Mo)</a></div>
+  </div>
+  <video controls playsinline muted loop preload="metadata" poster="../assets/video/petropath-reel-poster.jpg" aria-label="Vidéo promotionnelle PetroPath, 20 secondes">
+   <source src="../assets/video/petropath-reel.mp4" type="video/mp4">
+  </video>
+ </div>
+</section>
+</main>
+
+<footer class="site home-foot" id="index">
+ <div class="wrap">
+  <div class="fl">
+   <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg>
+   <p>Gratuit pour tous les étudiants en ingénierie pétrolière. Les faits proviennent des sources indiquées sur chaque planche.</p>
+  </div>
+  <p class="mono">Les treize planches</p>
+  <ol class="sheets">
+   <li><a href="what-is.html"><span>01</span>L’ingénierie pétrolière</a></li>
+   <li><a href="specialties/index.html"><span>02</span>Spécialités</a></li>
+   <li><a href="tools.html"><span>03</span>Outils</a></li>
+   <li><a href="opportunities.html"><span>04</span>Débouchés</a></li>
+   <li><a href="leaders.html"><span>05</span>Acteurs majeurs</a></li>
+   <li><a href="countries.html"><span>06</span>Pays</a></li>
+   <li><a href="future.html"><span>07</span>Avenir</a></li>
+   <li><a href="influence.html"><span>08</span>Influence</a></li>
+   <li><a href="sustainability.html"><span>09</span>Durabilité</a></li>
+   <li><a href="ai.html"><span>10</span>IA</a></li>
+   <li><a href="glossary.html"><span>11</span>Glossaire</a></li>
+   <li><a href="roadmap.html"><span>12</span>Feuille de route</a></li>
+   <li><a href="quiz.html"><span>13</span>Quiz d’orientation</a></li>
+  </ol>
+  <div class="tb five" role="group" aria-label="Cartouche">
+   <div><span>Projet</span><b>PetroPath</b></div>
+   <div><span>Planche</span><b>00 sur 13</b></div>
+   <div><span>Titre</span><b>Accueil</b></div>
+   <div><span>Révision</span><b>A</b></div>
+   <div><span>Date</span><b>5 décembre 2026</b></div>
+  </div>
+ </div>
+</footer>
+<script>
+(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
+v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
+
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
+</script>
+</body>
+</html>
