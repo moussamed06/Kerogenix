@@ -4,19 +4,29 @@
 var PP=window.PP=window.PP||{};
 var root=document.documentElement;
 root.classList.add('js');
-/* Shared UI strings; Arabic pages (<html lang="ar">) get the Arabic set. */
-var AR=root.getAttribute('lang')==='ar';
-PP.t=AR?{confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس PetroPath',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)'}
- :{confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of PetroPath',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)'};
+/* Language of this page (<html lang>): en at the site root, ar/fr/de/es copies under ar/ fr/ de/ es/.
+   PP.pick({en:..,fr:..}) returns the entry for this page, English when a language has none. */
+var LANG=(root.getAttribute('lang')||'en').slice(0,2).toLowerCase();
+var AR=LANG==='ar';
+PP.lang_=LANG;
+PP.pick=function(o){return o[LANG]!=null?o[LANG]:o.en};
+/* Shared UI strings, one set per language */
+PP.t=PP.pick({
+ en:{confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of PetroPath',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)',lang:'Language',soon:'soon',sources:'Sources we use',join:'Join UGEM'},
+ ar:{confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس PetroPath',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)',lang:'اللغة',soon:'قريبًا',sources:'مصادرنا',join:'الانضمام إلى UGEM'},
+ fr:{confirm:'à confirmer',confirmTitle:'Pas encore vérifié auprès d’une source primaire',asOf:'À jour au ',loadFail:'Cette partie n’a pas pu se charger. Veuillez actualiser la page.',srcFail:'Les sources n’ont pas pu se charger. Veuillez actualiser la page.',createdBy:'Créé par',thanks:'Remerciements',founder:'Fondateur de PetroPath',mode:'Mode de couleur',gas:'Gaz : mode clair',oil:'Pétrole : mode sombre',gasVh:'Gaz (mode clair)',oilVh:'Pétrole (mode sombre)',lang:'Langue',soon:'bientôt',sources:'Nos sources',join:'Rejoindre l’UGEM'},
+ de:{confirm:'zu bestätigen',confirmTitle:'Noch nicht anhand einer Primärquelle geprüft',asOf:'Stand: ',loadFail:'Dieser Teil konnte nicht geladen werden. Bitte lade die Seite neu.',srcFail:'Die Quellen konnten nicht geladen werden. Bitte lade die Seite neu.',createdBy:'Erstellt von',thanks:'Besonderer Dank',founder:'Gründer von PetroPath',mode:'Farbmodus',gas:'Gas: heller Modus',oil:'Öl: dunkler Modus',gasVh:'Gas (heller Modus)',oilVh:'Öl (dunkler Modus)',lang:'Sprache',soon:'bald',sources:'Unsere Quellen',join:'UGEM beitreten'},
+ es:{confirm:'por confirmar',confirmTitle:'Aún no verificado con una fuente primaria',asOf:'Actualizado a ',loadFail:'Esta parte no se pudo cargar. Actualiza la página.',srcFail:'No se pudieron cargar las fuentes. Actualiza la página.',createdBy:'Creado por',thanks:'Agradecimientos especiales',founder:'Fundador de PetroPath',mode:'Modo de color',gas:'Gas: modo claro',oil:'Petróleo: modo oscuro',gasVh:'Gas (modo claro)',oilVh:'Petróleo (modo oscuro)',lang:'Idioma',soon:'pronto',sources:'Nuestras fuentes',join:'Únete a UGEM'}
+});
 
 PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 
 /* Fetch JSON relative to the site root. <html data-root=""> or "../". */
 PP.load=function(path){
  /* Data is bundled in assets/js/data.js (window.PP_DATA); fall back to fetching the JSON file. */
- /* Arabic pages (<html lang="ar">) use data/ar/*.json, bundled in assets/js/data-ar.js, and fall back to English. */
- var ar=root.getAttribute('lang')==='ar'&&window.PP_DATA_AR&&window.PP_DATA_AR[path];
- if(ar)return Promise.resolve(JSON.parse(JSON.stringify(ar)));
+ /* Translated pages use data/<lang>/*.json, bundled in assets/js/data-<lang>.js as PP_DATA_<LANG>, and fall back to English. */
+ var tr=LANG!=='en'&&window['PP_DATA_'+LANG.toUpperCase()],loc=tr&&tr[path];
+ if(loc)return Promise.resolve(JSON.parse(JSON.stringify(loc)));
  var bundled=window.PP_DATA&&window.PP_DATA[path];
  if(bundled)return Promise.resolve(JSON.parse(JSON.stringify(bundled)));
  var base=root.getAttribute('data-root')||'';
@@ -90,11 +100,16 @@ PP.nav=function(){
 PP.board=function(){
  var f=document.querySelector('footer.site');if(!f||document.querySelector('.src-board'))return;
  var S=[["SPE", "Society of Petroleum Engineers · OnePetro", "https://www.spe.org", "https://www.spe.org/static/www/img/spe_vert_blue.svg", "جمعية مهندسي البترول · OnePetro"], ["EAGE", "Geoscientists and engineers", "https://eage.org", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/EAGE_logo.svg/250px-EAGE_logo.svg.png", "الجيولوجيون والمهندسون"], ["IEA", "International Energy Agency", "https://www.iea.org", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/International_Energy_Agency_%28IEA%29_logo.svg/250px-International_Energy_Agency_%28IEA%29_logo.svg.png", "وكالة الطاقة الدولية"], ["World Bank", "Energy data", "https://www.worldbank.org", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/The_World_Bank_logo.svg/250px-The_World_Bank_logo.svg.png", "بيانات الطاقة"], ["AAPG", "Petroleum geologists", "https://www.aapg.org", "assets/img/logos/aapg.png", "الجيولوجيون البتروليون"], ["SEG", "Exploration geophysicists", "https://seg.org", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/SEG_logo.svg/250px-SEG_logo.svg.png", "الجيوفيزيائيون"], ["IADC", "Drilling contractors", "https://www.iadc.org", "https://iadc.org/wp-content/uploads/2026/01/IADC_Logo_H_Full_CMYK_R.png", "مقاولو الحفر"], ["IOGP", "Oil and gas producers", "https://www.iogp.org", "https://www.iogp.org/wp-content/uploads/2016/09/cropped-IOGP_RGB_16pxfavicon-270x270.jpg", "منتجو النفط والغاز"], ["IWCF", "Well control", "https://www.iwcf.org", "https://www.iwcf.org/wp-content/uploads/2025/09/iwcf-ogo.svg", "التحكم في الآبار"], ["NEBOSH", "Safety training", "https://www.nebosh.org.uk", "https://nebosh.org.uk/_next/static/media/Nebosh.a71d44e1.png", "تدريب السلامة"], ["DNV", "Risk and assurance", "https://www.dnv.com", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/DNV_GL_logo.svg/250px-DNV_GL_logo.svg.png", "المخاطر والضمان"], ["World Oil", "Industry news", "https://worldoil.com", "https://worldoil.com/images/logo.png", "أخبار القطاع"], ["KPMG", "Industry reports", "https://kpmg.com", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/KPMG_blue_logo.svg/250px-KPMG_blue_logo.svg.png", "تقارير القطاع"], ["US BLS", "Jobs and pay data", "https://www.bls.gov", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bureau_of_Labor_Statistics_logo.svg/250px-Bureau_of_Labor_Statistics_logo.svg.png", "بيانات الوظائف والأجور"], ["Wikimedia Commons", "Logo files", "https://commons.wikimedia.org", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Commons-logo.svg/250px-Commons-logo.svg.png", "ملفات الشعارات"], ["GitHub", "Open-source tools", "https://github.com", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/GitHub_Invertocat_Logo.svg/250px-GitHub_Invertocat_Logo.svg.png", "أدوات مفتوحة المصدر"]];
- function items(L,hidden,o){return L.map(function(x,j){var i=j+o;return '<a class="sb-i" href="'+x[2]+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+' style="--h:'+Math.round((i*137.508+215)%360)+'"><i aria-hidden="true"'+(x[3]?'':' class="tint"')+' data-m="'+x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()+'">'+(x[3]?'<img src="'+(/^https:/.test(x[3])?x[3]:(document.documentElement.getAttribute('data-root')||'')+x[3])+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;p.className=\'tint\';p.textContent=p.getAttribute(\'data-m\')">':x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'</i><b>'+x[0]+'</b><span>'+(AR?x[4]:x[1])+'</span></a>'}).join('')}
+ /* descriptions per language, in the same order as S (Arabic is S[i][4]) */
+ var SD=PP.pick({en:[],ar:S.map(function(x){return x[4]}),
+  fr:['Société des ingénieurs pétroliers · OnePetro','Géoscientifiques et ingénieurs','Agence internationale de l’énergie','Données sur l’énergie','Géologues pétroliers','Géophysiciens d’exploration','Entrepreneurs de forage','Producteurs de pétrole et de gaz','Contrôle des puits','Formation à la sécurité','Risque et assurance','Actualités du secteur','Rapports sectoriels','Données emploi et salaires','Fichiers de logos','Outils open source'],
+  de:['Gesellschaft der Erdölingenieure · OnePetro','Geowissenschaftler und Ingenieure','Internationale Energieagentur','Energiedaten','Erdölgeologen','Explorationsgeophysiker','Bohrunternehmen','Öl- und Gasproduzenten','Bohrlochkontrolle','Sicherheitsschulung','Risiko und Prüfung','Branchennachrichten','Branchenberichte','Arbeitsmarkt- und Gehaltsdaten','Logo-Dateien','Open-Source-Werkzeuge'],
+  es:['Sociedad de Ingenieros de Petróleo · OnePetro','Geocientíficos e ingenieros','Agencia Internacional de la Energía','Datos de energía','Geólogos del petróleo','Geofísicos de exploración','Contratistas de perforación','Productores de petróleo y gas','Control de pozos','Formación en seguridad','Riesgo y certificación','Noticias del sector','Informes del sector','Datos de empleo y salarios','Archivos de logotipos','Herramientas de código abierto']});
+ function items(L,hidden,o){return L.map(function(x,j){var i=j+o;return '<a class="sb-i" href="'+x[2]+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+' style="--h:'+Math.round((i*137.508+215)%360)+'"><i aria-hidden="true"'+(x[3]?'':' class="tint"')+' data-m="'+x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()+'">'+(x[3]?'<img src="'+(/^https:/.test(x[3])?x[3]:(document.documentElement.getAttribute('data-root')||'')+x[3])+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;p.className=\'tint\';p.textContent=p.getAttribute(\'data-m\')">':x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'</i><b>'+x[0]+'</b><span>'+(SD[j+o]||x[1])+'</span></a>'}).join('')}
  /* two rows: the first half drifts left, the second half drifts right */
  var half=Math.ceil(S.length/2);
  function row(L,o,c){return '<div class="sb-win"><div class="sb-track'+c+'">'+items(L,false,o)+items(L,true,o)+'</div></div>'}
- f.insertAdjacentHTML('beforebegin','<section class="src-board" aria-label="'+(AR?'مصادرنا':'Sources we use')+'"><p class="mono sb-k">'+(AR?'مصادرنا':'Sources we use')+'</p>'+row(S.slice(0,half),0,'')+row(S.slice(half),half,' sb-rev')+'</section>');
+ f.insertAdjacentHTML('beforebegin','<section class="src-board" aria-label="'+PP.t.sources+'"><p class="mono sb-k">'+PP.t.sources+'</p>'+row(S.slice(0,half),0,'')+row(S.slice(half),half,' sb-rev')+'</section>');
 };
 
 /* Creator credit, added to the footer of every page */
@@ -116,9 +131,13 @@ PP.thanks=function(){
   ['U.N.','https://www.univ-nkc.mr/','<img src="'+root+'assets/img/thanks/un.png" alt="" width="28" height="28" loading="lazy">','University of Nouakchott','\u062c\u0627\u0645\u0639\u0629 \u0646\u0648\u0627\u0643\u0634\u0648\u0637'],
   ['UGEM','https://ugem-fst.vercel.app/','<img src="'+root+'assets/img/thanks/ugem.png" alt="" width="28" height="28" loading="lazy">','Union G\u00e9n\u00e9rale des \u00c9tudiants Mauritaniens','\u0627\u0644\u0627\u062a\u062d\u0627\u062f \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0637\u0644\u0627\u0628 \u0627\u0644\u0645\u0648\u0631\u064a\u062a\u0627\u0646\u064a\u064a\u0646']
  ];
- var h=T.map(function(x){var t=x[3]?' title="'+(AR?x[4]:x[3])+'"':'';var inner='<i>'+x[2]+'</i><b dir="ltr">'+x[0]+'</b>';
+ var TN=PP.pick({en:{},ar:{MEPC:T[3][4],'U.N.':T[4][4],UGEM:T[5][4]},
+  fr:{MEPC:'Club des pionniers mauritaniens de l’énergie','U.N.':'Université de Nouakchott',UGEM:'Union Générale des Étudiants Mauritaniens'},
+  de:{MEPC:'Club der mauretanischen Energiepioniere','U.N.':'Universität Nouakchott',UGEM:'Allgemeine Union der mauretanischen Studierenden'},
+  es:{MEPC:'Club de Pioneros Mauritanos de la Energía','U.N.':'Universidad de Nuakchot',UGEM:'Unión General de Estudiantes Mauritanos'}});
+ var h=T.map(function(x){var t=x[3]?' title="'+(TN[x[0]]||x[3])+'"':'';var inner='<i>'+x[2]+'</i><b dir="ltr">'+x[0]+'</b>';
   return x[1]?'<a class="th-i" href="'+x[1]+'" target="_blank" rel="noopener"'+t+'>'+inner+'</a>':'<span class="th-i"'+t+'>'+inner+'</span>'}).join('');
- var join='<a class="th-join mono" href="https://ugem-members.vercel.app/" target="_blank" rel="noopener">'+(AR?'الانضمام إلى UGEM':'Join UGEM')+' <span aria-hidden="true">'+(AR?'↖':'↗')+'</span></a>';
+ var join='<a class="th-join mono" href="https://ugem-members.vercel.app/" target="_blank" rel="noopener">'+PP.t.join+' <span aria-hidden="true">'+(AR?'↖':'↗')+'</span></a>';
  /* two clean rows of three, with the Join button in the header line */
  f.insertAdjacentHTML('beforeend','<section class="thanks" aria-label="'+PP.t.thanks+'"><div class="th-head"><p class="th-k">'+PP.t.thanks+'</p>'+join+'</div><div class="th-row">'+h+'</div></section>');
  PP.endband(f);
@@ -128,8 +147,11 @@ PP.thanks=function(){
    drills through the strata and lands in the reservoir: the page has reached TD. */
 PP.endband=function(f){
  if(f.querySelector('.endband'))return;
- var L=AR?{td:'العمق النهائي — نهاية اللوحة',up:'العودة إلى السطح',free:'مجاني لكل طالب',lay:['رمل','طين صفحي','حجر جيري','المكمن']}
-  :{td:'TD reached — end of sheet',up:'Back to surface',free:'Free for every student',lay:['Sand','Shale','Limestone','Reservoir']};
+ var L=PP.pick({ar:{td:'العمق النهائي — نهاية اللوحة',up:'العودة إلى السطح',free:'مجاني لكل طالب',lay:['رمل','طين صفحي','حجر جيري','المكمن']},
+  en:{td:'TD reached — end of sheet',up:'Back to surface',free:'Free for every student',lay:['Sand','Shale','Limestone','Reservoir']},
+  fr:{td:'Profondeur finale atteinte — fin de la planche',up:'Retour à la surface',free:'Gratuit pour chaque étudiant',lay:['Sable','Argile','Calcaire','Réservoir']},
+  de:{td:'Endteufe erreicht — Ende des Blatts',up:'Zurück zur Oberfläche',free:'Kostenlos für alle Studierenden',lay:['Sand','Tonstein','Kalkstein','Speicher']},
+  es:{td:'Profundidad total alcanzada — fin de la lámina',up:'Volver a la superficie',free:'Gratis para cada estudiante',lay:['Arena','Lutita','Caliza','Yacimiento']}});
  var W=1200,H=200;
  var svg='<svg class="eb-x" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><defs>'+
   '<pattern id="eb-sand" width="14" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" style="fill:var(--pale)"/><circle cx="10" cy="7.5" r="1.1" style="fill:var(--pale)"/></pattern>'+
@@ -177,24 +199,58 @@ PP.theme=function(){
  nav.appendChild(g);paint();
 };
 
-/* Language switch: English pages live at the site root, Arabic copies under ar/ with the same file names.
-   data-root on <html> always points to the site root, so the twin page is found from the path. */
+/* Language switch: a drop-down stratigraphic column, one rock layer per language.
+   English pages live at the site root; each translation is a copy under <code>/ with the same file names.
+   data-root on <html> always points to the site root, so the twin page is found from the path.
+   Layers run top to bottom as in a real well: overburden, cap rock, reservoir, source rock, underburden.
+   `on` turns a language on once its pages exist. Each entry stays on its own line so the language PRs never collide. */
+PP.LANGS=[
+ /* Overburden (sands and pebbles above the trap) = French */
+ {l:'fr',code:'FR',name:'Français',rock:'Terrains sus-jacents',on:false},
+ /* Cap rock (shale: thin laminations) = English */
+ {l:'en',code:'EN',name:'English',rock:'Cap rock',on:true},
+ /* Reservoir rock (sandstone: grains) = Arabic */
+ {l:'ar',code:'ع',name:'العربية',rock:'صخر المكمن',on:true},
+ /* Source rock (dark organic-rich shale) = German */
+ {l:'de',code:'DE',name:'Deutsch',rock:'Muttergestein',on:false},
+ /* Underburden (tight limestone below the reservoir) = Spanish */
+ {l:'es',code:'ES',name:'Español',rock:'Roca infrayacente',on:false}
+];
+PP.rockIcon=function(l){
+ var box='<rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/>',g={
+  fr:'<g fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="7.5" cy="8.5" rx="2" ry="1.4"/><ellipse cx="15" cy="9" rx="2.6" ry="1.7"/><ellipse cx="10.5" cy="14.5" rx="2.4" ry="1.6"/><ellipse cx="17" cy="15.5" rx="1.5" ry="1.1"/></g><circle cx="6" cy="16" r=".9" fill="currentColor"/><circle cx="12" cy="10.5" r=".8" fill="currentColor"/>',
+  en:'<path d="M5.5 8h5M13 8h5.5M5.5 11.5h8M15.5 11.5h3M5.5 15h3M10.5 15h8" stroke="currentColor" stroke-width="1.4"/>',
+  ar:'<g class="gr" fill="currentColor"><circle cx="7" cy="8" r="1.3"/><circle cx="12" cy="8.5" r="1.3"/><circle cx="17" cy="8" r="1.3"/><circle cx="9.5" cy="12" r="1.3"/><circle cx="14.5" cy="12" r="1.3"/><circle cx="7" cy="16" r="1.3"/><circle cx="12" cy="15.5" r="1.3"/><circle cx="17" cy="16" r="1.3"/></g>',
+  de:'<rect x="3" y="4" width="18" height="16" fill="currentColor" opacity=".28"/><path d="M5 7.5h14M5 10h14M5 12.5h14M5 15h14M5 17.5h14" stroke="currentColor" stroke-width="1"/>',
+  es:'<path d="M3 9.3h18M3 14.7h18M9 4v5.3M16 4v5.3M6.5 9.3v5.4M13 9.3v5.4M19 9.3v5.4M9 14.7V20M16 14.7V20" stroke="currentColor" stroke-width="1.2" fill="none"/>'};
+ return '<svg class="rk rk-'+l+'" viewBox="0 0 24 24" aria-hidden="true">'+(l==='de'?g.de+box:box+(g[l]||''))+'</svg>'};
 PP.lang=function(){
  var nav=document.querySelector('nav.top');if(!nav||nav.querySelector('.lang-sw'))return;
- var r=document.documentElement,isAr=r.getAttribute('lang')==='ar';
+ var r=document.documentElement,codes=PP.LANGS.map(function(x){return x.l});
  var base=new URL(r.getAttribute('data-root')||'./',location.href).pathname,path=location.pathname;
  var rel=path.indexOf(base)===0?path.slice(base.length):path.replace(/^\//,'');
- if(isAr)rel=rel.replace(/^ar\//,'');
- var href=base+(isAr?'':'ar/')+rel+location.hash;
- var hEn=isAr?href:'#',hAr=isAr?'#':href;
- /* Cap rock (shale: thin laminations) = English, reservoir rock (sandstone: grains) = Arabic */
- var cap='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8h5M13 8h5.5M5.5 11.5h8M15.5 11.5h3M5.5 15h3M10.5 15h8" stroke="currentColor" stroke-width="1.4"/></svg>';
- var res='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><g class="gr" fill="currentColor"><circle cx="7" cy="8" r="1.3"/><circle cx="12" cy="8.5" r="1.3"/><circle cx="17" cy="8" r="1.3"/><circle cx="9.5" cy="12" r="1.3"/><circle cx="14.5" cy="12" r="1.3"/><circle cx="7" cy="16" r="1.3"/><circle cx="12" cy="15.5" r="1.3"/><circle cx="17" cy="16" r="1.3"/></g></svg>';
- var a=document.createElement('div');a.className='lang-sw';a.setAttribute('role','group');a.setAttribute('aria-label',isAr?'\u0627\u0644\u0644\u063a\u0629':'Language');a.setAttribute('dir','ltr');
- a.innerHTML='<a href="'+hEn+'" lang="en" hreflang="en" data-l="en" title="English: cap rock"'+(isAr?'':' aria-current="true"')+'>'+cap+'<span>EN</span></a>'+
-  '<a href="'+hAr+'" lang="ar" hreflang="ar" data-l="ar" title="\u0627\u0644\u0639\u0631\u0628\u064a\u0629: \u0635\u062e\u0631 \u0627\u0644\u0645\u0643\u0645\u0646"'+(isAr?' aria-current="true"':'')+'>'+res+'<span>\u0639</span><span class="vh">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</span></a>';
- a.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(e){if(l.hasAttribute('aria-current')){e.preventDefault();return}try{localStorage.setItem('pp-lang',l.getAttribute('data-l'))}catch(x){}})});
- var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(a,sw);else nav.appendChild(a);
+ rel=rel.replace(new RegExp('^('+codes.join('|')+')/'),'');
+ var cur=PP.LANGS.filter(function(x){return x.l===LANG})[0]||PP.LANGS[1],id='lang-col';
+ var w=document.createElement('div');w.className='lang-sw';w.setAttribute('dir','ltr');
+ var items=PP.LANGS.map(function(x){
+  var me=x.l===LANG,href=me?'#':base+(x.l==='en'?'':x.l+'/')+rel+location.hash;
+  var inner=PP.rockIcon(x.l)+'<b class="lc-code">'+x.code+'</b><span class="lc-txt"><span class="lc-name">'+x.name+'</span><span class="lc-rock">'+x.rock+'</span></span>';
+  if(!x.on)return '<li class="lc-off" lang="'+x.l+'"><span class="lc-row" aria-disabled="true">'+inner+'<i class="lc-soon">'+PP.t.soon+'</i></span></li>';
+  return '<li lang="'+x.l+'"><a class="lc-row" href="'+href+'" hreflang="'+x.l+'" data-l="'+x.l+'"'+(me?' aria-current="true"':'')+'>'+inner+'</a></li>'}).join('');
+ w.innerHTML='<button type="button" class="lang-btn" aria-expanded="false" aria-controls="'+id+'" title="'+cur.name+': '+cur.rock+'">'+PP.rockIcon(cur.l)+'<span'+(cur.l==='ar'?' lang="ar"':'')+'>'+cur.code+'</span><span class="vh">'+PP.t.lang+': '+cur.name+'</span><i class="lang-caret" aria-hidden="true"></i></button>'+
+  '<div class="lang-pop" id="'+id+'" hidden><p class="lang-k mono">'+PP.t.lang+'</p><ul class="lang-col" aria-label="'+PP.t.lang+'">'+items+'</ul></div>';
+ var btn=w.querySelector('.lang-btn'),pop=w.querySelector('.lang-pop');
+ function open(o,focus){btn.setAttribute('aria-expanded',o?'true':'false');pop.hidden=!o;w.classList.toggle('open',o);
+  if(o&&focus){var a=pop.querySelector('a[aria-current]')||pop.querySelector('a');if(a)a.focus()}}
+ btn.addEventListener('click',function(){open(pop.hidden,true)});
+ document.addEventListener('click',function(e){if(!pop.hidden&&!w.contains(e.target))open(false)});
+ w.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!pop.hidden){open(false);btn.focus();return}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!pop.hidden){var L=[].slice.call(pop.querySelectorAll('a')),k=L.indexOf(document.activeElement);
+   if(L.length){e.preventDefault();L[(k+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}}});
+ w.addEventListener('focusout',function(e){if(!pop.hidden&&e.relatedTarget&&!w.contains(e.relatedTarget))open(false)});
+ pop.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(e){if(l.hasAttribute('aria-current')){e.preventDefault();open(false);btn.focus();return}try{localStorage.setItem('pp-lang',l.getAttribute('data-l'))}catch(x){}})});
+ var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(w,sw);else nav.appendChild(w);
 };
 
 function init(){PP.theme();PP.lang();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks()}

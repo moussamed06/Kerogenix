@@ -223,20 +223,40 @@ html[dir=rtl] footer.site .eb-x{transform:scaleX(-1)}
 .theme-sw button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* language switch: cap rock (EN) / reservoir rock (AR), styled like the theme switch */
-.lang-sw{display:inline-flex;flex:none;margin-inline-start:10px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
-.lang-sw a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:40px;padding:0 8px;color:var(--sec);text-decoration:none;font:500 13px/1 var(--mono),"IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em}
-.lang-sw a+a{border-left:1px solid var(--ink)}
-.lang-sw a[lang=ar] span{font:500 16px/1 "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;letter-spacing:0}
-.lang-sw svg{width:20px;height:20px;flex:none}
-.lang-sw a:hover{background:var(--warm);color:var(--ink)}
-.lang-sw a[aria-current]{background:var(--ink);color:var(--bg);cursor:default}
-.lang-sw a[lang=ar][aria-current] .gr{fill:var(--orange)}
+/* Language switch: a drop-down stratigraphic column (assets/js/petropath.js, PP.lang) */
+.lang-sw{position:relative;display:inline-flex;flex:none;margin-inline-start:10px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 9px 0 8px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;font:500 13px/1 var(--mono),"IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang-btn [lang=ar]{font:500 16px/1 "IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;letter-spacing:0}
+.lang-btn:hover,.lang-sw.open .lang-btn{background:var(--warm)}
+.lang-sw svg.rk{width:20px;height:20px;flex:none}
+.lang-caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.lang-sw.open .lang-caret{transform:translateY(1px) rotate(-135deg)}
+.lang-pop{position:absolute;z-index:60;top:calc(100% + 6px);right:0;width:272px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--edge)}
+.lang-pop[hidden]{display:none}
+.lang-k{margin:0;padding:8px 12px 7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);border-bottom:1px solid var(--ink)}
+.lang-col{list-style:none;margin:0;padding:0}
+.lang-col li+li{border-top:1px solid var(--ink)}
+.lc-row{display:grid;grid-template-columns:20px 26px 1fr auto;align-items:center;gap:8px;min-height:50px;padding:4px 12px;color:var(--ink);text-decoration:none}
+a.lc-row:hover,a.lc-row:focus-visible{background:var(--warm)}
+a.lc-row[aria-current]{background:var(--ink);color:var(--bg);cursor:default}
+a.lc-row[aria-current] .rk-ar .gr{fill:var(--orange)}
+.lc-code{font:500 13px/1 var(--mono);letter-spacing:.04em}
+.lc-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lc-name{font-size:14px;line-height:1.15}
+.lc-rock{font:400 10.5px/1.2 var(--mono);letter-spacing:.03em;color:var(--sec)}
+a.lc-row[aria-current] .lc-rock{color:inherit;opacity:.75}
+[lang=ar] .lc-code,[lang=ar] .lc-name,[lang=ar] .lc-rock{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;letter-spacing:0}
+li[lang=ar] .lc-code{font-size:16px}
+li[lang=ar] .lc-txt{direction:rtl;text-align:left}
+.lc-off .lc-row{color:var(--sec);cursor:not-allowed}
+.lc-soon{font:400 10px/1 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;border:1px dashed currentColor;border-radius:3px;padding:3px 5px}
+html[dir=rtl] .lang-pop{right:auto;left:0}
 .menu-btn{flex:none}
 @media(max-width:480px){
  nav.top{gap:8px}
  .menu-btn{font-size:0;gap:0;padding:0 13px}
  .lang-sw,.theme-sw{margin-inline-start:0}
- .lang-sw a{min-width:44px;padding:0 6px;gap:4px}
+ .lang-btn{padding:0 6px;gap:4px}
  .theme-sw button{width:38px}
 }
 
