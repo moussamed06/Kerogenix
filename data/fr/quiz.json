@@ -1,0 +1,336 @@
+{
+  "as_of": "2026-12-06",
+  "questions": [
+    {
+      "q": "Où aimeriez-vous le plus passer vos journées de travail ?",
+      "options": [
+        {
+          "t": "Sur une plateforme de forage ou un site de puits, en bottes et casque",
+          "w": {
+            "drilling": 2,
+            "completions": 1,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Dans un bureau avec de grands écrans, à construire des modèles",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "Dans une usine ou une salle de contrôle, à surveiller le déroulement d’un procédé",
+          "w": {
+            "midstream": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Partagé entre les visites de site et le bureau, selon les jours",
+          "w": {
+            "production": 2,
+            "hse": 1,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Quelle matière de l’école ou de l’université aimez-vous le plus ?",
+      "options": [
+        {
+          "t": "La géologie et les sciences de la Terre",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Les maths et la physique",
+          "w": {
+            "reservoir": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "La chimie",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "La mécanique et le dessin technique",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Quel type de problème vous semble le plus amusant ?",
+      "options": [
+        {
+          "t": "Déduire ce qui se trouve sous terre à partir d’indices incomplets",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Comprendre pourquoi quelque chose a cessé de fonctionner aujourd’hui et le réparer",
+          "w": {
+            "production": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Trouver ce qui pourrait mal tourner et rendre le travail plus sûr",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Concevoir quelque chose de complexe qui doit fonctionner du premier coup",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Comment aimez-vous travailler avec les autres ?",
+      "options": [
+        {
+          "t": "Seul ou en petite équipe, plongé des heures dans les données",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "En dirigeant une équipe et en prenant des décisions rapides",
+          "w": {
+            "drilling": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "En parlant à de nombreuses équipes et en les amenant à s’accorder",
+          "w": {
+            "hse": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Avec un suivi régulier et des réglages, en vérifiant les résultats chaque jour",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Choisissez un projet universitaire qui vous plairait.",
+      "options": [
+        {
+          "t": "Interpréter des échantillons de roche, des diagraphies et des images sismiques",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Coder une simulation qui prédit 20 ans d’écoulement",
+          "w": {
+            "reservoir": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "Tester des fluides, des produits chimiques et des traitements en laboratoire",
+          "w": {
+            "completions": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Enquêter sur un rapport d’accident et trouver ce qui a défailli",
+          "w": {
+            "hse": 2,
+            "drilling": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Qu’est-ce qui vous intrigue le plus ?",
+      "options": [
+        {
+          "t": "Les machines lourdes, les pompes et l’acier sous pression",
+          "w": {
+            "drilling": 2,
+            "production": 1
+          }
+        },
+        {
+          "t": "La chimie et la façon dont les usines transforment des fluides bruts en produits",
+          "w": {
+            "midstream": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "Les données, les tableaux de bord et le repérage de tendances dans les capteurs",
+          "w": {
+            "production": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Les personnes, la sécurité et l’environnement",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Quel rythme de travail vous convient ?",
+      "options": [
+        {
+          "t": "Intense et à enjeux élevés, avec des décisions prises sur le moment",
+          "w": {
+            "drilling": 2,
+            "completions": 1
+          }
+        },
+        {
+          "t": "De longs projets dont les fruits arrivent des années plus tard",
+          "w": {
+            "reservoir": 2,
+            "geoscience": 1
+          }
+        },
+        {
+          "t": "Une routine régulière avec des résultats mesurables chaque semaine",
+          "w": {
+            "production": 2,
+            "midstream": 1
+          }
+        },
+        {
+          "t": "Prudent et méthodique, avec toutes les vérifications faites avant d’avancer",
+          "w": {
+            "hse": 2,
+            "midstream": 1
+          }
+        }
+      ]
+    },
+    {
+      "q": "Quelle phrase vous ressemble le plus ?",
+      "options": [
+        {
+          "t": "Je veux d’abord trouver le pétrole et le gaz",
+          "w": {
+            "geoscience": 2,
+            "reservoir": 1
+          }
+        },
+        {
+          "t": "Je veux transformer ce qui sort du sol en carburants et en produits",
+          "w": {
+            "midstream": 2,
+            "hse": 1
+          }
+        },
+        {
+          "t": "Je veux concevoir le puits et les équipements qui le font produire",
+          "w": {
+            "completions": 2,
+            "drilling": 1
+          }
+        },
+        {
+          "t": "Je veux que chaque puits tourne au mieux, jour après jour",
+          "w": {
+            "production": 2,
+            "completions": 1
+          }
+        }
+      ]
+    }
+  ],
+  "results": {
+    "geoscience": {
+      "why": "Les géosciences et la pétrophysique vous conviennent parce que vous aimez lire des indices dans la roche. Au quotidien, vous interprétez des images sismiques et des diagraphies (well logs) pour décider où se trouvent peut-être le pétrole et le gaz et de quel volume poreux dispose la roche.",
+      "day": "Interpréter une campagne sismique le matin, puis comparer les diagraphies de deux puits pour voir si une couche de grès se prolonge de l’un à l’autre.",
+      "first_steps": [
+        "Suivez un cours d’introduction à la géologie ou à la sédimentologie, et apprenez à lire une diagraphie.",
+        "Entraînez-vous sur des jeux de données sismiques et de diagraphies gratuits, comme les données du champ Volve d’Equinor.",
+        "Rejoignez une association étudiante de géosciences et cherchez une sortie de terrain ou un stage d’été en géologie."
+      ]
+    },
+    "reservoir": {
+      "why": "L’ingénierie de réservoir vous convient parce que vous aimez les maths, les modèles et la réflexion à long terme. Au quotidien, vous construisez des modèles de simulation du réservoir et vous les utilisez pour prévoir la quantité de pétrole et de gaz qui peut être récupérée, et comment.",
+      "day": "Mettre à jour un modèle de simulation de réservoir avec de nouvelles données de production, puis présenter des scénarios de prévision à l’équipe d’actif.",
+      "first_steps": [
+        "Renforcez vos bases sur l’écoulement des fluides en milieu poreux, le bilan matière et l’analyse des courbes de déclin.",
+        "Apprenez les bases de Python et essayez une petite simulation, comme un modèle de réservoir « réservoir-bac » (tank model) ou un ajustement de courbe de déclin.",
+        "Étudiez comment les réserves sont estimées et rejoignez une section étudiante de la SPE pour écouter des ingénieurs de réservoir."
+      ]
+    },
+    "drilling": {
+      "why": "L’ingénierie du forage vous convient parce que vous aimez les machines, la planification et les décisions rapides. Au quotidien, vous concevez la trajectoire du puits, le tubage (casing) et le programme de boue, puis vous soutenez l’équipe de l’appareil de forage pendant le forage.",
+      "day": "Examiner le rapport de forage de la nuit, ajuster la densité de la boue avec l’équipe de l’appareil, et planifier la prochaine descente de tubage.",
+      "first_steps": [
+        "Apprenez les principaux éléments d’un appareil de forage, le programme de tubage et la façon dont la densité de la boue contrôle la pression.",
+        "Parcourez des ressources gratuites sur le contrôle de puits et les fondamentaux du forage, puis essayez un exercice de planification de puits.",
+        "Cherchez un stage sur un appareil de forage ou un champ, et participez à la visite d’un site de forage avec une section étudiante."
+      ]
+    },
+    "completions": {
+      "why": "La complétion et la stimulation vous conviennent parce que vous aimez concevoir des équipements et des traitements qui doivent fonctionner du premier coup. Au quotidien, vous concevez le tubing (colonne de production), les perforations et les traitements de fracturation qui relient le puits au réservoir.",
+      "day": "Concevoir un traitement de fracturation, vérifier le plan d’agent de soutènement (proppant) et de fluide, puis examiner les résultats de l’opération de la semaine dernière.",
+      "first_steps": [
+        "Révisez la mécanique des roches, la chimie des fluides et le fonctionnement de la fracturation hydraulique.",
+        "Étudiez un schéma de complétion : tubing, packer, perforations et contrôle des sables.",
+        "Cherchez une recherche en laboratoire ou un stage en stimulation dans une société de services."
+      ]
+    },
+    "production": {
+      "why": "L’ingénierie de production vous convient parce que vous aimez diagnostiquer des problèmes en direct et régler des systèmes à partir des données. Au quotidien, vous surveillez les puits, choisissez l’activation des puits (artificial lift) et réglez des problèmes comme les dépôts, la paraffine ou la baisse des débits.",
+      "day": "Vérifier les débits et les pressions des puits sur un tableau de bord, repérer une pompe qui sous-performe, et convenir d’une solution avec l’équipe du champ.",
+      "first_steps": [
+        "Apprenez l’analyse nodale et les principales méthodes d’activation des puits : gas lift, pompes électriques submersibles (ESP) et pompes à tiges.",
+        "Entraînez-vous avec des tableurs ou Python sur des données de test de puits et de production.",
+        "Visitez un champ en production si vous le pouvez, et demandez aux ingénieurs de production à quoi ressemble une journée normale."
+      ]
+    },
+    "midstream": {
+      "why": "Le midstream, le traitement et le raffinage vous conviennent parce que vous aimez la chimie et la conception de procédés. Au quotidien, vous dimensionnez des pipelines et des séparateurs et vous réglez des usines pour qu’elles fabriquent des produits efficacement.",
+      "day": "Comparer une simulation d’usine aux données d’exploitation, puis ajuster les réglages d’un compresseur pour réduire la consommation d’énergie.",
+      "first_steps": [
+        "Révisez la thermodynamique, les bilans de matière et d’énergie et la mécanique des fluides.",
+        "Essayez un outil gratuit de simulation de procédés pour modéliser un séparateur ou un pipeline simple.",
+        "Cherchez un stage en usine, en raffinerie ou en traitement du gaz, ou un projet de conception de pipeline."
+      ]
+    },
+    "hse": {
+      "why": "L’HSE (hygiène, sécurité, environnement) vous convient parce que vous vous souciez des personnes et que vous aimez trouver ce qui pourrait mal tourner avant que cela n’arrive. Au quotidien, vous dirigez des études de dangers, évaluez les risques et aidez les équipes à travailler en sécurité et à protéger l’environnement.",
+      "day": "Diriger une revue des dangers avec l’équipe d’exploitation, puis rédiger des actions pour réduire le risque et vérifier que les précédentes sont closes.",
+      "first_steps": [
+        "Apprenez l’évaluation des risques de base, y compris l’HAZOP (étude de dangers et d’exploitabilité) et la façon dont les incidents sont investigués.",
+        "Lisez des rapports publics d’enquête sur des incidents et notez ce qui a défailli et comment l’éviter.",
+        "Suivez un cours de sécurité gratuit ou un atelier d’une section étudiante, et interrogez des ingénieurs HSE sur leur carrière."
+      ]
+    }
+  }
+}
