@@ -214,7 +214,7 @@ PP.LANGS=[
  /* Source rock (dark organic-rich shale) = German */
  {l:'de',code:'DE',name:'Deutsch',rock:'Muttergestein',on:true},
  /* Underburden (tight limestone below the reservoir) = Spanish */
- {l:'es',code:'ES',name:'Español',rock:'Roca infrayacente',on:false}
+ {l:'es',code:'ES',name:'Español',rock:'Roca infrayacente',on:true}
 ];
 PP.rockIcon=function(l){
  var box='<rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/>',g={

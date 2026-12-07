@@ -1,0 +1,2485 @@
+{
+ "as_of": "2026-12-06",
+ "terms": [
+  {
+   "term": "Abandonment",
+   "es": "Abandono del pozo",
+   "abbr": "P&A",
+   "def": "Cierre permanente de un pozo al final de su vida útil mediante tapones de cemento, para que los fluidos no puedan fluir a superficie ni entre formaciones. También se llama taponamiento y abandono.",
+   "specialty": "drilling",
+   "see": [
+    "Cement plug"
+   ]
+  },
+  {
+   "term": "Accumulator",
+   "es": "Acumulador",
+   "abbr": "",
+   "def": "Recipiente con fluido hidráulico presurizado en un equipo de perforación que suministra la energía para cerrar rápidamente los preventores de reventones, incluso si falla la energía del equipo.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout preventer"
+   ]
+  },
+  {
+   "term": "Acidizing",
+   "es": "Acidificación",
+   "abbr": "",
+   "def": "Bombeo de ácido a un pozo para disolver la roca o el daño cercano al pozo y así mejorar el flujo. El ácido clorhídrico es común en carbonatos, y las mezclas con ácido fluorhídrico se usan en areniscas.",
+   "specialty": "completions",
+   "see": [
+    "Matrix stimulation",
+    "Skin"
+   ]
+  },
+  {
+   "term": "Annulus",
+   "es": "Espacio anular",
+   "abbr": "",
+   "def": "Espacio en forma de anillo entre dos tuberías concéntricas, o entre una tubería y la pared del hoyo, como entre la tubería de producción (tubing) y la de revestimiento (casing).",
+   "specialty": "general",
+   "see": [
+    "Casing",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "API gravity",
+   "es": "Gravedad API",
+   "abbr": "",
+   "def": "Escala del Instituto Americano del Petróleo que expresa qué tan pesado o liviano es un crudo en comparación con el agua. El agua tiene 10 grados API, y cuanto mayor es el número, más liviano es el crudo.",
+   "specialty": "general",
+   "see": [
+    "Specific gravity"
+   ]
+  },
+  {
+   "term": "Aquifer",
+   "es": "Acuífero",
+   "abbr": "",
+   "def": "Cuerpo de roca que contiene agua. Un acuífero conectado a un yacimiento de petróleo o gas puede empujar agua hacia él a medida que cae la presión del yacimiento, y así sostiene la producción.",
+   "specialty": "reservoir",
+   "see": [
+    "Water drive"
+   ]
+  },
+  {
+   "term": "Artificial lift",
+   "es": "Levantamiento artificial",
+   "abbr": "",
+   "def": "Cualquier método usado para llevar los fluidos a superficie cuando la presión del yacimiento por sí sola es demasiado baja, como bombas, gas lift o plunger lift.",
+   "specialty": "production",
+   "see": [
+    "Electric submersible pump",
+    "Gas lift",
+    "Rod pump"
+   ]
+  },
+  {
+   "term": "Associated gas",
+   "es": "Gas asociado",
+   "abbr": "",
+   "def": "Gas natural que se produce junto con el crudo del mismo yacimiento, ya sea disuelto en el petróleo o como capa de gas.",
+   "specialty": "production",
+   "see": [
+    "Gas-oil ratio",
+    "Flaring"
+   ]
+  },
+  {
+   "term": "Azimuth",
+   "es": "Azimut",
+   "abbr": "",
+   "def": "Dirección de un pozo según la brújula, medida en sentido horario desde el norte en el plano horizontal. Se usa junto con la inclinación para describir la trayectoria del pozo.",
+   "specialty": "drilling",
+   "see": [
+    "Inclination",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Barrel",
+   "es": "Barril",
+   "abbr": "bbl",
+   "def": "Unidad estándar de volumen en los campos petroleros, equivalente a 42 galones estadounidenses o unos 159 litros.",
+   "specialty": "general",
+   "see": [
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Barrier",
+   "es": "Barrera",
+   "abbr": "",
+   "def": "Cualquier elemento físico, como una columna de fluido, cemento o una válvula, que impide que los fluidos del pozo fluyan sin control. La buena práctica exige al menos dos barreras independientes.",
+   "specialty": "hse",
+   "see": [
+    "Blowout preventer",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Basin",
+   "es": "Cuenca",
+   "abbr": "",
+   "def": "Zona amplia y baja de la corteza terrestre donde se han acumulado gruesas capas de sedimentos durante millones de años, y que suele contener rocas generadoras y petróleo.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock"
+   ]
+  },
+  {
+   "term": "Bit",
+   "es": "Barrena",
+   "abbr": "",
+   "def": "Herramienta de corte en el fondo de la sarta de perforación que rompe la roca. Los tipos más comunes son las barrenas tricónicas y las de diamante policristalino compacto (PDC).",
+   "specialty": "drilling",
+   "see": [
+    "Drill string"
+   ]
+  },
+  {
+   "term": "Black oil",
+   "es": "Petróleo negro (black oil)",
+   "abbr": "",
+   "def": "Tipo común de petróleo líquido con una cantidad moderada de gas disuelto. Sus propiedades cambian principalmente con la presión y el gas disuelto, y se modela con correlaciones PVT sencillas.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Volatile oil"
+   ]
+  },
+  {
+   "term": "Blowout",
+   "es": "Reventón (blowout)",
+   "abbr": "",
+   "def": "Flujo incontrolado de fluidos de formación desde un pozo hacia la superficie o hacia otra formación después de perder el control de la presión.",
+   "specialty": "hse",
+   "see": [
+    "Kick",
+    "Blowout preventer",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Blowout preventer",
+   "es": "Preventor de reventones",
+   "abbr": "BOP",
+   "def": "Conjunto de grandes válvulas y arietes sobre el cabezal del pozo que puede cerrarse alrededor de la tubería de perforación o sellar el pozo para detener la entrada de fluido de formación.",
+   "specialty": "drilling",
+   "see": [
+    "Kick",
+    "Well control",
+    "Accumulator"
+   ]
+  },
+  {
+   "term": "Bottomhole pressure",
+   "es": "Presión de fondo",
+   "abbr": "BHP",
+   "def": "Presión medida en el fondo de un pozo, a la profundidad de la formación productora. Es una medida clave de la energía del yacimiento y del desempeño del pozo.",
+   "specialty": "reservoir",
+   "see": [
+    "Flowing bottomhole pressure",
+    "Static pressure"
+   ]
+  },
+  {
+   "term": "Bottoms-up",
+   "es": "Circulación de fondo a superficie (bottoms-up)",
+   "abbr": "",
+   "def": "Tiempo que tarda el fluido de perforación en circular desde la barrena, en el fondo del hoyo, hasta la superficie. Al final de ese tiempo llegan a superficie los recortes de la barrena.",
+   "specialty": "drilling",
+   "see": [
+    "Circulation",
+    "Cuttings"
+   ]
+  },
+  {
+   "term": "Bubble point",
+   "es": "Punto de burbuja",
+   "abbr": "",
+   "def": "Presión, a una temperatura dada, a la que sale de solución la primera burbuja de gas de un petróleo líquido. Por debajo de ella se forma gas en el yacimiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Solution gas",
+    "PVT",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Build rate",
+   "es": "Tasa de construcción de ángulo (build rate)",
+   "abbr": "",
+   "def": "Rapidez con que un pozo direccional aumenta su inclinación, normalmente expresada en grados por 30 metros o por 100 pies.",
+   "specialty": "drilling",
+   "see": [
+    "Dogleg severity",
+    "Inclination"
+   ]
+  },
+  {
+   "term": "Cap rock",
+   "es": "Roca sello",
+   "abbr": "",
+   "def": "Capa compacta de baja permeabilidad, como lutita o sal, ubicada sobre un yacimiento, que impide que el petróleo siga ascendiendo.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap",
+    "Seal"
+   ]
+  },
+  {
+   "term": "Capillary pressure",
+   "es": "Presión capilar",
+   "abbr": "",
+   "def": "Diferencia de presión a través de la frontera curva entre dos fluidos, como petróleo y agua, en los diminutos poros de la roca. Controla cómo se distribuyen los fluidos en un yacimiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Wettability",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Carbonate",
+   "es": "Carbonato",
+   "abbr": "",
+   "def": "Roca sedimentaria formada principalmente por carbonato de calcio, como la caliza o la dolomía. Los yacimientos carbonatados suelen tener sistemas de poros complejos, con fracturas y cavidades (vugs).",
+   "specialty": "geoscience",
+   "see": [
+    "Sandstone",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Casing",
+   "es": "Tubería de revestimiento (casing)",
+   "abbr": "",
+   "def": "Tubería de acero que se baja al hoyo perforado y se cementa en su lugar para mantener el hoyo abierto, aislar formaciones y dar un camino al pozo.",
+   "specialty": "drilling",
+   "see": [
+    "Cementing",
+    "Liner",
+    "Annulus"
+   ]
+  },
+  {
+   "term": "Casing shoe",
+   "es": "Zapata del revestimiento (casing shoe)",
+   "abbr": "",
+   "def": "Extremo inferior reforzado de una sarta de revestimiento, que guía la tubería hacia abajo y desde donde se perfora la siguiente sección del hoyo.",
+   "specialty": "drilling",
+   "see": [
+    "Casing",
+    "Leak-off test"
+   ]
+  },
+  {
+   "term": "Cement plug",
+   "es": "Tapón de cemento",
+   "abbr": "",
+   "def": "Columna de cemento fraguado colocada dentro de un pozo para bloquear el flujo o para servir de base a un desvío (sidetrack) o a un abandono.",
+   "specialty": "drilling",
+   "see": [
+    "Abandonment",
+    "Cementing"
+   ]
+  },
+  {
+   "term": "Cementing",
+   "es": "Cementación",
+   "abbr": "",
+   "def": "Bombeo de lechada de cemento al espacio anular detrás del revestimiento para que se endurezca, fije la tubería en su lugar y selle las formaciones.",
+   "specialty": "drilling",
+   "see": [
+    "Casing",
+    "Annulus",
+    "Cement plug"
+   ]
+  },
+  {
+   "term": "Choke",
+   "es": "Estrangulador (choke)",
+   "abbr": "",
+   "def": "Restricción en una línea de flujo que controla el caudal y la presión de un pozo. Los estranguladores fijos tienen una abertura determinada y los ajustables pueden cambiarse.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Xmas tree"
+   ]
+  },
+  {
+   "term": "Circulation",
+   "es": "Circulación",
+   "abbr": "",
+   "def": "Bombeo del fluido de perforación por la sarta, a través de la barrena y de regreso por el espacio anular para llevar los recortes a superficie y controlar la presión.",
+   "specialty": "drilling",
+   "see": [
+    "Mud",
+    "Bottoms-up"
+   ]
+  },
+  {
+   "term": "Coiled tubing",
+   "es": "Tubería flexible (coiled tubing)",
+   "abbr": "CT",
+   "def": "Tubo de acero largo y continuo almacenado en un carrete y empujado hacia el pozo para trabajos como limpiezas, acidificación o registros, sin sacar la tubería de producción.",
+   "specialty": "completions",
+   "see": [
+    "Workover",
+    "Intervention"
+   ]
+  },
+  {
+   "term": "Completion",
+   "es": "Terminación de pozos (completación)",
+   "abbr": "",
+   "def": "Conjunto de equipos y operaciones que preparan un pozo perforado para producir o inyectar, incluidos el revestimiento, la tubería de producción, los disparos y las válvulas.",
+   "specialty": "completions",
+   "see": [
+    "Tubing",
+    "Perforation",
+    "Wellhead"
+   ]
+  },
+  {
+   "term": "Compressibility",
+   "es": "Compresibilidad",
+   "abbr": "",
+   "def": "Cambio fraccional de volumen de una roca o un fluido por cada unidad de cambio de presión. Determina cuánto fluido se libera cuando baja la presión del yacimiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Material balance"
+   ]
+  },
+  {
+   "term": "Condensate",
+   "es": "Condensado",
+   "abbr": "",
+   "def": "Hidrocarburo líquido ligero que se separa del gas al enfriarse o perder presión en su camino a superficie. Está formado por componentes como el pentano y más pesados.",
+   "specialty": "reservoir",
+   "see": [
+    "Retrograde condensation",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Connate water",
+   "es": "Agua connata",
+   "abbr": "",
+   "def": "Agua que quedó atrapada en los poros de una roca cuando esta se depositó y que ha permanecido allí desde entonces.",
+   "specialty": "reservoir",
+   "see": [
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Conventional reservoir",
+   "es": "Yacimiento convencional",
+   "abbr": "",
+   "def": "Yacimiento cuya roca es lo bastante permeable para que el petróleo o el gas fluyan a los pozos a tasas económicas sin una estimulación especial como el fracturamiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Unconventional reservoir",
+    "Permeability"
+   ]
+  },
+  {
+   "term": "Core",
+   "es": "Núcleo (core)",
+   "abbr": "",
+   "def": "Muestra cilíndrica de roca cortada y llevada a superficie desde un pozo. Se prueba en laboratorio para medir porosidad, permeabilidad y otras propiedades.",
+   "specialty": "geoscience",
+   "see": [
+    "Porosity",
+    "Permeability",
+    "Wireline logging"
+   ]
+  },
+  {
+   "term": "Cricondentherm",
+   "es": "Cricondentérmica",
+   "abbr": "",
+   "def": "Temperatura más alta a la que pueden coexistir líquido y vapor en una mezcla de hidrocarburos. Por encima de ella solo hay gas a cualquier presión.",
+   "specialty": "reservoir",
+   "see": [
+    "Dew point",
+    "Phase envelope"
+   ]
+  },
+  {
+   "term": "Crude oil",
+   "es": "Petróleo crudo",
+   "abbr": "",
+   "def": "Mezcla líquida natural de hidrocarburos que sale del subsuelo y se refina para obtener combustibles y otros productos.",
+   "specialty": "general",
+   "see": [
+    "Hydrocarbon",
+    "API gravity"
+   ]
+  },
+  {
+   "term": "Cuttings",
+   "es": "Recortes de perforación (cuttings)",
+   "abbr": "",
+   "def": "Pequeños fragmentos de roca rotos por la barrena y llevados a superficie en el fluido de perforación. Dan a los geólogos evidencia directa de las formaciones que se perforan.",
+   "specialty": "drilling",
+   "see": [
+    "Bit",
+    "Circulation"
+   ]
+  },
+  {
+   "term": "Darcy",
+   "es": "Darcy",
+   "abbr": "",
+   "def": "Unidad de permeabilidad. Un darcy permite que un fluido de un centipoise fluya a un centímetro cúbico por segundo a través de un centímetro cuadrado bajo un gradiente de presión de una atmósfera por centímetro. La mayoría de los yacimientos se miden en milidarcys.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Darcy's law"
+   ]
+  },
+  {
+   "term": "Darcy's law",
+   "es": "Ley de Darcy",
+   "abbr": "",
+   "def": "Ecuación básica del flujo a través de roca porosa. El caudal es proporcional a la permeabilidad, al área de flujo y a la diferencia de presión, e inversamente proporcional a la viscosidad del fluido y a la longitud de flujo.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Viscosity"
+   ]
+  },
+  {
+   "term": "Decline curve analysis",
+   "es": "Análisis de curvas de declinación",
+   "abbr": "DCA",
+   "def": "Método que ajusta una tendencia a la caída de la tasa de producción de un pozo en el tiempo y la extiende para pronosticar tasas y reservas futuras.",
+   "specialty": "production",
+   "see": [
+    "Estimated ultimate recovery",
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Deepwater",
+   "es": "Aguas profundas",
+   "abbr": "",
+   "def": "Campos costa afuera que suelen definirse por profundidades de agua superiores a unos 300 a 500 metros. Requieren sistemas flotantes de producción y equipos submarinos.",
+   "specialty": "general",
+   "see": [
+    "Subsea"
+   ]
+  },
+  {
+   "term": "Dehydration",
+   "es": "Deshidratación",
+   "abbr": "",
+   "def": "Eliminación del agua del gas natural, normalmente con glicol o desecantes sólidos, para que no se formen hidratos ni corrosión en los ductos.",
+   "specialty": "midstream",
+   "see": [
+    "Hydrate",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Depletion",
+   "es": "Agotamiento (depletion)",
+   "abbr": "",
+   "def": "Caída de la presión y del contenido de fluidos del yacimiento a medida que se producen petróleo y gas.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Dew point",
+   "es": "Punto de rocío",
+   "abbr": "",
+   "def": "Presión, a una temperatura dada, a la que se forma la primera gota de líquido a partir de un gas. Es el equivalente del punto de burbuja para mezclas de gas.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Directional drilling",
+   "es": "Perforación direccional",
+   "abbr": "",
+   "def": "Perforación de un pozo siguiendo una trayectoria planeada que no es vertical, para alcanzar objetivos laterales o atravesar un yacimiento en horizontal.",
+   "specialty": "drilling",
+   "see": [
+    "Horizontal well",
+    "Azimuth",
+    "Inclination"
+   ]
+  },
+  {
+   "term": "Dogleg severity",
+   "es": "Severidad de la pata de perro (dogleg severity)",
+   "abbr": "DLS",
+   "def": "Tasa de cambio de la dirección de un pozo, que combina los cambios de inclinación y azimut, normalmente en grados por 30 metros o por 100 pies. Los valores altos someten la tubería a esfuerzos.",
+   "specialty": "drilling",
+   "see": [
+    "Build rate",
+    "Azimuth"
+   ]
+  },
+  {
+   "term": "Downhole",
+   "es": "Fondo del pozo (downhole)",
+   "abbr": "",
+   "def": "Todo lo que está dentro del pozo, por debajo de la superficie, como una herramienta, un medidor o una válvula.",
+   "specialty": "general",
+   "see": [
+    "Wellbore"
+   ]
+  },
+  {
+   "term": "Downhole gauge",
+   "es": "Medidor de fondo (downhole gauge)",
+   "abbr": "",
+   "def": "Sensor instalado en un pozo que registra presión y temperatura en profundidad, a menudo de forma permanente, para vigilar el yacimiento y el comportamiento del pozo.",
+   "specialty": "production",
+   "see": [
+    "Bottomhole pressure"
+   ]
+  },
+  {
+   "term": "Downstream",
+   "es": "Downstream",
+   "abbr": "",
+   "def": "Parte del negocio de petróleo y gas que refina el crudo y vende productos como combustibles y petroquímicos (refinación y comercialización).",
+   "specialty": "general",
+   "see": [
+    "Upstream",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Drawdown",
+   "es": "Diferencial de presión (drawdown)",
+   "abbr": "",
+   "def": "Diferencia entre la presión promedio del yacimiento y la presión de fondo fluyente. Es el empuje de presión que mueve el fluido hacia el pozo.",
+   "specialty": "production",
+   "see": [
+    "Flowing bottomhole pressure",
+    "Productivity index"
+   ]
+  },
+  {
+   "term": "Drill pipe",
+   "es": "Tubería de perforación",
+   "abbr": "",
+   "def": "Tubería de acero pesada que conecta el equipo con el ensamblaje de fondo, transmite la rotación y lleva el fluido de perforación hasta la barrena.",
+   "specialty": "drilling",
+   "see": [
+    "Drill string",
+    "Bit"
+   ]
+  },
+  {
+   "term": "Drill stem test",
+   "es": "Prueba de formación con la sarta (DST)",
+   "abbr": "DST",
+   "def": "Prueba temporal en la que se abre una formación para que fluya a través de la tubería de perforación y así medir presiones, tipo de fluido y capacidad de flujo antes de completar el pozo.",
+   "specialty": "reservoir",
+   "see": [
+    "Well test",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Drill string",
+   "es": "Sarta de perforación",
+   "abbr": "",
+   "def": "Conjunto completo de tubería de perforación, portamechas y herramientas bajado al hoyo, desde el equipo hasta la barrena.",
+   "specialty": "drilling",
+   "see": [
+    "Drill pipe",
+    "Bit"
+   ]
+  },
+  {
+   "term": "Drilling fluid",
+   "es": "Fluido de perforación (lodo)",
+   "abbr": "",
+   "def": "Líquido, gas o mezcla que se hace circular en un pozo durante la perforación. Limpia el hoyo, controla la presión y enfría la barrena. Comúnmente se le llama lodo.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Circulation"
+   ]
+  },
+  {
+   "term": "Drillship",
+   "es": "Buque perforador (drillship)",
+   "abbr": "",
+   "def": "Embarcación con forma de barco y un equipo de perforación en el centro, capaz de perforar en aguas muy profundas y de moverse entre ubicaciones por sus propios medios.",
+   "specialty": "drilling",
+   "see": [
+    "Semi-submersible",
+    "Jackup rig",
+    "Riser"
+   ]
+  },
+  {
+   "term": "Drive mechanism",
+   "es": "Mecanismo de empuje",
+   "abbr": "",
+   "def": "Fuente natural de energía que empuja el petróleo hacia el pozo, como el gas en solución, la capa de gas, el empuje de agua o la compactación de la roca.",
+   "specialty": "reservoir",
+   "see": [
+    "Water drive",
+    "Solution gas drive",
+    "Gas cap"
+   ]
+  },
+  {
+   "term": "Dry gas",
+   "es": "Gas seco",
+   "abbr": "",
+   "def": "Gas natural compuesto en su mayoría por metano que produce poco o ningún líquido en condiciones de superficie.",
+   "specialty": "reservoir",
+   "see": [
+    "Wet gas",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Electric submersible pump",
+   "es": "Bomba electrosumergible",
+   "abbr": "ESP",
+   "def": "Bomba centrífuga de varias etapas accionada por un motor eléctrico, instalada en el fondo de un pozo en la tubería de producción para levantar grandes volúmenes de líquido.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Enhanced oil recovery",
+   "es": "Recuperación mejorada de petróleo",
+   "abbr": "EOR",
+   "def": "Métodos que recuperan más petróleo del que permite el mantenimiento de presión, al cambiar las propiedades del petróleo o de la roca, por ejemplo con inyección de gas, químicos o calor.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Recovery factor",
+    "Secondary recovery"
+   ]
+  },
+  {
+   "term": "Estimated ultimate recovery",
+   "es": "Recobro final estimado",
+   "abbr": "EUR",
+   "def": "Cantidad total de petróleo o gas que se espera producir de un pozo durante toda su vida.",
+   "specialty": "production",
+   "see": [
+    "Decline curve analysis",
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Facies",
+   "es": "Facies",
+   "abbr": "",
+   "def": "Cuerpo de roca con rasgos distintivos, como el tamaño de grano o los fósiles, que reflejan el ambiente en el que se depositó.",
+   "specialty": "geoscience",
+   "see": [
+    "Sandstone"
+   ]
+  },
+  {
+   "term": "Fault",
+   "es": "Falla",
+   "abbr": "",
+   "def": "Fractura en la roca a lo largo de la cual los dos lados se han desplazado. Las fallas pueden formar trampas o sellar o filtrar según la roca de cada lado.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap",
+    "Seal"
+   ]
+  },
+  {
+   "term": "Fishing",
+   "es": "Pesca (fishing)",
+   "abbr": "",
+   "def": "Operaciones para recuperar objetos perdidos o atascados en un pozo, como tubería o herramientas rotas.",
+   "specialty": "drilling",
+   "see": [
+    "Stuck pipe"
+   ]
+  },
+  {
+   "term": "Flaring",
+   "es": "Quema en tea (flaring)",
+   "abbr": "",
+   "def": "Quema del gas no deseado en un pozo o planta. La quema rutinaria desperdicia energía y emite dióxido de carbono, y muchos países ahora la restringen.",
+   "specialty": "hse",
+   "see": [
+    "Associated gas",
+    "Methane emissions"
+   ]
+  },
+  {
+   "term": "Flow assurance",
+   "es": "Aseguramiento de flujo",
+   "abbr": "",
+   "def": "Garantizar que los fluidos puedan fluir del yacimiento a la instalación de procesamiento sin bloqueos por hidratos, parafinas, incrustaciones o asfaltenos.",
+   "specialty": "production",
+   "see": [
+    "Hydrate",
+    "Wax",
+    "Scale"
+   ]
+  },
+  {
+   "term": "Flowing bottomhole pressure",
+   "es": "Presión de fondo fluyente",
+   "abbr": "FBHP",
+   "def": "Presión en el fondo de un pozo mientras produce. Los valores más bajos significan mayor diferencial de presión.",
+   "specialty": "production",
+   "see": [
+    "Bottomhole pressure",
+    "Drawdown"
+   ]
+  },
+  {
+   "term": "Flowline",
+   "es": "Línea de flujo",
+   "abbr": "",
+   "def": "Tubería que lleva los fluidos producidos desde el cabezal del pozo hasta el primer equipo de procesamiento, como un separador o un múltiple.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Separator"
+   ]
+  },
+  {
+   "term": "Fluid contact",
+   "es": "Contacto de fluidos",
+   "abbr": "",
+   "def": "Superficie entre dos fluidos en un yacimiento, como el contacto gas-petróleo o el contacto petróleo-agua.",
+   "specialty": "reservoir",
+   "see": [
+    "Oil-water contact",
+    "Gas cap"
+   ]
+  },
+  {
+   "term": "Formation",
+   "es": "Formación",
+   "abbr": "",
+   "def": "Capa de roca con características consistentes que se puede mapear. En el trabajo de pozos, la palabra suele significar simplemente la roca alrededor del pozo.",
+   "specialty": "geoscience",
+   "see": [
+    "Facies"
+   ]
+  },
+  {
+   "term": "Formation damage",
+   "es": "Daño de formación",
+   "abbr": "",
+   "def": "Reducción de la permeabilidad cerca del pozo causada por los fluidos de perforación, cementación o terminación, o por la producción, que restringe el flujo hacia el pozo.",
+   "specialty": "completions",
+   "see": [
+    "Skin",
+    "Acidizing"
+   ]
+  },
+  {
+   "term": "Formation evaluation",
+   "es": "Evaluación de formaciones",
+   "abbr": "",
+   "def": "Uso de registros, núcleos y pruebas para saber qué rocas, fluidos y presiones ha atravesado un pozo y si pueden producirse.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Core",
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Formation volume factor",
+   "es": "Factor volumétrico de formación",
+   "abbr": "FVF",
+   "def": "Relación entre el volumen que ocupa un fluido en condiciones de yacimiento y su volumen en condiciones estándar de superficie. Para el petróleo es Bo, para el gas Bg y para el agua Bw.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Frac sand",
+   "es": "Arena de fracturamiento (frac sand)",
+   "abbr": "",
+   "def": "Arena o granos cerámicos bombeados con el fluido de fracturamiento para mantener abiertas las fracturas cuando termina el bombeo. También se llama propante.",
+   "specialty": "completions",
+   "see": [
+    "Hydraulic fracturing",
+    "Proppant"
+   ]
+  },
+  {
+   "term": "Fracture gradient",
+   "es": "Gradiente de fractura",
+   "abbr": "",
+   "def": "Presión por unidad de profundidad a la que se rompe una formación. El peso del lodo de perforación debe mantenerse por debajo de él para evitar pérdidas de circulación.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Leak-off test",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Gas cap",
+   "es": "Capa de gas",
+   "abbr": "",
+   "def": "Zona de gas libre ubicada sobre el petróleo en un yacimiento. Su expansión empuja el petróleo hacia los pozos a medida que baja la presión.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism",
+    "Fluid contact"
+   ]
+  },
+  {
+   "term": "Gas hydrate inhibitor",
+   "es": "Inhibidor de hidratos de gas",
+   "abbr": "",
+   "def": "Químico, como metanol o glicol, inyectado en una corriente de gas para bajar la temperatura a la que se forman los hidratos.",
+   "specialty": "production",
+   "see": [
+    "Hydrate",
+    "Glycol"
+   ]
+  },
+  {
+   "term": "Gas lift",
+   "es": "Gas lift (levantamiento por gas)",
+   "abbr": "",
+   "def": "Método de levantamiento artificial que inyecta gas en la tubería de producción para aligerar la columna de fluido y que el pozo pueda fluir.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Gas processing",
+   "es": "Procesamiento de gas",
+   "abbr": "",
+   "def": "Tratamiento del gas natural crudo para eliminar agua, gases ácidos e hidrocarburos más pesados, de modo que cumpla las especificaciones de ducto y de venta.",
+   "specialty": "midstream",
+   "see": [
+    "Dehydration",
+    "Natural gas liquids",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Gas-oil contact",
+   "es": "Contacto gas-petróleo",
+   "abbr": "GOC",
+   "def": "Profundidad en un yacimiento que separa la capa de gas superior de la zona de petróleo inferior.",
+   "specialty": "reservoir",
+   "see": [
+    "Gas cap",
+    "Fluid contact"
+   ]
+  },
+  {
+   "term": "Gas-oil ratio",
+   "es": "Relación gas-petróleo",
+   "abbr": "GOR",
+   "def": "Volumen de gas producido por cada volumen de petróleo producido, ambos en condiciones de superficie. Suele expresarse en pies cúbicos estándar por barril en tanque de almacenamiento.",
+   "specialty": "production",
+   "see": [
+    "Solution gas",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Gathering system",
+   "es": "Sistema de recolección",
+   "abbr": "",
+   "def": "Red de ductos pequeños y equipos que recoge la producción de muchos pozos y la lleva a una planta de procesamiento o a un ducto principal.",
+   "specialty": "midstream",
+   "see": [
+    "Flowline",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Geomechanics",
+   "es": "Geomecánica",
+   "abbr": "",
+   "def": "Estudio de cómo las rocas se esfuerzan, se deforman y fallan. Ayuda a predecir la estabilidad del pozo, el comportamiento de las fracturas y la compactación.",
+   "specialty": "geoscience",
+   "see": [
+    "Fracture gradient",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Geophysics",
+   "es": "Geofísica",
+   "abbr": "",
+   "def": "Uso de mediciones físicas, principalmente ondas sísmicas, gravedad y magnetismo, para estudiar la estructura y las propiedades del subsuelo.",
+   "specialty": "geoscience",
+   "see": [
+    "Seismic survey"
+   ]
+  },
+  {
+   "term": "Glycol",
+   "es": "Glicol",
+   "abbr": "",
+   "def": "Líquido, normalmente trietilenglicol (TEG), que se usa para absorber agua del gas natural o para prevenir hidratos al inyectarlo en ductos.",
+   "specialty": "midstream",
+   "see": [
+    "Dehydration",
+    "Hydrate"
+   ]
+  },
+  {
+   "term": "Gravel pack",
+   "es": "Empaque de grava (gravel pack)",
+   "abbr": "",
+   "def": "Método de control de arena que coloca grava graduada alrededor de una rejilla en el pozo para filtrar la arena de la formación y dejar pasar el fluido.",
+   "specialty": "completions",
+   "see": [
+    "Sand control",
+    "Screen"
+   ]
+  },
+  {
+   "term": "Heavy oil",
+   "es": "Petróleo pesado",
+   "abbr": "",
+   "def": "Crudo de alta densidad, generalmente por debajo de unos 20 grados API, y de alta viscosidad. A menudo necesita calor o dilución para fluir.",
+   "specialty": "reservoir",
+   "see": [
+    "API gravity",
+    "Viscosity"
+   ]
+  },
+  {
+   "term": "Horizontal well",
+   "es": "Pozo horizontal",
+   "abbr": "",
+   "def": "Pozo perforado hasta una inclinación de aproximadamente 90 grados para que recorra una capa del yacimiento a lo largo de una gran distancia y exponga más roca al pozo.",
+   "specialty": "drilling",
+   "see": [
+    "Directional drilling",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Hydrate",
+   "es": "Hidrato",
+   "abbr": "",
+   "def": "Sólido parecido al hielo que se forma cuando el agua y moléculas ligeras de gas se combinan a alta presión y baja temperatura. Puede bloquear ductos y válvulas.",
+   "specialty": "production",
+   "see": [
+    "Flow assurance",
+    "Glycol"
+   ]
+  },
+  {
+   "term": "Hydraulic fracturing",
+   "es": "Fracturamiento hidráulico",
+   "abbr": "",
+   "def": "Bombeo de fluido a una presión lo bastante alta para romper la roca y luego mantener abiertas las fisuras con arena, de modo que el petróleo y el gas fluyan más fácilmente al pozo.",
+   "specialty": "completions",
+   "see": [
+    "Proppant",
+    "Unconventional reservoir",
+    "Fracture gradient"
+   ]
+  },
+  {
+   "term": "Hydrocarbon",
+   "es": "Hidrocarburo",
+   "abbr": "",
+   "def": "Compuesto formado solo por hidrógeno y carbono. El petróleo crudo y el gas natural son mezclas de hidrocarburos.",
+   "specialty": "general",
+   "see": [
+    "Crude oil"
+   ]
+  },
+  {
+   "term": "Hydrogen sulphide",
+   "es": "Sulfuro de hidrógeno",
+   "abbr": "H2S",
+   "def": "Gas tóxico, inflamable y corrosivo que huele a huevos podridos en bajas concentraciones, pero que puede adormecer el olfato en concentraciones mayores. El petróleo y el gas que lo contienen se llaman amargos (sour).",
+   "specialty": "hse",
+   "see": [
+    "Sour gas",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Hydrostatic pressure",
+   "es": "Presión hidrostática",
+   "abbr": "",
+   "def": "Presión producida por el peso de una columna de fluido en reposo. Es igual a la densidad del fluido por la gravedad por la altura vertical.",
+   "specialty": "drilling",
+   "see": [
+    "Mud weight",
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Inclination",
+   "es": "Inclinación",
+   "abbr": "",
+   "def": "Ángulo de un pozo respecto a la vertical. Un hoyo vertical tiene cero grados y uno horizontal, 90 grados.",
+   "specialty": "drilling",
+   "see": [
+    "Azimuth",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Infill drilling",
+   "es": "Perforación de relleno (infill)",
+   "abbr": "",
+   "def": "Perforación de pozos adicionales entre los pozos existentes de un campo para alcanzar petróleo no producido, acelerar la producción o mejorar el recobro.",
+   "specialty": "reservoir",
+   "see": [
+    "Recovery factor"
+   ]
+  },
+  {
+   "term": "Inflow performance relationship",
+   "es": "Relación de comportamiento de afluencia",
+   "abbr": "IPR",
+   "def": "Curva que muestra cómo varía la tasa de flujo de un pozo con la presión de fondo fluyente. Describe lo que el yacimiento puede entregar al pozo.",
+   "specialty": "production",
+   "see": [
+    "Nodal analysis",
+    "Productivity index",
+    "Vogel equation"
+   ]
+  },
+  {
+   "term": "Injection well",
+   "es": "Pozo inyector",
+   "abbr": "",
+   "def": "Pozo usado para introducir fluidos, como agua, gas o dióxido de carbono, en un yacimiento para mantener la presión o empujar el petróleo hacia los productores.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Pressure maintenance"
+   ]
+  },
+  {
+   "term": "Intervention",
+   "es": "Intervención de pozos",
+   "abbr": "",
+   "def": "Cualquier operación realizada en un pozo en producción o terminado para repararlo, probarlo o aumentar la producción, sin perforar un pozo nuevo.",
+   "specialty": "completions",
+   "see": [
+    "Workover",
+    "Coiled tubing",
+    "Wireline"
+   ]
+  },
+  {
+   "term": "Jackup rig",
+   "es": "Plataforma autoelevable (jackup)",
+   "abbr": "",
+   "def": "Plataforma móvil de perforación costa afuera con patas que se bajan al lecho marino para elevar el casco sobre las olas. Se usa en aguas poco profundas, normalmente de menos de unos 120 metros.",
+   "specialty": "drilling",
+   "see": [
+    "Semi-submersible",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Joule-Thomson effect",
+   "es": "Efecto Joule-Thomson",
+   "abbr": "",
+   "def": "Cambio de temperatura de un gas real cuando se expande al pasar por una restricción como un estrangulador. La mayoría de los gases naturales se enfrían al expandirse.",
+   "specialty": "production",
+   "see": [
+    "Choke",
+    "Hydrate"
+   ]
+  },
+  {
+   "term": "Kelly bushing",
+   "es": "Buje del kelly (Kelly bushing)",
+   "abbr": "KB",
+   "def": "Pieza en el piso del equipo de perforación que sirve de punto de referencia estándar desde el cual se miden las profundidades del pozo, que suelen escribirse como profundidad por debajo del KB.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth",
+    "True vertical depth"
+   ]
+  },
+  {
+   "term": "Kerogen",
+   "es": "Querógeno",
+   "abbr": "",
+   "def": "Materia orgánica sólida en la roca sedimentaria. Con suficiente calor y tiempo, se transforma en petróleo y gas.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Maturity"
+   ]
+  },
+  {
+   "term": "Kick",
+   "es": "Arremetida (kick)",
+   "abbr": "",
+   "def": "Entrada no deseada de fluido de formación al pozo porque la presión de la formación es mayor que la presión del lodo. Debe controlarse antes de que se convierta en un reventón.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout",
+    "Well control",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Kill fluid",
+   "es": "Fluido de control (kill fluid)",
+   "abbr": "",
+   "def": "Fluido pesado bombeado a un pozo para detener su flujo al elevar la presión de la columna de fluido por encima de la presión de la formación.",
+   "specialty": "drilling",
+   "see": [
+    "Well control",
+    "Kick"
+   ]
+  },
+  {
+   "term": "Lateral",
+   "es": "Sección lateral",
+   "abbr": "",
+   "def": "Sección horizontal o casi horizontal de un pozo que atraviesa el yacimiento.",
+   "specialty": "drilling",
+   "see": [
+    "Horizontal well"
+   ]
+  },
+  {
+   "term": "Leak-off test",
+   "es": "Prueba de goteo (leak-off test)",
+   "abbr": "LOT",
+   "def": "Prueba en la que se aumenta la presión en un tramo corto de hoyo abierto debajo de una zapata de revestimiento hasta que la formación empieza a admitir fluido. Permite hallar el peso máximo seguro del lodo.",
+   "specialty": "drilling",
+   "see": [
+    "Fracture gradient",
+    "Casing shoe"
+   ]
+  },
+  {
+   "term": "Lift curve",
+   "es": "Curva de levantamiento (lift curve)",
+   "abbr": "",
+   "def": "Curva que muestra la presión necesaria en el fondo del pozo para subir una tasa de flujo dada por la tubería de producción hasta la superficie. También se llama curva de desempeño de flujo vertical.",
+   "specialty": "production",
+   "see": [
+    "Nodal analysis",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "Liner",
+   "es": "Liner (tubería de revestimiento corta)",
+   "abbr": "",
+   "def": "Sarta de revestimiento que cuelga desde el interior del revestimiento anterior en lugar de extenderse hasta la superficie.",
+   "specialty": "drilling",
+   "see": [
+    "Casing"
+   ]
+  },
+  {
+   "term": "Liquefied natural gas",
+   "es": "Gas natural licuado",
+   "abbr": "LNG",
+   "def": "Gas natural enfriado a unos menos 162 grados Celsius, temperatura a la que se vuelve líquido y ocupa unas 600 veces menos volumen, de modo que puede transportarse en buques tanque.",
+   "specialty": "midstream",
+   "see": [
+    "Midstream",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Lithology",
+   "es": "Litología",
+   "abbr": "",
+   "def": "Tipo de roca, como arenisca, caliza o lutita, descrito por sus minerales, el tamaño de grano y la textura.",
+   "specialty": "geoscience",
+   "see": [
+    "Facies"
+   ]
+  },
+  {
+   "term": "Logging while drilling",
+   "es": "Registros durante la perforación (LWD)",
+   "abbr": "LWD",
+   "def": "Mediciones de la formación, como resistividad y rayos gamma, hechas por herramientas en la sarta de perforación mientras se perfora el pozo y enviadas a superficie en tiempo real.",
+   "specialty": "drilling",
+   "see": [
+    "Measurement while drilling",
+    "Wireline logging"
+   ]
+  },
+  {
+   "term": "Lost circulation",
+   "es": "Pérdida de circulación",
+   "abbr": "",
+   "def": "Pérdida de fluido de perforación hacia la formación en lugar de regresar a superficie, normalmente a través de fracturas o zonas muy permeables.",
+   "specialty": "drilling",
+   "see": [
+    "Fracture gradient",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Manifold",
+   "es": "Múltiple (manifold)",
+   "abbr": "",
+   "def": "Conjunto de tuberías y válvulas que combina o distribuye el flujo de varios pozos o líneas.",
+   "specialty": "production",
+   "see": [
+    "Flowline",
+    "Gathering system"
+   ]
+  },
+  {
+   "term": "Material balance",
+   "es": "Balance de materiales",
+   "abbr": "",
+   "def": "Método de yacimientos que trata el yacimiento como un tanque y equilibra el fluido producido con los cambios de presión y la expansión de los fluidos para estimar los hidrocarburos originales en sitio.",
+   "specialty": "reservoir",
+   "see": [
+    "Compressibility",
+    "Original oil in place"
+   ]
+  },
+  {
+   "term": "Matrix stimulation",
+   "es": "Estimulación matricial",
+   "abbr": "",
+   "def": "Inyección de ácido u otros fluidos en los poros de la roca por debajo de la presión de fractura para eliminar el daño y restaurar la permeabilidad natural cerca del pozo.",
+   "specialty": "completions",
+   "see": [
+    "Acidizing",
+    "Formation damage"
+   ]
+  },
+  {
+   "term": "Maturity",
+   "es": "Madurez",
+   "abbr": "",
+   "def": "Grado en que la materia orgánica de una roca generadora ha sido calentada y transformada hacia petróleo y gas. La roca inmadura aún no ha generado mucho, y la sobremadura produce principalmente gas seco.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Kerogen"
+   ]
+  },
+  {
+   "term": "Measured depth",
+   "es": "Profundidad medida",
+   "abbr": "MD",
+   "def": "Distancia a lo largo de la trayectoria real del pozo desde un punto de referencia en superficie, como el buje del kelly. Siempre es igual o mayor que la profundidad vertical verdadera.",
+   "specialty": "drilling",
+   "see": [
+    "True vertical depth",
+    "Kelly bushing"
+   ]
+  },
+  {
+   "term": "Measurement while drilling",
+   "es": "Mediciones durante la perforación (MWD)",
+   "abbr": "MWD",
+   "def": "Herramientas en la sarta de perforación que miden la dirección del pozo, como inclinación y azimut, y a veces presión y vibración, mientras se perfora, y envían los datos a superficie.",
+   "specialty": "drilling",
+   "see": [
+    "Logging while drilling",
+    "Directional drilling"
+   ]
+  },
+  {
+   "term": "Methane emissions",
+   "es": "Emisiones de metano",
+   "abbr": "",
+   "def": "Metano liberado al aire por fugas, venteo y quema incompleta. El metano es un potente gas de efecto invernadero, por lo que su control es un foco importante de la industria.",
+   "specialty": "hse",
+   "see": [
+    "Flaring"
+   ]
+  },
+  {
+   "term": "Midstream",
+   "es": "Midstream",
+   "abbr": "",
+   "def": "Parte del negocio de petróleo y gas que transporta y procesa el petróleo entre los pozos y los consumidores, e incluye ductos, almacenamiento, transporte marítimo y plantas de gas (transporte y almacenamiento).",
+   "specialty": "midstream",
+   "see": [
+    "Upstream",
+    "Downstream"
+   ]
+  },
+  {
+   "term": "Millidarcy",
+   "es": "Milidarcy",
+   "abbr": "mD",
+   "def": "Una milésima de darcy. Es la unidad común de permeabilidad de yacimientos. Los yacimientos convencionales van de aproximadamente 1 a 1000 mD, y las lutitas se miden en nanodarcys.",
+   "specialty": "reservoir",
+   "see": [
+    "Darcy",
+    "Permeability"
+   ]
+  },
+  {
+   "term": "Mud",
+   "es": "Lodo",
+   "abbr": "",
+   "def": "Nombre común del fluido de perforación.",
+   "specialty": "drilling",
+   "see": [
+    "Drilling fluid"
+   ]
+  },
+  {
+   "term": "Mud logging",
+   "es": "Registro de lodos (mud logging)",
+   "abbr": "",
+   "def": "Monitoreo y registro continuos de recortes, fluido de perforación y lecturas de gas durante la perforación para identificar formaciones y manifestaciones de hidrocarburos.",
+   "specialty": "geoscience",
+   "see": [
+    "Cuttings",
+    "Formation evaluation"
+   ]
+  },
+  {
+   "term": "Mud weight",
+   "es": "Peso del lodo",
+   "abbr": "MW",
+   "def": "Densidad del fluido de perforación, normalmente en libras por galón o kilogramos por metro cúbico. Se ajusta para que la presión del fluido contenga la presión de la formación sin fracturar la roca.",
+   "specialty": "drilling",
+   "see": [
+    "Hydrostatic pressure",
+    "Pore pressure",
+    "Fracture gradient"
+   ]
+  },
+  {
+   "term": "Natural gas liquids",
+   "es": "Líquidos del gas natural",
+   "abbr": "NGL",
+   "def": "Etano, propano, butanos y pentanos y más pesados que se separan del gas natural en el procesamiento y se venden como productos independientes.",
+   "specialty": "midstream",
+   "see": [
+    "Gas processing",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Net pay",
+   "es": "Espesor neto petrolífero (net pay)",
+   "abbr": "",
+   "def": "Espesor de roca de yacimiento que puede producir hidrocarburos a tasas económicas, después de excluir la roca que no cumple los límites de corte de porosidad, saturación de agua o permeabilidad.",
+   "specialty": "geoscience",
+   "see": [
+    "Net-to-gross",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Net-to-gross",
+   "es": "Relación neto a bruto (net-to-gross)",
+   "abbr": "NTG",
+   "def": "Fracción de un intervalo bruto de roca que es de calidad de yacimiento, en contraste con la roca que no es yacimiento, como la lutita.",
+   "specialty": "geoscience",
+   "see": [
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Nodal analysis",
+   "es": "Análisis nodal",
+   "abbr": "",
+   "def": "Método para analizar un pozo productor dividiéndolo en un nodo, normalmente el fondo del pozo, y comparando la presión que puede entregar el yacimiento con la que necesita la tubería de producción, para hallar la tasa de flujo.",
+   "specialty": "production",
+   "see": [
+    "Inflow performance relationship",
+    "Lift curve"
+   ]
+  },
+  {
+   "term": "Offset well",
+   "es": "Pozo vecino (offset well)",
+   "abbr": "",
+   "def": "Pozo cercano ya existente cuyos datos de presiones, rocas y problemas de perforación se usan para planificar un pozo nuevo.",
+   "specialty": "drilling",
+   "see": [
+    "Pore pressure"
+   ]
+  },
+  {
+   "term": "Oil-water contact",
+   "es": "Contacto agua-petróleo",
+   "abbr": "OWC",
+   "def": "Profundidad en un yacimiento por debajo de la cual el agua llena los poros y por encima de la cual se encuentra petróleo.",
+   "specialty": "reservoir",
+   "see": [
+    "Fluid contact",
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Open hole",
+   "es": "Hoyo abierto",
+   "abbr": "",
+   "def": "Sección de un pozo sin revestimiento, donde la cara de la roca queda expuesta al pozo.",
+   "specialty": "completions",
+   "see": [
+    "Casing"
+   ]
+  },
+  {
+   "term": "Original gas in place",
+   "es": "Gas original en sitio",
+   "abbr": "OGIP",
+   "def": "Cantidad total de gas en un yacimiento antes de la producción, expresada en condiciones estándar de superficie.",
+   "specialty": "reservoir",
+   "see": [
+    "Original oil in place",
+    "Z-factor"
+   ]
+  },
+  {
+   "term": "Original oil in place",
+   "es": "Petróleo original en sitio",
+   "abbr": "OOIP",
+   "def": "Volumen total de petróleo en un yacimiento antes de cualquier producción, medido en condiciones de superficie. Solo una fracción puede recuperarse.",
+   "specialty": "reservoir",
+   "see": [
+    "Recovery factor",
+    "Stock tank barrel"
+   ]
+  },
+  {
+   "term": "Packer",
+   "es": "Empacadura (packer)",
+   "abbr": "",
+   "def": "Dispositivo de fondo que se expande contra el revestimiento para sellar el espacio anular entre la tubería de producción y el revestimiento.",
+   "specialty": "completions",
+   "see": [
+    "Annulus",
+    "Tubing"
+   ]
+  },
+  {
+   "term": "Paraffin",
+   "es": "Parafina",
+   "abbr": "",
+   "def": "Sólidos cerosos que se separan de algunos crudos al enfriarse y que pueden depositarse en la tubería de producción y en las líneas de flujo. También se llama cera.",
+   "specialty": "production",
+   "see": [
+    "Wax",
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Perforation",
+   "es": "Cañoneo (disparos)",
+   "abbr": "",
+   "def": "Orificio abierto a través del revestimiento y el cemento, normalmente con cargas moldeadas, para que los fluidos del yacimiento puedan entrar al pozo.",
+   "specialty": "completions",
+   "see": [
+    "Casing",
+    "Completion"
+   ]
+  },
+  {
+   "term": "Permeability",
+   "es": "Permeabilidad",
+   "abbr": "",
+   "def": "Capacidad de una roca para dejar fluir fluidos a través de sus poros conectados. Se mide en darcys, y cuanto mayor es la permeabilidad, más fácil fluye el fluido.",
+   "specialty": "reservoir",
+   "see": [
+    "Porosity",
+    "Darcy",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Petrophysics",
+   "es": "Petrofísica",
+   "abbr": "",
+   "def": "Estudio de las propiedades físicas de las rocas y sus fluidos, principalmente a partir de registros y núcleos, para hallar porosidad, saturación y permeabilidad.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Core"
+   ]
+  },
+  {
+   "term": "Phase envelope",
+   "es": "Envolvente de fases",
+   "abbr": "",
+   "def": "Gráfico de presión contra temperatura que muestra dónde una mezcla de hidrocarburos es líquida, gaseosa o ambas. Su forma indica qué tipo de fluido de yacimiento se tiene.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Dew point",
+    "Cricondentherm"
+   ]
+  },
+  {
+   "term": "Pigging",
+   "es": "Limpieza con raspatubos (pigging)",
+   "abbr": "",
+   "def": "Envío de un dispositivo llamado raspatubos (pig) por un ducto para limpiarlo, separar fluidos o inspeccionar la tubería.",
+   "specialty": "midstream",
+   "see": [
+    "Gathering system"
+   ]
+  },
+  {
+   "term": "Pipeline",
+   "es": "Ducto (oleoducto/gasoducto)",
+   "abbr": "",
+   "def": "Tubería larga, normalmente enterrada, que transporta petróleo, gas o productos a grandes distancias.",
+   "specialty": "midstream",
+   "see": [
+    "Gathering system",
+    "Midstream"
+   ]
+  },
+  {
+   "term": "Plunger lift",
+   "es": "Plunger lift (émbolo viajero)",
+   "abbr": "",
+   "def": "Método de levantamiento artificial de bajo costo en el que un pistón libre sube y baja por la tubería de producción y usa la presión del pozo para llevar el líquido a superficie y despejarlo del pozo.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Pore pressure",
+   "es": "Presión de poro",
+   "abbr": "",
+   "def": "Presión del fluido dentro de los poros de una roca. Si la presión del lodo de perforación cae por debajo de ella, puede ocurrir una arremetida.",
+   "specialty": "drilling",
+   "see": [
+    "Hydrostatic pressure",
+    "Kick",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Porosity",
+   "es": "Porosidad",
+   "abbr": "",
+   "def": "Fracción del volumen de una roca que es espacio poroso vacío donde pueden almacenarse fluidos. Se expresa como porcentaje o como decimal.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Net pay"
+   ]
+  },
+  {
+   "term": "Pressure buildup",
+   "es": "Prueba de restauración de presión (buildup)",
+   "abbr": "",
+   "def": "Prueba en la que se cierra un pozo que estaba fluyendo y se registra el aumento de la presión de fondo. Se analiza para hallar la permeabilidad, el factor de daño (skin) y la presión del yacimiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Skin",
+    "Well test",
+    "Drill stem test"
+   ]
+  },
+  {
+   "term": "Pressure maintenance",
+   "es": "Mantenimiento de presión",
+   "abbr": "",
+   "def": "Inyección de agua o gas para mantener la presión del yacimiento, lo que frena la declinación y a menudo aumenta el recobro.",
+   "specialty": "reservoir",
+   "see": [
+    "Injection well",
+    "Waterflooding"
+   ]
+  },
+  {
+   "term": "Primary recovery",
+   "es": "Recuperación primaria",
+   "abbr": "",
+   "def": "Producción de petróleo usando solo la energía natural del yacimiento, sin inyectar ningún fluido desde la superficie.",
+   "specialty": "reservoir",
+   "see": [
+    "Secondary recovery",
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Process safety",
+   "es": "Seguridad de procesos",
+   "abbr": "",
+   "def": "Prevención de grandes accidentes, como incendios, explosiones y emisiones tóxicas, en plantas y pozos, mediante buen diseño, mantenimiento y prácticas operativas.",
+   "specialty": "hse",
+   "see": [
+    "Barrier",
+    "Well control"
+   ]
+  },
+  {
+   "term": "Produced water",
+   "es": "Agua producida",
+   "abbr": "",
+   "def": "Agua que llega a superficie con el petróleo y el gas. Debe separarse, tratarse y reinyectarse o disponerse de forma segura.",
+   "specialty": "production",
+   "see": [
+    "Water cut",
+    "Separator"
+   ]
+  },
+  {
+   "term": "Production logging",
+   "es": "Registro de producción",
+   "abbr": "PLT",
+   "def": "Bajada de herramientas a un pozo en flujo para medir la tasa de flujo, el tipo de fluido y la presión a distintas profundidades, y así ver qué zonas están produciendo.",
+   "specialty": "production",
+   "see": [
+    "Wireline"
+   ]
+  },
+  {
+   "term": "Productivity index",
+   "es": "Índice de productividad",
+   "abbr": "PI",
+   "def": "Tasa de flujo de un pozo por cada unidad de diferencial de presión, por ejemplo barriles por día por psi. Un valor mayor significa un pozo más productivo.",
+   "specialty": "production",
+   "see": [
+    "Drawdown",
+    "Inflow performance relationship"
+   ]
+  },
+  {
+   "term": "Proppant",
+   "es": "Propante",
+   "abbr": "",
+   "def": "Arena o esferas cerámicas bombeadas a una fractura para mantenerla abierta cuando se libera la presión de bombeo.",
+   "specialty": "completions",
+   "see": [
+    "Hydraulic fracturing",
+    "Frac sand"
+   ]
+  },
+  {
+   "term": "Proved reserves",
+   "es": "Reservas probadas",
+   "abbr": "1P",
+   "def": "Cantidades de petróleo y gas que, según los datos, pueden recuperarse de yacimientos conocidos bajo las condiciones económicas y operativas actuales con alta certeza (a menudo se toma como al menos un 90 por ciento de probabilidad de alcanzar o superar la cantidad).",
+   "specialty": "general",
+   "see": [
+    "Reserves"
+   ]
+  },
+  {
+   "term": "PVT",
+   "es": "PVT",
+   "abbr": "PVT",
+   "def": "Presión, volumen y temperatura. El análisis PVT mide cómo cambian el volumen, la densidad y las fases de un fluido de yacimiento con la presión y la temperatura.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation volume factor",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Rate of penetration",
+   "es": "Tasa de penetración",
+   "abbr": "ROP",
+   "def": "Rapidez con que avanza la barrena al perforar, normalmente en metros o pies por hora.",
+   "specialty": "drilling",
+   "see": [
+    "Bit"
+   ]
+  },
+  {
+   "term": "Recovery factor",
+   "es": "Factor de recobro",
+   "abbr": "RF",
+   "def": "Fracción del petróleo o gas original en sitio que se ha producido o se producirá. Los campos petroleros suelen tener factores de recobro de 20 a 50 por ciento.",
+   "specialty": "reservoir",
+   "see": [
+    "Original oil in place",
+    "Enhanced oil recovery"
+   ]
+  },
+  {
+   "term": "Relative permeability",
+   "es": "Permeabilidad relativa",
+   "abbr": "",
+   "def": "Permeabilidad a un fluido cuando hay otros fluidos presentes en los poros, como fracción de la permeabilidad absoluta de la roca. Gobierna cómo fluyen juntos el petróleo, el agua y el gas.",
+   "specialty": "reservoir",
+   "see": [
+    "Permeability",
+    "Capillary pressure"
+   ]
+  },
+  {
+   "term": "Reserves",
+   "es": "Reservas",
+   "abbr": "",
+   "def": "Parte del petróleo en el subsuelo que puede recuperarse comercialmente de acumulaciones conocidas bajo condiciones definidas. Se agrupan en probadas, probables y posibles.",
+   "specialty": "general",
+   "see": [
+    "Proved reserves",
+    "Resources"
+   ]
+  },
+  {
+   "term": "Reservoir",
+   "es": "Yacimiento",
+   "abbr": "",
+   "def": "Cuerpo de roca lo bastante poroso y permeable para contener y liberar petróleo, gas o agua, y que está cubierto por un sello.",
+   "specialty": "geoscience",
+   "see": [
+    "Porosity",
+    "Permeability",
+    "Trap"
+   ]
+  },
+  {
+   "term": "Reservoir pressure",
+   "es": "Presión del yacimiento",
+   "abbr": "",
+   "def": "Presión de los fluidos en los poros de la roca del yacimiento, medida a una profundidad de referencia. Es la principal fuente de energía para la producción.",
+   "specialty": "reservoir",
+   "see": [
+    "Static pressure",
+    "Depletion"
+   ]
+  },
+  {
+   "term": "Reservoir simulation",
+   "es": "Simulación de yacimientos",
+   "abbr": "",
+   "def": "Uso de un modelo computacional de un yacimiento, dividido en muchas celdas, para predecir cómo se moverán la presión y los fluidos y cómo producirá un campo bajo distintos planes.",
+   "specialty": "reservoir",
+   "see": [
+    "Material balance",
+    "Recovery factor"
+   ]
+  },
+  {
+   "term": "Resistivity",
+   "es": "Resistividad",
+   "abbr": "",
+   "def": "Qué tanto se resisten una roca y sus fluidos a la corriente eléctrica. La roca con hidrocarburos es más resistiva que la roca llena de agua salada, por lo que los registros de resistividad ayudan a encontrar zonas productoras.",
+   "specialty": "geoscience",
+   "see": [
+    "Wireline logging",
+    "Water saturation"
+   ]
+  },
+  {
+   "term": "Resources",
+   "es": "Recursos",
+   "abbr": "",
+   "def": "Cantidad total de petróleo que se estima que existe, incluidos los volúmenes que aún no son recuperables comercialmente. Las reservas son la parte comercial de los recursos.",
+   "specialty": "general",
+   "see": [
+    "Reserves"
+   ]
+  },
+  {
+   "term": "Retrograde condensation",
+   "es": "Condensación retrógrada",
+   "abbr": "",
+   "def": "Formación inusual de líquido a partir de un gas cuando cae la presión, que ocurre en yacimientos de gas condensado entre el punto de rocío y una presión más baja.",
+   "specialty": "reservoir",
+   "see": [
+    "Condensate",
+    "Dew point"
+   ]
+  },
+  {
+   "term": "Riser",
+   "es": "Riser (tubo ascendente)",
+   "abbr": "",
+   "def": "Tubería grande que conecta un equipo flotante con el cabezal del pozo en el lecho marino y lleva el fluido de perforación y la sarta a través del agua.",
+   "specialty": "drilling",
+   "see": [
+    "Blowout preventer",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Rod pump",
+   "es": "Bombeo mecánico (bomba de varillas)",
+   "abbr": "",
+   "def": "Método de levantamiento artificial en el que una unidad de superficie, a menudo un balancín, mueve una sarta de varillas hacia arriba y abajo para accionar una bomba en el fondo del pozo.",
+   "specialty": "production",
+   "see": [
+    "Artificial lift"
+   ]
+  },
+  {
+   "term": "Rotary steerable system",
+   "es": "Sistema rotatorio direccional (RSS)",
+   "abbr": "RSS",
+   "def": "Herramienta de fondo que dirige la barrena en una dirección elegida mientras toda la sarta de perforación rota, lo que da una perforación direccional más suave y rápida.",
+   "specialty": "drilling",
+   "see": [
+    "Directional drilling",
+    "Measurement while drilling"
+   ]
+  },
+  {
+   "term": "Roughneck",
+   "es": "Obrero de piso (roughneck)",
+   "abbr": "",
+   "def": "Miembro de la cuadrilla del piso del equipo que maneja la tubería y las herramientas de perforación.",
+   "specialty": "drilling",
+   "see": [
+    "Drill pipe"
+   ]
+  },
+  {
+   "term": "Safety data sheet",
+   "es": "Hoja de datos de seguridad",
+   "abbr": "SDS",
+   "def": "Documento estándar que describe los peligros de una sustancia química y cómo manejarla, almacenarla y responder ante derrames o exposición.",
+   "specialty": "hse"
+  },
+  {
+   "term": "Salt dome",
+   "es": "Domo salino",
+   "abbr": "",
+   "def": "Masa de sal que ha ascendido a través de la roca suprayacente, doblando las capas hacia arriba y formando a menudo trampas en sus bordes.",
+   "specialty": "geoscience",
+   "see": [
+    "Trap"
+   ]
+  },
+  {
+   "term": "Sand control",
+   "es": "Control de arena",
+   "abbr": "",
+   "def": "Métodos como las rejillas y los empaques de grava que impiden que la arena de la formación se produzca con los fluidos, ya que puede dañar los equipos.",
+   "specialty": "completions",
+   "see": [
+    "Gravel pack",
+    "Screen"
+   ]
+  },
+  {
+   "term": "Sandstone",
+   "es": "Arenisca",
+   "abbr": "",
+   "def": "Roca sedimentaria formada en su mayoría por granos de arena cementados. Es una de las rocas yacimiento más comunes.",
+   "specialty": "geoscience",
+   "see": [
+    "Carbonate",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Saturation",
+   "es": "Saturación",
+   "abbr": "",
+   "def": "Fracción del espacio poroso de una roca que está ocupada por un fluido particular, como petróleo, gas o agua. Las saturaciones suman uno.",
+   "specialty": "reservoir",
+   "see": [
+    "Water saturation",
+    "Porosity"
+   ]
+  },
+  {
+   "term": "Scale",
+   "es": "Incrustaciones (scale)",
+   "abbr": "",
+   "def": "Depósitos minerales, como carbonato de calcio o sulfato de bario, que se forman en los equipos y en los poros cuando el agua producida cambia de presión o temperatura o se mezcla con otra agua.",
+   "specialty": "production",
+   "see": [
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Screen",
+   "es": "Rejilla (screen)",
+   "abbr": "",
+   "def": "Tubería ranurada o con alambre enrollado que se baja al pozo para retener la arena de la formación y dejar entrar el fluido.",
+   "specialty": "completions",
+   "see": [
+    "Sand control",
+    "Gravel pack"
+   ]
+  },
+  {
+   "term": "Seal",
+   "es": "Sello",
+   "abbr": "",
+   "def": "Capa de roca, como lutita o evaporita, lo bastante impermeable para impedir que los hidrocarburos salgan de un yacimiento.",
+   "specialty": "geoscience",
+   "see": [
+    "Cap rock",
+    "Trap"
+   ]
+  },
+  {
+   "term": "Secondary recovery",
+   "es": "Recuperación secundaria",
+   "abbr": "",
+   "def": "Inyección de agua o gas en un yacimiento para mantener la presión y empujar más petróleo hacia los pozos, una vez que se ha usado la energía natural.",
+   "specialty": "reservoir",
+   "see": [
+    "Waterflooding",
+    "Primary recovery"
+   ]
+  },
+  {
+   "term": "Seismic survey",
+   "es": "Levantamiento sísmico",
+   "abbr": "",
+   "def": "Método que envía ondas de sonido a la tierra y registra sus ecos desde las capas de roca, lo que da una imagen de la estructura del subsuelo.",
+   "specialty": "geoscience",
+   "see": [
+    "Geophysics"
+   ]
+  },
+  {
+   "term": "Semi-submersible",
+   "es": "Semisumergible",
+   "abbr": "",
+   "def": "Equipo flotante de perforación costa afuera cuya cubierta se apoya en columnas sobre pontones sumergidos, lo que le da estabilidad en mares agitados y aguas profundas.",
+   "specialty": "drilling",
+   "see": [
+    "Jackup rig",
+    "Drillship"
+   ]
+  },
+  {
+   "term": "Separator",
+   "es": "Separador",
+   "abbr": "",
+   "def": "Recipiente a presión que separa los fluidos del pozo en gas, petróleo y agua por gravedad y presión.",
+   "specialty": "production",
+   "see": [
+    "Flowline",
+    "Produced water"
+   ]
+  },
+  {
+   "term": "Shale",
+   "es": "Lutita",
+   "abbr": "",
+   "def": "Roca sedimentaria de grano fino formada por partículas de arcilla y limo. Puede ser roca generadora, sello o, cuando contiene petróleo y gas en poros muy compactos, un yacimiento en sí misma.",
+   "specialty": "geoscience",
+   "see": [
+    "Source rock",
+    "Unconventional reservoir"
+   ]
+  },
+  {
+   "term": "Shut-in",
+   "es": "Cierre del pozo (shut-in)",
+   "abbr": "",
+   "def": "Cerrar un pozo para que deje de fluir, por pruebas, mantenimiento, baja demanda o razones de seguridad.",
+   "specialty": "production",
+   "see": [
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Sidetrack",
+   "es": "Desvío (sidetrack)",
+   "abbr": "",
+   "def": "Nuevo pozo perforado a partir de un hoyo existente, normalmente para sortear una obstrucción o alcanzar otro objetivo.",
+   "specialty": "drilling",
+   "see": [
+    "Cement plug",
+    "Fishing"
+   ]
+  },
+  {
+   "term": "Skin",
+   "es": "Factor de daño (skin)",
+   "abbr": "",
+   "def": "Número que describe la resistencia adicional al flujo cerca del pozo. Un skin positivo significa daño que reduce el flujo, y un skin negativo significa estimulación que lo mejora.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation damage",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Solution gas",
+   "es": "Gas en solución",
+   "abbr": "",
+   "def": "Gas natural disuelto en el crudo bajo la presión del yacimiento. Sale de solución cuando cae la presión.",
+   "specialty": "reservoir",
+   "see": [
+    "Bubble point",
+    "Gas-oil ratio"
+   ]
+  },
+  {
+   "term": "Solution gas drive",
+   "es": "Empuje por gas en solución",
+   "abbr": "",
+   "def": "Mecanismo de empuje en el que el gas que sale de solución del petróleo al caer la presión se expande y empuja el petróleo hacia el pozo.",
+   "specialty": "reservoir",
+   "see": [
+    "Drive mechanism",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Sour gas",
+   "es": "Gas amargo (sour gas)",
+   "abbr": "",
+   "def": "Gas natural que contiene sulfuro de hidrógeno, y a veces dióxido de carbono, en cantidades superiores a las especificaciones. Es tóxico y corrosivo y requiere materiales y procedimientos especiales.",
+   "specialty": "hse",
+   "see": [
+    "Hydrogen sulphide",
+    "Sweetening"
+   ]
+  },
+  {
+   "term": "Source rock",
+   "es": "Roca generadora",
+   "abbr": "",
+   "def": "Roca rica en materia orgánica que, bajo calor y presión, genera petróleo y gas.",
+   "specialty": "geoscience",
+   "see": [
+    "Kerogen",
+    "Maturity"
+   ]
+  },
+  {
+   "term": "Specific gravity",
+   "es": "Gravedad específica",
+   "abbr": "SG",
+   "def": "Relación entre la densidad de una sustancia y la de una referencia, que es el agua para los líquidos y el aire para los gases.",
+   "specialty": "general",
+   "see": [
+    "API gravity"
+   ]
+  },
+  {
+   "term": "Spud",
+   "es": "Inicio de perforación (spud)",
+   "abbr": "",
+   "def": "Comenzar a perforar un pozo nuevo. La fecha de spud es cuando empieza la perforación.",
+   "specialty": "drilling",
+   "see": [
+    "Drill string"
+   ]
+  },
+  {
+   "term": "Static pressure",
+   "es": "Presión estática",
+   "abbr": "",
+   "def": "Presión en un yacimiento o pozo cuando no hay flujo, en un momento y a una profundidad dados.",
+   "specialty": "reservoir",
+   "see": [
+    "Bottomhole pressure",
+    "Pressure buildup"
+   ]
+  },
+  {
+   "term": "Stimulation",
+   "es": "Estimulación",
+   "abbr": "",
+   "def": "Cualquier tratamiento, como la acidificación o el fracturamiento hidráulico, que busca mejorar la capacidad de producción de un pozo.",
+   "specialty": "completions",
+   "see": [
+    "Acidizing",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Stock tank barrel",
+   "es": "Barril en tanque de almacenamiento (STB)",
+   "abbr": "STB",
+   "def": "Barril de petróleo medido en condiciones estándar de superficie, después de que el gas disuelto lo ha abandonado. Los volúmenes de yacimiento se convierten a esta base con el factor volumétrico de formación.",
+   "specialty": "reservoir",
+   "see": [
+    "Formation volume factor",
+    "Barrel"
+   ]
+  },
+  {
+   "term": "Stuck pipe",
+   "es": "Tubería atrapada (stuck pipe)",
+   "abbr": "",
+   "def": "Situación en la que la sarta de perforación no se puede mover libremente hacia arriba, hacia abajo ni en rotación, por recortes, pegamiento diferencial o colapso del hoyo.",
+   "specialty": "drilling",
+   "see": [
+    "Fishing"
+   ]
+  },
+  {
+   "term": "Subsea",
+   "es": "Submarino (subsea)",
+   "abbr": "",
+   "def": "Equipos y pozos en el lecho marino, como árboles, múltiples y líneas de flujo, conectados a una plataforma o embarcación distante.",
+   "specialty": "production",
+   "see": [
+    "Deepwater",
+    "Xmas tree"
+   ]
+  },
+  {
+   "term": "Sweetening",
+   "es": "Endulzamiento",
+   "abbr": "",
+   "def": "Eliminación del sulfuro de hidrógeno y del dióxido de carbono del gas o de los líquidos, normalmente con soluciones de aminas.",
+   "specialty": "midstream",
+   "see": [
+    "Sour gas",
+    "Hydrogen sulphide",
+    "Gas processing"
+   ]
+  },
+  {
+   "term": "Tight gas",
+   "es": "Gas de formaciones compactas (tight gas)",
+   "abbr": "",
+   "def": "Gas natural en yacimientos de muy baja permeabilidad, normalmente menos de 0.1 milidarcy, que por lo general necesitan fracturamiento para producir a tasas económicas.",
+   "specialty": "reservoir",
+   "see": [
+    "Unconventional reservoir",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Total depth",
+   "es": "Profundidad total",
+   "abbr": "TD",
+   "def": "Profundidad final alcanzada por un pozo, desde donde se detiene la perforación.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth"
+   ]
+  },
+  {
+   "term": "Trap",
+   "es": "Trampa",
+   "abbr": "",
+   "def": "Geometría de capas de roca y sellos que detiene los hidrocarburos en migración y los acumula en un yacimiento. Los tipos incluyen anticlinales, trampas por falla y trampas estratigráficas.",
+   "specialty": "geoscience",
+   "see": [
+    "Seal",
+    "Reservoir"
+   ]
+  },
+  {
+   "term": "True vertical depth",
+   "es": "Profundidad vertical verdadera",
+   "abbr": "TVD",
+   "def": "Distancia vertical, en línea recta hacia abajo, desde una referencia en superficie hasta un punto del pozo, sin importar la trayectoria del pozo. Las presiones dependen de la TVD.",
+   "specialty": "drilling",
+   "see": [
+    "Measured depth",
+    "Hydrostatic pressure"
+   ]
+  },
+  {
+   "term": "Tubing",
+   "es": "Tubería de producción (tubing)",
+   "abbr": "",
+   "def": "Tubería que se baja dentro del revestimiento por la cual se produce petróleo y gas hasta la superficie, o se inyectan fluidos.",
+   "specialty": "completions",
+   "see": [
+    "Casing",
+    "Packer",
+    "Annulus"
+   ]
+  },
+  {
+   "term": "Unconventional reservoir",
+   "es": "Yacimiento no convencional",
+   "abbr": "",
+   "def": "Yacimiento, como lutita o arenisca compacta, con una permeabilidad tan baja que los pozos necesitan perforación horizontal y fracturamiento hidráulico para producir de forma económica.",
+   "specialty": "reservoir",
+   "see": [
+    "Conventional reservoir",
+    "Shale",
+    "Hydraulic fracturing"
+   ]
+  },
+  {
+   "term": "Underbalanced drilling",
+   "es": "Perforación bajo balance",
+   "abbr": "UBD",
+   "def": "Perforación con la presión del lodo mantenida por debajo de la presión de la formación, de modo que el pozo fluye mientras se perfora. Reduce el daño de formación, pero requiere equipos especiales de control.",
+   "specialty": "drilling",
+   "see": [
+    "Pore pressure",
+    "Mud weight"
+   ]
+  },
+  {
+   "term": "Upstream",
+   "es": "Upstream",
+   "abbr": "",
+   "def": "Parte de exploración y producción del negocio de petróleo y gas, que abarca la búsqueda, la perforación y la producción de hidrocarburos (exploración y producción).",
+   "specialty": "general",
+   "see": [
+    "Midstream",
+    "Downstream"
+   ]
+  },
+  {
+   "term": "Viscosity",
+   "es": "Viscosidad",
+   "abbr": "",
+   "def": "Resistencia de un fluido a fluir. Los fluidos espesos, como el petróleo pesado, tienen alta viscosidad, y los gases tienen baja viscosidad. Se mide comúnmente en centipoise.",
+   "specialty": "reservoir",
+   "see": [
+    "Heavy oil",
+    "Darcy's law"
+   ]
+  },
+  {
+   "term": "Vogel equation",
+   "es": "Ecuación de Vogel",
+   "abbr": "",
+   "def": "Ecuación empírica para el comportamiento de afluencia de un pozo con empuje por gas en solución que produce por debajo de su punto de burbuja, y que da una relación curva entre tasa y presión.",
+   "specialty": "production",
+   "see": [
+    "Inflow performance relationship",
+    "Bubble point"
+   ]
+  },
+  {
+   "term": "Volatile oil",
+   "es": "Petróleo volátil",
+   "abbr": "",
+   "def": "Petróleo ligero con una gran cantidad de gas disuelto que se encoge fuertemente al llevarse a superficie y que se ubica entre el petróleo negro y el gas condensado.",
+   "specialty": "reservoir",
+   "see": [
+    "Black oil",
+    "Phase envelope"
+   ]
+  },
+  {
+   "term": "Water cut",
+   "es": "Corte de agua",
+   "abbr": "",
+   "def": "Fracción de la producción total de líquidos de un pozo que es agua, expresada como porcentaje.",
+   "specialty": "production",
+   "see": [
+    "Produced water",
+    "Water drive"
+   ]
+  },
+  {
+   "term": "Water drive",
+   "es": "Empuje de agua",
+   "abbr": "",
+   "def": "Mecanismo de empuje en el que el agua de un acuífero entra a un yacimiento a medida que se producen petróleo y gas, y empuja los hidrocarburos hacia los pozos.",
+   "specialty": "reservoir",
+   "see": [
+    "Aquifer",
+    "Drive mechanism"
+   ]
+  },
+  {
+   "term": "Water saturation",
+   "es": "Saturación de agua",
+   "abbr": "Sw",
+   "def": "Fracción del volumen poroso de una roca ocupada por agua. La saturación de hidrocarburos es uno menos la saturación de agua.",
+   "specialty": "reservoir",
+   "see": [
+    "Saturation",
+    "Connate water",
+    "Resistivity"
+   ]
+  },
+  {
+   "term": "Waterflooding",
+   "es": "Inyección de agua (waterflooding)",
+   "abbr": "",
+   "def": "Inyección de agua en un yacimiento a través de pozos inyectores para mantener la presión y barrer el petróleo hacia los pozos productores. Es el método de recuperación secundaria más común.",
+   "specialty": "reservoir",
+   "see": [
+    "Secondary recovery",
+    "Injection well"
+   ]
+  },
+  {
+   "term": "Wax",
+   "es": "Cera",
+   "abbr": "",
+   "def": "Hidrocarburos parafínicos pesados que se solidifican a partir del crudo cuando baja la temperatura y pueden acumularse dentro de la tubería de producción y de los ductos.",
+   "specialty": "production",
+   "see": [
+    "Paraffin",
+    "Flow assurance"
+   ]
+  },
+  {
+   "term": "Well control",
+   "es": "Control de pozos",
+   "abbr": "",
+   "def": "Métodos y equipos usados para impedir que los fluidos de formación fluyan sin control hacia un pozo, manejando la presión con el peso del fluido y con barreras como el preventor de reventones.",
+   "specialty": "hse",
+   "see": [
+    "Kick",
+    "Blowout preventer",
+    "Barrier"
+   ]
+  },
+  {
+   "term": "Well test",
+   "es": "Prueba de pozo",
+   "abbr": "",
+   "def": "Prueba de flujo y cierre de un pozo, que registra tasas y presiones para hallar propiedades del yacimiento como la permeabilidad y el skin, y la capacidad de entrega del pozo.",
+   "specialty": "reservoir",
+   "see": [
+    "Pressure buildup",
+    "Drill stem test"
+   ]
+  },
+  {
+   "term": "Wellbore",
+   "es": "Pozo (hoyo)",
+   "abbr": "",
+   "def": "Hoyo perforado por la barrena, incluido cualquier revestimiento o liner instalado en él.",
+   "specialty": "general",
+   "see": [
+    "Casing",
+    "Downhole"
+   ]
+  },
+  {
+   "term": "Wellhead",
+   "es": "Cabezal del pozo",
+   "abbr": "",
+   "def": "Equipo en la superficie de un pozo que sostiene el revestimiento y la tubería de producción y contiene las válvulas que controlan el flujo y la presión.",
+   "specialty": "production",
+   "see": [
+    "Xmas tree",
+    "Choke"
+   ]
+  },
+  {
+   "term": "Wet gas",
+   "es": "Gas húmedo",
+   "abbr": "",
+   "def": "Gas natural que contiene suficientes componentes más pesados para producir algo de líquido en superficie, aunque sea gas en el yacimiento.",
+   "specialty": "reservoir",
+   "see": [
+    "Dry gas",
+    "Condensate"
+   ]
+  },
+  {
+   "term": "Wettability",
+   "es": "Mojabilidad",
+   "abbr": "",
+   "def": "Tendencia de la superficie de una roca a ser recubierta por un fluido, como agua o petróleo, en presencia de otro. Afecta cómo se retiene y se desplaza el petróleo.",
+   "specialty": "reservoir",
+   "see": [
+    "Capillary pressure",
+    "Relative permeability"
+   ]
+  },
+  {
+   "term": "Wireline",
+   "es": "Línea de acero (wireline)",
+   "abbr": "",
+   "def": "Cable delgado usado para bajar herramientas, medidores e instrumentos de registro a un pozo. Una slickline es de un solo hilo, y una línea eléctrica transporta señales.",
+   "specialty": "completions",
+   "see": [
+    "Wireline logging",
+    "Intervention"
+   ]
+  },
+  {
+   "term": "Wireline logging",
+   "es": "Registros con cable (wireline logging)",
+   "abbr": "",
+   "def": "Bajada de herramientas de medición con un cable eléctrico a un pozo abierto para registrar propiedades de la roca como resistividad, densidad, porosidad y radiactividad natural.",
+   "specialty": "geoscience",
+   "see": [
+    "Formation evaluation",
+    "Logging while drilling"
+   ]
+  },
+  {
+   "term": "Workover",
+   "es": "Reacondicionamiento (workover)",
+   "abbr": "",
+   "def": "Mantenimiento mayor de un pozo existente, como el reemplazo de la tubería de producción o la reparación de una bomba, que a menudo requiere colocar un equipo sobre el pozo.",
+   "specialty": "completions",
+   "see": [
+    "Intervention",
+    "Coiled tubing"
+   ]
+  },
+  {
+   "term": "X-ray diffraction",
+   "es": "Difracción de rayos X",
+   "abbr": "XRD",
+   "def": "Método de laboratorio que identifica los minerales de una muestra de roca según cómo dispersa los rayos X. Se usa para entender las arcillas y la calidad del yacimiento.",
+   "specialty": "geoscience",
+   "see": [
+    "Core",
+    "Lithology"
+   ]
+  },
+  {
+   "term": "Xmas tree",
+   "es": "Árbol de navidad (Xmas tree)",
+   "abbr": "",
+   "def": "Conjunto de válvulas, carretes y accesorios sobre el cabezal del pozo que controla el flujo de petróleo y gas del pozo. También se llama árbol de producción.",
+   "specialty": "production",
+   "see": [
+    "Wellhead",
+    "Choke",
+    "Subsea"
+   ]
+  },
+  {
+   "term": "Yield point",
+   "es": "Punto cedente (yield point)",
+   "abbr": "YP",
+   "def": "Medida de la fuerza de resistencia de un fluido de perforación al fluir, que indica su capacidad para llevar los recortes hacia arriba.",
+   "specialty": "drilling",
+   "see": [
+    "Drilling fluid",
+    "Cuttings"
+   ]
+  },
+  {
+   "term": "Z-factor",
+   "es": "Factor Z",
+   "abbr": "Z",
+   "def": "Factor de desviación del gas, número que corrige la ley de los gases ideales para el comportamiento real del gas natural a alta presión y temperatura. Es cercano a uno a baja presión.",
+   "specialty": "reservoir",
+   "see": [
+    "PVT",
+    "Formation volume factor"
+   ]
+  },
+  {
+   "term": "Zonal isolation",
+   "es": "Aislamiento zonal",
+   "abbr": "",
+   "def": "Mantener sellados entre sí los distintos estratos de la formación detrás del revestimiento, normalmente con cemento, para que los fluidos de una zona no fluyan hacia otra.",
+   "specialty": "completions",
+   "see": [
+    "Cementing",
+    "Casing"
+   ]
+  }
+ ]
+}

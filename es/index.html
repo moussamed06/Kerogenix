@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>PetroPath | Haz scroll y perfora el pozo</title>
+<meta name="description" content="Una guía gratuita para estudiantes de ingeniería de petróleos. Desplázate por un pozo real: cada tubería de revestimiento (casing) te enseña una parte del trabajo.">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/">
+<link rel="alternate" hreflang="es" href="https://petropath.vercel.app/es/">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/logos.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-es.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/home.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="top" aria-label="Principal">
+ <a class="brand" href="index.html" aria-label="Inicio de PetroPath"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menú</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l" aria-current="page">Inicio</a></li><li><a href="what-is.html">Qué es la IP</a></li><li><a href="specialties/index.html">Especialidades</a></li><li><a href="tools.html">Herramientas</a></li><li><a href="opportunities.html">Oportunidades</a></li><li><a href="leaders.html">Líderes</a></li><li><a href="countries.html">Países</a></li><li><a href="future.html">Futuro</a></li><li><a href="influence.html">Influencia</a></li><li><a href="sustainability.html">Sostenibilidad</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Hoja de ruta</a></li><li><a href="glossary.html">Glosario</a></li><li><a href="quiz.html">Cuestionario</a></li></ul>
+</nav>
+
+<main id="main">
+<section class="drill" id="drill" aria-label="Perforando el pozo">
+ <div class="stick">
+  <div class="stick-in">
+   <div class="readout" aria-hidden="true">
+    <p class="mono">Profundidad medida</p>
+    <p class="depth"><b id="depth">0</b><span>m</span></p>
+    <p class="stage mono" id="stage">Superficie</p>
+   </div>
+   <div class="well" id="well" role="img" aria-label="Esquema de pozo a escala que se dibuja solo mientras haces scroll: cinco sartas de revestimiento, del conductor de 30 pulgadas al liner de 7 pulgadas, una zona productora entre 3100 y 3260 metros, y pistas de registro de rayos gamma y resistividad a su lado."></div>
+   <div class="tb" aria-hidden="true">
+    <div><span>Proyecto</span><b>PetroPath</b></div>
+    <div><span>Lámina</span><b>00 Inicio</b></div>
+    <div><span>Título</span><b>Pozo típico</b></div>
+    <div><span>Escala</span><b>1 : 3500 m</b></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="track">
+  <article class="ch hero" data-dev="kin">
+   <span class="mk" data-d="0"></span>
+   <div class="card">
+    <p class="mono">Lámina 00 · Superficie · 0 m</p>
+    <h1><span class="kw">Haz scroll y perfora el pozo.</span> <span class="pale kw">Cada tubería de revestimiento te enseña una parte del trabajo.</span></h1>
+    <p class="serif">PetroPath es una guía gratuita para estudiantes de ingeniería de petróleos. Sigue bajando: la broca avanza, se baja el revestimiento (casing), el registro se dibuja solo y cada capítulo se abre en una zapata de revestimiento real, el fondo de una sarta de tubería.</p>
+    <p class="mono cue"><i aria-hidden="true"></i>Desplázate para perforar</p>
+   </div>
+  </article>
+
+  <article class="ch" id="c1" data-dev="wipe">
+   <span class="mk" data-d="80"></span>
+   <div class="card">
+    <p class="mono">Lámina 01 · conductor de 30&Prime; · zapata a 80 m</p>
+    <h2>¿Qué es la ingeniería de petróleos? <span class="pale">Sacar energía de la roca, con seguridad.</span></h2>
+    <p class="serif">El conductor es la primera tubería, la más ancha, hincada en terreno blando para que el hoyo no se derrumbe. El trabajo empieza igual de simple: encontrar, perforar y producir petróleo y gas de rocas a miles de metros de profundidad, y hoy también almacenar carbono y aprovechar el calor del subsuelo.</p>
+    <a class="btn p" href="what-is.html">Abrir lámina 01</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c2" data-dev="kin">
+   <span class="mk" data-d="600"></span>
+   <div class="card">
+    <p class="mono">Lámina 02 · revestimiento superficial de 20&Prime; · zapata a 600 m</p>
+    <h2><span class="kw">Siete especialidades,</span> <span class="pale kw">un pozo.</span></h2>
+    <p class="serif">El revestimiento superficial protege el agua subterránea y soporta el preventor de reventones (BOP), la válvula principal de seguridad. Geociencias, yacimientos, perforación, terminación de pozos, producción, midstream y HSE (salud, seguridad y medio ambiente) se encargan cada una de una parte distinta del trabajo.</p>
+    <a class="btn p" href="specialties/index.html">Abrir lámina 02</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c3" data-dev="count">
+   <span class="mk" data-d="1800"></span>
+   <div class="card">
+    <p class="mono">Lámina 03 · intermedio de 13&#8539;&Prime; · zapata a 1800 m</p>
+    <h2>Herramientas. <span class="pale">El software detrás de cada línea.</span></h2>
+    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">herramientas catalogadas por especialidad</span></p>
+    <p class="serif">La sarta intermedia aísla la roca débil para que el pozo pueda profundizar. Los ingenieros hacen lo mismo con el software: un programa por tarea, desde la interpretación sísmica hasta el diseño de pozos y los pronósticos de producción.</p>
+    <a class="btn p" href="tools.html">Abrir lámina 03</a>
+   </div>
+  </article>
+
+  <article class="ch" id="c4" data-dev="par">
+   <span class="mk" data-d="2900"></span>
+   <div class="card">
+    <span class="px" aria-hidden="true">2900</span>
+    <div class="fg">
+     <p class="mono">Lámina 04 · revestimiento de producción de 9&#8541;&Prime; · zapata a 2900 m</p>
+     <h2>Oportunidades. <span class="pale">Un lugar para ti en todo esto.</span></h2>
+     <p class="serif">El revestimiento de producción es la columna vertebral del pozo a largo plazo y se asienta justo encima del objetivo. Carreras, pasantías, programas para recién egresados, habilidades por desarrollar, capítulos estudiantiles de la SPE (Society of Petroleum Engineers) y becas: por dónde empezar.</p>
+     <a class="btn p" href="opportunities.html">Abrir lámina 04</a>
+    </div>
+   </div>
+  </article>
+
+  <article class="ch peak" id="peak" data-dev="stag">
+   <span class="mk" data-d="3100" style="top:22%"></span>
+   <span class="mk" data-d="3260" style="top:78%"></span>
+   <div class="card">
+    <p class="mono or">Yacimiento · zona productora 3100&ndash;3260 m</p>
+    <h2>El yacimiento. <span class="pale">Por esto existe el pozo.</span></h2>
+    <p class="serif">La zona productora es la roca que contiene el petróleo o el gas. Siete especialidades llevaron el pozo hasta aquí. Elige una.</p>
+    <ol class="sp">
+     <li style="--i:0"><a href="specialties/geoscience.html"><b>Geociencias</b><span>Encuentra el objetivo en la roca</span></a></li>
+     <li style="--i:1"><a href="specialties/reservoir.html"><b>Yacimientos</b><span>Predice cuánto y qué tan rápido</span></a></li>
+     <li style="--i:2"><a href="specialties/drilling.html"><b>Perforación</b><span>Construye el hoyo con seguridad</span></a></li>
+     <li style="--i:3"><a href="specialties/completions.html"><b>Terminación de pozos</b><span>Conecta la roca con la tubería</span></a></li>
+     <li style="--i:4"><a href="specialties/production.html"><b>Producción</b><span>Mantiene el pozo fluyendo</span></a></li>
+     <li style="--i:5"><a href="specialties/midstream.html"><b>Midstream</b><span>Transporta y procesa los fluidos</span></a></li>
+     <li style="--i:6"><a href="specialties/hse.html"><b>HSE</b><span>Protege a las personas y al entorno</span></a></li>
+    </ol>
+   </div>
+  </article>
+
+  <article class="ch" id="c5" data-dev="pan">
+   <span class="mk" data-d="3400"></span>
+   <div class="card">
+    <p class="mono">Lámina 05 · liner de 7&Prime; · zapata a 3400 m</p>
+    <h2>Líderes. <span class="pale">Quiénes construyen pozos a gran escala.</span></h2>
+    <p class="serif">Un liner cuelga de la sarta superior y atraviesa el yacimiento. En todo el mundo el trabajo se reparte entre unos pocos tipos de empresa.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>Compañías petroleras nacionales</i><i>Grandes petroleras internacionales</i><i>Servicios petroleros</i><i>Contratistas de perforación</i><i>Midstream</i><i>Servicios de geociencias</i></div></div>
+    <a class="btn p" href="leaders.html">Abrir lámina 05</a>
+   </div>
+  </article>
+
+  <article class="ch end">
+   <span class="mk" data-d="3480"></span>
+   <div class="card">
+    <p class="mono">Profundidad total · 3480 m</p>
+    <h2>El pozo está perforado. <span class="pale">Ahora mira hacia arriba.</span></h2>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="world" aria-label="El mundo en general">
+ <div class="wrap">
+  <p class="mono">Después del pozo · láminas 06 a 10</p>
+  <article class="wch" id="c6" data-dev="count">
+   <div class="card">
+    <p class="mono">Lámina 06</p>
+    <h2>Países. <span class="pale">De dónde salen los barriles.</span></h2>
+    <p class="big"><b data-count="10" id="ctrycount">10</b><span class="mono">principales productores de petróleo clasificados, con reservas y gas</span></p>
+    <p class="serif">La producción y las reservas se concentran en unos pocos países, y la clasificación cambia con la tecnología y la política. Los gráficos incluyen fuentes y fechas.</p>
+    <a class="btn p" href="countries.html">Abrir lámina 06</a>
+   </div>
+  </article>
+  <article class="wch" id="c7" data-dev="kin">
+   <div class="card">
+    <p class="mono">Lámina 07</p>
+    <h2><span class="kw">El futuro.</span> <span class="pale kw">Una profesión que cambia, no que termina.</span></h2>
+    <p class="serif">Las habilidades de subsuelo y de pozos sirven para el almacenamiento de carbono, el calor geotérmico, el hidrógeno subterráneo y las operaciones digitales. Mira qué dice el panorama y qué habilidades se transfieren.</p>
+    <a class="btn p" href="future.html">Abrir lámina 07</a>
+   </div>
+  </article>
+  <article class="wch" id="c8" data-dev="par">
+   <div class="card">
+    <span class="px" aria-hidden="true">GLOBO</span>
+    <div class="fg">
+     <p class="mono">Lámina 08</p>
+     <h2>Influencia global. <span class="pale">La energía moldea economías y política.</span></h2>
+     <p class="serif">El petróleo y el gas inciden en el comercio, los presupuestos públicos, la seguridad energética y la diplomacia. Entender ese contexto te hace mejor ingeniero.</p>
+     <a class="btn p" href="influence.html">Abrir lámina 08</a>
+    </div>
+   </div>
+  </article>
+  <article class="wch" id="c9" data-dev="wipe">
+   <div class="card">
+    <p class="mono">Lámina 09</p>
+    <h2>Sostenibilidad. <span class="pale">Reducir emisiones desde adentro.</span></h2>
+    <p class="serif">Control de metano, menos quema en antorcha (flaring), captura y almacenamiento de carbono (CCS), geotermia e hidrógeno. Los escenarios de la AIE (Agencia Internacional de la Energía) se muestran lado a lado, y el papel de la industria en la transición se trata con imparcialidad.</p>
+    <a class="btn p" href="sustainability.html">Abrir lámina 09</a>
+   </div>
+  </article>
+  <article class="wch" id="c10" data-dev="pan">
+   <div class="card">
+    <p class="mono">Lámina 10</p>
+    <h2>IA. <span class="pale">Herramientas nuevas, el mismo criterio de ingeniería.</span></h2>
+    <p class="serif">El aprendizaje automático (machine learning) ya ayuda en la interpretación de registros, la optimización de la perforación y los pronósticos de mantenimiento. Aprende dónde ayuda, dónde falla y por qué los ingenieros siguen dando la aprobación final.</p>
+    <div class="panbox" aria-hidden="true"><div class="strip"><i>Interpretación de registros</i><i>Optimización de la perforación</i><i>Mantenimiento predictivo</i><i>Pronóstico de producción</i><i>Imágenes sísmicas</i></div></div>
+    <a class="btn p" href="ai.html">Abrir lámina 10</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="field-band" id="leaders-field">
+ <div class="wrap">
+  <p class="mono">Líderes del sector</p>
+  <h2>Las empresas <span class="pale">que perforan los pozos.</span></h2>
+  <p class="serif">Compañías petroleras nacionales, majors, empresas de servicios, contratistas de perforación y operadores de midstream. Cada recuadro abre el sitio de la propia empresa.</p>
+  <div id="co-field" class="ff" role="list" aria-label="Empresas líderes del sector"></div>
+ </div>
+</section>
+<section class="field-band warm" id="tools-field">
+ <div class="wrap">
+  <p class="mono">Herramientas del oficio</p>
+  <h2>El software <span class="pale">en cada escritorio.</span></h2>
+  <p class="serif">Cada recuadro abre la página de la propia herramienta. <a href="tools.html">Consulta la tabla completa por especialidad</a>.</p>
+  <div id="tl-field" class="ff" role="list" aria-label="Herramientas de ingeniería"></div>
+ </div>
+</section>
+<section class="field-band" id="start-learning">
+ <div class="wrap">
+  <p class="mono">Empieza a aprender</p>
+  <h2>Encuentra tu especialidad, <span class="pale">y luego apréndela gratis.</span></h2>
+  <p class="serif">Haz el <a href="quiz.html">cuestionario de carrera</a> de ocho preguntas, sigue la <a href="roadmap.html">hoja de ruta de aprendizaje</a> gratuita de tu especialidad y busca cualquier palabra en el <a href="glossary.html">glosario</a>.</p>
+  <div class="acts"><a class="btn p" href="quiz.html">Hacer el cuestionario de carrera</a> <a class="btn s" href="roadmap.html">Abrir la hoja de ruta</a> <a class="btn s" href="glossary.html">Abrir el glosario</a></div>
+ </div>
+</section>
+<section class="field-band warm" id="promo">
+ <div class="wrap vgrid">
+  <div>
+  <p class="mono">PetroPath en 20 segundos</p>
+  <h2>Compártelo con tu clase. <span class="pale">El video se puede publicar libremente.</span></h2>
+  <p class="serif">Un corto para YouTube, Facebook o el chat de tu grupo de clase. Termina con la dirección y un código QR, para que cualquiera pueda abrir el sitio desde él.</p>
+  <div class="acts"><a class="btn s" href="../assets/video/petropath-reel.mp4" download>Descargar el video (MP4, 4 MB)</a></div>
+  </div>
+  <video controls playsinline muted loop preload="metadata" poster="../assets/video/petropath-reel-poster.jpg" aria-label="Video promocional de PetroPath, 20 segundos">
+   <source src="../assets/video/petropath-reel.mp4" type="video/mp4">
+  </video>
+ </div>
+</section>
+</main>
+
+<footer class="site home-foot" id="index">
+ <div class="wrap">
+  <div class="fl">
+   <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg>
+   <p>Gratis para todo estudiante de ingeniería de petróleos. Los datos provienen de las fuentes indicadas en cada lámina.</p>
+  </div>
+  <p class="mono">Las trece láminas</p>
+  <ol class="sheets">
+   <li><a href="what-is.html"><span>01</span>Qué es la IP</a></li>
+   <li><a href="specialties/index.html"><span>02</span>Especialidades</a></li>
+   <li><a href="tools.html"><span>03</span>Herramientas</a></li>
+   <li><a href="opportunities.html"><span>04</span>Oportunidades</a></li>
+   <li><a href="leaders.html"><span>05</span>Líderes</a></li>
+   <li><a href="countries.html"><span>06</span>Países</a></li>
+   <li><a href="future.html"><span>07</span>Futuro</a></li>
+   <li><a href="influence.html"><span>08</span>Influencia</a></li>
+   <li><a href="sustainability.html"><span>09</span>Sostenibilidad</a></li>
+   <li><a href="ai.html"><span>10</span>IA</a></li>
+   <li><a href="glossary.html"><span>11</span>Glosario</a></li>
+   <li><a href="roadmap.html"><span>12</span>Hoja de ruta de aprendizaje</a></li>
+   <li><a href="quiz.html"><span>13</span>Cuestionario de carrera</a></li>
+  </ol>
+  <div class="tb five" role="group" aria-label="Cuadro de rotulación">
+   <div><span>Proyecto</span><b>PetroPath</b></div>
+   <div><span>Lámina</span><b>00 de 13</b></div>
+   <div><span>Título</span><b>Inicio</b></div>
+   <div><span>Revisión</span><b>A</b></div>
+   <div><span>Fecha</span><b>5 de diciembre de 2026</b></div>
+  </div>
+ </div>
+</footer>
+<script>
+(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
+v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
+
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
+</script>
+</body>
+</html>
