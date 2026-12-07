@@ -1,0 +1,919 @@
+{
+  "as_of": "2026-12-06",
+  "foundations": [
+    {
+      "title": "MIT OCW 5.60 Thermodynamics & Kinetics (Spring 2008)",
+      "provider": "MIT OpenCourseWare",
+      "type": "course",
+      "cost": "Kostenlos",
+      "url": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/",
+      "why": "Lehrplan, Vorlesungsskripte, Klausuren und Videovorlesungen zum thermodynamischen und chemischen Gleichgewicht, der Grundlage für PVT- und Verfahrenstechnik.",
+      "caveat": "Chemiekurs für das Bachelorstudium, nicht speziell auf Erdöl bezogen."
+    },
+    {
+      "title": "MIT OCW 10.34 Numerical Methods Applied to Chemical Engineering (Fall 2015)",
+      "provider": "MIT OpenCourseWare",
+      "type": "course",
+      "cost": "Kostenlos",
+      "url": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/",
+      "why": "Lineare Algebra, nichtlineare Gleichungen und ODE/PDE-Methoden, wie sie in der Simulation verwendet werden, unter CC BY-NC-SA 4.0.",
+      "caveat": "Masterniveau und setzt strukturierte Programmierung voraus; mach zuerst die Python-Lektion."
+    },
+    {
+      "title": "Programming with Python (novice inflammation lesson)",
+      "provider": "Software Carpentry",
+      "type": "course",
+      "cost": "Kostenlos",
+      "url": "https://swcarpentry.github.io/python-novice-inflammation/",
+      "why": "Praxisnahe Einführung in Python anhand eines Datenanalyse-Beispiels, lizenziert unter CC BY 4.0.",
+      "caveat": ""
+    },
+    {
+      "title": "Kaggle Learn (Python, Pandas, Data Visualization)",
+      "provider": "Kaggle",
+      "type": "course",
+      "cost": "Kostenlos (Kurse als kostenfrei beschrieben; Zertifikatsgebühr nicht gefunden)",
+      "url": "https://www.kaggle.com/learn",
+      "why": "Kurze, praxisnahe Kurse für die Datenkompetenzen, die in Petrophysik und Produktionsanalyse gebraucht werden.",
+      "caveat": "Der abgerufene Seitentext bestand nur aus Metadaten; teilweise überprüft."
+    },
+    {
+      "title": "PNG 301 Introduction to Petroleum and Natural Gas Engineering",
+      "provider": "Penn State e-Education",
+      "type": "course",
+      "cost": "Kostenlos lesbar, solange der öffentliche Zugang besteht; Leistungspunkte erfordern Registrierung",
+      "url": "https://e-education.psu.edu/png301",
+      "why": "Überblick darüber, wie Bohrtechnik, Lagerstättentechnik, Produktion und Anlagentechnik zusammenhängen, mit Fachbegriffen und grundlegenden Berechnungen.",
+      "caveat": "Die Seiten ließen sich ohne Login laden, aber es wurde keine Lizenz- oder Freizugangsangabe gefunden; bestätige das, bevor du dich darauf verlässt."
+    },
+    {
+      "title": "Engineering: environmental fluids",
+      "provider": "The Open University (OpenLearn)",
+      "type": "course",
+      "cost": "Kostenlos; kostenlose Teilnahmebescheinigung (Statement of Participation)",
+      "url": "https://www.open.edu/openlearn/course/view.php?id=17969",
+      "why": "Sieben Stunden Material zum Fluidverhalten auf Level 3 mit kostenloser Abschlussbescheinigung.",
+      "caveat": "Behandelt Umweltfluide statt Erdölfluide; für die Fortschrittsverfolgung ist ein Konto nötig."
+    },
+    {
+      "title": "Thermal-Fluids Engineering 1: Basics of Thermodynamics and Hydrostatics",
+      "provider": "MIT Open Learning (MITx)",
+      "type": "course",
+      "cost": "Kosten für Audit und Zertifikat nicht bestätigt",
+      "url": "https://openlearning.mit.edu/courses-programs/mitx-courses/thermal-fluids-engineering-1-basics-thermodynamics-and-hydrostatics",
+      "why": "Thermodynamik und Hydrostatik im eigenen Tempo, die nächstliegende überprüfte Grundlage zur Fluidmechanik.",
+      "caveat": "Die Seite lädt, nennt aber weder die Audit-Möglichkeit noch den Preis."
+    },
+    {
+      "title": "Agile Scientific geocomputing course repository",
+      "provider": "Agile Scientific (GitHub)",
+      "type": "software",
+      "cost": "Kostenlos (CC BY 4.0)",
+      "url": "https://github.com/agilescientific/geocomputing",
+      "why": "Kursquellen für Rechenübungen zu Geologie, Geophysik und maschinellem Lernen.",
+      "caveat": "Quellmaterial zum Kursaufbau und kein ausgearbeiteter eigenständiger Kurs; ob die gerenderten Kurse kostenlos sind, wurde nicht bestätigt."
+    },
+    {
+      "title": "Climate Change: Carbon Capture and Storage",
+      "provider": "University of Edinburgh on Coursera",
+      "type": "course",
+      "cost": "Kostenloses Audit nicht bestätigt; Zertifikat kostenpflichtig oder über finanzielle Förderung",
+      "url": "https://www.coursera.org/learn/climate-change-carbon-capture-and-storage",
+      "why": "Rund 4 Wochen allgemeinverständliche CCS-Grundlagen für die Energiewende-Seite der Karriere.",
+      "caveat": "Die Audit-Option wurde auf der Seite nicht bestätigt."
+    },
+    {
+      "title": "IEA Carbon Capture, Utilisation and Storage topic page",
+      "provider": "International Energy Agency",
+      "type": "wiki",
+      "cost": "Kostenloser Zugang auf der Seite nicht ausdrücklich angegeben",
+      "url": "https://www.iea.org/energy-system/carbon-capture-utilisation-and-storage",
+      "why": "Überblick und Links zu CCUS-Tracking, CO2-Transport und -Speicherung sowie einer Projektdatenbank.",
+      "caveat": "Die Seite nennt keine Lizenzbedingungen."
+    }
+  ],
+  "specialties": {
+    "geoscience": {
+      "summary": "Beginne mit der MIT-Geologie und den Bohrlochmessungs-Tutorials aus Kansas, baue Petrophysik- und Seismik-Kenntnisse mit KGS und OpendTect auf und schließe mit Geostatistik ab; geübt wird an den Volve-Daten von Equinor.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "MIT OCW 12.001 Introduction to Geology (Fall 2013)",
+            "provider": "MIT OpenCourseWare",
+            "type": "course",
+            "cost": "Kostenlos",
+            "url": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/",
+            "why": "Vorlesungsskripte und Folien zu Erdmaterialien und -prozessen, CC BY-NC-SA 4.0.",
+            "caveat": "Keine Vorlesungsvideos aufgeführt."
+          },
+          {
+            "title": "Reading the Rocks from Wireline Logs (Oz Machine)",
+            "provider": "Kansas Geological Survey",
+            "type": "notes",
+            "cost": "Kostenlos (Preis und Lizenz auf der Seite nicht angegeben)",
+            "url": "https://www.kgs.ku.edu/PRS/ReadRocks/portal.html",
+            "why": "Interaktives Tutorial, um die Lithologie aus Gamma-Ray-, photoelektrischen und Neutron-Dichte-Logs abzulesen.",
+            "caveat": "Zuletzt 2003 aktualisiert; das Oz-Machine-Applet benötigt Java 1.3.1 oder neuer."
+          }
+        ],
+        "core": [
+          {
+            "title": "Basics of Oil and Gas Log Analysis (John Doveton)",
+            "provider": "Kansas Geological Survey",
+            "type": "notes",
+            "cost": "Kostenlos (Lizenz nicht angegeben)",
+            "url": "https://www.kgs.ku.edu/PRS/Info/pdf/oilgas_log.html",
+            "why": "Einführung in die petrophysikalische Log-Analyse von einem anerkannten Praktiker.",
+            "caveat": "Im KGS-Verzeichnis gefunden und nicht direkt abgerufen (teilweise überprüft)."
+          },
+          {
+            "title": "Geological Log Analysis (John Doveton)",
+            "provider": "Kansas Geological Survey",
+            "type": "book",
+            "cost": "Kostenlos (Lizenz nicht angegeben)",
+            "url": "https://www.kgs.ku.edu/Publications/Bulletins/LA/index.html",
+            "why": "Vertiefte Behandlung der geologischen Interpretation anhand von Logs.",
+            "caveat": "Im KGS-Verzeichnis gefunden und nicht direkt abgerufen (teilweise überprüft)."
+          },
+          {
+            "title": "Introduction to Petrophysics, Parts 1 to 4",
+            "provider": "BUOG SPE Student Chapter (YouTube)",
+            "type": "video",
+            "cost": "Kostenlos (YouTube; kostenloser Status im Eintrag nicht angegeben)",
+            "url": "https://classcentral.com/course/youtube-introduction-to-petrophysics-1-4-344635",
+            "why": "Gesteinseigenschaften, Fluide in porösen Medien, Bohrlochmessung und Kernanalyse als Videos.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen. Direkte YouTube-URL nicht abgerufen."
+          },
+          {
+            "title": "OpendTect self-study course (2026 training manual and workflow videos)",
+            "provider": "dGB Earth Sciences",
+            "type": "course",
+            "cost": "Kostenlos laut dGB-Blog; Kosten auf dieser Seite nicht angegeben",
+            "url": "https://dgbes.com/resources/self-study-course/",
+            "why": "Workflows der Seismik-Interpretation von der Survey-Einrichtung und Well Ties bis zu Attributen und Inversion.",
+            "caveat": "Kommerzielle Plugins sind nicht kostenlos; die Kosten der Videos sind nicht angegeben."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "GeostatsGuy Lectures (Michael Pyrcz)",
+            "provider": "University of Texas at Austin (YouTube)",
+            "type": "video",
+            "cost": "Kostenlos",
+            "url": "https://www.youtube.com/@GeostatsGuyLectures",
+            "why": "Vorlesungen auf Hochschulniveau zu Geostatistik, Datenanalyse und maschinellem Lernen.",
+            "caveat": "Erdöl wird auf der Seite nicht erwähnt; der Bezug zur Lagerstättenmodellierung ist indirekt."
+          },
+          {
+            "title": "Applied Geostatistics in Python: Geostatistics Concepts chapter",
+            "provider": "Michael Pyrcz (GeostatsPy)",
+            "type": "book",
+            "cost": "Kostenlos online lesbar",
+            "url": "https://geostatsguy.github.io/GeostatsPyDemos_Book/GeostatsPy_concepts.html",
+            "why": "Kapitel zu den Konzepten mit verlinkten Notebooks und einem GitHub-Demo-Repository für praktische räumliche Modellierung.",
+            "caveat": "Auf der Seite ist keine Lizenz genannt."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "Volve data village (via Databricks Marketplace)",
+          "provider": "Equinor",
+          "type": "dataset",
+          "cost": "Kostenlos für Studierende und Hochschulangehörige unter der Equinor Open Data Licence (Seite nennt keinen Preis)",
+          "url": "https://www.equinor.com/energy/volve-data-sharing",
+          "why": "Rund 40,000 Dateien mit Seismik-, Log-, Modell-, Bohr- und Produktionsdaten aus einem echten Nordseefeld.",
+          "caveat": "Die Lizenzbedingungen schränken die Weitergabe ein; die Seismikdateien sind sehr groß."
+        },
+        {
+          "title": "Train yourself in OpendTect completely for free",
+          "provider": "dGB Earth Sciences",
+          "type": "software",
+          "cost": "Kostenlose Software, kostenloses Handbuch und F3-Datensatz",
+          "url": "https://dgbes.com/blog/did-you-know-you-can-train-yourself-to-use-opendtect-completely-for-free/",
+          "why": "Kostenlose Software für die Seismik-Interpretation mit dem F3-Trainingsdatensatz zum Üben.",
+          "caveat": "Kommerzielle Plugins sind nicht kostenlos."
+        },
+        {
+          "title": "Agile Scientific geocomputing course repository",
+          "provider": "Agile Scientific (GitHub)",
+          "type": "software",
+          "cost": "Kostenlos (CC BY 4.0)",
+          "url": "https://github.com/agilescientific/geocomputing",
+          "why": "Kursquellen für Rechenübungen zu Geologie, Geophysik und maschinellem Lernen.",
+          "caveat": "Quellmaterial zum Kursaufbau und kein ausgearbeiteter eigenständiger Kurs; ob die gerenderten Kurse kostenlos sind, wurde nicht bestätigt."
+        }
+      ]
+    },
+    "reservoir": {
+      "summary": "Folge dem NPTEL-Lagerstättenkurs zusammen mit den PetroWiki-Seiten zu Fluiden und Bohrlochtests und steige dann mit dem Buch von Lie und MRST in die Open-Access-Simulation ein.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Petroleum Reservoir Engineering (Prof. Pankaj Tiwari, IIT Guwahati)",
+            "provider": "NPTEL / SWAYAM",
+            "type": "course",
+            "cost": "Kostenlos zum Lernen; optionale beaufsichtigte Zertifikatsprüfung Rs 1000",
+            "url": "https://nptel.ac.in/courses/103103223",
+            "why": "Achtwöchiger Kurs mit 24 Vorlesungen; der Lehrplan umfasst Fluidklassifikation und -eigenschaften, volumetrische Materialbilanz und Bohrlochtests.",
+            "caveat": "Die Notizen bestätigten den kostenlosen Status auf der Kursseite selbst nicht; laut NPTEL-FAQ sind Videos und Aufgaben kostenlos und die Prüfungsgebühr beträgt Rs 1000 pro Kurs (FAQ von 2018, aktuelle Gebühr prüfen). Die Kursseite wurde nicht vollständig dargestellt; das Lehrplan-PDF unter https://archive.nptel.ac.in/content/syllabus_pdf/103103223.pdf wurde überprüft."
+          },
+          {
+            "title": "Phase behavior of pure fluids",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Phase_behavior_of_pure_fluids",
+            "why": "P-T-Diagramme, das PVT-Experiment, Zustandsgleichungen und ein durchgerechnetes Propan-Beispiel.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Well test",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Well_test",
+            "why": "Zwecke und Arten von Bohrlochtests: Drill-Stem-Test, Drawdown, Buildup, Multirate und Interferenz.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          }
+        ],
+        "core": [
+          {
+            "title": "PEH: Oil System Correlations (Sutton)",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/PEH:Oil_System_Correlations",
+            "why": "Korrelationen für Blasenpunkt, gelöstes GOR, Formationsvolumenfaktor und Viskosität, mit einem durchgerechneten Beispiel.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Petroleum Reservoir Dynamics",
+            "provider": "Open Textbook Library (University of Minnesota)",
+            "type": "book",
+            "cost": "Kostenlos (CC BY-NC)",
+            "url": "https://open.umn.edu/opentextbooks/textbooks/petroleum-reservoir-dynamics",
+            "why": "Neun Kapitel zu Darcy-Strömung, Bohrlochtests, Produktivitätsindex, Zufluss und Nodal Analysis, mit Quizfragen.",
+            "caveat": "Der Autor ist auf der Katalogseite nicht genannt."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "An Introduction to Reservoir Simulation Using MATLAB/GNU Octave (Lie, 2019)",
+            "provider": "Cambridge University Press",
+            "type": "book",
+            "cost": "Kostenlos (Open Access, CC BY-NC-ND 4.0)",
+            "url": "https://www.cambridge.org/core/books/an-introduction-to-reservoir-simulation-using-matlabgnu-octave/F48C3D8C88A3F67E4D97D4E16970F894",
+            "why": "Vollständiges Open-Access-Buch, das die Numerik der Lagerstättensimulation mit Code vermittelt.",
+            "caveat": "Die Printausgabe ist kostenpflichtig; der Link zum kostenlosen PDF steht auf der Verlagsseite."
+          },
+          {
+            "title": "MATLAB Reservoir Simulation Toolbox (MRST)",
+            "provider": "SINTEF Digital",
+            "type": "software",
+            "cost": "Kostenlos (GNU GPL)",
+            "url": "https://sintef.no/mrst",
+            "why": "Open-Source-Simulations-Toolbox, die das Buch von Lie begleitet.",
+            "caveat": "Die Seite nennt keine direkte Download-URL; die Dokumentation unter https://www.sintef.no/projectweb/mrst/documentation/ führt Videomodule und Tutorial-Skripte auf."
+          },
+          {
+            "title": "Pressure transient testing",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Pressure_transient_testing",
+            "why": "Faltung und Entfaltung, Mehrschicht- und Wireline-Tests sowie Nodal Analysis für das fortgeschrittene Auswerten von Bohrlochtests.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Invitational Well-Testing Symposium Proceedings (1977)",
+            "provider": "Lawrence Berkeley Laboratory via UC eScholarship",
+            "type": "book",
+            "cost": "Kostenlos",
+            "url": "https://escholarship.org/content/qt03q0365v/qt03q0365v.pdf?t=lo0gs5",
+            "why": "Historische Forschungsarbeiten von Ramey, Raghavan und anderen zu Bohrlochtests.",
+            "caveat": "Veraltete Tagungsbände, kein Lehrtext; Lizenz nicht angegeben."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "MATLAB Reservoir Simulation Toolbox (MRST)",
+          "provider": "SINTEF Digital",
+          "type": "software",
+          "cost": "Kostenlos (GNU GPL)",
+          "url": "https://sintef.no/mrst",
+          "why": "Open-Source-Simulations-Toolbox, die das Buch von Lie begleitet.",
+          "caveat": "Die Seite nennt keine direkte Download-URL; die Dokumentation unter https://www.sintef.no/projectweb/mrst/documentation/ führt Videomodule und Tutorial-Skripte auf."
+        },
+        {
+          "title": "Volve data village (via Databricks Marketplace)",
+          "provider": "Equinor",
+          "type": "dataset",
+          "cost": "Kostenlos für Studierende und Hochschulangehörige unter der Equinor Open Data Licence (Seite nennt keinen Preis)",
+          "url": "https://www.equinor.com/energy/volve-data-sharing",
+          "why": "Rund 40,000 Dateien mit Seismik-, Log-, Modell-, Bohr- und Produktionsdaten aus einem echten Nordseefeld.",
+          "caveat": "Die Lizenzbedingungen schränken die Weitergabe ein; die Seismikdateien sind sehr groß."
+        }
+      ]
+    },
+    "drilling": {
+      "summary": "Kostenloses Material zur Bohrtechnik besteht aus Überblicksvideos und PetroWiki-Themenseiten; es gibt keinen überprüften kostenlosen Fortgeschrittenenkurs zur Bohrtechnik, für mehr Tiefe brauchst du also ein Lehrbuch.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Drilling, Completing, and Producing from Oil and Gas Wells (8-video lecture series)",
+            "provider": "Stanford Understand Energy (YouTube)",
+            "type": "video",
+            "cost": "Kostenlos (YouTube; Preis im Eintrag nicht angegeben)",
+            "url": "https://classcentral.com/classroom/youtube-drilling-completing-and-producing-from-oil-and-gas-wells-lecture-142605",
+            "why": "Verständlicher Überblick über das Bohren, Komplettieren und Fördern von Bohrungen an Land und auf See.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen."
+          },
+          {
+            "title": "Drilling Manual media library",
+            "provider": "Drilling Manual",
+            "type": "video",
+            "cost": "Kostenlos ansehbar, unbestätigt",
+            "url": "https://drillingmanual.com/drilling-manual-media-library",
+            "why": "Video-Playlists zu Richtbohren, Bohrlochkontrolle (Well Control), Verrohrung (Casing), Bohrspülung, Zementation und Bohrberechnungen.",
+            "caveat": "Die Seite bestätigt nicht, dass die Videos kostenlos sind; ihrem Link zu Online-Kursen wurde nicht gefolgt."
+          },
+          {
+            "title": "PNG 301 Introduction to Petroleum and Natural Gas Engineering",
+            "provider": "Penn State e-Education",
+            "type": "course",
+            "cost": "Kostenlos lesbar, solange der öffentliche Zugang besteht; Leistungspunkte erfordern Registrierung",
+            "url": "https://e-education.psu.edu/png301",
+            "why": "Überblick darüber, wie Bohrtechnik, Lagerstättentechnik, Produktion und Anlagentechnik zusammenhängen, mit Fachbegriffen und grundlegenden Berechnungen.",
+            "caveat": "Die Seiten ließen sich ohne Login laden, aber es wurde keine Lizenz- oder Freizugangsangabe gefunden; bestätige das, bevor du dich darauf verlässt."
+          },
+          {
+            "title": "Well control",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Well_control",
+            "why": "Kicks, Shut-in, Driller's Method und Wait-and-Weight-Methode zum Ersticken des Kicks sowie die Formel für die Kill-Spülungsdichte.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Drilling fluids",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Drilling_fluids",
+            "why": "Funktionen der Bohrspülung, wasserbasierte Systeme im Vergleich zu Invertemulsionssystemen sowie Additive.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          }
+        ],
+        "core": [
+          {
+            "title": "Casing design",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Casing_design",
+            "why": "Vor- und Detailauslegung der Verrohrung (Casing) einschließlich Berst-, Kollaps-, Axial- und Triaxiallasten.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Directional drilling",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Directional_drilling",
+            "why": "Bohrlochprofile, Planung, Geosteering und Rotary-Steerable-Systeme.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern. Die Liste der Bohrungstypen wurde nicht dargestellt."
+          }
+        ],
+        "advanced": []
+      },
+      "practice": []
+    },
+    "completions": {
+      "summary": "Die Komplettierung wird durch PetroWiki-Texte zu Perforation, Sandkontrolle und hydraulischem Aufbrechen (Fracking) abgedeckt, mit der SPE-Webinarreihe zum Fracking als Anlaufstelle; einen überprüften kostenlosen Videokurs gibt es nicht.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Drilling, Completing, and Producing from Oil and Gas Wells (8-video lecture series)",
+            "provider": "Stanford Understand Energy (YouTube)",
+            "type": "video",
+            "cost": "Kostenlos (YouTube; Preis im Eintrag nicht angegeben)",
+            "url": "https://classcentral.com/classroom/youtube-drilling-completing-and-producing-from-oil-and-gas-wells-lecture-142605",
+            "why": "Verständlicher Überblick über das Bohren, Komplettieren und Fördern von Bohrungen an Land und auf See.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen."
+          },
+          {
+            "title": "Hydrocarbon Exploration and Production",
+            "provider": "L&T EduTech on Coursera",
+            "type": "course",
+            "cost": "Kostenlose Anmeldung; Materialien und Zertifikat kostenpflichtig, Audit nicht bestätigt",
+            "url": "https://www.coursera.org/learn/hydrocarbon-exploration-and-production",
+            "why": "Einführungsmodul zu Rotary- und Richtbohren, Bohrlochkontrolle und Bohrlochköpfen, mit Komplettierung als einem Thema.",
+            "caveat": "Audit-Zugang nicht bestätigt; geh davon aus, dass er möglicherweise kostenpflichtig ist."
+          },
+          {
+            "title": "Perforating",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Perforating",
+            "why": "Hohlladungen, Phasing, Schussdichte, Unter-/Überdruck (Under-/Overbalance) und Alternativen im offenen Bohrloch.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern. Mehrere Unterabschnitte sind leer."
+          }
+        ],
+        "core": [
+          {
+            "title": "Sand control",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Sand_control",
+            "why": "Warum unverfestigte Formationen Sand fördern, welche Folgen das hat und welche Reinigungsmethoden es gibt.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern. Gravel Pack und Screen-Auslegung sind im abgerufenen Text nicht im Detail behandelt."
+          },
+          {
+            "title": "Hydraulic fracturing in tight gas reservoirs",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Hydraulic_fracturing_in_tight_gas_reservoirs",
+            "why": "Auslegung, Auswahl geeigneter Bohrungen, Fluide, Stützmittel (Proppant), Durchführung und Auswertung nach dem Frac.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "PEH: Hydraulic Fracturing (Holditch, Vol. IV Ch. 8)",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/PEH:Hydraulic_Fracturing",
+            "why": "Handbuchkapitel zu In-situ-Spannung, Minifrac, PKN/KGD-Modellen, Stützmitteln, Säurefracking und Netto-Druck-Analyse.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "SPE Hydraulic Fracturing Technical Section",
+          "provider": "Society of Petroleum Engineers",
+          "type": "notes",
+          "cost": "Kosten der Webinare nicht angegeben; Diskussionen erfordern Login",
+          "url": "https://connect.spe.org/hydraulicfracturing",
+          "why": "Monatliche technische Webinarreihe und Community zum hydraulischen Aufbrechen (Fracking).",
+          "caveat": "Kostenloser Status nicht überprüft; auf der Seite wird eine Mitgliedschaft vorgeschlagen."
+        }
+      ]
+    },
+    "production": {
+      "summary": "Gehe von einer Einführung bei Alison und PetroWiki über Nodal Analysis und die NPTEL-Kurse zu Gas und Anlagen bis zur Inflow-Outflow-Theorie, mit Volve-Produktionsdaten zum Üben.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Oil and Gas Production Technology",
+            "provider": "Alison",
+            "type": "course",
+            "cost": "Kostenlos; CPD-Zertifikat angeboten, Preis nicht angegeben",
+            "url": "https://alison.com/course/oil-and-gas-production-technology",
+            "why": "3-4 Stunden zu Bohrlochköpfen, Separatoren, Durchflussmessern, Eruptionskreuzen (Christmas Trees) und Fackelsystemen.",
+            "caveat": "Zertifikatspreis nicht bestätigt."
+          },
+          {
+            "title": "Artificial lift",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Artificial_lift",
+            "why": "Gestängetiefpumpen, ESP, Gaslift, Plunger Lift, PCP und Auswahlkriterien.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Nodal analysis",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/Nodal_analysis",
+            "why": "Inflow-/Outflow-Kurven, Auslegung von Choke und Steigrohr (Tubing), mit zwei durchgerechneten Beispielen.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          }
+        ],
+        "core": [
+          {
+            "title": "Petroleum Reservoir Dynamics",
+            "provider": "Open Textbook Library (University of Minnesota)",
+            "type": "book",
+            "cost": "Kostenlos (CC BY-NC)",
+            "url": "https://open.umn.edu/opentextbooks/textbooks/petroleum-reservoir-dynamics",
+            "why": "Neun Kapitel zu Darcy-Strömung, Bohrlochtests, Produktivitätsindex, Zufluss und Nodal Analysis, mit Quizfragen.",
+            "caveat": "Der Autor ist auf der Katalogseite nicht genannt."
+          },
+          {
+            "title": "PEH: Inflow and Outflow Performance (Wiggins, Vol. IV Ch. 1)",
+            "provider": "SPE PetroWiki",
+            "type": "wiki",
+            "cost": "Kostenlos lesbar",
+            "url": "https://petrowiki.spe.org/PEH:Inflow_and_Outflow_Performance",
+            "why": "IPR-Methoden (Vogel, Fetkovich), Mehrphasenkorrelationen im Bohrloch, Chokes und Systemanalyse.",
+            "caveat": "Nur-Lese-Referenz; PetroWiki weist darauf hin, dass die Inhalte nur für den persönlichen Gebrauch bestimmt sind und zu OnePetro umziehen, daher können sich Links ändern."
+          },
+          {
+            "title": "Natural Gas Engineering (Prof. Pankaj Tiwari, IIT Guwahati)",
+            "provider": "NPTEL / SWAYAM",
+            "type": "course",
+            "cost": "Kostenlos zum Lernen; optionale beaufsichtigte Zertifikatsprüfung Rs 1000",
+            "url": "https://nptel.ac.in/courses/103103140",
+            "why": "Bohrlochleistung, Nodal Analysis, Separatorauslegung, Gasaufbereitung und Pipelinestrom.",
+            "caveat": "Die Notizen bestätigten den kostenlosen Status auf der Kursseite selbst nicht; laut NPTEL-FAQ sind Videos und Aufgaben kostenlos und die Prüfungsgebühr beträgt Rs 1000 pro Kurs (FAQ von 2018, aktuelle Gebühr prüfen)."
+          },
+          {
+            "title": "Surface Facilities for Oil and Gas Handling (Prof. Abdus Samad, IIT Madras)",
+            "provider": "NPTEL / SWAYAM",
+            "type": "course",
+            "cost": "Kostenlos zum Lernen; optionale beaufsichtigte Zertifikatsprüfung Rs 1000",
+            "url": "https://www.classcentral.com/course/swayam-surface-facilities-for-oil-and-gas-handling-269781",
+            "why": "Zwölf Wochen zu Separatoren, Rohölaufbereitung, Produktionswasser, Gastrocknung und Gasentschwefelung, Lagerung und Verdichtern.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen. Die NPTEL-Seite (https://nptel.ac.in/courses/114106443) wurde nicht dargestellt, und der Kurs ist möglicherweise nicht mehr verfügbar. Die Notizen bestätigten den kostenlosen Status auf der Kursseite selbst nicht; laut NPTEL-FAQ sind Videos und Aufgaben kostenlos und die Prüfungsgebühr beträgt Rs 1000 pro Kurs (FAQ von 2018, aktuelle Gebühr prüfen)."
+          },
+          {
+            "title": "Production Engineering",
+            "provider": "Cambridge University Press on XuetangX",
+            "type": "course",
+            "cost": "Kostenloser Status nicht bestätigt; Zertifikat ab einer Punktzahl von 60, Preis nicht angegeben",
+            "url": "https://classcentral.com/course/xuetangx-production-engineering-376210",
+            "why": "IPR, Strömung im Bohrloch, Nodal Analysis, Gaslift, Gestängetiefpumpen und Stimulation.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen. Kostenloser Status nicht bestätigt."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "Production Optimization Using Nodal Analysis, Lecture 1",
+            "provider": "BUOG SPE Student Chapter (YouTube)",
+            "type": "video",
+            "cost": "Kostenlos (YouTube; kostenloser Status im Eintrag nicht angegeben)",
+            "url": "https://classcentral.com/course/youtube-lecture-1-production-optimization-using-nodal-analysis-344631",
+            "why": "IPR/TPR-Kurven, Arbeitspunkt und Flow Assurance als Produktionsthema.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen. Das Video selbst wurde nicht abgerufen."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "Volve data village (via Databricks Marketplace)",
+          "provider": "Equinor",
+          "type": "dataset",
+          "cost": "Kostenlos für Studierende und Hochschulangehörige unter der Equinor Open Data Licence (Seite nennt keinen Preis)",
+          "url": "https://www.equinor.com/energy/volve-data-sharing",
+          "why": "Rund 40,000 Dateien mit Seismik-, Log-, Modell-, Bohr- und Produktionsdaten aus einem echten Nordseefeld.",
+          "caveat": "Die Lizenzbedingungen schränken die Weitergabe ein; die Seismikdateien sind sehr groß."
+        }
+      ]
+    },
+    "midstream": {
+      "summary": "Lerne die Midstream-Kette in kurzen Überblicken von Coursera und Penn State kennen und baue dann Können in der kostenlosen Prozesssimulation DWSIM auf, gestützt durch MIT-Kurse zu Thermodynamik und Regelung.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Oil & Gas Industry Operations and Markets",
+            "provider": "Duke University on Coursera",
+            "type": "course",
+            "cost": "Kostenlose Anmeldung; Audit nicht bestätigt, Zertifikat kostenpflichtig",
+            "url": "https://www.coursera.org/learn/oilandgas",
+            "why": "Rund 8 Stunden, darunter Lektionen zu Midstream für Erdöl und Erdgas, LNG und Transport.",
+            "caveat": "Audit-Zugang nicht bestätigt."
+          },
+          {
+            "title": "From Wellhead to Refinery: Midstream Oil and Gas Processing",
+            "provider": "L&T EduTech on Coursera",
+            "type": "course",
+            "cost": "Kostenlose Anmeldung; Materialien und Zertifikat kostenpflichtig, Audit nicht bestätigt",
+            "url": "https://www.coursera.org/learn/from-wellhead-to-refinery-midstream-oil-and-gas-processing",
+            "why": "Vier Module, etwa 8 Stunden, zur Midstream-Aufbereitung.",
+            "caveat": "Audit-Zugang nicht eindeutig angegeben."
+          },
+          {
+            "title": "FSC 432 Lesson 12: Natural Gas Processing",
+            "provider": "Penn State",
+            "type": "notes",
+            "cost": "Zugangsbedingungen nicht angegeben",
+            "url": "https://courses.ems.psu.edu/fsc432/book/export/html/532",
+            "why": "Abtrennung von Kondensat und Wasser, Sauergasentfernung, Trocknung, NGL-Gewinnung und Pipeline-Spezifikationen.",
+            "caveat": "Über die Suche auffindbar; Open Access plausibel, aber unbestätigt; LNG wird nur kurz behandelt."
+          }
+        ],
+        "core": [
+          {
+            "title": "DWSIM open-source process simulator",
+            "provider": "DWSIM",
+            "type": "software",
+            "cost": "Kostenlos (GPL v3); einige erweiterte Funktionen nur über Patreon",
+            "url": "https://dwsim.org/",
+            "why": "Kostenloser Simulator für Flash, Destillation, Wärmeübertrager und Gasaufbereitung.",
+            "caveat": "Die Tutorial-Tracks Pipe Networks, Operator Training und PVT/Reservoir sind nur über Patreon verfügbar."
+          },
+          {
+            "title": "DWSIM Tutorials",
+            "provider": "DWSIM",
+            "type": "notes",
+            "cost": "Kostenlos für die Sets Fundamentals, Beginner, Intermediate und Advanced; einige Tracks über Patreon",
+            "url": "https://dwsim.org/tutorials/en/",
+            "why": "Rund 70 Tutorials für den kostenlosen Simulator, darunter zu Erdgasaufbereitung und Phasenhüllkurven.",
+            "caveat": "Benötigt DWSIM v10 oder neuer; keine Lizenz angegeben."
+          },
+          {
+            "title": "MIT OCW 10.40 Chemical Engineering Thermodynamics (Fall 2003)",
+            "provider": "MIT OpenCourseWare",
+            "type": "course",
+            "cost": "Kostenlos (CC BY-NC-SA 4.0)",
+            "url": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/",
+            "why": "Phasen- und chemische Gleichgewichte von Mehrkomponentensystemen, die Theorie hinter der Prozesssimulation.",
+            "caveat": "Masterniveau; Vorlesungsskripte nicht bestätigt."
+          },
+          {
+            "title": "Process Simulation Using DWSIM lab manual (SASTRA FOSSEE)",
+            "provider": "FOSSEE / SASTRA",
+            "type": "notes",
+            "cost": "Kostenlos (öffentlich gehostet; Lizenz nicht angegeben)",
+            "url": "https://primary.fossee.in/dwsim/manuals/SASTRA-FOSSEE-DWSIM-v02-30Dec17.pdf",
+            "why": "Elf durchgerechnete DWSIM-Übungen zu Flash, Destillation, Erhitzern und Wärmeübertragern.",
+            "caveat": "Geschrieben für die DWSIM-5.1-Classic-Oberfläche (2017); die Menüs unterscheiden sich in aktuellen Versionen."
+          },
+          {
+            "title": "Natural Gas Engineering (Prof. Pankaj Tiwari, IIT Guwahati)",
+            "provider": "NPTEL / SWAYAM",
+            "type": "course",
+            "cost": "Kostenlos zum Lernen; optionale beaufsichtigte Zertifikatsprüfung Rs 1000",
+            "url": "https://nptel.ac.in/courses/103103140",
+            "why": "Bohrlochleistung, Nodal Analysis, Separatorauslegung, Gasaufbereitung und Pipelinestrom.",
+            "caveat": "Die Notizen bestätigten den kostenlosen Status auf der Kursseite selbst nicht; laut NPTEL-FAQ sind Videos und Aufgaben kostenlos und die Prüfungsgebühr beträgt Rs 1000 pro Kurs (FAQ von 2018, aktuelle Gebühr prüfen)."
+          },
+          {
+            "title": "Surface Facilities for Oil and Gas Handling (Prof. Abdus Samad, IIT Madras)",
+            "provider": "NPTEL / SWAYAM",
+            "type": "course",
+            "cost": "Kostenlos zum Lernen; optionale beaufsichtigte Zertifikatsprüfung Rs 1000",
+            "url": "https://www.classcentral.com/course/swayam-surface-facilities-for-oil-and-gas-handling-269781",
+            "why": "Zwölf Wochen zu Separatoren, Rohölaufbereitung, Produktionswasser, Gastrocknung und Gasentschwefelung, Lagerung und Verdichtern.",
+            "caveat": "Nur Class-Central-Eintrag; die Seite des Anbieters wurde nicht zur Überprüfung herangezogen. Die NPTEL-Seite (https://nptel.ac.in/courses/114106443) wurde nicht dargestellt, und der Kurs ist möglicherweise nicht mehr verfügbar. Die Notizen bestätigten den kostenlosen Status auf der Kursseite selbst nicht; laut NPTEL-FAQ sind Videos und Aufgaben kostenlos und die Prüfungsgebühr beträgt Rs 1000 pro Kurs (FAQ von 2018, aktuelle Gebühr prüfen)."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "MIT OCW 10.450 Process Dynamics, Operations, and Control (Spring 2006)",
+            "provider": "MIT OpenCourseWare",
+            "type": "course",
+            "cost": "Kostenlos (CC BY-NC-SA 4.0)",
+            "url": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/",
+            "why": "Prozessmodellierung sowie Feedback-/Feedforward-Regelung für den Anlagenbetrieb.",
+            "caveat": "Masterniveau."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "DWSIM open-source process simulator",
+          "provider": "DWSIM",
+          "type": "software",
+          "cost": "Kostenlos (GPL v3); einige erweiterte Funktionen nur über Patreon",
+          "url": "https://dwsim.org/",
+          "why": "Kostenloser Simulator für Flash, Destillation, Wärmeübertrager und Gasaufbereitung.",
+          "caveat": "Die Tutorial-Tracks Pipe Networks, Operator Training und PVT/Reservoir sind nur über Patreon verfügbar."
+        },
+        {
+          "title": "DWSIM Tutorials",
+          "provider": "DWSIM",
+          "type": "notes",
+          "cost": "Kostenlos für die Sets Fundamentals, Beginner, Intermediate und Advanced; einige Tracks über Patreon",
+          "url": "https://dwsim.org/tutorials/en/",
+          "why": "Rund 70 Tutorials für den kostenlosen Simulator, darunter zu Erdgasaufbereitung und Phasenhüllkurven.",
+          "caveat": "Benötigt DWSIM v10 oder neuer; keine Lizenz angegeben."
+        },
+        {
+          "title": "Process Simulation Using DWSIM lab manual (SASTRA FOSSEE)",
+          "provider": "FOSSEE / SASTRA",
+          "type": "notes",
+          "cost": "Kostenlos (öffentlich gehostet; Lizenz nicht angegeben)",
+          "url": "https://primary.fossee.in/dwsim/manuals/SASTRA-FOSSEE-DWSIM-v02-30Dec17.pdf",
+          "why": "Elf durchgerechnete DWSIM-Übungen zu Flash, Destillation, Erhitzern und Wärmeübertragern.",
+          "caveat": "Geschrieben für die DWSIM-5.1-Classic-Oberfläche (2017); die Menüs unterscheiden sich in aktuellen Versionen."
+        }
+      ]
+    },
+    "hse": {
+      "summary": "Kostenloses HSE-Lernen reicht von den Grundlagen bei OpenLearn und Alison über Referenzmaterial von Behörden, IOGP und CCPS bis zu einer HAZOP-Einführung der IChemE; alle akkreditierten Kurse sind kostenpflichtig.",
+      "levels": {
+        "foundations": [
+          {
+            "title": "Integrated safety, health and environmental management: An introduction",
+            "provider": "The Open University (OpenLearn)",
+            "type": "course",
+            "cost": "Kostenlos; kostenlose Teilnahmebescheinigung (Statement of Participation)",
+            "url": "https://www.open.edu/openlearn/digital-computing/integrated-safety-health-and-environmental-management-an-introduction",
+            "why": "15 Stunden zu Risiko, Unfallursachen, integrierten Managementsystemen und Notfallplanung.",
+            "caveat": "Allgemeiner Industriekurs, nicht speziell auf Erdöl und Erdgas bezogen."
+          },
+          {
+            "title": "Oil and Gas Management - Health and Safety",
+            "provider": "Alison",
+            "type": "course",
+            "cost": "Kostenlos; CPD-Zertifikat angeboten, Preis nicht angegeben",
+            "url": "https://alison.com/course/oil-and-gas-management-health-and-safety",
+            "why": "3-4 Stunden zu Gefahrenidentifikation, Pipeline-Integrität und Risikobewertung.",
+            "caveat": "Die Modulliste auf der Seite war leer; Zertifikatspreis nicht bestätigt."
+          }
+        ],
+        "core": [
+          {
+            "title": "OSHA Oil and Gas Extraction resources",
+            "provider": "US Occupational Safety and Health Administration",
+            "type": "notes",
+            "cost": "Kostenlos (Veröffentlichungen der US-Regierung; die Seite bezeichnet sie nicht als kostenlos)",
+            "url": "https://www.osha.gov/oil-and-gas-extraction/resources",
+            "why": "Fatal Facts, H2S-Leitfäden, NIOSH-Berichte zu Todesfällen und Rig-Check-Formulare.",
+            "caveat": "Auf einzelne Gefahren ausgerichtet statt auf Prozesssicherheit."
+          },
+          {
+            "title": "OGMP 2.0 frequently asked questions",
+            "provider": "UNEP Oil and Gas Methane Partnership",
+            "type": "notes",
+            "cost": "Kostenloser Zugang nicht ausdrücklich angegeben",
+            "url": "https://www.ogmpartnership.org/frequently-asked-questions",
+            "why": "Erklärt das fünfstufige Rahmenwerk zur Methan-Berichterstattung und verweist auf technische Leitlinien.",
+            "caveat": "Die Leitfaden-PDFs wurden nicht abgerufen."
+          },
+          {
+            "title": "Process Safety Fundamentals",
+            "provider": "IOGP",
+            "type": "notes",
+            "cost": "Direkte Downloads auf der Seite; Preis von Report 638 nicht angegeben",
+            "url": "https://www.iogp.org/workstreams/safety/safety/process-safety/fundamentals/",
+            "why": "Zehn Grundregeln mit Postern, Foliensätzen und Leitfadenkarten für Mitarbeitende vor Ort.",
+            "caveat": ""
+          },
+          {
+            "title": "Process Safety Beacon archive (Nov 2001 to Jan 2025)",
+            "provider": "AIChE CCPS",
+            "type": "notes",
+            "cost": "Kostenlos herunterladbar; nichtkommerzielle Vervielfältigung für Bildungszwecke erwünscht",
+            "url": "https://aiche.org/ccps/resources/process-safety-beacon/archives",
+            "why": "Einseitige Lehren aus Unfallfällen, nutzbar als wöchentliche Lektüre.",
+            "caveat": "Für die kommerzielle Wiederverwendung ist die schriftliche Zustimmung des AIChE nötig."
+          }
+        ],
+        "advanced": [
+          {
+            "title": "HAZOP basics, Section B4 lecture notes (F.K. Crawley)",
+            "provider": "IChemE (hosted PDF)",
+            "type": "notes",
+            "cost": "Kostenlos lesbar (Copyright University of Strathclyde)",
+            "url": "https://www.icheme.org/media/10893/part-b.pdf",
+            "why": "Knoten, Leitworte, Arbeitsblätter, Rollen von Moderator und Protokollführer sowie HAZOP im Vergleich zu HAZID.",
+            "caveat": "Nur ein Link; nicht weiterverbreiten. Kein anerkannter, akkreditierter Kurs."
+          }
+        ]
+      },
+      "practice": [
+        {
+          "title": "CSB Video Room",
+          "provider": "US Chemical Safety Board",
+          "type": "video",
+          "cost": "Kostenlos (kein Preis angezeigt)",
+          "url": "https://www.csb.gov/videos/",
+          "why": "Untersuchungsvideos zu Raffineriebränden und -explosionen zum Lernen an Fallbeispielen.",
+          "caveat": "Deepwater Horizon/Macondo ist nicht aufgeführt; die Fälle sind Raffinerieereignisse."
+        },
+        {
+          "title": "Process Safety Beacon archive (Nov 2001 to Jan 2025)",
+          "provider": "AIChE CCPS",
+          "type": "notes",
+          "cost": "Kostenlos herunterladbar; nichtkommerzielle Vervielfältigung für Bildungszwecke erwünscht",
+          "url": "https://aiche.org/ccps/resources/process-safety-beacon/archives",
+          "why": "Einseitige Lehren aus Unfallfällen, nutzbar als wöchentliche Lektüre.",
+          "caveat": "Für die kommerzielle Wiederverwendung ist die schriftliche Zustimmung des AIChE nötig."
+        }
+      ]
+    }
+  },
+  "credentials": [
+    {
+      "name": "NPTEL certificate (proctored exam)",
+      "cost": "Kurs kostenlos; Prüfung Rs 1000 pro Kurs (Indien)",
+      "what": "Optionales IIT-E-Zertifikat nach einer Präsenzprüfung; erforderlich sind ein Aufgabendurchschnitt und eine Prüfungspunktzahl von jeweils mindestens 40/100.",
+      "url": "https://archive.nptel.ac.in/noc/noc_faq.html",
+      "source_note": "NPTEL-FAQ, Gebühr von einer Seite mit Stand 2018; aktuelle Gebühr nicht bestätigt; Kandidaten außerhalb Indiens müssen NPTEL per E-Mail kontaktieren."
+    },
+    {
+      "name": "OpenLearn Statement of Participation",
+      "cost": "Kostenlos",
+      "what": "Kostenlose PDF-Bescheinigung ohne formale Anerkennung, nachdem man jede Seite gelesen und die Quizfragen abgeschlossen hat.",
+      "url": "https://www.open.edu/openlearn/get-started/frequently-asked-questions/understanding-statements-participation",
+      "source_note": "OpenLearn-FAQ; die Seite ist über acht Jahre alt."
+    },
+    {
+      "name": "edX audit track",
+      "cost": "Kostenlos (Audit); Preis des verifizierten Zertifikats auf der Seite nicht aufgeführt",
+      "what": "Kostenloser Zugang für die geschätzte Kursdauer, ohne Zertifikat und ohne benotete Aufgaben.",
+      "url": "https://support.edx.org/hc/en-us/articles/360013426573-What-are-the-differences-between-audit-free-and-verified-paid-courses",
+      "source_note": "edX-Support-Artikel."
+    },
+    {
+      "name": "Coursera financial aid",
+      "cost": "Gebührenerlass; keine Kosten bei Genehmigung (Sekundärquellen)",
+      "what": "Angenommene Lernende können benotete Aufgaben bearbeiten und ein Zertifikat erwerben; die Prüfung des Antrags dauert bis zu zwei Wochen.",
+      "url": "https://www.classcentral.com/help/coursera-financial-aid",
+      "source_note": "Teilweise überprüft: Zusammenfassung aus zweiter Hand von Class Central; die eigenen Richtlinienseiten von Coursera ließen sich nicht laden; der Blog von 2015 unter https://blog.coursera.org/courseras-financial-aid-what-it-is-and-who-is/ ist möglicherweise veraltet."
+    },
+    {
+      "name": "Kaggle Learn course certificates",
+      "cost": "Kurse als kostenfrei beschrieben; Zertifikatsgebühr auf keiner Seite gefunden",
+      "what": "Abschlusszertifikate für Python, Pandas und Datenvisualisierung.",
+      "url": "https://www.kaggle.com/learn",
+      "source_note": "Teilweise überprüft: Beispielzertifikat unter https://kaggle.com/learn/certification/simranpanthi/intro-to-machine-learning; eine ausdrückliche Aussage zur Kostenfreiheit wurde nicht gefunden."
+    },
+    {
+      "name": "Alison CPD certificate",
+      "cost": "Zertifikatspreis auf der Seite nicht angegeben",
+      "what": "CPD-akkreditiertes Zertifikat für die Alison-Kurse zu Erdöl und Erdgas; der Kurs selbst ist kostenlos.",
+      "url": "https://alison.com/course/oil-and-gas-management-health-and-safety",
+      "source_note": "Alison-Seite; Zertifikatskosten nicht bestätigt."
+    },
+    {
+      "name": "AAPG student membership",
+      "cost": "USD 10 pro Jahr",
+      "what": "Online-Zugang zu EXPLORER und AAPG BULLETIN, Career Center und kostenlose Mitgliedschaft in den Divisionen EMD und DEG.",
+      "url": "https://www.aapg.org/about/membership/types/student",
+      "source_note": "AAPG-Seite; günstig, aber nicht kostenlos."
+    },
+    {
+      "name": "SEG student membership",
+      "cost": "USD 26 (hohes Einkommen), USD 13 (gehobenes mittleres), USD 6 (Gruppen I-II) pro Jahr",
+      "what": "Studierendenmitgliedschaft inklusive The Leading Edge; der Tarif richtet sich nach Staatsbürgerschaft oder Arbeitswohnsitz.",
+      "url": "https://seg.org/membership/types/",
+      "source_note": "SEG-Mitgliedschaftsseite; günstig, aber nicht kostenlos."
+    },
+    {
+      "name": "SPE student membership (from 2027)",
+      "cost": "USD 25 hohes Einkommen, USD 15 gehobenes mittleres, USD 10 unteres mittleres, USD 5 niedriges Einkommen (von der SPE gefördert; die SPE übernimmt die Gebühren für niedriges Einkommen 2027-2029)",
+      "what": "Mitgliedschaft in der Fachgesellschaft für Studierende an Universitäten mit Erdöl- oder verwandten Studiengängen; ab 2027 nicht mehr kostenlos.",
+      "url": "https://www.spe.org/students/faq/",
+      "source_note": "SPE-FAQ für Studierende; Meldung unter https://jpt.spe.org/spe-reintroduces-student-membership-fees-in-2027-to-strengthen-long-term-support-for-student-programs."
+    },
+    {
+      "name": "PAID: NEBOSH International General Certificate",
+      "cost": "GBP 95 Anmeldegebühr pro Einheit (GIC1) und pro Aufgabe (GIC2), ab 1 Apr 2026; Unterricht extra",
+      "what": "Anerkannte HSE-Qualifikation; nur die Anmeldegebühr.",
+      "url": "https://www.nebosh.org.uk/documents/learner-fees-list-01-april-2026-onwards/fin015-learner-fees-list-v21-from-010426.pdf",
+      "source_note": "NEBOSH-Gebührenliste für Lernende; kostenpflichtig."
+    },
+    {
+      "name": "PAID: IWCF well control assessment",
+      "cost": "GBP 140 auf Papier oder GBP 99.75 online pro Kandidat (USD 210 / 149.65), zzgl. MwSt.; Schulungskosten separat",
+      "what": "Branchenübliche Prüfung zur Zertifizierung in Bohrlochkontrolle (Well Control).",
+      "url": "https://www.iwcf.org/wp-content/uploads/2025/11/Schedule-of-Fees-2026.pdf",
+      "source_note": "IWCF-Gebührenverzeichnis 2026; kostenpflichtig."
+    },
+    {
+      "name": "PAID: IADC WellSharp Live",
+      "cost": "Keine Dollarbeträge auf der Seite; Testcodes müssen gekauft werden",
+      "what": "Zertifizierung in Bohrlochkontrolle (Well Control) mit Online-Beaufsichtigung.",
+      "url": "https://iadc.org/?p=394027",
+      "source_note": "IADC-Seite; kostenpflichtig, Preis nicht überprüft."
+    },
+    {
+      "name": "PAID: PETEX Oilwell Drilling Primer e-course",
+      "cost": "USD 695, 12-Monats-Lizenz (Währung auf der Seite nicht angegeben)",
+      "what": "E-Kurs der UT Austin mit 3.5 CEU, Zertifikat und Badge.",
+      "url": "https://petex.utexas.edu/e-learning/ecourses/378-primer-ecourse",
+      "source_note": "PETEX-Seite; kostenpflichtig."
+    },
+    {
+      "name": "PAID: PETEX Elementary Drilling e-course",
+      "cost": "USD 595, 12-Monats-Lizenz (Währung auf der Seite nicht angegeben)",
+      "what": "Einführender E-Kurs zur Bohrtechnik der UT Austin.",
+      "url": "https://petex.utexas.edu/e-learning/ecourses/371-elementary-drilling-ecourse",
+      "source_note": "PETEX-Seite; kostenpflichtig."
+    },
+    {
+      "name": "PAID: SPE Drilling Fluids and the Circulating System",
+      "cost": "USD 115 für SPE-Mitglieder, USD 150 für Nichtmitglieder",
+      "what": "SPE-Kurs, 0.33 CEU / 3.3 PDH.",
+      "url": "https://streaming.spe.org/drilling-fluids-and-the-circulating-system-1",
+      "source_note": "SPE-Energy-Stream-Seite; kostenpflichtig."
+    },
+    {
+      "name": "PAID: OPITO Introduction to the Oil and Gas Industry (eLearning)",
+      "cost": "GBP 61.50",
+      "what": "Open-Learning-Einheit, die zu einem OPITO-Zertifikat beiträgt.",
+      "url": "https://opito.com/for-learners-opito/open-and-e-learning",
+      "source_note": "OPITO-Seite; alle aufgeführten Kurse sind kostenpflichtig."
+    },
+    {
+      "name": "PAID: IChemE An Introduction to HAZOP",
+      "cost": "GBP 819 + MwSt. für eine Mehrbenutzerlizenz (bis zu 10); Preis für Einzelnutzer nicht aufgeführt",
+      "what": "Online-HAZOP-Kurs von etwa 2 Stunden.",
+      "url": "https://www.icheme.org/career/training/online-courses/an-introduction-to-hazop/",
+      "source_note": "IChemE-Seite; kostenpflichtig."
+    }
+  ]
+}

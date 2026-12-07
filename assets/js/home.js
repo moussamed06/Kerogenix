@@ -20,7 +20,7 @@ fr:{
  stages:[[0,'Surface'],[1,'Forage du trou 36″'],[80,'Descente du tube guide 30″'],[600,'Descente du cuvelage de surface 20″'],[1800,'Descente du cuvelage 13⅜″'],[2900,'Descente du cuvelage de production 9⅝″'],[3100,'Dans la zone productrice'],[3260,'Sous la zone productrice, pose du liner 7″'],[3400,'Approche de la profondeur finale'],[3480,'Profondeur finale atteinte']]
 },
 de:{
- md:'MD (m)',surface:'OBERFLÄCHE',pay:'SPEICHER',perfs:'Perfs',m:'m',liner:'Liner',
+ md:'MD (m)',surface:'OBERFLÄCHE',pay:'LAGERSTÄTTE',perfs:'Perfs',m:'m',liner:'Liner',
  stages:[[0,'Oberfläche'],[1,'Bohren des 36″-Lochs'],[80,'Einbau des 30″-Standrohrs'],[600,'Einbau der 20″-Oberflächenrohrtour'],[1800,'Einbau der 13⅜″-Rohrtour'],[2900,'Einbau der 9⅝″-Produktionsrohrtour'],[3100,'In der Lagerstätte'],[3260,'Unter der Lagerstätte, Setzen des 7″-Liners'],[3400,'Endteufe in Sicht'],[3480,'Endteufe erreicht']]
 },
 es:{

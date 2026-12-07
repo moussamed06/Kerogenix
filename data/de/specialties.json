@@ -1,0 +1,560 @@
+{
+  "as_of": "2026-12-05",
+  "specialties": [
+    {
+      "id": "geoscience",
+      "name": "Geowissenschaften & Petrophysik",
+      "summary": "Geowissenschaftler/innen und Petrophysiker/innen finden heraus, wo Kohlenwasserstoffe eingeschlossen sein könnten und wie viel Porenraum das Gestein dafür bietet. Sie werten Seismik, Bohrlochmessungen (Logs) und Kernproben aus und bauen so ein Bild des Untergrunds auf. Ihre Karten und Modelle entscheiden, wo Bohrungen angesetzt werden.",
+      "what_you_do": [
+        "Seismische Daten interpretieren, um Störungen und geologische Horizonte zu kartieren",
+        "Bohrlochmessungen auswerten, um Porosität, Wassersättigung und Nettomächtigkeit (Net Pay) abzuschätzen",
+        "Formationen zwischen Bohrungen korrelieren und stratigraphische Modelle erstellen",
+        "3D-Geologiemodelle bauen, die Lagerstätteningenieur/innen nutzen können",
+        "Kernbohr- und Messprogramme gemeinsam mit Bohr- und Lagerstättenteams planen"
+      ],
+      "key_courses": [
+        "Petrophysik",
+        "Strukturgeologie",
+        "Seismische Interpretation",
+        "Sedimentologie und Stratigraphie"
+      ],
+      "signature_drawing": "Kombiniertes Bohrlochmessungs-Diagramm (Gamma-Ray-, Widerstands- und Dichte-Neutron-Logs in Spuren) mit interpretierter Lithologie und Fluidsäulen",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber (Explorations- und Untergrundteams)",
+        "Servicegesellschaften für Ölfelder (Messung und Interpretation)",
+        "Geowissenschaftliche Software- und Beratungsfirmen",
+        "Nationale Ölgesellschaften",
+        "Staatliche geologische Dienste"
+      ],
+      "software": [
+        {
+          "name": "Petrel",
+          "vendor": "SLB",
+          "use": "Integrierte Interpretation von der Seismik bis zur Simulation und 3D-Geomodellierung",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Techlog",
+          "vendor": "SLB",
+          "use": "Bohrlochdatenverwaltung und petrophysikalische Log-Analyse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "Interactive Petrophysics (IP)",
+          "vendor": "LR (Lloyd's Register)",
+          "use": "Bohrlochmessungsanalyse und petrophysikalische Interpretation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "LR-Seite zur IP-Bohrlochanalysesoftware",
+          "source_url": "https://www.lr.org/en/ip-well-analysis-software/"
+        },
+        {
+          "name": "OpendTect",
+          "vendor": "dGB Earth Sciences",
+          "use": "Offene Plattform für seismische Interpretation mit Attributanalyse",
+          "free_for_students": true,
+          "verified": true,
+          "source_name": "dGB-Earth-Sciences-Seite zu OpendTect",
+          "source_url": "https://www.dgbes.com/software/opendtect/"
+        },
+        {
+          "name": "PaleoScan",
+          "vendor": "Eliis",
+          "use": "Seismische Interpretation mit automatisierter Horizont- und stratigraphischer Modellierung",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Website von Eliis",
+          "source_url": "https://eliis-geo.com/about-us"
+        },
+        {
+          "name": "Kingdom",
+          "vendor": "S&P Global Commodity Insights (Verkauf an SLB im April 2026 angekündigt, bei der letzten Prüfung nicht abgeschlossen)",
+          "use": "Seismische und geologische Interpretation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Newsroom: Übernahme des Upstream-Softwareportfolios von S&P Global",
+          "source_url": "https://www.slb.com/newsroom/updates/2026/2026-0423-sp-global-acquisition"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "reservoir",
+      "name": "Lagerstättentechnik",
+      "summary": "Lagerstätteningenieur/innen schätzen ab, wie viel Erdöl und Erdgas ein Feld enthält und wie viel davon gewonnen werden kann. Sie bauen Computersimulationsmodelle und gleichen sie mit der Förderhistorie ab. Ihre Prognosen bestimmen die Zahl der Bohrungen, die Gewinnungsverfahren und die Investitionen.",
+      "what_you_do": [
+        "Lagerstättensimulationsmodelle aufbauen und per History Matching anpassen",
+        "Ursprünglich vorhandene Kohlenwasserstoffmenge (In-Place) und gewinnbare Reserven abschätzen",
+        "Wasserflutung, Gasinjektion und andere Gewinnungsverfahren planen",
+        "Förderung prognostizieren und Anzahl und Lage der Bohrungen empfehlen",
+        "Druckaufbautests (Pressure Transient Tests) und Förderratendaten analysieren"
+      ],
+      "key_courses": [
+        "Lagerstättentechnik",
+        "Lagerstättensimulation",
+        "Bohrlochtests (Well Testing)",
+        "Tertiäre Erdölgewinnung (EOR)"
+      ],
+      "signature_drawing": "History-Match-Diagramm, das simulierte und gemessene Förderraten und den Bohrlochsohlendruck über die Zeit vergleicht",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber",
+        "Beratungen für Lagerstättentechnik",
+        "Nationale Ölgesellschaften",
+        "Anbieter von Lagerstättensimulationssoftware"
+      ],
+      "software": [
+        {
+          "name": "ECLIPSE",
+          "vendor": "SLB",
+          "use": "Black-Oil- und kompositionelle Lagerstättensimulation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "INTERSECT",
+          "vendor": "SLB",
+          "use": "Hochauflösende Lagerstättensimulation für komplexe Modelle",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "CMG IMEX / GEM / STARS",
+          "vendor": "Computer Modelling Group (CMG)",
+          "use": "Black-Oil- (IMEX), kompositionelle (GEM) und thermische (STARS) Lagerstättensimulatoren",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "CMG-Downloads und Markenseiten",
+          "source_url": "https://www.cmgl.ca/sdm_downloads"
+        },
+        {
+          "name": "tNavigator",
+          "vendor": "Rock Flow Dynamics",
+          "use": "Lagerstättensimulation mit integrierten Modellierungs-Workflows",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Rock-Flow-Dynamics-Seite zur Lizenzspende",
+          "source_url": "https://www.rfdyn.com/rfd-tnavlicensedonation"
+        },
+        {
+          "name": "Nexus",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Lagerstättensimulation und Förderprognose",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton-Softwareseite",
+          "source_url": "https://halliburton.com/en/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "drilling",
+      "name": "Bohrtechnik",
+      "summary": "Bohringenieur/innen planen und überwachen die Bohrungen, die bis zur Lagerstätte reichen. Sie legen fest, wie tief gebohrt wird, welche Verrohrung (Casing) eingebaut wird, welche Bohrspülung zum Einsatz kommt und wohin die Bohrung gesteuert wird. Die Bohrung unter Kontrolle und auf Kurs zu halten, ist der Kern des Berufs.",
+      "what_you_do": [
+        "Verrohrungs- und Zementationsprogramme planen",
+        "Bohrspülungen auswählen und die Spülungsdichte gegen Poren- und Frac-Druck steuern",
+        "Bohrpfade planen, einschließlich Richtbohrungen und Horizontalbohrungen",
+        "Bohrprogramme und Ausgabenfreigaben (AFEs) erstellen sowie Zeit und Kosten verfolgen",
+        "Bohranlagenbetrieb überwachen und auf Kicks und andere Bohrlochkontroll-Ereignisse reagieren"
+      ],
+      "key_courses": [
+        "Bohrtechnik",
+        "Bohrlochkontrolle (Well Control)",
+        "Bohrspülungen",
+        "Bohrungs- und Verrohrungsplanung"
+      ],
+      "signature_drawing": "Verrohrungsplanung und Bohrungsschema mit Porendruck, Frac-Gradient und Spülungsdichtefenster",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber",
+        "Bohrunternehmen",
+        "Bohrservicegesellschaften",
+        "Beratungen für Bohrungsplanung"
+      ],
+      "software": [
+        {
+          "name": "DrillPlan",
+          "vendor": "SLB",
+          "use": "Bohrungsplanung und Planung der Bohrarbeiten",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Produktseite zu DrillPlan",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/delfi/delfi-solutions/drillplan"
+        },
+        {
+          "name": "WellPlan",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Bohrpfad, Bohrhydraulik und Torque-and-Drag-Analyse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton-Landmark-Seite",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "COMPASS",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Bohrungsplanung und bohrtechnische Analyse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton-Landmark-Seite",
+          "source_url": "https://www.halliburton.com/landmark"
+        },
+        {
+          "name": "WellCat",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Bohrungsplanung sowie Verrohrungs- und Steigrohrauslegung",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton-Landmark-Seite",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        },
+        {
+          "name": "WellSharp",
+          "body": "International Association of Drilling Contractors (IADC)",
+          "verified": true,
+          "source_url": "https://iadc.org/accreditation/wellsharp"
+        }
+      ]
+    },
+    {
+      "id": "completions",
+      "name": "Komplettierung & Stimulation",
+      "summary": "Komplettierungsingenieur/innen entwerfen die Ausrüstung, die das Bohrloch mit der Lagerstätte verbindet, damit Fluide sicher fließen können. Stimulationsingenieur/innen verbessern diesen Zufluss durch hydraulisches Aufbrechen (Fracking) und Säurebehandlungen. Ihre Konzepte bestimmen weitgehend, wie leistungsfähig eine Bohrung nach dem Abteufen ist.",
+      "what_you_do": [
+        "Steigrohre (Tubing), Packer, Perforation und Sandkontroll-Ausrüstung auslegen",
+        "Hydraulic-Fracturing- und Säurestimulationsbehandlungen planen",
+        "Rissgeometrie und Platzierung des Stützmittels (Proppant) modellieren",
+        "Komplettierungsarten wie Open-Hole, Cased-Hole und mehrstufig auswählen",
+        "Behandlungsergebnisse anhand von Druck- und Förderdaten bewerten"
+      ],
+      "key_courses": [
+        "Komplettierungstechnik",
+        "Hydraulisches Aufbrechen (Fracking)",
+        "Bohrlochstimulation",
+        "Sandkontrolle"
+      ],
+      "signature_drawing": "Komplettierungsschema (Steigrohr, Packer und Perforationen) neben einem Diagramm der Geometrie eines hydraulischen Risses",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber",
+        "Servicegesellschaften für Stimulation und Komplettierung",
+        "Hersteller von Komplettierungswerkzeugen",
+        "Beratungen für Frac-Planung"
+      ],
+      "software": [
+        {
+          "name": "GOHFER",
+          "vendor": "Halliburton (laut einem Hochschul-Softwarekatalog; aktueller Stand nicht bestätigt)",
+          "use": "Planung und Simulation hydraulischer Risse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Eintrag im Softwarekatalog der University of Texas Permian Basin",
+          "source_url": "https://software.utpb.edu/index.php/Home/detail/220"
+        },
+        {
+          "name": "FracPro",
+          "vendor": "Unbestätigt (früher von CARBO Ceramics übernommen; CARBO wurde inzwischen umstrukturiert, aktueller Eigentümer nicht bestätigt)",
+          "use": "Planung und Modellierung hydraulischer Risse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Mergr-Transaktionseintrag (Sekundärquelle)",
+          "source_url": "https://mergr.com/transaction/carbo-ceramics-acquires-fracpropt-software"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Stationäre Mehrphasenströmungsmodellierung für Bohrungen und Netze",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        },
+        {
+          "name": "DecisionSpace 365",
+          "vendor": "Halliburton (Landmark)",
+          "use": "Untergrundplattform für Workflows von der Bohrungsplanung bis zur Stimulation",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Halliburton-Landmark-Seite",
+          "source_url": "https://www.halliburton.com/landmark"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        },
+        {
+          "name": "Drilling Well Control Programme (IWCF)",
+          "body": "International Well Control Forum (IWCF)",
+          "verified": true,
+          "source_url": "https://www.iwcf.org/programmes/drilling-well-control-programme/"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "Fördertechnik",
+      "summary": "Produktionsingenieur/innen sorgen dafür, dass Bohrungen und Übertageanlagen mit der bestmöglichen Rate fördern. Sie diagnostizieren Probleme wie Scale, Sand und Flüssigkeitsansammlungen (Liquid Loading) und wählen eine künstliche Förderhilfe (Artificial Lift), wenn der natürliche Zufluss nachlässt. Ihre Arbeit macht aus dem Lagerstättenpotenzial tägliche Barrel.",
+      "what_you_do": [
+        "Nodal Analysis durchführen, um Steigrohre, Drosseln (Chokes) und künstliche Förderhilfe zu dimensionieren",
+        "Künstliche Förderhilfe wie Gaslift, ESPs und Gestängepumpen auswählen und überwachen",
+        "Bohrungsprobleme wie Scale, Wachsablagerungen und Sandförderung diagnostizieren",
+        "Förderraten und Bohrlochtestprogramme optimieren",
+        "Bohrlochinterventionen und Workover planen"
+      ],
+      "key_courses": [
+        "Fördertechnik",
+        "Künstliche Förderhilfe (Artificial Lift)",
+        "Mehrphasenströmung",
+        "Nodal Analysis"
+      ],
+      "signature_drawing": "Nodal-Analysis-Diagramm mit Zuflusskurve (IPR) und Steigrohr-Ausflusskurve (VLP), die sich im Arbeitspunkt schneiden",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber",
+        "Servicegesellschaften für künstliche Förderhilfe",
+        "Beratungen für Produktionsoptimierung",
+        "Servicegesellschaften für Ölfelder"
+      ],
+      "software": [
+        {
+          "name": "PROSPER",
+          "vendor": "Petroleum Experts",
+          "use": "Modellierung von Bohrungen und Produktionssystemen, einschließlich Nodal Analysis",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Companies-House-Eintrag zu Petroleum Experts Limited (nur Unternehmen; Produkt nicht geprüft)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "GAP",
+          "vendor": "Petroleum Experts",
+          "use": "Modellierung von Produktionsnetzen und Anlagen",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Companies-House-Eintrag zu Petroleum Experts Limited (nur Unternehmen; Produkt nicht geprüft)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "MBAL",
+          "vendor": "Petroleum Experts",
+          "use": "Materialbilanz und Analyse des Lagerstättenverhaltens",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Companies-House-Eintrag zu Petroleum Experts Limited (nur Unternehmen; Produkt nicht geprüft)",
+          "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC126553"
+        },
+        {
+          "name": "OLGA",
+          "vendor": "SLB",
+          "use": "Dynamische Mehrphasenströmungssimulation für Pipelines und Bohrungen",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Software-Produktseite zu OLGA",
+          "source_url": "https://software.slb.com/products/olga/olga-pipeline-management/core-system"
+        },
+        {
+          "name": "PIPESIM",
+          "vendor": "SLB",
+          "use": "Stationäre Modellierung und Optimierung von Produktionssystemen",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "SLB-Softwareportfolio (Herstellerseite)",
+          "source_url": "https://www.slb.com/products-and-services/delivering-digital-at-scale/software"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "midstream",
+      "name": "Midstream, Aufbereitung & Raffination",
+      "summary": "Midstream- und Verfahrensingenieur/innen bringen Kohlenwasserstoffe vom Bohrlochkopf zum Markt und machen aus rohem Erdöl und Erdgas nutzbare Produkte. Sie entwerfen und betreiben Pipelines, Separatoren, Gasaufbereitungsanlagen und Raffinerien. Durchsatz, Energieverbrauch und Integrität stehen im Mittelpunkt.",
+      "what_you_do": [
+        "Trenn-, Verdichtungs- und Aufbereitungsprozesse auslegen und simulieren",
+        "Pipelines dimensionieren und Mehrphasen- und Gasströmung modellieren",
+        "Betrieb von Gasaufbereitungsanlagen oder Raffinerien auf Ausbeute und Energieverbrauch optimieren",
+        "Prozesssimulationen durchführen, um Auslegungs- und Betriebsänderungen zu prüfen",
+        "Pipeline-Integrität und Korrosion überwachen"
+      ],
+      "key_courses": [
+        "Verfahrensthermodynamik",
+        "Trennverfahren",
+        "Pipeline-Auslegung",
+        "Raffineriebetrieb"
+      ],
+      "signature_drawing": "Verfahrensfließbild (PFD) und R&I-Fließbild (P&ID); die Auslegung der Destillation wird oft im McCabe-Thiele-Diagramm dargestellt",
+      "typical_employers": [
+        "Midstream-Pipelinegesellschaften",
+        "Betreiber von Gasaufbereitungsanlagen",
+        "Raffinerien und Petrochemieunternehmen",
+        "Engineering-, Beschaffungs- und Bauunternehmen (EPC)"
+      ],
+      "software": [
+        {
+          "name": "Aspen HYSYS",
+          "vendor": "Emerson (AspenTech; Emerson hat die Übernahme der restlichen AspenTech-Aktien im März 2025 abgeschlossen)",
+          "use": "Stationäre und dynamische Prozesssimulation für Erdöl, Erdgas und Raffination",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Emerson-Pressemitteilung zum Abschluss der AspenTech-Übernahme (2025-03-12)",
+          "source_url": "https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech"
+        },
+        {
+          "name": "Aspen Plus",
+          "vendor": "Emerson (AspenTech; Emerson hat die Übernahme der restlichen AspenTech-Aktien im März 2025 abgeschlossen)",
+          "use": "Simulation chemischer Prozesse und Modellierung thermodynamischer Stoffdaten",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "AspenTech-Seite zum Hochschulprogramm",
+          "source_url": "https://www.aspentech.com/en/academic-program"
+        },
+        {
+          "name": "UniSim Design",
+          "vendor": "Honeywell",
+          "use": "Stationäre Prozesssimulation für Anlagen und Raffinerien",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Honeywell-Seite zur kostenlosen Testversion von UniSim Design",
+          "source_url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite/unisim-design-free-trial"
+        },
+        {
+          "name": "Petro-SIM",
+          "vendor": "Yokogawa (KBC)",
+          "use": "Prozesssimulation für Raffinerien und Petrochemie",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Yokogawa-Kurzbeschreibung zu Petro-SIM (2019; Aktualität nicht erneut bestätigt)",
+          "source_url": "https://yokogawa.com/ro/news/briefs/2019/petro-sim"
+        },
+        {
+          "name": "Synergi Pipeline",
+          "vendor": "DNV",
+          "use": "Pipeline-Integritätsmanagement und Risikoanalyse",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV-Produktseite zu Synergi",
+          "source_url": "https://www.dnv.com/software/products/synergi-products.html"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "Petroleum Engineering Certification (PEC)",
+          "body": "Society of Petroleum Engineers (SPE)",
+          "verified": true,
+          "source_url": "https://spe.org/training/certification"
+        }
+      ]
+    },
+    {
+      "id": "hse",
+      "name": "HSE",
+      "summary": "HSE-Ingenieur/innen (Gesundheit, Sicherheit, Umwelt) erkennen die Gefahren in der Erdöl- und Erdgasindustrie und senken das Risiko für Menschen, Anlagen und Umwelt. Mit Risikomodellen schätzen sie ab, wie wahrscheinlich ein Vorfall ist und wie schwer er ausfallen könnte. Ihre Analysen prägen, wie jede Anlage ausgelegt und betrieben wird.",
+      "what_you_do": [
+        "Gefahrenanalysen wie HAZOP leiten",
+        "Quantitative Risikoanalysen (QRA) erstellen",
+        "Folgen von Bränden, Explosionen und Gasfreisetzungen modellieren",
+        "Sicherheitsberichte und Unterlagen für Umweltgenehmigungen vorbereiten",
+        "Vorfälle untersuchen und Korrekturmaßnahmen nachverfolgen"
+      ],
+      "key_courses": [
+        "Prozesssicherheit",
+        "Risikobewertung und QRA",
+        "Umwelttechnik",
+        "Arbeitsschutz und Arbeitssicherheit"
+      ],
+      "signature_drawing": "Bow-Tie-Diagramm, das eine Gefahr und ein Top-Ereignis auf der einen Seite mit vorbeugenden und auf der anderen Seite mit mindernden Barrieren verbindet",
+      "typical_employers": [
+        "Erdöl- und Erdgasbetreiber",
+        "Aufsichtsbehörden und staatliche Sicherheitsbehörden",
+        "HSE- und Risikoberatungen",
+        "Ingenieur- und Risikoberatungen"
+      ],
+      "software": [
+        {
+          "name": "Phast",
+          "vendor": "DNV",
+          "use": "Auswirkungsanalyse für Freisetzungen, Brände und Explosionen",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV-Produktseite zu Phast",
+          "source_url": "https://www.dnv.com/services/phast/"
+        },
+        {
+          "name": "Safeti",
+          "vendor": "DNV",
+          "use": "Quantitative Risikoanalyse (QRA) für Anlagen mit hohem Gefährdungspotenzial",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "DNV-Produktseite zu Safeti",
+          "source_url": "https://www.dnv.com/services/safeti/"
+        },
+        {
+          "name": "FLACS",
+          "vendor": "Gexcon",
+          "use": "CFD-Modellierung von Explosion, Brand und Gasausbreitung",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Gexcon-Seite zu den FLACS-CFD-Solvern",
+          "source_url": "https://www.gexcon.com/software/flacs-cfd/solvers/"
+        },
+        {
+          "name": "BowTieXP",
+          "vendor": "Wolters Kluwer (Enablon; entwickelt von CGE Risk)",
+          "use": "Bow-Tie-Risikoanalyse und Barrierenmanagement",
+          "free_for_students": null,
+          "verified": true,
+          "source_name": "Wolters-Kluwer-Enablon-Seite zu BowTieXP",
+          "source_url": "https://www.wolterskluwer.com/en/solutions/enablon/bowtie/bowtiexp"
+        }
+      ],
+      "certifications": [
+        {
+          "name": "NEBOSH International General Certificate in Occupational Health and Safety",
+          "body": "NEBOSH",
+          "verified": true,
+          "source_url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/"
+        }
+      ]
+    }
+  ]
+}
