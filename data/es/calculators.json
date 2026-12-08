@@ -1,0 +1,138 @@
+{
+ "ui": {
+  "result": "Resultado",
+  "formula": "Fórmula",
+  "tip": "Consejo de campo",
+  "reset": "Volver al ejemplo",
+  "range": "{name} debe estar entre {min} y {max} {u}.",
+  "invalid": "Estos datos no dan una respuesta físicamente posible. Revisa los valores.",
+  "years": "Tiempo, años",
+  "mn": "millones",
+  "bn": "mil millones"
+ },
+ "groups": {
+  "drill": "Perforación y control de pozos",
+  "res": "Yacimiento",
+  "prod": "Producción",
+  "fluid": "Fluidos"
+ },
+ "calcs": {
+  "hydrostatic": {
+   "group": "drill",
+   "name": "Presión hidrostática",
+   "what": "La presión que ejerce una columna de lodo en el fondo del pozo. Es la primera línea de defensa contra una arremetida (kick).",
+   "in": {"mw": "Peso del lodo", "tvd": "Profundidad vertical verdadera (TVD)"},
+   "out": {"p": "Presión a la TVD", "g": "Gradiente de presión", "sg": "Gravedad específica del lodo"},
+   "formula": "P = 0.052 × MW × TVD\nGradiente = 0.052 × MW",
+   "where": "P en psi, MW (peso del lodo) en ppg (libras por galón), TVD en ft. El factor 0.052 convierte ppg × ft en psi. Usa la profundidad vertical verdadera, nunca la profundidad medida: solo cuenta la altura vertical de la columna.",
+   "tip": "El agua dulce pesa 8.33 ppg, así que su gradiente es 0.433 psi/ft. Un gradiente normal de presión de poro es cercano a 0.465 psi/ft (agua salada)."
+  },
+  "mwreq": {
+   "group": "drill",
+   "name": "Peso del lodo a partir de la presión de poro",
+   "what": "El lodo más liviano que contiene los fluidos de la formación, más un margen de seguridad para sacar la tubería del hoyo.",
+   "in": {"pp": "Presión de poro (de formación)", "tvd": "Profundidad vertical verdadera (TVD)", "tm": "Margen de maniobra (trip margin)"},
+   "out": {"emw": "Peso del lodo de equilibrio", "mw": "Peso del lodo a usar", "g": "Gradiente de presión de poro"},
+   "formula": "MW equilibrio = P poro ÷ (0.052 × TVD)\nMW = MW equilibrio + margen de maniobra",
+   "where": "P poro en psi, TVD en ft, MW en ppg. El margen de maniobra (trip margin, a menudo de 0.2 a 0.5 ppg) compensa la caída de presión por pistoneo (swab) al sacar la tubería.",
+   "tip": "Demasiado pesado también es un problema: el peso del lodo debe mantenerse por debajo del gradiente de fractura o el pozo perderá lodo hacia la roca."
+  },
+  "ecd": {
+   "group": "drill",
+   "name": "Densidad equivalente de circulación (ECD)",
+   "what": "Mientras las bombas funcionan, la fricción en el espacio anular suma presión en el fondo. La ECD es el peso del lodo que daría la misma presión de fondo con las bombas apagadas.",
+   "in": {"mw": "Peso del lodo estático", "apl": "Pérdida de presión anular", "tvd": "Profundidad vertical verdadera (TVD)"},
+   "out": {"ecd": "ECD", "bhcp": "Presión de fondo, bombeando", "bhp": "Presión de fondo, estática"},
+   "formula": "ECD = MW + ΔP anular ÷ (0.052 × TVD)",
+   "where": "ECD y MW en ppg, ΔP anular (pérdida de presión por fricción en el espacio anular por encima del punto) en psi, TVD en ft.",
+   "tip": "En ventanas estrechas entre la presión de poro y la de fractura, lo que decide si el pozo pierde retornos es la ECD, no el peso del lodo estático."
+  },
+  "kill": {
+   "group": "drill",
+   "name": "Peso del lodo de control y hoja de control",
+   "what": "Después de una arremetida, el pozo se cierra. Estos son los tres números que encabezan una hoja de control para el método del perforador o el de esperar y densificar (wait-and-weight).",
+   "in": {"omw": "Peso original del lodo", "sidpp": "Presión de cierre en la tubería de perforación (SIDPP)", "tvd": "Profundidad vertical verdadera (TVD)", "scr": "Presión a caudal reducido de circulación"},
+   "out": {"kmw": "Peso del lodo de control", "icp": "Presión inicial de circulación", "fcp": "Presión final de circulación"},
+   "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = presión SCR + SIDPP\nFCP = presión SCR × KMW ÷ OMW",
+   "where": "Pesos de lodo en ppg, presiones en psi, TVD en ft. La presión a caudal reducido de circulación (SCR) se mide antes de seguir perforando, con la bomba a bajo régimen.",
+   "tip": "Lee la SIDPP, no la presión del revestimiento: la tubería de perforación está llena de un lodo conocido, así que mide la presión de la formación con claridad."
+  },
+  "annvel": {
+   "group": "drill",
+   "name": "Velocidad anular",
+   "what": "Qué tan rápido sube el lodo entre la tubería de perforación y la pared del hoyo. Debe ser suficiente para llevar los recortes a la superficie.",
+   "in": {"q": "Caudal de bombeo", "dh": "Diámetro interno del hoyo o del revestimiento", "dp": "Diámetro externo de la tubería de perforación"},
+   "out": {"av": "Velocidad anular", "cap": "Capacidad anular, bbl/ft"},
+   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacidad = (Dh² − Dp²) ÷ 1029.4",
+   "where": "AV en ft/min, Q en gpm, Dh y Dp en pulgadas. La capacidad está en barriles por pie de espacio anular (se muestra en unidades de campo).",
+   "tip": "Como regla práctica, los pozos verticales suelen apuntar a 100 a 200 ft/min; los desviados necesitan más, y un valor demasiado alto puede erosionar un hoyo blando.",
+   "err": {"pipeHole": "La tubería debe ser más pequeña que el hoyo."}
+  },
+  "ooip": {
+   "group": "res",
+   "name": "Petróleo en sitio (POES volumétrico, OOIP)",
+   "what": "Cuánto petróleo hay en el yacimiento a condiciones de superficie, a partir de su tamaño, porosidad y saturación de agua, y la parte que podrías recuperar.",
+   "in": {"a": "Área", "h": "Espesor neto de arena petrolífera", "phi": "Porosidad", "sw": "Saturación de agua", "bo": "Factor volumétrico del petróleo (Bo)", "rf": "Factor de recobro"},
+   "out": {"n": "Petróleo original en sitio", "r": "Petróleo recuperable"},
+   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRecuperable = N × RF",
+   "where": "N en barriles normales de tanque (STB), A en acres, h en ft, φ y Sw como fracciones, Bo en barriles de yacimiento por STB. 7758 es el número de barriles en un acre-pie.",
+   "tip": "Los factores de recobro suelen ser de 5 a 15% en recuperación primaria y de 30 a 60% con inyección de agua o recuperación mejorada. Solo la parte recuperable puede convertirse en reservas."
+  },
+  "ogip": {
+   "group": "res",
+   "name": "Gas en sitio (GOES volumétrico, OGIP)",
+   "what": "La misma idea para un yacimiento de gas. El gas se expande enormemente al llegar a la superficie, por eso Bg es un número pequeño.",
+   "in": {"a": "Área", "h": "Espesor neto de arena productora", "phi": "Porosidad", "sw": "Saturación de agua", "bg": "Factor volumétrico del gas (Bg)", "rf": "Factor de recobro"},
+   "out": {"g": "Gas original en sitio", "r": "Gas recuperable"},
+   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRecuperable = G × RF",
+   "where": "G en pies cúbicos normales (scf), A en acres, h en ft, Bg en pies cúbicos de yacimiento por scf. 43,560 es el número de pies cuadrados en un acre.",
+   "tip": "Los factores de recobro de gas son altos, a menudo de 70 a 90% en un empuje por agotamiento, porque el gas fluye con mucha facilidad."
+  },
+  "darcy": {
+   "group": "res",
+   "name": "Flujo radial hacia un pozo (ley de Darcy)",
+   "what": "Cuánto petróleo puede producir un pozo vertical en estado estacionario, a partir de la permeabilidad de la roca, el espesor, la caída de presión y la viscosidad del fluido.",
+   "in": {"k": "Permeabilidad", "h": "Espesor neto de arena petrolífera", "pe": "Presión en el borde de drenaje", "pwf": "Presión de fondo fluyente", "mu": "Viscosidad del petróleo", "bo": "Factor volumétrico del petróleo (Bo)", "re": "Radio de drenaje", "rw": "Radio del pozo", "s": "Factor de daño (skin)"},
+   "out": {"q": "Tasa de petróleo", "j": "Índice de productividad"},
+   "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
+   "where": "q en STB/d, k en milidarcys, h, re y rw en ft, presiones en psi, μ en centipoise. 0.00708 = 1/141.2. El daño S es positivo en un pozo dañado y negativo después de una estimulación.",
+   "tip": "Prueba un daño de +5 y luego de −3 para ver por qué las acidificaciones y los fracturamientos se pagan solos.",
+   "err": {"noDrawdown": "La presión de fondo fluyente debe ser menor que la presión en el borde.", "reRw": "El radio de drenaje debe ser mayor que el radio del pozo.", "skin": "Este daño es demasiado negativo para esta geometría."}
+  },
+  "arps": {
+   "group": "prod",
+   "name": "Curva de declinación de Arps",
+   "what": "Pronostica cómo cae la tasa de un pozo con el tiempo y cuánto producirá antes de dejar de ser rentable, el recobro final estimado (EUR).",
+   "in": {"qi": "Tasa inicial", "di": "Tasa de declinación inicial", "b": "Exponente de declinación b (0 a 1)", "t": "Tiempo de pronóstico", "qel": "Tasa del límite económico"},
+   "out": {"qt": "Tasa en ese momento", "np": "Acumulado en ese momento", "tel": "Tiempo hasta el límite económico", "eur": "EUR (hasta el límite económico)"},
+   "formula": "q(t) = qi ÷ (1 + b × Di × t)^(1/b)\nb = 0: q(t) = qi × e^(−Di × t)\nNp = qi ÷ ((1 − b) × Di) × [1 − (q ÷ qi)^(1 − b)]",
+   "where": "b = 0 es exponencial, b = 1 es armónica y los valores intermedios son hiperbólicos. Di es la declinación inicial nominal, que se ingresa por año y se convierte a por día para que Np salga en barriles. Para b = 1, Np = (qi ÷ Di) × ln(qi ÷ q).",
+   "tip": "Los pozos de lutitas (shale) suelen ajustar con b mayor que 1 al principio; los ingenieros pasan luego a una cola exponencial para que el EUR no crezca sin límite. Esta herramienta mantiene b entre 0 y 1.",
+   "chart": "Tasa frente al tiempo. La línea discontinua es el límite económico; el punto naranja es el tiempo de pronóstico.",
+   "err": {"qel": "El límite económico debe estar por debajo de la tasa inicial."}
+  },
+  "api": {
+   "group": "fluid",
+   "name": "Gravedad API",
+   "what": "La medida que usa la industria petrolera para saber qué tan liviano es un crudo. Más °API significa un petróleo más liviano, que por lo general se vende a mejor precio.",
+   "in": {"api": "Gravedad API"},
+   "out": {"sg": "Gravedad específica a 60 °F", "rho": "Densidad", "cls": "Clase"},
+   "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
+   "where": "SG es relativa al agua a 60 °F (15.6 °C). El agua es de 10 °API; todo lo que esté por debajo de 10 °API se hunde en el agua.",
+   "tip": "Las clases siguen una convención común: liviano por encima de 31.1 °API, mediano de 22.3 a 31.1, pesado de 10 a 22.3 y extrapesado por debajo de 10.",
+   "cls": {"light": "Crudo liviano", "medium": "Crudo mediano", "heavy": "Crudo pesado", "xheavy": "Crudo extrapesado"}
+  }
+ },
+ "sources": [
+  {"name": "SPE PetroWiki, Glossary: Hydrostatic", "url": "https://petrowiki.spe.org/Glossary:Hydrostatic"},
+  {"name": "SLB Energy Glossary, equivalent circulating density", "url": "https://glossary.slb.com/en/terms/e/equivalent_circulating_density"},
+  {"name": "SLB Energy Glossary, kill-weight mud", "url": "https://glossary.slb.com/terms/k/kill-weight_mud"},
+  {"name": "SLB Energy Glossary, annular velocity", "url": "https://glossary.slb.com/en/terms/a/annular_velocity"},
+  {"name": "Penn State PNG 301, STOOIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/607"},
+  {"name": "Penn State PNG 301, OGIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/538"},
+  {"name": "SPE PetroWiki, Fluid flow through permeable media", "url": "https://petrowiki.spe.org/Fluid_flow_through_permeable_media"},
+  {"name": "Penn State PNG 301, decline curve analysis", "url": "https://www.e-education.psu.edu/png301/node/860"},
+  {"name": "Arps, J.J. (1945), Analysis of Decline Curves, Trans. AIME 160", "url": "https://aimehq.org/themes/custom/aime/doclibrary/transactions/vol160.html"},
+  {"name": "SLB Energy Glossary, API gravity", "url": "https://glossary.slb.com/en/Terms/a/api_gravity.aspx"}
+ ]
+}

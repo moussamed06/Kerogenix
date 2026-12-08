@@ -1,0 +1,138 @@
+{
+ "ui": {
+  "result": "Result",
+  "formula": "Formula",
+  "tip": "Field tip",
+  "reset": "Reset to example",
+  "range": "{name} must be between {min} and {max} {u}.",
+  "invalid": "These inputs give no physical answer. Check the values.",
+  "years": "Time, years",
+  "mn": "million",
+  "bn": "billion"
+ },
+ "groups": {
+  "drill": "Drilling & well control",
+  "res": "Reservoir",
+  "prod": "Production",
+  "fluid": "Fluids"
+ },
+ "calcs": {
+  "hydrostatic": {
+   "group": "drill",
+   "name": "Hydrostatic pressure",
+   "what": "The pressure a column of mud exerts at the bottom of the well. It is the first line of defence against a kick.",
+   "in": {"mw": "Mud weight", "tvd": "True vertical depth (TVD)"},
+   "out": {"p": "Pressure at TVD", "g": "Pressure gradient", "sg": "Specific gravity of the mud"},
+   "formula": "P = 0.052 × MW × TVD\nGradient = 0.052 × MW",
+   "where": "P in psi, MW (mud weight) in ppg (pounds per gallon), TVD in ft. 0.052 converts ppg × ft to psi. Use true vertical depth, never measured depth: only the vertical height of the column counts.",
+   "tip": "Fresh water is 8.33 ppg, so its gradient is 0.433 psi/ft. A normal pore pressure gradient is close to 0.465 psi/ft (salt water)."
+  },
+  "mwreq": {
+   "group": "drill",
+   "name": "Mud weight from pore pressure",
+   "what": "The lightest mud that holds back the formation fluids, plus a safety margin for tripping out of the hole.",
+   "in": {"pp": "Pore (formation) pressure", "tvd": "True vertical depth (TVD)", "tm": "Trip margin"},
+   "out": {"emw": "Balance mud weight", "mw": "Mud weight to use", "g": "Pore pressure gradient"},
+   "formula": "MW balance = P pore ÷ (0.052 × TVD)\nMW = MW balance + trip margin",
+   "where": "P pore in psi, TVD in ft, MW in ppg. The trip margin (often 0.2 to 0.5 ppg) covers the swab pressure drop when pipe is pulled.",
+   "tip": "Too heavy is also a problem: the mud weight must stay below the fracture gradient or the well will lose mud into the rock."
+  },
+  "ecd": {
+   "group": "drill",
+   "name": "Equivalent circulating density (ECD)",
+   "what": "While the pumps run, friction in the annulus adds pressure at the bottom. ECD is the mud weight that would give the same bottomhole pressure with the pumps off.",
+   "in": {"mw": "Static mud weight", "apl": "Annular pressure loss", "tvd": "True vertical depth (TVD)"},
+   "out": {"ecd": "ECD", "bhcp": "Bottomhole pressure, pumping", "bhp": "Bottomhole pressure, static"},
+   "formula": "ECD = MW + ΔP annulus ÷ (0.052 × TVD)",
+   "where": "ECD and MW in ppg, ΔP annulus (friction pressure loss in the annulus above the point) in psi, TVD in ft.",
+   "tip": "In narrow windows between pore and fracture pressure, ECD, not static mud weight, decides whether the well loses returns."
+  },
+  "kill": {
+   "group": "drill",
+   "name": "Kill mud weight & kill sheet",
+   "what": "After a kick, the well is shut in. These are the three numbers at the top of a kill sheet for the driller's or wait-and-weight method.",
+   "in": {"omw": "Original mud weight", "sidpp": "Shut-in drill pipe pressure (SIDPP)", "tvd": "True vertical depth (TVD)", "scr": "Slow circulating rate pressure"},
+   "out": {"kmw": "Kill mud weight", "icp": "Initial circulating pressure", "fcp": "Final circulating pressure"},
+   "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = SCR pressure + SIDPP\nFCP = SCR pressure × KMW ÷ OMW",
+   "where": "Mud weights in ppg, pressures in psi, TVD in ft. The slow circulating rate (SCR) pressure is measured before drilling ahead at a slow pump rate.",
+   "tip": "Read SIDPP, not the casing pressure: the drill pipe is full of known mud, so it measures the formation pressure cleanly."
+  },
+  "annvel": {
+   "group": "drill",
+   "name": "Annular velocity",
+   "what": "How fast mud rises between the drill pipe and the hole wall. It must be high enough to lift cuttings to surface.",
+   "in": {"q": "Pump rate", "dh": "Hole or casing inner diameter", "dp": "Drill pipe outer diameter"},
+   "out": {"av": "Annular velocity", "cap": "Annular capacity, bbl/ft"},
+   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacity = (Dh² − Dp²) ÷ 1029.4",
+   "where": "AV in ft/min, Q in gpm, Dh and Dp in inches. Capacity is in barrels per foot of annulus (shown in oilfield units).",
+   "tip": "As a rule of thumb, vertical wells often aim for 100 to 200 ft/min; deviated wells need more, and too high can erode a soft wellbore.",
+   "err": {"pipeHole": "The pipe must be smaller than the hole."}
+  },
+  "ooip": {
+   "group": "res",
+   "name": "Oil in place (volumetric OOIP)",
+   "what": "How much oil sits in the reservoir at surface conditions, from its size, porosity and water saturation, and the share you may recover.",
+   "in": {"a": "Area", "h": "Net pay thickness", "phi": "Porosity", "sw": "Water saturation", "bo": "Oil formation volume factor (Bo)", "rf": "Recovery factor"},
+   "out": {"n": "Original oil in place", "r": "Recoverable oil"},
+   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRecoverable = N × RF",
+   "where": "N in stock-tank barrels (STB), A in acres, h in ft, φ and Sw as fractions, Bo in reservoir barrels per STB. 7758 is the number of barrels in one acre-foot.",
+   "tip": "Recovery factors are often 5 to 15% for primary recovery and 30 to 60% with waterflooding or enhanced recovery. Only the recoverable part can become reserves."
+  },
+  "ogip": {
+   "group": "res",
+   "name": "Gas in place (volumetric OGIP)",
+   "what": "The same idea for a gas reservoir. Gas expands hugely on the way to surface, so Bg is a small number.",
+   "in": {"a": "Area", "h": "Net pay thickness", "phi": "Porosity", "sw": "Water saturation", "bg": "Gas formation volume factor (Bg)", "rf": "Recovery factor"},
+   "out": {"g": "Original gas in place", "r": "Recoverable gas"},
+   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRecoverable = G × RF",
+   "where": "G in standard cubic feet (scf), A in acres, h in ft, Bg in reservoir cubic feet per scf. 43,560 is the number of square feet in one acre.",
+   "tip": "Gas recovery factors are high, often 70 to 90% in a depletion drive, because gas flows so easily."
+  },
+  "darcy": {
+   "group": "res",
+   "name": "Radial flow to a well (Darcy's law)",
+   "what": "How much oil a vertical well can produce in steady state, from rock permeability, thickness, pressure drawdown and fluid viscosity.",
+   "in": {"k": "Permeability", "h": "Net pay thickness", "pe": "Pressure at the drainage edge", "pwf": "Flowing bottomhole pressure", "mu": "Oil viscosity", "bo": "Oil formation volume factor (Bo)", "re": "Drainage radius", "rw": "Wellbore radius", "s": "Skin factor"},
+   "out": {"q": "Oil rate", "j": "Productivity index"},
+   "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
+   "where": "q in STB/d, k in millidarcies, h, re and rw in ft, pressures in psi, μ in centipoise. 0.00708 = 1/141.2. Skin S is positive for a damaged well and negative after stimulation.",
+   "tip": "Try a skin of +5 and then −3 to see why acid jobs and fractures pay for themselves.",
+   "err": {"noDrawdown": "The flowing pressure must be lower than the edge pressure.", "reRw": "The drainage radius must be larger than the wellbore radius.", "skin": "This skin is too negative for this geometry."}
+  },
+  "arps": {
+   "group": "prod",
+   "name": "Arps decline curve",
+   "what": "Forecast how a well's rate falls with time and how much it will produce before it stops paying, the estimated ultimate recovery (EUR).",
+   "in": {"qi": "Initial rate", "di": "Initial decline rate", "b": "Decline exponent b (0 to 1)", "t": "Forecast time", "qel": "Economic limit rate"},
+   "out": {"qt": "Rate at that time", "np": "Cumulative at that time", "tel": "Time to economic limit", "eur": "EUR (to economic limit)"},
+   "formula": "q(t) = qi ÷ (1 + b × Di × t)^(1/b)\nb = 0: q(t) = qi × e^(−Di × t)\nNp = qi ÷ ((1 − b) × Di) × [1 − (q ÷ qi)^(1 − b)]",
+   "where": "b = 0 is exponential, b = 1 is harmonic, values between are hyperbolic. Di is the nominal initial decline, entered per year and converted to per day so that Np comes out in barrels. For b = 1, Np = (qi ÷ Di) × ln(qi ÷ q).",
+   "tip": "Shale wells often fit b above 1 early on; engineers then switch to an exponential tail so EUR does not grow without limit. This tool keeps b between 0 and 1.",
+   "chart": "Rate against time. The dashed line is the economic limit; the orange dot is the forecast time.",
+   "err": {"qel": "The economic limit must be below the initial rate."}
+  },
+  "api": {
+   "group": "fluid",
+   "name": "API gravity",
+   "what": "The oil industry's measure of how light a crude is. Higher °API means lighter oil, which usually sells at a higher price.",
+   "in": {"api": "API gravity"},
+   "out": {"sg": "Specific gravity at 60 °F", "rho": "Density", "cls": "Class"},
+   "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
+   "where": "SG is relative to water at 60 °F (15.6 °C). Water is 10 °API; anything below 10 °API sinks in water.",
+   "tip": "Classes follow a common convention: light above 31.1 °API, medium 22.3 to 31.1, heavy 10 to 22.3, extra heavy below 10.",
+   "cls": {"light": "Light crude", "medium": "Medium crude", "heavy": "Heavy crude", "xheavy": "Extra heavy crude"}
+  }
+ },
+ "sources": [
+  {"name": "SPE PetroWiki, Glossary: Hydrostatic", "url": "https://petrowiki.spe.org/Glossary:Hydrostatic"},
+  {"name": "SLB Energy Glossary, equivalent circulating density", "url": "https://glossary.slb.com/en/terms/e/equivalent_circulating_density"},
+  {"name": "SLB Energy Glossary, kill-weight mud", "url": "https://glossary.slb.com/terms/k/kill-weight_mud"},
+  {"name": "SLB Energy Glossary, annular velocity", "url": "https://glossary.slb.com/en/terms/a/annular_velocity"},
+  {"name": "Penn State PNG 301, STOOIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/607"},
+  {"name": "Penn State PNG 301, OGIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/538"},
+  {"name": "SPE PetroWiki, Fluid flow through permeable media", "url": "https://petrowiki.spe.org/Fluid_flow_through_permeable_media"},
+  {"name": "Penn State PNG 301, decline curve analysis", "url": "https://www.e-education.psu.edu/png301/node/860"},
+  {"name": "Arps, J.J. (1945), Analysis of Decline Curves, Trans. AIME 160", "url": "https://aimehq.org/themes/custom/aime/doclibrary/transactions/vol160.html"},
+  {"name": "SLB Energy Glossary, API gravity", "url": "https://glossary.slb.com/en/Terms/a/api_gravity.aspx"}
+ ]
+}

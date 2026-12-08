@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Rechner | PetroPath</title>
+<meta name="description" content="Kostenlose Rechner für die Erdöl- und Erdgastechnik: hydrostatischer Druck, Spülungsdichte, ECD, Kill Sheet, Ringraumgeschwindigkeit, OOIP, OGIP, radiale Darcy-Strömung, Arps-Declinekurve und API-Dichte, mit Formeln, in Oilfield- oder SI-Einheiten.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/calculators.html">
+<link rel="alternate" hreflang="de" href="https://petropath.vercel.app/de/calculators.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/calc.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-de.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptnavigation">
+ <a class="brand" href="index.html" aria-label="PetroPath, Startseite"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menü</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Startseite</a></li><li><a href="what-is.html">Was ist PE</a></li><li><a href="specialties/index.html">Fachgebiete</a></li><li><a href="tools.html">Werkzeuge</a></li><li><a href="opportunities.html">Chancen</a></li><li><a href="leaders.html">Branchenführer</a></li><li><a href="countries.html">Länder</a></li><li><a href="future.html">Zukunft</a></li><li><a href="influence.html">Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html" aria-current="page">Rechner</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Blatt 14 · Rechner</p>
+    <h1>Zehn Rechner <span class="pale">für die Zahlen, die du jede Woche brauchst.</span></h1>
+    <p class="serif">Von der Spülungsdichte bis zum Öl in der Lagerstätte: Jedes Werkzeug zeigt seine Formel, seine Einheiten und einen Tipp aus der Praxis, damit du die Methode lernst, während du das Ergebnis bekommst. Du kannst jederzeit zwischen Oilfield- und SI-Einheiten wechseln. Alles läuft in deinem Browser.</p>
+    <div class="acts"><a class="btn p" href="#calcs">Rechner öffnen</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Zeichnung seitlich scrollen</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Zeichnung einer Spülungssäule, scrollbar" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ct cd"><title id="ct">Eine Spülungssäule und der Druck, den sie auf den Boden einer Bohrung ausübt</title><desc id="cd">Ein senkrechtes Bohrloch, von der Oberfläche bis zur wahren vertikalen Tiefe mit Bohrspülung gefüllt. Eine Maßlinie links markiert die TVD. Rechts zeigt eine gerade Linie den mit der Tiefe steigenden Druck. Der Punkt am Bohrlochtiefsten, an dem der Druck berechnet wird, ist orange markiert.</desc>
+      <defs><pattern id="mud" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="var(--blue)" stroke-width=".6" opacity=".5"/></pattern><marker id="ca" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink)"/></marker></defs>
+      <line x1="40" y1="60" x2="420" y2="60" stroke="var(--ink)" stroke-width="1.5"/>
+      <text class="sm" x="44" y="50">OBERFLÄCHE · 0 ft</text>
+      <rect x="200" y="60" width="44" height="250" fill="url(#mud)" stroke="var(--ink)"/>
+      <rect x="186" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/><rect x="250" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/>
+      <text class="sm" x="172" y="150" text-anchor="end">CASING</text>
+      <text class="sm bl halo" x="222" y="190" text-anchor="middle" transform="rotate(-90 222 190)">SPÜLUNG · MW ppg</text>
+      <line x1="120" y1="60" x2="120" y2="310" stroke="var(--ink)" marker-start="url(#ca)" marker-end="url(#ca)"/>
+      <text class="halo" x="112" y="190" text-anchor="end" font-family="IBM Plex Mono" font-size="13">TVD</text>
+      <line x1="40" y1="310" x2="420" y2="310" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <circle cx="222" cy="310" r="8" fill="var(--orange)"/>
+      <text class="halo" x="270" y="330" font-family="IBM Plex Mono" font-size="13" fill="var(--orange-t)">BOHRLOCHTIEFSTDRUCK</text>
+      <line x1="470" y1="60" x2="720" y2="60" stroke="var(--ink)"/><line x1="470" y1="60" x2="470" y2="310" stroke="var(--ink)"/>
+      <text class="sm" x="474" y="50">DRUCK →</text><text class="sm" x="462" y="300" text-anchor="end">TIEFE</text>
+      <line x1="470" y1="60" x2="690" y2="310" stroke="var(--blue)" stroke-width="2"/>
+      <circle cx="690" cy="310" r="6" fill="var(--orange)"/>
+      <text class="bl halo" x="478" y="262" font-family="IBM Plex Mono" font-size="13">P = 0.052 × MW × TVD</text>
+      <text class="sm" x="478" y="282">Steigung = Gradient, psi/ft</text>
+     </svg>
+    </div>
+    <div class="tb">
+     <div><span>Projekt</span><b>PetroPath</b></div>
+     <div><span>Blatt</span><b>14 von 14</b></div>
+     <div><span>Titel</span><b>Rechner</b></div>
+     <div><span>Maßstab / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Blatt 14 ist ein Schema, nicht maßstabsgetreu. Der Druck wächst bei konstanter Spülungsdichte linear mit der Tiefe.</p>
+</div>
+
+<section class="band warm" id="calcs" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Blatt 14 · Die Rechner</p>
+  <h2 class="head2">Gib eine Zahl ein, <span class="pale">lies Ergebnis und Methode ab.</span></h2>
+  <p class="serif c-lead">Jede Karte beginnt mit einem durchgerechneten Beispiel. Ändere einen beliebigen Wert, und die Ergebnisse aktualisieren sich beim Tippen. Diese Werkzeuge dienen zum Lernen: Prüfe Entscheidungen im Feld immer anhand der Verfahren deines Unternehmens.</p>
+  <div class="c-sys" role="group" aria-label="Einheiten"><span class="mono">Einheiten</span><button type="button" data-sys="field" aria-pressed="true">Feldeinheiten</button><button type="button" data-sys="si" aria-pressed="false">SI</button></div>
+  <nav class="c-jump" aria-label="Zu einer Gruppe springen"><a href="#g-drill">Bohren &amp; Bohrlochkontrolle</a><a href="#g-res">Lagerstätte</a><a href="#g-prod">Förderung</a><a href="#g-fluid">Fluide</a></nav>
+  <div id="calc-app" class="c-app">
+   <p class="noscript-note">Die Rechner werden geladen. Sie benötigen JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Das Wichtigste für Studierende</p><h2 class="head2">Was du von diesem Blatt <span class="pale">mitnehmen solltest.</span></h2></div>
+  <ul class="bullets"><li><span>Lerne 0.052 auswendig. Der Faktor macht aus Spülungsdichte und Tiefe einen Druck, und der Großteil der Bohrlochkontroll-Rechnungen baut darauf auf.</span></li><li><span>Nimm für Drücke immer die wahre vertikale Tiefe und für Volumen und Rohrlängen die gemessene Tiefe.</span></li><li><span>Das volumetrische Öl in der Lagerstätte ist nur so gut wie seine Eingaben. Porosität, Sättigung und Netto-Mächtigkeit sind jeweils unsicher, deshalb rechnen Ingenieure einen niedrigen, einen besten und einen hohen Fall.</span></li><li><span>Declinekurven prognostizieren, was eine Bohrung tut, wenn sich nichts ändert. Ein Workover oder eine neue Bohrung verändert die Kurve.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Quellen</p>
+  <h2 class="head2">Woher diese Formeln <span class="pale">stammen.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">Standardformeln aus Lehrbüchern in Oilfield-Einheiten. Stand der Daten: 8 Dec 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Vorheriges und nächstes Blatt" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Vorheriges Blatt · 13</span><span class="nm">Karriere-Quiz</span></a>
+  <a href="index.html" rel="next"><span class="mono">Nächstes Blatt · Startseite</span><span class="nm">Startseite</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Schriftfeld">
+   <div><span>Projekt</span><b>PetroPath</b></div>
+   <div><span>Blatt</span><b>14 von 14</b></div>
+   <div><span>Titel</span><b>RECHNER</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>Stand</span><b>8 Dec 2026</b></div>
+  </div>
+  <p>PetroPath ist für alle Studierenden der Erdöl- und Erdgastechnik kostenlos. Die Fakten stammen aus den Quellen, die auf jedem Blatt aufgeführt sind.</p>
+ </div>
+</footer>
+</body>
+</html>

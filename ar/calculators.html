@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>الحاسبات | PetroPath</title>
+<meta name="description" content="حاسبات مجانية في هندسة البترول: الضغط الهيدروستاتيكي، وزن الطين، ECD، ورقة قتل البئر، السرعة الحلقية، OOIP، OGIP، التدفق الشعاعي لدارسي، منحنى أربس للهبوط، وكثافة API، مع المعادلات، بوحدات حقول النفط أو النظام الدولي (SI).">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/calculators.html">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/calculators.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/calc.css">
+<link rel="stylesheet" href="../assets/css/rtl.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-ar.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<nav class="top" aria-label="التنقل الرئيسي">
+ <a class="brand" href="index.html" aria-label="PetroPath، الصفحة الرئيسية"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>القائمة</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">الرئيسية</a></li><li><a href="what-is.html">ما هي هندسة البترول</a></li><li><a href="specialties/index.html">التخصصات</a></li><li><a href="tools.html">الأدوات</a></li><li><a href="opportunities.html">الفرص</a></li><li><a href="leaders.html">الشركات الرائدة</a></li><li><a href="countries.html">الدول</a></li><li><a href="future.html">المستقبل</a></li><li><a href="influence.html">التأثير</a></li><li><a href="sustainability.html">الاستدامة</a></li><li><a href="ai.html">الذكاء الاصطناعي</a></li><li><a href="roadmap.html">خارطة التعلّم</a></li><li><a href="glossary.html">المصطلحات</a></li><li><a href="quiz.html">الاختبار</a></li><li><a href="calculators.html" aria-current="page">الحاسبات</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">اللوحة 14 · الحاسبات</p>
+    <h1>عشر حاسبات <span class="pale">للأرقام التي تستخدمها كل أسبوع.</span></h1>
+    <p class="serif">من وزن الطين إلى النفط الأصلي في المكمن، تعرض كل أداة معادلتها ووحداتها ونصيحة ميدانية، فتتعلم الطريقة وأنت تحصل على الإجابة. بدّل بين وحدات حقول النفط والنظام الدولي في أي وقت. كل شيء يعمل في متصفحك.</p>
+    <div class="acts"><a class="btn p" href="#calcs">افتح الحاسبات</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">مرّر الرسم جانبيًا</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="رسم عمود الطين، قابل للتمرير" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ct cd"><title id="ct">عمود من الطين والضغط الذي يولّده عند قاع البئر</title><desc id="cd">حفرة بئر رأسية مملوءة بطين الحفر من السطح حتى العمق الرأسي الحقيقي. يحدد خط القياس على اليسار العمق TVD. وعلى اليمين يظهر خط مستقيم يبيّن ارتفاع الضغط مع العمق. ونقطة القاع، حيث يُحسب الضغط، معلَّمة باللون البرتقالي.</desc>
+      <defs><pattern id="mud" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="var(--blue)" stroke-width=".6" opacity=".5"/></pattern><marker id="ca" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink)"/></marker></defs>
+      <line x1="40" y1="60" x2="420" y2="60" stroke="var(--ink)" stroke-width="1.5"/>
+      <text class="sm" x="44" y="50">السطح · 0 ft</text>
+      <rect x="200" y="60" width="44" height="250" fill="url(#mud)" stroke="var(--ink)"/>
+      <rect x="186" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/><rect x="250" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/>
+      <text class="sm" x="172" y="150" text-anchor="end">أنابيب التغليف</text>
+      <text class="sm bl halo" x="222" y="190" text-anchor="middle" transform="rotate(-90 222 190)">الطين · MW ppg</text>
+      <line x1="120" y1="60" x2="120" y2="310" stroke="var(--ink)" marker-start="url(#ca)" marker-end="url(#ca)"/>
+      <text class="halo" x="112" y="190" text-anchor="end" font-family="IBM Plex Mono" font-size="13">TVD</text>
+      <line x1="40" y1="310" x2="420" y2="310" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <circle cx="222" cy="310" r="8" fill="var(--orange)"/>
+      <text class="halo" x="270" y="330" font-family="IBM Plex Mono" font-size="13" fill="var(--orange-t)">ضغط القاع</text>
+      <line x1="470" y1="60" x2="720" y2="60" stroke="var(--ink)"/><line x1="470" y1="60" x2="470" y2="310" stroke="var(--ink)"/>
+      <text class="sm" x="474" y="50">الضغط →</text><text class="sm" x="462" y="300" text-anchor="end">العمق</text>
+      <line x1="470" y1="60" x2="690" y2="310" stroke="var(--blue)" stroke-width="2"/>
+      <circle cx="690" cy="310" r="6" fill="var(--orange)"/>
+      <text class="bl halo" x="478" y="262" font-family="IBM Plex Mono" font-size="13">P = 0.052 × MW × TVD</text>
+      <text class="sm" x="478" y="282">الميل = التدرج، psi/ft</text>
+     </svg>
+    </div>
+    <div class="tb">
+     <div><span>المشروع</span><b>PetroPath</b></div>
+     <div><span>اللوحة</span><b>14 من 14</b></div>
+     <div><span>العنوان</span><b>الحاسبات الهندسية</b></div>
+     <div><span>المقياس / المراجعة</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">اللوحة 14 رسم تخطيطي وليس بمقياس رسم. يزداد الضغط بخط مستقيم مع العمق عندما يكون وزن الطين ثابتًا.</p>
+</div>
+
+<section class="band warm" id="calcs" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">اللوحة 14 · الحاسبات</p>
+  <h2 class="head2">اكتب رقمًا، <span class="pale">واقرأ الإجابة والطريقة.</span></h2>
+  <p class="serif c-lead">تبدأ كل بطاقة بمثال محلول. غيّر أي قيمة وستتحدث النتائج أثناء الكتابة. هذه الأدوات للتعلّم: راجع دائمًا القرارات الميدانية وفق إجراءات شركتك.</p>
+  <div class="c-sys" role="group" aria-label="الوحدات"><span class="mono">الوحدات</span><button type="button" data-sys="field" aria-pressed="true">الوحدات الحقلية</button><button type="button" data-sys="si" aria-pressed="false">SI</button></div>
+  <nav class="c-jump" aria-label="انتقل إلى مجموعة"><a href="#g-drill">الحفر والتحكم في البئر</a><a href="#g-res">المكمن</a><a href="#g-prod">الإنتاج</a><a href="#g-fluid">الموائع</a></nav>
+  <div id="calc-app" class="c-app">
+   <p class="noscript-note">جارٍ تحميل الحاسبات. تحتاج إلى JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">أهم النقاط للطلاب</p><h2 class="head2">ما الذي تتذكره <span class="pale">من هذه اللوحة.</span></h2></div>
+  <ul class="bullets"><li><span>احفظ العدد 0.052 عن ظهر قلب. فهو يحوّل وزن الطين والعمق إلى ضغط، وتقوم عليه معظم حسابات التحكم في البئر.</span></li><li><span>استخدم دائمًا العمق الرأسي الحقيقي للضغط، والعمق المقاس للأحجام وأطوال الأنابيب.</span></li><li><span>دقة النفط الأصلي بالطريقة الحجمية من دقة مدخلاته. فالمسامية والتشبّع والسماكة الصافية فيها عدم يقين، لذلك يحسب المهندسون حالات دنيا ومثلى وعليا.</span></li><li><span>تتوقع منحنيات الهبوط ما ستفعله البئر إذا لم يتغير شيء. أما إصلاح البئر أو حفر بئر جديدة فيغيّر المنحنى.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">المصادر</p>
+  <h2 class="head2">من أين <span class="pale">جاءت هذه المعادلات.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">معادلات قياسية من الكتب المرجعية بوحدات حقول النفط. البيانات حتى 8 ديسمبر 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="اللوحة السابقة والتالية" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">اللوحة السابقة · 13</span><span class="nm">اختبار المسار المهني</span></a>
+  <a href="index.html" rel="next"><span class="mono">اللوحة التالية · الرئيسية</span><span class="nm">الرئيسية</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="كتلة العنوان">
+   <div><span>المشروع</span><b>PetroPath</b></div>
+   <div><span>اللوحة</span><b>14 من 14</b></div>
+   <div><span>العنوان</span><b>الحاسبات الهندسية</b></div>
+   <div><span>المراجعة</span><b>A</b></div>
+   <div><span>بتاريخ</span><b>8 ديسمبر 2026</b></div>
+  </div>
+  <p>PetroPath مجاني لكل طالب في هندسة البترول. الحقائق مأخوذة من المصادر المذكورة في كل لوحة.</p>
+ </div>
+</footer>
+</body>
+</html>

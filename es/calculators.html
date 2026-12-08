@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Calculadoras | PetroPath</title>
+<meta name="description" content="Calculadoras gratuitas de ingeniería de petróleos: presión hidrostática, peso del lodo, ECD, hoja de control de pozo, velocidad anular, POES, GOES, flujo radial de Darcy, declinación de Arps y gravedad API, con sus fórmulas, en unidades de campo o SI.">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/calculators.html">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/calculators.html">
+<link rel="alternate" hreflang="es" href="https://petropath.vercel.app/es/calculators.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/calc.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-es.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="index.html" aria-label="PetroPath inicio"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menú</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Inicio</a></li><li><a href="what-is.html">Qué es la IP</a></li><li><a href="specialties/index.html">Especialidades</a></li><li><a href="tools.html">Herramientas</a></li><li><a href="opportunities.html">Oportunidades</a></li><li><a href="leaders.html">Líderes</a></li><li><a href="countries.html">Países</a></li><li><a href="future.html">Futuro</a></li><li><a href="influence.html">Influencia</a></li><li><a href="sustainability.html">Sostenibilidad</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Hoja de ruta</a></li><li><a href="glossary.html">Glosario</a></li><li><a href="quiz.html">Cuestionario</a></li><li><a href="calculators.html" aria-current="page">Calculadoras</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Lámina 14 · Calculadoras</p>
+    <h1>Diez calculadoras <span class="pale">para los números que usas cada semana.</span></h1>
+    <p class="serif">Desde el peso del lodo hasta el petróleo en sitio, cada herramienta muestra su fórmula, sus unidades y un consejo de campo, así aprendes el método mientras obtienes la respuesta. Cambia entre unidades de campo y SI cuando quieras. Todo se ejecuta en tu navegador.</p>
+    <div class="acts"><a class="btn p" href="#calcs">Abrir las calculadoras</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Desplaza el dibujo hacia los lados</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Dibujo de una columna de lodo, desplazable" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ct cd"><title id="ct">Una columna de lodo y la presión que ejerce en el fondo de un pozo</title><desc id="cd">Un pozo vertical lleno de lodo de perforación desde la superficie hasta la profundidad vertical verdadera. Una línea de cota a la izquierda marca la TVD. A la derecha, una línea recta muestra la presión que aumenta con la profundidad. El punto de fondo, donde se calcula la presión, está marcado en naranja.</desc>
+      <defs><pattern id="mud" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="var(--blue)" stroke-width=".6" opacity=".5"/></pattern><marker id="ca" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink)"/></marker></defs>
+      <line x1="40" y1="60" x2="420" y2="60" stroke="var(--ink)" stroke-width="1.5"/>
+      <text class="sm" x="44" y="50">SUPERFICIE · 0 ft</text>
+      <rect x="200" y="60" width="44" height="250" fill="url(#mud)" stroke="var(--ink)"/>
+      <rect x="186" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/><rect x="250" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/>
+      <text class="sm" x="172" y="150" text-anchor="end">REVESTIMIENTO</text>
+      <text class="sm bl halo" x="222" y="190" text-anchor="middle" transform="rotate(-90 222 190)">LODO · MW ppg</text>
+      <line x1="120" y1="60" x2="120" y2="310" stroke="var(--ink)" marker-start="url(#ca)" marker-end="url(#ca)"/>
+      <text class="halo" x="112" y="190" text-anchor="end" font-family="IBM Plex Mono" font-size="13">TVD</text>
+      <line x1="40" y1="310" x2="420" y2="310" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <circle cx="222" cy="310" r="8" fill="var(--orange)"/>
+      <text class="halo" x="270" y="330" font-family="IBM Plex Mono" font-size="13" fill="var(--orange-t)">PRESIÓN DE FONDO</text>
+      <line x1="470" y1="60" x2="720" y2="60" stroke="var(--ink)"/><line x1="470" y1="60" x2="470" y2="310" stroke="var(--ink)"/>
+      <text class="sm" x="474" y="50">PRESIÓN →</text><text class="sm" x="462" y="300" text-anchor="end">PROFUNDIDAD</text>
+      <line x1="470" y1="60" x2="690" y2="310" stroke="var(--blue)" stroke-width="2"/>
+      <circle cx="690" cy="310" r="6" fill="var(--orange)"/>
+      <text class="bl halo" x="478" y="262" font-family="IBM Plex Mono" font-size="13">P = 0.052 × MW × TVD</text>
+      <text class="sm" x="478" y="282">pendiente = gradiente, psi/ft</text>
+     </svg>
+    </div>
+    <div class="tb">
+     <div><span>Proyecto</span><b>PetroPath</b></div>
+     <div><span>Lámina</span><b>14 de 14</b></div>
+     <div><span>Título</span><b>Calculadoras</b></div>
+     <div><span>Escala / Rev</span><b>S/E · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">La lámina 14 es un esquema, sin escala. La presión crece en línea recta con la profundidad cuando el peso del lodo es constante.</p>
+</div>
+
+<section class="band warm" id="calcs" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Lámina 14 · Las calculadoras</p>
+  <h2 class="head2">Escribe un número, <span class="pale">lee la respuesta y el método.</span></h2>
+  <p class="serif c-lead">Cada tarjeta empieza con un ejemplo resuelto. Cambia cualquier valor y los resultados se actualizan mientras escribes. Estas herramientas son para aprender: contrasta siempre las decisiones de campo con los procedimientos de tu empresa.</p>
+  <div class="c-sys" role="group" aria-label="Unidades"><span class="mono">Unidades</span><button type="button" data-sys="field" aria-pressed="true">De campo</button><button type="button" data-sys="si" aria-pressed="false">SI</button></div>
+  <nav class="c-jump" aria-label="Ir a un grupo"><a href="#g-drill">Perforación y control de pozos</a><a href="#g-res">Yacimiento</a><a href="#g-prod">Producción</a><a href="#g-fluid">Fluidos</a></nav>
+  <div id="calc-app" class="c-app">
+   <p class="noscript-note">Cargando las calculadoras. Requieren JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Ideas clave para estudiantes</p><h2 class="head2">Qué recordar <span class="pale">de esta lámina.</span></h2></div>
+  <ul class="bullets"><li><span>Apréndete el 0.052 de memoria. Convierte el peso del lodo y la profundidad en presión, y la mayoría de las matemáticas del control de pozos se basan en él.</span></li><li><span>Usa siempre la profundidad vertical verdadera para la presión y la profundidad medida para los volúmenes y las longitudes de tubería.</span></li><li><span>El petróleo en sitio volumétrico solo es tan bueno como sus datos de entrada. La porosidad, la saturación y el espesor neto tienen cada uno su incertidumbre, por eso los ingenieros corren casos bajo, base y alto.</span></li><li><span>Las curvas de declinación pronostican lo que hará un pozo si nada cambia. Un reacondicionamiento (workover) o un pozo nuevo cambia la curva.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Fuentes</p>
+  <h2 class="head2">De dónde <span class="pale">salen estas fórmulas.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">Fórmulas estándar de libros de texto en unidades de campo. Datos al 8 dic 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Lámina anterior y siguiente" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Lámina anterior · 13</span><span class="nm">Cuestionario de carrera</span></a>
+  <a href="index.html" rel="next"><span class="mono">Lámina siguiente · Inicio</span><span class="nm">Inicio</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cuadro de rotulación">
+   <div><span>Proyecto</span><b>PetroPath</b></div>
+   <div><span>Lámina</span><b>14 de 14</b></div>
+   <div><span>Título</span><b>CALCULADORAS</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>Fecha</span><b>8 dic 2026</b></div>
+  </div>
+  <p>PetroPath es gratis para todos los estudiantes de ingeniería de petróleos. Los datos provienen de las fuentes indicadas en cada lámina.</p>
+ </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Calculateurs | PetroPath</title>
+<meta name="description" content="Calculateurs gratuits d’ingénierie pétrolière : pression hydrostatique, densité de boue, ECD, fiche de contrôle, vitesse annulaire, OOIP, OGIP, écoulement radial de Darcy, déclin d’Arps et densité API, avec leurs formules, en unités du champ pétrolier ou en SI.">
+<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/calculators.html">
+<link rel="alternate" hreflang="ar" href="https://petropath.vercel.app/ar/calculators.html">
+<link rel="alternate" hreflang="fr" href="https://petropath.vercel.app/fr/calculators.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/calc.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-fr.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+ <a class="brand" href="index.html" aria-label="PetroPath, accueil"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="PetroPath"><g transform="translate(8 8)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V80 M8 16 H30 C52 16 62 28 62 42 C62 56 52 66 34 66" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="square"/><rect x="24" y="58" width="16" height="16" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Petro<tspan fill="var(--pale)">Path</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html" aria-current="page">Calculateurs</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Planche 14 · Calculateurs</p>
+    <h1>Dix calculateurs <span class="pale">pour les chiffres que vous utilisez chaque semaine.</span></h1>
+    <p class="serif">De la densité de boue à l’huile en place, chaque outil affiche sa formule, ses unités et un conseil de terrain : vous apprenez la méthode en obtenant la réponse. Passez à tout moment des unités du champ pétrolier aux unités SI. Tout s’exécute dans votre navigateur.</p>
+    <div class="acts"><a class="btn p" href="#calcs">Ouvrir les calculateurs</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Faites défiler le dessin latéralement</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Dessin d’une colonne de boue, défilement possible" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ct cd"><title id="ct">Une colonne de boue et la pression qu’elle exerce au fond d’un puits</title><desc id="cd">Un trou de forage vertical rempli de boue de forage, de la surface jusqu’à la profondeur verticale vraie. Une cote à gauche marque la TVD. À droite, une droite montre la pression qui augmente avec la profondeur. Le point au fond, où la pression est calculée, est marqué en orange.</desc>
+      <defs><pattern id="mud" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="var(--blue)" stroke-width=".6" opacity=".5"/></pattern><marker id="ca" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink)"/></marker></defs>
+      <line x1="40" y1="60" x2="420" y2="60" stroke="var(--ink)" stroke-width="1.5"/>
+      <text class="sm" x="44" y="50">SURFACE · 0 ft</text>
+      <rect x="200" y="60" width="44" height="250" fill="url(#mud)" stroke="var(--ink)"/>
+      <rect x="186" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/><rect x="250" y="60" width="8" height="170" fill="none" stroke="var(--ink)"/>
+      <text class="sm" x="172" y="150" text-anchor="end">TUBAGE</text>
+      <text class="sm bl halo" x="222" y="190" text-anchor="middle" transform="rotate(-90 222 190)">BOUE · MW ppg</text>
+      <line x1="120" y1="60" x2="120" y2="310" stroke="var(--ink)" marker-start="url(#ca)" marker-end="url(#ca)"/>
+      <text class="halo" x="112" y="190" text-anchor="end" font-family="IBM Plex Mono" font-size="13">TVD</text>
+      <line x1="40" y1="310" x2="420" y2="310" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <circle cx="222" cy="310" r="8" fill="var(--orange)"/>
+      <text class="halo" x="270" y="330" font-family="IBM Plex Mono" font-size="13" fill="var(--orange-t)">PRESSION AU FOND</text>
+      <line x1="470" y1="60" x2="720" y2="60" stroke="var(--ink)"/><line x1="470" y1="60" x2="470" y2="310" stroke="var(--ink)"/>
+      <text class="sm" x="474" y="50">PRESSION →</text><text class="sm" x="462" y="300" text-anchor="end">PROFONDEUR</text>
+      <line x1="470" y1="60" x2="690" y2="310" stroke="var(--blue)" stroke-width="2"/>
+      <circle cx="690" cy="310" r="6" fill="var(--orange)"/>
+      <text class="bl halo" x="478" y="262" font-family="IBM Plex Mono" font-size="13">P = 0.052 × MW × TVD</text>
+      <text class="sm" x="478" y="282">pente = gradient, psi/ft</text>
+     </svg>
+    </div>
+    <div class="tb">
+     <div><span>Projet</span><b>PetroPath</b></div>
+     <div><span>Planche</span><b>14 sur 14</b></div>
+     <div><span>Titre</span><b>Calculateurs</b></div>
+     <div><span>Échelle / Rév.</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">La planche 14 est un schéma, pas à l’échelle. La pression croît en ligne droite avec la profondeur quand la densité de la boue est constante.</p>
+</div>
+
+<section class="band warm" id="calcs" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Planche 14 · Les calculateurs</p>
+  <h2 class="head2">Saisissez un nombre, <span class="pale">lisez la réponse et la méthode.</span></h2>
+  <p class="serif c-lead">Chaque fiche commence par un exemple résolu. Modifiez n’importe quelle valeur et les résultats se mettent à jour pendant la saisie. Ces outils servent à apprendre : vérifiez toujours les décisions de terrain auprès des procédures de votre entreprise.</p>
+  <div class="c-sys" role="group" aria-label="Unités"><span class="mono">Unités</span><button type="button" data-sys="field" aria-pressed="true">Pétrolières</button><button type="button" data-sys="si" aria-pressed="false">SI</button></div>
+  <nav class="c-jump" aria-label="Aller à un groupe"><a href="#g-drill">Forage et contrôle de puits</a><a href="#g-res">Réservoir</a><a href="#g-prod">Production</a><a href="#g-fluid">Fluides</a></nav>
+  <div id="calc-app" class="c-app">
+   <p class="noscript-note">Chargement des calculateurs. JavaScript est nécessaire.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">L’essentiel à retenir pour les étudiants</p><h2 class="head2">Ce qu’il faut retenir <span class="pale">de cette planche.</span></h2></div>
+  <ul class="bullets"><li><span>Apprenez 0.052 par cœur. Ce facteur transforme la densité de la boue et la profondeur en pression, et la plupart des calculs de contrôle de puits reposent dessus.</span></li><li><span>Utilisez toujours la profondeur verticale vraie pour les pressions et la profondeur mesurée pour les volumes et les longueurs de tiges.</span></li><li><span>L’huile en place volumétrique ne vaut que ce que valent ses données d’entrée. La porosité, la saturation et l’épaisseur utile comportent chacune une incertitude : les ingénieurs calculent donc un cas bas, un cas central et un cas haut.</span></li><li><span>Les courbes de déclin prévoient ce que fera un puits si rien ne change. Une reprise de puits (workover) ou un nouveau puits modifie la courbe.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">D’où viennent ces <span class="pale">formules.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">Formules classiques de manuel, en unités du champ pétrolier. Données à jour au 8 déc. 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Planche précédente et suivante" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Planche précédente · 13</span><span class="nm">Quiz d’orientation</span></a>
+  <a href="index.html" rel="next"><span class="mono">Planche suivante · Accueil</span><span class="nm">Accueil</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cartouche">
+   <div><span>Projet</span><b>PetroPath</b></div>
+   <div><span>Planche</span><b>14 sur 14</b></div>
+   <div><span>Titre</span><b>CALCULATEURS</b></div>
+   <div><span>Rév.</span><b>A</b></div>
+   <div><span>À jour au</span><b>8 déc. 2026</b></div>
+  </div>
+  <p>PetroPath est gratuit pour tout étudiant en ingénierie pétrolière. Les faits proviennent des sources citées sur chaque planche.</p>
+ </div>
+</footer>
+</body>
+</html>
