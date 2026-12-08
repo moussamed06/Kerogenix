@@ -254,15 +254,15 @@ PP.lang=function(){
 };
 
 
-/* Site search (PP.search): one box that finds pages, specialties, tools, companies, glossary terms and courses.
+/* Site search (PP.search): one box that finds pages, specialties, tools, companies, glossary terms, courses and calculators.
    Built from the data already bundled on every page (PP_DATA and PP_DATA_<LANG>), so it works offline and in all 5 languages.
    Open with the magnifier in the nav, "/" or Ctrl/Cmd+K. A hit inside a page links to <page>#find=<name>; PP.seek scrolls to it. */
 PP.ST=PP.pick({
- en:{n1:'1 result',btn:'Search',ph:'Search tools, companies, terms…',close:'Close',none:'Nothing found. Try another word, an abbreviation or a company name.',hint:'↑ ↓ to move · Enter to open · Esc to close',idle:'Type at least 2 letters.',n:'{n} results',g:{page:'Pages',spec:'Specialties',tool:'Tools',co:'Companies',term:'Glossary',course:'Learning roadmap'}},
- ar:{n1:'نتيجة واحدة',btn:'بحث',ph:'ابحث عن أداة أو شركة أو مصطلح…',close:'إغلاق',none:'لا توجد نتائج. جرّب كلمة أخرى أو اختصارًا أو اسم شركة.',hint:'↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق',idle:'اكتب حرفين على الأقل.',n:'{n} نتيجة',g:{page:'الصفحات',spec:'التخصصات',tool:'الأدوات',co:'الشركات',term:'المسرد',course:'خارطة التعلّم'}},
- fr:{n1:'1 résultat',btn:'Rechercher',ph:'Outils, entreprises, termes…',close:'Fermer',none:'Aucun résultat. Essayez un autre mot, une abréviation ou un nom d’entreprise.',hint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',idle:'Tapez au moins 2 lettres.',n:'{n} résultats',g:{page:'Pages',spec:'Spécialités',tool:'Outils',co:'Entreprises',term:'Glossaire',course:'Feuille de route'}},
- de:{n1:'1 Treffer',btn:'Suche',ph:'Tools, Unternehmen, Begriffe…',close:'Schließen',none:'Nichts gefunden. Versuche ein anderes Wort, eine Abkürzung oder einen Firmennamen.',hint:'↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen',idle:'Mindestens 2 Buchstaben eingeben.',n:'{n} Treffer',g:{page:'Seiten',spec:'Fachgebiete',tool:'Tools',co:'Unternehmen',term:'Glossar',course:'Lernpfad'}},
- es:{n1:'1 resultado',btn:'Buscar',ph:'Herramientas, empresas, términos…',close:'Cerrar',none:'Sin resultados. Prueba otra palabra, una abreviatura o el nombre de una empresa.',hint:'↑ ↓ para moverte · Intro para abrir · Esc para cerrar',idle:'Escribe al menos 2 letras.',n:'{n} resultados',g:{page:'Páginas',spec:'Especialidades',tool:'Herramientas',co:'Empresas',term:'Glosario',course:'Ruta de aprendizaje'}}
+ en:{n1:'1 result',btn:'Search',ph:'Search tools, companies, terms…',close:'Close',none:'Nothing found. Try another word, an abbreviation or a company name.',hint:'↑ ↓ to move · Enter to open · Esc to close',idle:'Type at least 2 letters.',n:'{n} results',g:{page:'Pages',spec:'Specialties',tool:'Tools',co:'Companies',term:'Glossary',course:'Learning roadmap',calc:'Calculators'}},
+ ar:{n1:'نتيجة واحدة',btn:'بحث',ph:'ابحث عن أداة أو شركة أو مصطلح…',close:'إغلاق',none:'لا توجد نتائج. جرّب كلمة أخرى أو اختصارًا أو اسم شركة.',hint:'↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق',idle:'اكتب حرفين على الأقل.',n:'{n} نتيجة',g:{page:'الصفحات',spec:'التخصصات',tool:'الأدوات',co:'الشركات',term:'المسرد',course:'خارطة التعلّم',calc:'الحاسبات'}},
+ fr:{n1:'1 résultat',btn:'Rechercher',ph:'Outils, entreprises, termes…',close:'Fermer',none:'Aucun résultat. Essayez un autre mot, une abréviation ou un nom d’entreprise.',hint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',idle:'Tapez au moins 2 lettres.',n:'{n} résultats',g:{page:'Pages',spec:'Spécialités',tool:'Outils',co:'Entreprises',term:'Glossaire',course:'Feuille de route',calc:'Calculateurs'}},
+ de:{n1:'1 Treffer',btn:'Suche',ph:'Tools, Unternehmen, Begriffe…',close:'Schließen',none:'Nichts gefunden. Versuche ein anderes Wort, eine Abkürzung oder einen Firmennamen.',hint:'↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen',idle:'Mindestens 2 Buchstaben eingeben.',n:'{n} Treffer',g:{page:'Seiten',spec:'Fachgebiete',tool:'Tools',co:'Unternehmen',term:'Glossar',course:'Lernpfad',calc:'Rechner'}},
+ es:{n1:'1 resultado',btn:'Buscar',ph:'Herramientas, empresas, términos…',close:'Cerrar',none:'Sin resultados. Prueba otra palabra, una abreviatura o el nombre de una empresa.',hint:'↑ ↓ para moverte · Intro para abrir · Esc para cerrar',idle:'Escribe al menos 2 letras.',n:'{n} resultados',g:{page:'Páginas',spec:'Especialidades',tool:'Herramientas',co:'Empresas',term:'Glosario',course:'Ruta de aprendizaje',calc:'Calculadoras'}}
 });
 /* fold case and accents so "reservoir" finds "Réservoir"; Arabic diacritics and tatweel are dropped */
 PP.fold=function(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()};
@@ -289,6 +289,8 @@ PP.searchIndex=function(){
   if(o.title&&o.url){add('course',o.title,[o.provider,o.cost].filter(Boolean).join(' · '),o.why,find('roadmap.html',o.title));return}
   if(o.name&&o.url&&o.what){add('course',o.name,o.cost||'',o.what,find('roadmap.html',o.name));return}
   for(var k in o)walk(o[k])})(rm);
+ var ca=D('data/calculators.json');
+ if(ca&&ca.calcs)Object.keys(ca.calcs).forEach(function(id){var c=ca.calcs[id];add('calc',c.name,(ca.groups||{})[c.group]||'',[c.what,c.formula,c.where,Object.keys(c.in||{}).map(function(k){return c.in[k]}).join(' ')].join(' '),pre+'calculators.html#'+id)});
  return PP._six=out;
 };
 PP.searchRun=function(q){
