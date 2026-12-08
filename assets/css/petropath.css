@@ -282,3 +282,44 @@ html[dir=rtl] .lang-pop{right:auto;left:0}
 @keyframes sb-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes sb-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 html[dir=rtl] .sb-win,html[dir=rtl] .sb-track{direction:ltr}
+
+/* Site search (assets/js/petropath.js, PP.search): a drawing-sheet panel over the page */
+.srch-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:0 8px;margin-inline-start:10px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;cursor:pointer}
+.srch-btn svg{width:20px;height:20px}
+.srch-btn kbd{display:none;font:500 11px/1 var(--mono);padding:3px 5px;border:1px solid var(--edge);border-radius:3px;color:var(--pale)}
+.srch-btn:hover{background:var(--warm)}
+@media(min-width:1500px){.srch-btn kbd{display:inline-block}}
+html.srch-on{overflow:hidden}
+.srch[hidden]{display:none}
+.srch{position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,96px) 16px 16px}
+.srch-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 38%,transparent);backdrop-filter:blur(2px)}
+.srch-pan{position:relative;width:min(680px,100%);max-height:calc(100dvh - min(12vh,96px) - 24px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--orange);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.srch-top{display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1.5px solid var(--ink);background:var(--bg)}
+.srch-top svg{width:22px;height:22px;flex:none;color:var(--blue)}
+.srch-q{flex:1;min-width:0;min-height:56px;border:0;background:transparent;color:var(--ink);font:400 18px/1.3 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;outline:none}
+.srch-q::-webkit-search-cancel-button{display:none}
+.srch-x{flex:none;min-height:32px;padding:0 8px;font:500 11px/1 var(--mono);letter-spacing:.05em;background:transparent;color:var(--sec);border:1px solid var(--edge);border-radius:3px;cursor:pointer}
+.srch-x:hover{color:var(--ink);border-color:var(--ink)}
+.srch-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px}
+.srch-list{list-style:none;margin:0;padding:0}
+.srch-g{display:flex;justify-content:space-between;align-items:center;margin:10px 12px 4px;padding:6px 8px;background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.srch-g .mono{font-size:11px;color:var(--bg)}
+.srch-list [role=option] a{display:flex;flex-direction:column;gap:2px;margin:0 12px;padding:9px 10px 9px 14px;text-decoration:none;color:var(--ink);background:var(--bg);border-inline-start:3px solid transparent;border-bottom:1px solid var(--edge)}
+.srch-list [role=option] b{font-weight:500;font-size:15px}
+.srch-list [role=option] span{font-size:13px;color:var(--sec);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srch-list [role=option] a:hover,.srch-list [aria-selected=true] a{background:var(--warm);border-inline-start-color:var(--orange)}
+.srch-list mark{background:var(--pay);color:inherit;padding:0 1px}
+.srch-msg{margin:12px 24px;font-size:12px;color:var(--sec)}
+.srch-list:not(:empty)+.srch-msg{margin:10px 24px 2px;font-size:11px;color:var(--pale)}
+.srch-foot{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border-top:1.5px solid var(--ink);font-size:11px;color:var(--sec);background:var(--bg)}
+.srch-blk{width:9px;height:9px;background:var(--blue);flex:none}
+@media(hover:none){.srch-foot{display:none}}
+@media(max-width:600px){.srch{padding:0}.srch-pan{width:100%;max-height:100dvh;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+/* arrival from a search hit: flash the row */
+[data-pp-hit]{animation:pp-hit 2.4s ease-out}
+[data-pp-hit]>td{animation:pp-hit-c 2.4s ease-out}
+@keyframes pp-hit-c{0%,35%{background:var(--pay)}100%{background:transparent}}
+@keyframes pp-hit{0%,35%{background:var(--pay);box-shadow:inset 3px 0 0 var(--orange)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
+html[dir=rtl] .srch-pan{box-shadow:-6px 6px 0 var(--orange)}
+html[dir=rtl] .srch-q,html[lang=ar] .srch-list,html[lang=ar] .srch-msg,html[lang=ar] .srch-foot,html[lang=ar] .srch-g{letter-spacing:0}

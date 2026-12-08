@@ -253,7 +253,134 @@ PP.lang=function(){
  var sw=nav.querySelector('.theme-sw');if(sw)nav.insertBefore(w,sw);else nav.appendChild(w);
 };
 
-function init(){PP.theme();PP.lang();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks()}
+
+/* Site search (PP.search): one box that finds pages, specialties, tools, companies, glossary terms and courses.
+   Built from the data already bundled on every page (PP_DATA and PP_DATA_<LANG>), so it works offline and in all 5 languages.
+   Open with the magnifier in the nav, "/" or Ctrl/Cmd+K. A hit inside a page links to <page>#find=<name>; PP.seek scrolls to it. */
+PP.ST=PP.pick({
+ en:{n1:'1 result',btn:'Search',ph:'Search tools, companies, terms…',close:'Close',none:'Nothing found. Try another word, an abbreviation or a company name.',hint:'↑ ↓ to move · Enter to open · Esc to close',idle:'Type at least 2 letters.',n:'{n} results',g:{page:'Pages',spec:'Specialties',tool:'Tools',co:'Companies',term:'Glossary',course:'Learning roadmap'}},
+ ar:{n1:'نتيجة واحدة',btn:'بحث',ph:'ابحث عن أداة أو شركة أو مصطلح…',close:'إغلاق',none:'لا توجد نتائج. جرّب كلمة أخرى أو اختصارًا أو اسم شركة.',hint:'↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق',idle:'اكتب حرفين على الأقل.',n:'{n} نتيجة',g:{page:'الصفحات',spec:'التخصصات',tool:'الأدوات',co:'الشركات',term:'المسرد',course:'خارطة التعلّم'}},
+ fr:{n1:'1 résultat',btn:'Rechercher',ph:'Outils, entreprises, termes…',close:'Fermer',none:'Aucun résultat. Essayez un autre mot, une abréviation ou un nom d’entreprise.',hint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',idle:'Tapez au moins 2 lettres.',n:'{n} résultats',g:{page:'Pages',spec:'Spécialités',tool:'Outils',co:'Entreprises',term:'Glossaire',course:'Feuille de route'}},
+ de:{n1:'1 Treffer',btn:'Suche',ph:'Tools, Unternehmen, Begriffe…',close:'Schließen',none:'Nichts gefunden. Versuche ein anderes Wort, eine Abkürzung oder einen Firmennamen.',hint:'↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen',idle:'Mindestens 2 Buchstaben eingeben.',n:'{n} Treffer',g:{page:'Seiten',spec:'Fachgebiete',tool:'Tools',co:'Unternehmen',term:'Glossar',course:'Lernpfad'}},
+ es:{n1:'1 resultado',btn:'Buscar',ph:'Herramientas, empresas, términos…',close:'Cerrar',none:'Sin resultados. Prueba otra palabra, una abreviatura o el nombre de una empresa.',hint:'↑ ↓ para moverte · Intro para abrir · Esc para cerrar',idle:'Escribe al menos 2 letras.',n:'{n} resultados',g:{page:'Páginas',spec:'Especialidades',tool:'Herramientas',co:'Empresas',term:'Glosario',course:'Ruta de aprendizaje'}}
+});
+/* fold case and accents so "reservoir" finds "Réservoir"; Arabic diacritics and tatweel are dropped */
+PP.fold=function(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()};
+PP.searchIndex=function(){
+ if(PP._six)return PP._six;
+ var L=PP.lang_,tr=L!=='en'&&window['PP_DATA_'+L.toUpperCase()]||{},en=window.PP_DATA||{};
+ function D(p){return tr[p]||en[p]||null}
+ var base=document.documentElement.getAttribute('data-root')||'',pre=base+(L==='en'?'':L+'/'),out=[],seen={};
+ function add(g,t,sub,body,href){if(!t)return;var k=g+'|'+t;if(seen[k])return;seen[k]=1;out.push({g:g,t:String(t),s:sub?String(sub):'',h:href,ft:PP.fold(t),fs:PP.fold(sub),fb:PP.fold(body)})}
+ function find(p,n){return pre+p+'#find='+encodeURIComponent(n)}
+ /* pages: read from the nav, already in this page's language */
+ document.querySelectorAll('nav.top .links a').forEach(function(a){
+  add('page',a.textContent.trim(),'','',a.href)});
+ var sp=D('data/specialties.json'),spName={};
+ ((sp&&sp.specialties)||[]).forEach(function(s){spName[s.id]=s.name;add('spec',s.name,s.summary,(s.what_you_do||[]).join(' '),pre+'specialties/'+s.id+'.html')});
+ var to=D('data/tools.json');
+ ((to&&to.tools)||[]).forEach(function(t){add('tool',t.name,[t.vendor,t.category].filter(Boolean).join(' · '),[t.what_it_does,t.licence,t.licence_name,(t.specialties||[]).map(function(x){return spName[x]||x}).join(' ')].join(' '),find('tools.html',t.name))});
+ var co=D('data/companies.json');
+ ((co&&co.companies)||[]).forEach(function(c){add('co',c.name,[c.type,c.hq].filter(Boolean).join(' · '),[(c.former_names||[]).join(' '),(c.main_regions||[]).join(' '),c.notable_recent].join(' '),find('leaders.html',c.name))});
+ var gl=D('data/glossary.json');
+ ((gl&&gl.terms)||[]).forEach(function(t){add('term',t.term,t.abbr||'',t.def,find('glossary.html',t.term))});
+ var rm=D('data/roadmap.json');
+ (function walk(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return}
+  if(o.title&&o.url){add('course',o.title,[o.provider,o.cost].filter(Boolean).join(' · '),o.why,find('roadmap.html',o.title));return}
+  if(o.name&&o.url&&o.what){add('course',o.name,o.cost||'',o.what,find('roadmap.html',o.name));return}
+  for(var k in o)walk(o[k])})(rm);
+ return PP._six=out;
+};
+PP.searchRun=function(q){
+ var words=PP.fold(q).trim().split(/\s+/).filter(Boolean);if(!words.length)return[];
+ var full=words.join(' '),res=[];
+ PP.searchIndex().forEach(function(e){
+  var sc=0;
+  for(var i=0;i<words.length;i++){var w=words[i];
+   if(e.ft.indexOf(w)<0&&e.fs.indexOf(w)<0&&e.fb.indexOf(w)<0)return}
+  if(e.ft===full)sc=100;else if(e.ft.indexOf(full)===0)sc=80;else if(new RegExp('(^|[^a-z0-9])'+full.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(e.ft))sc=65;else if(e.ft.indexOf(full)>-1)sc=55;
+  else if(e.fs.indexOf(full)>-1)sc=40;else{sc=10;words.forEach(function(w){if(e.ft.indexOf(w)>-1)sc+=12;else if(e.fs.indexOf(w)>-1)sc+=6})}
+  if(e.g==='page'||e.g==='spec')sc+=6;
+  res.push({e:e,s:sc})});
+ return res.sort(function(a,b){return b.s-a.s||a.e.t.length-b.e.t.length}).map(function(r){return r.e});
+};
+PP.search=function(){
+ var nav=document.querySelector('nav.top');if(!nav||nav.querySelector('.srch-btn'))return;
+ var T=PP.ST,root=document.documentElement;
+ var btn=document.createElement('button');btn.type='button';btn.className='srch-btn';btn.setAttribute('aria-haspopup','dialog');
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2"/><path d="M10.5 7v7M7 10.5h7" stroke="currentColor" stroke-width=".9" opacity=".55"/></svg><span class="vh">'+T.btn+'</span><kbd aria-hidden="true">/</kbd>';
+ btn.setAttribute('aria-label',T.btn);
+ var at=nav.querySelector('.lang-sw')||nav.querySelector('.theme-sw');if(at)nav.insertBefore(btn,at);else nav.appendChild(btn);
+ var box=document.createElement('div');box.className='srch';box.hidden=true;
+ box.innerHTML='<div class="srch-bg" data-x></div><div class="srch-pan" role="dialog" aria-modal="true" aria-label="'+T.btn+'">'+
+  '<div class="srch-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2"/></svg>'+
+  '<input type="search" class="srch-q" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="srch-list" aria-autocomplete="list" aria-label="'+T.btn+'" placeholder="'+PP.esc(T.ph)+'">'+
+  '<button type="button" class="srch-x" data-x aria-label="'+T.close+'">Esc</button></div>'+
+  '<div class="srch-body"><ul class="srch-list" id="srch-list" role="listbox" aria-label="'+T.btn+'"></ul><p class="srch-msg mono" role="status" aria-live="polite"></p></div>'+
+  '<p class="srch-foot mono"><span class="srch-blk" aria-hidden="true"></span>'+T.hint+'</p></div>';
+ document.body.appendChild(box);
+ var q=box.querySelector('.srch-q'),list=box.querySelector('.srch-list'),msg=box.querySelector('.srch-msg'),cur=-1,hits=[],last=null;
+ function sel(i){var o=list.querySelectorAll('[role=option]');if(!o.length){cur=-1;q.removeAttribute('aria-activedescendant');return}
+  cur=(i+o.length)%o.length;o.forEach(function(n,j){n.setAttribute('aria-selected',j===cur?'true':'false')});
+  q.setAttribute('aria-activedescendant',o[cur].id);o[cur].scrollIntoView({block:'nearest'})}
+ function mark(t,words){var s=PP.esc(t);if(!words.length)return s;
+  var f=PP.fold(t);if(f.length!==t.length)return s;/* only highlight when folding kept positions */
+  var spans=[];words.forEach(function(w){var k=f.indexOf(w);if(k>-1)spans.push([k,k+w.length])});
+  spans.sort(function(a,b){return a[0]-b[0]});var o='',p=0;
+  spans.forEach(function(r){if(r[0]<p)return;o+=PP.esc(t.slice(p,r[0]))+'<mark>'+PP.esc(t.slice(r[0],r[1]))+'</mark>';p=r[1]});
+  return o+PP.esc(t.slice(p))}
+ function render(){
+  var v=q.value.trim(),words=PP.fold(v).split(/\s+/).filter(Boolean);
+  if(PP.fold(v).replace(/\s/g,'').length<2){list.innerHTML='';hits=[];msg.textContent=T.idle;sel(-1);return}
+  hits=PP.searchRun(v);
+  var by={},order=[];hits.forEach(function(e){if(!by[e.g]){by[e.g]=[];order.push(e.g)}if(by[e.g].length<7)by[e.g].push(e)});
+  var n=0;
+  list.innerHTML=order.map(function(g){return '<li role="presentation" class="srch-g"><span class="mono">'+PP.esc(T.g[g])+'</span><span class="srch-gn mono">'+hits.filter(function(e){return e.g===g}).length+'</span></li>'+
+   by[g].map(function(e){return '<li role="option" id="srch-o'+(n++)+'" aria-selected="false" data-h="'+PP.esc(e.h)+'"><a href="'+PP.esc(e.h)+'" tabindex="-1"><b>'+mark(e.t,words)+'</b>'+(e.s?'<span>'+mark(e.s,words)+'</span>':'')+'</a></li>'}).join('')}).join('');
+  msg.textContent=hits.length===1?T.n1:hits.length?T.n.replace('{n}',hits.length):T.none;
+  sel(0)}
+ function open(){if(!box.hidden)return;last=document.activeElement;box.hidden=false;root.classList.add('srch-on');btn.setAttribute('aria-expanded','true');q.focus();q.select();render()}
+ function close(){if(box.hidden)return;box.hidden=true;root.classList.remove('srch-on');btn.setAttribute('aria-expanded','false');(last&&last.focus?last:btn).focus()}
+ function go(h){if(!h)return;var u=new URL(h,location.href);close();
+  if(u.pathname===location.pathname&&u.hash){location.hash=u.hash;PP.seek();}else location.href=u.href}
+ PP.searchOpen=open;
+ btn.addEventListener('click',open);
+ box.addEventListener('click',function(e){if(e.target.closest('[data-x]')){close();return}
+  var o=e.target.closest('[role=option]');if(o&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();go(o.getAttribute('data-h'))}});
+ q.addEventListener('input',render);
+ box.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel(cur+(e.key==='ArrowDown'?1:-1));return}
+  if(e.key==='Enter'&&e.target===q){var o=list.querySelectorAll('[role=option]')[cur];if(o){e.preventDefault();go(o.getAttribute('data-h'))}return}
+  if(e.key==='Tab'){var f=[q,box.querySelector('.srch-x')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+ document.addEventListener('keydown',function(e){
+  var t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+  if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();box.hidden?open():close();return}
+  if(e.key==='/'&&!typing&&box.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();open()}});
+};
+/* PP.seek: on arrival with #find=<name>, wait for the page to render its list, then scroll to the row whose text starts with <name> and flash it. */
+PP.seek=function(){
+ var m=/^#find=(.+)$/.exec(location.hash);if(!m)return;
+ var name;try{name=decodeURIComponent(m[1])}catch(x){return}
+ var want=PP.fold(name).trim(),main=document.getElementById('main')||document.body,tries=0,redo=2;
+ function hit(){
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null),n,best=null;
+  while((n=w.nextNode())){var tx=PP.fold(n.nodeValue).trim();if(!tx||tx.indexOf(want)!==0)continue;
+   var el=n.parentNode;if(!el||!el.getClientRects().length||el.closest('[aria-hidden=true],svg'))continue;
+   /* table rows and glossary entries win over logo chips and passing mentions */
+   var row=el.closest('tr,.gl-t,dt'),li=!row&&el.closest('li,article'),rank=row?(tx===want?3:2):li?(tx===want?2:0):(tx===want?1:0);row=row||li||el;
+   if(!best||rank>best.r)best={el:row,r:rank};if(rank===3)break}
+  return best}
+ function tryIt(){
+  var b=hit(),el=b&&(b.r>=2||tries>=10)?b.el:null;/* give the page's table ~1.6 s to render before settling for a lesser match */
+  if(el){el.scrollIntoView({block:'center'});el.removeAttribute('data-pp-hit');void el.offsetWidth;el.setAttribute('data-pp-hit','');setTimeout(function(){el.removeAttribute('data-pp-hit')},2600);
+   /* some pages draw their tables twice; follow the row if it was replaced */
+   if(redo-->0)setTimeout(function(){if(!document.contains(el)){tries=10;tryIt()}},700);return}
+  if(++tries<25)setTimeout(tryIt,160)}
+ tryIt()};
+window.addEventListener('hashchange',function(){if(/^#find=/.test(location.hash))PP.seek()});
+
+function init(){PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
