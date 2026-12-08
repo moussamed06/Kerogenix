@@ -1,0 +1,138 @@
+{
+ "ui": {
+  "result": "Ergebnis",
+  "formula": "Formel",
+  "tip": "Tipp aus der Praxis",
+  "reset": "Auf Beispiel zurücksetzen",
+  "range": "{name} muss zwischen {min} und {max} {u} liegen.",
+  "invalid": "Diese Eingaben ergeben kein physikalisch sinnvolles Ergebnis. Prüfe die Werte.",
+  "years": "Zeit, Jahre",
+  "mn": "Millionen",
+  "bn": "Milliarden"
+ },
+ "groups": {
+  "drill": "Bohren & Bohrlochkontrolle",
+  "res": "Lagerstätte",
+  "prod": "Förderung",
+  "fluid": "Fluide"
+ },
+ "calcs": {
+  "hydrostatic": {
+   "group": "drill",
+   "name": "Hydrostatischer Druck",
+   "what": "Der Druck, den eine Säule aus Bohrspülung am Boden der Bohrung ausübt. Er ist die erste Verteidigungslinie gegen einen Kick.",
+   "in": {"mw": "Spülungsdichte (Mud Weight)", "tvd": "Wahre vertikale Tiefe (TVD)"},
+   "out": {"p": "Druck bei TVD", "g": "Druckgradient", "sg": "Relative Dichte der Spülung"},
+   "formula": "P = 0.052 × MW × TVD\nGradient = 0.052 × MW",
+   "where": "P in psi, MW (Spülungsdichte) in ppg (Pfund pro Gallone), TVD in ft. 0.052 rechnet ppg × ft in psi um. Nimm die wahre vertikale Tiefe, nie die gemessene Tiefe: Nur die vertikale Höhe der Säule zählt.",
+   "tip": "Süßwasser hat 8.33 ppg, sein Gradient beträgt also 0.433 psi/ft. Ein normaler Porendruckgradient liegt nahe bei 0.465 psi/ft (Salzwasser)."
+  },
+  "mwreq": {
+   "group": "drill",
+   "name": "Spülungsdichte aus dem Porendruck",
+   "what": "Die leichteste Spülung, die die Formationsfluide zurückhält, plus eine Sicherheitsreserve für das Ziehen des Gestänges.",
+   "in": {"pp": "Porendruck (Formationsdruck)", "tvd": "Wahre vertikale Tiefe (TVD)", "tm": "Ziehreserve (Trip Margin)"},
+   "out": {"emw": "Ausgleichsdichte der Spülung", "mw": "Zu verwendende Spülungsdichte", "g": "Porendruckgradient"},
+   "formula": "MW Ausgleich = P Poren ÷ (0.052 × TVD)\nMW = MW Ausgleich + Ziehreserve",
+   "where": "P Poren in psi, TVD in ft, MW in ppg. Die Ziehreserve (oft 0.2 bis 0.5 ppg) deckt den Druckabfall durch den Swab-Effekt ab, wenn das Gestänge gezogen wird.",
+   "tip": "Zu schwer ist ebenfalls ein Problem: Die Spülungsdichte muss unter dem Frac-Gradienten bleiben, sonst verliert die Bohrung Spülung in das Gestein."
+  },
+  "ecd": {
+   "group": "drill",
+   "name": "Äquivalente Zirkulationsdichte (ECD)",
+   "what": "Solange die Pumpen laufen, erhöht die Reibung im Ringraum den Druck am Bohrlochtiefsten. Die ECD ist die Spülungsdichte, die bei abgeschalteten Pumpen denselben Druck am Bohrlochtiefsten ergäbe.",
+   "in": {"mw": "Statische Spülungsdichte", "apl": "Druckverlust im Ringraum", "tvd": "Wahre vertikale Tiefe (TVD)"},
+   "out": {"ecd": "ECD", "bhcp": "Bohrlochtiefstdruck, bei Zirkulation", "bhp": "Bohrlochtiefstdruck, statisch"},
+   "formula": "ECD = MW + ΔP Ringraum ÷ (0.052 × TVD)",
+   "where": "ECD und MW in ppg, ΔP Ringraum (Reibungsdruckverlust im Ringraum oberhalb des Punkts) in psi, TVD in ft.",
+   "tip": "In engen Fenstern zwischen Poren- und Frac-Druck entscheidet die ECD, nicht die statische Spülungsdichte, ob die Bohrung Spülungsrückfluss verliert."
+  },
+  "kill": {
+   "group": "drill",
+   "name": "Kill-Spülungsdichte & Kill Sheet",
+   "what": "Nach einem Kick wird die Bohrung geschlossen. Das sind die drei Zahlen am Kopf eines Kill Sheets für das Driller's Method oder das Wait-and-Weight-Verfahren.",
+   "in": {"omw": "Ursprüngliche Spülungsdichte", "sidpp": "Geschlossener Bohrstrangdruck (SIDPP)", "tvd": "Wahre vertikale Tiefe (TVD)", "scr": "Druck bei langsamer Pumprate"},
+   "out": {"kmw": "Kill-Spülungsdichte", "icp": "Anfänglicher Zirkulationsdruck", "fcp": "Endzirkulationsdruck"},
+   "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = SCR Druck + SIDPP\nFCP = SCR Druck × KMW ÷ OMW",
+   "where": "Spülungsdichten in ppg, Drücke in psi, TVD in ft. Der Druck bei langsamer Pumprate (SCR) wird vor dem Weiterbohren bei geringer Pumpleistung gemessen.",
+   "tip": "Lies den SIDPP ab, nicht den Casing-Druck: Der Bohrstrang ist mit bekannter Spülung gefüllt, daher misst er den Formationsdruck sauber."
+  },
+  "annvel": {
+   "group": "drill",
+   "name": "Ringraumgeschwindigkeit",
+   "what": "Wie schnell die Spülung zwischen Bohrgestänge und Bohrlochwand aufsteigt. Sie muss hoch genug sein, um das Bohrklein zutage zu fördern.",
+   "in": {"q": "Pumprate", "dh": "Innendurchmesser von Bohrloch oder Verrohrung", "dp": "Außendurchmesser des Bohrgestänges"},
+   "out": {"av": "Ringraumgeschwindigkeit", "cap": "Ringraumvolumen, bbl/ft"},
+   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacity = (Dh² − Dp²) ÷ 1029.4",
+   "where": "AV in ft/min, Q in gpm, Dh und Dp in Zoll. Das Volumen (Capacity) steht in Barrel pro Fuß Ringraum (in Oilfield-Einheiten angezeigt).",
+   "tip": "Als Faustregel peilen vertikale Bohrungen oft 100 bis 200 ft/min an; abgelenkte Bohrungen brauchen mehr, und zu hohe Werte können ein weiches Bohrloch auswaschen.",
+   "err": {"pipeHole": "Das Gestänge muss kleiner sein als das Bohrloch."}
+  },
+  "ooip": {
+   "group": "res",
+   "name": "Öl in der Lagerstätte (volumetrisch, OOIP)",
+   "what": "Wie viel Öl unter Oberflächenbedingungen in der Lagerstätte steckt, berechnet aus Größe, Porosität und Wassersättigung, und welcher Anteil sich gewinnen lässt.",
+   "in": {"a": "Fläche", "h": "Netto-Mächtigkeit der Ölzone (Net Pay)", "phi": "Porosität", "sw": "Wassersättigung", "bo": "Ölformationsvolumenfaktor (Bo)", "rf": "Entölungsgrad (Recovery Factor)"},
+   "out": {"n": "Ursprünglich vorhandenes Öl", "r": "Gewinnbares Öl"},
+   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRecoverable = N × RF",
+   "where": "N in Stock-Tank-Barrel (STB), A in Acres, h in ft, φ und Sw als Anteile, Bo in Lagerstättenbarrel pro STB. 7758 ist die Anzahl Barrel in einem Acre-Foot.",
+   "tip": "Entölungsgrade liegen bei der Primärförderung oft bei 5 bis 15 % und mit Wasserfluten oder tertiärer Erdölgewinnung bei 30 bis 60 %. Nur der gewinnbare Teil kann zu Reserven werden."
+  },
+  "ogip": {
+   "group": "res",
+   "name": "Gas in der Lagerstätte (volumetrisch, OGIP)",
+   "what": "Dieselbe Idee für eine Gaslagerstätte. Gas dehnt sich auf dem Weg zur Oberfläche enorm aus, deshalb ist Bg eine kleine Zahl.",
+   "in": {"a": "Fläche", "h": "Netto-Mächtigkeit der Gaszone (Net Pay)", "phi": "Porosität", "sw": "Wassersättigung", "bg": "Gasformationsvolumenfaktor (Bg)", "rf": "Entgasungsgrad (Recovery Factor)"},
+   "out": {"g": "Ursprünglich vorhandenes Gas", "r": "Gewinnbares Gas"},
+   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRecoverable = G × RF",
+   "where": "G in Standardkubikfuß (scf), A in Acres, h in ft, Bg in Lagerstättenkubikfuß pro scf. 43,560 ist die Anzahl Quadratfuß in einem Acre.",
+   "tip": "Die Entgasungsgrade sind hoch, bei Druckabsenkung (Depletion Drive) oft 70 bis 90 %, weil Gas so leicht fließt."
+  },
+  "darcy": {
+   "group": "res",
+   "name": "Radiale Strömung zur Bohrung (Darcy-Gesetz)",
+   "what": "Wie viel Öl eine vertikale Bohrung im stationären Zustand fördern kann, berechnet aus Gesteinspermeabilität, Mächtigkeit, Druckabsenkung und Fluidviskosität.",
+   "in": {"k": "Permeabilität", "h": "Netto-Mächtigkeit der Ölzone (Net Pay)", "pe": "Druck am Rand des Entwässerungsgebiets", "pwf": "Fließender Bohrlochtiefstdruck", "mu": "Ölviskosität", "bo": "Ölformationsvolumenfaktor (Bo)", "re": "Entwässerungsradius", "rw": "Bohrlochradius", "s": "Skin-Faktor"},
+   "out": {"q": "Ölrate", "j": "Produktivitätsindex"},
+   "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
+   "where": "q in STB/d, k in Millidarcy, h, re und rw in ft, Drücke in psi, μ in Centipoise. 0.00708 = 1/141.2. Der Skin S ist bei einer beschädigten Bohrung positiv und nach einer Stimulation negativ.",
+   "tip": "Probiere einen Skin von +5 und dann −3 aus, dann siehst du, warum sich Säuerungen und Fracs bezahlt machen.",
+   "err": {"noDrawdown": "Der Fließdruck muss niedriger sein als der Druck am Rand.", "reRw": "Der Entwässerungsradius muss größer sein als der Bohrlochradius.", "skin": "Dieser Skin ist für diese Geometrie zu stark negativ."}
+  },
+  "arps": {
+   "group": "prod",
+   "name": "Arps-Declinekurve",
+   "what": "Prognostiziere, wie die Rate einer Bohrung mit der Zeit fällt und wie viel sie fördert, bevor sie sich nicht mehr lohnt: die geschätzte Gesamtgewinnung (EUR).",
+   "in": {"qi": "Anfangsrate", "di": "Anfängliche Declinerate", "b": "Decline-Exponent b (0 bis 1)", "t": "Prognosezeit", "qel": "Rate an der Wirtschaftlichkeitsgrenze"},
+   "out": {"qt": "Rate zu diesem Zeitpunkt", "np": "Kumulierte Menge zu diesem Zeitpunkt", "tel": "Zeit bis zur Wirtschaftlichkeitsgrenze", "eur": "EUR (bis zur Wirtschaftlichkeitsgrenze)"},
+   "formula": "q(t) = qi ÷ (1 + b × Di × t)^(1/b)\nb = 0: q(t) = qi × e^(−Di × t)\nNp = qi ÷ ((1 − b) × Di) × [1 − (q ÷ qi)^(1 − b)]",
+   "where": "b = 0 ist exponentiell, b = 1 harmonisch, Werte dazwischen sind hyperbolisch. Di ist die nominelle anfängliche Decline, die pro Jahr eingegeben und auf pro Tag umgerechnet wird, damit Np in Barrel herauskommt. Für b = 1 gilt Np = (qi ÷ Di) × ln(qi ÷ q).",
+   "tip": "Shale-Bohrungen passen anfangs oft zu b über 1; Ingenieure wechseln dann auf einen exponentiellen Ausläufer, damit die EUR nicht unbegrenzt wächst. Dieses Werkzeug hält b zwischen 0 und 1.",
+   "chart": "Rate über der Zeit. Die gestrichelte Linie ist die Wirtschaftlichkeitsgrenze; der orange Punkt ist die Prognosezeit.",
+   "err": {"qel": "Die Wirtschaftlichkeitsgrenze muss unter der Anfangsrate liegen."}
+  },
+  "api": {
+   "group": "fluid",
+   "name": "API-Dichte (API Gravity)",
+   "what": "Das Maß der Ölindustrie dafür, wie leicht ein Rohöl ist. Höhere °API bedeuten leichteres Öl, das meist zu einem höheren Preis verkauft wird.",
+   "in": {"api": "API-Dichte"},
+   "out": {"sg": "Relative Dichte bei 60 °F", "rho": "Dichte", "cls": "Klasse"},
+   "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
+   "where": "SG bezieht sich auf Wasser bei 60 °F (15.6 °C). Wasser hat 10 °API; alles unter 10 °API sinkt in Wasser.",
+   "tip": "Die Klassen folgen einer gängigen Konvention: leicht über 31.1 °API, mittel 22.3 bis 31.1, schwer 10 bis 22.3, extraschwer unter 10.",
+   "cls": {"light": "Leichtes Rohöl", "medium": "Mittleres Rohöl", "heavy": "Schweres Rohöl", "xheavy": "Extraschweres Rohöl"}
+  }
+ },
+ "sources": [
+  {"name": "SPE PetroWiki, Glossary: Hydrostatic", "url": "https://petrowiki.spe.org/Glossary:Hydrostatic"},
+  {"name": "SLB Energy Glossary, equivalent circulating density", "url": "https://glossary.slb.com/en/terms/e/equivalent_circulating_density"},
+  {"name": "SLB Energy Glossary, kill-weight mud", "url": "https://glossary.slb.com/terms/k/kill-weight_mud"},
+  {"name": "SLB Energy Glossary, annular velocity", "url": "https://glossary.slb.com/en/terms/a/annular_velocity"},
+  {"name": "Penn State PNG 301, STOOIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/607"},
+  {"name": "Penn State PNG 301, OGIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/538"},
+  {"name": "SPE PetroWiki, Fluid flow through permeable media", "url": "https://petrowiki.spe.org/Fluid_flow_through_permeable_media"},
+  {"name": "Penn State PNG 301, decline curve analysis", "url": "https://www.e-education.psu.edu/png301/node/860"},
+  {"name": "Arps, J.J. (1945), Analysis of Decline Curves, Trans. AIME 160", "url": "https://aimehq.org/themes/custom/aime/doclibrary/transactions/vol160.html"},
+  {"name": "SLB Energy Glossary, API gravity", "url": "https://glossary.slb.com/en/Terms/a/api_gravity.aspx"}
+ ]
+}

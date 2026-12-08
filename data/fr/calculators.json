@@ -1,0 +1,138 @@
+{
+ "ui": {
+  "result": "Résultat",
+  "formula": "Formule",
+  "tip": "Conseil de terrain",
+  "reset": "Revenir à l’exemple",
+  "range": "{name} doit être compris entre {min} et {max} {u}.",
+  "invalid": "Ces données ne donnent aucune réponse physique. Vérifiez les valeurs.",
+  "years": "Temps, années",
+  "mn": "millions",
+  "bn": "milliards"
+ },
+ "groups": {
+  "drill": "Forage et contrôle de puits",
+  "res": "Réservoir",
+  "prod": "Production",
+  "fluid": "Fluides"
+ },
+ "calcs": {
+  "hydrostatic": {
+   "group": "drill",
+   "name": "Pression hydrostatique",
+   "what": "La pression qu’une colonne de boue exerce au fond du puits. C’est la première ligne de défense contre une venue (kick).",
+   "in": {"mw": "Densité de la boue (MW)", "tvd": "Profondeur verticale vraie (TVD)"},
+   "out": {"p": "Pression à la TVD", "g": "Gradient de pression", "sg": "Densité relative de la boue"},
+   "formula": "P = 0.052 × MW × TVD\nGradient = 0.052 × MW",
+   "where": "P en psi, MW (densité de la boue) en ppg (livres par gallon), TVD en ft. 0.052 convertit ppg × ft en psi. Utilisez la profondeur verticale vraie, jamais la profondeur mesurée : seule la hauteur verticale de la colonne compte.",
+   "tip": "L’eau douce pèse 8.33 ppg, son gradient est donc de 0.433 psi/ft. Un gradient normal de pression de pores est proche de 0.465 psi/ft (eau salée)."
+  },
+  "mwreq": {
+   "group": "drill",
+   "name": "Densité de boue à partir de la pression de pores",
+   "what": "La boue la plus légère qui retient les fluides de la formation, plus une marge de sécurité pour la remontée du train de tiges.",
+   "in": {"pp": "Pression de pores (de formation)", "tvd": "Profondeur verticale vraie (TVD)", "tm": "Marge de manœuvre (trip margin)"},
+   "out": {"emw": "Densité d’équilibre de la boue", "mw": "Densité de boue à utiliser", "g": "Gradient de pression de pores"},
+   "formula": "MW équilibre = P pores ÷ (0.052 × TVD)\nMW = MW équilibre + marge de manœuvre",
+   "where": "P pores en psi, TVD en ft, MW en ppg. La marge de manœuvre (souvent de 0.2 à 0.5 ppg) compense la baisse de pression due au pistonnage (swab) quand on remonte les tiges.",
+   "tip": "Trop lourde pose aussi problème : la densité de la boue doit rester inférieure au gradient de fracturation, sinon le puits perd de la boue dans la roche."
+  },
+  "ecd": {
+   "group": "drill",
+   "name": "Densité équivalente de circulation (ECD)",
+   "what": "Quand les pompes tournent, le frottement dans l’espace annulaire ajoute de la pression au fond. L’ECD est la densité de boue qui donnerait la même pression au fond avec les pompes à l’arrêt.",
+   "in": {"mw": "Densité statique de la boue", "apl": "Perte de charge annulaire", "tvd": "Profondeur verticale vraie (TVD)"},
+   "out": {"ecd": "ECD", "bhcp": "Pression au fond, en pompage", "bhp": "Pression au fond, statique"},
+   "formula": "ECD = MW + ΔP annulaire ÷ (0.052 × TVD)",
+   "where": "ECD et MW en ppg, ΔP annulaire (perte de charge par frottement dans l’espace annulaire au-dessus du point considéré) en psi, TVD en ft.",
+   "tip": "Dans les fenêtres étroites entre pression de pores et pression de fracturation, c’est l’ECD, et non la densité statique de la boue, qui décide si le puits perd les retours."
+  },
+  "kill": {
+   "group": "drill",
+   "name": "Densité de boue de contrôle et fiche de contrôle",
+   "what": "Après une venue, le puits est fermé. Voici les trois valeurs en tête d’une fiche de contrôle pour la méthode du sondeur (driller’s) ou celle d’alourdissement et attente (wait-and-weight).",
+   "in": {"omw": "Densité initiale de la boue", "sidpp": "Pression de fermeture aux tiges (SIDPP)", "tvd": "Profondeur verticale vraie (TVD)", "scr": "Pression à débit de circulation réduit"},
+   "out": {"kmw": "Densité de la boue de contrôle", "icp": "Pression de circulation initiale", "fcp": "Pression de circulation finale"},
+   "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = pression SCR + SIDPP\nFCP = pression SCR × KMW ÷ OMW",
+   "where": "Densités de boue en ppg, pressions en psi, TVD en ft. La pression à débit de circulation réduit (SCR) est mesurée avant de poursuivre le forage, à faible débit de pompe.",
+   "tip": "Lisez la SIDPP, pas la pression du tubage : les tiges sont pleines d’une boue connue, elles mesurent donc proprement la pression de la formation."
+  },
+  "annvel": {
+   "group": "drill",
+   "name": "Vitesse annulaire",
+   "what": "La vitesse à laquelle la boue remonte entre les tiges de forage et la paroi du trou. Elle doit être assez élevée pour remonter les déblais jusqu’en surface.",
+   "in": {"q": "Débit de pompe", "dh": "Diamètre intérieur du trou ou du tubage", "dp": "Diamètre extérieur des tiges de forage"},
+   "out": {"av": "Vitesse annulaire", "cap": "Capacité annulaire, bbl/ft"},
+   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacité = (Dh² − Dp²) ÷ 1029.4",
+   "where": "AV en ft/min, Q en gpm, Dh et Dp en pouces. La capacité est en barils par pied d’espace annulaire (affichée en unités du champ pétrolier).",
+   "tip": "En règle générale, les puits verticaux visent souvent 100 à 200 ft/min ; les puits déviés demandent plus, et une vitesse trop élevée peut éroder un trou tendre.",
+   "err": {"pipeHole": "Les tiges doivent être plus petites que le trou."}
+  },
+  "ooip": {
+   "group": "res",
+   "name": "Huile en place (OOIP volumétrique)",
+   "what": "La quantité d’huile contenue dans le réservoir, en conditions de surface, à partir de sa taille, de sa porosité, de sa saturation en eau et de la part que l’on peut récupérer.",
+   "in": {"a": "Superficie", "h": "Épaisseur utile (net pay)", "phi": "Porosité", "sw": "Saturation en eau", "bo": "Facteur volumétrique de formation de l’huile (Bo)", "rf": "Taux de récupération"},
+   "out": {"n": "Huile en place initiale", "r": "Huile récupérable"},
+   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRécupérable = N × RF",
+   "where": "N en barils de stock-tank (STB), A en acres, h en ft, φ et Sw en fractions, Bo en barils de réservoir par STB. 7758 est le nombre de barils dans un acre-pied.",
+   "tip": "Les taux de récupération sont souvent de 5 à 15 % en récupération primaire et de 30 à 60 % avec injection d’eau ou récupération assistée. Seule la part récupérable peut devenir des réserves."
+  },
+  "ogip": {
+   "group": "res",
+   "name": "Gaz en place (OGIP volumétrique)",
+   "what": "Le même principe pour un réservoir de gaz. Le gaz se dilate énormément en remontant vers la surface, Bg est donc un petit nombre.",
+   "in": {"a": "Superficie", "h": "Épaisseur utile (net pay)", "phi": "Porosité", "sw": "Saturation en eau", "bg": "Facteur volumétrique de formation du gaz (Bg)", "rf": "Taux de récupération"},
+   "out": {"g": "Gaz en place initial", "r": "Gaz récupérable"},
+   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRécupérable = G × RF",
+   "where": "G en pieds cubes standard (scf), A en acres, h en ft, Bg en pieds cubes de réservoir par scf. 43,560 est le nombre de pieds carrés dans un acre.",
+   "tip": "Les taux de récupération du gaz sont élevés, souvent de 70 à 90 % avec un entraînement par déplétion, car le gaz s’écoule très facilement."
+  },
+  "darcy": {
+   "group": "res",
+   "name": "Écoulement radial vers un puits (loi de Darcy)",
+   "what": "La quantité d’huile qu’un puits vertical peut produire en régime permanent, à partir de la perméabilité de la roche, de l’épaisseur, de la dépression de pression (drawdown) et de la viscosité du fluide.",
+   "in": {"k": "Perméabilité", "h": "Épaisseur utile (net pay)", "pe": "Pression en limite de drainage", "pwf": "Pression de fond en écoulement", "mu": "Viscosité de l’huile", "bo": "Facteur volumétrique de formation de l’huile (Bo)", "re": "Rayon de drainage", "rw": "Rayon du trou", "s": "Facteur de skin"},
+   "out": {"q": "Débit d’huile", "j": "Indice de productivité"},
+   "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
+   "where": "q en STB/j, k en millidarcys, h, re et rw en ft, pressions en psi, μ en centipoises. 0.00708 = 1/141.2. Le skin S est positif pour un puits endommagé et négatif après stimulation.",
+   "tip": "Essayez un skin de +5 puis de −3 pour comprendre pourquoi les acidifications et les fracturations s’amortissent d’elles-mêmes.",
+   "err": {"noDrawdown": "La pression d’écoulement doit être inférieure à la pression en limite de drainage.", "reRw": "Le rayon de drainage doit être supérieur au rayon du trou.", "skin": "Ce skin est trop négatif pour cette géométrie."}
+  },
+  "arps": {
+   "group": "prod",
+   "name": "Courbe de déclin d’Arps",
+   "what": "Prévoir comment le débit d’un puits baisse avec le temps et combien il produira avant de cesser d’être rentable : la récupération ultime estimée (EUR).",
+   "in": {"qi": "Débit initial", "di": "Taux de déclin initial", "b": "Exposant de déclin b (0 à 1)", "t": "Temps de prévision", "qel": "Débit limite économique"},
+   "out": {"qt": "Débit à cet instant", "np": "Cumul à cet instant", "tel": "Temps jusqu’à la limite économique", "eur": "EUR (jusqu’à la limite économique)"},
+   "formula": "q(t) = qi ÷ (1 + b × Di × t)^(1/b)\nb = 0 : q(t) = qi × e^(−Di × t)\nNp = qi ÷ ((1 − b) × Di) × [1 − (q ÷ qi)^(1 − b)]",
+   "where": "b = 0 est exponentiel, b = 1 est harmonique, les valeurs intermédiaires sont hyperboliques. Di est le déclin initial nominal, saisi par an et converti par jour afin que Np soit en barils. Pour b = 1, Np = (qi ÷ Di) × ln(qi ÷ q).",
+   "tip": "Les puits de shale s’ajustent souvent avec un b supérieur à 1 au début ; les ingénieurs passent alors à une queue exponentielle pour que l’EUR ne croisse pas sans limite. Cet outil garde b entre 0 et 1.",
+   "chart": "Débit en fonction du temps. La ligne en tirets est la limite économique ; le point orange est le temps de prévision.",
+   "err": {"qel": "La limite économique doit être inférieure au débit initial."}
+  },
+  "api": {
+   "group": "fluid",
+   "name": "Densité API",
+   "what": "La mesure qu’utilise l’industrie pétrolière pour dire à quel point un brut est léger. Plus le °API est élevé, plus l’huile est légère, et elle se vend généralement plus cher.",
+   "in": {"api": "Densité API"},
+   "out": {"sg": "Densité relative à 60 °F", "rho": "Masse volumique", "cls": "Classe"},
+   "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
+   "where": "SG est relative à l’eau à 60 °F (15.6 °C). L’eau vaut 10 °API ; tout ce qui est en dessous de 10 °API coule dans l’eau.",
+   "tip": "Les classes suivent une convention courante : léger au-dessus de 31.1 °API, moyen de 22.3 à 31.1, lourd de 10 à 22.3, extra-lourd en dessous de 10.",
+   "cls": {"light": "Brut léger", "medium": "Brut moyen", "heavy": "Brut lourd", "xheavy": "Brut extra-lourd"}
+  }
+ },
+ "sources": [
+  {"name": "SPE PetroWiki, Glossary: Hydrostatic", "url": "https://petrowiki.spe.org/Glossary:Hydrostatic"},
+  {"name": "SLB Energy Glossary, equivalent circulating density", "url": "https://glossary.slb.com/en/terms/e/equivalent_circulating_density"},
+  {"name": "SLB Energy Glossary, kill-weight mud", "url": "https://glossary.slb.com/terms/k/kill-weight_mud"},
+  {"name": "SLB Energy Glossary, annular velocity", "url": "https://glossary.slb.com/en/terms/a/annular_velocity"},
+  {"name": "Penn State PNG 301, STOOIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/607"},
+  {"name": "Penn State PNG 301, OGIP by the volumetric method", "url": "https://www.e-education.psu.edu/png301/node/538"},
+  {"name": "SPE PetroWiki, Fluid flow through permeable media", "url": "https://petrowiki.spe.org/Fluid_flow_through_permeable_media"},
+  {"name": "Penn State PNG 301, decline curve analysis", "url": "https://www.e-education.psu.edu/png301/node/860"},
+  {"name": "Arps, J.J. (1945), Analysis of Decline Curves, Trans. AIME 160", "url": "https://aimehq.org/themes/custom/aime/doclibrary/transactions/vol160.html"},
+  {"name": "SLB Energy Glossary, API gravity", "url": "https://glossary.slb.com/en/Terms/a/api_gravity.aspx"}
+ ]
+}
