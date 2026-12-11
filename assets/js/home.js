@@ -1,4 +1,4 @@
-/* PetroPath homepage. Scrolling drills the well.
+/* Kerogenix homepage. Scrolling drills the well.
    One requestAnimationFrame loop reads scroll, maps it to a measured depth by interpolating between the chapter
    markers (.mk[data-d]), and writes CSS variables (--depth, --pay, --p, --sy) plus a few SVG attributes.
    Scroll devices: wipe, kinetic type, count, parallax, staggered reveal, lateral pan (never the same twice in a row). */

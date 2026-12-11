@@ -1,4 +1,4 @@
-/* PetroPath homepage: "Scrolling drills the well." Scroll state arrives as CSS variables set by home.js. */
+/* Kerogenix homepage: "Scrolling drills the well." Scroll state arrives as CSS variables set by home.js. */
 .home{--depth:0;--pay:0}
 .drill{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 clamp(16px,3vw,48px);max-width:1360px;margin:0 auto;padding:0 max(16px,2vw)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;align-self:start;padding:16px 0}

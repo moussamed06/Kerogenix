@@ -1,4 +1,4 @@
-# PetroPath: design
+# Kerogenix: design
 
 Owner: Moussa (moussamed06). Director: Claude, under explicit delegation. Brief: `docs/brief/BRIEF.md`.
 
@@ -58,7 +58,7 @@ logo.svg
 ```
 
 ## Page anatomy (inner sheets)
-Nav (logo, section links, compact on phones) → sheet header (mono sheet number, Inter headline with pale clause, serif intro) → one signature drawing for the page → content blocks → "Key takeaways for students" → sources list → title-block footer (Project PetroPath · Sheet NN · Title · Rev · As of date) → prev/next sheet links.
+Nav (logo, section links, compact on phones) → sheet header (mono sheet number, Inter headline with pale clause, serif intro) → one signature drawing for the page → content blocks → "Key takeaways for students" → sources list → title-block footer (Project Kerogenix · Sheet NN · Title · Rev · As of date) → prev/next sheet links.
 
 ## Homepage (Scrollcraft)
 Signature move: scrolling drills the well. A sticky schematic: depth counter in metres; casing strings (30", 20", 13⅜", 9⅝", 7" liner) appear as their shoe depths are passed; a gamma-ray/resistivity log draws alongside. Chapters at shoe depths link to the inner sheets. Peak at the reservoir: the pay zone lights up and the seven specialties are revealed. Uses at least four Scrollcraft device families, never the same twice in a row; reduced motion shows the finished drawing statically with all chapters readable. Mobile composition art-directed separately.

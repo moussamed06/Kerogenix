@@ -1,4 +1,4 @@
-# PetroPath Arabic version: rules for every translator
+# Kerogenix Arabic version: rules for every translator
 
 Arabic pages are full copies of the English pages under `ar/`, with the same file names:
 `index.html` → `ar/index.html`, `specialties/drilling.html` → `ar/specialties/drilling.html`.
@@ -19,8 +19,8 @@ The language switch (English ⇄ العربية) is added to the nav automatical
 - After all other stylesheets add `<link rel="stylesheet" href="../assets/css/rtl.css">` (`../../` in ar/specialties).
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-ar.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.).
 - Add alternates: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">` and `hreflang="ar"` → `https://petropath.vercel.app/ar/PATH`.
-- `<title>` and meta description in Arabic, keep "| PetroPath".
-- The brand name PetroPath stays in Latin letters. The logo SVG is unchanged.
+- `<title>` and meta description in Arabic, keep "| Kerogenix".
+- The brand name Kerogenix stays in Latin letters. The logo SVG is unchanged.
 
 ## What to translate
 - ALL visible text: nav, headings, paragraphs, tables, buttons, labels, footer, title blocks, prev/next, skip link, aria-labels, alt text, `<title>`/`<desc>` of SVGs, and the visible `<text>` labels inside SVG drawings.

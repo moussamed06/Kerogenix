@@ -1,4 +1,4 @@
-# PetroPath French version: rules for every translator
+# Kerogenix French version: rules for every translator
 
 French pages are full copies of the English pages under `fr/`, with the same file names:
 `index.html` → `fr/index.html`, `specialties/drilling.html` → `fr/specialties/drilling.html`.
@@ -23,7 +23,7 @@ Ignore everything RTL-specific in ar/ (dir="rtl", rtl.css, Arabic fonts, anchor 
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-fr.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.) with the root prefix.
 - Add alternates in <head>: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">`,
   `hreflang="ar"` → `https://petropath.vercel.app/ar/PATH`, `hreflang="fr"` → `https://petropath.vercel.app/fr/PATH`.
-- `<title>` and meta description in French, keep "| PetroPath". The brand name PetroPath and the logo SVG are unchanged.
+- `<title>` and meta description in French, keep "| Kerogenix". The brand name Kerogenix and the logo SVG are unchanged.
 
 ## What to translate
 - ALL visible text: nav, headings, paragraphs, tables, buttons, labels, footer, title blocks, prev/next, skip link, aria-labels, alt text,
