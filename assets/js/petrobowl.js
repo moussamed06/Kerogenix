@@ -325,7 +325,7 @@ function Game(el,kind){
   if((p==='answer'||p==='work')&&(sp||e.key==='Enter')){e.preventDefault();reveal('tap');return}
   if(p==='mark'){var b=[].filter.call(stage.querySelectorAll('.pb-mk'),function(x){return x.querySelector('kbd').textContent===e.key})[0];if(b){e.preventDefault();b.click()}}
  }
- me.stop=stop;me.end=function(){if(round&&el.querySelector('.pb-play'))results(true);else stop()};me.key=key;
+ me.stop=stop;me.end=function(){if(!el.querySelector('.pb-play'))stop();else if(round.log.length)results(true);else setup()};me.key=key;
  setup();
  return me;
 }
