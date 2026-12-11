@@ -1,20 +1,4 @@
 <!DOCTYPE html>
-<!--
-  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
-
-  Rules
-  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
-    When data-root is "../", also prefix every href/src below that points to site files (nav links,
-    logo, CSS, JS, prev/next) with "../".
-  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
-    without JavaScript; JS refreshes lists and fills sources.
-  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
-  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
-  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
-    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
-  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
-  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
--->
 <html lang="de" data-root="../">
 <head>
 <meta charset="utf-8">
