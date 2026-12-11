@@ -30,6 +30,7 @@
 .nf h1 .code{display:block;font:500 clamp(64px,12vw,148px)/.9 Inter,sans-serif;letter-spacing:-.06em;color:var(--ink);margin-bottom:12px}
 .nf .dwg svg{display:block;width:100%;height:auto}
 .nf .dwg text{font:400 12px var(--mono);fill:var(--sec);letter-spacing:.04em}
+@media (max-width:600px){.nf .dwg text{font-size:20px}}
 .nf .dwg .lab-o{fill:var(--orange-t)}.nf .dwg .lab-b{fill:var(--blue)}
 html[dir=rtl] .nf h1 .code{font-family:Inter,sans-serif}
 @media (max-width:760px){.nf-langs{display:none}}
@@ -59,7 +60,7 @@ html[dir=rtl] .nf h1 .code{font-family:Inter,sans-serif}
     <div class="dwg">
      <svg viewBox="0 0 560 400" role="img" aria-labelledby="nf-t nf-d" dir="ltr">
       <title id="nf-t" data-k="svgT">Dry hole</title>
-      <desc id="nf-d" data-k="svgD">Cross-section of a well drilled from a rig at the surface. It stops at total depth, 404 metres short of the reservoir, which lies off to the side.</desc>
+      <desc id="nf-d" data-k="svgD">Cross-section of a well drilled from a rig at the surface. It stops at total depth, 404 metres from the reservoir, which lies off to the side.</desc>
       <defs>
        <pattern id="nfShale" width="14" height="7" patternUnits="userSpaceOnUse"><line x1="0" y1="3.5" x2="9" y2="3.5" stroke="var(--edge)" stroke-width="1"/></pattern>
        <pattern id="nfSand" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--orange)"/><circle cx="6.5" cy="6.5" r="1" fill="var(--orange)"/></pattern>
@@ -87,7 +88,7 @@ html[dir=rtl] .nf h1 .code{font-family:Inter,sans-serif}
      <div><span data-k="tbP">Project</span><b>Kerogenix</b></div>
      <div><span data-k="tbS">Sheet</span><b>404</b></div>
      <div><span data-k="tbT">Title</span><b data-k="tbTv">Dry hole</b></div>
-     <div><span data-k="tbR">Rev</span><b>A</b></div>
+     <div><span data-k="tbR">Revision</span><b>A</b></div>
     </div>
    </div>
   </header>
@@ -97,9 +98,9 @@ html[dir=rtl] .nf h1 .code{font-family:Inter,sans-serif}
 <script>
 (function(){
 var T={
- fr:{title:'Page introuvable | Kerogenix',skip:'Aller au contenu',sheet:'Planche 404 · Puits sec',h1a:'Puits sec.',h1b:'Aucune page à cette profondeur.',p:'Nous avons foré jusqu’à cette adresse sans rien trouver. La page a peut-être été déplacée, ou le lien contient une faute de frappe. Remontez à la surface et réessayez.',home:'Retour à l’accueil',book:'Ouvrir le livre',langs:'Autres langues :',svgT:'Puits sec',svgD:'Coupe d’un puits foré depuis un appareil de forage en surface. Il s’arrête à la profondeur finale, à 404 mètres du réservoir, situé sur le côté.',target:'Cible',td:'PF',miss:'cible manquée de 404 m',tbP:'Projet',tbS:'Planche',tbT:'Titre',tbTv:'Puits sec',tbR:'Rév.'},
- de:{title:'Seite nicht gefunden | Kerogenix',skip:'Zum Inhalt springen',sheet:'Blatt 404 · Fehlbohrung',h1a:'Fehlbohrung.',h1b:'Auf dieser Tiefe gibt es keine Seite.',p:'Wir haben bis zu dieser Adresse gebohrt und nichts gefunden. Die Seite wurde vielleicht verschoben, oder der Link enthält einen Tippfehler. Geh zurück an die Oberfläche und versuch es noch einmal.',home:'Zur Startseite',book:'Das Buch öffnen',langs:'Andere Sprachen:',svgT:'Fehlbohrung',svgD:'Schnitt durch eine Bohrung, die von einer Bohranlage an der Oberfläche abgeteuft wurde. Sie endet in der Endteufe, 404 Meter neben der Lagerstätte, die seitlich liegt.',target:'Ziel',td:'ET',miss:'404 m am Ziel vorbei',tbP:'Projekt',tbS:'Blatt',tbT:'Titel',tbTv:'Fehlbohrung',tbR:'Rev.'},
- es:{title:'Página no encontrada | Kerogenix',skip:'Saltar al contenido',sheet:'Lámina 404 · Pozo seco',h1a:'Pozo seco.',h1b:'No hay ninguna página a esta profundidad.',p:'Perforamos hasta esta dirección y no encontramos nada. Puede que la página se haya movido o que el enlace tenga un error. Vuelve a la superficie e inténtalo de nuevo.',home:'Volver al inicio',book:'Abrir el libro',langs:'Otros idiomas:',svgT:'Pozo seco',svgD:'Corte de un pozo perforado desde un equipo en la superficie. Se detiene en la profundidad total, a 404 metros del yacimiento, que está a un lado.',target:'Objetivo',td:'PT',miss:'a 404 m del objetivo',tbP:'Proyecto',tbS:'Lámina',tbT:'Título',tbTv:'Pozo seco',tbR:'Rev'},
+ fr:{title:'Page introuvable | Kerogenix',skip:'Aller au contenu',sheet:'Planche 404 · Puits sec',h1a:'Puits sec.',h1b:'Aucune page à cette profondeur.',p:'Nous avons foré jusqu’à cette adresse sans rien trouver. La page a peut-être été déplacée, ou le lien contient une faute de frappe. Remontez à la surface et réessayez.',home:'Retour à l’accueil',book:'Ouvrir le livre',langs:'Autres langues :',svgT:'Puits sec',svgD:'Coupe d’un puits foré depuis un appareil de forage en surface. Il s’arrête à la profondeur finale, à 404 mètres du réservoir, situé sur le côté.',target:'Cible',td:'PF',miss:'404 m à côté de la cible',tbP:'Projet',tbS:'Planche',tbT:'Titre',tbTv:'Puits sec',tbR:'Révision'},
+ de:{title:'Seite nicht gefunden | Kerogenix',skip:'Zum Inhalt springen',sheet:'Blatt 404 · Fehlbohrung',h1a:'Fehlbohrung.',h1b:'In dieser Tiefe gibt es keine Seite.',p:'Wir haben bis zu dieser Adresse gebohrt und nichts gefunden. Die Seite wurde vielleicht verschoben, oder der Link enthält einen Tippfehler. Geh zurück an die Oberfläche und versuch es noch einmal.',home:'Zur Startseite',book:'Das Buch öffnen',langs:'Andere Sprachen:',svgT:'Fehlbohrung',svgD:'Schnitt durch eine Bohrung, die von einer Bohranlage an der Oberfläche abgeteuft wurde. Sie endet bei Endteufe, 404 Meter neben der seitlich gelegenen Lagerstätte.',target:'Ziel',td:'ET',miss:'404 m am Ziel vorbei',tbP:'Projekt',tbS:'Blatt',tbT:'Titel',tbTv:'Fehlbohrung',tbR:'Revision'},
+ es:{title:'Página no encontrada | Kerogenix',skip:'Saltar al contenido',sheet:'Lámina 404 · Pozo seco',h1a:'Pozo seco.',h1b:'No hay ninguna página a esta profundidad.',p:'Perforamos hasta esta dirección y no encontramos nada. Puede que la página se haya movido o que el enlace tenga una errata. Vuelve a la superficie e inténtalo de nuevo.',home:'Volver al inicio',book:'Abrir el libro',langs:'Otros idiomas:',svgT:'Pozo seco',svgD:'Corte de un pozo perforado desde un equipo de perforación en superficie. Se detiene en la profundidad total, a 404 metros del yacimiento, que está a un lado.',target:'Objetivo',td:'PT',miss:'a 404 m del objetivo',tbP:'Proyecto',tbS:'Lámina',tbT:'Título',tbTv:'Pozo seco',tbR:'Revisión'},
  ar:{title:'الصفحة غير موجودة | Kerogenix',skip:'انتقل إلى المحتوى',sheet:'اللوحة 404 · بئر جافة',h1a:'بئر جافة.',h1b:'لا توجد صفحة على هذا العمق.',p:'حفرنا حتى هذا العنوان ولم نجد شيئًا. ربما نُقلت الصفحة، أو في الرابط خطأ مطبعي. عُد إلى السطح وحاول مرة أخرى.',home:'العودة إلى الصفحة الرئيسية',book:'افتح الكتاب',langs:'لغات أخرى:',svgT:'بئر جافة',svgD:'مقطع لبئر حُفرت من جهاز حفر على السطح. تتوقف عند العمق الكلي، على بعد 404 أمتار من المكمن الواقع إلى الجانب.',target:'الهدف',td:'TD',miss:'على بعد 404 م من الهدف',tbP:'المشروع',tbS:'اللوحة',tbT:'العنوان',tbTv:'بئر جافة',tbR:'المراجعة'}
 };
 var m=location.pathname.match(/^\/(fr|de|es|ar)(\/|$)/),l=m?m[1]:'en',r=document.documentElement,pre=l==='en'?'/':'/'+l+'/';

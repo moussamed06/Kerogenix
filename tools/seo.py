@@ -75,7 +75,9 @@ def home_of(lang):
 
 
 def text_of(src, pattern):
-    m = re.search(pattern, src, re.S | re.I)
+    # Read only the head, without HTML comments, so a comment that mentions <title> is never taken for it.
+    head = re.sub(r"<!--.*?-->", "", src.split("</head>", 1)[0], flags=re.S)
+    m = re.search(pattern, head, re.S | re.I)
     return html.unescape(m.group(1).strip()) if m else ""
 
 
