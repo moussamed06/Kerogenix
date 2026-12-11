@@ -1,70 +1,92 @@
 # PetroBowl practice: how to write questions
 
-For the Academic Author. The page is `petrobowl.html` (Sheet 13B) in all five languages. It reads its questions from one English file and four translation files:
+For the Academic Author. The page is `petrobowl.html` (Sheet 13B) in all five languages. It has two games:
+
+- **Toss-up round** (`#pb-app`): the question is revealed word by word, the student buzzes, says the answer aloud, sees the model answer and marks "I got it" (+10) or "I missed it" (−5). No buzz is 0.
+- **Extra practice** (`#pb-extra`): bonus and calculation questions. No buzzer; the whole question shows at once with a timer, then the student marks the answer. No penalty.
+
+There is no multiple choice. The format below is the one in the Academic Author's first set (`petrobowl/petrobowl.json`, 11 Dec 2026), so its `questions` array can be pasted in as it is.
 
 | File | What it holds |
 | --- | --- |
-| `data/petrobowl.json` | The rules, and **every** question in English with all its fields. |
+| `data/petrobowl.json` | The `rules` block, and **every** question in English with all its fields. |
 | `data/fr/petrobowl.json`, `data/de/…`, `data/es/…`, `data/ar/…` | Only the translated text of each question, matched by `id`. |
 
 After editing any of these files, run `python3 tools/build-data.py`. Never edit `assets/js/data*.js` by hand.
 
-## One question (English file)
+## One toss-up (English file)
 
 ```json
 {
- "id": "drl-001",
+ "id": "dri-01",
  "specialty": "drilling",
- "difficulty": 1,
- "q": "What does BOP stand for on a drilling rig?",
- "options": ["Blowout preventer", "Bottom of pipe", "Barrels of oil produced", "Borehole outer pressure"],
- "answer": 0,
- "explain": "The blowout preventer is the set of valves on top of the well that can seal it if the well kicks.",
- "source_name": "IADC Drilling Lexicon",
- "source_url": "https://www.iadclexicon.org/",
- "verified": true
+ "round": "tossup",
+ "format": "verbal",
+ "difficulty": "low",
+ "q": "During drilling, what is an unplanned flow of formation fluid into the wellbore called when wellbore pressure falls below formation pressure?",
+ "answer": "A kick",
+ "accept": ["kick", "well kick"],
+ "explain": "A kick is the first stage of a well control event. If the crew does not detect it and shut the well in, it can grow into a blowout.",
+ "source": [{"ref": "SLB Energy Glossary, \"kick\"", "url": "https://glossary.slb.com/terms/k/kick"}]
 }
 ```
+
+## Fields
 
 | Field | Required | Rules |
 | --- | --- | --- |
-| `id` | yes | Unique and never reused. Use the specialty prefix and a number: `geo-`, `res-`, `drl-`, `cmp-`, `prd-`, `mid-`, `hse-` then `001`, `002`… |
-| `specialty` | yes | One of `geoscience`, `reservoir`, `drilling`, `completions`, `production`, `midstream`, `hse` (the ids in `data/specialties.json`). |
-| `difficulty` | yes | `1` first-year, `2` mid-degree, `3` final-year. Not used for filtering yet. |
-| `q` | yes | The question as the moderator would read it. One or two sentences. It is revealed word by word, so put the key clue near the end, as real toss-ups do. Define acronyms unless the acronym is the point. |
-| `options` | yes | 2 to 4 short answers. The page shuffles them, so the order you write does not matter. Avoid "all of the above" and "none of the above", since shuffling breaks them. |
-| `answer` | yes | Index of the correct option in `options`, counting from 0. Writing the correct answer first and `"answer": 0` is fine. |
+| `id` | yes | Unique and never reused. Category prefix, a dash and a number: `geo-`, `res-`, `dri-`, `com-`, `pro-`, `mid-`, `hse-`, `gen-`, then `01`, `02`… The page does not check the prefix, so the earlier `drl-`/`cmp-` idea is dropped: use `dri-` and `com-`. |
+| `specialty` | yes | One of `geoscience`, `reservoir`, `drilling`, `completions`, `production`, `midstream`, `hse` (the ids in `data/specialties.json`), or `general` for industry history and SPE questions. `general` shows as "General PE knowledge". |
+| `round` | yes | `tossup` goes in the toss-up round, `bonus` goes in Extra practice. Missing means `tossup`. |
+| `format` | yes | `verbal`, `multi` (three answers from a list) or `calculation`. Toss-ups should be `verbal`. |
+| `difficulty` | no | `low`, `medium` or `high`. Not used for filtering yet. |
+| `q` | yes | The question as the moderator would read it, under 50 words. Toss-ups are revealed word by word, so put the key clue near the end. |
+| `answer` | yes | The model answer the student sees. For `multi`, a short line such as "Any three of: …" (the page shows `answers_pool` instead). |
+| `accept` | no | Other answers a judge would accept. Shown as "Also accept". Items that only repeat `answer` are hidden. |
+| `answers_pool` | `multi` only | Every acceptable item, at least 3. The student marks how many of three they got. |
+| `working` | `calculation` only | The worked solution, shown after the answer. |
 | `explain` | yes | One or two sentences shown after the answer. Teach the idea, not just the fact. |
-| `source_name`, `source_url` | yes | Where the fact can be checked. `source_url` must start with `https://`. |
-| `verified` | yes | `true` once checked against the source. `false` shows the grey "to confirm" tag. |
-| `placeholder` | no | Only on the test questions. Delete the placeholder questions (`…-p01`, `…-p02`) once there are real ones for that specialty. |
+| `source` | yes | List of `{"ref": "…", "url": "https://…"}`. Give `url` only where the page was read. Each `ref` is shown; a `url` makes it a link. |
+| `points` | no | Ignored by the page. Points come from `rules`. |
+| `check` | no | An open point for Moussa. The page ignores it; delete it before the question goes live. |
+| `verified` | no | `false` shows the grey "to confirm" tag next to the source. |
+| `placeholder` | no | Only on the test questions (`…-p01` to `…-p04`). Delete them once real questions are in. |
 
-Questions that break a rule (unknown specialty, fewer than 2 or more than 4 options, `answer` out of range) are skipped by the page without an error, so check the count on the setup screen after a build.
+Questions that break a rule (unknown `specialty`, empty `q` or `answer`, a `multi` with fewer than 3 items in `answers_pool`) are skipped without an error, so check the counts on both setup screens after a build.
 
 ## One question (translation file)
 
-Repeat only the text, with the same `id`:
+Repeat the `id` and only the text fields: `q`, `answer`, `accept`, `answers_pool`, `working`, `explain`.
 
 ```json
 {
- "id": "drl-001",
- "q": "Que signifie BOP sur un appareil de forage ?",
- "options": ["Bloc obturateur de puits", "Bas de la tige", "Barils de pétrole produits", "Pression extérieure du puits"],
- "explain": "Le BOP est l’ensemble de vannes en tête de puits qui peut le fermer en cas de venue."
+ "id": "dri-01",
+ "q": "Pendant le forage, comment appelle-t-on une venue imprévue de fluide de formation dans le puits quand la pression du puits passe sous celle de la formation ?",
+ "answer": "Une venue",
+ "accept": ["venue", "kick"],
+ "explain": "La venue est la première étape d’un incident de contrôle de puits. Si l’équipe ne la détecte pas et ne ferme pas le puits, elle peut devenir une éruption."
 }
 ```
 
-Keep `options` in the **same order** as the English file, because `answer` comes from English. A question missing from a translation file is shown in English on that language's page, so new questions can go live in English first.
+A field missing from a translation is shown in English, and a question missing from a translation is shown in English on that language's page, so new questions can go live in English first. `source` stays in the English file only.
 
 Each translation file also has a `page` block (`title`, `summary`) used by the site search. Leave it as it is.
 
 ## The rules block (English file only)
 
-`rules` sets the timing and points for every language. The points and the 5 second buzz window follow the SPE PetroBowl Rules and Regulations, 2025 Edition (toss-ups only, +10 correct, −5 wrong, 0 if nobody buzzes). `answer_s` (5 s to answer after the buzz) and `read_words_per_s` (reading speed) are settings of this practice page, not SPE rules. `round_sizes` are the round lengths offered (real games use 10 to 40 questions).
+| Key | Value | Where it comes from |
+| --- | --- | --- |
+| `points_correct`, `points_wrong`, `points_no_buzz` | 10, −5, 0 | SPE PetroBowl Rules and Regulations, 2025 Edition (toss-ups only). |
+| `buzz_after_read_s` | 5 | Same rules: buzz up to 5 s after the question is read. |
+| `answer_s` | 5 | A setting of this page: time to say the answer before it is shown. |
+| `read_words_per_s` | 3.2 | A setting of this page: reading speed. |
+| `round_sizes` | 10, 20, 30, 40 | Toss-up round lengths offered. |
+| `bonus_s` | multi 15, verbal 20, calculation 60 | Extra practice timers. 15 s for a three-part bonus was decided by the Senior Manager; 20 s and 60 s are the Academic Author's suggestions, for Moussa to confirm. |
+| `bonus_points` | correct 10, wrong 0, multi 0/3/6/10 | From the Academic Author's set: 3 points a part or 10 for all three. |
+| `bonus_round_sizes` | 5, 10 | Extra practice lengths offered. |
 
-## Good toss-ups
+## Good questions
 
-- One clear right answer that a moderator could accept without debate.
-- Wrong options that a student who half-knows the topic might pick.
+- One clear right answer that a moderator could accept without debate, and an `accept` list for the usual other wordings.
 - Units and numbers written the way the site writes them elsewhere.
-- Aim for about 20 questions per specialty before launch, so a 10-question round on one specialty does not repeat.
+- Aim for about 20 toss-ups per category before launch, so a 10-question round on one category does not repeat.

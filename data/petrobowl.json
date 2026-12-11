@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-11",
- "_format": "See docs/petrobowl-questions.md. One object per toss-up. Translations in data/<lang>/petrobowl.json repeat id, q, options and explain only.",
+ "_format": "See docs/petrobowl-questions.md. Questions use the Academic Author’s format: free-text answer with an accept list, round tossup or bonus, format verbal, multi or calculation. Translations in data/<lang>/petrobowl.json repeat id plus the text fields only.",
  "page": {
   "title": "PetroBowl practice",
   "summary": "A timed buzzer quiz across the seven specialties, in the style of the SPE student PetroBowl."
@@ -17,6 +17,25 @@
    20,
    30,
    40
+  ],
+  "bonus_s": {
+   "verbal": 20,
+   "multi": 15,
+   "calculation": 60
+  },
+  "bonus_points": {
+   "correct": 10,
+   "wrong": 0,
+   "multi": [
+    0,
+    3,
+    6,
+    10
+   ]
+  },
+  "bonus_round_sizes": [
+   5,
+   10
   ],
   "facts": [
    {
@@ -38,252 +57,515 @@
    "id": "geo-p01",
    "placeholder": true,
    "specialty": "geoscience",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "geo-p02",
    "placeholder": true,
    "specialty": "geoscience",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "geo-p03",
+   "placeholder": true,
+   "specialty": "geoscience",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "geo-p04",
+   "placeholder": true,
+   "specialty": "geoscience",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "res-p01",
    "placeholder": true,
    "specialty": "reservoir",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "res-p02",
    "placeholder": true,
    "specialty": "reservoir",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "drl-p01",
+   "id": "res-p03",
+   "placeholder": true,
+   "specialty": "reservoir",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "res-p04",
+   "placeholder": true,
+   "specialty": "reservoir",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "dri-p01",
    "placeholder": true,
    "specialty": "drilling",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "drl-p02",
+   "id": "dri-p02",
    "placeholder": true,
    "specialty": "drilling",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "cmp-p01",
+   "id": "dri-p03",
+   "placeholder": true,
+   "specialty": "drilling",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "dri-p04",
+   "placeholder": true,
+   "specialty": "drilling",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "com-p01",
    "placeholder": true,
    "specialty": "completions",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "cmp-p02",
+   "id": "com-p02",
    "placeholder": true,
    "specialty": "completions",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "prd-p01",
+   "id": "com-p03",
    "placeholder": true,
-   "specialty": "production",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "specialty": "completions",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
-   "id": "prd-p02",
+   "id": "com-p04",
+   "placeholder": true,
+   "specialty": "completions",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "pro-p01",
    "placeholder": true,
    "specialty": "production",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "pro-p02",
+   "placeholder": true,
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "pro-p03",
+   "placeholder": true,
+   "specialty": "production",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "pro-p04",
+   "placeholder": true,
+   "specialty": "production",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "mid-p01",
    "placeholder": true,
    "specialty": "midstream",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "mid-p02",
    "placeholder": true,
    "specialty": "midstream",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "mid-p03",
+   "placeholder": true,
+   "specialty": "midstream",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "mid-p04",
+   "placeholder": true,
+   "specialty": "midstream",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "hse-p01",
    "placeholder": true,
    "specialty": "hse",
-   "difficulty": 1,
-   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   },
   {
    "id": "hse-p02",
    "placeholder": true,
    "specialty": "hse",
-   "difficulty": 2,
-   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
-   "options": [
-    "This one is correct",
-    "Wrong option one",
-    "Wrong option two",
-    "Wrong option three"
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
    ],
-   "answer": 0,
-   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
-   "source_name": "",
-   "source_url": "",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "hse-p03",
+   "placeholder": true,
+   "specialty": "hse",
+   "round": "bonus",
+   "format": "multi",
+   "difficulty": "low",
+   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
+   "answer": "Any three of: item one, item two, item three, item four",
+   "accept": [],
+   "answers_pool": [
+    "Item one",
+    "Item two",
+    "Item three",
+    "Item four"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "hse-p04",
+   "placeholder": true,
+   "specialty": "hse",
+   "round": "bonus",
+   "format": "calculation",
+   "difficulty": "low",
+   "q": "Placeholder calculation for this category. What is 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42.0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "gen-p01",
+   "placeholder": true,
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
+   "verified": false
+  },
+  {
+   "id": "gen-p02",
+   "placeholder": true,
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
+   "answer": "Test answer",
+   "accept": [
+    "test"
+   ],
+   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
+   "source": [],
    "verified": false
   }
  ]

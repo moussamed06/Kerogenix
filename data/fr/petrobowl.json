@@ -7,157 +7,308 @@
  "questions": [
   {
    "id": "geo-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "geo-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "geo-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "geo-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "res-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "res-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "drl-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "res-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "drl-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "res-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "cmp-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "dri-p01",
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "cmp-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "dri-p02",
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "prd-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "dri-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
-   "id": "prd-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "id": "dri-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "com-p01",
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "com-p02",
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "com-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "com-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "pro-p01",
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "pro-p02",
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "pro-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "pro-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "mid-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "mid-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "mid-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "mid-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "hse-p01",
-   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   },
   {
    "id": "hse-p02",
-   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
-   "options": [
-    "Celle-ci est correcte",
-    "Mauvaise option un",
-    "Mauvaise option deux",
-    "Mauvaise option trois"
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
    ],
-   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "hse-p03",
+   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
+   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "accept": [],
+   "answers_pool": [
+    "Élément un",
+    "Élément deux",
+    "Élément trois",
+    "Élément quatre"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "hse-p04",
+   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "gen-p01",
+   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+  },
+  {
+   "id": "gen-p02",
+   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
+   "answer": "Réponse test",
+   "accept": [
+    "test"
+   ],
+   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
   }
  ]
 }

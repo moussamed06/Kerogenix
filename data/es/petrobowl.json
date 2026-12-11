@@ -7,157 +7,308 @@
  "questions": [
   {
    "id": "geo-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "geo-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "geo-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "geo-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "res-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "res-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "drl-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "res-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "drl-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "res-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "cmp-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "dri-p01",
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "cmp-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "dri-p02",
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "prd-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "dri-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
-   "id": "prd-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "id": "dri-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "com-p01",
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "com-p02",
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "com-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "com-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "pro-p01",
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "pro-p02",
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "pro-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "pro-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "mid-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "mid-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "mid-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "mid-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "hse-p01",
-   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   },
   {
    "id": "hse-p02",
-   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
-   "options": [
-    "Esta es la correcta",
-    "Opción incorrecta uno",
-    "Opción incorrecta dos",
-    "Opción incorrecta tres"
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
    ],
-   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "hse-p03",
+   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
+   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "accept": [],
+   "answers_pool": [
+    "Elemento uno",
+    "Elemento dos",
+    "Elemento tres",
+    "Elemento cuatro"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "hse-p04",
+   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "gen-p01",
+   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+  },
+  {
+   "id": "gen-p02",
+   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
+   "answer": "Respuesta de prueba",
+   "accept": [
+    "prueba"
+   ],
+   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
   }
  ]
 }
