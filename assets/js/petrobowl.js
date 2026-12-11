@@ -53,7 +53,9 @@ var app,R,ALL=[],NAMES={},cfg,round,qi,st,timers=[],raf=0;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
 function E(v){return PP.esc(v)}
-function signed(n){return n>0?'+'+n:String(n)}
+/* a real minus sign, not a hyphen, for negative points */
+function num(n){return n<0?'\u2212'+(-n):String(n)}
+function signed(n){return n>0?'+'+n:num(n)}
 function nm(id){return NAMES[id]||id}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function clearT(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
@@ -106,6 +108,8 @@ function start(){
  if(cfg.len!=='all')pool=pool.slice(0,cfg.len);
  round={qs:pool.map(function(q){return {q:q,order:shuffle(q.options.map(function(_,i){return i}))}}),log:[],score:0};
  qi=0;ask();
+ /* bring the question card into view: the setup card above it is taller */
+ app.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
 }
 function bar(sel,ms,from){
  var el=app.querySelector(sel);if(!el)return;var i=el.querySelector('i'),lab=el.querySelector('.pb-s'),t0=performance.now()-(from||0);
@@ -116,7 +120,7 @@ function ask(){
  var item=round.qs[qi],q=item.q,n=round.qs.length,words=String(q.q).split(/\s+/);
  st={phase:'read',t0:performance.now(),shown:0,words:words,early:false,buzzAt:null};
  app.innerHTML='<div class="pb-play">'+
-  '<div class="pb-top"><p class="mono">'+E(fmt(T.qOf,{i:qi+1,n:n}))+'</p><p class="pb-score"><span class="mono">'+E(T.score)+'</span> <b>'+E(round.score)+'</b></p></div>'+
+  '<div class="pb-top"><p class="mono">'+E(fmt(T.qOf,{i:qi+1,n:n}))+'</p><p class="pb-score"><span class="mono">'+E(T.score)+'</span> <b>'+E(num(round.score))+'</b></p></div>'+
   '<div class="pb-bar pb-prog" aria-hidden="true"><i style="width:'+Math.round(qi/n*100)+'%"></i></div>'+
   '<p class="pb-tag mono"><span class="pb-sq" aria-hidden="true"></span>'+E(nm(q.specialty))+(q.placeholder?' <span class="tag-confirm">'+E(T.phTag)+'</span>':'')+'</p>'+
   '<p class="pb-q" id="pb-q"><span class="pb-txt"></span><span class="pb-cur" aria-hidden="true"></span></p>'+
@@ -166,7 +170,7 @@ function finish(pick,how){
  var p=res==='right'?R.points_correct:res==='wrong'?R.points_wrong:R.points_no_buzz;
  round.score+=p;round.log.push({q:q,pick:pick,res:res,p:p,buzz:st.buzzAt,early:st.early});
  app.querySelector('.pb-txt').textContent=q.q;app.querySelector('.pb-cur').hidden=true;
- app.querySelector('.pb-score b').textContent=round.score;
+ app.querySelector('.pb-score b').textContent=num(round.score);
  var bz=app.querySelector('.pb-buzz');bz.hidden=true;app.querySelector('.pb-clock').hidden=true;app.querySelector('.pb-state').hidden=true;
  var o=app.querySelector('.pb-opts');
  if(!o.hidden)o.querySelectorAll('.pb-opt').forEach(function(x){var v=+x.getAttribute('data-o');x.disabled=true;if(v===q.answer)x.classList.add('ok');else if(v===pick)x.classList.add('no')});
@@ -190,12 +194,14 @@ function results(){
  var L=round.log,c={right:0,wrong:0,none:0},by={},bt=L.filter(function(x){return x.buzz!=null});
  L.forEach(function(x){c[x.res]++;var s=x.q.specialty;by[s]=by[s]||{n:0,r:0,p:0};by[s].n++;if(x.res==='right')by[s].r++;by[s].p+=x.p});
  var avg=bt.length?(bt.reduce(function(a,x){return a+x.buzz},0)/bt.length/1000).toFixed(1):'–';
- var best=store(BEST),isNew=L.length&&(best==null||round.score>best);if(isNew){best=round.score;store(BEST,best)}
+ var prev=store(BEST),best=prev,isNew=L.length&&(prev==null||round.score>prev);if(isNew){best=round.score;store(BEST,best)}
+ /* only call it a new best when it beats an earlier round, or is a first round above zero */
+ var showNew=isNew&&(prev!=null||round.score>0);
  var rows=ORDER.filter(function(s){return by[s]}).map(function(s){var b=by[s];return '<tr><td>'+E(nm(s))+'</td><td class="n">'+b.n+'</td><td class="n">'+b.r+'</td><td class="n">'+E(signed(b.p))+'</td></tr>'}).join('');
  var rev=L.map(function(x,i){var mark=x.res==='right'?'✓':x.res==='wrong'?'✕':'–';
   return '<li class="'+x.res+'"><span class="pb-m" aria-hidden="true">'+mark+'</span><div><p>'+E(x.q.q)+'</p><p class="pb-rv mono">'+E(T.answer)+': '+E(x.q.options[x.q.answer])+' · '+E(T.you)+': '+E(x.pick!=null?x.q.options[x.pick]:T.noAns)+'</p></div><span class="pb-p mono">'+E(signed(x.p))+'</span></li>'}).join('');
- app.innerHTML='<div class="pb-out"><p class="mono">'+E(T.resK)+'</p><h3 class="pb-big" tabindex="-1">'+E(fmt(T.resH,{s:round.score}))+'</h3>'+
-  '<p class="pb-best mono">'+E(isNew?T.newBest:fmt(T.best,{b:best==null?'–':best}))+'</p>'+
+ app.innerHTML='<div class="pb-out"><p class="mono">'+E(T.resK)+'</p><h3 class="pb-big" tabindex="-1">'+E(fmt(T.resH,{s:num(round.score)}))+'</h3>'+
+  '<p class="pb-best mono">'+E(showNew?T.newBest:fmt(T.best,{b:best==null?'–':num(best)}))+'</p>'+
   '<div class="pb-stats"><div><span class="mono">'+E(T.nRight)+'</span><b>'+c.right+'</b></div><div><span class="mono">'+E(T.nWrong)+'</span><b>'+c.wrong+'</b></div><div><span class="mono">'+E(T.nMiss)+'</span><b>'+c.none+'</b></div><div><span class="mono">'+E(T.avg)+'</span><b>'+E(avg==='–'?avg:fmt(T.secs,{s:avg}))+'</b></div></div>'+
   (rows?'<h4 class="pb-h4 mono">'+E(T.bySpec)+'</h4><table class="rev stack pb-tbl"><thead><tr><th>'+E(T.thSpec)+'</th><th>'+E(T.thAsked)+'</th><th>'+E(T.thRight)+'</th><th>'+E(T.thPts)+'</th></tr></thead><tbody>'+rows+'</tbody></table>':'')+
   (rev?'<h4 class="pb-h4 mono">'+E(T.review)+'</h4><ol class="pb-rev">'+rev+'</ol>':'')+
