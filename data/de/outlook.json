@@ -193,7 +193,7 @@
   "influence": {
     "points": [
       {
-        "topic": "Energiesicherheit",
+        "topic": "energy security",
         "claim": "Die IEA stellt ihren Ausblick 2025 unter das Thema Energiesicherheit: „In einer volatilen Welt rückt die Energiesicherheit in den Mittelpunkt“",
         "value": "",
         "source_name": "IEA World Energy Outlook 2025, Zusammenfassung (Executive Summary)",
@@ -201,7 +201,7 @@
         "verified": true
       },
       {
-        "topic": "Entwicklung",
+        "topic": "development",
         "claim": "Die Weltbank sagt, das Abfackeln auf dem höchsten Stand seit 2007 untergrabe Energiesicherheit, Energiezugang und Emissionsziele",
         "value": "151 bcm Abfackeln im Jahr 2024 (Ausgabe 2025)",
         "source_name": "Pressemitteilung der Weltbank (18. Juli 2025)",
@@ -209,7 +209,7 @@
         "verified": true
       },
       {
-        "topic": "Wirtschaft",
+        "topic": "economy",
         "claim": "Das Wachstum der Ölnachfrage soll nach 2026 auf ein „Rinnsal“ sinken, was Investitionen und Arbeitsmärkte in der Erdöl- und Erdgasindustrie beeinflusst",
         "value": "rund 700 kb/d jährliches Wachstum in den Jahren 2025 und 2026",
         "source_name": "IEA Oil 2025, Zusammenfassung (Executive Summary)",
@@ -217,7 +217,7 @@
         "verified": true
       },
       {
-        "topic": "Geopolitik",
+        "topic": "geopolitics",
         "claim": "Die IEA sagt, dass wachsende geopolitische Spannungen die Treiber von Ölangebot und Ölnachfrage verändern",
         "value": "",
         "source_name": "IEA-Meldung: Bei wachsenden geopolitischen Spannungen sehen sich die Ölmärkte neuen Unsicherheiten gegenüber",
