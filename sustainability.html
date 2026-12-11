@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var s=all.sustainability||{},w=(all.what_is||{}).facts||[];
   fill('pt-rows',(s.points||[]).map(function(p){return '<tr><td class="n" data-l="Topic">'+PP.esc(p.topic)+'</td><td class="v" data-l="Figure">'+PP.esc(p.value)+PP.confirm(p)+'</td><td data-l="What it says">'+PP.esc(p.claim)+'</td><td data-l="Source">'+link(p.source_url,p.source_name)+'</td></tr>'}).join(''));
   fill('init-list',(s.initiatives||[]).map(function(p){return '<li class="card"><h3>'+link(p.url,p.name)+PP.confirm(p)+'</h3><p>'+PP.esc(p.what)+'</p></li>'}).join(''));
-  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test(f.claim)})));
+  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test((f.source_url||'')+' '+(f.source_name||'')+' '+f.claim)})));
  }).catch(fail);
 });
 </script>
