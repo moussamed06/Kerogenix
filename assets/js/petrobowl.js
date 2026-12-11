@@ -53,8 +53,8 @@ var app,R,ALL=[],NAMES={},cfg,round,qi,st,timers=[],raf=0;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
 function E(v){return PP.esc(v)}
-/* a real minus sign, not a hyphen, for negative points */
-function num(n){return n<0?'\u2212'+(-n):String(n)}
+/* a real minus sign, not a hyphen, for negative points; the left-to-right mark keeps it before the digits on the Arabic page */
+function num(n){return n<0?'\u200E\u2212'+(-n):String(n)}
 function signed(n){return n>0?'+'+n:num(n)}
 function nm(id){return NAMES[id]||id}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
