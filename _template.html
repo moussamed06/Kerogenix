@@ -6,6 +6,8 @@
   - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
     When data-root is "../", also prefix every href/src below that points to site files (nav links,
     logo, CSS, JS, prev/next) with "../".
+  - hreflang: replace NAME in the 6 alternate links with the page's file name (for specialties/ pages use
+    specialties/NAME.html). Every language twin carries the same 6 links.
   - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
     without JavaScript; JS refreshes lists and fills sources.
   - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
@@ -24,6 +26,12 @@
 <title>Sheet title | Kerogenix</title>
 <meta name="description" content="One sentence describing this sheet.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/NAME.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/NAME.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/NAME.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/NAME.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/NAME.html">
+<link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/NAME.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

@@ -63,8 +63,8 @@
    "what": "Wie schnell die Spülung zwischen Bohrgestänge und Bohrlochwand aufsteigt. Sie muss hoch genug sein, um das Bohrklein zutage zu fördern.",
    "in": {"q": "Pumprate", "dh": "Innendurchmesser von Bohrloch oder Verrohrung", "dp": "Außendurchmesser des Bohrgestänges"},
    "out": {"av": "Ringraumgeschwindigkeit", "cap": "Ringraumvolumen, bbl/ft"},
-   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacity = (Dh² − Dp²) ÷ 1029.4",
-   "where": "AV in ft/min, Q in gpm, Dh und Dp in Zoll. Das Volumen (Capacity) steht in Barrel pro Fuß Ringraum (in Oilfield-Einheiten angezeigt).",
+   "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nKapazität = (Dh² − Dp²) ÷ 1029.4",
+   "where": "AV in ft/min, Q in gpm, Dh und Dp in Zoll. Das Volumen (Kapazität) steht in Barrel pro Fuß Ringraum (in Oilfield-Einheiten angezeigt).",
    "tip": "Als Faustregel peilen vertikale Bohrungen oft 100 bis 200 ft/min an; abgelenkte Bohrungen brauchen mehr, und zu hohe Werte können ein weiches Bohrloch auswaschen.",
    "err": {"pipeHole": "Das Gestänge muss kleiner sein als das Bohrloch."}
   },
@@ -74,7 +74,7 @@
    "what": "Wie viel Öl unter Oberflächenbedingungen in der Lagerstätte steckt, berechnet aus Größe, Porosität und Wassersättigung, und welcher Anteil sich gewinnen lässt.",
    "in": {"a": "Fläche", "h": "Netto-Mächtigkeit der Ölzone (Net Pay)", "phi": "Porosität", "sw": "Wassersättigung", "bo": "Ölformationsvolumenfaktor (Bo)", "rf": "Entölungsgrad (Recovery Factor)"},
    "out": {"n": "Ursprünglich vorhandenes Öl", "r": "Gewinnbares Öl"},
-   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRecoverable = N × RF",
+   "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nGewinnbar = N × RF",
    "where": "N in Stock-Tank-Barrel (STB), A in Acres, h in ft, φ und Sw als Anteile, Bo in Lagerstättenbarrel pro STB. 7758 ist die Anzahl Barrel in einem Acre-Foot.",
    "tip": "Entölungsgrade liegen bei der Primärförderung oft bei 5 bis 15 % und mit Wasserfluten oder tertiärer Erdölgewinnung bei 30 bis 60 %. Nur der gewinnbare Teil kann zu Reserven werden."
   },
@@ -84,7 +84,7 @@
    "what": "Dieselbe Idee für eine Gaslagerstätte. Gas dehnt sich auf dem Weg zur Oberfläche enorm aus, deshalb ist Bg eine kleine Zahl.",
    "in": {"a": "Fläche", "h": "Netto-Mächtigkeit der Gaszone (Net Pay)", "phi": "Porosität", "sw": "Wassersättigung", "bg": "Gasformationsvolumenfaktor (Bg)", "rf": "Entgasungsgrad (Recovery Factor)"},
    "out": {"g": "Ursprünglich vorhandenes Gas", "r": "Gewinnbares Gas"},
-   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRecoverable = G × RF",
+   "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nGewinnbar = G × RF",
    "where": "G in Standardkubikfuß (scf), A in Acres, h in ft, Bg in Lagerstättenkubikfuß pro scf. 43,560 ist die Anzahl Quadratfuß in einem Acre.",
    "tip": "Die Entgasungsgrade sind hoch, bei Druckabsenkung (Depletion Drive) oft 70 bis 90 %, weil Gas so leicht fließt."
   },
