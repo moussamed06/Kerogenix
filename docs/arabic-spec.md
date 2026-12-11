@@ -18,7 +18,7 @@ The language switch (English ⇄ العربية) is added to the nav automatical
   `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">`
 - After all other stylesheets add `<link rel="stylesheet" href="../assets/css/rtl.css">` (`../../` in ar/specialties).
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-ar.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.).
-- Add alternates: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">` and `hreflang="ar"` → `https://petropath.vercel.app/ar/PATH`.
+- Add alternates: `<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/PATH">` and `hreflang="ar"` → `https://kerogenix.vercel.app/ar/PATH`.
 - `<title>` and meta description in Arabic, keep "| Kerogenix".
 - The brand name Kerogenix stays in Latin letters. The logo SVG is unchanged.
 

@@ -16,7 +16,7 @@ The language list in the nav is added by petropath.js; do not build it. Shared U
   (e.g. `what-is.html`, `specialties/index.html`, `../tools.html` from de/specialties) so readers stay in German.
   External links (https://...) unchanged.
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-de.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.) exactly as in the English page.
-- Add alternates after the icon link: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">` and `hreflang="de"` → `https://petropath.vercel.app/de/PATH` (PATH empty for index.html, else e.g. `tools.html`, `specialties/drilling.html`).
+- Add alternates after the icon link: `<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/PATH">` and `hreflang="de"` → `https://kerogenix.vercel.app/de/PATH` (PATH empty for index.html, else e.g. `tools.html`, `specialties/drilling.html`).
 - `<title>` and meta description in German, keep "| Kerogenix". The brand name Kerogenix stays. Logo SVG unchanged.
 
 ## What to translate

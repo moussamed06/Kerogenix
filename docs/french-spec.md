@@ -21,8 +21,8 @@ Ignore everything RTL-specific in ar/ (dir="rtl", rtl.css, Arabic fonts, anchor 
   External links (https://...) unchanged.
 - Keep the English Google Fonts link as is (Latin fonts cover French). Do NOT add rtl.css.
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-fr.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.) with the root prefix.
-- Add alternates in <head>: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">`,
-  `hreflang="ar"` → `https://petropath.vercel.app/ar/PATH`, `hreflang="fr"` → `https://petropath.vercel.app/fr/PATH`.
+- Add alternates in <head>: `<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/PATH">`,
+  `hreflang="ar"` → `https://kerogenix.vercel.app/ar/PATH`, `hreflang="fr"` → `https://kerogenix.vercel.app/fr/PATH`.
 - `<title>` and meta description in French, keep "| Kerogenix". The brand name Kerogenix and the logo SVG are unchanged.
 
 ## What to translate
