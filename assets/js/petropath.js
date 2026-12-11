@@ -291,6 +291,9 @@ PP.searchIndex=function(){
   for(var k in o)walk(o[k])})(rm);
  var ca=D('data/calculators.json');
  if(ca&&ca.calcs)Object.keys(ca.calcs).forEach(function(id){var c=ca.calcs[id];add('calc',c.name,(ca.groups||{})[c.group]||'',[c.what,c.formula,c.where,Object.keys(c.in||{}).map(function(k){return c.in[k]}).join(' ')].join(' '),pre+'calculators.html#'+id)});
+ /* PetroBowl practice (Sheet 13B): not in the nav, so it is listed here; its title comes from data/<lang>/petrobowl.json */
+ var pb=D('data/petrobowl.json');
+ if(pb&&pb.page)add('page',pb.page.title,pb.page.summary,'PetroBowl SPE quiz buzzer toss-up',pre+'petrobowl.html');
  return PP._six=out;
 };
 PP.searchRun=function(q){

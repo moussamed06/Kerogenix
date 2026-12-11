@@ -1,0 +1,163 @@
+{
+ "as_of": "2026-12-11",
+ "page": {
+  "title": "PetroBowl-Training",
+  "summary": "Ein Buzzer-Quiz auf Zeit über die sieben Fachgebiete, im Stil des studentischen PetroBowl der SPE."
+ },
+ "questions": [
+  {
+   "id": "geo-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "geo-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "res-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "res-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "drl-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "drl-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "cmp-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "cmp-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "prd-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "prd-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "mid-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "mid-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "hse-p01",
+   "q": "Platzhalterfrage 1 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  },
+  {
+   "id": "hse-p02",
+   "q": "Platzhalterfrage 2 für dieses Fachgebiet. Wähle die Option, die als „richtig“ markiert ist, um Buzzer und Wertung zu testen.",
+   "options": [
+    "Diese ist richtig",
+    "Falsche Option eins",
+    "Falsche Option zwei",
+    "Falsche Option drei"
+   ],
+   "explain": "Platzhalter-Erklärung. Der akademische Autor ersetzt diese Frage durch eine echte."
+  }
+ ]
+}

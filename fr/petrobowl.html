@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Entraînement PetroBowl | Kerogenix</title>
+<meta name="description" content="Un quiz gratuit chronométré avec buzzer, dans l’esprit du PetroBowl étudiant de la SPE, avec des questions sur les sept spécialités de l’ingénierie pétrolière.">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/petrobowl.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/petrobowl.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/petrobowl.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/petrobowl.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/petrobowl.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/petrobowl.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-fr.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/petrobowl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+ <a class="brand" href="index.html" aria-label="Kerogenix, accueil"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="book.html">Livre</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Planche 13B · Entraînement PetroBowl</p>
+    <h1>Buzzez le premier, <span class="pale">répondez juste.</span></h1>
+    <p class="serif">Le PetroBowl est la compétition de quiz étudiante organisée par la Society of Petroleum Engineers (SPE, Société des ingénieurs pétroliers) : les équipes se disputent le buzzer pour répondre à des questions techniques. Entraînez-vous ici contre la montre, sur une spécialité ou sur les sept à la fois.</p>
+    <div class="acts"><a class="btn p" href="#play">Commencer l’entraînement</a><a class="btn s" href="#scoring">Comment le score est calculé</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Faites défiler le dessin latéralement</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Chronogramme d’une question, défilable" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="pbt pbd"><title id="pbt">Chronogramme d’une question de PetroBowl</title><desc id="pbd">Deux lignes au-dessus d’un axe du temps. La ligne du modérateur montre la lecture de la question, puis une fenêtre de 5 secondes pour buzzer. Votre ligne montre le buzz, marqué en orange comme cible, qui peut arriver avant la fin de la lecture, puis la réponse. Un cadre à droite donne les points : bonne réponse plus 10, mauvaise moins 5, pas de buzz 0.</desc><defs><marker id="pba" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><text class="sm" x="24" y="124">MODÉRATEUR</text><text class="sm" x="24" y="234">VOUS</text><path d="M120 140 H600 M120 250 H600" stroke="var(--edge)" stroke-dasharray="4 4"/><rect x="130" y="100" width="340" height="40" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="300" y="125" text-anchor="middle">Lit la question</text><rect x="470" y="100" width="130" height="40" fill="none" stroke="var(--blue)" stroke-width="1.5"/><text class="bl" x="535" y="125" text-anchor="middle" style="font-size:12px">Fenêtre de buzz</text><path d="M470 70 V94 M600 70 V94 M470 80 H600" stroke="var(--blue)" stroke-width="1"/><text class="sm bl" x="535" y="74" text-anchor="middle">5 s</text><path d="M380 100 V242" stroke="var(--orange)" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="380" y="210" width="130" height="40" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="445" y="235" text-anchor="middle">Réponse</text><circle cx="380" cy="250" r="9" fill="var(--orange)"/><text class="or" x="380" y="280" text-anchor="middle">Buzz</text><text class="sm" x="380" y="296" text-anchor="middle">même en pleine question</text><path d="M130 320 H716" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#pba)"/><path d="M130 314 V326 M470 314 V326 M600 314 V326" stroke="var(--ink)"/><text class="sm" x="130" y="342" text-anchor="middle">début</text><text class="sm" x="470" y="342" text-anchor="middle">fin de la question</text><text class="sm" x="600" y="342" text-anchor="end" dx="40">+5 s</text><text class="sm" x="738" y="312" text-anchor="end">temps</text><rect x="622" y="168" width="120" height="96" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M622 200 H742 M622 232 H742" stroke="var(--edge)"/><text x="632" y="189" style="font-size:12px">Correct</text><text class="bl" x="732" y="189" text-anchor="end" style="font-size:12px">+10</text><text x="632" y="221" style="font-size:12px">Faux</text><text x="732" y="221" text-anchor="end" style="font-size:12px">−5</text><text x="632" y="253" style="font-size:12px">Pas de buzz</text><text x="732" y="253" text-anchor="end" style="font-size:12px">0</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Projet</span><b>Kerogenix</b></div>
+     <div><span>Planche</span><b>13B sur 13</b></div>
+     <div><span>Titre</span><b>Entraînement PetroBowl</b></div>
+     <div><span>Échelle / Rév.</span><b>NTS · A</b></div>
+    </div>
+   </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">La planche 13B est un chronogramme d’une question selon le règlement PetroBowl 2025. Les 5 secondes pour répondre sont un réglage de cette page d’entraînement ; le règlement demande seulement de répondre rapidement.</p>
+</div>
+
+<section class="band warm" id="play" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Planche 13B · Manche d’entraînement</p>
+  <h2 class="head2">Choisissez vos spécialités, <span class="pale">puis battez la montre.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">En vraie compétition, on répond à voix haute. Ici, chaque question a quatre options pour que la page puisse la corriger. Rien n’est envoyé, et votre meilleur score reste dans ce navigateur.</p>
+  <div class="pb" id="pb-app">
+   <p class="noscript-note">Chargement de la manche. Elle nécessite JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="scoring">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Planche 13B · Score</p>
+   <h2 class="head2">Comment une question <span class="pale">est notée.</span></h2>
+   <p class="serif">Le règlement PetroBowl 2025 n’utilise que des questions à buzzer (toss-up). Vous pouvez buzzer pendant la lecture de la question, et vous avez 5 secondes après la fin. Cette page applique les mêmes points. Ici, dépasser le temps de réponse compte comme une mauvaise réponse.</p>
+  </div>
+  <table class="rev stack">
+   <thead><tr><th>Ce qui se passe</th><th>Points</th></tr></thead>
+   <tbody><tr><td>Vous buzzez et répondez juste</td><td class="n">+10</td></tr><tr><td>Vous buzzez et répondez faux</td><td class="n">−5</td></tr><tr><td>Personne ne buzze dans les 5 secondes</td><td class="n">0</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band warm" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">L’essentiel à retenir pour les étudiants</p><h2 class="head2">Bien s’entraîner, <span class="pale">en trois points.</span></h2></div>
+  <ul class="bullets"><li><span>Buzzez dès que vous êtes sûr, même en pleine question. Une mauvaise réponse coûte 5 points : deviner n’est rentable que si vous avez raison plus d’une fois sur trois.</span></li><li><span>Commencez par une spécialité, puis mélangez les sept. Une vraie partie peut porter sur n’importe quel domaine du secteur.</span></li><li><span>Lisez l’explication après chaque question, même quand vous avez bien répondu.</span></li></ul>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">D’où viennent <span class="pale">ces règles.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">Règles à jour au 11 déc. 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Planche précédente et suivante" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Planche précédente · 13</span><span class="nm">Quiz d’orientation</span></a>
+  <a href="index.html" rel="next"><span class="mono">Planche suivante · Accueil</span><span class="nm">Accueil</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cartouche">
+   <div><span>Projet</span><b>Kerogenix</b></div>
+   <div><span>Planche</span><b>13B sur 13</b></div>
+   <div><span>Titre</span><b>ENTRAÎNEMENT PETROBOWL</b></div>
+   <div><span>Rév.</span><b>A</b></div>
+   <div><span>À jour au</span><b>11 déc. 2026</b></div>
+  </div>
+  <p>Kerogenix est gratuit pour tout étudiant en ingénierie pétrolière. Les faits proviennent des sources citées sur chaque planche.</p>
+ </div>
+</footer>
+</body>
+</html>

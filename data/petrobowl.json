@@ -1,0 +1,290 @@
+{
+ "as_of": "2026-12-11",
+ "_format": "See docs/petrobowl-questions.md. One object per toss-up. Translations in data/<lang>/petrobowl.json repeat id, q, options and explain only.",
+ "page": {
+  "title": "PetroBowl practice",
+  "summary": "A timed buzzer quiz across the seven specialties, in the style of the SPE student PetroBowl."
+ },
+ "rules": {
+  "buzz_after_read_s": 5,
+  "answer_s": 5,
+  "read_words_per_s": 3.2,
+  "points_correct": 10,
+  "points_wrong": -5,
+  "points_no_buzz": 0,
+  "round_sizes": [
+   10,
+   20,
+   30,
+   40
+  ],
+  "facts": [
+   {
+    "source_name": "SPE PetroBowl Rules and Regulations, 2025 Edition",
+    "source_url": "https://higherlogicdownload.s3.amazonaws.com/SPE/07ecdc9c-d530-4de5-9092-74f7e21fd072/UploadedImages/STC/STC_2026/Petrobowl_Rules_and_Regulations_2025_Edition.pdf",
+    "as_of": "2026-12-11",
+    "verified": true
+   },
+   {
+    "source_name": "SPE PetroBowl competition page",
+    "source_url": "https://spe.org/students/petrobowl/",
+    "as_of": "2026-12-11",
+    "verified": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "geo-p01",
+   "placeholder": true,
+   "specialty": "geoscience",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "geo-p02",
+   "placeholder": true,
+   "specialty": "geoscience",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "res-p01",
+   "placeholder": true,
+   "specialty": "reservoir",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "res-p02",
+   "placeholder": true,
+   "specialty": "reservoir",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "drl-p01",
+   "placeholder": true,
+   "specialty": "drilling",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "drl-p02",
+   "placeholder": true,
+   "specialty": "drilling",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "cmp-p01",
+   "placeholder": true,
+   "specialty": "completions",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "cmp-p02",
+   "placeholder": true,
+   "specialty": "completions",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "prd-p01",
+   "placeholder": true,
+   "specialty": "production",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "prd-p02",
+   "placeholder": true,
+   "specialty": "production",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "mid-p01",
+   "placeholder": true,
+   "specialty": "midstream",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "mid-p02",
+   "placeholder": true,
+   "specialty": "midstream",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "hse-p01",
+   "placeholder": true,
+   "specialty": "hse",
+   "difficulty": 1,
+   "q": "Placeholder question 1 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  },
+  {
+   "id": "hse-p02",
+   "placeholder": true,
+   "specialty": "hse",
+   "difficulty": 2,
+   "q": "Placeholder question 2 for this specialty. Pick the option marked “correct” to test the buzzer and the scoring.",
+   "options": [
+    "This one is correct",
+    "Wrong option one",
+    "Wrong option two",
+    "Wrong option three"
+   ],
+   "answer": 0,
+   "explain": "Placeholder explanation. The Academic Author will replace this question with a real one.",
+   "source_name": "",
+   "source_url": "",
+   "verified": false
+  }
+ ]
+}

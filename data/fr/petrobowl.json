@@ -1,0 +1,163 @@
+{
+ "as_of": "2026-12-11",
+ "page": {
+  "title": "Entraînement PetroBowl",
+  "summary": "Un quiz chronométré avec buzzer sur les sept spécialités, dans l’esprit du PetroBowl étudiant de la SPE."
+ },
+ "questions": [
+  {
+   "id": "geo-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "geo-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "res-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "res-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "drl-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "drl-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "cmp-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "cmp-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "prd-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "prd-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "mid-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "mid-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "hse-p01",
+   "q": "Question provisoire 1 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  },
+  {
+   "id": "hse-p02",
+   "q": "Question provisoire 2 pour cette spécialité. Choisissez l’option marquée « correcte » pour tester le buzzer et le score.",
+   "options": [
+    "Celle-ci est correcte",
+    "Mauvaise option un",
+    "Mauvaise option deux",
+    "Mauvaise option trois"
+   ],
+   "explain": "Explication provisoire. L’auteur académique remplacera cette question par une vraie."
+  }
+ ]
+}

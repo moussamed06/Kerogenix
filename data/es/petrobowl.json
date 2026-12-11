@@ -1,0 +1,163 @@
+{
+ "as_of": "2026-12-11",
+ "page": {
+  "title": "Práctica de PetroBowl",
+  "summary": "Un cuestionario cronometrado con pulsador sobre las siete especialidades, al estilo del PetroBowl estudiantil de la SPE."
+ },
+ "questions": [
+  {
+   "id": "geo-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "geo-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "res-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "res-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "drl-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "drl-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "cmp-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "cmp-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "prd-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "prd-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "mid-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "mid-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "hse-p01",
+   "q": "Pregunta provisional 1 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  },
+  {
+   "id": "hse-p02",
+   "q": "Pregunta provisional 2 para esta especialidad. Elige la opción marcada como «correcta» para probar el pulsador y la puntuación.",
+   "options": [
+    "Esta es la correcta",
+    "Opción incorrecta uno",
+    "Opción incorrecta dos",
+    "Opción incorrecta tres"
+   ],
+   "explain": "Explicación provisional. El autor académico sustituirá esta pregunta por una real."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>PetroBowl practice | Kerogenix</title>
+<meta name="description" content="A free timed buzzer quiz in the style of the SPE student PetroBowl, with questions across the seven petroleum engineering specialties.">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/petrobowl.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/petrobowl.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/petrobowl.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/petrobowl.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/petrobowl.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/petropath.css">
+<link rel="stylesheet" href="assets/css/pages/petrobowl.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/petropath.js" defer></script>
+<script src="assets/js/petrobowl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="index.html" aria-label="Kerogenix home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="book.html">Book</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Sheet 13B · PetroBowl practice</p>
+    <h1>Buzz first, <span class="pale">answer right.</span></h1>
+    <p class="serif">PetroBowl is the student quiz competition run by the Society of Petroleum Engineers (SPE): teams race to a buzzer to answer technical questions. Practise here against the clock, on one specialty or all seven at once.</p>
+    <div class="acts"><a class="btn p" href="#play">Start practising</a><a class="btn s" href="#scoring">How scoring works</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Scroll the drawing sideways</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Timing diagram of one toss-up, scrollable" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="pbt pbd"><title id="pbt">Timing diagram of one PetroBowl toss-up</title><desc id="pbd">Two lanes over a time axis. The moderator lane shows the question being read, then a 5 second buzz window. Your lane shows the buzz, marked in orange as the target, which can come before the reading ends, then the answer. A box on the right lists the points: correct plus 10, wrong minus 5, no buzz 0.</desc><defs><marker id="pba" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><text class="sm" x="24" y="124">MODERATOR</text><text class="sm" x="24" y="234">YOU</text><path d="M120 140 H600 M120 250 H600" stroke="var(--edge)" stroke-dasharray="4 4"/><rect x="130" y="100" width="340" height="40" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="300" y="125" text-anchor="middle">Reads the question</text><rect x="470" y="100" width="130" height="40" fill="none" stroke="var(--blue)" stroke-width="1.5"/><text class="bl" x="535" y="125" text-anchor="middle" style="font-size:12px">Buzz window</text><path d="M470 70 V94 M600 70 V94 M470 80 H600" stroke="var(--blue)" stroke-width="1"/><text class="sm bl" x="535" y="74" text-anchor="middle">5 s</text><path d="M380 100 V242" stroke="var(--orange)" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="380" y="210" width="130" height="40" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="445" y="235" text-anchor="middle">Answer</text><circle cx="380" cy="250" r="9" fill="var(--orange)"/><text class="or" x="380" y="280" text-anchor="middle">Buzz</text><text class="sm" x="380" y="296" text-anchor="middle">even mid-question</text><path d="M130 320 H716" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#pba)"/><path d="M130 314 V326 M470 314 V326 M600 314 V326" stroke="var(--ink)"/><text class="sm" x="130" y="342" text-anchor="middle">start</text><text class="sm" x="470" y="342" text-anchor="middle">question ends</text><text class="sm" x="600" y="342" text-anchor="end" dx="40">+5 s</text><text class="sm" x="738" y="312" text-anchor="end">time</text><rect x="622" y="168" width="120" height="96" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M622 200 H742 M622 232 H742" stroke="var(--edge)"/><text x="632" y="189" style="font-size:12px">Correct</text><text class="bl" x="732" y="189" text-anchor="end" style="font-size:12px">+10</text><text x="632" y="221" style="font-size:12px">Wrong</text><text x="732" y="221" text-anchor="end" style="font-size:12px">−5</text><text x="632" y="253" style="font-size:12px">No buzz</text><text x="732" y="253" text-anchor="end" style="font-size:12px">0</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Project</span><b>Kerogenix</b></div>
+     <div><span>Sheet</span><b>13B of 13</b></div>
+     <div><span>Title</span><b>PetroBowl practice</b></div>
+     <div><span>Scale / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Sheet 13B is a timing diagram of one toss-up under the 2025 PetroBowl rules. The 5 second answer time is a setting of this practice page; the rules only say to answer promptly.</p>
+</div>
+
+<section class="band warm" id="play" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Sheet 13B · Practice round</p>
+  <h2 class="head2">Pick your specialties, <span class="pale">then race the clock.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">In a real game you answer aloud. Here each question has four options so the page can mark it. Nothing is sent anywhere, and your best score stays in this browser.</p>
+  <div class="pb" id="pb-app">
+   <p class="noscript-note">Loading the practice round. It needs JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="scoring">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Sheet 13B · Scoring</p>
+   <h2 class="head2">How one toss-up <span class="pale">is scored.</span></h2>
+   <p class="serif">The 2025 PetroBowl rules use toss-up questions only. You may buzz while the question is still being read, and you have 5 seconds after it ends. This page uses the same points. Here, running out of answer time counts as a wrong answer.</p>
+  </div>
+  <table class="rev stack">
+   <thead><tr><th>What happens</th><th>Points</th></tr></thead>
+   <tbody><tr><td>You buzz and answer correctly</td><td class="n">+10</td></tr><tr><td>You buzz and answer wrongly</td><td class="n">−5</td></tr><tr><td>Nobody buzzes within 5 seconds</td><td class="n">0</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band warm" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Key takeaways for students</p><h2 class="head2">How to practise <span class="pale">well.</span></h2></div>
+  <ul class="bullets"><li><span>Buzz as soon as you are sure, even mid-question. A wrong answer costs 5 points, so a guess only pays off when you are right more than one time in three.</span></li><li><span>Start with one specialty, then mix all seven. A real game can ask about any part of the industry.</span></li><li><span>Read the explanation after every question, even the ones you got right.</span></li></ul>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">Where these rules <span class="pale">come from.</span></h2>
+  <ol class="sources" id="sources-list"></ol>
+  <p class="note">Rules as of 11 Dec 2026.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Previous and next sheet" style="margin-top:56px">
+ <div class="pn">
+  <a href="quiz.html" rel="prev"><span class="mono">Previous sheet · 13</span><span class="nm">Career quiz</span></a>
+  <a href="index.html" rel="next"><span class="mono">Next sheet · Home</span><span class="nm">Home</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Title block">
+   <div><span>Project</span><b>Kerogenix</b></div>
+   <div><span>Sheet</span><b>13B of 13</b></div>
+   <div><span>Title</span><b>PETROBOWL PRACTICE</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>As of</span><b>11 Dec 2026</b></div>
+  </div>
+  <p>Kerogenix is free for every petroleum engineering student. Facts come from the sources listed on each sheet.</p>
+ </div>
+</footer>
+</body>
+</html>
