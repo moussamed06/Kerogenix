@@ -1,13 +1,11 @@
 name: PetroBowl questions
 
+# Runs on every pull request and every push to main, with no path filter,
+# so it can be made a required check that blocks merges into main.
 on:
   pull_request:
+  push:
     branches: [main]
-    paths:
-      - "data/petrobowl.json"
-      - "data/*/petrobowl.json"
-      - "tools/check-petrobowl.py"
-      - ".github/workflows/petrobowl-check.yml"
 
 permissions:
   contents: read
@@ -17,5 +15,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: No placeholder questions left
+      - name: No placeholder or unverified questions
         run: python3 tools/check-petrobowl.py
