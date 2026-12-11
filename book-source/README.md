@@ -2,8 +2,8 @@
 
 An integrated university textbook in two editions, a print PDF and a website, built from one shared source.
 
-- **Website:** `site/` (served as is; see *Deploying* below)
-- **Print edition:** `site/Petroleum-Geology-Mineralogy-Petrography.pdf` (A4, 504 pages)
+- **Website:** published inside Kerogenix at `kerogenix.vercel.app/book/` (the built files live in `../book/`)
+- **Print edition:** `../book/Petroleum-Geology-Mineralogy-Petrography.pdf` (A4, 510 pages)
 - **Production and QA report:** `reports/production-and-QA-report.md`
 
 ## Repository layout
@@ -15,17 +15,17 @@ content/          THE MANUSCRIPT: edit here, nowhere else
 themes/           design only: print.css (PDF), web.css + web.js (website), fonts
 scripts/          build.py (both editions), QA scripts, publish_site.sh,
                   01–05_*.py + make_source.sh: the one-time migration from the reviewed edition
-site/             the built website that Vercel serves (generated; do not edit by hand)
+../book/          the built website that Kerogenix serves (generated; do not edit by hand)
 legacy/           reviewed edition of 28 Nov 2026, kept unchanged for traceability
 reports/          QA report, cleanup change log, register of removed verification flags
 tools/            package.json for the Node build dependencies (Kerogenix fonts via Fontsource, MathJax)
-vercel.json       serves site/ with no build step
 ```
 
-## Deploying (Vercel)
+## Where it lives
 
-Import this repository as a new Vercel project and click **Deploy**. `vercel.json` already tells
-Vercel to serve `site/` with no install or build step. Every push to `main` redeploys.
+Since December 2026 this folder (`book-source/` in the Kerogenix repository) is the book's home, with its full git
+history from the former `petroleum-geology-book` repository. Kerogenix's `.vercelignore` keeps this folder off the
+live site; only the built `book/` folder is served. Every push to `main` redeploys Kerogenix.
 
 ## Changing the book
 
@@ -36,7 +36,7 @@ Vercel to serve `site/` with no install or build step. Every push to `main` rede
    pip install playwright pypdf beautifulsoup4 qrcode pikepdf && playwright install chromium
    ```
    The build also uses `qpdf` and Poppler (`pdftotext`, `pdffonts`) for compression and checks.
-3. Rebuild, check and refresh the website folder:
+3. Rebuild, check and refresh the website folder (`../book/`):
    ```sh
    sh scripts/publish_site.sh
    ```

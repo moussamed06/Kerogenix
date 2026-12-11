@@ -2,7 +2,7 @@
 import json, re, subprocess, sys
 from pathlib import Path
 import pypdf
-R = Path('/home/claude/pgmp')
+R = Path(__file__).resolve().parents[1]
 pdf = R / 'dist/pdf/Petroleum-Geology-Mineralogy-Petrography.pdf'
 book = json.loads((R / 'content/book.json').read_text())
 pp = json.loads((R / 'build/pdf-pages.json').read_text())

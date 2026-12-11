@@ -2,7 +2,7 @@
 import re, json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-D = Path('/home/claude/pgmp/dist/html')
+D = Path(__file__).resolve().parents[1] / 'dist' / 'html'
 pages = sorted(p.name for p in D.glob('*.html'))
 ids = {}
 bad = []
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         pg.fill('#q', 'kerogen type'); pg.wait_for_timeout(500)
         n = pg.eval_on_selector_all('#res a.hit', 'e=>e.length')
         first = pg.eval_on_selector('#res a.hit', 'e=>e.getAttribute("href")') if n else None
-        pg.screenshot(path=f'/home/claude/pgmp/build/shots/search-{vp[0]}.png')
+        pg.screenshot(path=str(D.parents[1] / 'build' / 'shots' / f'search-{vp[0]}.png'))
         pg.keyboard.press('Escape')
         overflow = pg.evaluate('document.documentElement.scrollWidth - window.innerWidth')
         res[vp] = {'search_hits': n, 'first': first, 'h_overflow_px': overflow, 'errors': errs[:3]}
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         if vp[0] < 800:
             pg.click('button.menu-btn'); pg.wait_for_timeout(200)
             res[vp]['drawer_visible'] = pg.is_visible('#drawer .sheet')
-            pg.screenshot(path='/home/claude/pgmp/build/shots/drawer.png')
+            pg.screenshot(path=str(D.parents[1] / 'build' / 'shots' / 'drawer.png'))
         # glossary filter
         pg.goto((D / 'ch23.html').as_uri()); pg.wait_for_timeout(300)
         pg.fill('#gfilter', 'porosit'); pg.wait_for_timeout(200)

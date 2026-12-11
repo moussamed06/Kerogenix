@@ -1,7 +1,7 @@
 # Content parity between the PDF (print HTML) and the HTML edition, chapter by chapter.
 import re, json, html
 from pathlib import Path
-R = Path('/home/claude/pgmp')
+R = Path(__file__).resolve().parents[1]
 pr = (R / 'build/print/book-print.html').read_text(encoding='utf-8')
 def counts(s):
     nb = re.sub(r'<svg\b.*?</svg>', '', s, flags=re.S)
