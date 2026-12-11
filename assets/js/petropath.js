@@ -93,6 +93,19 @@ PP.nav=function(){
   var p=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
   if(p===here||(/\/specialties\/$/.test(p)&&here.indexOf(p)===0))a.setAttribute('aria-current','page');
  });
+ /* above 1320px the menu is one row; when its labels do not fit (longer translations), switch to the menu button */
+ if(btn&&links){
+  var fit=function(){
+   nav.classList.remove('compact');
+   if(window.innerWidth<=1320)return;
+   var need=0;[].forEach.call(links.querySelectorAll('a'),function(a){need+=a.scrollWidth});
+   if(need>links.clientWidth+1||nav.scrollWidth>nav.clientWidth+1)nav.classList.add('compact');
+   else if(nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  },raf=0;
+  fit();
+  window.addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;fit()})});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ }
 };
 
 

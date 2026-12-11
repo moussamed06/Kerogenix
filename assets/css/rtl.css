@@ -46,6 +46,7 @@ html[dir=rtl] .lang-sw{margin-inline-start:10px}
  html[dir=rtl] nav.top .links a[aria-current=page]{box-shadow:inset -3px 0 0 var(--blue);padding-left:4px;padding-right:12px}
  html:not(.js)[dir=rtl] nav.top .links{margin-right:0}
 }
+html[dir=rtl].js nav.top.compact .links a[aria-current=page]{box-shadow:inset -3px 0 0 var(--blue);padding-left:4px;padding-right:12px}
 @media(max-width:900px){
  html[dir=rtl] .copy{border-left:0}
 }
