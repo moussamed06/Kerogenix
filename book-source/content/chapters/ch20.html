@@ -1,0 +1,628 @@
+<article class="chapter" id="ch20" data-num="20">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic early-warning sequence at the wellsite"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><rect x="120" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="142" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">observe</text><text x="142" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">gas, ROP, flow</text><rect x="480" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="502" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">interpret</text><text x="502" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">a signal, not yet a cause</text><rect x="840" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#A65A2E" stroke-width="2.5"/><text x="862" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">decide</text><text x="862" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">L0 to L3 ladder</text><rect x="1200" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1F2023" stroke-width="2.5"/><text x="1222" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">record</text><text x="1222" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">readings, time, who told</text><path d="M430 465 L470 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M790 465 L830 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M1150 465 L1190 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><text x="120" y="650" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">a stop-work decision is recorded with its readings</text><text x="120" y="700" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">a low average does not clear a short peak</text><text x="120" y="900" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".55" font-size="20">schematic; ladder is a teaching device</text></svg><span class="tag t-orig">Original · Conceptual</span></div>
+<p class="cap"><span class="no">Fig. 20.0</span><span class="lead">The geologist is often the first to see that a well is turning dangerous, and the duty is to see it early and say what it is.</span> Schematic of an early-warning sequence at the wellsite, from a gas reading to a stop-work decision (original conceptual drawing; invented values, no real event).<span class="src">Original. <span class="tag t-orig">Original · Conceptual</span></span></p>
+<div class="op-intro"><div><p>A gas reading that climbs, a sample that changes, a flow that does not match the pit volume: each is a small observation that can precede a serious event. The geologist's duty is not to fix the well. It is to see the signal early, to say what it is and what it is not, and to make sure the people who control the well know.</p><p>This chapter sets out that duty. It covers the roles at the wellsite, the early warning of pressure and of toxic gas, the stop-work principle and the reporting that follows it, the management of environmental discharges, the life cycle of an offshore installation from production to decommissioning with the geological input to well abandonment, and the geological storage of carbon dioxide and its monitoring. The sources are regulatory and operational, and the examples show what a regulator requires; they are not a manual for any operator.</p><p>By the end of this chapter the student should be able to:</p></div>
+<div class="lo"><h3>Learning objectives</h3><p class="pre">After studying this chapter you should be able to:</p><ol><li>Describe the wellsite roles that carry data and authority, and say where the geologist's duty ends.</li><li>State the H₂S exposure metrics (TWA, STEL, ceiling, IDLH), convert between ppm and mg m⁻³, and distinguish an exposure limit from an alarm set point.</li><li>Apply a stop-work decision to a rising gas reading, and write the log entry that records it.</li><li>Name the five stages of decommissioning and state which evidence supports each.</li><li>Explain the geological inputs to permanent abandonment, including the creeping-shale barrier and its verification.</li><li>Define a CO₂ storage complex, and say why it is wider than its reservoir and why a draft permit is not a final one.</li></ol></div></div>
+<ol class="op-toc"><li><b>20.1</b>Roles and responsibilities at the wellsite</li><li><b>20.2</b>Geological hazards and early warning</li><li><b>20.3</b>Stop-work authority and incident reporting</li><li><b>20.4</b>Environmental management</li><li><b>20.5</b>The decommissioning life cycle and the geological input to abandonment</li><li><b>20.6</b>Geological storage of carbon dioxide and its monitoring</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Box 20.1 · Five rules used throughout this chapter</span><ul class=""><li><span>A low average exposure does not make a short exposure safe. Read the averaging period and the peak.</span></li><li><span>An alarm set point is a design choice; an exposure limit is a legal or recommended value. Do not confuse them.</span></li><li><span>Stop-work is an act the geologist is expected to take when a limit is reached. It is not a last resort.</span></li><li><span>A date in a decommissioning programme is an operator's statement until the regulator's record confirms it. Report its precision.</span></li><li><span>A draft permit, a consultation draft and a proposal are not final decisions. Say which one you have read.</span></li></ul></div>
+<h2 class="sec" id="s20.1"><span class="n">20.1</span>Roles and responsibilities at the wellsite</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>wellsite roles</dt><dd><span class="fr">fr. rôles sur le site de forage</span></dd><dt>well-control incident</dt><dd><span class="fr">fr. incident de contrôle de puits</span></dd><dt>company representative</dt><dd><span class="fr">fr. représentant de la compagnie</span></dd><dt>mud logger</dt><dd><span class="fr">fr. mud logger</span></dd></dl></aside>
+<p>The Norwegian activities regulations require the responsible party to monitor and collect drilling and well data to verify the well prognosis. Data that could indicate a well-control incident must be monitored, recorded and processed [R; Havtil, Activities Regulations §84 and guideline]. The geologist's duty to collect and report these data follows from this text, and it is an interpretation of the duty rather than a statement of it <span class="ev ev-int">INT</span>.</p>
+<p>The US regulation for offshore operations gives all personnel the authority to stop work that presents an imminent risk, without fear of reprisal. The person in charge of the work must stop it in an orderly and safe manner [R; 30 CFR 250.1930]. The two regimes are different in detail, but both give the people on the rig, and not only the company representative, a duty to stop.</p>
+<p>A survey for the Norwegian regulator found that job categories such as the drilling supervisor and the mud logger exist in the industry, and that the mud logger's well-control role is expected to be formally defined. The respondents reported that they did not always know of a formal role [G; DNV GL 2020]. The survey does not define the wellsite geologist, and no regulator or operator text defining that role was found for this chapter. The accountabilities given below are therefore derived from the regulations, and they should be replaced with an operator's manual when one is available.</p>
+<p>Job titles differ between operators and countries. The geologist should read the role descriptions of the operator at each well and should not assume that a title carries the same duties everywhere.</p>
+<p><strong>Failure modes to teach.</strong> Presenting a role title as universal. Implying that the geologist runs the well-control response. Assuming that a mud logger's well-control duties are written down on every rig.</p>
+<h2 class="sec" id="s20.2"><span class="n">20.2</span>Geological hazards and early warning</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>hydrogen sulphide (H₂S)</dt><dd><span class="fr">fr. sulfure d’hydrogène (H₂S)</span></dd><dt>time-weighted average (TWA)</dt><dd><span class="fr">fr. moyenne pondérée dans le temps (TWA)</span></dd><dt>short-term exposure limit (STEL)</dt><dd><span class="fr">fr. limite d’exposition à court terme (STEL)</span></dd><dt>IDLH</dt><dd><span class="fr">fr. IDLH</span></dd><dt>bow-tie diagram</dt><dd><span class="fr">fr. diagramme en nœud papillon</span></dd></dl></aside>
+<h3 class="sub">Hydrogen sulphide</h3>
+<p>Hydrogen sulphide (H₂S) is a colourless, flammable gas with a smell of rotten eggs, and it occurs in natural oil and gas deposits [G; NIOSH archive]. Its exposure limits differ by country. In the United Kingdom the workplace limit is 5 ppm averaged over eight hours (the time-weighted average, TWA), and 10 ppm averaged over fifteen minutes (the short-term exposure limit, STEL) [R; HSE EH40/2005, 4th edition 2020; a newer edition was not checked]. The American NIOSH recommended exposure limit is a ceiling of 10 ppm over ten minutes [G; NIOSH archive].</p>
+<p>The US offshore regulation classes H₂S as present where operations could give 20 ppm or more in the atmosphere, and it has separate classes for absent and unknown. The operator's plan must state the actions at 20 ppm, the alarms, and the briefing areas. The regulation also sets increased monitoring for sulphur dioxide at 2 ppm and protection or evacuation at 5 ppm [R; 30 CFR 250.490]. The regulator's safety alert of May 2023 gives typical alarm set points of 20 ppm for fixed detectors and 10 ppm for portable ones, an immediately dangerous concentration (IDLH) of 100 ppm, and incident readings of 124 to 250 ppm reported by operators [I; BSEE Safety Alert 464]. The alert also records that H₂S can form unexpectedly, from microbial activity in tanks and bilges, even on installations recorded as H₂S absent. No Mauritanian H₂S rule was found.</p>
+<p>The conversion from parts per million to milligrams per cubic metre uses the molar mass of H₂S, 34.08 g mol⁻¹, and the molar volume at 20 °C and 101.325 kPa, 24.055 L mol⁻¹:</p>
+<div class="eq wide"><div class="m">$$C\,[\mathrm{mg\,m^{-3}}] = C\,[\mathrm{ppm}] \times \frac{34.08}{24.055}\tag{20.1}$$</div></div>
+<p>This gives 7.08 mg m⁻³ for 5 ppm and 14.17 mg m⁻³ for 10 ppm, which agree with the UK values of 7 and 14 mg m⁻³ within rounding [CALC].</p>
+<p>The eight-hour average is the time-weighted sum of the concentrations:</p>
+<div class="eq wide"><div class="m">$$\mathrm{TWA} = \frac{\sum_i C_i\, t_i}{8\ \mathrm{h}}\tag{20.2}$$</div></div>
+<p>and the fifteen-minute mean is the average of the readings over the last fifteen minutes. It is an approximation when the readings are points rather than a continuous record [K; CALC].</p>
+<h3 class="sub">Shallow gas and kick monitoring</h3>
+<p>The Norwegian regulation requires the responsible party to plan measures against shallow gas, so that the well structure and the drilling parameters prevent gas from endangering people, the environment or the installation [R; Havtil §83]. The prediction of shallow gas is treated in Chapter 14, and its detection while drilling in Chapter 16. The same regulation requires continuous monitoring of data that could indicate a kick, and it requires barriers to be tested and sufficiently independent. If a barrier fails, only work that restores it may be carried out [R; Havtil §§84–85]. The mechanics of a kick are in Chapter 15.</p>
+<p>Figure 20.1 is a bow-tie diagram of a well-control event. Its barrier names follow the Norwegian regulations, and the figure is not drawn from the industry standard NORSOK D-010.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:49:13.885218</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Bow-tie diagram for a loss of well control (schematic)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 13.4784 87.449708 
+L 90.2016 87.449708 
+Q 94.3488 87.449708 94.3488 83.302715 
+L 94.3488 42.869537 
+Q 94.3488 38.722544 90.2016 38.722544 
+L 13.4784 38.722544 
+Q 9.3312 38.722544 9.3312 42.869537 
+L 9.3312 83.302715 
+Q 9.3312 87.449708 13.4784 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(25.24875 61.180266)">formation pressure</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(22.836813 67.901798)">exceeds mud weight</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.1584 92.633448 
+L 183.5136 92.633448 
+Q 187.6608 92.633448 187.6608 88.486456 
+L 187.6608 53.237018 
+Q 187.6608 49.090025 183.5136 49.090025 
+L 117.1584 49.090025 
+Q 113.0112 49.090025 113.0112 53.237018 
+L 113.0112 88.486456 
+Q 113.0112 92.633448 117.1584 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(128.381625 69.023944)">mud weight and</text>
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(135.596953 75.505421)">monitoring</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 13.4784 160.022079 
+L 90.2016 160.022079 
+Q 94.3488 160.022079 94.3488 155.875086 
+L 94.3488 115.441908 
+Q 94.3488 111.294915 90.2016 111.294915 
+L 13.4784 111.294915 
+Q 9.3312 111.294915 9.3312 115.441908 
+L 9.3312 155.875086 
+Q 9.3312 160.022079 13.4784 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="137.113403" transform="rotate(-0 51.84 137.113403)">shallow gas</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.1584 165.20582 
+L 183.5136 165.20582 
+Q 187.6608 165.20582 187.6608 161.058827 
+L 187.6608 125.80939 
+Q 187.6608 121.662397 183.5136 121.662397 
+L 117.1584 121.662397 
+Q 113.0112 121.662397 113.0112 125.80939 
+L 113.0112 161.058827 
+Q 113.0112 165.20582 117.1584 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="144.837054" transform="rotate(-0 150.336 144.837054)">casing design</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 13.4784 232.59445 
+L 90.2016 232.59445 
+Q 94.3488 232.59445 94.3488 228.447458 
+L 94.3488 188.014279 
+Q 94.3488 183.867287 90.2016 183.867287 
+L 13.4784 183.867287 
+Q 9.3312 183.867287 9.3312 188.014279 
+L 9.3312 228.447458 
+Q 9.3312 232.59445 13.4784 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="209.685775" transform="rotate(-0 51.84 209.685775)">swab on trip</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 117.1584 237.778191 
+L 183.5136 237.778191 
+Q 187.6608 237.778191 187.6608 233.631198 
+L 187.6608 198.381761 
+Q 187.6608 194.234768 183.5136 194.234768 
+L 117.1584 194.234768 
+Q 113.0112 194.234768 113.0112 198.381761 
+L 113.0112 233.631198 
+Q 113.0112 237.778191 117.1584 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="217.409425" transform="rotate(-0 150.336 217.409425)">trip procedures</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 186.624 138.250367 
+L 311.04 174.536553 
+L 186.624 210.822739 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #a65a2e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(218.501188 172.766827)">loss of</text>
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(210.861656 179.008248)">well control</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 324.5184 92.633448 
+L 390.8736 92.633448 
+Q 395.0208 92.633448 395.0208 88.486456 
+L 395.0208 53.237018 
+Q 395.0208 49.090025 390.8736 49.090025 
+L 324.5184 49.090025 
+Q 320.3712 49.090025 320.3712 53.237018 
+L 320.3712 88.486456 
+Q 320.3712 92.633448 324.5184 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="72.264682" transform="rotate(-0 357.696 72.264682)">BOP closure</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 417.8304 87.449708 
+L 504.9216 87.449708 
+Q 509.0688 87.449708 509.0688 83.302715 
+L 509.0688 42.869537 
+Q 509.0688 38.722544 504.9216 38.722544 
+L 417.8304 38.722544 
+Q 413.6832 38.722544 413.6832 42.869537 
+L 413.6832 83.302715 
+Q 413.6832 87.449708 417.8304 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="461.376" y="64.541032" transform="rotate(-0 461.376 64.541032)">blowout</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 324.5184 165.20582 
+L 390.8736 165.20582 
+Q 395.0208 165.20582 395.0208 161.058827 
+L 395.0208 125.80939 
+Q 395.0208 121.662397 390.8736 121.662397 
+L 324.5184 121.662397 
+Q 320.3712 121.662397 320.3712 125.80939 
+L 320.3712 161.058827 
+Q 320.3712 165.20582 324.5184 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="144.837054" transform="rotate(-0 357.696 144.837054)">kill procedure</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 417.8304 160.022079 
+L 504.9216 160.022079 
+Q 509.0688 160.022079 509.0688 155.875086 
+L 509.0688 115.441908 
+Q 509.0688 111.294915 504.9216 111.294915 
+L 417.8304 111.294915 
+Q 413.6832 111.294915 413.6832 115.441908 
+L 413.6832 155.875086 
+Q 413.6832 160.022079 417.8304 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.464813 133.752638)">release to</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(443.543938 140.474169)">environment</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 324.5184 237.778191 
+L 390.8736 237.778191 
+Q 395.0208 237.778191 395.0208 233.631198 
+L 395.0208 198.381761 
+Q 395.0208 194.234768 390.8736 194.234768 
+L 324.5184 194.234768 
+Q 320.3712 194.234768 320.3712 198.381761 
+L 320.3712 233.631198 
+Q 320.3712 237.778191 324.5184 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="217.409425" transform="rotate(-0 357.696 217.409425)">relief well</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 417.8304 232.59445 
+L 504.9216 232.59445 
+Q 509.0688 232.59445 509.0688 228.447458 
+L 509.0688 188.014279 
+Q 509.0688 183.867287 504.9216 183.867287 
+L 417.8304 183.867287 
+Q 413.6832 183.867287 413.6832 188.014279 
+L 413.6832 228.447458 
+Q 413.6832 232.59445 417.8304 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.305125 206.325009)">injury and</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.624063 213.04654)">asset loss</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="326.423865" transform="rotate(-0 20.736 326.423865)">Barrier names follow Havtil §§83–86 and the US stop-work rule; generic, not rig-specific.</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 93.312 63.086126 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 186.624 70.861737 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 93.312 135.658497 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 186.624 143.434108 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 93.312 208.230868 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 186.624 216.00648 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 321.408 174.536553 
+L 393.984 70.861737 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 393.984 70.861737 
+L 414.72 63.086126 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 321.408 174.536553 
+L 393.984 143.434108 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 393.984 143.434108 
+L 414.72 135.658497 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 321.408 174.536553 
+L 393.984 216.00648 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 393.984 216.00648 
+L 414.72 208.230868 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · threats defined in Chapters 14 and 15</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pad9ca902e4">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 20.1</span><span class="lead">Bow-tie diagram for a loss of well control.</span> Threats on the left, preventive barriers, the top event of loss of well control, recovery barriers and consequences on the right. Barrier names follow the Norwegian regulations and the US stop-work rule. The figure is schematic and is not a rig-specific barrier plan.<span class="src">Original conceptual. Barriers: Havtil §§83–86 (open text); stop-work: 30 CFR 250.1930. NORSOK D-010 not used (D7, D112). <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p><strong>Figure 20.1 — Bow-tie diagram for a loss of well control</strong>. Threats on the left; preventive barriers; the top event, loss of well control; recovery barriers; and consequences on the right. The barrier names follow Havtil regulations §§83–86 and the US stop-work rule. The figure is schematic and is not a rig-specific barrier plan. The threats are defined in Chapters 14 and 15.</p>
+<h3 class="sub">An alarm ladder for H₂S</h3>
+<p>Table 20.1 shows a ladder of responses for an invented H₂S event. The ladder is a teaching device built from the thresholds above. No regulator publishes this exact ladder, and the operator's H₂S plan always takes precedence.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 20.1 · <span class="t">H₂S event with a rising ROP and gas</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). All readings are invented. The ladder is L0, below 5 ppm: continue. L1, 5 to under 10 ppm: continue, increase monitoring and inform the supervisor. L2, 10 ppm or more: inform the company representative and the driller, and check the detectors. L3, 20 ppm or more at a fixed detector: stop work and escalate. L4, 100 ppm or more: emergency.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 20.1</span><b>H₂S, gas and rate of penetration over 45 minutes, selected rows of an invented event.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Time (min)</th><th>Bit MD (m)</th><th>ROP (m h⁻¹)</th><th>Total gas (units)</th><th>H₂S fixed (ppm)</th><th>H₂S portable (ppm)</th><th>Fixed 15-min mean (ppm)</th><th>Portable 15-min mean (ppm)</th><th>Decision</th></tr></thead><tbody><tr><td>0</td><td>3,120</td><td>14.0</td><td>40</td><td>0</td><td>0</td><td>0.0</td><td>0.0</td><td>L0</td></tr><tr><td>15</td><td>3,131</td><td>22.0</td><td>130</td><td>2</td><td>3</td><td>0.5</td><td>1.0</td><td>L0 (drilling break; flow check: no flow)</td></tr><tr><td>20</td><td>3,134</td><td>21.0</td><td>210</td><td>4</td><td>6</td><td>1.5</td><td>2.5</td><td>L1</td></tr><tr><td>30</td><td>3,142</td><td>20.0</td><td>290</td><td>7</td><td>11</td><td>4.8</td><td>7.2</td><td>L2</td></tr><tr><td>40</td><td>3,149</td><td>19.0</td><td>310</td><td>14</td><td>15</td><td>9.0</td><td>11.8</td><td>L2</td></tr><tr><td>45</td><td>3,153</td><td>19.0</td><td>320</td><td>21</td><td>24</td><td>12.8</td><td>15.5</td><td><strong>L3: stop work and escalate</strong></td></tr></tbody></table></div></div>
+<p>The maximum rolling fifteen-minute mean at the fixed detector is 12.75 ppm, which is above the 10 ppm STEL reference. An illustrative eight-hour average for someone at the fixed detector for these 45 minutes is 0.44 ppm, far below the UK limit of 5 ppm. A low average does not make the situation safe, because the peak and the short-term mean are the measures that matter for this event.</p>
+<p>The decision at 45 minutes is to stop work and escalate to the company representative and the drilling supervisor, and to follow the operator's H₂S plan. The flow check was negative, so the event is not a kick, and the log must not call it one. Whether 21 ppm meets the imminent-risk test of the US rule is a judgement for the operator's plan and the company representative. The example teaches what the geologist is expected to do: stop, flag, report the data and hold the log.</p>
+<p>The log entry for the event is written as follows (invented). At 14:45, bit at 3,153 m MD, rate of penetration 19 m h⁻¹, total gas 320 units, rising since the 3,131 m drilling break, with a flow check at 3,131 m showing no flow. H₂S at the fixed detector 21 ppm and at the portable 24 ppm; 14 and 15 ppm at 14:40. Stop work was called on the H₂S alarm level. The company representative and the drilling supervisor were informed at 14:45, and the mud logger confirmed the reading. Samples are not handled until cleared. The source of the H₂S is not identified, the event is not treated as a kick, and further action follows the operator's H₂S plan.</p>
+<p><strong>Failure modes to teach.</strong> Quoting one country's limit as universal. Treating a low eight-hour average as safe when a short-term limit or an alarm level has been exceeded. Assuming that a field recorded as H₂S absent excludes H₂S, since it may form in tanks. Confusing ppm in air with H₂S in the mud. Mixing an alarm set point with an exposure limit.</p>
+<h2 class="sec" id="s20.3"><span class="n">20.3</span>Stop-work authority and incident reporting</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>stop-work authority</dt><dd><span class="fr">fr. droit d’arrêt de travail</span></dd><dt>imminent risk</dt><dd><span class="fr">fr. risque imminent</span></dd><dt>life-saving rule</dt><dd><span class="fr">fr. règle de sauvetage vitale</span></dd></dl></aside>
+<p>The US regulation requires a stop-work procedure, and it gives all personnel the responsibility and the authority, without fear of reprisal, to stop or to decline a task. An imminent risk is one that could reasonably be expected to cause death, serious physical harm or significant environmental harm [R; 30 CFR 250.1930(a)]. The person in charge must ensure that the stop is orderly and safe, and everyone receiving the instruction must comply immediately. The decision to resume is made by the person with ultimate authority for the work, and it is documented in writing. The regulation also requires a stop-work statement in every job safety analysis and training at orientation [R; 30 CFR 250.1930(b)–(e)].</p>
+<p>The industry body IOGP publishes Life-Saving Rules. One rule is that if a rule cannot be followed, the job is stopped, a supervisor is called and a risk assessment is made, and violations are reported and acted on [I; IOGP Life-Saving Rules]. </p>
+<p>Incident reporting is treated here at the concept level only. For notifying the regulator of an incident, the geologist should follow the operator's procedure and the regulator's rules, which are not summarised here.</p>
+<p><strong>Failure modes to teach.</strong> Confusing stop-work authority with authority to run the response. Treating stop-work as a last resort rather than an expected act. Leaving no written record of the decision to restart.</p>
+<h2 class="sec" id="s20.4"><span class="n">20.4</span>Environmental management</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>OSPAR Convention</dt><dd><span class="fr">fr. convention OSPAR</span></dd><dt>cuttings pile</dt><dd><span class="fr">fr. tas de déblais</span></dd><dt>oil-based mud (OBM)</dt><dd><span class="fr">fr. boue à base d’huile (OBM)</span></dd></dl></aside>
+<p>Oil-based drilling fluids and cuttings contaminated with them are regulated by the OSPAR Convention for the North-East Atlantic. Discharge of the whole organic-phase fluid, and of cuttings contaminated above 1 % by weight on dry cuttings, has been prohibited since 2001, under a decision of 2000 that replaced an earlier 1992 decision [I; OSPAR].</p>
+<p>Historic cuttings piles, which accumulated in the years when discharge was allowed, are assessed against the OSPAR thresholds. The Brent decommissioning programme assesses its piles against them, and it proposes that a cell-top pile be left undisturbed where that is the preferred option [O; Shell 2017]. The numerical thresholds were not read in the primary text, so they are not given here.</p>
+<p>Waste management, spill response and produced-water discharge are not treated in detail. No source on them was read for this chapter.</p>
+<p><strong>Failure modes to teach.</strong> Stating OSPAR rules as global. Calling a cuttings pile removed when the proposed option is to leave it in place.</p>
+<h2 class="sec" id="s20.5"><span class="n">20.5</span>The decommissioning life cycle and the geological input to abandonment</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>cessation of production (CoP)</dt><dd><span class="fr">fr. arrêt de production</span></dd><dt>permanent abandonment (P&amp;A)</dt><dd><span class="fr">fr. abandon définitif (P&amp;A)</span></dd><dt>decommissioning</dt><dd><span class="fr">fr. démantèlement</span></dd><dt>derogation</dt><dd><span class="fr">fr. dérogation</span></dd><dt>creeping shale</dt><dd><span class="fr">fr. argile fluante (creeping shale)</span></dd></dl></aside>
+<h3 class="sub">Five stages</h3>
+<p>Decommissioning is described here in five stages, which are the vocabulary used in the case sources. Stage 1 is the cessation of production, which the operator reports in a cessation-of-production (CoP) notice. Stage 2 is the permanent abandonment of the wells. Stage 3 is the removal of the topsides and the subsea equipment. Stage 4 is the dismantling and disposal onshore. Stage 5 is the residual or legacy liability and its monitoring. The French equivalents are arrêt de production (stage 1), abandon définitif des puits (stage 2), démantèlement (stage 3), démantèlement à terre (stage 4) and responsabilité résiduelle (stage 5).</p>
+<p>The sources show what each stage looks like in practice. For the Brent field in the North Sea, the operator's programme records the cessation of production on 31 December 2011 for the Delta platform and on 1 November 2014 for the Alpha and Bravo platforms [O; Shell 2017 consultation draft, Table 8; Shell 2018 topsides programme, Table 4]. The annual environmental statements of 2022, 2023 and 2025 give 31 March 2021 for the Charlie platform's cessation [O; Shell annual environmental statements]. Only the Charlie date is in all three statements; the Delta and Alpha/Bravo dates appear in the programme tables, and the statements give only the years. The topsides of Delta were removed in April 2017 [O; Shell 2018], and the Charlie topside in 2024 [O; Shell 2025].</p>
+<p>The Chinguetti field, in the Mauritania–Senegal–Gambia–Guinea-Bissau–Conakry (MSGBC) Basin on the Central Atlantic margin, is the second case. The operator's page says the production stopped in December 2017, the first phase was completed in 2018, and the fifteen wells were suspended in 2018 and permanently abandoned in 2020 and 2021 [O; SMH, undated page]. The date of cessation is given to the month, and no day is verified. The subsea equipment was planned to be abandoned by the end of 2022, and that completion is not verified.</p>
+<p>Table 20.2 gives the dates in the order of the stages, with the precision of the source wording.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 20.2</span><b>Decommissioning events for Brent and Chinguetti, dated by source wording.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Case</th><th>Stage</th><th>Event</th><th>Earliest</th><th>Latest</th><th>Source</th></tr></thead><tbody><tr><td>Brent</td><td>1</td><td>Delta cessation of production</td><td>31 Dec 2011</td><td>31 Dec 2011</td><td>Shell 2017, Table 8; Shell 2018, Table 4</td></tr><tr><td>Brent</td><td>1</td><td>Alpha and Bravo cessation</td><td>1 Nov 2014</td><td>1 Nov 2014</td><td>Shell 2017, Table 8; Shell 2018, Table 4</td></tr><tr><td>Brent</td><td>3</td><td>Delta topside removed (April 2017)</td><td>1 Apr 2017</td><td>30 Apr 2017</td><td>Shell 2018, §2.4</td></tr><tr><td>Brent</td><td>1</td><td>Charlie cessation</td><td>31 Mar 2021</td><td>31 Mar 2021</td><td>Shell annual statements 2022, 2023, 2025</td></tr><tr><td>Brent</td><td>2</td><td>Charlie wells decommissioning starts ("late 2017")</td><td>1 Oct 2017</td><td>31 Dec 2017</td><td>Shell 2023</td></tr><tr><td>Brent</td><td>3</td><td>Charlie topside removed (2024)</td><td>1 Jan 2024</td><td>31 Dec 2024</td><td>Shell 2025</td></tr><tr><td>Chinguetti</td><td>1</td><td>Cessation of production (December 2017)</td><td>1 Dec 2017</td><td>31 Dec 2017</td><td>SMH, undated</td></tr><tr><td>Chinguetti</td><td>3</td><td>Phase 1 completed (2018)</td><td>1 Jan 2018</td><td>31 Dec 2018</td><td>SMH, undated</td></tr><tr><td>Chinguetti</td><td>2</td><td>Fifteen wells permanently abandoned (2020 and 2021)</td><td>1 Jan 2020</td><td>31 Dec 2021</td><td>SMH, undated</td></tr><tr><td>Chinguetti</td><td>3</td><td>Subsea abandonment planned to end 2022</td><td>31 Dec 2022</td><td>31 Dec 2022</td><td>SMH, undated (plan; completion not verified)</td></tr></tbody></table></div></div>
+<p>The elapsed times depend on the precision of the wording. The Brent Delta platform's cessation came about five years and three months before its topside was removed, and the Charlie wells began about three and a quarter years before its cessation, which is possible because the stages overlap. The Chinguetti cessation to the planned end of subsea abandonment is about five years, and that figure is a plan. These intervals are arithmetic on dated events and are not a rule of decommissioning.</p>
+<p><strong>Figure 20.2 — Decommissioning timeline, Chinguetti and Brent, dates only</strong>. An illustrative schematic with five stage lanes (cessation, abandonment, removal, onshore, residual). Bar lengths are invented and carry no dates from any source; hatched bars mark planned stages. </p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.437437</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.312 104.556052 
+L 300.672 104.556052 
+L 300.672 89.00483 
+L 93.312 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 321.408 104.556052 
+L 414.72 104.556052 
+L 414.72 89.00483 
+L 321.408 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 108.864 146.025979 
+L 342.144 146.025979 
+L 342.144 130.474756 
+L 108.864 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 321.408 146.025979 
+L 414.72 146.025979 
+L 414.72 130.474756 
+L 321.408 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.416 187.495905 
+L 383.616 187.495905 
+L 383.616 171.944683 
+L 124.416 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 321.408 187.495905 
+L 414.72 187.495905 
+L 414.72 171.944683 
+L 321.408 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 139.968 228.965832 
+L 425.088 228.965832 
+L 425.088 213.414609 
+L 139.968 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 321.408 228.965832 
+L 414.72 228.965832 
+L 414.72 213.414609 
+L 321.408 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 155.52 270.435758 
+L 466.56 270.435758 
+L 466.56 254.884536 
+L 155.52 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 321.408 270.435758 
+L 414.72 270.435758 
+L 414.72 254.884536 
+L 321.408 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Decommissioning stages, schematic lanes (no dates shown)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="98.547113" transform="rotate(-0 10.368 98.547113)">cessation</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="140.017039" transform="rotate(-0 10.368 140.017039)">abandonment</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="181.486966" transform="rotate(-0 10.368 181.486966)">removal</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="222.956892" transform="rotate(-0 10.368 222.956892)">onshore</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="264.426819" transform="rotate(-0 10.368 264.426819)">residual</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.056383" transform="rotate(-0 20.736 316.056383)">Illustrative stage timing only; bar lengths are not dates from any source. Hatched = planned in the schematic.</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · illustrative stage timing</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7af77f7fe">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hc15e45474c" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="none"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #a65a2e; stroke: #a65a2e; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 20.2</span><span class="lead">Decommissioning stages, schematic lanes.</span> Five stage lanes (cessation, abandonment, removal, onshore dismantling and residual liability) on an illustrative time axis. Bar lengths are invented and carry no dates; hatched bars mark planned stages. The dated Chinguetti and Brent events are given in the text and in Table 20.2.<span class="src">Original schematic. <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p>The gaps are the Alpha and Bravo topside removal dates, the Delta onshore completion, the Charlie onshore end, the outcome of the derogation for the gravity-base structures, a May 2022 entry for Charlie that was found on no page read, the day of the Chinguetti cessation, the completion of the Chinguetti subsea phase, and the stage-4 and stage-5 status of Chinguetti. No value is invented for them.</p>
+<h3 class="sub">Legal framework</h3>
+<p>The OSPAR Decision 98/3 prohibits the dumping of disused offshore installations and their leaving in place, wholly or partly, except where a permit is granted. A permit may be granted for the footings of steel installations heavier than 10,000 tonnes placed before 9 February 1999, and for gravity-based concrete installations, after an assessment against the decision's annex and a consultation. A permit must set the monitoring, the responsibility and the liability [R; OSPAR Decision 98/3, as hosted by the Norwegian regulator].</p>
+<p>Brent has four installations, and the operator's programme proposes that three gravity-base structures be left in place with their legs upright and capped, and that the cell contents be left sealed, after the removal of the attic oil [O; Shell 2017, §§1–2, 14]. This is a proposal, and no decision on it was verified.</p>
+<p>The Mauritanian Hydrocarbons Code of 2010 includes well and field abandonment within the definition of exploitation. No decommissioning provisions were found in the text read, which was a scan of poor quality [R; Code 2010-033]. The decommissioning obligations of the Mauritanian operator are therefore not described here.</p>
+<h3 class="sub">Geological input to permanent abandonment</h3>
+<p>A well is permanently abandoned when its hydrocarbon zones are isolated and its barriers are verified. The Norwegian regulation requires the wells to be secured before abandonment. Exploration wells that have not been permanently abandoned within two years of a temporary abandonment are subject to additional rules, and production wells abandoned after 1 January 2014 must have their hydrocarbon zones plugged permanently within three years if they are not monitored continuously [R; Havtil §88]. The rules of other regulators, such as the US subpart on cement plugs, are not covered here.</p>
+<p>Creeping shale is a rock that flows into the annulus between the production casing and the formation and seals it. On the Norwegian shelf it has been used as a well barrier element since 2006. The acceptance criteria are set in the NORSOK D-010 standard, revision 5 of 2021, table 52. The evidence for a creeping-shale barrier is an ultrasonic or bond log showing contact above the documented top of cement. Three of four operators interviewed use it, and the strategies differ with the content of smectite and shale [G; Reflekt for Havtil, 2025; the interview basis is an <span class="ev ev-int">INT</span> source]. Creeping shale is not a universal alternative to cement. It depends on the formation and on the verification by a bond log, and it must be accepted with a test.</p>
+<p>The integrity of the rock above the reservoir is checked by pressure-integrity tests and verified by bond logs [G; Reflekt 2025]. The barrier concept of the regulation requires that tested barriers be sufficiently independent, and that the status of each barrier be tested, verified and documented at handover [R; Havtil §85].</p>
+<p>Chinguetti's abandonment is certified by Lloyd's Register as made in accordance with NORSOK D-010 [O; SMH, undated].</p>
+<p><strong>Failure modes to teach.</strong> Equating "cessation of production" with "decommissioned". Collapsing stages 2 to 4 into one date. Calling a derogation "abandonment complete". Presenting creeping shale as a universal alternative to cement.</p>
+<h2 class="sec" id="s20.6"><span class="n">20.6</span>Geological storage of carbon dioxide and its monitoring</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>storage complex</dt><dd><span class="fr">fr. complexe de stockage</span></dd><dt>plume</dt><dd><span class="fr">fr. panache</span></dd><dt>injectivity</dt><dd><span class="fr">fr. injectivité</span></dd><dt>caprock</dt><dd><span class="fr">fr. couverture (caprock)</span></dd></dl></aside>
+<h3 class="sub">The storage complex</h3>
+<p>The European directive on the geological storage of CO₂ defines the storage site and the surrounding geological domain that can affect the integrity and security of the storage. The Commission's guidance adds that the complex must include the volume in which a CO₂ plume may be present [R; EU Directive 2009/31/EC, Art. 3(6), as quoted in an EFTA decision]. The complex is therefore wider than the reservoir. It includes the seals, the overburden and the surroundings, and the geologist must describe each of them.</p>
+<h3 class="sub">Sleipner</h3>
+<p>The Sleipner field in the Norwegian North Sea has injected about 1 Mt of CO₂ per year since 1996 into the Utsira Sand, a saline aquifer. The CO₂ is separated from the natural gas because of the Norwegian offshore carbon tax. By late 2011 more than 13 Mt had been injected [P/R; Chadwick and Eiken 2013]. The caprock is a basin-restricted mudstone 50 to 100 m thick, and the overburden lies at about 700 m. No seismic evidence of migration into the overburden had been found to about 2010 <span class="ev ev-ok">OBS</span><span class="evn">Chadwick and Eiken 2013</span>.</p>
+<p>The monitoring included 3D seismic surveys in 1994 (the baseline), 1999, 2001, 2002, 2004, 2006, 2008 and 2010; seabed gravimetry in 2002, 2005 and 2009, when 5.19, 7.74 and 11.05 Mt had been injected; electromagnetic surveys; seabed imaging in 2006; and ROV video <span class="ev ev-ok">OBS</span><span class="evn">Chadwick and Eiken 2013</span>. There is no downhole pressure monitoring. The time shifts of the seismic reflections, 0.097 ms in 2001 and 0.175 ms in 2006, imply a pressure rise of less than 0.1 MPa, which is consistent with wide hydraulic connection in the aquifer [P; Chadwick et al. 2012; the interpretation is <span class="ev ev-int">INT</span>].</p>
+<h3 class="sub">Northern Lights</h3>
+<p>The Northern Lights project plans to store CO₂ in the Cook Formation of the Dunlin Group, with a possible extension into the Johansen, on the Aurora field about 100 km offshore at a depth of about 2,700 m. The draft permit, as reviewed by the EFTA Surveillance Authority in April 2025, allows 37.5 Mt of CO₂ over 25 years at 1.5 Mt per year, with a maximum of 4,920 t per day. The storage complex includes the Statfjord formation, and the Drake Formation is the primary seal [I; ESA decision 040/25/COL]. The draft permit limits the injection by pressure and by the rate of migration, not by total capacity [I; ESA].</p>
+<p>The monitoring plan includes continuous well pressure and temperature, periodic well-integrity and injectivity checks, seismic surveys before the stored volume reaches 5, 15, 25 and 37.5 Mt and once after operations, seabed bubble detection and ROV surveys, and an update of the plan every five years [I; ESA]. The permit requires the operator to keep monitoring for a minimum of 20 years after closure, unless complete permanent containment is shown. The ESA notes that CO₂ is expected to migrate laterally beyond the licence-defined complex over time, and it asks for clarification of that point [I; ESA].</p>
+<p>The arithmetic of the permit is simple. At 1.5 Mt per year, 37.5 Mt is reached after 25 years. The mean rate is 4,107 t per day, and the maximum is 1.20 times that mean [CALC]. The seismic triggers at 5, 15, 25 and 37.5 Mt would be reached after 3.3, 10.0, 16.7 and 25.0 years at the nominal rate. These are nominal times and not a schedule.</p>
+<p>The project's operator reported on 6 May 2025 that the permits were confirmed, and on 25 August 2025 that the first CO₂ had been injected and stored [O; Northern Lights]. The final permit text and the post-start data were not obtained.</p>
+<p><strong>Failure modes to teach.</strong> Calling CO₂ storage a reservoir topic only; the complex includes the seals and the surroundings. Treating the injected mass as the capacity; the draft permit limits the injection by pressure and migration rate. Quoting Sleipner as proof of containment in other settings. Treating a draft permit as final.</p>
+<p><strong>Equation check.</strong> The mean injection rate is the stored mass divided by the elapsed time:</p>
+<div class="eq wide"><div class="m">$$\bar{r} = \frac{M}{t}\tag{20.3}$$</div></div>
+<p>For Sleipner, 13 Mt over 15.1 to 15.9 years gives 0.82 to 0.86 Mt per year, which is consistent with "around 1 Mt per year" [CALC].</p>
+<h2 class="sec">Chapter summary</h2>
+<ul class="plain"><li><span>The geologist must observe, interpret and report the signals of a well that is turning dangerous. The duty to stop belongs to everyone on the rig, not only to the company representative.</span></li><li><span>H₂S has a short-term limit, an averaged limit and an alarm level, and each is measured differently. A low average does not clear a peak.</span></li><li><span>A stop-work decision is recorded with its readings, its time, the people informed and the source, if known.</span></li><li><span>Decommissioning has five stages, and each is dated by its source. A date is an operator's statement until the regulator confirms it.</span></li><li><span>Permanent abandonment depends on verified barriers. Creeping shale is a verified barrier, not a substitute for cement, and it needs a bond log.</span></li><li><span>A CO₂ storage complex includes the seals and the surroundings. Monitoring is planned in volume and time, and a draft permit is not a final one.</span></li></ul>
+<h2 class="sec">Connections with other chapters</h2>
+<ul class="plain"><li><span><strong>Chapter 5 (Reservoir properties).</strong> The storage reservoir and its seals, for CO₂ storage.</span></li><li><span><strong>Chapter 8 (Overpressure and seals).</strong> The mechanics of seal behaviour under injection.</span></li><li><span><strong>Chapter 11 (Case studies).</strong> The Chinguetti discovery and its dates.</span></li><li><span><strong>Chapter 13 (Resources).</strong> The storage resource classification, which is not the injection permit.</span></li><li><span><strong>Chapter 14 (Pressure and well preparation).</strong> The shallow-hazard prediction and the threats to the well.</span></li><li><span><strong>Chapter 15 (Drilling).</strong> The kick mechanics and the well-control barriers.</span></li><li><span><strong>Chapter 16 (Mud logging).</strong> The gas detection and the alarm levels at the wellsite.</span></li><li><span><strong>Chapter 21 (Case synthesis).</strong> The full case narratives, which use the dates and the vocabulary of this chapter.</span></li></ul>
+<h2 class="sec">Review questions</h2>
+<!--RQ-->
+<p><strong>Level 1 (recall).</strong></p>
+<ol class="qs2"><li><span>Define cessation of production and name the next four stages with their French equivalents. [CoP, arrêt de production; then P&amp;A, démantèlement, démantèlement à terre and residual liability.]</span></li><li><span>State the UK eight-hour TWA and fifteen-minute STEL for H₂S in ppm and in mg m⁻³. <span class="ans">[5 ppm (7 mg m⁻³) and 10 ppm (14 mg m⁻³).]</span></span></li><li><span>What does OSPAR Decision 98/3 prohibit, and for which structures may a permit allow a derogation? [Dumping or leaving installations in place, except under permit; footings of steel installations over 10,000 tonnes placed before 9 February 1999, and gravity-based concrete installations.]</span></li></ol>
+<p><strong>Level 2 (explain).</strong></p>
+<ol class="qs2" start="4"><li><span>Why can an eight-hour average below 5 ppm coexist with an alarm-level exposure? [The average dilutes a short peak; the short-term limit and the alarm respond to the peak.]</span></li><li><span>Distinguish an exposure limit from an alarm set point. [An exposure limit is a legal or recommended value; an alarm set point is a design choice made in the operator's plan.]</span></li><li><span>Explain why the Brent Charlie wells began before its cessation of production. [The stages overlap; the operator's wording places the start of the wells in late 2017, before the 2021 cessation.]</span></li><li><span>Why is creeping shale accepted as a barrier only with verification? [Its seal depends on the formation and on contact above the top of cement, shown by a bond log.]</span></li><li><span>Define the storage complex and say why it is wider than the reservoir. [It includes the seals and the surroundings that affect integrity and where the plume may be present.]</span></li></ol>
+<p><strong>Level 3 (decide).</strong></p>
+<ol class="plain" start="9"><li><span>In Worked Example 20.1, at which row do you escalate, and at which do you stop work? Justify the choice. [Escalate at L2 (10 ppm at the fixed detector, or the portable reading of 15 ppm); stop work at L3, 21 ppm at the fixed detector at 45 minutes.]</span></li><li><span>The drilling break and rising gas in Worked Example 20.1 came with a negative flow check. What do you write in the log, and what do you not write? [Write the readings, the flow check and the H₂S data; do not call it a kick.]</span></li><li><span>Using Table 20.2, give the range of years between the Chinguetti cessation and the abandonment of its wells, and say why it is a range. [About two to four years, depending on the wording of the abandonment dates; it is a range because the source gives years, not days.]</span></li><li><span>Northern Lights: name three monitoring methods and the volume triggers for seismic surveys. [Well pressure and temperature, seabed surveys and injectivity checks; seismic at 5, 15, 25 and 37.5 Mt.]</span></li></ol>
+<h2 class="sec">References</h2>
+<p>Havtil (Norwegian Petroleum Safety Authority). Activities Regulations §§83–88 and guidelines (last amended 18 December 2024). [I; REG].</p>
+<p>Havtil. Reflekt AS (Dick, G.) (2025). Knowledge acquisition for qualification and use of creeping shale as a well barrier element on the Norwegian shelf. [G].</p>
+<p>DNV GL (2020). Mapping of well control competence. Report 2020-0635 for the Petroleum Safety Authority. [G].</p>
+<p>BSEE (2023). Safety Alert No. 464: unexpected H₂S detection at offshore facilities. [I].</p>
+<p>Chadwick, R.A. &amp; Eiken, O. (2013). Offshore CO₂ storage: Sleipner natural gas field beneath the North Sea. In Gluyas, J. &amp; Mathias, S. (eds), <em>Geological Storage of Carbon Dioxide</em>, Woodhead, 227–253. [P/R].</p>
+<p>Chadwick, R.A., Williams, G.A., Williams, J.D.O. &amp; Noy, D.J. (2012). <em>International Journal of Greenhouse Gas Control</em> 10, 374–388. DOI 10.1016/j.ijggc.2012.06.022. [P].</p>
+<p>EFTA Surveillance Authority (9 April 2025). Decision 040/25/COL, opinion on the draft permit to store CO₂ on the Aurora field. [I].</p>
+<p>HSE (2020). EH40/2005: Workplace exposure limits, 4th edition. [R; REG].</p>
+<p>IOGP. Life-Saving Rules. [I].</p>
+<p>NIOSH (archive). 1988 OSHA PEL project: hydrogen sulfide. [G].</p>
+<p>Northern Lights JV and Equinor (6 May 2025; 25 August 2025). Press releases. [O].</p>
+<p>OSPAR Commission. Decision 98/3 on the disposal of disused offshore installations (copy hosted by the Norwegian regulator). [I; REG].</p>
+<p>OSPAR Commission. Offshore industry response, Quality Status Report 2023. [I].</p>
+<p>Shell U.K. Ltd (2017). Brent Field Decommissioning Programmes, consultation draft, report BDE-F-GEN-AA-5880-00015. [O].</p>
+<p>Shell U.K. Ltd (2018). Brent Field Topsides Decommissioning Programme, final. [O].</p>
+<p>Shell U.K. Ltd. Annual environmental statements 2022, 2023 and 2025 (OSPAR). [O].</p>
+<p>SMH (Société Mauritanienne des Hydrocarbures). Abandonment page (undated). [O].</p>
+<p>Title 30 CFR §250.490 (hydrogen sulphide) and §250.1930 (stop-work authority). [R; REG].</p>
+<p>Acuna, C., et al. (2023). The Northern Lights: how we built a robust monitoring and response plan. IEAGHG Offshore CO₂ Storage Workshop, slides. [O; C].</p>
+<h2 class="sec">Glossary · English / French</h2>
+<div class="gloss wide"><span class="h">English</span><span class="h">Français</span><span>bow-tie diagram</span><span class="fr">diagramme en nœud papillon</span><span>caprock</span><span class="fr">couverture (caprock)</span><span>cessation of production (CoP)</span><span class="fr">arrêt de production</span><span>company representative</span><span class="fr">représentant de la compagnie</span><span>creeping shale</span><span class="fr">argile fluante (creeping shale)</span><span>cuttings pile</span><span class="fr">tas de déblais</span><span>decommissioning</span><span class="fr">démantèlement</span><span>derogation</span><span class="fr">dérogation</span><span>hydrogen sulphide (H₂S)</span><span class="fr">sulfure d’hydrogène (H₂S)</span><span>IDLH</span><span class="fr">IDLH</span><span>imminent risk</span><span class="fr">risque imminent</span><span>injectivity</span><span class="fr">injectivité</span><span>life-saving rule</span><span class="fr">règle de sauvetage vitale</span><span>mud logger</span><span class="fr">mud logger</span><span>oil-based mud (OBM)</span><span class="fr">boue à base d’huile (OBM)</span><span>OSPAR Convention</span><span class="fr">convention OSPAR</span><span>permanent abandonment (P&amp;A)</span><span class="fr">abandon définitif (P&amp;A)</span><span>plume</span><span class="fr">panache</span><span>short-term exposure limit (STEL)</span><span class="fr">limite d’exposition à court terme (STEL)</span><span>stop-work authority</span><span class="fr">droit d’arrêt de travail</span><span>storage complex</span><span class="fr">complexe de stockage</span><span>time-weighted average (TWA)</span><span class="fr">moyenne pondérée dans le temps (TWA)</span><span>well-control incident</span><span class="fr">incident de contrôle de puits</span><span>wellsite roles</span><span class="fr">rôles sur le site de forage</span></div>
+
+</div>
+</article>

@@ -1,0 +1,3301 @@
+<article class="chapter" id="ch18" data-num="18">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic invaded and virgin zones around a borehole"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><circle cx="560" cy="480" r="110" fill="#FFFFFF" stroke="#1F2023" stroke-opacity=".6" stroke-width="3"/><circle cx="560" cy="480" r="260" fill="#A65A2E" fill-opacity=".18" stroke="#A65A2E" stroke-width="2"/><circle cx="560" cy="480" r="430" fill="#1E4D52" fill-opacity=".10" stroke="#1E4D52" stroke-width="2" stroke-dasharray="12 10"/><text x="490" y="488" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">mud</text><text x="680" y="330" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">invaded zone</text><text x="840" y="710" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">virgin formation</text><path d="M670 520 L820 520" stroke="#A65A2E" stroke-width="4" marker-end="url(#m)"/><text x="680" y="555" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">shallow reads here</text><path d="M670 440 L990 440" stroke="#1E4D52" stroke-width="4"/><text x="680" y="420" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">deep reads further out</text><text x="1100" y="300" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">Rxo  (flushed)</text><text x="1100" y="345" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75">Rt   (virgin, ideal)</text><text x="1100" y="420" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75">each tool sees a different</text><text x="1100" y="460" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75">zone; state which</text><text x="120" y="900" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".55" font-size="20">schematic, not to scale; invented</text></svg><span class="tag t-orig">Original · Conceptual</span></div>
+<p class="cap"><span class="no">Fig. 18.0</span><span class="lead">A log reads the rock through the fluid the drilling mud has pushed into it, and the first question is always what the tool saw.</span> Schematic of two resistivity depths of investigation around a borehole, with invaded and virgin zones (original conceptual drawing; not to scale; no real well).<span class="src">Original. <span class="tag t-orig">Original · Conceptual</span></span></p>
+<div class="op-intro"><div><p>A resistivity curve reads the fluid that the drilling mud has pushed into the formation as much as the fluid that was there before. A density curve reads the fluids in the pores as much as the grains. Every interpretation in this chapter starts by asking what the tool saw, how far it saw, and what changed the reading on the way.</p><p>Logs are used to make decisions: whether a zone holds hydrocarbon, how much of a reservoir is productive, where the fluid contacts lie, whether two sands share a pressure system, and where the well should end. This chapter follows that path from the logging environment to the decisions: the toolstring and invasion, the shale volume, porosity, resistivity and water saturation, net pay, formation pressure and contacts, image and magnetic-resonance logs, the integration of core, logs and cuttings, and the decision on total depth.</p><p>By the end of this chapter the student should be able to:</p></div>
+<div class="lo"><h3>Learning objectives</h3><p class="pre">After studying this chapter you should be able to:</p><ol><li>Explain how invasion and the depth of investigation change the reading of a resistivity curve.</li><li>Estimate the shale volume from the gamma ray, and state the assumption that limits the estimate.</li><li>Compute porosity from a density log and explain the gas effect on the density and neutron curves.</li><li>Compute water saturation with Archie's equation, and say when a shaly-sand model is needed and in which direction it moves the answer.</li><li>Compute net pay with stated cut-offs, and explain why the cut-offs must be declared.</li><li>Use formation-pressure gradients to locate a fluid contact, and say what equal pressures do and do not prove.</li></ol></div></div>
+<ol class="op-toc"><li><b>18.1</b>The logging environment and the tools</li><li><b>18.2</b>Lithology and shale volume</li><li><b>18.3</b>Porosity logs</li><li><b>18.4</b>Resistivity and water saturation</li><li><b>18.5</b>Applied net pay</li><li><b>18.6</b>Formation pressure, fluid gradients, contacts and compartments</li><li><b>18.7</b>Image logs and nuclear magnetic resonance</li><li><b>18.8</b>Integrating core, logs and cuttings; the well tie</li><li><b>18.9</b>Deciding total depth and test intervals; the well and the field</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Box 18.1 · Five rules used throughout this chapter</span><ul class=""><li><span>A log reads the invaded zone first. Before the virgin formation is described, the depth of investigation of each tool must be stated.</span></li><li><span>The parameters of a model are the model. Archie's exponents, the water resistivity and the shale parameters must be sourced or stated as assumptions.</span></li><li><span>A gross interval is not a column. The gross hydrocarbon interval of one well is not a field-scale column until a contact is found.</span></li><li><span>Net pay depends on its cut-offs. A net-pay figure without its cut-off values is not a result.</span></li><li><span>Equal pressures show static communication, not flow. Different pressures show different systems on the evidence, not a proven barrier.</span></li></ul></div>
+<h2 class="sec" id="s18.1"><span class="n">18.1</span>The logging environment and the tools</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>wireline logging</dt><dd><span class="fr">fr. diagraphie câblée</span></dd><dt>logging while drilling (LWD)</dt><dd><span class="fr">fr. diagraphie en cours de forage (LWD)</span></dd><dt>invasion</dt><dd><span class="fr">fr. invasion</span></dd><dt>depth of investigation</dt><dd><span class="fr">fr. profondeur d’investigation</span></dd><dt>formation tester</dt><dd><span class="fr">fr. testeur de formation</span></dd></dl></aside>
+<p>A wireline log is recorded by lowering a string of sondes on a cable, and the measurements are plotted against depth as the tools are pulled up the hole. Several tools are run together in one string. A common string combines the gamma ray, the resistivity, the neutron and the density in one run, the triple combo [S; Andersen 2011]. Logging while drilling (LWD) runs the tools in the drilling assembly, and it is used especially in complex trajectories [S; Andersen 2011]. Chapter 15 describes the directional drilling and the depth offset of LWD sensors.</p>
+<p>The first problem with every resistivity or density curve is invasion. The drilling mud filtrate enters the rock around the hole and displaces the original fluid. A shallow-reading resistivity tool sees the invaded zone; a deep-reading tool sees a zone nearer the undisturbed formation [G; Jorgensen 1989; Elshahawi et al. 1999]. A formation tester sees the pressure of the filtrate phase in the invaded zone, not necessarily the pressure of the virgin formation (Section 18.6) [C; Elshahawi et al. 1999]. The borehole can also distort a reading. A rugose wall changes the density and neutron responses, and a log porosity can differ from a core porosity by about ten units where the wall is rough [C; Gidman et al. 1994].</p>
+<p>Tool physics, the depth of investigation for each tool and the environmental corrections are treated in standard texts [R; Ellis and Singer 2007]. These are not reproduced here beyond the interpretation needs of the chapter.</p>
+<p><strong>Figure 18.1 — Triple-combo log display with interpretation, hypothetical</strong>. Track 1 gamma ray and spontaneous potential; track 2 deep and shallow resistivity; track 3 density and neutron porosity. The interpreted shale, water leg and hydrocarbon leg are marked, and net-pay flags are shown at the right. All curves are invented and generated from the values of Worked Examples 18.1 and 18.3; no field log is reproduced.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.207767</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.104 304.128 
+L 114.048 304.128 
+L 114.048 41.472 
+L 31.104 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="mf4bd83f6a4" d="M 53.23326 -238.299429 
+L 31.104 -238.299429 
+L 31.104 -237.641143 
+L 31.104 -236.982857 
+L 31.104 -236.324571 
+L 31.104 -235.666286 
+L 31.104 -235.008 
+L 31.104 -234.349714 
+L 31.104 -233.691429 
+L 31.104 -233.033143 
+L 31.104 -232.374857 
+L 31.104 -231.716571 
+L 31.104 -231.058286 
+L 31.104 -230.4 
+L 31.104 -229.741714 
+L 31.104 -229.083429 
+L 31.104 -228.425143 
+L 31.104 -227.766857 
+L 31.104 -227.108571 
+L 31.104 -226.450286 
+L 31.104 -225.792 
+L 31.104 -225.133714 
+L 31.104 -224.475429 
+L 31.104 -223.817143 
+L 31.104 -223.158857 
+L 31.104 -222.500571 
+L 31.104 -221.842286 
+L 31.104 -221.184 
+L 31.104 -220.525714 
+L 31.104 -219.867429 
+L 31.104 -219.209143 
+L 31.104 -218.550857 
+L 31.104 -217.892571 
+L 31.104 -217.234286 
+L 31.104 -216.576 
+L 31.104 -215.917714 
+L 31.104 -215.259429 
+L 31.104 -214.601143 
+L 31.104 -213.942857 
+L 31.104 -213.284571 
+L 31.104 -212.626286 
+L 31.104 -211.968 
+L 31.104 -211.309714 
+L 31.104 -210.651429 
+L 31.104 -209.993143 
+L 31.104 -209.334857 
+L 31.104 -208.676571 
+L 31.104 -208.018286 
+L 31.104 -207.36 
+L 31.104 -206.701714 
+L 31.104 -206.043429 
+L 31.104 -205.385143 
+L 31.104 -204.726857 
+L 31.104 -204.068571 
+L 31.104 -203.410286 
+L 31.104 -202.752 
+L 31.104 -202.093714 
+L 31.104 -201.435429 
+L 31.104 -200.777143 
+L 31.104 -200.118857 
+L 31.104 -199.460571 
+L 31.104 -198.802286 
+L 31.104 -198.144 
+L 31.104 -197.485714 
+L 31.104 -196.827429 
+L 31.104 -196.169143 
+L 31.104 -195.510857 
+L 31.104 -194.852571 
+L 31.104 -194.194286 
+L 31.104 -193.536 
+L 31.104 -192.877714 
+L 31.104 -192.219429 
+L 31.104 -191.561143 
+L 31.104 -190.902857 
+L 31.104 -190.244571 
+L 31.104 -189.586286 
+L 31.104 -188.928 
+L 31.104 -188.269714 
+L 31.104 -187.611429 
+L 31.104 -186.953143 
+L 31.104 -186.294857 
+L 31.104 -185.636571 
+L 31.104 -184.978286 
+L 31.104 -184.32 
+L 31.104 -183.661714 
+L 31.104 -183.003429 
+L 31.104 -182.345143 
+L 31.104 -181.686857 
+L 31.104 -181.028571 
+L 31.104 -180.370286 
+L 31.104 -179.712 
+L 31.104 -179.053714 
+L 31.104 -178.395429 
+L 31.104 -177.737143 
+L 31.104 -177.078857 
+L 31.104 -176.420571 
+L 31.104 -175.762286 
+L 31.104 -175.104 
+L 31.104 -174.445714 
+L 31.104 -173.787429 
+L 31.104 -173.129143 
+L 31.104 -172.470857 
+L 31.104 -171.812571 
+L 31.104 -171.154286 
+L 31.104 -170.496 
+L 31.104 -169.837714 
+L 31.104 -169.179429 
+L 31.104 -168.521143 
+L 31.104 -167.862857 
+L 31.104 -167.204571 
+L 31.104 -166.546286 
+L 31.104 -165.888 
+L 31.104 -165.229714 
+L 31.104 -164.571429 
+L 31.104 -163.913143 
+L 31.104 -163.254857 
+L 31.104 -162.596571 
+L 31.104 -161.938286 
+L 31.104 -161.28 
+L 31.104 -160.621714 
+L 31.104 -159.963429 
+L 31.104 -159.305143 
+L 31.104 -158.646857 
+L 31.104 -157.988571 
+L 31.104 -157.330286 
+L 31.104 -156.672 
+L 31.104 -156.013714 
+L 31.104 -155.355429 
+L 31.104 -154.697143 
+L 31.104 -154.038857 
+L 31.104 -153.380571 
+L 31.104 -152.722286 
+L 31.104 -152.064 
+L 31.104 -151.405714 
+L 31.104 -150.747429 
+L 31.104 -150.089143 
+L 31.104 -149.430857 
+L 31.104 -148.772571 
+L 31.104 -148.114286 
+L 31.104 -147.456 
+L 31.104 -146.797714 
+L 31.104 -146.139429 
+L 31.104 -145.481143 
+L 31.104 -144.822857 
+L 31.104 -144.164571 
+L 31.104 -143.506286 
+L 31.104 -142.848 
+L 31.104 -142.189714 
+L 31.104 -141.531429 
+L 31.104 -140.873143 
+L 31.104 -140.214857 
+L 31.104 -139.556571 
+L 31.104 -138.898286 
+L 31.104 -138.24 
+L 31.104 -137.581714 
+L 31.104 -136.923429 
+L 31.104 -136.265143 
+L 31.104 -135.606857 
+L 31.104 -134.948571 
+L 31.104 -134.290286 
+L 31.104 -133.632 
+L 31.104 -132.973714 
+L 31.104 -132.315429 
+L 31.104 -131.657143 
+L 31.104 -130.998857 
+L 31.104 -130.340571 
+L 31.104 -129.682286 
+L 31.104 -129.024 
+L 31.104 -128.365714 
+L 31.104 -127.707429 
+L 31.104 -127.049143 
+L 31.104 -126.390857 
+L 31.104 -125.732571 
+L 31.104 -125.074286 
+L 31.104 -124.416 
+L 31.104 -123.757714 
+L 31.104 -123.099429 
+L 31.104 -122.441143 
+L 31.104 -121.782857 
+L 31.104 -121.124571 
+L 31.104 -120.466286 
+L 31.104 -119.808 
+L 31.104 -119.149714 
+L 31.104 -118.491429 
+L 31.104 -117.833143 
+L 31.104 -117.174857 
+L 31.104 -116.516571 
+L 31.104 -115.858286 
+L 31.104 -115.2 
+L 31.104 -114.541714 
+L 31.104 -113.883429 
+L 31.104 -113.225143 
+L 31.104 -112.566857 
+L 31.104 -111.908571 
+L 31.104 -111.250286 
+L 31.104 -110.592 
+L 31.104 -109.933714 
+L 31.104 -109.275429 
+L 31.104 -108.617143 
+L 31.104 -107.958857 
+L 31.104 -107.300571 
+L 51.399922 -107.300571 
+L 51.399922 -107.300571 
+L 55.506883 -107.958857 
+L 53.262162 -108.617143 
+L 49.590854 -109.275429 
+L 55.014127 -109.933714 
+L 48.385786 -110.592 
+L 52.874443 -111.250286 
+L 49.359037 -111.908571 
+L 51.320267 -112.566857 
+L 51.817875 -113.225143 
+L 54.069784 -113.883429 
+L 55.793399 -114.541714 
+L 52.321803 -115.2 
+L 53.371735 -115.858286 
+L 56.5915 -116.516571 
+L 51.610771 -117.174857 
+L 50.428448 -117.833143 
+L 47.829362 -118.491429 
+L 51.469377 -119.149714 
+L 51.697044 -119.808 
+L 53.062189 -120.466286 
+L 57.161562 -121.124571 
+L 49.405184 -121.782857 
+L 55.880248 -122.441143 
+L 53.291218 -123.099429 
+L 57.114898 -123.757714 
+L 52.274667 -124.416 
+L 55.703143 -125.074286 
+L 56.442936 -125.732571 
+L 53.106698 -126.390857 
+L 52.901393 -127.049143 
+L 54.129152 -127.707429 
+L 50.934101 -128.365714 
+L 51.507497 -129.024 
+L 52.279095 -129.682286 
+L 52.203048 -130.340571 
+L 52.181639 -130.998857 
+L 52.848258 -131.657143 
+L 52.394821 -132.315429 
+L 49.090611 -132.973714 
+L 53.302805 -133.632 
+L 51.929507 -134.290286 
+L 50.094406 -134.948571 
+L 52.678641 -135.606857 
+L 51.662928 -136.265143 
+L 51.11935 -136.923429 
+L 52.701233 -137.581714 
+L 52.724567 -138.24 
+L 48.975079 -138.898286 
+L 59.163625 -139.556571 
+L 51.487749 -140.214857 
+L 53.203561 -140.873143 
+L 54.911208 -141.531429 
+L 57.886844 -142.189714 
+L 54.903771 -142.848 
+L 54.283485 -143.506286 
+L 53.736611 -144.164571 
+L 55.630931 -144.822857 
+L 48.715463 -145.481143 
+L 55.063888 -146.139429 
+L 53.54911 -146.797714 
+L 54.386208 -147.456 
+L 56.414386 -148.114286 
+L 50.830639 -148.772571 
+L 50.968871 -149.430857 
+L 55.15175 -150.089143 
+L 54.689838 -150.747429 
+L 53.720584 -151.405714 
+L 56.929583 -152.064 
+L 50.341589 -152.722286 
+L 53.605818 -153.380571 
+L 49.215548 -154.038857 
+L 51.427463 -154.697143 
+L 53.38022 -155.355429 
+L 53.744292 -156.013714 
+L 53.43405 -156.672 
+L 56.739289 -157.330286 
+L 54.657229 -157.988571 
+L 51.936801 -158.646857 
+L 52.632791 -159.305143 
+L 55.820067 -159.963429 
+L 53.776741 -160.621714 
+L 57.053431 -161.28 
+L 56.822726 -161.938286 
+L 51.301884 -162.596571 
+L 51.893786 -163.254857 
+L 54.132346 -163.913143 
+L 52.454146 -164.571429 
+L 55.618501 -165.229714 
+L 53.359488 -165.888 
+L 54.772599 -166.546286 
+L 55.506264 -167.204571 
+L 51.789648 -167.862857 
+L 55.808339 -168.521143 
+L 54.932441 -169.179429 
+L 51.111395 -169.837714 
+L 52.96315 -170.496 
+L 50.102277 -171.154286 
+L 49.103325 -171.812571 
+L 54.658937 -172.470857 
+L 54.962428 -173.129143 
+L 51.111781 -173.787429 
+L 54.178909 -174.445714 
+L 51.223212 -175.104 
+L 50.266302 -175.762286 
+L 50.230999 -176.420571 
+L 54.644767 -177.078857 
+L 52.733476 -177.737143 
+L 47.099153 -178.395429 
+L 52.22231 -179.053714 
+L 52.921328 -179.712 
+L 51.236703 -180.370286 
+L 58.329142 -181.028571 
+L 50.828981 -181.686857 
+L 50.302305 -182.345143 
+L 54.563592 -183.003429 
+L 50.401922 -183.661714 
+L 56.713757 -184.32 
+L 52.198437 -184.978286 
+L 48.838573 -185.636571 
+L 52.567304 -186.294857 
+L 50.892729 -186.953143 
+L 53.533076 -187.611429 
+L 51.763569 -188.269714 
+L 54.570091 -188.928 
+L 53.539284 -189.586286 
+L 52.002013 -190.244571 
+L 48.522802 -190.902857 
+L 56.287682 -191.561143 
+L 55.839319 -192.219429 
+L 55.118331 -192.877714 
+L 56.527934 -193.536 
+L 59.171381 -194.194286 
+L 52.023941 -194.852571 
+L 53.136784 -195.510857 
+L 55.870656 -196.169143 
+L 53.725444 -196.827429 
+L 54.357389 -197.485714 
+L 52.913725 -198.144 
+L 55.109321 -198.802286 
+L 48.796836 -199.460571 
+L 51.863187 -200.118857 
+L 53.121063 -200.777143 
+L 52.861809 -201.435429 
+L 52.579229 -202.093714 
+L 52.747479 -202.752 
+L 51.817926 -203.410286 
+L 55.165839 -204.068571 
+L 49.001614 -204.726857 
+L 54.138187 -205.385143 
+L 52.911385 -206.043429 
+L 48.81952 -206.701714 
+L 53.090223 -207.36 
+L 51.130037 -208.018286 
+L 51.925202 -208.676571 
+L 56.109568 -209.334857 
+L 53.963811 -209.993143 
+L 53.116349 -210.651429 
+L 51.628491 -211.309714 
+L 52.293581 -211.968 
+L 55.900669 -212.626286 
+L 55.911507 -213.284571 
+L 52.176733 -213.942857 
+L 50.495722 -214.601143 
+L 52.19879 -215.259429 
+L 53.001457 -215.917714 
+L 49.900988 -216.576 
+L 53.92923 -217.234286 
+L 55.625981 -217.892571 
+L 52.513526 -218.550857 
+L 56.468643 -219.209143 
+L 52.025808 -219.867429 
+L 50.750508 -220.525714 
+L 52.258542 -221.184 
+L 51.021279 -221.842286 
+L 52.654833 -222.500571 
+L 51.81765 -223.158857 
+L 54.591906 -223.817143 
+L 54.698118 -224.475429 
+L 51.792512 -225.133714 
+L 54.655962 -225.792 
+L 52.367958 -226.450286 
+L 46.990676 -227.108571 
+L 52.330136 -227.766857 
+L 57.903599 -228.425143 
+L 57.236141 -229.083429 
+L 51.722818 -229.741714 
+L 52.624283 -230.4 
+L 51.353296 -231.058286 
+L 52.299806 -231.716571 
+L 53.636101 -232.374857 
+L 52.794849 -233.033143 
+L 53.384917 -233.691429 
+L 56.512113 -234.349714 
+L 53.219709 -235.008 
+L 53.896162 -235.666286 
+L 53.163565 -236.324571 
+L 51.369385 -236.982857 
+L 54.760681 -237.641143 
+L 53.23326 -238.299429 
+z
+" style="stroke: #e2cc8e; stroke-opacity: 0.6"/>
+    </defs>
+    <g clip-path="url(#pe140191edf)">
+     <use xlink:href="#mf4bd83f6a4" x="0" y="345.6" style="fill: #e2cc8e; fill-opacity: 0.6; stroke: #e2cc8e; stroke-opacity: 0.6"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m814745655d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m814745655d" x="31.104" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="31.104" y="315.534641" transform="rotate(-0 31.104 315.534641)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m814745655d" x="58.752" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="58.752" y="315.534641" transform="rotate(-0 58.752 315.534641)">50</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m814745655d" x="86.4" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="86.4" y="315.534641" transform="rotate(-0 86.4 315.534641)">100</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m814745655d" x="114.048" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="114.048" y="315.534641" transform="rotate(-0 114.048 315.534641)">150</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m204cf146be" d="M 0 0 
+L -3.5 0 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="41.472" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="43.67532" transform="rotate(-0 24.104 43.67532)">2800</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="74.304" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="76.50732" transform="rotate(-0 24.104 76.50732)">2810</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="107.136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="109.33932" transform="rotate(-0 24.104 109.33932)">2820</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="139.968" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="142.17132" transform="rotate(-0 24.104 142.17132)">2830</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="172.8" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="175.00332" transform="rotate(-0 24.104 175.00332)">2840</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="205.632" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="207.83532" transform="rotate(-0 24.104 207.83532)">2850</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="238.464" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="240.66732" transform="rotate(-0 24.104 240.66732)">2860</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="271.296" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="273.49932" transform="rotate(-0 24.104 273.49932)">2870</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m204cf146be" x="31.104" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="24.104" y="306.33132" transform="rotate(-0 24.104 306.33132)">2880</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="3.781477" y="172.8" transform="rotate(-90 3.781477 172.8)">depth (m, invented)</text>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <path d="M 90.973333 41.472 
+L 89.430007 42.130286 
+L 93.420034 42.788571 
+L 89.479291 43.446857 
+L 96.384059 44.105143 
+L 93.973588 44.763429 
+L 91.134968 45.421714 
+L 95.494177 46.738286 
+L 98.197887 47.396571 
+L 89.887486 48.054857 
+L 94.285373 48.713143 
+L 93.074759 49.371429 
+L 91.311278 50.029714 
+L 94.345368 50.688 
+L 93.050504 51.346286 
+L 94.310073 52.004571 
+L 90.766395 52.662857 
+L 91.924089 53.321143 
+L 92.803191 53.979429 
+L 91.972957 54.637714 
+L 91.966256 55.296 
+L 90.229986 55.954286 
+L 92.209131 56.612571 
+L 92.344644 57.270857 
+L 91.793992 57.929143 
+L 91.89698 58.587429 
+L 93.470059 59.245714 
+L 90.472875 59.904 
+L 93.470197 60.562286 
+L 91.59012 61.220571 
+L 92.05383 61.878857 
+L 91.507378 62.537143 
+L 93.918447 63.195429 
+L 93.611859 63.853714 
+L 91.943171 64.512 
+L 90.959662 65.170286 
+L 96.035659 65.828571 
+L 93.121822 66.486857 
+L 89.393925 67.145143 
+L 91.919909 67.803429 
+L 91.681131 68.461714 
+L 93.526316 69.12 
+L 91.428406 69.778286 
+L 90.294326 70.436571 
+L 94.88947 71.094857 
+L 87.522414 71.753143 
+L 88.801755 72.411429 
+L 90.773304 73.069714 
+L 90.791969 73.728 
+L 91.648052 74.386286 
+L 91.904184 75.044571 
+L 94.136576 75.702857 
+L 88.56796 76.361143 
+L 98.528855 77.019429 
+L 93.281882 77.677714 
+L 90.219672 78.336 
+L 90.665642 78.994286 
+L 90.861502 79.652571 
+L 86.99387 80.310857 
+L 92.816039 80.969143 
+L 89.471823 81.627429 
+L 90.730352 82.285714 
+L 89.505501 82.944 
+L 90.606962 83.602286 
+L 91.982243 84.260571 
+L 89.085546 84.918857 
+L 95.284639 85.577143 
+L 89.108449 86.235429 
+L 90.827648 86.893714 
+L 91.872931 87.552 
+L 93.303806 88.210286 
+L 92.395345 88.868571 
+L 91.998855 89.526857 
+L 93.003392 90.185143 
+L 92.729393 90.843429 
+L 89.760717 91.501714 
+L 93.184099 92.16 
+L 90.456623 92.818286 
+L 89.345554 93.476571 
+L 91.672584 94.134857 
+L 90.762041 94.793143 
+L 92.40622 95.451429 
+L 92.51379 96.109714 
+L 90.525978 96.768 
+L 92.555633 97.426286 
+L 91.719948 98.084571 
+L 88.251944 98.742857 
+L 95.26757 99.401143 
+L 91.834117 100.059429 
+L 91.504932 100.717714 
+L 93.727456 101.376 
+L 88.736168 102.034286 
+L 90.313296 102.692571 
+L 93.896824 103.350857 
+L 87.595034 104.009143 
+L 89.932541 104.667429 
+L 95.484533 105.325714 
+L 93.145945 105.984 
+L 89.651323 106.642286 
+L 53.23326 107.300571 
+L 54.760681 107.958857 
+L 51.369385 108.617143 
+L 53.163565 109.275429 
+L 53.896162 109.933714 
+L 53.219709 110.592 
+L 56.512113 111.250286 
+L 53.384917 111.908571 
+L 52.794849 112.566857 
+L 53.636101 113.225143 
+L 52.299806 113.883429 
+L 51.353296 114.541714 
+L 52.624283 115.2 
+L 51.722818 115.858286 
+L 57.236141 116.516571 
+L 57.903599 117.174857 
+L 46.990676 118.491429 
+L 52.367958 119.149714 
+L 54.655962 119.808 
+L 51.792512 120.466286 
+L 54.698118 121.124571 
+L 54.591906 121.782857 
+L 51.81765 122.441143 
+L 52.654833 123.099429 
+L 51.021279 123.757714 
+L 52.258542 124.416 
+L 50.750508 125.074286 
+L 52.025808 125.732571 
+L 56.468643 126.390857 
+L 52.513526 127.049143 
+L 55.625981 127.707429 
+L 53.92923 128.365714 
+L 49.900988 129.024 
+L 53.001457 129.682286 
+L 52.19879 130.340571 
+L 50.495722 130.998857 
+L 52.176733 131.657143 
+L 55.911507 132.315429 
+L 55.900669 132.973714 
+L 52.293581 133.632 
+L 51.628491 134.290286 
+L 53.116349 134.948571 
+L 53.963811 135.606857 
+L 56.109568 136.265143 
+L 51.925202 136.923429 
+L 51.130037 137.581714 
+L 53.090223 138.24 
+L 48.81952 138.898286 
+L 52.911385 139.556571 
+L 54.138187 140.214857 
+L 49.001614 140.873143 
+L 55.165839 141.531429 
+L 51.817926 142.189714 
+L 52.747479 142.848 
+L 52.579229 143.506286 
+L 53.121063 144.822857 
+L 51.863187 145.481143 
+L 48.796836 146.139429 
+L 55.109321 146.797714 
+L 52.913725 147.456 
+L 54.357389 148.114286 
+L 53.725444 148.772571 
+L 55.870656 149.430857 
+L 53.136784 150.089143 
+L 52.023941 150.747429 
+L 59.171381 151.405714 
+L 56.527934 152.064 
+L 55.118331 152.722286 
+L 55.839319 153.380571 
+L 56.287682 154.038857 
+L 48.522802 154.697143 
+L 52.002013 155.355429 
+L 53.539284 156.013714 
+L 54.570091 156.672 
+L 51.763569 157.330286 
+L 53.533076 157.988571 
+L 50.892729 158.646857 
+L 52.567304 159.305143 
+L 48.838573 159.963429 
+L 52.198437 160.621714 
+L 56.713757 161.28 
+L 50.401922 161.938286 
+L 54.563592 162.596571 
+L 50.302305 163.254857 
+L 50.828981 163.913143 
+L 58.329142 164.571429 
+L 51.236703 165.229714 
+L 52.921328 165.888 
+L 52.22231 166.546286 
+L 47.099153 167.204571 
+L 52.733476 167.862857 
+L 54.644767 168.521143 
+L 50.230999 169.179429 
+L 50.266302 169.837714 
+L 51.223212 170.496 
+L 54.178909 171.154286 
+L 51.111781 171.812571 
+L 54.962428 172.470857 
+L 54.658937 173.129143 
+L 49.103325 173.787429 
+L 50.102277 174.445714 
+L 52.96315 175.104 
+L 51.111395 175.762286 
+L 54.932441 176.420571 
+L 55.808339 177.078857 
+L 51.789648 177.737143 
+L 55.506264 178.395429 
+L 54.772599 179.053714 
+L 53.359488 179.712 
+L 55.618501 180.370286 
+L 52.454146 181.028571 
+L 54.132346 181.686857 
+L 51.893786 182.345143 
+L 51.301884 183.003429 
+L 56.822726 183.661714 
+L 57.053431 184.32 
+L 53.776741 184.978286 
+L 55.820067 185.636571 
+L 52.632791 186.294857 
+L 51.936801 186.953143 
+L 54.657229 187.611429 
+L 56.739289 188.269714 
+L 53.43405 188.928 
+L 53.744292 189.586286 
+L 53.38022 190.244571 
+L 49.215548 191.561143 
+L 53.605818 192.219429 
+L 50.341589 192.877714 
+L 56.929583 193.536 
+L 53.720584 194.194286 
+L 54.689838 194.852571 
+L 55.15175 195.510857 
+L 50.968871 196.169143 
+L 50.830639 196.827429 
+L 56.414386 197.485714 
+L 54.386208 198.144 
+L 53.54911 198.802286 
+L 55.063888 199.460571 
+L 48.715463 200.118857 
+L 55.630931 200.777143 
+L 53.736611 201.435429 
+L 54.903771 202.752 
+L 57.886844 203.410286 
+L 54.911208 204.068571 
+L 51.487749 205.385143 
+L 59.163625 206.043429 
+L 48.975079 206.701714 
+L 52.724567 207.36 
+L 52.701233 208.018286 
+L 51.11935 208.676571 
+L 51.662928 209.334857 
+L 52.678641 209.993143 
+L 50.094406 210.651429 
+L 51.929507 211.309714 
+L 53.302805 211.968 
+L 49.090611 212.626286 
+L 52.394821 213.284571 
+L 52.848258 213.942857 
+L 52.181639 214.601143 
+L 52.279095 215.917714 
+L 51.507497 216.576 
+L 50.934101 217.234286 
+L 54.129152 217.892571 
+L 52.901393 218.550857 
+L 53.106698 219.209143 
+L 56.442936 219.867429 
+L 55.703143 220.525714 
+L 52.274667 221.184 
+L 57.114898 221.842286 
+L 53.291218 222.500571 
+L 55.880248 223.158857 
+L 49.405184 223.817143 
+L 57.161562 224.475429 
+L 53.062189 225.133714 
+L 51.697044 225.792 
+L 51.469377 226.450286 
+L 47.829362 227.108571 
+L 50.428448 227.766857 
+L 51.610771 228.425143 
+L 56.5915 229.083429 
+L 53.371735 229.741714 
+L 52.321803 230.4 
+L 55.793399 231.058286 
+L 54.069784 231.716571 
+L 51.817875 232.374857 
+L 51.320267 233.033143 
+L 49.359037 233.691429 
+L 52.874443 234.349714 
+L 48.385786 235.008 
+L 55.014127 235.666286 
+L 49.590854 236.324571 
+L 53.262162 236.982857 
+L 55.506883 237.641143 
+L 51.399922 238.299429 
+L 91.713431 238.957714 
+L 96.212244 239.616 
+L 90.946047 240.274286 
+L 94.138223 240.932571 
+L 93.932006 241.590857 
+L 87.908176 242.249143 
+L 92.645663 242.907429 
+L 89.189121 243.565714 
+L 92.438494 244.224 
+L 92.61769 244.882286 
+L 94.55139 245.540571 
+L 91.902815 246.198857 
+L 92.788936 247.515429 
+L 97.155175 248.173714 
+L 92.845278 248.832 
+L 96.398494 249.490286 
+L 90.68545 250.148571 
+L 90.025372 250.806857 
+L 93.598137 251.465143 
+L 90.336235 252.123429 
+L 92.628127 252.781714 
+L 91.973797 253.44 
+L 96.892389 254.098286 
+L 95.856576 254.756571 
+L 97.097507 255.414857 
+L 93.864307 256.073143 
+L 91.841033 256.731429 
+L 91.831279 257.389714 
+L 96.524601 258.048 
+L 89.652249 258.706286 
+L 91.017262 259.364571 
+L 90.035372 260.022857 
+L 94.622489 260.681143 
+L 92.019311 261.339429 
+L 94.15814 261.997714 
+L 95.062892 262.656 
+L 98.474621 263.314286 
+L 94.173955 263.972571 
+L 86.885954 264.630857 
+L 87.464759 265.289143 
+L 95.491395 266.605714 
+L 90.114488 267.264 
+L 91.344964 267.922286 
+L 88.973805 268.580571 
+L 92.763987 269.897143 
+L 91.920399 270.555429 
+L 92.433376 271.213714 
+L 94.063106 271.872 
+L 91.559271 272.530286 
+L 90.358525 273.188571 
+L 85.939986 273.846857 
+L 89.505386 274.505143 
+L 94.69534 275.163429 
+L 89.132497 275.821714 
+L 90.551345 276.48 
+L 89.869237 277.138286 
+L 91.773663 277.796571 
+L 93.156415 278.454857 
+L 90.180165 279.113143 
+L 89.87442 279.771429 
+L 93.149301 280.429714 
+L 88.392922 281.088 
+L 92.540477 281.746286 
+L 90.118625 282.404571 
+L 91.402426 283.062857 
+L 93.647786 283.721143 
+L 93.395799 284.379429 
+L 94.041332 285.037714 
+L 90.384276 285.696 
+L 91.908397 286.354286 
+L 90.225373 287.012571 
+L 89.540093 287.670857 
+L 92.568231 288.987429 
+L 92.054892 289.645714 
+L 91.760104 290.304 
+L 89.578432 290.962286 
+L 91.892709 291.620571 
+L 92.737962 292.278857 
+L 95.987957 292.937143 
+L 91.011468 293.595429 
+L 94.132449 294.253714 
+L 92.103988 294.912 
+L 98.621357 295.570286 
+L 93.734794 296.228571 
+L 95.975536 296.886857 
+L 93.944639 297.545143 
+L 90.20774 298.203429 
+L 90.220811 298.861714 
+L 92.154251 299.52 
+L 89.896894 300.178286 
+L 92.885939 300.836571 
+L 90.651389 301.494857 
+L 91.533105 302.153143 
+L 88.556587 302.811429 
+L 96.296483 303.469714 
+L 89.592805 304.128 
+L 89.592805 304.128 
+" clip-path="url(#pe140191edf)" style="fill: none; stroke: #1e4d52; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 31.104 304.128 
+L 31.104 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 31.104 304.128 
+L 114.048 304.128 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e4d52" x="72.576" y="35.472" transform="rotate(-0 72.576 35.472)">GR (API)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 124.416 304.128 
+L 207.36 304.128 
+L 207.36 41.472 
+L 124.416 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m814745655d" x="128.5632" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="128.5632" y="315.534641" transform="rotate(-0 128.5632 315.534641)">−75</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m814745655d" x="149.2992" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="149.2992" y="315.534641" transform="rotate(-0 149.2992 315.534641)">−50</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m814745655d" x="170.0352" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="170.0352" y="315.534641" transform="rotate(-0 170.0352 315.534641)">−25</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m814745655d" x="190.7712" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="190.7712" y="315.534641" transform="rotate(-0 190.7712 315.534641)">0</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_10">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="41.472" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="74.304" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="107.136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="139.968" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="172.8" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="205.632" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="238.464" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="271.296" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m204cf146be" x="124.416" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_28">
+    <path d="M 199.0656 41.472 
+L 199.0656 106.642286 
+L 157.5936 107.300571 
+L 157.5936 238.299429 
+L 199.0656 238.957714 
+L 199.0656 304.128 
+L 199.0656 304.128 
+" clip-path="url(#p9d45c0af10)" style="fill: none; stroke: #1e4d52; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.416 304.128 
+L 124.416 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 124.416 304.128 
+L 207.36 304.128 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e4d52" x="165.888" y="35.472" transform="rotate(-0 165.888 35.472)">SP (mV)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 217.728 304.128 
+L 300.672 304.128 
+L 300.672 41.472 
+L 217.728 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 217.728 179.3664 
+L 300.672 179.3664 
+L 300.672 222.048 
+L 217.728 222.048 
+z
+" clip-path="url(#p5ddde73605)" style="fill: #7fb7bc; opacity: 0.3; stroke: #7fb7bc; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_9">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m814745655d" x="217.728" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: #55565b" transform="translate(210.913 316.522)">
+       <text>
+        <tspan x="0" y="-0.651475" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="3.688156" y="-0.651475" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="7.43182" y="-3.046875" style="font-size: 4.06px; font-family: 'DejaVu Sans'; fill: #55565b">−</tspan>
+        <tspan x="10.831823" y="-3.046875" style="font-size: 4.06px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m814745655d" x="245.376" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: #55565b" transform="translate(240.272 316.58)">
+       <text>
+        <tspan x="0" y="-0.596787" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="3.688156" y="-0.596787" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="7.43182" y="-2.992187" style="font-size: 4.06px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m814745655d" x="273.024" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: #55565b" transform="translate(267.92 316.522)">
+       <text>
+        <tspan x="0" y="-0.651475" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="3.688156" y="-0.651475" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="7.43182" y="-3.046875" style="font-size: 4.06px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m814745655d" x="300.672" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: #55565b" transform="translate(295.568 316.58)">
+       <text>
+        <tspan x="0" y="-0.596787" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="3.688156" y="-0.596787" style="font-size: 5.8px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="7.43182" y="-2.992187" style="font-size: 4.06px; font-family: 'DejaVu Sans'; fill: #55565b">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_33">
+      <defs>
+       <path id="m281c2d9d3a" d="M 0 0 
+L 0 2 
+" style="stroke: #55565b; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="226.050877" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="230.919448" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="234.373755" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="237.053123" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="239.242326" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="241.093271" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="242.696632" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="244.110897" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="253.698877" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="258.567448" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="262.021755" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="264.701123" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="266.890326" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="268.741271" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="270.344632" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="271.758897" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="281.346877" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="286.215448" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="289.669755" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="292.349123" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="294.538326" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="296.389271" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="297.992632" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_36">
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#m281c2d9d3a" x="299.406897" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_19">
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="41.472" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_58">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="74.304" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="107.136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_60">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="139.968" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_61">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="172.8" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_62">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="205.632" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_63">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="238.464" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_64">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="271.296" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_65">
+      <g>
+       <use xlink:href="#m204cf146be" x="217.728" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_66">
+    <path d="M 281.346877 41.472 
+L 281.346877 179.053714 
+L 237.053123 179.712 
+L 237.053123 221.842286 
+L 281.346877 222.500571 
+L 281.346877 304.128 
+L 281.346877 304.128 
+" clip-path="url(#p5ddde73605)" style="fill: none; stroke: #1f2023; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_67">
+    <path d="M 253.698877 41.472 
+L 253.698877 106.642286 
+L 277.892571 107.300571 
+L 277.892571 238.299429 
+L 253.698877 238.957714 
+L 253.698877 304.128 
+L 253.698877 304.128 
+" clip-path="url(#p5ddde73605)" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #a65a2e; stroke-width: 0.9"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 217.728 304.128 
+L 217.728 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 217.728 304.128 
+L 300.672 304.128 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e4d52" x="259.2" y="35.472" transform="rotate(-0 259.2 35.472)">Rt, Rxo (Ω m)</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_12">
+    <path d="M 311.04 304.128 
+L 393.984 304.128 
+L 393.984 41.472 
+L 311.04 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_37">
+     <g id="line2d_68">
+      <g>
+       <use xlink:href="#m814745655d" x="311.04" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="311.04" y="315.534641" transform="rotate(-0 311.04 315.534641)">2000</text>
+     </g>
+    </g>
+    <g id="xtick_38">
+     <g id="line2d_69">
+      <g>
+       <use xlink:href="#m814745655d" x="334.738286" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="334.738286" y="315.534641" transform="rotate(-0 334.738286 315.534641)">2200</text>
+     </g>
+    </g>
+    <g id="xtick_39">
+     <g id="line2d_70">
+      <g>
+       <use xlink:href="#m814745655d" x="358.436571" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="358.436571" y="315.534641" transform="rotate(-0 358.436571 315.534641)">2400</text>
+     </g>
+    </g>
+    <g id="xtick_40">
+     <g id="line2d_71">
+      <g>
+       <use xlink:href="#m814745655d" x="382.134857" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="382.134857" y="315.534641" transform="rotate(-0 382.134857 315.534641)">2600</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_28">
+     <g id="line2d_72">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="41.472" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_73">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="74.304" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_74">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="107.136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_75">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="139.968" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_76">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="172.8" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_77">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="205.632" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_34">
+     <g id="line2d_78">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="238.464" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_35">
+     <g id="line2d_79">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="271.296" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_36">
+     <g id="line2d_80">
+      <g>
+       <use xlink:href="#m204cf146be" x="311.04" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_81">
+    <path d="M 361.231138 41.472 
+L 360.735913 42.130286 
+L 361.755884 42.788571 
+L 363.068208 44.105143 
+L 362.095308 44.763429 
+L 361.467443 45.421714 
+L 361.247396 46.08 
+L 362.701074 46.738286 
+L 363.540977 47.396571 
+L 360.822203 48.713143 
+L 361.082945 49.371429 
+L 363.508023 50.029714 
+L 362.183633 50.688 
+L 360.349369 51.346286 
+L 361.911976 52.004571 
+L 360.888656 52.662857 
+L 361.394792 53.321143 
+L 361.528718 53.979429 
+L 361.315142 54.637714 
+L 362.515879 55.296 
+L 361.432574 56.612571 
+L 362.379623 57.270857 
+L 362.77796 57.929143 
+L 360.433841 58.587429 
+L 361.747952 59.245714 
+L 361.061633 59.904 
+L 361.827175 60.562286 
+L 360.769034 61.220571 
+L 362.010927 61.878857 
+L 361.955401 62.537143 
+L 361.702823 63.195429 
+L 360.997952 63.853714 
+L 361.615753 64.512 
+L 360.956809 65.170286 
+L 360.706669 65.828571 
+L 362.204396 66.486857 
+L 360.939727 67.145143 
+L 363.100675 67.803429 
+L 362.67059 68.461714 
+L 360.097521 69.12 
+L 362.249274 69.778286 
+L 360.946962 70.436571 
+L 362.02265 71.094857 
+L 362.032674 71.753143 
+L 360.106419 72.411429 
+L 361.770046 73.069714 
+L 361.748843 73.728 
+L 362.903225 74.386286 
+L 360.871384 75.044571 
+L 362.690927 75.702857 
+L 360.949563 76.361143 
+L 361.677273 77.019429 
+L 361.194603 77.677714 
+L 363.364612 78.336 
+L 362.529941 78.994286 
+L 364.29643 79.652571 
+L 362.599807 80.310857 
+L 362.792309 80.969143 
+L 362.788224 81.627429 
+L 361.416288 82.285714 
+L 361.924932 82.944 
+L 363.27139 83.602286 
+L 361.615411 84.260571 
+L 362.170283 84.918857 
+L 361.971196 85.577143 
+L 362.56881 86.235429 
+L 361.645406 86.893714 
+L 361.846886 87.552 
+L 362.221075 88.210286 
+L 362.088973 88.868571 
+L 361.171379 89.526857 
+L 362.840455 90.185143 
+L 360.760443 90.843429 
+L 360.852739 91.501714 
+L 360.7756 92.16 
+L 362.907938 92.818286 
+L 361.649482 93.476571 
+L 361.070838 94.134857 
+L 360.914444 94.793143 
+L 362.390518 95.451429 
+L 360.991398 96.109714 
+L 360.785471 96.768 
+L 362.573338 97.426286 
+L 360.856917 98.084571 
+L 361.685665 98.742857 
+L 361.984905 99.401143 
+L 361.569167 100.059429 
+L 361.940037 100.717714 
+L 363.26038 101.376 
+L 361.501334 102.034286 
+L 360.250205 103.350857 
+L 361.79721 104.009143 
+L 361.657399 104.667429 
+L 362.242602 105.325714 
+L 361.551242 105.984 
+L 361.537598 106.642286 
+L 344.363282 107.300571 
+L 344.554343 107.958857 
+L 345.198924 108.617143 
+L 344.686492 109.275429 
+L 345.142252 109.933714 
+L 346.849235 110.592 
+L 345.501211 111.250286 
+L 343.553015 111.908571 
+L 346.690307 112.566857 
+L 344.154645 113.883429 
+L 345.90686 114.541714 
+L 345.063776 115.2 
+L 344.463855 115.858286 
+L 344.446517 116.516571 
+L 344.105335 117.174857 
+L 346.060205 118.491429 
+L 344.738913 119.149714 
+L 345.445952 119.808 
+L 346.825024 120.466286 
+L 343.895691 121.124571 
+L 345.291154 121.782857 
+L 344.756559 122.441143 
+L 344.042938 123.099429 
+L 344.074607 123.757714 
+L 345.032551 124.416 
+L 345.458313 125.074286 
+L 344.543129 125.732571 
+L 345.731644 127.049143 
+L 345.32816 127.707429 
+L 345.87048 128.365714 
+L 345.484411 129.024 
+L 345.509636 129.682286 
+L 346.778564 130.340571 
+L 345.637764 130.998857 
+L 345.16977 131.657143 
+L 345.720018 132.315429 
+L 344.175774 132.973714 
+L 344.726919 133.632 
+L 345.798959 134.290286 
+L 345.644983 134.948571 
+L 346.514781 135.606857 
+L 343.660854 136.923429 
+L 346.892897 137.581714 
+L 346.083027 138.24 
+L 344.04343 138.898286 
+L 346.351226 139.556571 
+L 345.077756 140.214857 
+L 343.32756 140.873143 
+L 344.648573 141.531429 
+L 344.564634 142.189714 
+L 346.555055 142.848 
+L 344.296213 143.506286 
+L 344.806628 144.164571 
+L 344.6878 145.481143 
+L 344.18056 146.139429 
+L 345.254719 146.797714 
+L 346.067777 147.456 
+L 345.638528 148.114286 
+L 344.167834 148.772571 
+L 343.957094 149.430857 
+L 345.159819 150.089143 
+L 344.37725 150.747429 
+L 344.449686 151.405714 
+L 343.454805 152.064 
+L 346.895972 152.722286 
+L 345.915932 153.380571 
+L 344.123843 154.038857 
+L 345.907961 154.697143 
+L 346.319626 155.355429 
+L 342.781907 156.013714 
+L 344.526678 156.672 
+L 344.679268 157.330286 
+L 345.661541 157.988571 
+L 344.931899 158.646857 
+L 344.828607 159.305143 
+L 344.991708 159.963429 
+L 346.803866 160.621714 
+L 347.094553 161.28 
+L 344.549541 161.938286 
+L 344.169024 162.596571 
+L 347.599396 163.254857 
+L 344.118309 163.913143 
+L 344.503494 164.571429 
+L 345.081717 165.229714 
+L 346.022495 166.546286 
+L 345.41766 167.204571 
+L 344.220081 167.862857 
+L 345.527056 168.521143 
+L 345.283945 169.179429 
+L 346.826231 169.837714 
+L 345.032821 170.496 
+L 343.779681 171.154286 
+L 344.056433 171.812571 
+L 346.421686 172.470857 
+L 344.535033 173.129143 
+L 343.052151 173.787429 
+L 344.496576 174.445714 
+L 345.047054 175.104 
+L 346.17397 175.762286 
+L 344.085394 176.420571 
+L 345.67901 177.078857 
+L 345.800929 177.737143 
+L 344.384068 178.395429 
+L 344.869218 179.053714 
+L 346.724357 179.712 
+L 346.677942 180.370286 
+L 345.858016 181.028571 
+L 345.361702 181.686857 
+L 346.126079 182.345143 
+L 344.913688 183.003429 
+L 344.956898 183.661714 
+L 344.231478 184.32 
+L 345.052314 184.978286 
+L 344.969294 185.636571 
+L 347.676253 186.294857 
+L 344.864238 186.953143 
+L 346.251688 187.611429 
+L 346.298781 188.269714 
+L 344.870271 188.928 
+L 346.155548 189.586286 
+L 342.98357 190.244571 
+L 345.137024 190.902857 
+L 345.859665 191.561143 
+L 342.774028 192.219429 
+L 343.948225 192.877714 
+L 346.048125 193.536 
+L 344.803411 194.194286 
+L 344.006023 194.852571 
+L 344.692897 195.510857 
+L 344.532703 196.169143 
+L 345.733766 196.827429 
+L 345.477293 197.485714 
+L 344.781403 198.144 
+L 344.416341 198.802286 
+L 344.99597 199.460571 
+L 346.303197 200.118857 
+L 345.377893 200.777143 
+L 345.652717 201.435429 
+L 344.904204 202.093714 
+L 343.822487 202.752 
+L 344.373209 203.410286 
+L 345.664368 204.068571 
+L 345.144882 204.726857 
+L 344.190262 205.385143 
+L 343.51341 206.043429 
+L 345.151959 206.701714 
+L 344.725188 207.36 
+L 344.734744 208.676571 
+L 345.316163 209.334857 
+L 345.326156 209.993143 
+L 345.959072 210.651429 
+L 345.92712 211.309714 
+L 346.309773 211.968 
+L 345.811417 212.626286 
+L 344.728907 213.284571 
+L 344.995597 213.942857 
+L 345.515522 214.601143 
+L 344.752904 215.259429 
+L 345.56787 215.917714 
+L 346.140583 216.576 
+L 344.287514 217.234286 
+L 343.368837 217.892571 
+L 346.178543 218.550857 
+L 345.063875 219.209143 
+L 345.71881 219.867429 
+L 343.784106 220.525714 
+L 346.689798 221.184 
+L 344.92753 222.500571 
+L 344.713379 223.158857 
+L 345.155005 223.817143 
+L 344.88899 224.475429 
+L 344.782861 225.133714 
+L 343.985736 225.792 
+L 346.244097 226.450286 
+L 345.009523 227.108571 
+L 345.135118 228.425143 
+L 342.811612 229.083429 
+L 345.546734 229.741714 
+L 344.735024 230.4 
+L 344.772871 231.058286 
+L 345.113194 231.716571 
+L 344.1252 232.374857 
+L 345.846507 233.033143 
+L 344.387408 233.691429 
+L 344.190434 234.349714 
+L 344.229743 235.008 
+L 345.197527 235.666286 
+L 345.753988 236.324571 
+L 344.48297 236.982857 
+L 343.615487 237.641143 
+L 346.054208 238.299429 
+L 360.981688 238.957714 
+L 363.123932 239.616 
+L 361.939846 240.274286 
+L 361.329326 240.932571 
+L 361.3846 241.590857 
+L 362.429132 242.249143 
+L 362.834378 242.907429 
+L 361.803462 243.565714 
+L 363.969627 244.882286 
+L 361.793852 245.540571 
+L 360.901718 246.198857 
+L 360.991815 246.857143 
+L 360.673372 247.515429 
+L 361.384955 248.173714 
+L 361.305221 248.832 
+L 360.735207 249.490286 
+L 362.493893 250.148571 
+L 359.515944 250.806857 
+L 360.739287 251.465143 
+L 363.901635 252.123429 
+L 362.97508 252.781714 
+L 362.486885 253.44 
+L 362.424765 254.098286 
+L 363.670041 254.756571 
+L 362.499054 255.414857 
+L 362.064852 256.073143 
+L 360.825207 256.731429 
+L 361.921483 257.389714 
+L 361.295643 258.048 
+L 361.314265 259.364571 
+L 361.948992 260.022857 
+L 361.678771 260.681143 
+L 362.817067 261.339429 
+L 360.734185 261.997714 
+L 361.830668 262.656 
+L 363.75399 263.314286 
+L 362.028186 263.972571 
+L 363.127519 264.630857 
+L 363.068983 265.289143 
+L 363.239406 265.947429 
+L 362.691001 266.605714 
+L 360.682746 267.264 
+L 361.737849 267.922286 
+L 361.630782 268.580571 
+L 360.523106 269.238857 
+L 361.551586 269.897143 
+L 360.806324 270.555429 
+L 360.412486 271.213714 
+L 362.191229 271.872 
+L 361.949993 272.530286 
+L 361.339313 273.188571 
+L 361.090224 273.846857 
+L 361.478224 274.505143 
+L 361.617744 275.163429 
+L 361.604454 275.821714 
+L 361.941351 276.48 
+L 361.578452 277.138286 
+L 362.358137 277.796571 
+L 362.48696 278.454857 
+L 362.33055 279.113143 
+L 361.362738 279.771429 
+L 361.406909 280.429714 
+L 362.403536 281.088 
+L 361.804531 281.746286 
+L 361.950409 282.404571 
+L 359.629074 283.062857 
+L 359.431801 283.721143 
+L 362.310908 284.379429 
+L 362.303713 285.037714 
+L 363.312192 285.696 
+L 362.674927 286.354286 
+L 362.201507 287.012571 
+L 362.006825 287.670857 
+L 360.638862 288.329143 
+L 362.828504 288.987429 
+L 361.419156 289.645714 
+L 362.467635 290.304 
+L 362.18094 290.962286 
+L 362.249244 291.620571 
+L 362.837509 292.278857 
+L 361.526955 292.937143 
+L 361.624242 293.595429 
+L 361.180016 294.253714 
+L 361.6338 294.912 
+L 363.570512 295.570286 
+L 361.646913 296.228571 
+L 363.115197 296.886857 
+L 362.774316 297.545143 
+L 362.682623 298.203429 
+L 362.752518 298.861714 
+L 361.02985 299.52 
+L 363.49702 300.836571 
+L 361.331747 301.494857 
+L 361.94666 302.153143 
+L 361.338039 302.811429 
+L 362.291819 303.469714 
+L 360.968942 304.128 
+L 360.968942 304.128 
+" clip-path="url(#p737987d592)" style="fill: none; stroke: #1e4d52; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 311.04 304.128 
+L 311.04 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 311.04 304.128 
+L 393.984 304.128 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e4d52" x="352.512" y="35.472" transform="rotate(-0 352.512 35.472)">ρb (kg m⁻³)</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_15">
+    <path d="M 404.352 304.128 
+L 487.296 304.128 
+L 487.296 41.472 
+L 404.352 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_9">
+    <g id="xtick_41">
+     <g id="line2d_82">
+      <g>
+       <use xlink:href="#m814745655d" x="479.0016" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="479.0016" y="315.534641" transform="rotate(-0 479.0016 315.534641)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_42">
+     <g id="line2d_83">
+      <g>
+       <use xlink:href="#m814745655d" x="445.824" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="445.824" y="315.534641" transform="rotate(-0 445.824 315.534641)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_43">
+     <g id="line2d_84">
+      <g>
+       <use xlink:href="#m814745655d" x="412.6464" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 5.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="412.6464" y="315.534641" transform="rotate(-0 412.6464 315.534641)">0.4</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_10">
+    <g id="ytick_37">
+     <g id="line2d_85">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="41.472" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_38">
+     <g id="line2d_86">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="74.304" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_39">
+     <g id="line2d_87">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="107.136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_40">
+     <g id="line2d_88">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="139.968" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_41">
+     <g id="line2d_89">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="172.8" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_42">
+     <g id="line2d_90">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="205.632" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_43">
+     <g id="line2d_91">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="238.464" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_44">
+     <g id="line2d_92">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="271.296" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_45">
+     <g id="line2d_93">
+      <g>
+       <use xlink:href="#m204cf146be" x="404.352" y="304.128" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_94">
+    <path d="M 427.488207 41.472 
+L 426.288214 42.130286 
+L 433.470805 42.788571 
+L 429.464067 43.446857 
+L 427.553561 44.105143 
+L 426.992159 44.763429 
+L 428.150644 45.421714 
+L 426.751661 46.08 
+L 428.754195 46.738286 
+L 428.320714 47.396571 
+L 428.938696 48.054857 
+L 431.016603 48.713143 
+L 430.639656 49.371429 
+L 428.605515 50.029714 
+L 430.197674 50.688 
+L 427.125849 51.346286 
+L 427.091286 52.004571 
+L 426.251229 52.662857 
+L 429.278453 53.321143 
+L 426.939792 53.979429 
+L 430.737885 54.637714 
+L 430.589368 55.296 
+L 429.100328 55.954286 
+L 428.76834 56.612571 
+L 431.88773 57.270857 
+L 432.106264 57.929143 
+L 428.646168 58.587429 
+L 430.665467 59.245714 
+L 427.230681 59.904 
+L 428.580695 60.562286 
+L 428.889419 61.878857 
+L 427.749714 62.537143 
+L 429.489085 63.195429 
+L 427.434268 63.853714 
+L 430.107629 64.512 
+L 429.608444 65.170286 
+L 430.364076 65.828571 
+L 428.243751 66.486857 
+L 429.175672 67.145143 
+L 430.665598 67.803429 
+L 425.914321 68.461714 
+L 429.838558 69.12 
+L 429.428127 69.778286 
+L 428.581328 70.436571 
+L 426.336057 71.094857 
+L 429.481351 71.753143 
+L 428.068703 72.411429 
+L 429.07131 73.069714 
+L 431.663458 73.728 
+L 427.921405 74.386286 
+L 427.542082 75.044571 
+L 429.633308 75.702857 
+L 429.260807 76.361143 
+L 431.725703 77.019429 
+L 431.761595 77.677714 
+L 428.196852 78.994286 
+L 430.014168 79.652571 
+L 427.62979 80.969143 
+L 429.076342 81.627429 
+L 428.282226 82.285714 
+L 426.833352 82.944 
+L 431.302211 83.602286 
+L 428.000869 84.260571 
+L 432.361666 84.918857 
+L 428.519157 85.577143 
+L 428.898456 86.235429 
+L 430.136527 86.893714 
+L 431.022333 87.552 
+L 429.33777 88.210286 
+L 429.915737 88.868571 
+L 429.073257 89.526857 
+L 430.741134 90.185143 
+L 428.330236 90.843429 
+L 430.953551 91.501714 
+L 429.73989 92.16 
+L 429.885461 92.818286 
+L 427.131927 93.476571 
+L 431.716377 94.134857 
+L 429.922016 94.793143 
+L 427.27364 95.451429 
+L 430.327309 96.109714 
+L 431.291334 96.768 
+L 428.766 97.426286 
+L 429.716326 98.084571 
+L 427.850442 98.742857 
+L 430.762017 99.401143 
+L 428.918488 100.059429 
+L 428.130175 100.717714 
+L 427.517062 101.376 
+L 431.070162 102.034286 
+L 426.873305 102.692571 
+L 430.729348 103.350857 
+L 431.74434 104.009143 
+L 430.818716 104.667429 
+L 428.978324 105.325714 
+L 429.769001 105.984 
+L 428.504537 106.642286 
+L 435.048574 107.300571 
+L 435.342956 107.958857 
+L 436.292951 108.617143 
+L 432.861382 109.275429 
+L 439.546854 109.933714 
+L 438.747797 110.592 
+L 436.711583 111.250286 
+L 437.952975 111.908571 
+L 440.110693 112.566857 
+L 437.189643 113.225143 
+L 437.113654 113.883429 
+L 439.93257 114.541714 
+L 434.446251 115.2 
+L 433.715649 115.858286 
+L 433.823163 116.516571 
+L 436.713996 117.174857 
+L 435.625849 117.833143 
+L 437.73001 118.491429 
+L 435.528265 119.149714 
+L 436.989096 119.808 
+L 435.190773 120.466286 
+L 436.43967 121.124571 
+L 434.15584 121.782857 
+L 434.499477 122.441143 
+L 433.815459 123.099429 
+L 438.533713 123.757714 
+L 438.88923 124.416 
+L 435.199301 125.074286 
+L 436.828159 125.732571 
+L 435.21077 126.390857 
+L 435.571765 127.707429 
+L 434.345789 128.365714 
+L 434.94736 129.024 
+L 435.086989 129.682286 
+L 437.35346 130.340571 
+L 433.009707 130.998857 
+L 435.660683 131.657143 
+L 434.034258 132.315429 
+L 435.328155 132.973714 
+L 433.764995 133.632 
+L 435.616023 134.290286 
+L 435.50973 134.948571 
+L 435.642104 135.606857 
+L 437.046334 136.265143 
+L 436.819627 136.923429 
+L 436.11449 137.581714 
+L 436.064778 138.24 
+L 437.500892 138.898286 
+L 431.961458 139.556571 
+L 437.498696 140.214857 
+L 436.378335 140.873143 
+L 431.814282 141.531429 
+L 436.965063 142.189714 
+L 434.60012 142.848 
+L 434.774393 143.506286 
+L 436.215801 144.164571 
+L 438.241142 144.822857 
+L 438.447001 145.481143 
+L 435.883854 146.139429 
+L 435.172637 146.797714 
+L 439.447463 147.456 
+L 435.617163 148.114286 
+L 436.955832 148.772571 
+L 434.385684 149.430857 
+L 435.578157 150.089143 
+L 437.200198 150.747429 
+L 436.573314 151.405714 
+L 435.790289 152.064 
+L 433.631537 152.722286 
+L 430.809511 153.380571 
+L 435.262881 154.038857 
+L 435.655017 154.697143 
+L 434.688414 155.355429 
+L 435.794538 156.013714 
+L 434.692205 156.672 
+L 435.092624 157.330286 
+L 435.725641 157.988571 
+L 437.042668 158.646857 
+L 435.456474 159.305143 
+L 434.221219 159.963429 
+L 435.592183 160.621714 
+L 433.203119 161.28 
+L 434.149873 161.938286 
+L 435.928354 162.596571 
+L 432.825351 163.254857 
+L 437.573049 163.913143 
+L 433.762449 164.571429 
+L 432.623572 165.229714 
+L 436.121068 165.888 
+L 435.867726 166.546286 
+L 434.138879 167.204571 
+L 433.31729 167.862857 
+L 434.953632 168.521143 
+L 435.281704 169.179429 
+L 434.155779 169.837714 
+L 435.243338 170.496 
+L 437.678164 171.154286 
+L 435.985196 171.812571 
+L 435.697846 172.470857 
+L 438.161088 173.129143 
+L 435.010394 173.787429 
+L 436.904541 174.445714 
+L 434.441789 175.104 
+L 438.145048 175.762286 
+L 437.187474 176.420571 
+L 438.093102 177.078857 
+L 433.544594 177.737143 
+L 433.561932 178.395429 
+L 433.239379 179.053714 
+L 433.227736 179.712 
+L 434.175406 180.370286 
+L 434.191939 181.028571 
+L 438.493377 181.686857 
+L 435.129823 182.345143 
+L 436.50469 183.003429 
+L 436.207933 183.661714 
+L 437.712776 184.32 
+L 433.495683 184.978286 
+L 435.410966 185.636571 
+L 438.139789 186.294857 
+L 434.83239 186.953143 
+L 435.819312 187.611429 
+L 437.439151 188.269714 
+L 436.226775 188.928 
+L 437.032889 189.586286 
+L 439.574256 190.244571 
+L 438.315216 190.902857 
+L 434.964721 191.561143 
+L 435.252023 192.219429 
+L 435.390343 192.877714 
+L 437.806235 193.536 
+L 435.761751 194.852571 
+L 434.725077 195.510857 
+L 437.269176 196.169143 
+L 437.629051 196.827429 
+L 433.979922 197.485714 
+L 435.760311 198.144 
+L 437.098578 199.460571 
+L 436.961642 200.118857 
+L 433.24205 200.777143 
+L 434.262637 201.435429 
+L 436.563751 202.093714 
+L 437.95075 202.752 
+L 433.094605 203.410286 
+L 433.265867 204.068571 
+L 434.474696 205.385143 
+L 439.001179 206.043429 
+L 438.012532 206.701714 
+L 434.933554 207.36 
+L 436.34336 208.018286 
+L 435.446934 208.676571 
+L 436.742374 209.334857 
+L 436.960621 209.993143 
+L 434.952794 210.651429 
+L 436.535411 211.309714 
+L 435.875282 211.968 
+L 435.447085 212.626286 
+L 435.486443 213.284571 
+L 433.948689 213.942857 
+L 433.600915 214.601143 
+L 438.140803 215.259429 
+L 436.317752 215.917714 
+L 436.947052 216.576 
+L 434.621107 217.234286 
+L 437.646177 217.892571 
+L 434.588037 218.550857 
+L 434.915761 219.867429 
+L 437.489877 220.525714 
+L 436.231836 221.184 
+L 437.667856 221.842286 
+L 435.217276 222.500571 
+L 434.291341 223.158857 
+L 438.398749 223.817143 
+L 436.146932 225.133714 
+L 436.756964 225.792 
+L 433.398931 226.450286 
+L 436.116844 227.108571 
+L 435.456638 227.766857 
+L 437.719846 228.425143 
+L 433.315744 229.083429 
+L 435.60057 229.741714 
+L 434.591541 230.4 
+L 435.731165 231.058286 
+L 439.393345 231.716571 
+L 438.525988 232.374857 
+L 438.011785 233.033143 
+L 435.093137 233.691429 
+L 436.720361 234.349714 
+L 435.163477 235.008 
+L 435.398309 235.666286 
+L 435.460209 236.324571 
+L 434.349282 236.982857 
+L 435.571229 237.641143 
+L 438.597352 238.299429 
+L 430.364681 238.957714 
+L 426.482675 239.616 
+L 431.016281 240.274286 
+L 426.975809 240.932571 
+L 426.494035 241.590857 
+L 430.222409 242.249143 
+L 428.664132 242.907429 
+L 431.561591 243.565714 
+L 427.95408 244.224 
+L 430.525522 244.882286 
+L 431.409078 245.540571 
+L 429.887204 246.198857 
+L 430.20618 247.515429 
+L 428.909623 248.173714 
+L 429.51553 248.832 
+L 430.335834 249.490286 
+L 425.218199 250.806857 
+L 429.127301 251.465143 
+L 430.40372 252.123429 
+L 430.882095 252.781714 
+L 428.25653 253.44 
+L 429.660793 254.098286 
+L 429.210222 254.756571 
+L 432.544181 255.414857 
+L 431.113159 256.073143 
+L 431.16323 256.731429 
+L 427.669768 257.389714 
+L 429.68367 258.048 
+L 433.358398 258.706286 
+L 428.435791 259.364571 
+L 427.356521 260.022857 
+L 427.071738 260.681143 
+L 433.883103 261.339429 
+L 428.981823 261.997714 
+L 427.889524 262.656 
+L 428.230513 263.314286 
+L 429.626703 263.972571 
+L 432.223405 264.630857 
+L 429.954505 265.289143 
+L 429.771788 265.947429 
+L 428.283216 266.605714 
+L 428.173973 267.264 
+L 429.637737 267.922286 
+L 427.829962 268.580571 
+L 430.988005 269.238857 
+L 430.367614 269.897143 
+L 428.283681 271.213714 
+L 429.769612 271.872 
+L 427.193705 272.530286 
+L 428.553555 273.188571 
+L 430.809719 273.846857 
+L 429.09322 274.505143 
+L 430.707462 275.163429 
+L 430.831978 275.821714 
+L 431.603081 276.48 
+L 426.916797 277.138286 
+L 427.726591 277.796571 
+L 431.890366 278.454857 
+L 427.389007 279.113143 
+L 427.641088 279.771429 
+L 429.83796 280.429714 
+L 428.393834 281.088 
+L 425.511074 281.746286 
+L 428.760377 282.404571 
+L 428.535322 283.062857 
+L 427.37335 283.721143 
+L 430.951578 284.379429 
+L 431.335214 285.037714 
+L 431.573242 285.696 
+L 429.363218 286.354286 
+L 427.78739 287.012571 
+L 430.659768 287.670857 
+L 431.506517 288.329143 
+L 428.874819 288.987429 
+L 429.814837 289.645714 
+L 428.190584 290.304 
+L 429.398041 290.962286 
+L 429.482209 291.620571 
+L 429.109949 292.937143 
+L 430.765122 293.595429 
+L 431.029605 294.253714 
+L 426.528141 294.912 
+L 424.036341 295.570286 
+L 427.301826 296.228571 
+L 431.861816 296.886857 
+L 429.105927 297.545143 
+L 427.180289 298.203429 
+L 431.840518 298.861714 
+L 429.958621 299.52 
+L 429.827458 300.178286 
+L 430.667736 300.836571 
+L 430.536436 301.494857 
+L 427.463461 302.153143 
+L 429.89443 302.811429 
+L 429.521462 303.469714 
+L 426.292932 304.128 
+L 426.292932 304.128 
+" clip-path="url(#p123da26c72)" style="fill: none; stroke: #1e4d52; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 404.352 304.128 
+L 404.352 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 404.352 304.128 
+L 487.296 304.128 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e4d52" x="445.824" y="35.472" transform="rotate(-0 445.824 35.472)">φN</text>
+   </g>
+  </g>
+  <g id="text_35">
+   <text style="font-weight: 600; font-size: 9px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="20.736" transform="rotate(-0 10.368 20.736)">Triple-combo log display with interpretation, hypothetical</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 6.2px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">HYPOTHETICAL·EDUCATIONAL · curves generated from Worked Example 18.1 values; φ 0.22, Sw 0.158 in the hydrocarbon zone</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe140191edf">
+   <rect x="31.104" y="41.472" width="82.944" height="262.656"/>
+  </clipPath>
+  <clipPath id="p9d45c0af10">
+   <rect x="124.416" y="41.472" width="82.944" height="262.656"/>
+  </clipPath>
+  <clipPath id="p5ddde73605">
+   <rect x="217.728" y="41.472" width="82.944" height="262.656"/>
+  </clipPath>
+  <clipPath id="p737987d592">
+   <rect x="311.04" y="41.472" width="82.944" height="262.656"/>
+  </clipPath>
+  <clipPath id="p123da26c72">
+   <rect x="404.352" y="41.472" width="82.944" height="262.656"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 18.1</span><span class="lead">Triple-combo log display with interpretation, hypothetical.</span> Track 1 gamma ray and spontaneous potential; track 2 deep and shallow resistivity; track 3 density and neutron porosity. The interpreted shale, water leg and hydrocarbon leg are marked, and net-pay flags are shown at the right. All curves are invented.<span class="src">Original, invented curves generated from the values of Worked Examples 18.1 and 18.3. No field log reproduced. <span class="tag t-hyp">Hypothetical · Educational</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> Reading a shallow curve as the virgin formation. Assuming a log measures a reservoir property directly. Trusting a log across a washed-out hole. Mixing wireline and LWD curves without noting the time since invasion.</p>
+<h2 class="sec" id="s18.2"><span class="n">18.2</span>Lithology and shale volume</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>gamma-ray index</dt><dd><span class="fr">fr. indice gamma</span></dd><dt>shale volume (Vsh)</dt><dd><span class="fr">fr. volume d’argile (Vsh)</span></dd><dt>clean line / shale line</dt><dd><span class="fr">fr. ligne propre / ligne argileuse</span></dd><dt>radioactive minerals</dt><dd><span class="fr">fr. minéraux radioactifs</span></dd></dl></aside>
+<p>The gamma ray is the usual tool for shale. The gamma-ray index interpolates between a clean line and a shale line chosen from the section:</p>
+<div class="eq wide"><div class="m">$$I_{GR} = \frac{\mathrm{GR} - \mathrm{GR}_{\mathrm{clean}}}{\mathrm{GR}_{\mathrm{shale}} - \mathrm{GR}_{\mathrm{clean}}}\tag{18.1}$$</div></div>
+<p>[G; Doveton 1999]. The index is a linear estimate of the shale volume, and it is an upper estimate in most cases. The assumption behind it is that the radioactive minerals in the zone resemble those of the bounding shale. Feldspar, mica and uranium break the assumption, and a computed gamma ray must be used where uranium matters [G; Doveton 1999]. An SP-based shale index overestimates the shale [G; Doveton 1999, citing Griffiths 1952]. A neutron–density separation can also give the shale volume, calibrated to the clean lithology, but the equation in the report read is garbled in the text extraction and must be rebuilt before it is printed.</p>
+<p>Where several indicators are available, the usual practice is to take the lowest, because extra components inflate the apparent shaliness. The clay content is often taken as about 0.6 times the shale volume, as a first approximation [G; Doveton 1999, citing Bhuyan and Passey 1994]. Shale and clay are not the same and the distinction matters for the shaly-sand models of Section 18.4.</p>
+<p>Non-linear transforms of the gamma ray (Larionov, Stieber and others) are used in practice, but no source was read for them, so they are not given here.</p>
+<p><strong>Failure modes to teach.</strong> Hot shales and micaceous sands read as shale. One fixed baseline across facies. Treating a linear index as the shale volume without calling it an upper estimate. Using total shale where the model needs clay.</p>
+<h2 class="sec" id="s18.3"><span class="n">18.3</span>Porosity logs</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>density porosity</dt><dd><span class="fr">fr. porosité densité</span></dd><dt>matrix density</dt><dd><span class="fr">fr. masse volumique de la matrice</span></dd><dt>gas effect</dt><dd><span class="fr">fr. effet du gaz</span></dd><dt>neutron porosity</dt><dd><span class="fr">fr. porosité neutron</span></dd></dl></aside>
+<p>The density porosity is found from the bulk density, the matrix density and the fluid density:</p>
+<div class="eq wide"><div class="m">$$\phi_D = \frac{\rho_{ma} - \rho_b}{\rho_{ma} - \rho_f}\tag{18.2}$$</div></div>
+<p>With a quartz matrix of 2,650 kg m⁻³ and a fresh water of 1,000 kg m⁻³, this is the standard form [C; Attid thesis, Colorado School of Mines]. A single matrix density is used for a mixed lithology only as a first estimate, because a carbonate or a feldspathic sand has a different matrix.</p>
+<p>Gas lowers both the density porosity and the neutron response, and the two curves separate in a distinctive way that is recognised as a gas indicator. This is the gas effect. The density curve reads low and the neutron reads high, so a gas sand read with one curve alone appears to have a lower porosity than it has [S; Andersen 2011; C; Attid]. A correction for shaly and clean sands has been proposed in one thesis; it is a method, not a standard [C; Attid].</p>
+<p>The average of the density and neutron porosities is sometimes a good porosity measure, although it is not a universal rule [S; Andersen 2011]. A cross-plot of the two curves gives a lithology-independent check, but the chart lines for sandstone, limestone and dolomite were not read here and must be taken from the published charts before they are used.</p>
+<p>The sonic porosity uses the time-average relation of Wyllie et al. (1956), which was read only as metadata [R; Wyllie et al. 1956].</p>
+<p><strong>Figure 18.2 — Neutron–density cross-plot, hypothetical points</strong>. The axes of a neutron–density cross-plot, with the quartz matrix point (2,650 kg m⁻³) and the fluid point, a shale point and a gas-effect arrow showing the shift of a gas sand. The lithology lines are not drawn, because the published chart was not read.</p>
+<figure class=""><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.325770</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 62.208 297.216 
+L 476.928 297.216 
+L 476.928 41.472 
+L 62.208 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 81.058909 297.216 
+L 81.058909 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m5739f55093" d="M 0 0 
+L 0 3.5 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5739f55093" x="81.058909" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="81.058909" y="310.674008" transform="rotate(-0 81.058909 310.674008)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 156.462545 297.216 
+L 156.462545 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m5739f55093" x="156.462545" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="156.462545" y="310.674008" transform="rotate(-0 156.462545 310.674008)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 231.866182 297.216 
+L 231.866182 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m5739f55093" x="231.866182" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="231.866182" y="310.674008" transform="rotate(-0 231.866182 310.674008)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 307.269818 297.216 
+L 307.269818 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m5739f55093" x="307.269818" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="307.269818" y="310.674008" transform="rotate(-0 307.269818 310.674008)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 382.673455 297.216 
+L 382.673455 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m5739f55093" x="382.673455" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="382.673455" y="310.674008" transform="rotate(-0 382.673455 310.674008)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 458.077091 297.216 
+L 458.077091 41.472 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m5739f55093" x="458.077091" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="458.077091" y="310.674008" transform="rotate(-0 458.077091 310.674008)">1.0</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="269.568" y="323.174672" transform="rotate(-0 269.568 323.174672)">neutron porosity φN (fraction, schematic)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 62.208 53.650286 
+L 476.928 53.650286 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <defs>
+       <path id="m9b8097d599" d="M 0 0 
+L -3.5 0 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="53.650286" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="56.87929" transform="rotate(-0 55.208 56.87929)">1000</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 62.208 84.096 
+L 476.928 84.096 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="84.096" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="87.325004" transform="rotate(-0 55.208 87.325004)">1250</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 62.208 114.541714 
+L 476.928 114.541714 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="114.541714" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="117.770718" transform="rotate(-0 55.208 117.770718)">1500</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 62.208 144.987429 
+L 476.928 144.987429 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="144.987429" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="148.216432" transform="rotate(-0 55.208 148.216432)">1750</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 62.208 175.433143 
+L 476.928 175.433143 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="175.433143" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="178.662147" transform="rotate(-0 55.208 178.662147)">2000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_23">
+      <path d="M 62.208 205.878857 
+L 476.928 205.878857 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="205.878857" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="209.107861" transform="rotate(-0 55.208 209.107861)">2250</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_25">
+      <path d="M 62.208 236.324571 
+L 476.928 236.324571 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="236.324571" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="239.553575" transform="rotate(-0 55.208 239.553575)">2500</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_27">
+      <path d="M 62.208 266.770286 
+L 476.928 266.770286 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="266.770286" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="269.99929" transform="rotate(-0 55.208 269.99929)">2750</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_29">
+      <path d="M 62.208 297.216 
+L 476.928 297.216 
+" clip-path="url(#p15e3b6f07f)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m9b8097d599" x="62.208" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="300.445004" transform="rotate(-0 55.208 300.445004)">3000</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="27.533508" y="169.344" transform="rotate(-90 27.533508 169.344)">bulk density (kg m⁻³)</text>
+    </g>
+   </g>
+   <g id="line2d_31">
+    <defs>
+     <path id="m0a57af31bd" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #1e4d52; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p15e3b6f07f)">
+     <use xlink:href="#m0a57af31bd" x="81.058909" y="254.592" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <defs>
+     <path id="m2c7753047b" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #55565b"/>
+    </defs>
+    <g clip-path="url(#p15e3b6f07f)">
+     <use xlink:href="#m2c7753047b" x="458.077091" y="53.650286" style="fill: #55565b; stroke: #55565b"/>
+    </g>
+   </g>
+   <g id="line2d_33">
+    <defs>
+     <path id="mb977312403" d="M 0 -3 
+L -3 3 
+L 3 3 
+z
+" style="stroke: #1f2023; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p15e3b6f07f)">
+     <use xlink:href="#mb977312403" x="194.164364" y="242.413714" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <defs>
+     <path id="mc1df2350f6" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #a65a2e"/>
+    </defs>
+    <g clip-path="url(#p15e3b6f07f)">
+     <use xlink:href="#mc1df2350f6" x="179.083636" y="210.384823" style="fill: #a65a2e; stroke: #a65a2e"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 62.208 297.216 
+L 62.208 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 62.208 297.216 
+L 476.928 297.216 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="88.599273" y="256.358672" transform="rotate(-0 88.599273 256.358672)">quartz matrix 2,650 kg m⁻³</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f2023" x="446.766545" y="55.416958" transform="rotate(-0 446.766545 55.416958)">fresh-water fluid 1,000 kg m⁻³</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="197.934545" y="244.180386" transform="rotate(-0 197.934545 244.180386)">shale (hypothetical)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="182.853818" y="212.151495" transform="rotate(-0 182.853818 212.151495)">sand, hydrocarbon zone (hypothetical)</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 177.141017 209.905236 
+Q 152.690749 203.869041 129.325926 198.100817 
+" style="fill: none; stroke: #a65a2e; stroke-linecap: round"/>
+    <path d="M 132.219365 200.566179 
+L 129.325926 198.100817 
+L 133.034279 197.265283 
+z
+" style="fill: #a65a2e; stroke: #a65a2e; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.3px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="126.301091" y="192.482743" transform="rotate(-0 126.301091 192.482743)">gas effect: lower density, lower neutron porosity</text>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 600; font-size: 9px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="20.736" transform="rotate(-0 10.368 20.736)">Neutron–density cross-plot, hypothetical points</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">HYPOTHETICAL·EDUCATIONAL · lithology lines not drawn; points invented</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p15e3b6f07f">
+   <rect x="62.208" y="41.472" width="414.72" height="255.744"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 18.2</span><span class="lead">Neutron–density cross-plot, hypothetical points.</span> Axes of a neutron–density cross-plot with the quartz matrix point (2,650 kg m⁻³) and the fluid point, a shale point and a gas-effect arrow showing the shift of a gas sand. The lithology lines are not drawn, because the published chart was not read.<span class="src">Original; matrix and fluid densities from the thesis of Attid (C18-19); other points invented. <span class="tag t-hyp">Hypothetical · Educational</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> Ignoring the gas effect and reading a gas sand as lower in porosity. Using one matrix density over a mixed lithology. Accepting a log porosity over a rugose interval. Treating a cross-plot porosity as lithology-free.</p>
+<h2 class="sec" id="s18.4"><span class="n">18.4</span>Resistivity and water saturation</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>Archie equation</dt><dd><span class="fr">fr. équation d’Archie</span></dd><dt>formation factor</dt><dd><span class="fr">fr. facteur de formation</span></dd><dt>water saturation (Sw)</dt><dd><span class="fr">fr. saturation en eau (Sw)</span></dd><dt>shaly sand</dt><dd><span class="fr">fr. grès argileux</span></dd><dt>Pickett plot</dt><dd><span class="fr">fr. diagramme de Pickett</span></dd></dl></aside>
+<h3 class="sub">Archie's equation</h3>
+<p>The resistivity of a water-bearing rock depends on the water resistivity and on the porosity, and Archie (1942) gave the relation of the formation factor F to the porosity, with a tortuosity factor a and a cementation exponent m:</p>
+<div class="eq wide"><div class="m">$$F = \frac{R_o}{R_w} = \frac{a}{\phi^{m}}\tag{18.3}$$</div></div>
+<p>The resistivity index I = R_t/R_o is related to the water saturation by the saturation exponent n. Combining the two gives the water saturation:</p>
+<div class="eq wide"><div class="m">$$S_w = \left(\frac{a\, R_w}{\phi^{m}\, R_t}\right)^{1/n}\tag{18.4}$$</div></div>
+<p>[G; Kansas Geological Survey PfEFFER concepts; Archie 1942]. The constants a, m and n are usually unknown and must be estimated from core or from the log itself. A Pickett plot of log R<sub>t</sub> against porosity gives the water-line parameters from water-bearing intervals, and the cut-offs plot as straight lines on it [G; KGS PfEFFER; Pickett 1966].</p>
+<p>Archie's relation was developed for the clean rocks it describes, and the sources read say that it works best in carbonates, coarse clastics and uniformly fractured media, where surface conduction in the grains is not important [G; Jorgensen 1989].</p>
+<p>The water resistivity R<sub>w</sub> is commonly taken from the spontaneous potential. The SP is related to the ratio of the mud-filtrate and water resistivities:</p>
+<div class="eq wide"><div class="m">$$\mathrm{SSP} = -K\,\log_{10}\!\left(\frac{R_{mf}}{R_w}\right),\qquad K \propto T\tag{18.5}$$</div></div>
+<p>where T is absolute temperature. The constant is 0.1984 T mV per decade of resistivity ratio, which is 2.303 RT/F [K; CALC]. The United States Geological Survey tested the SP and cross-plot methods of estimating R<sub>w</sub> and found neither to be an accurate estimator in its data [G; Jorgensen 1989]. The water resistivity is therefore a parameter to be checked, not assumed, and the water samples from the well are the best check.</p>
+<h3 class="sub">Shaly sands</h3>
+<p>In a shaly sand the clay adds conductivity to the water, and Archie's relation then overestimates the water saturation. The hydrocarbon is therefore understated, and the error is pessimistic for the hydrocarbon. Archie is optimistic, that is, it overstates the hydrocarbon, when m or n is set too low for the rock. This distinction matters, and the two errors must not be confused [G; Doveton 1999; Peeters and Holmes 2014].</p>
+<p>The shaly-sand models fall into two families. The shale-conductivity models, such as Simandoux, add the conductance of the shale to the sand. The cation-exchange models, such as Waxman and Smits (1968) and the dual-water model, describe the conductance of the exchange cations on the grains. All of them converge to Archie's relation when the shale volume is zero [G; Doveton 1999; P; Peeters and Holmes 2014].</p>
+<p>The modified Simandoux relation, in the form printed by Peeters and Holmes, with a = 1 and n = 2, is:</p>
+<div class="eq wide"><div class="m">$$\phi^{m}\, C_w\, S_w^{2} + V_{sh}\, C_{sh}\, S_w - C_t = 0\tag{18.6}$$</div></div>
+<p>where C is the conductivity, the subscripts w, sh and t refer to water, shale and total, and V<sub>sh</sub> is the shale volume [P; Peeters and Holmes 2014, eq. 25].</p>
+<p>The dual-water model gave a more optimistic answer than Simandoux in one case, and the choice of parameters (the shale resistivity, the shale density and the cation-exchange capacity) mattered more than the choice of method [P; Peeters and Holmes 2014]. The Indonesian equation is not a parallel-resistor model.</p>
+<p>Table 18.1 lists the failure modes of Archie's relation that the sources support in direction. The values of the parameters for each rock type are not sourced here.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 18.1</span><b>Causes of error in the Archie parameters.</b> Direction is shown for hydrocarbon saturation. Values are not given; the direction follows from the equations.</p><div class="tscroll"><table class="stack"><thead><tr><th>Cause</th><th>Direction of the error for the hydrocarbon</th></tr></thead><tbody><tr><td>Low-resistivity pay, pyrite, fresh formation water</td><td>Depends on the model; check with core and the shaly-sand model</td></tr><tr><td>m or n set too low for the rock</td><td>Optimistic (overstates hydrocarbon)</td></tr><tr><td>m or n set too high for the rock</td><td>Pessimistic (understates hydrocarbon)</td></tr><tr><td>Shale conductance not modelled</td><td>Pessimistic (overstates water)</td></tr><tr><td>Oil-wet rock with n well above 2</td><td>Optimistic for hydrocarbon</td></tr></tbody></table></div></div>
+<p>The directions in Table 18.1 follow from Equation (18.4) and the shale behaviour described above [K; CALC]. The values at which each cause becomes important are not sourced, and they must be taken from a laboratory or a review that has been read.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 18.1 · <span class="t">Water saturation and its sensitivity</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). All inputs are invented. The bulk density is 2,287 kg m⁻³, the matrix 2,650 kg m⁻³ and the fluid 1,000 kg m⁻³, giving a porosity of 0.2200 by Equation (18.2). The constants are a = 1, m = 2 and n = 2. The interval resistivity is 20.0 Ω m. The water resistivity from a Pickett wet line is 0.0242 Ω m, from a water-bearing sand of the same porosity with R<sub>t</sub> = 0.50 Ω m. A cross-check from the SP at 80 °C, with K = 70.06 mV per decade and R<sub>mf</sub> = 0.30 Ω m, gives R<sub>w</sub> = 0.0264 Ω m, 8.9 % above the Pickett value.</p><p>The base case is S<sub>w</sub> = 0.158, S<sub>h</sub> = 0.842 and BVW = 0.035. Table 18.2 shows the sensitivity of S<sub>w</sub> to each parameter in turn.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 18.2</span><b>Sensitivity of S<sub>w</sub> in Worked Example 18.1.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Parameter</th><th>Value</th><th>S<sub>w</sub></th><th>Change from base</th></tr></thead><tbody><tr><td>m</td><td>1.8 / 2.2 / 2.5</td><td>0.136 / 0.184 / 0.231</td><td>−0.022 / +0.026 / +0.073</td></tr><tr><td>n</td><td>1.8 / 2.2 / 2.5</td><td>0.129 / 0.187 / 0.229</td><td>−0.029 / +0.029 / +0.071</td></tr><tr><td>R<sub>w</sub></td><td>×0.8 / ×1.2</td><td>0.141 / 0.173</td><td>−0.017 / +0.015</td></tr><tr><td>φ</td><td>−0.02 / +0.02</td><td>0.174 / 0.145</td><td>+0.016 / −0.013</td></tr><tr><td>R<sub>t</sub></td><td>×0.8 / ×1.25</td><td>0.177 / 0.141</td><td>+0.019 / −0.017</td></tr></tbody></table></div></div>
+<p>Across the corners of m, n and R<sub>w</sub> (the eight combinations of m and n at 1.8 and 2.2, and R<sub>w</sub> at ×0.8 and ×1.2), S<sub>w</sub> ranges from 0.096 to 0.233. The exponents m and n move S<sub>w</sub> more than the other parameters over the plausible range. The point is not the number but the range that comes from the choice of exponents.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 18.2 · <span class="t">Archie against a modified Simandoux model</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). A shaly sand has a gamma-ray index of 0.39 on a clean line of 25 API and a shale line of 120 API, a shale resistivity of 3.0 Ω m, a porosity of 0.22, R<sub>w</sub> = 0.0242 Ω m, a total resistivity of 6.0 Ω m (lowered by clay conduction) and the exponents a = 1, m = 2 and n = 2. The linear shale volume is used, and the non-linear transforms of Section 18.2 are not used because they were not verified.</p><p>Archie gives S<sub>w</sub> = 0.289 and the modified Simandoux gives S<sub>w</sub> = 0.258. Archie exceeds Simandoux by 0.031, so in this sand Archie overstates the water saturation and understates the hydrocarbon. The gap grows with the shale volume: 0.008 at V<sub>sh</sub> = 0.1, 0.016 at 0.2, 0.024 at 0.3 and 0.039 at 0.5. It also grows as the water becomes fresher, because the clay conduction is then a larger part of the total: the gap is 0.031 at R<sub>w</sub> = 0.024 Ω m, 0.059 at 0.05, 0.105 at 0.10 and 0.163 at 0.20, with R<sub>t</sub> scaled so that Archie's S<sub>w</sub> stays the same. The shaly-sand correction therefore matters most in fresh water.</p></div>
+<p><strong>Failure modes to teach.</strong> One set of a, m and n for all rock types. R<sub>w</sub> taken from the SP without a check. R<sub>sh</sub> read in the wrong shale. Applying a Waxman–Smits model without a core cation-exchange capacity. Quoting m ≈ n ≈ 2 as a law.</p>
+<h2 class="sec" id="s18.5"><span class="n">18.5</span>Applied net pay</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>net pay</dt><dd><span class="fr">fr. pay net</span></dd><dt>net sandstone</dt><dd><span class="fr">fr. grès net</span></dd><dt>cut-off</dt><dd><span class="fr">fr. seuil de coupure (cut-off)</span></dd><dt>hydrocarbon pore thickness (HPT)</dt><dd><span class="fr">fr. épaisseur de pores d’hydrocarbure (HPT)</span></dd></dl></aside>
+<p>Net pay is the part of a reservoir that can produce hydrocarbon at economic rates. It is found from the gross interval by a sequence of cut-offs, and the sequence used in the sources is:</p>
+<ul class="plain"><li><span>gross reservoir interval;</span></li><li><span>gross sandstone, from the shale volume;</span></li><li><span>net sandstone, from the porosity cut-off;</span></li><li><span>gross pay, from the water saturation;</span></li><li><span>net pay, from the irreducible water saturation or bulk-volume water.</span></li></ul>
+<p>[G; Kansas Geological Survey; G; BEG/AGI modules]. A worked field case uses a shale volume of 20 %, a porosity of 6 %, a permeability of 0.15 mD and a gas saturation of 40 %, and it is validated against production history [P; Li et al. 2025]. Its net-reservoir step uses permeability as well as porosity, because the permeability to reservoir fluids depends on both.</p>
+<p>The sources agree on two critical issues. The permeability to reservoir fluids and the water saturation are the two that matter for a hydrocarbon reservoir. A porosity-only cut-off can mislead, because the permeability depends on the porosity and the irreducible water saturation [G; BEG/AGI module 14]. Cut-offs are rules of thumb unless they are drawn from production history [G; KGS]. Worthington and Cosentino (2005) and Worthington (2010) develop the theory of cut-offs in detail; those papers were read only as metadata [P].</p>
+<p>Net sand, net reservoir and net pay are three different quantities. The hydrocarbon pore thickness is the net pay thickness multiplied by its porosity and its hydrocarbon saturation:</p>
+<div class="eq wide"><div class="m">$$\mathrm{HPT} = \sum \Delta z\, \phi\, (1 - S_w)\tag{18.7}$$</div></div>
+<p>and the bulk-volume water in a net interval is φ S<sub>w</sub> [G; KGS; K; CALC].</p>
+<div class="panel we wide"><span class="lbl">Worked Example 18.3 · <span class="t">Net pay with declared cut-offs</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). Forty samples at 0.5 m spacing across a 20.0 m gross interval have invented shale volume, porosity and water saturation values. Table 18.3 gives the base cut-offs and the variations.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 18.3</span><b>Net pay for Worked Example 18.3, invented data; base cut-offs V<sub>sh</sub> ≤ 0.35, φ ≥ 0.10, S<sub>w</sub> ≤ 0.60.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Case</th><th>Net sand (m)</th><th>Net reservoir (m)</th><th>Net pay (m)</th><th>Pay/gross</th><th>HPT (m)</th><th>Mean φ</th><th>Mean S<sub>w</sub></th></tr></thead><tbody><tr><td><strong>Base</strong></td><td>14.5</td><td>14.0</td><td>10.5</td><td>0.525</td><td>1.335</td><td>0.203</td><td>0.386</td></tr><tr><td>V<sub>sh</sub> ≤ 0.15</td><td>8.5</td><td>8.5</td><td>8.0</td><td>0.400</td><td>1.122</td><td>0.216</td><td>0.357</td></tr><tr><td>V<sub>sh</sub> ≤ 0.25 / 0.45</td><td>13.0 / 16.0</td><td>13.0 / 14.0</td><td>10.5 / 10.5</td><td>0.525</td><td>1.335</td><td>0.203</td><td>0.386</td></tr><tr><td>φ ≥ 0.14</td><td>14.5</td><td>11.5</td><td>10.5</td><td>0.525</td><td>1.335</td><td>0.203</td><td>0.386</td></tr><tr><td>φ ≥ 0.18</td><td>14.5</td><td>8.5</td><td>8.0</td><td>0.400</td><td>1.136</td><td>0.217</td><td>0.351</td></tr><tr><td>S<sub>w</sub> ≤ 0.40</td><td>14.5</td><td>14.0</td><td>6.0</td><td>0.300</td><td>0.917</td><td>0.220</td><td>0.309</td></tr><tr><td>S<sub>w</sub> ≤ 0.50</td><td>14.5</td><td>14.0</td><td>9.0</td><td>0.450</td><td>1.218</td><td>0.208</td><td>0.359</td></tr><tr><td>S<sub>w</sub> ≤ 0.70</td><td>14.5</td><td>14.0</td><td>12.5</td><td>0.625</td><td>1.418</td><td>0.190</td><td>0.428</td></tr><tr><td>Strict: V<sub>sh</sub> ≤ 0.15, φ ≥ 0.18, S<sub>w</sub> ≤ 0.40</td><td>8.5</td><td>8.0</td><td>5.5</td><td>0.275</td><td>0.860</td><td>0.223</td><td>0.301</td></tr></tbody></table></div></div>
+<p>A cut-off changes net pay only where it binds. In this interval the base water-saturation cut already removes the poorer sand, so relaxing the shale or porosity cut alone changes the net sand or net reservoir but not the net pay. The result depends on the declared cut-offs, and a net-pay figure quoted without them is not a result.</p>
+<p><strong>Failure modes to teach.</strong> Quoting net pay without its cut-off set. Using one cut-off set across facies. Confusing net pay with net reservoir. Using core-air permeability without an in-situ correction. Linking the net pay to the volumetrics of Chapter 13 without stating each cut-off.</p>
+<h2 class="sec" id="s18.6"><span class="n">18.6</span>Formation pressure, fluid gradients, contacts and compartments</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>free-water level (FWL)</dt><dd><span class="fr">fr. niveau d’eau libre (FWL)</span></dd><dt>oil–water contact (OWC)</dt><dd><span class="fr">fr. contact huile–eau (OWC)</span></dd><dt>transition zone</dt><dd><span class="fr">fr. zone de transition</span></dd><dt>compartment</dt><dd><span class="fr">fr. compartiment</span></dd><dt>supercharging</dt><dd><span class="fr">fr. surpression de filtrat (supercharging)</span></dd></dl></aside>
+<p>A formation tester measures the pressure of the fluid in the formation, and the pressures measured in a series of sands can be plotted against depth to give fluid gradients. The fluid levels are the points where the lines of two fluids meet. The free-water level (FWL) is the level where the oil–water capillary pressure vanishes. The oil–water contact (OWC) is the level where the oil saturation starts to rise from its minimum. The displacement pressure is the pressure needed to push oil into the largest pores of a water-wet rock [R; Elshahawi et al. 1999].</p>
+<p>The two levels are not the same. A transition zone lies between them, so a log picks a contact that depends on the saturation criterion used. Capillary pressure and wettability shift the fluid level and change the gradients [C; Elshahawi et al. 1999]. Supercharging raises the measured pressure, and the effect is largest in low-permeability rock [C; Elshahawi et al. 1999].</p>
+<p>The fluid lines are linear with depth. If P = P₀ + G z for each fluid, with G = ρ g, then the FWL is the depth at which the oil and water lines meet:</p>
+<div class="eq wide"><div class="m">$$z_{\mathrm{FWL}} = \frac{b_{w0} - b_{o0}}{b_{o1} - b_{w1}}\tag{18.8}$$</div></div>
+<p>where b₀ and b₁ are the intercept and the slope of each line [K; CALC]. The entry height of a water-wet rock with an entry pressure P<sub>e</sub> is h = P<sub>e</sub> / ((ρ<sub>w</sub> − ρ<sub>o</sub>) g).</p>
+<p>Static contacts are horizontal, and they are set by density. Barriers create compartments with separate contacts, and multiple contacts help identify compartments [G; BEG/AGI module 12]. Equality of pressure shows static communication only. It does not show that fluid flows. Pressure offset can reflect a barrier, but it can also reflect depletion, hydrodynamic tilt or supercharging, and these must be excluded before a barrier is claimed [C; Jackson et al. 2007].</p>
+<p>The operator of the Greater Tortue Ahmeyim project reported in March 2016 static fluid pressure communication in the Lower Cenomanian between three wells, Tortue-1, Guembeul-1 and Ahmeyim-2 <span class="ev ev-op">OP</span><span class="evn">Drilling Contractor 2016; Offshore magazine 2016</span>. No pressure data were seen, so the statement is recorded as the operator's and is not checked.</p>
+<p>In the Sodir well 16/2-6 on the Johan Sverdrup discovery, the operator's text records an oil–water contact at 1,948.6 m, residual oil to 1,966 m, and six formation-tester fluid samples [I; Sodir FactPages]. The pages read do not include a pressure-test table, and the depth datum for the contact is not stated.</p>
+<p><strong>Figure 18.3 — Pressure–depth plot, schematic of fluid lines and a compartment</strong>. Schematic oil and water gradient lines that meet at the free-water level, with the oil–water contact above it, and an offset water line for a second compartment. The real contact of well 16/2-6 (1,948.6 m, as reported by the operator) is labelled. The figure contains no pressure points.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.357838</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 51.84 296.228571 
+L 238.464 148.114286 
+" clip-path="url(#pa330bfd8db)" style="fill: none; stroke: #1e4d52; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 51.84 197.485714 
+L 155.52 108.617143 
+" clip-path="url(#pa330bfd8db)" style="fill: none; stroke: #a65a2e; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 155.52 296.228571 
+L 290.304 78.994286 
+" clip-path="url(#pa330bfd8db)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #55565b"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 41.472 197.485714 
+L 497.664 197.485714 
+" clip-path="url(#pa330bfd8db)" style="fill: none; stroke-dasharray: 0.6,0.99; stroke-dashoffset: 0; stroke: #1f2023; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 41.472 167.862857 
+L 497.664 167.862857 
+" clip-path="url(#pa330bfd8db)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="315.716911" transform="rotate(-0 10.368 315.716911)">Pressure–depth plot: fluid lines and a second compartment (schematic)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="243.648" y="148.114286" transform="rotate(-0 243.648 148.114286)">water gradient</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="160.704" y="108.617143" transform="rotate(-0 160.704 108.617143)">oil gradient</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.3px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="295.488" y="78.994286" transform="rotate(-0 295.488 78.994286)">offset water line, 2nd compartment</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f2023" x="466.56" y="204.891429" transform="rotate(-0 466.56 204.891429)">oil–water contact (real, well 16/2-6)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="24.685714" transform="rotate(-0 20.736 24.685714)">Schematic: gradients and contacts drawn, no pressure values implied. Contact depth is the operator-reported 1,948.6 m.</text>
+   </g>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · depth datum not stated on the source page</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa330bfd8db">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 18.3</span><span class="lead">Pressure–depth plot, schematic of fluid lines and a compartment.</span> Schematic oil and water gradient lines that meet at the free-water level, with the oil–water contact above it, and an offset water line for a second compartment. The real contact of well 16/2-6 (1,948.6 m, as reported by the operator) is labelled. The figure contains no pressure points.<span class="src">Original schematic; contact label from Sodir FactPages wellbore 6374 (16/2-6). <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> Calling the FWL the OWC. Reading a transition zone as a thick contact. Reading pressure offset as a barrier without excluding depletion, tilt or supercharging. Using two points per fluid line. Taking equal pressures as proof of flow connectivity.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 18.4 · <span class="t">Two fluid lines and a compartment test</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). Two invented wells, A and B, each have oil and water pressure points between about 1,800 and 1,915 m TVDSS. The fitted gradients and contacts are in Table 18.4.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 18.4</span><b>Fluid gradients and FWL for Worked Example 18.4, invented data.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Well</th><th>Oil gradient (kPa m⁻¹)</th><th>Oil density (kg m⁻³)</th><th>Water gradient (kPa m⁻¹)</th><th>Water density (kg m⁻³)</th><th>FWL (m TVDSS, 95 %)</th><th>Water line at 1,900 m (MPa)</th></tr></thead><tbody><tr><td>A</td><td>7.678 ± 0.093</td><td>783</td><td>10.052 ± 0.145</td><td>1,025</td><td>1,872.9 (1,868.2–1,877.3)</td><td>19.200 ± 0.002</td></tr><tr><td>B</td><td>7.642 ± 0.105</td><td>779</td><td>10.188 ± 0.289</td><td>1,038</td><td>1,861.8 (1,854.4–1,867.3)</td><td>19.321 ± 0.005</td></tr></tbody></table></div></div>
+<p>The two FWLs differ by 11.1 m. At the 1,900 m datum the water lines differ by 0.1215 MPa. The statistical standard deviation of that difference is 0.0058 MPa, and with a systematic allowance for the gauges and the depth it is 0.0153 MPa, so the ratio of the difference to the allowance is 8.0. Using the rule that a difference larger than three standard deviations is not one static system on the evidence, the two wells belong to different pressure systems on this evidence. The data cannot exclude depletion, hydrodynamic tilt or supercharging, and the claim is therefore "different systems on current evidence", not a proven barrier.</p>
+<p>The decision for a third well, C, lying between A and B, sets its total depth from the upper bound of the FWL: at least 25 m below it, so that at least three water-leg stations at least 10 m apart fit. In A's system the total depth must be at least 1,903 m, and in B's at least 1,893 m. The total depth is therefore set at 1,903 m TVDSS, because the compartment question is what well C must answer. The pressure stations are taken first, with at least four on the oil leg and three on the water leg, and a drill-stem test is run only if a new oil sand appears or the gradients do not resolve. The record must hold the station depths, the gauge quality, the FWL with its 95 % bounds, and the phrase "different pressure systems on current evidence, not a proven barrier". The decision rule is a team construct and is not sourced <span class="ev ev-int">INT</span>.</p>
+<h2 class="sec" id="s18.7"><span class="n">18.7</span>Image logs and nuclear magnetic resonance: an overview</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>nuclear magnetic resonance (NMR)</dt><dd><span class="fr">fr. résonance magnétique nucléaire (RMN)</span></dd><dt>image log</dt><dd><span class="fr">fr. diagraphie d’imagerie</span></dd><dt>formation micro-imager (FMI)</dt><dd><span class="fr">fr. imageur de formation (FMI)</span></dd></dl></aside>
+<p>Nuclear magnetic resonance (NMR) logs give a pore-size distribution, a porosity that does not depend on the lithology, a free-fluid porosity and an estimate of the permeability [S; SLB NMR]. Image logs give a picture of the borehole wall from which the dips and the fractures are picked. Neither technique was read in full for this chapter. The NMR porosity depends on the tool settings and the fluid properties, and the image-log methods are not described beyond their purpose.</p>
+<p>The well 16/2-6 ran a formation micro-imager (FMI) between 1,300 and 2,070 m, a combinable magnetic-resonance tool (CMR) with a high-resolution laterolog between 1,835 and 2,060 m, and a formation tester between 1,932 and 2,027 m [I; Sodir FactPages]. This is the log list of a real well and is used only to show what such a suite contains.</p>
+<p><strong>Failure modes to teach.</strong> Presenting an image-derived dip as if it came from core. Ignoring that NMR porosity depends on the tool settings and the fluid properties.</p>
+<h2 class="sec" id="s18.8"><span class="n">18.8</span>Integrating core, logs and cuttings; the well tie</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>well tie</dt><dd><span class="fr">fr. calage puits–sismique</span></dd><dt>plug</dt><dd><span class="fr">fr. plug</span></dd><dt>borehole rugosity</dt><dd><span class="fr">fr. rugosité du trou</span></dd></dl></aside>
+<p>A mixed siliciclastic and carbonate reservoir gave a core porosity of about 20 % against a log porosity of about 30 %. The difference was traced to burrow mottling and borehole rugosity, not to a scale effect. Porosity did not depend on the scale between plug and full-diameter core in that case [C; Gidman et al. 1994]. Plugs underestimated the permeability below about 80 mD, and a power-law scale-up was used [C; Gidman et al. 1994]. This is a single case and is not a general result.</p>
+<p>The depth shift of core to the log is treated in Chapter 17. Where a log feature is a borehole artefact, shifting the core to match it moves the core to the wrong depth. The concept of the depth shift is not sourced in detail here.</p>
+<p>The well-to-seismic tie calibrates a seismic trace to the well. White and Simm (2003) give good practice in the steps of a tie, and that paper was read only as metadata [P]. The operator of the Ahmeyim-2 well stated that the well-to-seismic calibration had been "again proven" <span class="ev ev-op">OP</span><span class="evn">Drilling Contractor 2016</span>. The tie itself and the polarity of the trace belong to Chapter 12.</p>
+<p><strong>Failure modes to teach.</strong> Shifting the core to match a borehole artefact. Comparing a plug with a log without scale. Stretching a synthetic to force a tie.</p>
+<h2 class="sec" id="s18.9"><span class="n">18.9</span>Deciding total depth and test intervals; the well and the field</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>total depth (TD)</dt><dd><span class="fr">fr. profondeur totale (TD)</span></dd><dt>gross interval</dt><dd><span class="fr">fr. intervalle brut</span></dd><dt>crest-to-contact height</dt><dd><span class="fr">fr. hauteur sommet–contact</span></dd><dt>drill-stem test (DST)</dt><dd><span class="fr">fr. test de production (DST)</span></dd></dl></aside>
+<p>The total depth of a well is a decision. The Sodir well 16/2-6 reached a total depth of 2,131 m. It had severe losses in the Zechstein, was sidetracked from 1,830 m, and in the sidetrack ran all the wireline logging and a drill-stem test. It was completed without reaching the planned total depth [I; Sodir FactPages]. The example shows that the total depth can be set by the hole conditions as well as by the geology.</p>
+<p>The Chinguetti-1 well in the Mauritanian deep water is reported in a trade article of February 2002. It penetrated several oil-bearing sandstones over a gross hydrocarbon interval of about 120 m without reaching an oil–water contact, and appraisal wells were planned to define the extent <span class="ev ev-op">OP</span><span class="evn">Offshore magazine 2002</span>. The article uses the word "column" for the gross interval and quotes a Woodside manager on a "90-meter oil column". The gross interval and a column are different things. The gross interval is the thickness logged in one well; a column is the crest-to-contact height of one connected accumulation, which needs a contact to be found. No source read gives a column for the Chinguetti field, and an estimate of about 700 m was not found in any source and is not used. The depth datum of the Chinguetti well is not stated in the article.</p>
+<p><strong>Figure 18.4 — One well's gross interval against a field column</strong>. A schematic of one well logging a gross hydrocarbon interval of about 120 m in several sands, with no oil–water contact reached. The label "field column: not established" marks the field-scale height, which needs a contact. The numbers used are only those of the source (C18-26) and the figure must not be read as a column.</p>
+<figure class=""><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.369282</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 155.52 304.130073 
+L 228.096 304.130073 
+L 228.096 65.677996 
+L 155.52 65.677996 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #ece6d9; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 155.52 273.027629 
+L 228.096 273.027629 
+L 228.096 241.925184 
+L 155.52 241.925184 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #7fb7bc; opacity: 0.8; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 155.52 221.19022 
+L 228.096 221.19022 
+L 228.096 195.271516 
+L 155.52 195.271516 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #a65a2e; opacity: 0.8; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 155.52 174.536553 
+L 228.096 174.536553 
+L 228.096 133.066627 
+L 155.52 133.066627 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #7fb7bc; opacity: 0.8; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 155.52 112.331663 
+L 228.096 112.331663 
+L 228.096 76.045478 
+L 155.52 76.045478 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #a65a2e; opacity: 0.8; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 352.512 304.130073 
+L 425.088 304.130073 
+L 425.088 65.677996 
+L 352.512 65.677996 
+z
+" clip-path="url(#p22eb37df2c)" style="fill: #f5f1e8; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">One well’s gross interval against a field column (schematic)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="191.808" y="51.815504" transform="rotate(-0 191.808 51.815504)">this well</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="321.408" y="305.740863" transform="rotate(-0 321.408 305.740863)">contact not reached</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="388.8" y="51.815504" transform="rotate(-0 388.8 51.815504)">field column</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #a65a2e" x="388.8" y="191.776506" transform="rotate(-0 388.8 191.776506)">not established</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="326.423865" transform="rotate(-0 20.736 326.423865)">Gross interval of about 120 m in several sands; no contact reached; numbers only from source C18-26.</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 248.832 304.130073 
+L 311.04 304.130073 
+" clip-path="url(#p22eb37df2c)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #55565b; stroke-width: 0.8"/>
+   </g>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · one well cannot establish the field height; the field column is left open</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p22eb37df2c">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 18.4</span><span class="lead">One well’s gross interval against a field column.</span> One well logs a gross hydrocarbon interval of about 120 m in several sands, with no oil–water contact reached. The label "field column: not established" marks the field-scale height, which needs a contact. The figure is not to be read as a column.<span class="src">Original schematic; the 120 m gross interval from Offshore magazine (2002). <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> Stopping above the contact and calling the interval a column. Planning the total depth from a point estimate of the contact. Adding stacked intervals with different contacts.</p>
+<h2 class="sec">Chapter summary</h2>
+<ul class="plain"><li><span>Every log reads the invaded zone first. The depth of investigation of each tool, and the time since invasion, must be stated.</span></li><li><span>The gamma-ray index is a linear estimate of the shale volume and is an upper estimate. Baselines and the clay content must be stated.</span></li><li><span>Density porosity is found from the bulk density and the matrix and fluid densities. Gas lowers the density and neutron readings, so a gas sand reads low in porosity on one curve alone.</span></li><li><span>Archie's equation gives water saturation. Its exponents are estimated, not assumed. In a shaly sand it overestimates the water saturation, and the shaly-sand models correct it.</span></li><li><span>Net pay depends on its cut-offs, and every net-pay figure must state them. Cut-offs must be drawn from production history where it exists.</span></li><li><span>The free-water level and the oil–water contact are different, and a transition zone lies between them. Equal pressures show static communication, not flow.</span></li><li><span>The total depth and test sequence are decisions, and the gross interval of one well is not a field column.</span></li></ul>
+<h2 class="sec">Connections with other chapters</h2>
+<ul class="plain"><li><span><strong>Chapter 5 (Reservoir properties).</strong> The definitions and physics of porosity, saturation and permeability.</span></li><li><span><strong>Chapter 12 (Seismic).</strong> The well tie, the polarity and the convolution.</span></li><li><span><strong>Chapter 13 (Volumetrics).</strong> Net pay, mean porosity and mean saturation, each with its cut-off.</span></li><li><span><strong>Chapter 14 (Pressure).</strong> Pressure gradients, the datum and the contacts used in prediction.</span></li><li><span><strong>Chapter 16 (Mud logging).</strong> Shows and gas as evidence for contact picks.</span></li><li><span><strong>Chapter 17 (Core).</strong> The core–log depth shift, and the laboratory parameters of the models.</span></li><li><span><strong>Chapter 11 (Case studies).</strong> The Chinguetti gross interval and the Ahmeyim-2 pressure communication, used with the wording of this chapter.</span></li></ul>
+<h2 class="sec">Review questions</h2>
+<!--RQ-->
+<p><strong>Level 1 (recall).</strong></p>
+<ol class="qs2"><li><span>State Archie's equation for water saturation and name its assumptions. [Equation (18.4); clean rock, a, m, n and R<sub>w</sub> as stated, and the water resistivity known.]</span></li><li><span>Distinguish the free-water level from the oil–water contact. [The FWL is where the oil and water capillary pressures vanish; the OWC is where oil saturation starts to rise.]</span></li><li><span>State the gamma-ray index and say whether it is an upper or a lower estimate of the shale volume. [Equation (18.1); an upper estimate in most cases.]</span></li></ol>
+<p><strong>Level 2 (explain).</strong></p>
+<ol class="qs2" start="4"><li><span>Why does a shallow resistivity curve differ from a deep one in a permeable sand? [Invasion: the shallow tool reads the invaded zone and the deep tool reads nearer the virgin formation.]</span></li><li><span>Explain why a linear gamma-ray index overestimates the shale volume when a hot shale is the baseline. [A radioactive sand against a hot shale line is read as shalier than it is, or the reverse; the baseline must match the zone.]</span></li><li><span>In Worked Example 18.1, which parameter moves S<sub>w</sub> most over its plausible range, and why does it matter? [The exponents m and n; the choice of exponent is the largest uncertainty.]</span></li><li><span>In Worked Example 18.2, why does Archie overestimate the water saturation in a shaly sand, and when is it optimistic? [Clay conduction adds water-like conductance; optimistic when m or n is set too low for the rock.]</span></li><li><span>Why can equal pressures not prove flow connectivity? [Pressure equality shows static communication; flow needs a permeable path and a pressure difference.]</span></li></ol>
+<p><strong>Level 3 (decide).</strong></p>
+<ol class="plain" start="9"><li><span>In Table 18.3, raise the porosity cut-off from 0.10 to 0.18 and explain the effect on net pay and HPT. [Net reservoir falls from 14.0 to 8.5 m; net pay falls to 8.0 m; HPT to 1.136 m.]</span></li><li><span>In Worked Example 18.4, do Wells A and B share a compartment? List three alternative explanations of the offset. [Different systems on current evidence; depletion, hydrodynamic tilt and supercharging.]</span></li><li><span>A well logs 120 m of hydrocarbon sand without reaching a contact. State what that does and does not tell you about the field. [It shows the gross interval in one well; it does not give a column or a field contact.]</span></li><li><span>Core porosity is 20 % and log porosity 30 %. List the checks before choosing one. [Borehole rugosity, burrow mottling, the scale of the measurement, the depth shift and the core's preservation.]</span></li><li><span>Set the total depth and test sequence for a well whose contact estimate is 1,873 ± 5 m. [At least 25 m below the upper FWL bound, with stations as in Worked Example 18.4; the decision is a team rule.]</span></li></ol>
+<h2 class="sec">References</h2>
+<p>Andersen, M.A. (ed.) (2011). Introduction to wireline logging. <em>Oilfield Review</em> Defining Series, Spring 2011. Schlumberger. [S].</p>
+<p>Archie, G.E. (1942). The electrical resistivity log as an aid in determining some reservoir characteristics. <em>Transactions AIME</em> 146, 54–62. DOI 10.2118/942054-G. [P].</p>
+<p>Asquith, G. &amp; Krygowski, D. (2004). <em>Basic Well Log Analysis</em>. AAPG Methods in Exploration 16. DOI 10.1306/Mth16823. [R].</p>
+<p>Attid, J.K. Analysis of shaly sands using neutron and density logs. Colorado School of Mines thesis T-3710. [C].</p>
+<p>Doveton, J.H. (1999). <em>Shaly Sandstone Log Analysis: Conventional and Spreadsheet Optimization Procedures</em>. Kansas Geological Survey Open-file Report 99-52. [G].</p>
+<p>Ellis, D.V. &amp; Singer, J.M. (2007). <em>Well Logging for Earth Scientists</em>, 2nd ed. Springer. DOI 10.1007/978-1-4020-4602-5. [R].</p>
+<p>Elshahawi, H., Fathy, K. &amp; Hiekal, S. (1999). Capillary pressure and rock wettability effects on wireline formation tester measurements. SPE 56712. [C].</p>
+<p>Gidman, J., Conner, F.J. &amp; Fischer, D.J. (1994). Deciphering core and log porosity differences and evaluating the scale dependence of core analyses in a complex lithology. SCA-1994-11. [C].</p>
+<p>Jackson, R.R., Carnegie, A. &amp; Dubost, F.X. (2007). Pressure measurement and pressure gradient analysis: how reliable for determining fluid contacts? SPE 111911-MS. DOI 10.2118/111911-ms. [C].</p>
+<p>Jorgensen, D.G. (1989). Using geophysical logs to estimate porosity, water resistivity, and intrinsic permeability. USGS Water-Supply Paper 2321. [G].</p>
+<p>Kansas Geological Survey. PfEFFER concepts pages (Archie, Pickett plot, pay, shaly models). [G].</p>
+<p>Li, L., et al. (2025). Integrated net pay cut-off evaluation workflow for tight sandstone reservoirs, Linxing gas field, Ordos Basin. <em>Frontiers in Earth Science</em> 13, 1488079. DOI 10.3389/feart.2025.1488079. [P].</p>
+<p>Peeters, M. &amp; Holmes, A. (2014). Review of existing shaly-sand models and introduction of a new method based on dry-clay parameters. <em>Petrophysics</em> 55(6). [P].</p>
+<p>Pickett, G.R. (1966). A review of current techniques for determination of water saturation from logs. <em>Journal of Petroleum Technology</em> 18(11), 1425–1433. DOI 10.2118/1446-PA. [P].</p>
+<p>Waxman, M.H. &amp; Smits, L.J.M. (1968). Electrical conductivities in oil-bearing shaly sands. <em>SPE Journal</em> 8(2), 107–122. DOI 10.2118/1863-A. [P].</p>
+<p>Worthington, P.F. &amp; Cosentino, L. (2005). The role of cutoffs in integrated reservoir studies. <em>SPE Reservoir Evaluation &amp; Engineering</em> 8(4), 276–290. DOI 10.2118/84387-PA. [P].</p>
+<p>Worthington, P.F. (2010). Net pay — what is it? <em>SPE Reservoir Evaluation &amp; Engineering</em> 13(5), 812–822. DOI 10.2118/123561-PA. [P].</p>
+<p>White, R.E. &amp; Simm, R. (2003). Tutorial: good practice in well ties. <em>First Break</em> 21(10). DOI 10.3997/1365-2397.21.10.25640. [P].</p>
+<p>Wyllie, M.R.J., Gregory, A.R. &amp; Gardner, L.W. (1956). Elastic wave velocities in heterogeneous and porous media. <em>Geophysics</em> 21(1), 41–70. DOI 10.1190/1.1438217. [P].</p>
+<p>Zoback, M.D. (2007). <em>Reservoir Geomechanics</em>. Cambridge University Press. DOI 10.1017/CBO9780511586477. [R].</p>
+<p>Offshore magazine (1 February 2002), Mauritania drilling campaign indicates emerging deepwater province. [S; OP].</p>
+<p>Drilling Contractor (16 March 2016), Kosmos announces successful appraisal of gas discovery offshore Mauritania and Senegal (Ahmeyim-2). [S; OP].</p>
+<p>Offshore magazine (17 March 2016), Ahmeyim well lifts Kosmos' deepwater gas resource offshore Mauritania. [S; OP].</p>
+<p>Sodir (Norwegian Offshore Directorate). FactPages wellbore 16/2-6 (NPDID 6374) and the Johan Sverdrup field page. [I].</p>
+<p>SLB. Nuclear magnetic resonance imaging: technology for the 21st century. <em>Oilfield Review</em>. [S].</p>
+<h2 class="sec">Glossary · English / French</h2>
+<div class="gloss wide"><span class="h">English</span><span class="h">Français</span><span>Archie equation</span><span class="fr">équation d’Archie</span><span>borehole rugosity</span><span class="fr">rugosité du trou</span><span>clean line / shale line</span><span class="fr">ligne propre / ligne argileuse</span><span>compartment</span><span class="fr">compartiment</span><span>crest-to-contact height</span><span class="fr">hauteur sommet–contact</span><span>cut-off</span><span class="fr">seuil de coupure (cut-off)</span><span>density porosity</span><span class="fr">porosité densité</span><span>depth of investigation</span><span class="fr">profondeur d’investigation</span><span>drill-stem test (DST)</span><span class="fr">test de production (DST)</span><span>formation factor</span><span class="fr">facteur de formation</span><span>formation micro-imager (FMI)</span><span class="fr">imageur de formation (FMI)</span><span>formation tester</span><span class="fr">testeur de formation</span><span>free-water level (FWL)</span><span class="fr">niveau d’eau libre (FWL)</span><span>gamma-ray index</span><span class="fr">indice gamma</span><span>gas effect</span><span class="fr">effet du gaz</span><span>gross interval</span><span class="fr">intervalle brut</span><span>hydrocarbon pore thickness (HPT)</span><span class="fr">épaisseur de pores d’hydrocarbure (HPT)</span><span>image log</span><span class="fr">diagraphie d’imagerie</span><span>invasion</span><span class="fr">invasion</span><span>logging while drilling (LWD)</span><span class="fr">diagraphie en cours de forage (LWD)</span><span>matrix density</span><span class="fr">masse volumique de la matrice</span><span>net pay</span><span class="fr">pay net</span><span>net sandstone</span><span class="fr">grès net</span><span>neutron porosity</span><span class="fr">porosité neutron</span><span>nuclear magnetic resonance (NMR)</span><span class="fr">résonance magnétique nucléaire (RMN)</span><span>oil–water contact (OWC)</span><span class="fr">contact huile–eau (OWC)</span><span>Pickett plot</span><span class="fr">diagramme de Pickett</span><span>plug</span><span class="fr">plug</span><span>radioactive minerals</span><span class="fr">minéraux radioactifs</span><span>shale volume (Vsh)</span><span class="fr">volume d’argile (Vsh)</span><span>shaly sand</span><span class="fr">grès argileux</span><span>supercharging</span><span class="fr">surpression de filtrat (supercharging)</span><span>total depth (TD)</span><span class="fr">profondeur totale (TD)</span><span>transition zone</span><span class="fr">zone de transition</span><span>water saturation (Sw)</span><span class="fr">saturation en eau (Sw)</span><span>well tie</span><span class="fr">calage puits–sismique</span><span>wireline logging</span><span class="fr">diagraphie câblée</span></div>
+
+</div>
+</article>
