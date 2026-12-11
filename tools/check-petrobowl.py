@@ -13,6 +13,9 @@ It exits 1 and lists every problem when
     other than the boolean false ("true", 1, null and so on all fail),
   - any English question's "verified" is not the boolean true
     (a missing key, false or the string "true" all fail),
+  - any question's text (question, answer, explanation and so on) still
+    contains the word "placeholder", in English or in a translation,
+  - a data file is missing or is not valid JSON (a clear message, no crash),
   - any question id ends in -p and a number (the test ids, like geo-p01),
     in English or in a translation,
   - a translation (data/fr, de, es, ar) is missing, lacks a question that the
@@ -29,9 +32,41 @@ LANGS = ("fr", "de", "es", "ar")
 TEST_ID = re.compile(r"-p\d+$")
 
 
+class DataError(Exception):
+    pass
+
+
 def load(base, path):
-    with open(os.path.join(base, path), encoding="utf-8") as f:
-        return json.load(f)
+    full = os.path.join(base, path)
+    if not os.path.exists(full):
+        raise DataError("data/%s is missing" % path)
+    try:
+        with open(full, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise DataError("data/%s could not be read as JSON: %s" % (path, e))
+    if not isinstance(data, dict) or not isinstance(data.get("questions", []), list):
+        raise DataError("data/%s has no \"questions\" list" % path)
+    return data
+
+
+def strings(value):
+    """Every string inside a question, however deep, except its id."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for v in value:
+            for s in strings(v):
+                yield s
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            if k != "id":
+                for s in strings(v):
+                    yield s
+
+
+def says_placeholder(q):
+    return any("placeholder" in s.lower() for s in strings(q))
 
 
 def listing(ids, limit=12):
@@ -46,6 +81,15 @@ def count(n, word):
 
 def main(argv):
     data = argv[1] if len(argv) > 1 else os.path.join(ROOT, "data")
+    try:
+        return check(data)
+    except DataError as e:
+        print("PetroBowl check failed:")
+        print("  - %s" % e)
+        return 1
+
+
+def check(data):
     problems = []
 
     en = load(data, "petrobowl.json").get("questions", [])
@@ -64,6 +108,12 @@ def main(argv):
         problems.append("%s in data/petrobowl.json not verified (\"verified\" must be true): %s"
                         % (count(len(unverified), "question"), listing(unverified)))
 
+    word = [q.get("id", "?") for q in en if says_placeholder(q)]
+    if word:
+        problems.append("%s in data/petrobowl.json still %s the word \"placeholder\": %s"
+                        % (count(len(word), "question"), "says" if len(word) == 1 else "say",
+                           listing(word)))
+
     test_ids = [i for i in en_ids if TEST_ID.search(str(i))]
     if test_ids:
         problems.append("%s in data/petrobowl.json still %s a test id ending in -p and a number: %s"
@@ -76,7 +126,11 @@ def main(argv):
         if not os.path.exists(os.path.join(data, path)):
             problems.append("%s is missing" % shown)
             continue
-        qs = load(data, path).get("questions", [])
+        try:
+            qs = load(data, path).get("questions", [])
+        except DataError as e:
+            problems.append(str(e))
+            continue
         ids = [q.get("id", "?") for q in qs]
         have = set(ids)
         missing = [i for i in en_ids if i not in have]
@@ -91,6 +145,11 @@ def main(argv):
         if tph:
             problems.append("%s still marks %s as placeholder: %s"
                             % (shown, count(len(tph), "question"), listing(tph)))
+        tword = [q.get("id", "?") for q in qs if says_placeholder(q)]
+        if tword:
+            problems.append("%s has %s that still %s \"placeholder\": %s"
+                            % (shown, count(len(tword), "question"),
+                               "says" if len(tword) == 1 else "say", listing(tword)))
         tid = [i for i in ids if TEST_ID.search(str(i)) and i not in en_set]
         if tid:
             problems.append("%s has test ids ending in -p and a number: %s" % (shown, listing(tid)))
