@@ -99,7 +99,7 @@ if(typeof document==='undefined'||!G.PP)return;
 var PP=G.PP,FC=G.FC=G.FC||{};FC.core=core;
 var LANG=PP.lang_;
 /* Casing sizes (30″, 13⅜″ …) are kept left to right inside Arabic text with an LTR isolate. */
-function iso(x){return String(x).replace(/(\d+[⅜⅝]?″)/g,'⁦$1⁩')}
+function iso(x){return LANG!=='ar'?String(x):String(x).replace(/(\d+[⅜⅝]?″)/g,'⁦$1⁩')}
 function arCards(n){if(n===1)return 'بطاقة واحدة';if(n===2)return 'بطاقتان';if(n>=3&&n<=10)return n+' بطاقات';return n+' بطاقة'}
 function arDays(n){if(n===1)return 'يوم واحد';if(n===2)return 'يومان';if(n>=3&&n<=10)return n+' أيام';return n+' يوماً'}
 var LOC={en:'en-GB',fr:'fr-FR',de:'de-DE',es:'es-419',ar:'ar-u-nu-latn'};
@@ -292,7 +292,9 @@ function show(name){
  S.screen=name;
  $('fc-decks').hidden=name!=='decks';$('fc-study').hidden=name!=='study';$('fc-end').hidden=name!=='done'&&name!=='empty';
 }
-function focus(id){var el=$(id);if(el){try{el.focus({preventScroll:false})}catch(e){el.focus()}}}
+function focus(id){var el=$(id);if(el){try{el.focus({preventScroll:true})}catch(e){el.focus()}}}
+/* A new screen starts at the top of the flashcards area, below the site menu */
+function toTop(){var a=$('fc-app');if(a&&a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start'})}
 
 function wellSvg(){
  var mk=[[122,12,0],[18,62,1],[122,112,2],[18,172,3],[122,236,4],[18,250,5],[122,273,6]];
@@ -337,14 +339,14 @@ function renderDecks(){
  }).join('');
 }
 
-function toDecks(){closeConfirm(false);renderDecks();show('decks');focus('fc-h1')}
+function toDecks(){closeConfirm(false);renderDecks();show('decks');toTop();focus('fc-h1')}
 
 function start(d){
  var st=loadStore(),q=queue(CARDS,d,st,today());
  S.deck=d;S.sess={seen:{},miss:{},reviewed:0,missed:0};closeConfirm(false);$('fc-cleared').textContent='';
  if(!q.length){renderEmpty();return}
  S.q=q;S.idx=0;S.flipped=false;
- show('study');renderStudy(true);focus('fc-show');
+ show('study');renderStudy(true);toTop();focus('fc-show');
 }
 function deckName(){return S.deck==='all'?T.all:specName(S.deck)}
 
@@ -407,7 +409,7 @@ function doRate(r){
  if(res.missed&&!S.sess.miss[id]){S.sess.miss[id]=1;S.sess.missed++}
  S.idx++;S.flipped=false;
  if(S.idx>=S.q.length){renderDone();return}
- renderStudy(true);focus('fc-show');
+ renderStudy(true);toTop();focus('fc-show');
 }
 
 function endButtons(canMore,gloss){
@@ -428,7 +430,7 @@ function renderDone(){
   '<div class="fc-tb fc-sum"><div><span>'+ESC(T.dRev)+'</span><b dir="ltr">'+S.sess.reviewed+'</b></div><div><span>'+ESC(T.dMiss)+'</span><b dir="ltr">'+S.sess.missed+'</b></div>'+
   '<div><span>'+ESC(T.tbNext)+'</span><b class="fc-nr">'+ESC(nr)+'</b></div><div><span>'+ESC(T.sMast)+'</span><b dir="ltr">'+I.mast+' / '+I.dc.length+'</b></div></div>'+
   endButtons(I.unseen>0&&I.left===0,true)+'</section>';
- show('done');focus('fc-end-h');
+ show('done');toTop();focus('fc-end-h');
 }
 function renderEmpty(){
  var I=deckInfo(),p1,p2='',allMast=I.dc.length>0&&I.mast===I.dc.length;
@@ -438,7 +440,7 @@ function renderEmpty(){
  $('fc-end').innerHTML='<section class="sheet fc-endsheet">'+ZONES+'<p class="mono fc-slab">'+ESC(deckName())+'</p>'+
   '<h1 id="fc-end-h" tabindex="-1">'+ESC(T.emptyH(deckName()))+'</h1><p class="serif">'+ESC(p1)+'</p>'+(p2?'<p class="serif fc-p2">'+ESC(p2)+'</p>':'')+
   endButtons(I.unseen>0&&I.left===0,false)+'</section>';
- show('empty');focus('fc-end-h');
+ show('empty');toTop();focus('fc-end-h');
 }
 function learnMore(){save(more(loadStore(),today()));start(S.deck)}
 
