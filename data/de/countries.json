@@ -149,56 +149,56 @@
       "country": "Venezuela",
       "billion_bbl": 303.701,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Saudi-Arabien",
       "billion_bbl": 267.2,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Iran",
       "billion_bbl": 208.6,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Irak",
       "billion_bbl": 140.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Vereinigte Arabische Emirate",
       "billion_bbl": 120.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Kuwait",
       "billion_bbl": 101.5,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Russland",
       "billion_bbl": 80.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, weltweite gesicherte Rohölreserven, Ende 2025 (Zeile Russland)",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2832"
     },
     {
       "country": "Libyen",
       "billion_bbl": 48.363,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
@@ -212,7 +212,7 @@
       "country": "Nigeria",
       "billion_bbl": 37.01,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven der OPEC-Mitglieder, Ende 2025",
+      "source_name": "OPEC Annual Statistical Bulletin 2026, gesicherte Rohölreserven nach Ländern, Ende 2025",
       "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     }
   ],
@@ -221,71 +221,71 @@
       "country": "Russland",
       "tcm": 46.8,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Iran",
       "tcm": 34.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Katar",
       "tcm": 23.8,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "USA",
       "tcm": 16.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Turkmenistan",
       "tcm": 13.9,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Saudi-Arabien",
       "tcm": 9.7,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Vereinigte Arabische Emirate",
       "tcm": 8.2,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Nigeria",
       "tcm": 6.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Kanada",
       "tcm": 5.6,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Venezuela",
       "tcm": 5.5,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (gesicherte Reserven Ende 2025), wiedergegeben auf businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, die 10 Länder mit den größten Reserven am 31. Dezember 2025 (S. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     }
   ],
   "world_oil_demand": {
@@ -297,7 +297,7 @@
   "notes": [
     "Top 10 der Ölförderung: Energy Institute Statistical Review 2025 (Daten 2024), geprüft an der PDF-Tabelle des EI selbst. Das EI zählt Rohöl, Kondensat und NGL zusammen. Für 2025 wurde nur der US-Wert gesehen (21.1 mb/d).",
     "Top 10 der Gasförderung: EIA International Energy Statistics (2024), in Milliarden m³ direkt aus den Daten der EIA gelesen. Das Energy Institute nennt für einige Länder andere Werte, weil die Agenturen Gas unterschiedlich zählen.",
-    "Gasreserven (Ende 2025) aus dem Eni World Energy Review 2026, wiedergegeben auf businesstats.com; die Reservetabellen des Energy Institute konnten nicht abgerufen werden.",
+    "Gasreserven (Ende 2025): Eni World Energy Review 2026, Abschnitt Natural Gas, S. 6, direkt aus Enis eigenem PDF gelesen. Eni gibt die Werte in Milliarden m³ an; hier stehen sie gerundet in tcm.",
     "Ölreserven (Ende 2025): OPEC Annual Statistical Bulletin 2026, für OPEC-Mitglieder und Russland an den Online-Tabellen der OPEC geprüft. Der US-Wert (41.9 Milliarden Barrel) stammt aus einer Kopie von Tabelle 3.1 auf StatRanker und wurde in der Tabelle der OPEC noch nicht geprüft.",
     "Weltweite Ölnachfrage: Die Kurzfassung des EI-Berichts 2026 nennt 103 mb/d für 2025 (gerundet). Das EI spricht von Ölverbrauch.",
     "Die Förderlisten nutzen Daten von 2024. Der EI-Bericht 2026 (Daten 2025) ist erschienen, seine vollständigen Tabellen waren aber nicht zugänglich."

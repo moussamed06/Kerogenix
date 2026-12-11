@@ -361,13 +361,14 @@
       ],
       "latest_revenue_usd_bn": null,
       "revenue_year": null,
-      "notable_recent": "Übernahme von Hess abgeschlossen, Juli 2025 (etwa 53 Mrd. US$)",
+      "notable_recent": "Übernahme von Hess im Juli 2025 abgeschlossen (ein reiner Aktientausch, bei der Einigung im Oktober 2023 mit 53 Mrd. $ bewertet)",
       "graduate_program": null,
       "careers_url": "",
       "website": "https://www.chevron.com",
       "verified": true,
-      "source_name": "World Oil",
-      "source_url": "https://worldoil.com/news/2025/7/18/chevron-completes-53-billion-hess-takeover-following-lengthy-exxon-arbitration/"
+      "source_name": "Pressemitteilung von Chevron: Chevron Announces Headquarters Relocation and Senior Leadership Changes (2. August 2024, SEC-Formular 8-K)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341024000037/a20240802form8-kexhibit991.htm",
+      "recent_url": "https://www.sec.gov/Archives/edgar/data/93410/000095014225001949/eh250652625_ex9901.htm"
     },
     {
       "name": "Shell",
