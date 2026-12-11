@@ -81,7 +81,7 @@ Each translation file also has a `page` block (`title`, `summary`) used by the s
 | `answer_s` | 5 | A setting of this page: time to say the answer before it is shown. |
 | `read_words_per_s` | 3.2 | A setting of this page: reading speed. |
 | `round_sizes` | 10, 20, 30, 40 | Toss-up round lengths offered. |
-| `bonus_s` | multi 15, verbal 20, calculation 60 | Extra practice timers. 15 s for a three-part bonus was decided by the Senior Manager; 20 s and 60 s are the Academic Author's suggestions, for Moussa to confirm. |
+| `bonus_s` | multi 15, verbal 20, calculation 60 | Extra practice timers. Settled: 20 s for a single-answer verbal bonus, 15 s for a three-part bonus, 60 s for a calculation bonus. |
 | `bonus_points` | correct 10, wrong 0, multi 0/3/6/10 | From the Academic Author's set: 3 points a part or 10 for all three. |
 | `bonus_round_sizes` | 5, 10 | Extra practice lengths offered. |
 

@@ -1,0 +1,21 @@
+name: PetroBowl questions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/petrobowl.json"
+      - "data/*/petrobowl.json"
+      - "tools/check-petrobowl.py"
+      - ".github/workflows/petrobowl-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  no-placeholders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No placeholder questions left
+        run: python3 tools/check-petrobowl.py

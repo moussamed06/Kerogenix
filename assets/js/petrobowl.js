@@ -251,13 +251,15 @@ function Game(el,kind){
   ['.pb-buzz','.pb-clock','.pb-state','.pb-show'].forEach(function(s){var x=stage.querySelector(s);if(x)x.hidden=true});
   var sub=[];if(how==='late')sub.push(bonus?T.xTimeUp:T.timeUp);if(st.early)sub.push(T.early);
   var fb=stage.querySelector('.pb-fb');fb.hidden=false;fb.className='pb-fb';
-  fb.innerHTML='<p class="pb-res"><b>'+E(noBuzz?T.noBuzz:q.format==='multi'&&bonus?T.markN:T.markQ)+'</b>'+(sub.length?'<span class="pb-sub">'+E(sub.join(' · '))+'</span>':'')+'</p>'+
+  fb.innerHTML='<p class="pb-res"><b>'+E(noBuzz?T.noBuzz:!bonus&&how==='late'?T.wrong:q.format==='multi'&&bonus?T.markN:T.markQ)+'</b>'+(sub.length?'<span class="pb-sub">'+E(sub.join(' · '))+'</span>':'')+'</p>'+
    answerHtml(q)+'<div class="pb-next"></div>'+moreHtml(q);
   if(noBuzz){done(null);return}
   if(how==='late')say(bonus?T.xTimeUp:T.timeUp);
   var box=fb.querySelector('.pb-next'),bp=R.bonus_points||{},btns;
   if(bonus&&q.format==='multi')btns=[0,1,2,3].map(function(k){return {v:k,l:fmt(T.ofThree,{k:k}),p:(bp.multi||[0,3,6,10])[k],key:String(k)}});
   else btns=[{v:1,l:T.got,p:bonus?bp.correct:R.points_correct,key:'1'},{v:0,l:T.missed,p:bonus?(bp.wrong||0):R.points_wrong,key:'2'}];
+  /* a toss-up that ran out of answer time counts as wrong, so the only mark left is "I missed it" */
+  if(!bonus&&how==='late')btns=btns.filter(function(b){return b.v===0});
   box.innerHTML='<div class="pb-mark" role="group" tabindex="-1" aria-label="'+E(fb.querySelector('.pb-res b').textContent)+'">'+btns.map(function(b){return '<button type="button" class="pb-mk" data-v="'+b.v+'"><kbd aria-hidden="true">'+b.key+'</kbd><span>'+E(b.l)+'</span><span class="pb-mp mono">'+E(signed(b.p))+'</span></button>'}).join('')+'</div>';
   box.querySelectorAll('.pb-mk').forEach(function(x){x.addEventListener('click',function(){done(+x.getAttribute('data-v'))})});
   /* focus the group, not a button: a key-up from Space or Enter must not press one */
