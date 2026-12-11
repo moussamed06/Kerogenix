@@ -299,3 +299,18 @@ h1.ch-title{background:var(--black);color:var(--bone);margin:0;padding:6mm 7mm 2
 a.xref{color:var(--orange-ink)}
 .colophon .ribbon{background:var(--orange);color:var(--ink)}
 .colophon .mark{width:auto}
+/* author and university */
+.cover .whobox{display:flex;align-items:center;gap:4mm}
+.cover .uni{width:15mm;height:15mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:1mm}
+.tp-foot{display:flex;align-items:center;gap:5mm}
+.tp-foot .uni{width:22mm;height:auto}
+.about{break-before:page}
+.about-grid{display:grid;grid-template-columns:58mm 1fr;gap:9mm;align-items:start}
+.about .portrait{width:58mm;height:auto;border-radius:1.6mm;filter:saturate(.85) contrast(1.03)}
+.about .name{font:500 18pt/1.15 var(--sans);letter-spacing:-.03em;margin:0 0 1.5mm}
+.about .role{font:500 7.6pt/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink);margin:0 0 5mm}
+.about p{font-size:10pt;line-height:1.55}
+.about-logos{display:flex;align-items:center;gap:8mm;margin-top:8mm;padding-top:5mm;border-top:.5pt solid var(--rule)}
+.about-logos img{width:20mm;height:auto}
+.about-logos > span{display:flex;align-items:center;gap:2mm}
+.cover .foot .ed{white-space:nowrap} .cover .foot .who span{white-space:nowrap}

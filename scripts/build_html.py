@@ -195,6 +195,7 @@ def build_html():
 <h1>{esc(title)}</h1>
 <p class="lead">An integrated university textbook, from source rock to reservoir and from prospect to well: petroleum systems, reservoir rocks and their description, exploration, drilling and wellsite geology, with Mauritanian and North Sea case studies.</p>
 <div class="acts"><a class="btn primary lg" href="ch01.html">Start reading</a>{pdf_btn}<button class="btn lg" type="button" data-open-search>{ICON_SEARCH}Search the book</button></div>
+<div class="kx-author"><img class="ph" src="{IMG('author.jpg')}" alt="Portrait of {esc(BOOK['author'])}" width="64" height="80"><div><b>{esc(BOOK['author'])}</b><span>{esc(BOOK['author_role'])} · {esc(BOOK.get('affiliation',''))}</span></div><img class="uni" src="{IMG('uni-nouakchott.jpg')}" alt="University of Nouakchott" width="56" height="58"></div>
 <div class="invite" aria-hidden="true"><span class="hand">start with chapter 1</span>
 <svg viewBox="0 0 150 70"><path d="M8 6 C 40 2, 92 6, 118 26 C 132 37, 136 50, 131 62" fill="none" stroke="#ff5600" stroke-width="2" stroke-linecap="round"/>
 <path d="M122 54 L131 63 L139 53" fill="none" stroke="#ff5600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>

@@ -1,5 +1,5 @@
 # Kerogenix brand pieces shared by both editions (cover, mark, QR). Loaded by build.py.
-import random, qrcode
+import random, qrcode, base64, pathlib
 
 BOOK_URL = "kerogenix.vercel.app/book"
 
@@ -61,3 +61,12 @@ def STRATA_SVG(seed=7):
     return (f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
             '<defs><linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".5" stop-color="#000"/><stop offset="1" stop-color="#030303"/></linearGradient></defs>'
             "".join(out) + "</svg>")
+
+_IMG = pathlib.Path(__file__).resolve().parent.parent / "themes" / "img"
+def IMG(name):
+    """An image from themes/img as a data URI, so both editions embed it without copying files."""
+    data = (_IMG / name).read_bytes(); mime = "image/png" if name.endswith(".png") else "image/jpeg"
+    return f"data:{mime};base64," + base64.b64encode(data).decode()
+
+AUTHOR_BIO = ("Moussa Mohamed Sid’Ahmed is the founder of Kerogenix, the free guide for petroleum engineering students, "
+              "and directed this textbook. He is based in Mauritania and is affiliated with the University of Nouakchott.")

@@ -9,7 +9,7 @@ Build both editions from the single authoritative source in content/.
 Source of truth: content/book.json (metadata, order) + content/chapters/chNN.html (text, figures, TeX).
 Nothing in dist/ is edited by hand.
 """
-import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); from kerogenix_brand import KMARK, WORDMARK, QR_SVG, STRATA_SVG, BOOK_URL
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); from kerogenix_brand import KMARK, WORDMARK, QR_SVG, STRATA_SVG, BOOK_URL, IMG, AUTHOR_BIO
 import json, re, sys, html, shutil, subprocess, hashlib, time, collections
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -339,11 +339,14 @@ def build_pdf():
 <section class="cover"><div class="art">{STRATA_SVG()}</div>
 <div class="top"><span class="kx">{KMARK(22)}{WORDMARK(15)}</span><span>{esc(b['edition'])} · {esc(b['date'])}</span></div>
 <div class="titles"><div class="kick">A Kerogenix textbook · University edition</div><div class="h1">Petroleum Geology,<br>Mineralogy and <span>Petrography</span></div><p class="sub">An integrated university textbook, from source rock to reservoir and from prospect to well.</p></div>
-<div class="foot"><div class="who">{esc(b['author'])}<span>{esc(b['author_role'])}</span></div><div class="ed">21 chapters · exercises · glossary<br>Chinguetti · GTA · Brent · Forties · Johan Sverdrup</div></div>
+<div class="foot"><div class="whobox"><img class="uni" src="{IMG('uni-nouakchott.jpg')}" alt="University of Nouakchott"><div class="who">{esc(b['author'])}<span>{esc(b['author_role'])}<br>{esc(b.get('affiliation',''))}</span></div></div><div class="ed">21 chapters · exercises · glossary<br>Chinguetti · GTA · Brent · Forties · Johan Sverdrup</div></div>
 <div class="ribbon"><span>{BOOK_URL}</span><span class="tl">Every drop has a story. Learn to read it.</span><span class="qr">{QR_SVG()}</span></div></section>
 <section class="titlepage"><div><div class="kx-tp">{KMARK(16, ink="#0b0b0c", blue="#0007cb")}{WORDMARK(11, ink="#0b0b0c")}</div><div class="kicker">A Kerogenix textbook · {esc(b['edition'])}</div><h1>{esc(b['title'])}</h1><p class="sub">{esc(b['subtitle'])}</p><div class="rule"></div>
 <div class="who">{esc(b['author'])}<span>{esc(b['author_role'])}</span></div></div>
-<div class="ed">{esc(b['date'])}</div></section>
+<div class="tp-foot"><img class="uni" src="{IMG('uni-nouakchott.jpg')}" alt="University of Nouakchott"><div class="ed">{esc(b.get('affiliation',''))}<br>{esc(b['date'])}</div></div></section>
+<section class="front about"><h1 class="fm" id="about-the-author">About the author</h1><div class="about-grid"><img class="portrait" src="{IMG('author.jpg')}" alt="Portrait of {esc(b['author'])}">
+<div><p class="name">{esc(b['author'])}</p><p class="role">{esc(b['author_role'])} · {esc(b.get('affiliation',''))}</p><p>{esc(AUTHOR_BIO)}</p>
+<div class="about-logos"><img src="{IMG('uni-nouakchott.jpg')}" alt="University of Nouakchott"><span>{KMARK(14, ink="#0b0b0c", blue="#0007cb")}{WORDMARK(11, ink="#0b0b0c")}</span></div></div></div></section>
 {IMPRINT_HTML()}
 <section class="front"><h1 class="fm" id="contents">Contents</h1><div class="toc">{toc_html(pages)}</div></section>
 {HOWTO_HTML()}
