@@ -382,7 +382,21 @@ PP.seek=function(){
  tryIt()};
 window.addEventListener('hashchange',function(){if(/^#find=/.test(location.hash))PP.seek()});
 
-function init(){PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek()}
+/* The numbered sheets, in order. The homepage list (ol.sheets) in every language must match it,
+   and every title block reads "NN of" this many. Add a new sheet here and on the 5 homepages,
+   then run `python3 tools/check-sheets.py --fix` to update the written totals. */
+PP.SHEETS=['what-is.html','specialties/index.html','tools.html','opportunities.html','leaders.html','countries.html',
+ 'future.html','influence.html','sustainability.html','ai.html','glossary.html','roadmap.html','quiz.html','calculators.html'];
+/* Title blocks read "Sheet | 01 of 14", "Planche | 01 sur 14", "اللوحة | 01 من 14"...:
+   keep the sheet number and the word, set the total from PP.SHEETS. */
+PP.sheetTotal=function(){
+ var n=PP.SHEETS.length,lbl=/^(Sheet|Planche|Blatt|Lámina|اللوحة)$/,re=/^((?:\d\d|NN)(?:\.\d+)?\s+(?:of|sur|von|de|من)\s+)\d+$/;
+ document.querySelectorAll('.tb span+b').forEach(function(b){
+  var t=b.textContent.trim(),m=re.exec(t);
+  if(m&&lbl.test(b.previousElementSibling.textContent.trim())&&t!==m[1]+n)b.textContent=m[1]+n;
+ });
+};
+function init(){PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek();PP.sheetTotal()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
