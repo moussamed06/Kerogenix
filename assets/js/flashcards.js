@@ -104,7 +104,7 @@ function arCards(n){if(n===1)return 'بطاقة واحدة';if(n===2)return 'ب�
 function arDays(n){if(n===1)return 'يوم واحد';if(n===2)return 'يومان';if(n>=3&&n<=10)return n+' أيام';return n+' يوماً'}
 var LOC={en:'en-GB',fr:'fr-FR',de:'de-DE',es:'es-419',ar:'ar-u-nu-latn'};
 /* Level colours, surface to pay zone */
-var LCOL=['var(--edge)','#c3c7f4','#949bee','#5a62e3','#2f3bff','#0007cb','#ff5600'];
+var LCOL=['var(--edge)','light-dark(#c3c7f4,#2a2f6e)','light-dark(#949bee,#3c44a8)','light-dark(#5a62e3,#5a62e3)','light-dark(#2f3bff,#7c82ff)','light-dark(#0007cb,#b9bdff)','#ff5600'];
 
 /* All text that this page puts on screen, one set per language. */
 var STR = {
@@ -376,11 +376,11 @@ function renderStudy(snap){
   var nx=nextStep(p,k);
   return '<button type="button" class="fc-rate '+k+'" id="fc-'+k+'" data-rate="'+k+'"><span class="k" dir="ltr">'+(i+1)+'</span><span class="l">'+ESC(T.r[i])+'</span><span class="i">'+ESC(nx.days===0?T.againInt:T.days(nx.days))+'</span></button>'}).join('');
  $('fc-study').innerHTML='<div class="fc-shead"><button type="button" class="btn q" data-act="decks"><svg class="fc-flipx" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'+ESC(T.decks)+'</button>'+
-  '<h1 id="fc-sh1">'+ESC(deckName())+'</h1><span class="mono fc-of" aria-live="polite">'+ESC(of)+'</span></div>'+
+  '<h1 id="fc-sh1">'+ESC(deckName())+'</h1><span class="mono fc-of" id="fc-of" aria-live="polite">'+ESC(of)+'</span></div>'+
   '<div class="fc-drill" role="progressbar" aria-label="'+ESC(deckName())+'" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+S.idx+'" aria-valuetext="'+ESC(of)+'"><i style="width:'+(n?Math.round(S.idx/n*100):0)+'%"></i></div>'+
   '<div class="fc-cardwrap"><div class="fc-flip"><div class="fc-fin'+(S.flipped?' on':'')+(snap?' snap':'')+'">'+face(c,p,false)+face(c,p,true)+'</div></div>'+
   '<div class="fc-ctrl">'+(S.flipped?'<p class="mono fc-ask" id="fc-ask">'+ESC(T.ask)+'</p><div class="fc-rates" role="group" aria-labelledby="fc-ask">'+rates+'</div>':
-   '<button type="button" class="btn p fc-big" id="fc-show" data-act="flip">'+ESC(T.show)+'</button>')+
+   '<button type="button" class="btn p fc-big" id="fc-show" aria-describedby="fc-of fc-fterm" data-act="flip">'+ESC(T.show)+'</button>')+
   '<p class="mono fc-keys">'+ESC(T.keys)+'</p></div></div>';
  if(snap)requestAnimationFrame(function(){requestAnimationFrame(function(){var f=document.querySelector('.fc-fin');if(f)f.classList.remove('snap')})});
 }
