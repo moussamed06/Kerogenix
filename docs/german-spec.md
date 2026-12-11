@@ -1,4 +1,4 @@
-# PetroPath German version: rules for every translator
+# Kerogenix German version: rules for every translator
 
 German pages are full copies of the English pages under `de/`, with the same file names:
 `index.html` → `de/index.html`, `specialties/drilling.html` → `de/specialties/drilling.html`.
@@ -16,8 +16,8 @@ The language list in the nav is added by petropath.js; do not build it. Shared U
   (e.g. `what-is.html`, `specialties/index.html`, `../tools.html` from de/specialties) so readers stay in German.
   External links (https://...) unchanged.
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-de.js`, `../assets/js/petropath.js` (all defer), then any page script (home.js etc.) exactly as in the English page.
-- Add alternates after the icon link: `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">` and `hreflang="de"` → `https://petropath.vercel.app/de/PATH` (PATH empty for index.html, else e.g. `tools.html`, `specialties/drilling.html`).
-- `<title>` and meta description in German, keep "| PetroPath". The brand name PetroPath stays. Logo SVG unchanged.
+- Add alternates after the icon link: `<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/PATH">` and `hreflang="de"` → `https://kerogenix.vercel.app/de/PATH` (PATH empty for index.html, else e.g. `tools.html`, `specialties/drilling.html`).
+- `<title>` and meta description in German, keep "| Kerogenix". The brand name Kerogenix stays. Logo SVG unchanged.
 
 ## What to translate
 - ALL visible text: nav, headings, paragraphs, tables, buttons, labels, footer, title blocks, prev/next, skip link, aria-labels, alt text, `<title>`/`<desc>` of SVGs, and visible `<text>` labels inside SVG drawings.

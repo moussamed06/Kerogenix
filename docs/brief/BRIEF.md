@@ -1,11 +1,11 @@
-# PetroPath brief
+# Kerogenix brief
 
 **Self-authored under explicit creative delegation.** Moussa (owner) said on 2026-12-05: "You are the director i only care about finishing the project as good as possible." Answers in quotes are Moussa's own words; everything else is the director's call.
 
 ## What it is
 A free website, open to every petroleum engineering student in the world, that answers (Moussa's list):
 "What's petroleum eng · Its specialitys · Opportunities · Tools used in every aspect of it · Sector leader · Countries leading · Future · And global influence and sustainability and ai influence on petroleum eng".
-English only. Name: PetroPath.
+English only. Name: Kerogenix.
 
 ## The eight Scrollcraft topics
 1. **Vibe:** precise, curious, ambitious, honest. References: an engineer's drawing set with title blocks; a well-site geologist's field notebook; the calm explanatory tone of a good textbook figure. *(director's call)*
@@ -17,4 +17,4 @@ English only. Name: PetroPath.
 5. **Signature move:** scrolling drills the well. Depth counter in metres, casing strings appear as you pass their shoe depths, the log track draws itself beside the bore.
 6. **Aesthetic family:** editorial / technical-drawing, not premium-minimal glossy. Moussa rejected the first sample as "so ai"; chose "Real engineering drawings".
 7. **World:** distinct scenes (chapters), tied together by the one well on the homepage. No continuous camera flight.
-8. **Assets:** PetroPath logo (logo.svg), the visual identity reference (docs/brief/visual-identity-reference.md: style only, no third-party names or assets). No photos; no paid image generation. All visuals are drawn SVG engineering drawings.
+8. **Assets:** Kerogenix logo (logo.svg), the visual identity reference (docs/brief/visual-identity-reference.md: style only, no third-party names or assets). No photos; no paid image generation. All visuals are drawn SVG engineering drawings.

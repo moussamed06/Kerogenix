@@ -1,4 +1,4 @@
-# PetroPath build plan
+# Kerogenix build plan
 
 Spec: docs/superpowers/specs/2026-12-05-petropath-design.md · Brief: docs/brief/BRIEF.md · Approved look: docs/brief/approved-sample-sheet.html
 

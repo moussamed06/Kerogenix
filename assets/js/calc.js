@@ -1,4 +1,4 @@
-/* PetroPath calculators (Sheet 14). Numbers, units and maths live here; every word lives in data/calculators.json
+/* Kerogenix calculators (Sheet 14). Numbers, units and maths live here; every word lives in data/calculators.json
    (and data/<lang>/calculators.json), so a translation never touches the maths.
    All maths runs in oilfield units. SI inputs are converted to oilfield on the way in and back on the way out. */
 (function(){

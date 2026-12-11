@@ -1,4 +1,4 @@
-# PetroPath Spanish version: rules for every translator
+# Kerogenix Spanish version: rules for every translator
 
 Spanish pages are full copies of the ENGLISH pages under `es/`, with the same file names:
 `index.html` → `es/index.html`, `specialties/drilling.html` → `es/specialties/drilling.html`.
@@ -17,8 +17,8 @@ The language switch is added to the nav automatically by petropath.js: do not ad
   External links (https://...) unchanged. Check `src=`, `href=`, `url(` and `poster=`/`data-*` attributes that point at shared files (videos, images).
 - Google Fonts link stays exactly as in English. No rtl.css.
 - Scripts in this order: `../assets/js/data.js`, `../assets/js/data-es.js`, `../assets/js/petropath.js` (all defer), then any page script (e.g. `../assets/js/home.js`).
-- Alternates: keep/add `<link rel="alternate" hreflang="en" href="https://petropath.vercel.app/PATH">`, `hreflang="ar"` → `/ar/PATH`, and `hreflang="es"` → `/es/PATH`.
-- `<title>` and meta description in Spanish, keep "| PetroPath". The brand name PetroPath and the logo SVG are unchanged.
+- Alternates: keep/add `<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/PATH">`, `hreflang="ar"` → `/ar/PATH`, and `hreflang="es"` → `/es/PATH`.
+- `<title>` and meta description in Spanish, keep "| Kerogenix". The brand name Kerogenix and the logo SVG are unchanged.
 
 ## What to translate
 - ALL visible text: nav, headings, paragraphs, tables, buttons, labels, footer, title blocks, prev/next, skip link, aria-labels, alt text, `<title>`/`<desc>` of SVGs, visible `<text>` labels in SVG drawings, `<noscript>` notes, "Loading…" placeholders.
