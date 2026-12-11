@@ -1,0 +1,554 @@
+<article class="chapter" id="ch15" data-num="15">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic circulation loop of a drilling well"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><path d="M120 300 L1620 300" stroke="#1F2023" stroke-opacity=".5" stroke-width="2"/><path d="M700 300 L700 860 M1000 300 L1000 860" stroke="#1F2023" stroke-opacity=".6" stroke-width="3" fill="none"/><path d="M800 300 L800 820" stroke="#1E4D52" stroke-width="14" fill="none"/><rect x="780" y="820" width="40" height="40" fill="#A65A2E"/><path d="M800 380 L800 700" stroke="#1E4D52" stroke-width="3" stroke-dasharray="14 12" marker-end="url(#a)"/><path d="M900 860 L900 360" stroke="#A65A2E" stroke-width="3" stroke-dasharray="14 12"/><path d="M900 380 L900 340" stroke="#A65A2E" stroke-width="3"/><rect x="220" y="180" width="200" height="110" fill="#1E4D52" fill-opacity=".18" stroke="#1E4D52" stroke-width="2"/><text x="240" y="245" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">mud pits</text><rect x="520" y="200" width="150" height="70" fill="#1F2023" fill-opacity=".12" stroke="#1F2023" stroke-opacity=".6" stroke-width="2"/><text x="535" y="245" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">pump</text><rect x="1100" y="200" width="200" height="90" fill="#A65A2E" fill-opacity=".18" stroke="#A65A2E" stroke-width="2"/><text x="1120" y="250" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">shaker</text><text x="1040" y="420" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">sample point</text><text x="820" y="560" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">drill string</text><text x="1020" y="600" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">annulus ↑</text><text x="820" y="880" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">bit</text><text x="120" y="960" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".55" font-size="20">hypothetical, not to scale</text></svg><span class="tag t-orig">Original · Conceptual</span></div>
+<p class="cap"><span class="no">Fig. 15.0</span><span class="lead">Every number the geologist reads at the wellsite comes through a circulation loop that the geologist did not design.</span> Schematic circulation loop of a drilling well (original conceptual drawing, not to scale, no specific rig). Mud travels down the string, out at the bit, and back up the annulus to the shaker, where the sample is taken.<span class="src">Original. <span class="tag t-orig">Original · Conceptual</span></span></p>
+<div class="op-intro"><div><p>The cuttings, the rate of penetration, the gas and the mud returns all come from a process that the geologist did not design. Each of them can mislead: a change in the drilling parameters can look like a change in the rock, a fluid in the mud can look like oil in the formation, and a depth measured along the hole can be taken for a depth below the surface.</p><p>This chapter gives the geologist enough drilling to observe, interpret and record correctly at the wellsite. It covers the rigs and well types, the drill string and bit, the drilling fluid and the hydrostatic and circulating pressures it exerts, the casing that isolates the hole, the kick and the blowout preventer, and the directional and logging-while-drilling tools that place the well in the rock. It does not cover hydraulics design, bottom-hole-assembly design, cement engineering or rig mechanics.</p><p>By the end of this chapter the student should be able to:</p></div>
+<div class="lo"><h3>Learning objectives</h3><p class="pre">After studying this chapter you should be able to:</p><ol><li>Name the main rig classes and state which are bottom-supported and which float.</li><li>Compute hydrostatic pressure with true vertical depth, and explain why measured depth overstates it in a deviated well.</li><li>Distinguish equivalent circulating density from static mud weight, and state when each governs a decision.</li><li>Explain how bit type, drilling parameters and lithology each change the rate of penetration, and why a rate change alone does not identify a lithology.</li><li>State the primary and secondary kick indicators and the role of the geologist in reporting them.</li><li>Distinguish MWD from LWD and state the depth offset that matters when picking a formation top.</li></ol></div></div>
+<ol class="op-toc"><li><b>15.1</b>Rigs and well types, including deep water</li><li><b>15.2</b>Drill string, bits and cuttings quality</li><li><b>15.3</b>Drilling fluids, hydrostatic pressure and ECD</li><li><b>15.4</b>Casing and cementing: an overview</li><li><b>15.5</b>Well control</li><li><b>15.6</b>Directional drilling, MWD, LWD and geosteering</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Box 15.1 · Five rules used throughout this chapter</span><ul class=""><li><span>Use true vertical depth (TVD) for every pressure calculation. Measured depth (MD) is a path length, not a depth.</span></li><li><span>A rate change is a change in the drilling process until a second measurement says otherwise.</span></li><li><span>Fluids in the mud can mimic fluids in the formation. Test the sample and the mud before reading a show.</span></li><li><span>The geologist reports; the drilling team controls the well. Stop-work authority is treated in Chapter 20.</span></li><li><span>Every worked number is invented unless its source is named, and any constant that was not checked is marked as such.</span></li></ul></div>
+<h2 class="sec" id="s15.1"><span class="n">15.1</span>Rigs and well types, including deep water</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>rig</dt><dd><span class="fr">fr. appareil de forage</span></dd><dt>jackup</dt><dd><span class="fr">fr. auto-élévatrice (jackup)</span></dd><dt>semisubmersible</dt><dd><span class="fr">fr. semi-submersible</span></dd><dt>drillship</dt><dd><span class="fr">fr. navire de forage</span></dd><dt>mud-circulation path</dt><dd><span class="fr">fr. circuit de boue</span></dd></dl></aside>
+<p>A well is drilled from a rig, and the rig class limits the water depths, loads and hazards that the programme must accept. The Bureau of Safety and Environmental Enforcement (BSEE) glossary of drilling terms defines the classes used in US practice [G; BSEE 2005]. Land rigs stand on the ground. Bottom-supported offshore rigs, such as jackups and submersibles, rest on the seabed. Floating rigs, such as semisubmersibles and drillships, hold position with a dynamic or mooring system in deeper water.</p>
+<p>Each class has a practical depth range. One oilfield review gives roughly 9 to 105 m for jackups, with some heavy-duty units rated to about 168 m, and it places the deepest water in the domain of floating units [S; Varhaug 2011]. This is a single source, and other rig databases may give different ranges. Water depth is one of several selection variables. The others are the deck load, the environment and the depth at which the casing must be set.</p>
+<p>The drilling fluid leaves the surface through the pumps, descends the drill string, exits at the bit and returns up the annulus to the surface, where it passes over the shaker that separates the cuttings. This circulation path is the basis of all mud logging, because the cuttings and gas reach the surface with a delay that depends on the volume of the hole and the rate of circulation (Chapter 16).</p>
+<p><strong>Figure 15.1 — Rig and mud-circulation schematic</strong>. A simplified rig showing the path pits → pump → drill string → bit → annulus → return line → shaker, with the sample point and the geologist's observation points marked. The figure is conceptual and shows no specific rig.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:24.173239</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Rig and mud-circulation schematic (generic rig)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 23.8464 108.184671 
+L 100.5696 108.184671 
+Q 104.7168 108.184671 104.7168 104.037678 
+L 104.7168 68.788241 
+Q 104.7168 64.641248 100.5696 64.641248 
+L 23.8464 64.641248 
+Q 19.6992 64.641248 19.6992 68.788241 
+L 19.6992 104.037678 
+Q 19.6992 108.184671 23.8464 108.184671 
+z
+" clip-path="url(#p055297cfee)" style="fill: #ece6d9; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="62.208" y="88.10169" transform="rotate(-0 62.208 88.10169)">mud pits</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 137.8944 108.184671 
+L 204.2496 108.184671 
+Q 208.3968 108.184671 208.3968 104.037678 
+L 208.3968 68.788241 
+Q 208.3968 64.641248 204.2496 64.641248 
+L 137.8944 64.641248 
+Q 133.7472 64.641248 133.7472 68.788241 
+L 133.7472 104.037678 
+Q 133.7472 108.184671 137.8944 108.184671 
+z
+" clip-path="url(#p055297cfee)" style="fill: #ece6d9; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="171.072" y="88.101436" transform="rotate(-0 171.072 88.101436)">pump</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 241.5744 108.184671 
+L 318.2976 108.184671 
+Q 322.4448 108.184671 322.4448 104.037678 
+L 322.4448 68.788241 
+Q 322.4448 64.641248 318.2976 64.641248 
+L 241.5744 64.641248 
+Q 237.4272 64.641248 237.4272 68.788241 
+L 237.4272 104.037678 
+Q 237.4272 108.184671 241.5744 108.184671 
+z
+" clip-path="url(#p055297cfee)" style="fill: #ece6d9; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="279.936" y="88.10169" transform="rotate(-0 279.936 88.10169)">standpipe / hose</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 241.5744 191.124524 
+L 318.2976 191.124524 
+Q 322.4448 191.124524 322.4448 186.977531 
+L 322.4448 151.728094 
+Q 322.4448 147.581101 318.2976 147.581101 
+L 241.5744 147.581101 
+Q 237.4272 147.581101 237.4272 151.728094 
+L 237.4272 186.977531 
+Q 237.4272 191.124524 241.5744 191.124524 
+z
+" clip-path="url(#p055297cfee)" style="fill: #ece6d9; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="279.936" y="171.041543" transform="rotate(-0 279.936 171.041543)">drill string</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 241.5744 274.064377 
+L 318.2976 274.064377 
+Q 322.4448 274.064377 322.4448 269.917384 
+L 322.4448 234.667947 
+Q 322.4448 230.520954 318.2976 230.520954 
+L 241.5744 230.520954 
+Q 237.4272 230.520954 237.4272 234.667947 
+L 237.4272 269.917384 
+Q 237.4272 274.064377 241.5744 274.064377 
+z
+" clip-path="url(#p055297cfee)" style="fill: #c9b98f; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="279.936" y="253.981396" transform="rotate(-0 279.936 253.981396)">bit</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 355.6224 191.124524 
+L 432.3456 191.124524 
+Q 436.4928 191.124524 436.4928 186.977531 
+L 436.4928 151.728094 
+Q 436.4928 147.581101 432.3456 147.581101 
+L 355.6224 147.581101 
+Q 351.4752 147.581101 351.4752 151.728094 
+L 351.4752 186.977531 
+Q 351.4752 191.124524 355.6224 191.124524 
+z
+" clip-path="url(#p055297cfee)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="393.984" y="171.041543" transform="rotate(-0 393.984 171.041543)">annulus</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 355.6224 274.064377 
+L 432.3456 274.064377 
+Q 436.4928 274.064377 436.4928 269.917384 
+L 436.4928 234.667947 
+Q 436.4928 230.520954 432.3456 230.520954 
+L 355.6224 230.520954 
+Q 351.4752 230.520954 351.4752 234.667947 
+L 351.4752 269.917384 
+Q 351.4752 274.064377 355.6224 274.064377 
+z
+" clip-path="url(#p055297cfee)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="393.984" y="253.981396" transform="rotate(-0 393.984 253.981396)">return line</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 448.9344 274.064377 
+L 504.9216 274.064377 
+Q 509.0688 274.064377 509.0688 269.917384 
+L 509.0688 234.667947 
+Q 509.0688 230.520954 504.9216 230.520954 
+L 448.9344 230.520954 
+Q 444.7872 230.520954 444.7872 234.667947 
+L 444.7872 269.917384 
+Q 444.7872 274.064377 448.9344 274.064377 
+z
+" clip-path="url(#p055297cfee)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="476.928" y="253.903454" transform="rotate(-0 476.928 253.903454)">shaker</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 600; font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #a65a2e" x="476.928" y="212.433528" transform="rotate(-0 476.928 212.433528)">sample</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #a65a2e" x="476.928" y="290.137679" transform="rotate(-0 476.928 290.137679)">observation point</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.056383" transform="rotate(-0 20.736 316.056383)">simplified path; not a specific rig; the geologist observes at the shaker and the pits</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 103.68 86.412959 
+Q 119.232 86.412959 133.665966 86.412959 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 130.065966 84.612959 
+L 133.665966 86.412959 
+L 130.065966 88.212959 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 207.36 86.412959 
+Q 222.912 86.412959 237.345966 86.412959 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 233.745966 84.612959 
+L 237.345966 86.412959 
+L 233.745966 88.212959 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 279.936 107.147923 
+Q 279.936 127.882886 279.936 147.499815 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 281.736 143.899815 
+L 279.936 147.499815 
+L 278.136 143.899815 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 279.936 190.087776 
+Q 279.936 210.822739 279.936 230.439668 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 281.736 226.839668 
+L 279.936 230.439668 
+L 278.136 226.839668 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 321.408 252.292665 
+Q 336.96 252.292665 351.393966 252.292665 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 347.793966 250.492665 
+L 351.393966 252.292665 
+L 347.793966 254.092665 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 393.984 241.925184 
+Q 419.904 241.925184 444.705966 241.925184 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 441.105966 240.125184 
+L 444.705966 241.925184 
+L 441.105966 243.725184 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 362.88 190.087776 
+Q 362.88 210.822739 362.88 230.439668 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 364.68 226.839668 
+L 362.88 230.439668 
+L 361.08 226.839668 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 352.512 169.352812 
+Q 336.96 169.352812 322.526034 169.352812 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 326.126034 171.152812 
+L 322.526034 169.352812 
+L 326.126034 167.552812 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 321.408 210.822739 
+Q 336.96 210.822739 351.393966 210.822739 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 347.793966 209.022739 
+L 351.393966 210.822739 
+L 347.793966 212.622739 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 476.928 231.557702 
+Q 476.928 169.352812 476.928 108.265957 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 475.128 111.865957 
+L 476.928 108.265957 
+L 478.728 111.865957 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 476.928 107.147923 
+Q 290.304 107.147923 104.798034 107.147923 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 108.398034 108.947923 
+L 104.798034 107.147923 
+L 108.398034 105.347923 
+z
+" clip-path="url(#p055297cfee)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 456.192 304.130073 
+Q 469.152 293.762592 481.238945 284.093519 
+" clip-path="url(#p055297cfee)" style="fill: none; stroke: #a65a2e; stroke-linecap: round"/>
+    <path d="M 477.303346 284.936762 
+L 481.238945 284.093519 
+L 479.552179 287.747944 
+z
+" clip-path="url(#p055297cfee)" style="fill: #a65a2e; stroke: #a65a2e; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · conceptual; flow path simplified</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p055297cfee">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 15.1</span><span class="lead">Rig and mud-circulation schematic.</span> Simplified rig showing the circulation path: pits, pump, drill string, bit, annulus, return line and shaker, with the sample point and the geologist’s observation points marked. The figure is conceptual and shows no specific rig.<span class="src">Original conceptual; circulation path and BHA parts from Varhaug (2011) text, to verify component definitions. <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p>Deep-water top-hole drilling has its own constraints. The seabed is often weak and the window between the pore pressure and the fracture pressure near the surface is narrow. Operators may drill the top hole without a riser, and they may jet the conductor into the seabed rather than cement it. The trade literature describes riserless drilling with casing in deep water [S; Pritchard and Kotow 2009]. A study for the US regulator examined how the conductor setting depth should be chosen in shallow water, and it concluded that the depth should be decided for each well rather than by tradition [G; Tu et al. 2005].</p>
+<p>Chinguetti-1, offshore Mauritania, is a deep-water example. A trade article reports a water depth of 800 m, a semisubmersible rig and a total depth of 2,620 m [S; Offshore magazine 2002]. The water depth is reported by one trade source and other sources give different values, so the value should be cited as reported and not as a survey result. The Greater Tortue–Ahmeyim (GTA) project's operator gives water depths up to about 2,850 m [O; Kosmos Energy].</p>
+<p><strong>Failure modes to teach.</strong> Treating water depth as the only rig-selection variable. Showing a deep-water casing programme with onshore depths. Forgetting that top-hole hazards are decided before the rig arrives.</p>
+<h2 class="sec" id="s15.2"><span class="n">15.2</span>Drill string, bits and cuttings quality</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>drill string</dt><dd><span class="fr">fr. train de tiges</span></dd><dt>bottom-hole assembly (BHA)</dt><dd><span class="fr">fr. garniture de fond (BHA)</span></dd><dt>rate of penetration (ROP)</dt><dd><span class="fr">fr. vitesse d’avancement (ROP)</span></dd><dt>drilling break</dt><dd><span class="fr">fr. rupture de forage</span></dd><dt>drill-bit metamorphism</dt><dd><span class="fr">fr. métamorphisme de trépan</span></dd></dl></aside>
+<p>The drill string is the column of pipe that carries the bit and transmits rotation and weight to it. At its base is the bottom-hole assembly (BHA), which holds the bit, the drill collars and the tools that measure the trajectory. The geologist needs only the function of each part: the bit cuts the rock, the drill string carries the fluid and the force, and the BHA holds the tools close to the bit.</p>
+<p>The bit type controls the shape and size of the cuttings that reach the surface. A polycrystalline diamond compact (PDC) bit shears the rock, and the trade literature reports that its cuttings are finer and more uniform, around 1 to 2 mm [S; Canstrat learning-centre page; Skea et al. 2018]. A roller-cone bit crushes the rock with teeth, and its cuttings size depends on the tooth length and the hardness of the rock. Roller-cone cuttings are often described as better for sampling in hard, abrasive formations, but the sources for this are title-level or trade-level and should be read before they are cited as more than a claim.</p>
+<p>Bit wear changes the sample. A worn bit produces very small cuttings, and a geologist who describes those samples without noting the wear may misjudge the lithology [C; Guzman 2003]. A bit that drills hard rock for a long time can also alter the cuttings through heat and mechanical stress, a process called drill-bit metamorphism, which can make a sample look like a different rock or can produce a false show [C; Wenger et al. 2009].</p>
+<p>The rate of penetration (ROP) depends on the weight on bit (WOB), the rotational speed (RPM), the bit condition, the formation and the hydraulics [K; Mitchell and Miska 2011; Bourgoyne et al. 1986]. A rise in ROP therefore has several possible causes. A drilling break is a sudden increase in ROP, often about twice the previous value or more. It can reflect a change in lithology, a change in pore pressure, or both, and a flow-check is needed to choose between them [K; Penn State PNG 301].</p>
+<p>ROP alone does not identify lithology. A study of two wells in the Volve field showed that the rate of penetration did not predict lithology reliably without other measurements [P; Khalifa et al. 2023]. Worked Example 15.2 shows a ROP doubling that coincides with a change in the drilling parameters.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 15.2 · <span class="t">A ROP step with a parameter change</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). A 12¼ in. PDC bit drills a sand-bearing interval in water-based mud of 1,320 kg m⁻³ (11.02 ppg). At 2,432 m the weight on bit and the rotation are raised at the same time. Table 15.1 gives the interval means. All values are invented.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 15.1</span><b>Mean ROP, WOB, RPM and sand-type fraction for Worked Example 15.2, invented well.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Interval</th><th>Mean ROP (m h⁻¹)</th><th>WOB kN [klbf]</th><th>RPM</th><th>Sand-type fraction in shaker samples (%)</th></tr></thead><tbody><tr><td>2,400–2,430 m</td><td>12.00</td><td>80 <span class="ans">[18.0]</span></td><td>100</td><td>6.4</td></tr><tr><td>2,435–2,450 m</td><td>24.23</td><td>140 <span class="ans">[31.5]</span></td><td>120</td><td>27.5</td></tr><tr><td>2,455–2,470 m</td><td>14.2–19.8 (falling)</td><td>140 <span class="ans">[31.5]</span></td><td>120</td><td>10.0</td></tr></tbody></table></div></div>
+<p>The ROP ratio is 2.02, the WOB ratio 1.75 and the RPM ratio 1.20. The parameter change alone could account for most of the doubling if the ROP responds strongly to weight and speed, and the sources do not give a value for those responses that could be used here. The sand-type fraction rises at the same time, which is consistent with a lithology change, but it is also consistent with cuttings produced faster by the harder drilling. Two possible readings must be kept open.</p>
+<p>The decision is therefore that the 2,432 m step is a possible lithology change, not a confirmed one. A formation top must not be logged on the ROP alone. The further data needed are the LWD gamma ray and resistivity, a sample depth confirmed against the lag (Chapter 16), a short interval drilled at the old WOB and RPM, the total gas and flow-check status, the bit and BHA record, and the hole angle. After 2,450 m, with the parameters held constant, the ROP falls by about 38 % over a bit life of roughly 1.2 h while the sand-type fraction also falls. A fall of that size from bit wear alone in so short a time would be large, but wear is not excluded.</p>
+<p><strong>Failure modes to teach.</strong> Logging a formation top on a ROP step that coincides with a change in WOB or RPM. Ignoring bit wear when the ROP falls. Describing PDC cuttings as if they were roller-cone cuttings. Using a drilling break without a flow-check.</p>
+<h2 class="sec" id="s15.3"><span class="n">15.3</span>Drilling fluids, hydrostatic pressure and ECD</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>water-based mud (WBM)</dt><dd><span class="fr">fr. boue à base d’eau (WBM)</span></dd><dt>oil-based mud (OBM)</dt><dd><span class="fr">fr. boue à base d’huile (OBM)</span></dd><dt>equivalent circulating density (ECD)</dt><dd><span class="fr">fr. densité équivalente de circulation (ECD)</span></dd><dt>hydrostatic pressure</dt><dd><span class="fr">fr. pression hydrostatique</span></dd><dt>carbide lag</dt><dd><span class="fr">fr. retard au carbure (carbide lag)</span></dd></dl></aside>
+<p>The drilling fluid, or mud, has three jobs that matter to the geologist: it carries the cuttings to the surface, it cools and lubricates the bit, and it exerts a pressure on the walls of the hole that must balance the pressure of the formation fluids. Water-based mud (WBM) is used in about 80 % of wells according to one undated encyclopaedia entry, which should be checked against a second source. Oil-based mud (OBM) and synthetic-based mud use a continuous phase of oil or synthetic fluid, usually with brine inside the droplets as an invert emulsion. OBM is chosen for shale stability and lubricity.</p>
+<p>The fluid type changes what the geologist can observe. Carbide lag is an unreliable test for gas in OBM and synthetic mud, and a pipe dope can fluoresce and give a false show. The sample should be washed in base fluid before it is examined [I; PetroWiki]. Under OBM, native hydrocarbons in the formation can fluoresce, and the mud itself can fluoresce as well. Patent literature describes a method for telling them apart [S; US patents 4, 609, 821 and 5, 084, 617]. A study in the Society of Petroleum Engineers (SPE) series on native hydrocarbons under OBM is also relevant [P; Reyes 1994].</p>
+<p>Resistivity logs are affected by the mud as well. OBM is resistive, and some LWD resistivity tools work only with a resistive mud [S; Bonner et al. 1993]. The sensor responds to the formation before deep invasion, but a spurt of mud filtrate can mask the true resistivity near the hole [S; Bonner et al. 1993].</p>
+<h3 class="sub">Hydrostatic pressure and ECD</h3>
+<p>The pressure exerted by a static fluid column depends on its density and on its true vertical height:</p>
+<div class="eq wide"><div class="m">$$P = \rho\, g\, h, \qquad h = \mathrm{TVD}\tag{15.1}$$</div></div>
+<p>where ρ is the fluid density in kg m⁻³, g = 9.81 m s⁻² and h is the true vertical depth. Field units give the same result in a familiar form:</p>
+<div class="eq wide"><div class="m">$$P[\mathrm{psi}] = 0.052 \times \mathrm{MW}[\mathrm{ppg}] \times \mathrm{TVD}[\mathrm{ft}]\tag{15.2}$$</div></div>
+<p>where 0.052 is a rounded constant. Equation (15.2) differs from Equation (15.1) by one to three psi in the example below.</p>
+<p>When the pumps run, the fluid in the annulus also resists the flow, and the pressure at the bottom of the hole is higher than the static pressure. The equivalent circulating density (ECD) expresses this extra pressure as a density:</p>
+<div class="eq wide"><div class="m">$$\mathrm{ECD} = \rho + \frac{\Delta P_{\mathrm{ann}}}{g\, \mathrm{TVD}}\tag{15.3}$$</div></div>
+<p>where ΔP<sub>ann</sub> is the annular friction loss from the bottom of the hole to the surface. The equivalent mud weight at a depth is the pressure divided by g times the depth:</p>
+<div class="eq wide"><div class="m">$$\mathrm{EMW} = \frac{P}{g\, \mathrm{TVD}}\tag{15.4}$$</div></div>
+<p>ECD is therefore not a mud weight in the sense used on the rig. It is a pressure expressed as a density, and it falls back to the static density when the pumps stop. Surge and swab effects, which come from moving the pipe, are separate effects and are not covered here.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 15.1 · <span class="t">TVD, MD and ECD in a build-and-hold well</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). All inputs are invented. The well is vertical to a kick-off point (KOP) at 800 m, then builds at 3° per 30 m to 60°, then holds to a measured depth of 3,500 m (11,483 ft). The radius of the build is R = 180/(π · BUR), with the build rate BUR in degrees per metre, so R = 572.96 m. The end of the build is at MD 1,400 m, where the TVD is KOP + R sin 60° = 1,296.2 m. The mud density is 1,200 kg m⁻³ (10.01 ppg). The pore-pressure equivalent is 1,050 kg m⁻³, the annular friction loss is 2.40 MPa (348 psi), and an invented fracture equivalent is 1,320 kg m⁻³ (11.02 ppg).</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 15.2</span><b>Hydrostatic pressure with TVD and with the wrong MD, invented deviated well.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>MD m (ft)</th><th>Inclination (°)</th><th>TVD m (ft)</th><th>P with TVD, MPa [psi]</th><th>P with MD (wrong), MPa [psi]</th><th>Error, MPa</th></tr></thead><tbody><tr><td>800 (2,625)</td><td>0</td><td>800 (2,625)</td><td>9.42 <span class="ans">[1,366]</span></td><td>9.42 <span class="ans">[1,366]</span></td><td>0.00</td></tr><tr><td>1,400 (4,593)</td><td>60</td><td>1,296.2 (4,253)</td><td>15.26 <span class="ans">[2,213]</span></td><td>16.48 <span class="ans">[2,390]</span></td><td>+1.22</td></tr><tr><td>2,200 (7,218)</td><td>60</td><td>1,696.2 (5,565)</td><td>19.97 <span class="ans">[2,896]</span></td><td>25.90 <span class="ans">[3,756]</span></td><td>+5.93</td></tr><tr><td>3,000 (9,843)</td><td>60</td><td>2,096.2 (6,877)</td><td>24.68 <span class="ans">[3,579]</span></td><td>35.32 <span class="ans">[5,122]</span></td><td>+10.64</td></tr><tr><td>3,500 (11,483)</td><td>60</td><td>2,346.2 (7,697)</td><td>27.62 <span class="ans">[4,006]</span></td><td>41.20 <span class="ans">[5,976]</span></td><td>+13.58</td></tr></tbody></table></div></div>
+<p>At TD the ratio of MD to TVD is 1.492, so using MD overstates the hydrostatic pressure by 13.58 MPa, or 49 %. The pore pressure at the TD TVD is 24.17 MPa (3,505 psi). The overbalance computed with TVD is 3.45 MPa (501 psi); the overbalance computed with MD is about 17.0 MPa, a false comfort. The ECD at TD is 1,304 kg m⁻³ (10.88 ppg), an increment of 104 kg m⁻³ (0.87 ppg). The circulating bottom-hole pressure is 30.02 MPa (4,354 psi), made up of 27.62 MPa static and 2.40 MPa friction. The field-form cross-check gives 10.884 ppg against 10.885 ppg from SI, which is within the rounding of Equation (15.2). Against the invented window, the ECD stays below the fracture equivalent until the friction loss reaches 2.76 MPa (401 psi). With the pumps off, the ECD returns to 1,200 kg m⁻³. Choosing the mud weight itself is the subject of Chapter 14.</p>
+<p><strong>Failure modes to teach.</strong> Using MD for hydrostatic pressure in a deviated well. Calling ECD a mud weight. Forgetting that ECD falls to the static density when the pumps stop. Assuming WBM and OBM give the same log response.</p>
+<h2 class="sec" id="s15.4"><span class="n">15.4</span>Casing and cementing: an overview</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>casing</dt><dd><span class="fr">fr. tubage</span></dd><dt>conductor</dt><dd><span class="fr">fr. conducteur</span></dd><dt>leak-off test (LOT)</dt><dd><span class="fr">fr. test de perte (LOT)</span></dd><dt>primary cementing</dt><dd><span class="fr">fr. cimentation primaire</span></dd></dl></aside>
+<p>Casing is the steel pipe that lines the hole. It isolates the formations, prevents the hole from collapsing, carries the pressure-control equipment and provides the path for production. Casing is set in telescoping strings, each smaller than the one above it, so that the hole can be drilled deeper with the mud weight that the formation allows. The conductor is the first and largest string; the surface casing follows, then intermediate casing where needed, then the production casing or a liner [S; Varhaug 2011; SLB Energy Glossary]. An example table in the same review gives sizes of 36, 24½, 16 and 13⅜ in. for successive strings. These sizes illustrate the telescoping principle and are not a deep-water standard.</p>
+<p>The depth of each casing point is set so that the next section can be drilled with the mud weight the formation allows. The leak-off test is the procedure used to measure the strength of the formation below the shoe, and the casing is set when a further increase in mud weight would fracture the formation [S; Varhaug 2011]. The geologist contributes to the decision with formation tops, pore-pressure transitions and shows. The narrow margins between pore and fracture pressure that some wells show make these inputs important [G; Holand and Skalle 2001].</p>
+<p><strong>Figure 15.2 — Deep-water casing scheme, schematic</strong>. Telescoping casing strings below a seafloor wellhead in deep water: a jetted conductor, then surface casing, intermediate casing and production casing or liner, with the riser and BOP after the surface casing and the shallow hazard zone (shallow gas, shallow water flow, hydrates) shown at the top. The narrowing pore-pressure and fracture window is drawn schematically at the side. Sizes and depths are illustrative, not a design. The drawing is labelled "schematic, not to scale".</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:24.193270</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 0 283.39511 
+L 518.4 283.39511 
+L 518.4 314.497555 
+L 0 314.497555 
+z
+" clip-path="url(#pcb0b86c3db)" style="fill: #cfc7b6; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 0 221.19022 
+L 93.312 241.925184 
+L 186.624 200.455257 
+L 362.88 231.557702 
+L 518.4 210.822739 
+L 518.4 293.762592 
+L 0 293.762592 
+z
+" clip-path="url(#pcb0b86c3db)" style="fill: #6b6a5e; opacity: 0.2; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 0 86.412959 
+L 518.4 86.412959 
+L 518.4 76.045478 
+L 0 76.045478 
+z
+" clip-path="url(#pcb0b86c3db)" style="fill: #ece6d9; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 155.52 44.943033 
+L 196.992 44.943033 
+L 196.992 24.20807 
+L 155.52 24.20807 
+z
+" clip-path="url(#pcb0b86c3db)" style="fill: #c9b98f; stroke: #1f2023; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 362.88 117.515404 
+L 425.088 117.515404 
+L 425.088 86.412959 
+L 362.88 86.412959 
+z
+" clip-path="url(#pcb0b86c3db)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Deep-water casing scheme, schematic (telescoping strings, not to scale)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="10.368" y="69.828695" transform="rotate(-0 10.368 69.828695)">seafloor</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 20.736 44.943033 
+L 20.736 314.497555 
+" clip-path="url(#pcb0b86c3db)" style="fill: none; stroke: #1f2023; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="54.795846" transform="rotate(-0 31.104 54.795846)">conductor (jetted)</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 114.048 86.412959 
+L 114.048 314.497555 
+" clip-path="url(#pcb0b86c3db)" style="fill: none; stroke: #1f2023; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="124.416" y="96.265773" transform="rotate(-0 124.416 96.265773)">surface casing</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 207.36 148.617849 
+L 207.36 314.497555 
+" clip-path="url(#pcb0b86c3db)" style="fill: none; stroke: #1f2023; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="217.728" y="158.470663" transform="rotate(-0 217.728 158.470663)">intermediate casing</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 300.672 210.822739 
+L 300.672 314.497555 
+" clip-path="url(#pcb0b86c3db)" style="fill: none; stroke: #1f2023; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="311.04" y="220.675552" transform="rotate(-0 311.04 220.675552)">production liner</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="393.984" y="103.52301" transform="rotate(-0 393.984 103.52301)">riser / BOP</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="20.736" y="253.851493" transform="rotate(-0 20.736 253.851493)">shallow hazard zone (shallow gas, water flow, hydrate)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="326.423865" transform="rotate(-0 20.736 326.423865)">Narrowing window of pore and fracture pressure with depth: strings step down in diameter.</text>
+   </g>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · illustrative sizes only; no real rig, string or depth</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcb0b86c3db">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 15.2</span><span class="lead">Deep-water casing scheme, schematic.</span> Telescoping casing strings below a seafloor wellhead in deep water: a jetted conductor, surface casing, intermediate casing and production casing or liner, with the riser and BOP above the surface casing. The pore-pressure and fracture window is shown schematically at the side. Sizes and depths are illustrative, not a design.<span class="src">Original conceptual; string roles from Varhaug (2011); riserless top hole from Pritchard and Kotow (2009); shallow hazards from Tu et al. (2005). <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p>Primary cementing is the placement of cement in the annulus behind the casing, which fixes the casing and isolates the zones [S; SLB Energy Glossary]. The cement design itself belongs to drilling engineering and is outside this chapter.</p>
+<p><strong>Failure modes to teach.</strong> Presenting casing depths as fixed numbers. Omitting the geologist's input to the shoe decision. Presenting the Varhaug example sizes as a rule.</p>
+<h2 class="sec" id="s15.5"><span class="n">15.5</span>Well control: kicks and the BOP; the geologist's role</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>kick</dt><dd><span class="fr">fr. venue de gaz (kick)</span></dd><dt>blowout preventer (BOP)</dt><dd><span class="fr">fr. bloc obturateur de puits (BOP)</span></dd><dt>kick tolerance</dt><dd><span class="fr">fr. tolérance aux venues</span></dd><dt>flow-check</dt><dd><span class="fr">fr. contrôle de débit (flow-check)</span></dd></dl></aside>
+<p>A kick is an influx of formation fluid into the wellbore. It happens when the pressure in the hole falls below the formation pressure, so the formation fluid flows in. A kick that is not controlled can become a blowout. The commonest causes are a mud weight that is too low, swabbing when the pipe is pulled out, gas-cut mud, losses to the formation that lower the level in the annulus, and a poor cement job [I; Holand and Skalle 2001; Penn State PNG 301]. A study of 83 deep-water wells in the US Gulf of Mexico, with 48 kicks, gives the authors' own assessment of causes from the daily drilling reports. Most of the kicks occurred while drilling (21 of 48) or on a connection (8 of 48) <span class="ev ev-int">INT</span><span class="evn">Holand and Skalle 2001</span>. These are one study's assessment, not a universal distribution.</p>
+<p>The primary indicators of a kick are an increase in flow out of the well, a pit gain, flow with the pumps off, and an imbalance in the volume of fluid taken in and out during a trip. Secondary indicators include a drop in pump pressure, a drilling break and cut mud [I; Penn State PNG 301]. The geologist is well placed to see the drilling break and the cut mud, but the flow and volume measurements belong to the drilling crew.</p>
+<p>The blowout preventer (BOP) is a stack of valves on the wellhead that closes the hole around the pipe or across it. The concept is standard, but the component detail is not sourced in this chapter. Regulators require well barriers that are tested and sufficiently independent, and relief-well capability for offshore operations. The Norwegian regulation requires these barriers and requires well control as a matter of law [G; Havtil, Activities Regulations §85 and §86]. These rules are used here as an example, not as a universal rule.</p>
+<p>Kick tolerance is the largest influx that can be circulated out without fracturing the weakest exposed formation, usually the one below the casing shoe. It is a concept taught in the drilling literature and in the IADC and BSEE definitions, but no calculation is given here [S; IADC Lexicon; BSEE TAP 008dm].</p>
+<p>The geologist's role is to report drilling breaks and shows, and to advise on formation tops and changes in pore pressure. The geologist does not run the well-control operation. The sources read for this role are role descriptions rather than regulatory or operator text, so the statement is thin [S; Prospects.ac.uk role profile].</p>
+<p><strong>Failure modes to teach.</strong> Treating a drilling break as a lithology event only. Failing to ask for a flow-check. Reading gas-cut mud as proof of a productive zone. Overstating the geologist's authority; stop-work is treated in Chapter 20.</p>
+<h2 class="sec" id="s15.6"><span class="n">15.6</span>Directional drilling, MWD, LWD and geosteering</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>measurement while drilling (MWD)</dt><dd><span class="fr">fr. mesure en cours de forage (MWD)</span></dd><dt>logging while drilling (LWD)</dt><dd><span class="fr">fr. diagraphie en cours de forage (LWD)</span></dd><dt>geosteering</dt><dd><span class="fr">fr. géoguidage</span></dd><dt>dogleg severity (DLS)</dt><dd><span class="fr">fr. sévérité de courbure (DLS)</span></dd><dt>extended-reach well</dt><dd><span class="fr">fr. puits à grand déport</span></dd></dl></aside>
+<p>A directional well is drilled along a planned path, not straight down. The path is described by the kick-off point, the build, hold and drop sections, the dogleg severity (DLS) and the inclination and azimuth at each station [S; Mantle, Directional Drilling Practices]. An extended-reach well has a horizontal displacement at least twice its true vertical depth, and a multilateral well has more than one lateral branch from a single parent bore [S; Bosworth et al. 1998; SLB Energy Glossary].</p>
+<p>The build section has a simple geometry. If the build rate is BUR in degrees per metre, the radius is:</p>
+<div class="eq wide"><div class="m">$$R = \frac{180}{\pi\, \mathrm{BUR}}\tag{15.5}$$</div></div>
+<p>and the true vertical depth at the end of a build from the kick-off point is TVD = KOP + R sin i, where i is the inclination reached. This is a single-plane circular arc, so it is an idealisation; its textbook confirmation is still to be made. Worked Example 15.1 uses it.</p>
+<p>Measurement while drilling (MWD) provides the trajectory and the drilling measurements, and logging while drilling (LWD) provides formation measurements. The terms are used inconsistently in the industry, so the geologist must confirm which tool is meant [S; Bonner et al. 1993; SLB Energy Glossary]. An LWD sensor sits some 12 to 30 m above the bit, which means a formation top picked from the LWD log is at a depth different from the bit depth at the same time. The telemetry in the 1993 tool generation carried about 10 bits per second by mud pulse, a rate that is dated and should not be quoted as current [S; Bonner et al. 1993].</p>
+<p>Geosteering is the use of real-time geological measurements to keep the well in a target zone. It is different from geometric drilling, in which the trajectory is planned from a model and followed without geological feedback [S; Bonner et al. 1993; SLB Energy Glossary]. The first directional well is usually attributed to Bashkiria in 1953, but this date is from a secondary trade source and should be checked [S; Mantle].</p>
+<p>A horizontal log is not read like a vertical one. A bed crossed at an angle shows an apparent dip and a thickness that is larger than the true thickness. The geologist must correct for the inclination before reading thickness or dip from a directional log.</p>
+<p><strong>Failure modes to teach.</strong> Confusing MWD with LWD. Assuming the sensor sits at the bit. Reading a horizontal log as if it were vertical. Quoting the 1993 telemetry rate as current.</p>
+<h2 class="sec">Chapter summary</h2>
+<ul class="plain"><li><span>Rig class sets the water depth, load and hazards the programme must accept; the top hole is decided before the rig arrives.</span></li><li><span>The drill string, the bit and the cuttings path control what reaches the surface, and each can change the sample.</span></li><li><span>ROP and drilling breaks are signals, not lithology. A change in the drilling parameters must be excluded before a formation top is logged.</span></li><li><span>Hydrostatic pressure uses true vertical depth. ECD is the pressure during circulation expressed as a density, and it falls to the static density when the pumps stop.</span></li><li><span>Under oil-based mud, fluorescence and carbide-lag tests can mislead, and the sample must be washed in base fluid.</span></li><li><span>A kick has primary and secondary indicators. The geologist reports the drilling break and the cut mud; the crew controls the well.</span></li><li><span>MWD and LWD are different tools with different depth offsets, and horizontal logs must be corrected for inclination before they are read.</span></li></ul>
+<h2 class="sec">Connections with other chapters</h2>
+<ul class="plain"><li><span><strong>Chapter 14 (Pressure and well preparation).</strong> Mud-weight windows, casing points and pore-pressure prediction. ECD is defined here and used there.</span></li><li><span><strong>Chapter 16 (Mud logging).</strong> The circulation path, lag and gas detection that depend on the drilling process described here.</span></li><li><span><strong>Chapter 17 (Cuttings).</strong> Bit effect on cuttings quality and cavings.</span></li><li><span><strong>Chapter 18 (Logs).</strong> LWD and MWD vocabulary, and the effect of mud type on resistivity.</span></li><li><span><strong>Chapter 20 (HSE).</strong> Stop-work authority, the reporting duty and the geologist's place in the control system.</span></li></ul>
+<h2 class="sec">Review questions</h2>
+<!--RQ-->
+<p><strong>Level 1 (recall).</strong></p>
+<ol class="qs2"><li><span>Name the four classes of offshore rig and state which are bottom-supported. [Bottom-supported: jackup and submersible; floating: semisubmersible and drillship.]</span></li><li><span>Why must hydrostatic pressure use true vertical depth? Give the SI equation. [Equation (15.1): P = ρgh, with h = TVD.]</span></li></ol>
+<p><strong>Level 2 (explain).</strong></p>
+<ol class="qs2" start="3"><li><span>A deviated well has MD/TVD = 1.49. By what factor is the hydrostatic pressure overstated if MD is used? [About 1.49 times the TVD-based pressure.]</span></li><li><span>Distinguish MWD from LWD and say why the sensor depth offset matters when picking a formation top. [MWD gives trajectory and drilling data; LWD gives formation data; the sensor sits above the bit, so the depth differs.]</span></li><li><span>List three primary and three secondary kick indicators and say which the geologist is best placed to see. [Primary: flow increase, pit gain, flow with pumps off. Secondary: pump-pressure drop, drilling break, cut mud. The geologist best sees the drilling break and the cut mud.]</span></li><li><span>Explain why a PDC bit and a roller-cone bit give different cuttings, and what this implies for a show description. [Shearing versus crushing; the description must state the bit type and its wear.]</span></li><li><span>Explain what ECD is and why it can exceed the fracture pressure while the static mud weight does not. [ECD adds the annular friction to the static pressure; the friction is not present when the pumps stop.]</span></li></ol>
+<p><strong>Level 3 (decide).</strong></p>
+<ol class="plain" start="8"><li><span>In the Table 15.1 data, decide whether the 2,432 m ROP step is a lithology change, and list the further data needed. [Not decided on ROP alone; LWD gamma ray and resistivity, lag-checked samples, a short interval at the old parameters, the flow-check, the bit record and the hole angle.]</span></li><li><span>A fluorescence show appears while drilling with OBM. Which checks distinguish native oil from mud? [Wash the sample in base fluid, check the cut and the pipe dope, compare with the mud sample and the offset data.]</span></li><li><span>Why is a drilling break not enough to log a formation top? [It may reflect pore pressure, parameters or bit condition as well as lithology.]</span></li></ol>
+<h2 class="sec">References</h2>
+<p>Bonner, S., et al. (1993). Measurements at the bit: a new generation of MWD tools. <em>Oilfield Review</em>, April/July 1993. [S].</p>
+<p>Bosworth, S., et al. (1998). Key issues in multilateral technology. <em>Oilfield Review</em>, Winter 1998. [S].</p>
+<p>Bourgoyne, A.T. Jr., Millheim, K.K., Chenevert, M.E. &amp; Young, F.S. Jr. (1986). <em>Applied Drilling Engineering</em>. SPE Textbook Series. DOI 10.2118/9781555630010. [R].</p>
+<p>BSEE (2005). Selected list of specialized words and their definitions. Bureau of Safety and Environmental Enforcement. [G].</p>
+<p>BSEE TAP 008dm, 631aa, 5001aa. Kick, kick tolerance and formation integrity test definitions. [G].</p>
+<p>Guzman, J. (2003). AADE-03-NTCE-25. AADE National Technical Conference. [C].</p>
+<p>Havtil (Norwegian Petroleum Safety Authority). Activities Regulations, §85 Well barriers; §86 Well control. [G; REG].</p>
+<p>Holand, P. &amp; Skalle, P. (2001). <em>Deepwater Kicks and BOP Performance</em>. SINTEF report STF38 A01419 for MMS (BSEE TAP 383aa). [G].</p>
+<p>IADC Lexicon. Definitions of ECD, kick tolerance and ROP. [S].</p>
+<p>Khalifa, T., et al. (2023). <em>Eng</em>, 4(3), 2443–2467. DOI 10.3390/eng4030139. [P].</p>
+<p>Kosmos Energy. Greater Tortue Ahmeyim project page. [O].</p>
+<p>Mantle, K. Directional Drilling Practices. <em>Oilfield Review</em> Defining Series. [S].</p>
+<p>Mitchell, R.F. &amp; Miska, S.Z. (2011). <em>Fundamentals of Drilling Engineering</em>. SPE. DOI 10.2118/9781555632076. [R].</p>
+<p>Offshore magazine (2002). Mauritania drilling campaign indicates emerging deepwater province. [S].</p>
+<p>Penn State University. PNG 301, 9.2.5 Well control system. [I].</p>
+<p>PetroWiki. Drilling fluid types; Cuttings analysis during mud logging. [I].</p>
+<p>Pritchard, D. &amp; Kotow, K. (2009). Riserless drilling with casing. <em>Drilling Contractor</em>, July/August 2009. [S].</p>
+<p>Reyes, E.A. (1994). SPE 25355-PA. DOI 10.2118/25355-pa. [P].</p>
+<p>SLB Energy Glossary. Definitions of ECD, TVD, MD, geosteering, ROP, casing and cementing. [S].</p>
+<p>Skea, A., et al. (2018). Review of drill-cuttings and rock-bit interaction. <em>Journal of Rock Mechanics and Geotechnical Engineering</em>. DOI 10.1016/j.jrmge.2018.04.011. [P].</p>
+<p>Tu, et al. (2005). Conductor setting depth study, shallow-water Gulf of Mexico. Texas A&amp;M for MMS, project 495 (BSEE TAP 495aa). [G].</p>
+<p>US Patents 4,609,821 and 5,084,617. Native hydrocarbon fluorescence under oil-base mud. [S].</p>
+<p>Varhaug, M. (2011). Overview of drilling operations. <em>Oilfield Review</em> Defining Series, Autumn 2011. [S].</p>
+<p>Wenger, L.M., Pottorf, R.J., et al. (2009). Drill-bit metamorphism: recognition and impact on show evaluation. SPE 125218-MS. DOI 10.2118/125218-ms. [C].</p>
+<p>Desmette, S., et al. (2008). Drilling hard and abrasive rock efficiently, or generating quality cuttings? SPE 116554-MS. DOI 10.2118/116554-ms. [C].</p>
+<p>Canstrat. Learning-centre page on PDC and tricone cuttings. [S].</p>
+<h2 class="sec">Glossary · English / French</h2>
+<div class="gloss wide"><span class="h">English</span><span class="h">Français</span><span>blowout preventer (BOP)</span><span class="fr">bloc obturateur de puits (BOP)</span><span>bottom-hole assembly (BHA)</span><span class="fr">garniture de fond (BHA)</span><span>carbide lag</span><span class="fr">retard au carbure (carbide lag)</span><span>casing</span><span class="fr">tubage</span><span>conductor</span><span class="fr">conducteur</span><span>dogleg severity (DLS)</span><span class="fr">sévérité de courbure (DLS)</span><span>drill string</span><span class="fr">train de tiges</span><span>drill-bit metamorphism</span><span class="fr">métamorphisme de trépan</span><span>drilling break</span><span class="fr">rupture de forage</span><span>drillship</span><span class="fr">navire de forage</span><span>equivalent circulating density (ECD)</span><span class="fr">densité équivalente de circulation (ECD)</span><span>extended-reach well</span><span class="fr">puits à grand déport</span><span>flow-check</span><span class="fr">contrôle de débit (flow-check)</span><span>geosteering</span><span class="fr">géoguidage</span><span>hydrostatic pressure</span><span class="fr">pression hydrostatique</span><span>jackup</span><span class="fr">auto-élévatrice (jackup)</span><span>kick</span><span class="fr">venue de gaz (kick)</span><span>kick tolerance</span><span class="fr">tolérance aux venues</span><span>leak-off test (LOT)</span><span class="fr">test de perte (LOT)</span><span>logging while drilling (LWD)</span><span class="fr">diagraphie en cours de forage (LWD)</span><span>measurement while drilling (MWD)</span><span class="fr">mesure en cours de forage (MWD)</span><span>mud-circulation path</span><span class="fr">circuit de boue</span><span>oil-based mud (OBM)</span><span class="fr">boue à base d’huile (OBM)</span><span>primary cementing</span><span class="fr">cimentation primaire</span><span>rate of penetration (ROP)</span><span class="fr">vitesse d’avancement (ROP)</span><span>rig</span><span class="fr">appareil de forage</span><span>semisubmersible</span><span class="fr">semi-submersible</span><span>water-based mud (WBM)</span><span class="fr">boue à base d’eau (WBM)</span></div>
+
+</div>
+</article>

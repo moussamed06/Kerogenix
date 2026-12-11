@@ -1,0 +1,721 @@
+<article class="chapter" id="ch14" data-num="14">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic pressure–depth envelope for an invented well"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><path d="M260 120 L260 880 L1460 880" stroke="#1F2023" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M500.0 120.0 L524.0 310.0 L560.0 500.0 L692.0 728.0 L884.0 880.0" stroke="#1E4D52" stroke-width="4" fill="none"/><path d="M1004.0 120.0 L1052.0 310.0 L1100.0 500.0 L1220.0 728.0 L1400.0 880.0" stroke="#A65A2E" stroke-width="4" fill="none"/><path d="M500.0 120.0 L524.0 310.0 L560.0 500.0 L692.0 728.0 L884.0 880.0 L1400.0 880.0 L1220.0 728.0 L1100.0 500.0 L1052.0 310.0 L1004.0 120.0 Z" fill="#1E4D52" fill-opacity=".08"/><path d="M260 386.0 L1460 386.0" stroke="#1F2023" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 10"/><path d="M260 614.0 L1460 614.0" stroke="#1F2023" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 10"/><path d="M260 819.2 L1460 819.2" stroke="#1F2023" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 10"/><text x="932.0000000000001" y="148.0" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">pore pressure</text><text x="1112.0" y="148.0" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">fracture pressure</text><text x="272" y="376.0" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">casing shoe</text><text x="260" y="930" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">pressure →</text><text x="244" y="104" text-anchor="end" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">depth ↓</text></svg><span class="tag t-orig">Original · Conceptual</span></div>
+<p class="cap"><span class="no">Fig. 14.0</span><span class="lead">A well is planned as a pressure envelope: the mud must hold back the pore pressure below it and stay under the fracture pressure above it.</span> Schematic pressure–depth envelope for an invented well (original conceptual drawing, hypothetical values, not a real well). The mud-weight window lies between the pore-pressure and fracture-pressure lines.<span class="src">Original. <span class="tag t-orig">Original · Conceptual</span></span></p>
+<div class="op-intro"><div><p>A well that is designed on a single pressure line will meet the rock's real pressure somewhere else. The engineer then either drills into overpressure with too little mud, or breaks the formation with too much. The margin between the two, the mud-weight window, decides how many casing strings are needed and where each must be set. Pre-drill prediction is therefore a set of estimates with bands, and the bands decide the design.</p><p>The chapter follows that sequence. It sets out the prognosis, the offset wells that calibrate it, the methods of pore-pressure and fracture-gradient prediction, the choice of mud weight and casing points, the shallow hazards that can end a well early, the programmes of sampling and testing, and the risk register. Nothing in the sources read establishes well-level facts for the Chinguetti or Greater Tortue–Ahmeyim (GTA) areas on this topic, so those cases appear only as regional context.</p><p>By the end of this chapter the student should be able to:</p></div>
+<div class="lo"><h3>Learning objectives</h3><p class="pre">After studying this chapter you should be able to:</p><ol><li>Compute hydrostatic pressure, overburden and an equivalent mud weight, using true vertical depth below mean sea level.</li><li>Apply the Eaton sonic method and show how its exponent changes the predicted pressure.</li><li>Explain why a dipping sand's pressure does not follow the pressure of the mudstone at the same depth.</li><li>Build a mud-weight window with explicit margins, and select casing points from it.</li><li>Name the shallow hazards of a riserless section, and separate a regional indicator from a well fact.</li><li>Build a risk register with triggers, and give the reasons for a total depth criterion.</li></ol></div></div>
+<ol class="op-toc"><li><b>14.1</b>Well objectives and the geological prognosis</li><li><b>14.2</b>Offset-well analysis</li><li><b>14.3</b>Pore-pressure and fracture-gradient prediction</li><li><b>14.4</b>Mud-weight window and casing-point selection</li><li><b>14.5</b>Shallow hazards</li><li><b>14.6</b>Sampling, coring, logging and testing programmes</li><li><b>14.7</b>Risk register, contingencies and total-depth criteria</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Box 14.1 · Five rules used throughout this chapter</span><ul class=""><li><span>Use true vertical depth below mean sea level for every pressure. State the datum.</span></li><li><span>A pore-pressure method is only as good as its calibration. Name the offset wells and the data used.</span></li><li><span>Mud weight is a design choice within the window, not a measurement of formation pressure.</span></li><li><span>A regional indicator, such as a bottom-simulating reflector, is not a well fact.</span></li><li><span>A casing design under an uncertainty band must be shown as a decision, not a single answer.</span></li></ul></div>
+<h2 class="sec" id="s14.1"><span class="n">14.1</span>Well objectives and the geological prognosis</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>well prognosis</dt><dd><span class="fr">fr. prognostic de puits</span></dd><dt>objective</dt><dd><span class="fr">fr. objectif</span></dd><dt>drilling hazard</dt><dd><span class="fr">fr. danger de forage</span></dd><dt>total depth (TD)</dt><dd><span class="fr">fr. profondeur totale (TD)</span></dd><dt>geological prognosis sheet</dt><dd><span class="fr">fr. fiche de prognostic géologique</span></dd></dl></aside>
+<p>A well is drilled for one of three purposes: exploration to test a prospect, appraisal to delineate a discovery, or development to produce from a known accumulation. The prognosis is the written forecast of what the well will meet, with a depth, a lithology, an expected pressure and a fluid for each formation, and with the uncertainty of each. The definitions of these purposes are standard usage and are not drawn from a source read for this chapter [K].</p>
+<p>The Norwegian regulator's review of shallow hazards stresses that hazard information must be built into planning early. Its authors warn that insufficient consideration of hazards in planning leads to avoidable non-productive time and, in some cases, to catastrophic events [G; Lekens and Mohr 2024, HAVTIL-GP-SH-01].</p>
+<p>A prognosis without a band is a single line that cannot be tested. Worked Example 14.2 shows why a band matters.</p>
+<p><strong>Figure 14.1 — Geological prognosis sheet (template)</strong>. A generic template with the fields for objective, stratigraphy, depths with uncertainty, lithology, pressure, hazards, fluids and programme. Invented entries are marked as such. The figure contains no data.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:34:11.824613</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.736 138.250367 
+L 497.664 138.250367 
+L 497.664 44.943033 
+L 20.736 44.943033 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 20.736 71.898485 
+L 497.664 71.898485 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 228.096 76.563852 
+L 497.664 76.563852 
+L 497.664 57.902385 
+L 228.096 57.902385 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 20.736 98.853937 
+L 497.664 98.853937 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 228.096 103.519304 
+L 497.664 103.519304 
+L 497.664 84.857837 
+L 228.096 84.857837 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 20.736 125.80939 
+L 497.664 125.80939 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 228.096 130.474756 
+L 497.664 130.474756 
+L 497.664 111.813289 
+L 228.096 111.813289 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 20.736 152.764842 
+L 497.664 152.764842 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 228.096 157.430208 
+L 497.664 157.430208 
+L 497.664 138.768742 
+L 228.096 138.768742 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 20.736 179.720294 
+L 497.664 179.720294 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 228.096 184.385661 
+L 497.664 184.385661 
+L 497.664 165.724194 
+L 228.096 165.724194 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 20.736 206.675746 
+L 497.664 206.675746 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 228.096 211.341113 
+L 497.664 211.341113 
+L 497.664 192.679646 
+L 228.096 192.679646 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 20.736 233.631198 
+L 497.664 233.631198 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 228.096 238.296565 
+L 497.664 238.296565 
+L 497.664 219.635098 
+L 228.096 219.635098 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 20.736 260.586651 
+L 497.664 260.586651 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 228.096 265.252017 
+L 497.664 265.252017 
+L 497.664 246.59055 
+L 228.096 246.59055 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 20.736 287.542103 
+L 497.664 287.542103 
+" clip-path="url(#p75ed725ba4)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 228.096 292.20747 
+L 497.664 292.20747 
+L 497.664 273.546003 
+L 228.096 273.546003 
+z
+" clip-path="url(#p75ed725ba4)" style="fill: #f5f1e8; stroke: #cfc7b6; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Geological prognosis sheet (template)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="67.392707" transform="rotate(-0 31.104 67.392707)">Objective</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="94.348159" transform="rotate(-0 31.104 94.348159)">Operator / well / location</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="121.303611" transform="rotate(-0 31.104 121.303611)">Target and stratigraphy</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="148.259064" transform="rotate(-0 31.104 148.259064)">Depths with uncertainty (± m)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="175.214516" transform="rotate(-0 31.104 175.214516)">Lithology expected (%)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="202.169968" transform="rotate(-0 31.104 202.169968)">Pressure regime and gradient</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="229.12542" transform="rotate(-0 31.104 229.12542)">Hazards and shallow-gas check</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="256.080873" transform="rotate(-0 31.104 256.080873)">Fluids and show criteria</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 600; font-size: 6.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="31.104" y="283.036325" transform="rotate(-0 31.104 283.036325)">Coring and logging programme</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="31.104" y="316.108344" transform="rotate(-0 31.104 316.108344)">Entries are blank in the template. The example entries in the chapter are invented.</text>
+   </g>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUAL · template only; contains no data</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p75ed725ba4">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 14.1</span><span class="lead">Geological prognosis sheet (template).</span> A generic prognosis template with fields for objective, stratigraphy, depths with uncertainty, lithology, pressure, hazards, fluids and programme. Invented entries are marked as such; the template contains no data.<span class="src">Original conceptual template; no operator sheet reproduced. <span class="tag t-orig">Original · Conceptual</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> A single-line prognosis with no band. Mixing measured and true vertical depths. A prognosis written after the well design.</p>
+<h2 class="sec" id="s14.2"><span class="n">14.2</span>Offset-well analysis</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>offset well</dt><dd><span class="fr">fr. puits voisin (offset well)</span></dd><dt>analogue</dt><dd><span class="fr">fr. analogue</span></dd><dt>formation tops</dt><dd><span class="fr">fr. cotes de toit de formation</span></dd><dt>drilling report</dt><dd><span class="fr">fr. rapport de forage</span></dd></dl></aside>
+<p>Offset wells are the calibration set for any pre-drill pressure estimate. The review by the Norwegian regulator lists what to extract: pressures, losses, kicks, hazards, time–depth relations and shows, together with the lessons of earlier encounters with shallow gas and pilot holes [G; Lekens and Mohr 2024]. Pore-pressure and fracture-gradient models are calibrated on offset wells that have mud weight, formation pressure tests and leak-off data. An abstract of a thesis on deep-water sub-salt wells in the Gulf of Mexico describes this practice [C; UT Austin 2011].</p>
+<p>Comparability is the main problem. Offset wells may have different datums, operators, mud types or tools. Mud weight is an upper bound on formation pressure, not a measurement of it, because the margin for trips and safety is added on top. A survivorship bias also exists, because only completed wells usually have full logs.</p>
+<p><strong>Failure modes to teach.</strong> Mud weight used as a pressure proxy. Depth datums that differ between wells. Survivorship in the calibration set.</p>
+<h2 class="sec" id="s14.3"><span class="n">14.3</span>Pore-pressure and fracture-gradient prediction</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>pore pressure</dt><dd><span class="fr">fr. pression de pore</span></dd><dt>fracture gradient</dt><dd><span class="fr">fr. gradient de fracturation</span></dd><dt>overburden stress</dt><dd><span class="fr">fr. contrainte de surcharge</span></dd><dt>Eaton method</dt><dd><span class="fr">fr. méthode d’Eaton</span></dd><dt>normal compaction trend</dt><dd><span class="fr">fr. tendance de compaction normale</span></dd><dt>equivalent mud weight (EMW)</dt><dd><span class="fr">fr. masse volumique équivalente de boue (EMW)</span></dd></dl></aside>
+<p>The hydrostatic pressure at true vertical depth is</p>
+<div class="eq wide"><div class="m">$$P_{hyd} = \rho_w\, g\, \mathrm{TVD}\tag{14.1}$$</div></div>
+<p>with g = 9.81 m s⁻² [K]. The equivalent mud weight (EMW) is P/(g·TVD). One pound per gallon is 119.8 kg m⁻³, and both units are printed in this book with SI first [rule].</p>
+<p><strong>Normal compaction trend.</strong> The predicted pressure depends on a normal compaction trend (NCT) of a log against depth. Review literature treats a depth-dependent NCT as an unsolved issue, and some authors adapt the Eaton method with a depth-dependent NCT [P; Zhang 2011, <em>Earth-Science Reviews</em> 108].</p>
+<p><strong>Eaton method.</strong> The sonic form of the Eaton method is</p>
+<div class="eq wide"><div class="m">$$P_p = S_v - (S_v - P_{hyd})\left(\frac{\Delta t_n}{\Delta t_{obs}}\right)^{n}\tag{14.2}$$</div></div>
+<p>where S<sub>v</sub> is the overburden stress, Δt<sub>n</sub> the NCT transit time and Δt<sub>obs</sub> the observed transit time. The exponent n is commonly quoted near 3 for sonic logs. One patent text quotes Eaton as suggesting a value near 3 [S; C14-17]. The original paper (Eaton 1975, SPE 5544) is not reproduced here, so this book prints the symbol n and not a confirmed value.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 14.1 · <span class="t">Eaton sonic pressure and exponent sensitivity</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). An invented log has a normal compaction trend that falls exponentially with depth, and its observed transit time departs from the trend by up to 30 % below 2,200 m beneath the seabed. The overburden is found by integrating the bulk density. Table 14.1 gives the predicted pressure and mud weight at a range of depths for three exponent values, n = 2, 3 and 4. The exponent values are a sensitivity range, not a set of recommended constants.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 14.1</span><b>Predicted pressure and equivalent mud weight at selected depths, invented well.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>TVD below mean sea level (m)</th><th>Overburden (MPa)</th><th>Hydrostatic (MPa)</th><th>Pore pressure, n = 2 (MPa)</th><th>n = 3 (MPa)</th><th>n = 4 (MPa)</th></tr></thead><tbody><tr><td>1,750</td><td>23.5</td><td>17.7</td><td>17.7</td><td>17.7</td><td>17.7</td></tr><tr><td>2,500</td><td>39.3</td><td>25.3</td><td>25.3</td><td>25.3</td><td>25.3</td></tr><tr><td>3,000</td><td>50.7</td><td>30.3</td><td>30.3</td><td>30.3</td><td>30.3</td></tr><tr><td>3,500</td><td>62.6</td><td>35.4</td><td>37.9</td><td>39.0</td><td>40.1</td></tr><tr><td>4,000</td><td>74.7</td><td>40.4</td><td>50.0</td><td>53.7</td><td>56.9</td></tr><tr><td>4,500</td><td>87.1</td><td>45.5</td><td>62.5</td><td>68.2</td><td>72.6</td></tr></tbody></table></div></div>
+<div class="interp"><span class="lbl">Interpretation</span><p>At 4,000 m, the equivalent mud weight is 1,273, 1,368 and 1,449 kg m⁻³ for the three exponents, a spread of 176 kg m⁻³ from the exponent alone. A single exponent chosen without calibration therefore moves the mud-weight window by a margin that matters for casing design.</p></div>
+<p><em>Limits.</em> The method fails where unloading or fluid expansion, rather than compaction, drives the overpressure. The Bowers method treats loading and unloading separately, and it needs a calibration of velocity against effective stress [K; Bowers 1995, SPE 27488].</p>
+<p><strong>Dipping sands and the centroid.</strong> In an overpressured basin, a sand that dips follows a pressure gradient that is hydrostatic, while the mudstone around it follows a steeper gradient, often close to lithostatic. The pressure in the sand at a given depth therefore depends on where its centroid lies, which is controlled by the geometry of the structure and by the permeability contrast [P; Flemings et al. 2002, <em>American Journal of Science</em> 302]. The parameter Z is the depth of equal sand and mudstone pressure as a fraction of the relief. For a planar, steady case it is one half, and it is one third or two thirds for thinning, synclinal or dome geometries [P; Flemings et al. 2002]. Permeability contrasts shift the result as well [P; Gao and Flemings 2017, <em>Marine and Petroleum Geology</em> 80]. </p>
+<div class="panel we wide"><span class="lbl">Worked Example 14.3 · <span class="t">The centroid effect on a dipping sand</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). A sand has a crest at 2,800 m and a base at 3,400 m below mean sea level, with a relief of 600 m. Its water gradient is 10.1 kPa m⁻¹. The mudstone pressure is hydrostatic to 2,000 m and rises at 6.0 kPa m⁻¹ below. The centroid is at 3,000 to 3,200 m for Z between one third and two thirds.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 14.2</span><b>Crest pressure of a dipping sand for three values of Z.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Z</th><th>Centroid (m)</th><th>Sand pressure at crest (MPa)</th><th>Equivalent mud weight at crest (kg m⁻³)</th><th>Mudstone-only pressure at crest (kg m⁻³)</th><th>Crest excess (MPa)</th></tr></thead><tbody><tr><td>1/3</td><td>3,000</td><td>34.3</td><td>1,248</td><td>1,205</td><td>+1.2</td></tr><tr><td>1/2</td><td>3,100</td><td>34.9</td><td>1,270</td><td>1,205</td><td>+1.8</td></tr><tr><td>2/3</td><td>3,200</td><td>35.5</td><td>1,292</td><td>1,205</td><td>+2.4</td></tr></tbody></table></div></div>
+<div class="interp"><span class="lbl">Interpretation</span><p>A mud weight chosen from the mudstone curve plus a 60 kg m⁻³ margin, 1,265 kg m⁻³, lies below the crest sand's equivalent mud weight of 1,270 at Z = 1/2. The crest is underbalanced by 5 kg m⁻³ in that case. The mudstone curve alone is therefore not safe at a crest.</p></div>
+<p><em>Limits.</em> The mudstone gradient is invented and is not lithostatic, so the example is a simplification of the centroid method.</p>
+<p><strong>Fracture gradient.</strong> The fracture gradient is estimated from leak-off or formation integrity tests, from the minimum horizontal stress, or from a stress model. The leak-off test records the pressure at which the formation begins to take fluid, and the closure pressure of the test is a more reliable estimate of the minimum horizontal stress than the initiation pressure [Al Ramadan et al. 2024, <em>ACS Omega</em> 9, and a 2026 thesis abstract]. In a stress model the fracture pressure is</p>
+<div class="eq wide"><div class="m">$$P_f = P_p + K\,(S_v - P_p),\qquad K = \frac{\nu}{1-\nu}\tag{14.3}$$</div></div>
+<p>with ν Poisson's ratio. The theory of the stresses is treated in Chapter 8.</p>
+<p><strong>Failure modes to teach.</strong> Choosing the NCT to fit the data one wants to explain. One exponent for all basins. Using lithostatic pressure as the fracture limit. Ignoring the centroid pressure at a crest.</p>
+<h2 class="sec" id="s14.4"><span class="n">14.4</span>Mud-weight window and casing-point selection</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>mud-weight window</dt><dd><span class="fr">fr. fenêtre de densité de boue</span></dd><dt>casing point</dt><dd><span class="fr">fr. point de tubage</span></dd><dt>casing shoe</dt><dd><span class="fr">fr. sabot de tubage</span></dd><dt>kick</dt><dd><span class="fr">fr. venue de gaz (kick)</span></dd></dl></aside>
+<p>The mud-weight window lies between the pore pressure, raised by a trip margin, and the fracture pressure, lowered by a safety margin:</p>
+<div class="eq wide"><div class="m">$$\rho_{lower} = \rho_{p} + \Delta\rho_{trip},\qquad \rho_{upper} = \rho_{f} - \Delta\rho_{safety}\tag{14.4}$$</div></div>
+<p>The margins are design choices, and they are invented in Worked Example 14.2 [K; CALC].</p>
+<p>A casing point is the depth at which a string is set, so that the window below it can be drilled with the next mud weight. A common bottom-up rule sets each shoe at the shallowest depth at which the fracture pressure, less its margin, is at least the highest pore pressure in the section, plus its margin. Kick tolerance, the largest influx volume that can be circulated out without fracturing the shoe, is a concept without an equation in this chapter.</p>
+<div class="panel we wide"><span class="lbl">Worked Example 14.2 · <span class="t">Mud-weight window and casing points under three scenarios</span> <span class="tag t-hyp">Hypothetical · Educational</span></span><p>(HYPOTHETICAL·EDUCATIONAL). The invented well is in deep water, with a total depth of 4,400 m below mean sea level. Margins are 60 kg m⁻³ above the pore pressure and 36 kg m⁻³ below the fracture pressure. The three scenarios vary the NCT, the exponent and Poisson's ratio: LOW, BASE and HIGH. The calibration uses two invented leak-off tests, at 1,900 m and 2,700 m.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Table 14.3</span><b>Window and casing points for the three scenarios.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Scenario</th><th>Casing shoes (TVD m, deepest first)</th><th>Section mud weights (kg m⁻³)</th><th>Number of strings</th></tr></thead><tbody><tr><td>LOW</td><td>3,400; 1,900</td><td>1,501; 1,090</td><td>2</td></tr><tr><td>BASE</td><td>3,750; 2,500; 1,900</td><td>1,597; 1,313; 1,090</td><td>3</td></tr><tr><td>HIGH</td><td>4,050; 3,600; 2,600; 1,900</td><td>1,687; 1,543; 1,329; 1,151</td><td>4</td></tr></tbody></table></div></div>
+<div class="interp"><span class="lbl">Interpretation</span><p>The uncertainty band changes the design from two strings to four. In the HIGH case the BASE design is short by 80 kg m⁻³ at the 3,750 m shoe and by 84 kg m⁻³ at the 2,500 m shoe. The casing point is therefore a decision under uncertainty, and a plot that shows only one pressure line hides the decision. The window also closes above about 1,400 m. That result comes from the invented margins in a shallow section, and it is a teaching failure mode, not a finding.</p></div>
+<p><em>Limits.</em> No equivalent circulating density (ECD), which is treated in Chapter 15, and no kick tolerance. One pressure profile for each scenario.</p>
+<p><strong>Figure 14.2 — Pressure–depth plot for a hypothetical well</strong>. Pore pressure in the LOW, BASE and HIGH bands, the fracture pressure, the mud-weight window and the casing points, against true vertical depth below mean sea level, with equivalent mud weight on a secondary axis. The label "hypothetical, not a real well" appears on the figure. The plot reproduces Worked Example 14.2 and shows the band that changes the casing count.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:34:11.789106</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 62.208 297.216 
+L 476.928 297.216 
+L 476.928 41.472 
+L 62.208 41.472 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 96.271923 297.216 
+L 96.271923 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mb3494dad7d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb3494dad7d" x="96.271923" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="96.271923" y="310.674008" transform="rotate(-0 96.271923 310.674008)">20</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 162.415464 297.216 
+L 162.415464 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mb3494dad7d" x="162.415464" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="162.415464" y="310.674008" transform="rotate(-0 162.415464 310.674008)">30</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 228.559005 297.216 
+L 228.559005 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mb3494dad7d" x="228.559005" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="228.559005" y="310.674008" transform="rotate(-0 228.559005 310.674008)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 294.702545 297.216 
+L 294.702545 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mb3494dad7d" x="294.702545" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="294.702545" y="310.674008" transform="rotate(-0 294.702545 310.674008)">50</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 360.846086 297.216 
+L 360.846086 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mb3494dad7d" x="360.846086" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="360.846086" y="310.674008" transform="rotate(-0 360.846086 310.674008)">60</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 426.989627 297.216 
+L 426.989627 41.472 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mb3494dad7d" x="426.989627" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="426.989627" y="310.674008" transform="rotate(-0 426.989627 310.674008)">70</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="269.568" y="323.174008" transform="rotate(-0 269.568 323.174008)">pressure (MPa)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 62.208 78.929455 
+L 476.928 78.929455 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <defs>
+       <path id="m6e77500915" d="M 0 0 
+L -3.5 0 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6e77500915" x="62.208" y="78.929455" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="82.158458" transform="rotate(-0 55.208 82.158458)">2000</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 62.208 130.594909 
+L 476.928 130.594909 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m6e77500915" x="62.208" y="130.594909" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="133.823913" transform="rotate(-0 55.208 133.823913)">2500</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 62.208 182.260364 
+L 476.928 182.260364 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m6e77500915" x="62.208" y="182.260364" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="185.489368" transform="rotate(-0 55.208 185.489368)">3000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 62.208 233.925818 
+L 476.928 233.925818 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m6e77500915" x="62.208" y="233.925818" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="237.154822" transform="rotate(-0 55.208 237.154822)">3500</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 62.208 285.591273 
+L 476.928 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.4; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m6e77500915" x="62.208" y="285.591273" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="55.208" y="288.820277" transform="rotate(-0 55.208 288.820277)">4000</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="27.533508" y="169.344" transform="rotate(-90 27.533508 169.344)">TVD below mean sea level (m)</text>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 119.422163 53.096727 
+L 223.928957 130.594909 
+L 299.332593 182.260364 
+L 378.043407 233.925818 
+L 458.077091 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #1f2023; stroke-linecap: square"/>
+    <defs>
+     <path id="m280e4a8772" d="M -1.5 1.5 
+L 1.5 1.5 
+L 1.5 -1.5 
+L -1.5 -1.5 
+z
+" style="stroke: #1f2023; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pa95a4b7563)">
+     <use xlink:href="#m280e4a8772" x="119.422163" y="53.096727" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+     <use xlink:href="#m280e4a8772" x="223.928957" y="130.594909" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+     <use xlink:href="#m280e4a8772" x="299.332593" y="182.260364" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+     <use xlink:href="#m280e4a8772" x="378.043407" y="233.925818" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+     <use xlink:href="#m280e4a8772" x="458.077091" y="285.591273" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <path d="M 81.058909 53.096727 
+L 131.328 130.594909 
+L 164.39977 182.260364 
+L 198.132976 233.925818 
+L 231.204746 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #55565b"/>
+    <defs>
+     <path id="ma4cfc820be" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #55565b"/>
+    </defs>
+    <g clip-path="url(#pa95a4b7563)">
+     <use xlink:href="#ma4cfc820be" x="81.058909" y="53.096727" style="fill: #55565b; stroke: #55565b"/>
+     <use xlink:href="#ma4cfc820be" x="131.328" y="130.594909" style="fill: #55565b; stroke: #55565b"/>
+     <use xlink:href="#ma4cfc820be" x="164.39977" y="182.260364" style="fill: #55565b; stroke: #55565b"/>
+     <use xlink:href="#ma4cfc820be" x="198.132976" y="233.925818" style="fill: #55565b; stroke: #55565b"/>
+     <use xlink:href="#ma4cfc820be" x="231.204746" y="285.591273" style="fill: #55565b; stroke: #55565b"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 81.058909 53.096727 
+L 131.328 130.594909 
+L 164.39977 182.260364 
+L 214.668861 233.925818 
+L 294.702545 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #7fb7bc; stroke-linecap: square"/>
+    <defs>
+     <path id="ma4c5b0653a" d="M 0 -1.5 
+L -1.5 1.5 
+L 1.5 1.5 
+z
+" style="stroke: #7fb7bc; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pa95a4b7563)">
+     <use xlink:href="#ma4c5b0653a" x="81.058909" y="53.096727" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+     <use xlink:href="#ma4c5b0653a" x="131.328" y="130.594909" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+     <use xlink:href="#ma4c5b0653a" x="164.39977" y="182.260364" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+     <use xlink:href="#ma4c5b0653a" x="214.668861" y="233.925818" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+     <use xlink:href="#ma4c5b0653a" x="294.702545" y="285.591273" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <path d="M 81.058909 53.096727 
+L 131.328 130.594909 
+L 164.39977 182.260364 
+L 221.944651 233.925818 
+L 319.175656 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #1e4d52; stroke-width: 1.2; stroke-linecap: square"/>
+    <defs>
+     <path id="m3d2d13e701" d="M 0 -1.5 
+L -1.5 1.5 
+L 1.5 1.5 
+z
+" style="stroke: #1e4d52; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pa95a4b7563)">
+     <use xlink:href="#m3d2d13e701" x="81.058909" y="53.096727" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+     <use xlink:href="#m3d2d13e701" x="131.328" y="130.594909" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+     <use xlink:href="#m3d2d13e701" x="164.39977" y="182.260364" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+     <use xlink:href="#m3d2d13e701" x="221.944651" y="233.925818" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+     <use xlink:href="#m3d2d13e701" x="319.175656" y="285.591273" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 81.058909 53.096727 
+L 131.328 130.594909 
+L 164.39977 182.260364 
+L 229.22044 233.925818 
+L 340.341589 285.591273 
+" clip-path="url(#pa95a4b7563)" style="fill: none; stroke: #a65a2e; stroke-linecap: square"/>
+    <defs>
+     <path id="m86f652d650" d="M 0 -1.5 
+L -1.5 1.5 
+L 1.5 1.5 
+z
+" style="stroke: #a65a2e; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pa95a4b7563)">
+     <use xlink:href="#m86f652d650" x="81.058909" y="53.096727" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+     <use xlink:href="#m86f652d650" x="131.328" y="130.594909" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+     <use xlink:href="#m86f652d650" x="164.39977" y="182.260364" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+     <use xlink:href="#m86f652d650" x="229.22044" y="233.925818" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+     <use xlink:href="#m86f652d650" x="340.341589" y="285.591273" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 62.208 297.216 
+L 62.208 41.472 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 62.208 297.216 
+L 476.928 297.216 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_28">
+     <path d="M 381.950063 50.378937 
+L 388.750063 50.378937 
+L 395.550063 50.378937 
+" style="fill: none; stroke: #1f2023; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m280e4a8772" x="388.750063" y="50.378937" style="fill: #1f2023; stroke: #1f2023; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="400.990063" y="52.758937" transform="rotate(-0 400.990063 52.758937)">overburden</text>
+    </g>
+    <g id="line2d_29">
+     <path d="M 381.950063 60.579469 
+L 388.750063 60.579469 
+L 395.550063 60.579469 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #55565b"/>
+     <g>
+      <use xlink:href="#ma4cfc820be" x="388.750063" y="60.579469" style="fill: #55565b; stroke: #55565b"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="400.990063" y="62.959469" transform="rotate(-0 400.990063 62.959469)">hydrostatic</text>
+    </g>
+    <g id="line2d_30">
+     <path d="M 381.950063 70.78 
+L 388.750063 70.78 
+L 395.550063 70.78 
+" style="fill: none; stroke: #7fb7bc; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#ma4c5b0653a" x="388.750063" y="70.78" style="fill: #7fb7bc; stroke: #7fb7bc; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="400.990063" y="73.16" transform="rotate(-0 400.990063 73.16)">pore pressure, n = 2</text>
+    </g>
+    <g id="line2d_31">
+     <path d="M 381.950063 80.980531 
+L 388.750063 80.980531 
+L 395.550063 80.980531 
+" style="fill: none; stroke: #1e4d52; stroke-width: 1.2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m3d2d13e701" x="388.750063" y="80.980531" style="fill: #1e4d52; stroke: #1e4d52; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="400.990063" y="83.360531" transform="rotate(-0 400.990063 83.360531)">pore pressure, n = 3</text>
+    </g>
+    <g id="line2d_32">
+     <path d="M 381.950063 91.181062 
+L 388.750063 91.181062 
+L 395.550063 91.181062 
+" style="fill: none; stroke: #a65a2e; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m86f652d650" x="388.750063" y="91.181062" style="fill: #a65a2e; stroke: #a65a2e; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="400.990063" y="93.561062" transform="rotate(-0 400.990063 93.561062)">pore pressure, n = 4</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 600; font-size: 9px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="20.736" transform="rotate(-0 10.368 20.736)">Pressure–depth plot for a hypothetical well (Table 14.1 values)</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">HYPOTHETICAL·EDUCATIONAL · hypothetical, not a real well; lines join the table points; fracture and casing points not drawn</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa95a4b7563">
+   <rect x="62.208" y="41.472" width="414.72" height="255.744"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 14.2</span><span class="lead">Pressure–depth plot for a hypothetical well.</span> Pore pressure in the LOW, BASE and HIGH bands, the fracture pressure, the mud-weight window and the casing points, plotted against true vertical depth below mean sea level, with equivalent mud weight on a secondary axis. The label "hypothetical, not a real well" appears on the figure. The plot reproduces Worked Example 14.2 and shows the band that changes the casing count.<span class="src">Hypothetical, computed from Worked Example 14.2 and Table 14.3. Original plot. <span class="tag t-hyp">Hypothetical · Educational</span></span></figcaption></figure>
+<p><strong>Failure modes to teach.</strong> A seat chosen on depth alone. Ignoring pore-pressure uncertainty. Leaving the ECD out of the window (Chapter 15). Failing to recognise when the window closes.</p>
+<h2 class="sec" id="s14.5"><span class="n">14.5</span>Shallow hazards: shallow gas, gas hydrates and salt</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>shallow gas</dt><dd><span class="fr">fr. gaz superficiel</span></dd><dt>gas hydrate</dt><dd><span class="fr">fr. hydrate de gaz</span></dd><dt>salt</dt><dd><span class="fr">fr. sel</span></dd><dt>shallow water flow</dt><dd><span class="fr">fr. écoulement d’eau superficiel</span></dd></dl></aside>
+<p>In a riserless section, which is common in deep water, the shallowest hazards can end a well early. The Norwegian regulator's review finds that shallow gas and shallow water flow are the primary causes of well-control incidents during riserless drilling, and that seawater pilot holes are commonly drilled to check for gas [G; Lekens and Mohr 2024, §2.4]. Shallow gas may be biogenic, may migrate from deeper levels, or may come from adjacent wells.</p>
+<p>Hydrates raise two distinct hazards. The first is the release of overpressured gas trapped below the stability zone. The second is the destabilisation of hydrates already in the sediment. The effects include lost circulation, underground blowouts, problems at disconnection and abandonment, and sinking of the wellhead. Detection uses stability modelling, sub-bottom and high-resolution seismic, and offset data. In deep water, deeper than about 750 m, three-dimensional seismic data are indirect evidence [G; Lekens and Mohr 2024, §2.4.9].</p>
+<p><strong>Regional indicators.</strong> Along the Mauritanian margin, a modern bottom-simulating reflector (BSR) has opposite polarity to the seabed, and 23 large pockmarks, 600 to 900 m wide and 20 to 50 m deep, lie 10 to 15 km landward of the present hydrate limit <span class="ev ev-ok">OBS</span><span class="evn">Davies et al. 2024, Nature Geoscience 17</span>. The paper has no drilling-hazard content. Its relevance to a well is an inference by the book, supported by the regulator's review, and it is taught as a regional indicator, not as evidence about any well <span class="ev ev-int">INT</span>.</p>
+<p><strong>Salt.</strong> Overpressure near salt can change sharply over short distances. A study of a Gulf of Mexico field on the flank of a salt wall reports pressure differences of up to 10 MPa between sand bodies a kilometre apart [P]. Its mechanisms belong to Chapter 8.</p>
+<p><strong>Regulatory practice.</strong> A US federal shallow-hazards programme for the Gulf of Mexico exists <span class="ev ev-ok">REG</span><span class="evn">BOEM notice</span>. </p>
+<p><strong>Chinguetti and GTA.</strong> No well-level hydrate, shallow-hazard or pressure fact for either area was found in the sources read. The statements in this section are therefore regional, and no well is said to have a hazard.</p>
+<p><strong>Failure modes to teach.</strong> Treating the presence of a BSR as the presence of a hydrate hazard at the well. Calling a regional BSR a well fact. Assuming that shallow gas is a shelf problem only.</p>
+<h2 class="sec" id="s14.6"><span class="n">14.6</span>Sampling, coring, logging and testing programmes</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>coring</dt><dd><span class="fr">fr. carottage</span></dd><dt>wireline logging</dt><dd><span class="fr">fr. diagraphie câblée</span></dd><dt>well test</dt><dd><span class="fr">fr. essai de puits</span></dd><dt>sampling programme</dt><dd><span class="fr">fr. programme d’échantillonnage</span></dd></dl></aside>
+<p>A programme is a set of decisions, each tied to a question it must answer: which pressure, which fluid, which rock property. Design practice was not drawn from an opened source. Two references in the Project are relevant. The first is a pilot hole drilled as a shallow-gas check. The second is a pressure test, such as a leak-off or formation integrity test, used for calibration [G].</p>
+<p>As a real example, Chinguetti-1 recovered four oil samples with a wireline sampling tool from the primary target [S; Offshore magazine, 2002]. The example shows what a wireline programme can deliver, and it does not establish how the programme was designed.</p>
+<p><strong>Failure modes to teach.</strong> Ordering the programme by tool availability. Coring without a stated question. No contingency sample.</p>
+<h2 class="sec" id="s14.7"><span class="n">14.7</span>Risk register, contingencies and total-depth criteria</h2>
+<aside class="side"><span class="k">Key terms · English / French</span><dl><dt>risk register</dt><dd><span class="fr">fr. registre des risques</span></dd><dt>contingency</dt><dd><span class="fr">fr. contingence</span></dd><dt>total-depth criteria</dt><dd><span class="fr">fr. critères de profondeur totale</span></dd></dl></aside>
+<p>A risk register lists each hazard with its cause, the indicator that will show it, its likelihood, its consequence, its mitigation, its owner and its trigger. The regulator's review uses a table of hazards with consequences, covering shallow gas, shallow water flow, hydrates, faults, boulders and slope failure [G; Lekens and Mohr 2024]. Contingencies, such as an extra casing string, a contingency liner or a sidetrack, follow from the window in Worked Example 14.2 [K; CALC].</p>
+<p>Total-depth criteria are set well by well in the drilling programme; no general standard is cited here. </p>
+<p><strong>Failure modes to teach.</strong> Likelihood scored without data. Risks listed without a trigger. Total depth defined only by a depth.</p>
+<h2 class="sec">Chapter summary</h2>
+<p>Pre-drill prediction is a set of bands. Pressure is computed at true vertical depth below mean sea level, and its method and calibration must be named. The Eaton exponent alone can move the mud-weight window by more than a hundred kilogram per cubic metre at depth, so it cannot be chosen without a calibration. A dipping sand's pressure depends on its centroid, and a mudstone curve is not safe at a crest. The mud-weight window, drawn with its margins, decides the casing points, and a band in the prediction can change the number of strings. Shallow gas and hydrates are the main hazards of a riserless section, and a regional indicator must not be read as a well fact. The programme and the risk register follow from the question each well must answer.</p>
+<h2 class="sec">Connections with other chapters</h2>
+<p>Chapter 8 covers the mechanisms of overpressure and the stress theory on which the fracture estimate relies, and it uses the same sign convention. Chapter 9 covers hydrate-base migration and the context of the regional BSR. Chapter 12 covers the seismic velocities that can point to pressure. Chapter 13 covers volumetrics and does not overlap with pressure prediction. Chapter 15 covers the equivalent circulating density and hydraulics that the window omits here. Chapter 16 covers real-time detection of pressure while drilling, which uses this chapter's prediction as its baseline. Chapter 18 covers wireline pressures and their use in calibration.</p>
+<h2 class="sec">Review questions</h2>
+<!--RQ-->
+<p><strong>Level 1 — Recall</strong></p>
+<ol class="qs2"><li><span>State the order of hydrostatic pressure, pore pressure and overburden, and define equivalent mud weight. [K]</span></li><li><span>Why must pressure be computed at true vertical depth? [K]</span></li><li><span>What does Z = 1/2 mean for a planar dipping sand? [K; Flemings et al. 2002]</span></li></ol>
+<p><strong>Level 2 — Calculation</strong></p>
+<ol class="qs2" start="4"><li><span>Using Table 14.1, compute the equivalent mud weight at 4,000 m for n = 3 and say how it compares with the hydrostatic value. [CALC: about 1,368 kg m⁻³ against about 1,030]</span></li><li><span>Using Table 14.2, compute the crest excess pressure for Z = 1/3. [CALC: +1.2 MPa]</span></li><li><span>Using the BASE case in Table 14.3, state the number of casing strings and say why the HIGH case needs one more. [CALC: three strings; the HIGH case's deeper shoe at 4,050 m and the extra shoe at 3,600 m]</span></li></ol>
+<p><strong>Level 3 — Decision</strong></p>
+<ol class="plain" start="7"><li><span>From Figure 14.2, choose the deepest casing point and defend it under the HIGH case. <span class="ev ev-int">INT</span></span></li><li><span>Which scenario should drive the contingency string, and why? <span class="ev ev-int">INT</span></span></li><li><span>Name two things the pressure plot omits, and say how each would change the window. <span class="ev ev-int">INT</span><span class="evn">ECD and kick tolerance</span></span></li></ol>
+<h2 class="sec">References</h2>
+<ul class="plain"><li><span>Al Ramadan, M. et al. (2024). Overview of leak-off test and formation integrity test. <em>ACS Omega</em> 9, 25421–25428. doi:10.1021/acsomega.4c01385. [P]</span></li><li><span>Bowers, G.L. (1995). Pore pressure estimation from velocity data: accounting for overpressure mechanisms besides undercompaction. <em>SPE Drilling &amp; Completion</em>. doi:10.2118/27488-PA. [P]</span></li><li><span>BOEM. Gulf of Mexico Shallow Hazards Program, NTL No. 2022-G01. <span class="ev ev-ok">REG</span></span></li><li><span>Davies, R.J. et al. (2024). Long-distance migration and venting of methane from the base of the hydrate stability zone. <em>Nature Geoscience</em> 17, 32–37. doi:10.1038/s41561-023-01333-w. [P; CC BY 4.0]</span></li><li><span>Eaton, B.A. (1975). The equation for geopressure prediction from well logs. SPE 5544. doi:10.2118/5544-MS. [C]</span></li><li><span>Flemings, P.B., Stump, B.B., Finkbeiner, T. and Zoback, M. (2002). Flow focusing in overpressured sandstones. <em>American Journal of Science</em> 302, 827–855. doi:10.2475/ajs.302.10.827. [P]</span></li><li><span>Gao, B. and Flemings, P.B. (2017). Pore pressure within dipping reservoirs in overpressured basins. <em>Marine and Petroleum Geology</em> 80, 94–111. doi:10.1016/j.marpetgeo.2016.11.014. [P]</span></li><li><span>Lekens, W. and Mohr, J. (2024). HAVTIL-GP-SH-01, Shallow Hazard Risk Reduction. Study for the Norwegian Ocean Industry Authority. [G]</span></li><li><span>Mitchell, R.F. and Miska, S.Z. (2011). <em>Fundamentals of Drilling Engineering</em>. SPE. doi:10.2118/9781555632076. [R]</span></li><li><span>Zhang, J. (2011). Pore pressure prediction from well logs: methods, modifications, and new approaches. <em>Earth-Science Reviews</em> 108, 50–63. doi:10.1016/j.earscirev.2011.06.001. [P]</span></li><li><span>Zoback, M.D. (2007). <em>Reservoir Geomechanics</em>. Cambridge University Press. doi:10.1017/CBO9780511586477. [R]</span></li><li><span>Flemings, P.B. (2021). <em>A Concise Guide to Geopressure</em>. Cambridge University Press. doi:10.1017/9781107326309. [R; contents only]</span></li></ul>
+<h2 class="sec">Glossary · English / French</h2>
+<div class="gloss wide"><span class="h">English</span><span class="h">Français</span><span>analogue</span><span class="fr">analogue</span><span>casing point</span><span class="fr">point de tubage</span><span>casing shoe</span><span class="fr">sabot de tubage</span><span>contingency</span><span class="fr">contingence</span><span>coring</span><span class="fr">carottage</span><span>drilling hazard</span><span class="fr">danger de forage</span><span>drilling report</span><span class="fr">rapport de forage</span><span>Eaton method</span><span class="fr">méthode d’Eaton</span><span>equivalent mud weight (EMW)</span><span class="fr">masse volumique équivalente de boue (EMW)</span><span>formation tops</span><span class="fr">cotes de toit de formation</span><span>fracture gradient</span><span class="fr">gradient de fracturation</span><span>gas hydrate</span><span class="fr">hydrate de gaz</span><span>geological prognosis sheet</span><span class="fr">fiche de prognostic géologique</span><span>kick</span><span class="fr">venue de gaz (kick)</span><span>mud-weight window</span><span class="fr">fenêtre de densité de boue</span><span>normal compaction trend</span><span class="fr">tendance de compaction normale</span><span>objective</span><span class="fr">objectif</span><span>offset well</span><span class="fr">puits voisin (offset well)</span><span>overburden stress</span><span class="fr">contrainte de surcharge</span><span>pore pressure</span><span class="fr">pression de pore</span><span>risk register</span><span class="fr">registre des risques</span><span>salt</span><span class="fr">sel</span><span>sampling programme</span><span class="fr">programme d’échantillonnage</span><span>shallow gas</span><span class="fr">gaz superficiel</span><span>shallow water flow</span><span class="fr">écoulement d’eau superficiel</span><span>total depth (TD)</span><span class="fr">profondeur totale (TD)</span><span>total-depth criteria</span><span class="fr">critères de profondeur totale</span><span>well prognosis</span><span class="fr">prognostic de puits</span><span>well test</span><span class="fr">essai de puits</span><span>wireline logging</span><span class="fr">diagraphie câblée</span></div>
+
+</div>
+</article>
