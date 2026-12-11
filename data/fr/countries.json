@@ -1,147 +1,147 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-11",
   "oil_production_top10": [
     {
       "country": "États-Unis",
       "mbpd": 20.135,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Arabie saoudite",
       "mbpd": 10.856,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Russie",
       "mbpd": 10.752,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Canada",
       "mbpd": 5.888,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Iran",
       "mbpd": 5.062,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Irak",
       "mbpd": 4.398,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Chine",
       "mbpd": 4.264,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Émirats arabes unis",
       "mbpd": 4.006,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Brésil",
       "mbpd": 3.466,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     },
     {
       "country": "Koweït",
       "mbpd": 2.719,
       "year": 2024,
-      "source_name": "Energy Institute Statistical Review of World Energy 2025 (copie du tableau sur le site de KPMG)",
-      "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/sg/pdf/2025/08/2025-statistical-review-of-world-energy.pdf"
+      "source_name": "Energy Institute, Statistical Review of World Energy 2025, tableau de la production de pétrole (p. 21 ; LGN inclus)",
+      "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf"
     }
   ],
   "gas_production_top10": [
     {
       "country": "États-Unis",
-      "bcm": 1069.4,
+      "bcm": 1068.3,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Russie",
       "bcm": 642.0,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Iran",
-      "bcm": 279.0,
+      "bcm": 276.7,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Chine",
       "bcm": 258.4,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Canada",
       "bcm": 199.0,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Qatar",
-      "bcm": 170.0,
+      "bcm": 168.3,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Australie",
       "bcm": 152.2,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Norvège",
-      "bcm": 130.9,
+      "bcm": 130.7,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Arabie saoudite",
-      "bcm": 123.4,
+      "bcm": 122.9,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     },
     {
       "country": "Algérie",
-      "bcm": 98.8,
+      "bcm": 103.7,
       "year": 2024,
-      "source_name": "EIA International Energy Statistics (2024), tel que reproduit sur Worldometers ; converti à partir de pieds cubes à raison de 35,3147 pi³ par m³",
-      "source_url": "https://www.worldometers.info/gas/gas-production-by-country/?h=egypt"
+      "source_name": "EIA (États-Unis), International Energy Statistics, production de gaz naturel sec en 2024 (milliards de m³)",
+      "source_url": "https://www.eia.gov/international/data/world"
     }
   ],
   "oil_reserves_top10": [
@@ -149,57 +149,57 @@
       "country": "Venezuela",
       "billion_bbl": 303.701,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Arabie saoudite",
       "billion_bbl": 267.2,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Iran",
       "billion_bbl": 208.6,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Irak",
       "billion_bbl": 140.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Émirats arabes unis",
       "billion_bbl": 120.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Koweït",
       "billion_bbl": 101.5,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "Russie",
       "billion_bbl": 80.0,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2832"
     },
     {
       "country": "Libye",
       "billion_bbl": 48.363,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     },
     {
       "country": "États-Unis",
@@ -212,8 +212,8 @@
       "country": "Nigeria",
       "billion_bbl": 37.01,
       "year": 2025,
-      "source_name": "OPEC Annual Statistical Bulletin 2026, tableau 3.1 (réserves prouvées de pétrole brut fin 2025), tel que reproduit sur StatRanker",
-      "source_url": "https://statranker.org/economy/resources-mining/oil-reserves-by-country-2026-proven-crude-oil-reserves-at-end-2025/"
+      "source_name": "OPEC Annual Statistical Bulletin 2026, réserves prouvées de pétrole brut par pays, fin 2025",
+      "source_url": "https://publications.opec.org/asb/chapter/show/154/2827/2830"
     }
   ],
   "gas_reserves_top10": [
@@ -221,86 +221,86 @@
       "country": "Russie",
       "tcm": 46.8,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Iran",
       "tcm": 34.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Qatar",
       "tcm": 23.8,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "États-Unis",
       "tcm": 16.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Turkménistan",
       "tcm": 13.9,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Arabie saoudite",
       "tcm": 9.7,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Émirats arabes unis",
       "tcm": 8.2,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Nigeria",
       "tcm": 6.0,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Canada",
       "tcm": 5.6,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     },
     {
       "country": "Venezuela",
       "tcm": 5.5,
       "year": 2025,
-      "source_name": "Eni World Energy Review 2026 (réserves prouvées fin 2025), telles que reproduites sur businesstats.com",
-      "source_url": "https://businesstats.com/?p=7608"
+      "source_name": "Eni, World Energy Review 2026, Natural Gas, 10 premiers détenteurs de réserves au 31 décembre 2025 (p. 6)",
+      "source_url": "https://www.eni.com/content/dam/enicom/documents/eng/visione/wer/2026/03_WER-2026-Natural-Gas.pdf"
     }
   ],
   "world_oil_demand": {
     "mbpd": 103.0,
     "year": 2025,
-    "source_name": "Energy Institute Statistical Review 2026 (texte des faits marquants : la consommation de pétrole « portant la demande totale à 103 mmbpd » ; chiffre arrondi, aucune valeur exacte de tableau récupérée)",
-    "source_url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+    "source_name": "Energy Institute, Statistical Review of World Energy 2026, version résumée, p. 5 (la consommation de pétrole a augmenté de 1,3 % en 2025 pour atteindre 103 mb/j ; chiffre arrondi)",
+    "source_url": "https://www.energyinst.org/__data/assets/pdf_file/0004/1822009/Statistical-Review-of-World-Energy-2026-Summary-version.pdf"
   },
   "notes": [
-    "Les 10 premiers producteurs de pétrole (EI Statistical Review 2025, données 2024, copie de tableau de KPMG) sont conservés comme source unique pour la production ; les valeurs 2025 de l’EI n’ont été vues que pour les États-Unis (21 065 kb/j).",
-    "La liste des 10 premiers producteurs de gaz est remplacée par une source unique (EIA via Worldometers, 2024) convertie en bcm. Les valeurs 2025 de l’EI pour les États-Unis (1 033 bcm) et la Russie (630 bcm) diffèrent des valeurs fondées sur l’EIA ; les lignes du tableau de l’EI pour les rangs 6 à 10 n’ont pas pu être récupérées.",
-    "Réserves de gaz (fin 2025) tirées de l’Eni World Energy Review 2026, telle que reproduite sur businesstats.com ; les tableaux de réserves de l’Energy Institute n’ont pas pu être récupérés.",
-    "Réserves de pétrole (fin 2025) tirées de l’OPEC ASB 2026, tableau 3.1, tel que reproduit sur StatRanker ; elles remplacent l’ancienne liste non datée EIA/Wikipedia.",
-    "Demande mondiale de pétrole : le texte de l’EI 2026 donne 103 mb/j pour 2025 (chiffre arrondi) ; aucune valeur exacte des tableaux de l’IEA ou de l’EI n’a été récupérée.",
-    "Les copies PDF complètes de l’EI 2026 Statistical Review étaient tronquées ; les tableaux de production et de réserves de 2025 n’étaient pas accessibles."
+    "Top 10 de la production de pétrole : Energy Institute Statistical Review 2025 (données 2024), vérifié dans le tableau PDF de l’EI lui-même. L’EI compte ensemble le brut, les condensats et les LGN. Pour 2025, seule la valeur des États-Unis a été vue (21,1 mb/j).",
+    "Top 10 de la production de gaz : EIA International Energy Statistics (2024), lu en milliards de m³ dans les données de l’EIA elle-même. L’Energy Institute donne d’autres valeurs pour certains pays, car les agences ne comptent pas le gaz de la même façon.",
+    "Réserves de gaz (fin 2025) : Eni World Energy Review 2026, section Natural Gas, p. 6, lu dans le PDF d’Eni lui-même. Eni donne les valeurs en milliards de m³ ; elles sont affichées ici en Tm³ (tcm), arrondies.",
+    "Réserves de pétrole (fin 2025) : OPEC Annual Statistical Bulletin 2026, vérifié dans les tableaux en ligne de l’OPEP pour les pays membres et la Russie. La valeur des États-Unis (41,9 milliards de barils) vient d’une copie du tableau 3.1 sur StatRanker et n’a pas encore été vérifiée dans le tableau de l’OPEP.",
+    "Demande mondiale de pétrole : le résumé de l’EI 2026 donne 103 mb/j pour 2025 (chiffre arrondi). L’EI parle de consommation de pétrole.",
+    "Les listes de production utilisent les données 2024. La Review 2026 de l’EI (données 2025) est parue, mais ses tableaux complets n’ont pas pu être consultés."
   ],
   "verified": true
 }

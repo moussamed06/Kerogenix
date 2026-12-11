@@ -37,17 +37,17 @@
         "verified": true
       },
       {
-        "claim": "Das weltweite Gasabfackeln erreichte 2024 151 bcm, 3 bcm mehr als 2023 (World Bank Global Gas Flaring Tracker, Juli 2025)",
-        "value": "151 bcm im Jahr 2024",
+        "claim": "Laut dem Flaring Tracker 2025 der Weltbank erreichte das weltweite Gasabfackeln 2024 151 bcm, 3 bcm mehr als 2023 und den höchsten Stand seit 2007. Der Tracker 2026 nutzt eine neue Methode und korrigiert den Wert für 2024 auf 157 bcm.",
+        "value": "151 bcm im Jahr 2024 (Ausgabe 2025)",
         "source_name": "Pressemitteilung der Weltbank: Gasabfackeln erreicht höchsten Stand seit 2007 (18. Juli 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
       },
       {
-        "claim": "Das weltweite Gasabfackeln erreichte 2025 167 bcm, den höchsten Wert seit 2019, und stieg das dritte Jahr in Folge (World Bank 2026 Global Gas Flaring Tracker)",
+        "claim": "Das weltweite Gasabfackeln stieg von 157 bcm im Jahr 2024 auf 167 bcm im Jahr 2025, den höchsten Stand seit 2019, und nahm damit das dritte Jahr in Folge zu (World Bank 2026 Global Gas Flaring Tracker, der frühere Jahre mit einer neuen Methode korrigiert)",
         "value": "167 bcm im Jahr 2025",
-        "source_name": "Weltbank, Bericht Global Gas Flaring Tracker 2026",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "source_name": "Weltbank, Bericht Global Gas Flaring Tracker 2026 (Juni 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
@@ -202,8 +202,8 @@
       },
       {
         "topic": "development",
-        "claim": "Die Weltbank sagt, das Rekord-Abfackeln untergrabe Energiesicherheit, Energiezugang und Emissionsziele",
-        "value": "151 bcm Abfackeln im Jahr 2024",
+        "claim": "Die Weltbank sagt, das Abfackeln auf dem höchsten Stand seit 2007 untergrabe Energiesicherheit, Energiezugang und Emissionsziele",
+        "value": "151 bcm Abfackeln im Jahr 2024 (Ausgabe 2025)",
         "source_name": "Pressemitteilung der Weltbank (18. Juli 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
@@ -238,10 +238,10 @@
       },
       {
         "topic": "Abfackeln",
-        "claim": "Das weltweite Gasabfackeln stieg 2024 auf 151 bcm und 2025 auf 167 bcm, obwohl Technologien zur Erfassung verfügbar sind",
-        "value": "151 bcm (2024); 167 bcm (2025)",
-        "source_name": "World Bank Global Gas Flaring Tracker (Berichte 2025 und 2026)",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "claim": "Das weltweite Gasabfackeln stieg von 157 bcm im Jahr 2024 auf 167 bcm im Jahr 2025, obwohl Technologien zur Erfassung verfügbar sind (Zahlen des Weltbank-Trackers 2026)",
+        "value": "157 bcm (2024); 167 bcm (2025)",
+        "source_name": "Weltbank, Bericht Global Gas Flaring Tracker 2026 (Juni 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {

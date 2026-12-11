@@ -130,7 +130,7 @@
 </section><section class="band" id="takeaways">
  <div class="wrap chap">
   <div><p class="mono">À retenir pour les étudiants</p><h2 class="head2">Ce qu’il faut retenir <span class="pale">de la planche 09.</span></h2></div>
-  <ul class="bullets"><li><span>Selon la Banque mondiale, le torchage est passé de 151 Gm³ (bcm) en 2024 à 167 Gm³ (bcm) en 2025 : le réduire est donc un problème d’ingénierie bien actuel.</span></li><li><span>Le méthane n’a pas clairement atteint son pic, et mesurer les fuites est un métier en croissance.</span></li><li><span>Le CSC stocke le CO2 sous une roche couverture étanche dans un aquifère salin ; Sleipner (depuis 1996) et Northern Lights en sont les exemples réels.</span></li><li><span>La géothermie et le stockage d’hydrogène réutilisent les compétences en forage et en réservoir.</span></li><li><span>Vue équilibrée : l’industrie cause des émissions et détient aussi bon nombre des outils pour les réduire.</span></li></ul>
+  <ul class="bullets"><li><span>Selon les chiffres 2026 de la Banque mondiale, le torchage est passé de 157 Gm³ (bcm) en 2024 à 167 Gm³ (bcm) en 2025 : le réduire est donc un problème d’ingénierie bien actuel.</span></li><li><span>Le méthane n’a pas clairement atteint son pic, et mesurer les fuites est un métier en croissance.</span></li><li><span>Le CSC stocke le CO2 sous une roche couverture étanche dans un aquifère salin ; Sleipner (depuis 1996) et Northern Lights en sont les exemples réels.</span></li><li><span>La géothermie et le stockage d’hydrogène réutilisent les compétences en forage et en réservoir.</span></li><li><span>Vue équilibrée : l’industrie cause des émissions et détient aussi bon nombre des outils pour les réduire.</span></li></ul>
  </div>
 </section>
 <section class="band warm" id="sources">
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var s=all.sustainability||{},w=(all.what_is||{}).facts||[];
   fill('pt-rows',(s.points||[]).map(function(p){return '<tr><td class="n" data-l="Thème">'+PP.esc(p.topic)+'</td><td class="v" data-l="Chiffre">'+PP.esc(p.value)+PP.confirm(p)+'</td><td data-l="Ce que cela dit">'+PP.esc(p.claim)+'</td><td data-l="Source">'+link(p.source_url,p.source_name)+'</td></tr>'}).join(''));
   fill('init-list',(s.initiatives||[]).map(function(p){return '<li class="card"><h3>'+link(p.url,p.name)+PP.confirm(p)+'</h3><p>'+PP.esc(p.what)+'</p></li>'}).join(''));
-  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test(f.claim)})));
+  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test((f.source_url||'')+' '+(f.source_name||'')+' '+f.claim)})));
  }).catch(fail);
 });
 </script>

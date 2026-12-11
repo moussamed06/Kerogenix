@@ -130,7 +130,7 @@
 </section><section class="band" id="takeaways">
  <div class="wrap chap">
   <div><p class="mono">Ideas clave para estudiantes</p><h2 class="head2">Qué recordar <span class="pale">de la lámina 09.</span></h2></div>
-  <ul class="bullets"><li><span>Según el Banco Mundial, la quema en antorcha (flaring) subió de 151 bcm en 2024 a 167 bcm en 2025, así que reducirla es un problema de ingeniería vigente.</span></li><li><span>El metano no ha tocado techo con claridad, y medir fugas es un trabajo en crecimiento.</span></li><li><span>El CCS almacena CO2 bajo una roca sello (caprock) en un acuífero salino; Sleipner (desde 1996) y Northern Lights son los ejemplos reales.</span></li><li><span>La geotermia y el almacenamiento de hidrógeno reutilizan habilidades de perforación y yacimientos.</span></li><li><span>Visión equilibrada: la industria causa emisiones y también tiene muchas de las herramientas para reducirlas.</span></li></ul>
+  <ul class="bullets"><li><span>Según las cifras de 2026 del Banco Mundial, la quema en antorcha (flaring) subió de 157 bcm en 2024 a 167 bcm en 2025, así que reducirla es un problema de ingeniería vigente.</span></li><li><span>El metano no ha tocado techo con claridad, y medir fugas es un trabajo en crecimiento.</span></li><li><span>El CCS almacena CO2 bajo una roca sello (caprock) en un acuífero salino; Sleipner (desde 1996) y Northern Lights son los ejemplos reales.</span></li><li><span>La geotermia y el almacenamiento de hidrógeno reutilizan habilidades de perforación y yacimientos.</span></li><li><span>Visión equilibrada: la industria causa emisiones y también tiene muchas de las herramientas para reducirlas.</span></li></ul>
  </div>
 </section>
 <section class="band warm" id="sources">
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var s=all.sustainability||{},w=(all.what_is||{}).facts||[];
   fill('pt-rows',(s.points||[]).map(function(p){return '<tr><td class="n" data-l="Tema">'+PP.esc(p.topic)+'</td><td class="v" data-l="Cifra">'+PP.esc(p.value)+PP.confirm(p)+'</td><td data-l="Qué dice">'+PP.esc(p.claim)+'</td><td data-l="Fuente">'+link(p.source_url,p.source_name)+'</td></tr>'}).join(''));
   fill('init-list',(s.initiatives||[]).map(function(p){return '<li class="card"><h3>'+link(p.url,p.name)+PP.confirm(p)+'</h3><p>'+PP.esc(p.what)+'</p></li>'}).join(''));
-  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test(f.claim)})));
+  PP.sources(document.getElementById('sources-list'),[].concat(s.points||[],s.initiatives||[],w.filter(function(f){return /flaring|methane/i.test((f.source_url||'')+' '+(f.source_name||'')+' '+f.claim)})));
  }).catch(fail);
 });
 </script>

@@ -37,17 +37,17 @@
         "verified": true
       },
       {
-        "claim": "Le torchage mondial du gaz a atteint 151 bcm en 2024, soit 3 bcm de plus qu’en 2023 (World Bank Global Gas Flaring Tracker, juillet 2025)",
-        "value": "151 bcm en 2024",
+        "claim": "Selon le tracker 2025 de la Banque mondiale, le torchage mondial du gaz a atteint 151 bcm en 2024, soit 3 bcm de plus qu’en 2023 et son plus haut niveau depuis 2007. Le tracker 2026 applique une nouvelle méthode et révise 2024 à 157 bcm.",
+        "value": "151 bcm en 2024 (édition 2025)",
         "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
       },
       {
-        "claim": "Le torchage mondial du gaz a atteint 167 bcm en 2025, le niveau le plus élevé depuis 2019 et en hausse pour la troisième année consécutive (World Bank 2026 Global Gas Flaring Tracker)",
+        "claim": "Le torchage mondial du gaz est passé de 157 bcm en 2024 à 167 bcm en 2025, son plus haut niveau depuis 2019 et une troisième hausse annuelle consécutive (World Bank 2026 Global Gas Flaring Tracker, qui révise les années précédentes avec une nouvelle méthode)",
         "value": "167 bcm en 2025",
-        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (juin 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
@@ -202,8 +202,8 @@
       },
       {
         "topic": "development",
-        "claim": "La Banque mondiale affirme que le torchage record compromet la sécurité énergétique, l’accès à l’énergie et les objectifs d’émissions",
-        "value": "151 bcm de torchage en 2024",
+        "claim": "La Banque mondiale affirme que le torchage, à son plus haut niveau depuis 2007, compromet la sécurité énergétique, l’accès à l’énergie et les objectifs d’émissions",
+        "value": "151 bcm de torchage en 2024 (édition 2025)",
         "source_name": "World Bank press release (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
@@ -238,10 +238,10 @@
       },
       {
         "topic": "torchage",
-        "claim": "Le torchage mondial du gaz est passé à 151 bcm en 2024 puis à 167 bcm en 2025, malgré les technologies de captage disponibles",
-        "value": "151 bcm (2024) ; 167 bcm (2025)",
-        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "claim": "Le torchage mondial du gaz est passé de 157 bcm en 2024 à 167 bcm en 2025, malgré les technologies de captage disponibles (chiffres du tracker 2026 de la Banque mondiale)",
+        "value": "157 bcm (2024) ; 167 bcm (2025)",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (juin 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {

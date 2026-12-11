@@ -37,17 +37,17 @@
         "verified": true
       },
       {
-        "claim": "La quema mundial de gas en antorcha (flaring) alcanzó 151 bcm en 2024, 3 bcm más que en 2023 (World Bank Global Gas Flaring Tracker, julio de 2025)",
-        "value": "151 bcm en 2024",
+        "claim": "Según el informe de seguimiento de 2025 del Banco Mundial, la quema mundial de gas en antorcha (flaring) alcanzó 151 bcm en 2024, 3 bcm más que en 2023 y el nivel más alto desde 2007. El informe de 2026 usa un nuevo método y corrige la cifra de 2024 a 157 bcm.",
+        "value": "151 bcm en 2024 (edición 2025)",
         "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
       },
       {
-        "claim": "La quema mundial de gas en antorcha (flaring) en 2025 alcanzó 167 bcm, la cifra más alta desde 2019 y con un tercer año consecutivo de aumento (World Bank 2026 Global Gas Flaring Tracker)",
+        "claim": "La quema mundial de gas en antorcha (flaring) subió de 157 bcm en 2024 a 167 bcm en 2025, el nivel más alto desde 2019 y el tercer aumento anual seguido (World Bank 2026 Global Gas Flaring Tracker, que corrige los años anteriores con un nuevo método)",
         "value": "167 bcm en 2025",
-        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (junio de 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
@@ -202,8 +202,8 @@
       },
       {
         "topic": "development",
-        "claim": "El Banco Mundial afirma que la quema récord en antorcha (flaring) socava la seguridad energética, el acceso y las metas de emisiones",
-        "value": "151 bcm de quema en antorcha en 2024",
+        "claim": "El Banco Mundial afirma que la quema en antorcha (flaring), en su nivel más alto desde 2007, socava la seguridad energética, el acceso y las metas de emisiones",
+        "value": "151 bcm de quema en antorcha en 2024 (edición 2025)",
         "source_name": "World Bank press release (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
@@ -238,10 +238,10 @@
       },
       {
         "topic": "quema en antorcha (flaring)",
-        "claim": "La quema mundial de gas en antorcha (flaring) subió a 151 bcm en 2024 y a 167 bcm en 2025, a pesar de que existen tecnologías de captura",
-        "value": "151 bcm (2024); 167 bcm (2025)",
-        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "claim": "La quema mundial de gas en antorcha (flaring) subió de 157 bcm en 2024 a 167 bcm en 2025, a pesar de que existen tecnologías de captura (cifras del informe de 2026 del Banco Mundial)",
+        "value": "157 bcm (2024); 167 bcm (2025)",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (junio de 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
