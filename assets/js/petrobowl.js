@@ -175,7 +175,7 @@ function Game(el,kind){
  }
 
  function start(){
-  if(active&&active!==me)active.stop();active=me;
+  if(active&&active!==me)active.end();active=me;
   var pool=shuffle(POOL.filter(function(q){return cfg.specs.indexOf(q.specialty)>-1}));
   if(cfg.len!=='all')pool=pool.slice(0,cfg.len);
   round={qs:pool,log:[],score:0};
@@ -254,6 +254,7 @@ function Game(el,kind){
   fb.innerHTML='<p class="pb-res"><b>'+E(noBuzz?T.noBuzz:q.format==='multi'&&bonus?T.markN:T.markQ)+'</b>'+(sub.length?'<span class="pb-sub">'+E(sub.join(' · '))+'</span>':'')+'</p>'+
    answerHtml(q)+'<div class="pb-next"></div>'+moreHtml(q);
   if(noBuzz){done(null);return}
+  if(how==='late')say(bonus?T.xTimeUp:T.timeUp);
   var box=fb.querySelector('.pb-next'),bp=R.bonus_points||{},btns;
   if(bonus&&q.format==='multi')btns=[0,1,2,3].map(function(k){return {v:k,l:fmt(T.ofThree,{k:k}),p:(bp.multi||[0,3,6,10])[k],key:String(k)}});
   else btns=[{v:1,l:T.got,p:bonus?bp.correct:R.points_correct,key:'1'},{v:0,l:T.missed,p:bonus?(bp.wrong||0):R.points_wrong,key:'2'}];
@@ -285,7 +286,8 @@ function Game(el,kind){
   fb.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
  }
 
- function results(){
+ /* quiet: the other game was started, so leave focus and scroll to it */
+ function results(quiet){
   stop();
   var L=round.log,c={right:0,wrong:0,none:0,part:0},by={},bt=L.filter(function(x){return x.buzz!=null});
   L.forEach(function(x){c[x.res]++;var s=x.q.specialty;by[s]=by[s]||{n:0,r:0,p:0};by[s].n++;if(x.res==='right')by[s].r++;by[s].p+=x.p});
@@ -310,6 +312,7 @@ function Game(el,kind){
   PP.stackLabels(el);
   el.querySelector('[data-a=again]').addEventListener('click',start);
   el.querySelector('[data-a=change]').addEventListener('click',setup);
+  if(quiet)return;
   el.querySelector('.pb-big').focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
  }
 
@@ -322,7 +325,7 @@ function Game(el,kind){
   if((p==='answer'||p==='work')&&(sp||e.key==='Enter')){e.preventDefault();reveal('tap');return}
   if(p==='mark'){var b=[].filter.call(stage.querySelectorAll('.pb-mk'),function(x){return x.querySelector('kbd').textContent===e.key})[0];if(b){e.preventDefault();b.click()}}
  }
- me.stop=stop;me.key=key;
+ me.stop=stop;me.end=function(){if(round&&el.querySelector('.pb-play'))results(true);else stop()};me.key=key;
  setup();
  return me;
 }
