@@ -19,7 +19,7 @@ var T=PP.pick({
   clkBuzz:'Buzz window',clkAns:'Answer time',clkWork:'Time to work',show:'Show answer',secs:'{s} s',
   markQ:'Did you get it?',markN:'How many of the three did you get?',got:'I got it',missed:'I missed it',ofThree:'{k} of 3',
   right:'Correct',wrong:'Wrong',part:'Partly right',noBuzz:'No buzz',timeUp:'Time ran out. In a real game this counts as wrong.',xTimeUp:'Time is up.',early:'You buzzed before the end of the question',
-  pts:'{p} points',annc:'{r}, {p}',answer:'Answer',any3:'Any three of',also:'Also accept',working:'Working',why:'Why',src:'Source',
+  pts:'{p} points',annc:'{r}, {p}',answer:'Answer',sep:': ',any3:'Any three of',also:'Also accept',working:'Working',why:'Why',src:'Source',
   next:'Next question',seeRes:'See the results',quit:'End round',resK:'Round over',resH:'{s} points',best:'Best score on this device: {b}',newBest:'New best score on this device',played:'{k} of {n} questions played',
   nRight:'Got it',nWrong:'Missed',nMiss:'No buzz',avg:'Average buzz time',nFull:'Full marks',nPart:'Part marks',nNone:'Missed',nPlayed:'Played',
   bySpec:'By category',thSpec:'Category',thAsked:'Asked',thRight:'Got it',thPts:'Points',
@@ -34,8 +34,8 @@ var T=PP.pick({
   clkBuzz:'Fenêtre de buzz',clkAns:'Temps de réponse',clkWork:'Temps de travail',show:'Voir la réponse',secs:'{s} s',
   markQ:'L’avez-vous trouvée ?',markN:'Combien des trois parties avez-vous trouvées ?',got:'Je l’ai trouvée',missed:'Je l’ai ratée',ofThree:'{k} sur 3',
   right:'Correct',wrong:'Faux',part:'En partie',noBuzz:'Pas de buzz',timeUp:'Temps écoulé. En vrai match, cela compte comme faux.',xTimeUp:'Temps écoulé.',early:'Vous avez buzzé avant la fin de la question',
-  pts:'{p} points',annc:'{r}, {p}',answer:'Réponse',any3:'Trois parmi',also:'Accepté aussi',working:'Calcul',why:'Pourquoi',src:'Source',
-  next:'Question suivante',seeRes:'Voir les résultats',quit:'Arrêter la manche',resK:'Fin de la manche',resH:'{s} points',best:'Meilleur score sur cet appareil : {b}',newBest:'Nouveau meilleur score sur cet appareil',played:'{k} questions jouées sur {n}',
+  pts:'{p} points',annc:'{r}, {p}',answer:'Réponse',sep:' : ',any3:'Trois parmi',also:'Accepté aussi',working:'Calcul',why:'Pourquoi',src:'Source',
+  next:'Question suivante',seeRes:'Voir les résultats',quit:'Arrêter la manche',resK:'Fin de la manche',resH:'{s} points',best:'Meilleur score sur cet appareil : {b}',newBest:'Nouveau meilleur score sur cet appareil',played:'Questions jouées : {k} sur {n}',
   nRight:'Trouvées',nWrong:'Ratées',nMiss:'Sans buzz',avg:'Temps moyen de buzz',nFull:'Tous les points',nPart:'En partie',nNone:'Ratées',nPlayed:'Jouées',
   bySpec:'Par catégorie',thSpec:'Catégorie',thAsked:'Posées',thRight:'Trouvées',thPts:'Points',
   review:'Récapitulatif',you:'Vous',youGot:'trouvée',youMissed:'ratée',noAns:'pas de buzz',again:'Rejouer',change:'Changer les réglages',loadErr:'La manche n’a pas pu se charger. Veuillez actualiser la page.',empty:'Pas encore de questions.'},
@@ -49,7 +49,7 @@ var T=PP.pick({
   clkBuzz:'Buzz-Fenster',clkAns:'Antwortzeit',clkWork:'Bearbeitungszeit',show:'Antwort zeigen',secs:'{s} s',
   markQ:'Wusstest du es?',markN:'Wie viele der drei Teile wusstest du?',got:'Gewusst',missed:'Nicht gewusst',ofThree:'{k} von 3',
   right:'Richtig',wrong:'Falsch',part:'Teilweise richtig',noBuzz:'Kein Buzz',timeUp:'Zeit abgelaufen. Im echten Spiel zählt das als falsch.',xTimeUp:'Zeit abgelaufen.',early:'Du hast vor dem Ende der Frage gebuzzert',
-  pts:'{p} Punkte',annc:'{r}, {p}',answer:'Antwort',any3:'Drei von',also:'Auch richtig',working:'Rechenweg',why:'Warum',src:'Quelle',
+  pts:'{p} Punkte',annc:'{r}, {p}',answer:'Antwort',sep:': ',any3:'Drei von',also:'Auch richtig',working:'Rechenweg',why:'Warum',src:'Quelle',
   next:'Nächste Frage',seeRes:'Ergebnis ansehen',quit:'Runde beenden',resK:'Runde vorbei',resH:'{s} Punkte',best:'Bestwert auf diesem Gerät: {b}',newBest:'Neuer Bestwert auf diesem Gerät',played:'{k} von {n} Fragen gespielt',
   nRight:'Gewusst',nWrong:'Nicht gewusst',nMiss:'Kein Buzz',avg:'Mittlere Buzz-Zeit',nFull:'Volle Punkte',nPart:'Teilweise',nNone:'Nicht gewusst',nPlayed:'Gespielt',
   bySpec:'Nach Kategorie',thSpec:'Kategorie',thAsked:'Gestellt',thRight:'Gewusst',thPts:'Punkte',
@@ -64,7 +64,7 @@ var T=PP.pick({
   clkBuzz:'Tiempo para pulsar',clkAns:'Tiempo para responder',clkWork:'Tiempo para resolver',show:'Ver la respuesta',secs:'{s} s',
   markQ:'¿La sabías?',markN:'¿Cuántas de las tres partes sabías?',got:'La sabía',missed:'No la sabía',ofThree:'{k} de 3',
   right:'Correcta',wrong:'Fallada',part:'En parte',noBuzz:'Sin pulsar',timeUp:'Se acabó el tiempo. En un partido real cuenta como fallada.',xTimeUp:'Se acabó el tiempo.',early:'Pulsaste antes del final de la pregunta',
-  pts:'{p} puntos',annc:'{r}, {p}',answer:'Respuesta',any3:'Tres de',also:'También vale',working:'Cálculo',why:'Por qué',src:'Fuente',
+  pts:'{p} puntos',annc:'{r}, {p}',answer:'Respuesta',sep:': ',any3:'Tres de',also:'También vale',working:'Cálculo',why:'Por qué',src:'Fuente',
   next:'Siguiente pregunta',seeRes:'Ver los resultados',quit:'Terminar la ronda',resK:'Fin de la ronda',resH:'{s} puntos',best:'Mejor puntuación en este dispositivo: {b}',newBest:'Nueva mejor puntuación en este dispositivo',played:'{k} de {n} preguntas jugadas',
   nRight:'Sabidas',nWrong:'Falladas',nMiss:'Sin pulsar',avg:'Tiempo medio de pulsación',nFull:'Puntos completos',nPart:'En parte',nNone:'Falladas',nPlayed:'Jugadas',
   bySpec:'Por categoría',thSpec:'Categoría',thAsked:'Planteadas',thRight:'Sabidas',thPts:'Puntos',
@@ -79,7 +79,7 @@ var T=PP.pick({
   clkBuzz:'مهلة الجرس',clkAns:'وقت الإجابة',clkWork:'وقت الحل',show:'اعرض الإجابة',secs:'{s} ث',
   markQ:'هل عرفتها؟',markN:'كم جزءًا من الأجزاء الثلاثة عرفت؟',got:'عرفتها',missed:'لم أعرفها',ofThree:'{k} من 3',
   right:'صحيح',wrong:'خطأ',part:'صحيح جزئيًا',noBuzz:'لم تضغط الجرس',timeUp:'انتهى الوقت. في المباراة الحقيقية تُحسب خطأ.',xTimeUp:'انتهى الوقت.',early:'ضغطت الجرس قبل نهاية السؤال',
-  pts:'النقاط: {p}',annc:'{r}، {p}',answer:'الإجابة',any3:'ثلاثة مما يلي',also:'يُقبل أيضًا',working:'خطوات الحل',why:'السبب',src:'المصدر',
+  pts:'النقاط: {p}',annc:'{r}، {p}',answer:'الإجابة',sep:': ',any3:'ثلاثة مما يلي',also:'يُقبل أيضًا',working:'خطوات الحل',why:'السبب',src:'المصدر',
   next:'السؤال التالي',seeRes:'عرض النتائج',quit:'إنهاء الجولة',resK:'انتهت الجولة',resH:'النتيجة: {s}',best:'أفضل نتيجة على هذا الجهاز: {b}',newBest:'أفضل نتيجة جديدة على هذا الجهاز',played:'الأسئلة الملعوبة: {k} من {n}',
   nRight:'عرفتها',nWrong:'لم أعرفها',nMiss:'دون جرس',avg:'متوسط زمن الضغط على الجرس',nFull:'العلامة الكاملة',nPart:'جزئيًا',nNone:'لم أعرفها',nPlayed:'الأسئلة الملعوبة',
   bySpec:'حسب الفئة',thSpec:'الفئة',thAsked:'الأسئلة',thRight:'عرفتها',thPts:'النقاط',
@@ -302,7 +302,7 @@ function Game(el,kind){
   var rows=ORDER.filter(function(s){return by[s]}).map(function(s){var b=by[s];return '<tr><td>'+E(nm(s))+'</td><td class="n">'+b.n+'</td><td class="n">'+b.r+'</td><td class="n">'+E(signed(b.p))+'</td></tr>'}).join('');
   var rev=L.map(function(x){var mark=x.res==='right'?'✓':x.res==='part'?'½':x.res==='wrong'?'✕':'–';
    var you=x.v===null?T.noAns:x.multi?fmt(T.ofThree,{k:x.v}):x.v?T.youGot:T.youMissed;
-   return '<li class="'+x.res+'"><span class="pb-m" aria-hidden="true">'+mark+'</span><div><p>'+E(x.q.q)+'</p><p class="pb-rv mono">'+E(T.answer)+': '+E(shortAnswer(x.q))+' · '+E(T.you)+': '+E(you)+'</p></div><span class="pb-p mono">'+E(signed(x.p))+'</span></li>'}).join('');
+   return '<li class="'+x.res+'"><span class="pb-m" aria-hidden="true">'+mark+'</span><div><p>'+E(x.q.q)+'</p><p class="pb-rv mono">'+E(T.answer)+T.sep+E(shortAnswer(x.q))+' · '+E(T.you)+T.sep+E(you)+'</p></div><span class="pb-p mono">'+E(signed(x.p))+'</span></li>'}).join('');
   el.innerHTML='<div class="pb-out"><p class="mono">'+E(T.resK)+'</p><h3 class="pb-big" tabindex="-1">'+E(fmt(T.resH,{s:num(round.score)}))+'</h3>'+
    (L.length<round.qs.length?'<p class="pb-played mono">'+E(fmt(T.played,{k:L.length,n:round.qs.length}))+'</p>':'')+
    '<p class="pb-best mono">'+E(showNew?T.newBest:fmt(T.best,{b:best==null?'–':num(best)}))+'</p>'+
