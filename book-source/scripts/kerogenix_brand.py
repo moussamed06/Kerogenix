@@ -1,5 +1,5 @@
 # Kerogenix brand pieces shared by both editions (cover, mark, QR). Loaded by build.py.
-import random, qrcode, base64, pathlib
+import random, base64, pathlib
 
 BOOK_URL = "kerogenix.vercel.app/book"
 
@@ -15,6 +15,7 @@ def WORDMARK(size_pt=13, ink="#f4f1ea"):
     return f'<span class="kx-word" style="font:500 {size_pt}pt/1 var(--sans);letter-spacing:-.04em;color:{ink}">Kerogen<span style="color:#ff5600">ix</span></span>'
 
 def QR_SVG(data="https://" + BOOK_URL + "/", fg="#f4f1ea"):
+    import qrcode  # print edition only, so an HTML-only build does not need it
     q = qrcode.QRCode(border=0); q.add_data(data); q.make(fit=True); m = q.get_matrix(); n = len(m)
     cells = "".join(f'<rect x="{x}" y="{y}" width="1.02" height="1.02"/>' for y, row in enumerate(m) for x, v in enumerate(row) if v)
     return f'<svg viewBox="0 0 {n} {n}" aria-hidden="true"><g fill="{fg}">{cells}</g></svg>'
