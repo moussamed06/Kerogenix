@@ -5,8 +5,11 @@ Build both editions from the single authoritative source in content/.
   python3 scripts/build.py            -> dist/pdf/*.pdf and dist/html/ (site)
   python3 scripts/build.py --html     -> HTML edition only
   python3 scripts/build.py --pdf      -> PDF edition only
+  python3 scripts/build.py --lang=fr  -> French digital edition only (dist/html-fr), likewise --lang=ar
 
 Source of truth: content/book.json (metadata, order) + content/chapters/chNN.html (text, figures, TeX).
+Translations: content/i18n/<lang>/book.json + content/i18n/<lang>/chapters/chNN.html (same ids, figures and TeX);
+labels and interface text per language live in scripts/i18n.py. Translated editions are HTML only.
 Nothing in dist/ is edited by hand.
 """
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); from kerogenix_brand import KMARK, WORDMARK, QR_SVG, STRATA_SVG, BOOK_URL, IMG, AUTHOR_BIO
@@ -16,10 +19,14 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, THEMES, BUILD, DIST = ROOT / "content", ROOT / "themes", ROOT / "build", ROOT / "dist"
-BOOK = json.loads((CONTENT / "book.json").read_text(encoding="utf-8"))
 PDF_NAME = "Petroleum-Geology-Mineralogy-Petrography.pdf"
 ARGS = set(sys.argv[1:])
-DO_PDF = "--html" not in ARGS
+LANG = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--lang=")), "en")
+from i18n import LABELS, UI, KEYS, JS, EDITIONS, SITE
+LB = LABELS[LANG]
+SRC = CONTENT if LANG == "en" else CONTENT / "i18n" / LANG
+BOOK = json.loads((SRC / "book.json").read_text(encoding="utf-8"))
+DO_PDF = "--html" not in ARGS and LANG == "en"
 DO_HTML = "--pdf" not in ARGS
 BUILD.mkdir(exist_ok=True)
 REPORT = collections.defaultdict(list)
@@ -46,7 +53,7 @@ def restore_svg(text):
 
 CH = {}
 for c in BOOK["chapters"]:
-    raw = (CONTENT / "chapters" / f"{c['id']}.html").read_text(encoding="utf-8")
+    raw = (SRC / "chapters" / f"{c['id']}.html").read_text(encoding="utf-8")
     CH[c["num"]] = {"meta": c, "raw": protect_svg(raw)}
 
 # ============================================================ 2. equations: TeX -> SVG (MathJax, build time)
@@ -58,13 +65,14 @@ def split_tag(tex):
     return re.sub(r"\\tag\{[^}]*\}", "", tex).strip(), tag
 
 all_tex = sorted({split_tag(t)[0] for n in CH for t in TEX_RE.findall(CH[n]["raw"])})
-mjson = BUILD / "math-untagged.json"
+sfx = "" if LANG == "en" else f"-{LANG}"
+mjson = BUILD / f"math-untagged{sfx}.json"
 key = hashlib.sha1(json.dumps(all_tex).encode()).hexdigest()
 if not mjson.exists() or json.loads(mjson.read_text()).get("_key") != key:
-    (BUILD / "tex-untagged.json").write_text(json.dumps(all_tex))
-    subprocess.run(["node", str(ROOT / "scripts/tex2svg.js"), str(BUILD / "tex-untagged.json"), str(BUILD / "math-out.json")],
+    (BUILD / f"tex-untagged{sfx}.json").write_text(json.dumps(all_tex))
+    subprocess.run(["node", str(ROOT / "scripts/tex2svg.js"), str(BUILD / f"tex-untagged{sfx}.json"), str(BUILD / f"math-out{sfx}.json")],
                    check=True, env={"MJ_HOME": str(ROOT / "tools/node_modules"), "PATH": "/usr/bin:/usr/local/bin"})
-    d = json.loads((BUILD / "math-out.json").read_text()); d["_key"] = key
+    d = json.loads((BUILD / f"math-out{sfx}.json").read_text()); d["_key"] = key
     mjson.write_text(json.dumps(d))
 MATH = json.loads(mjson.read_text())
 
@@ -129,16 +137,16 @@ for n, ch in CH.items():
     for fig in art.select("figure"):
         no = fig.select_one("figcaption span.no")
         if no:
-            fid = "fig-" + no.get_text(strip=True).replace("Fig.", "").strip()
+            fid = "fig-" + no.get_text(strip=True).replace(LB["fig"], "").strip()
             fig["id"] = fid; reg(fid, n)
     cap = art.select_one("header.opener p.cap span.no")
     if cap:
-        ch["opener_fig_id"] = "fig-" + cap.get_text(strip=True).replace("Fig.", "").strip()
+        ch["opener_fig_id"] = "fig-" + cap.get_text(strip=True).replace(LB["fig"], "").strip()
         reg(ch["opener_fig_id"], n)
     for t in art.select("div.tbl"):
         no = t.select_one("p.tcap span.no")
         if no:
-            t["id"] = "tab-" + no.get_text(strip=True).replace("Table", "").strip(); reg(t["id"], n)
+            t["id"] = "tab-" + no.get_text(strip=True).replace(LB["table"], "").strip(); reg(t["id"], n)
         tab = t.find("table")
         if tab is not None:
             row = tab.find("tr")
@@ -148,13 +156,13 @@ for n, ch in CH.items():
     for p in art.select("div.panel"):
         lbl = p.select_one("span.lbl")
         if not lbl: continue
-        m = re.match(r"(Worked Example|Definition|Box)\s+(\d+\.\d+)", lbl.get_text(" ", strip=True))
+        m = re.match(LB["panel_re"], lbl.get_text(" ", strip=True))
         if m:
-            pre = {"Worked Example": "we", "Definition": "def", "Box": "box"}[m.group(1)]
+            pre = LB["panel_pre"][m.group(1)]
             p["id"] = f"{pre}-{m.group(2)}"; reg(p["id"], n)
     # reference lists
     for h in art.select("h2.sec"):
-        if h.get_text(strip=True).lower().startswith(("references", "sources")):
+        if h.get_text(strip=True).lower().startswith(LB["refs"]):
             sib = h.find_next_sibling()
             while sib is not None and sib.name != "h2":
                 if sib.name in ("ul", "ol", "p"):
@@ -165,7 +173,7 @@ for n, ch in CH.items():
 # numbering consistency (QA)
 for n, ch in CH.items():
     art = ch["soup"].find("article")
-    for kind, sel, rx in (("figure", "figcaption span.no", r"Fig\.\s*(\d+)\.(\d+)"), ("table", "p.tcap span.no", r"Table\s*(\d+)\.(\d+)")):
+    for kind, sel, rx in (("figure", "figcaption span.no", LB["qa_fig"]), ("table", "p.tcap span.no", LB["qa_tab"])):
         nums = []
         for el in art.select(sel):
             m = re.search(rx, el.get_text())
@@ -182,16 +190,7 @@ for n, ch in CH.items():
             REPORT[f"{kind} numbers out of reading order"].append(f"ch{n}: {nums}")
 
 # ============================================================ 4. cross-references
-XREF = [
-    (re.compile(r"\b(?:Figures?|Figs?\.)\s+(\d{1,2}\.\d{1,2})\b(?!\.\d)"), "fig-{}"),
-    (re.compile(r"\bTables?\s+(\d{1,2}\.\d{1,2})\b(?!\.\d)"), "tab-{}"),
-    (re.compile(r"\b(?:Equations?|Eqs?\.?)\s+\((\d{1,2}\.\d{1,2})\)"), "eq-{}"),
-    (re.compile(r"\bWorked Examples?\s+(\d{1,2}\.\d{1,2})\b"), "we-{}"),
-    (re.compile(r"\bDefinition\s+(\d{1,2}\.\d{1,2})\b"), "def-{}"),
-    (re.compile(r"\bBox\s+(\d{1,2}\.\d{1,2})\b"), "box-{}"),
-    (re.compile(r"\bSections?\s+(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\b(?!\.\d)"), "s{}"),
-    (re.compile(r"\b(?:Chapters?|Ch\.)\s+(\d{1,2})\b(?![.,]\d)"), "chNN"),
-]
+XREF = [(re.compile(rx), pat) for rx, pat in LB["xref"]]
 SKIP_PARENTS = {"a", "h1", "h2", "h3", "script", "style", "svg"}
 def skip_node(node):
     for p in node.parents:
@@ -208,8 +207,11 @@ def linkify(soup, n, href_for):
             continue
         text = str(node)
         spans = []
+        # "[S07, section 5.5]" cites a section of source S07, not of this book: leave those as text
+        cites = [(c.start(), c.end()) for c in re.finditer(r"\[S\d[^\]]*\]", text)]
         for rx, pat in XREF:
             for m in rx.finditer(text):
+                if pat != "chNN" and any(c0 <= m.start() < c1 for c0, c1 in cites): continue
                 num = m.group(1)
                 tid = f"ch{int(num):02d}" if pat == "chNN" else pat.format(num)
                 if tid in REG:
@@ -234,6 +236,8 @@ def linkify(soup, n, href_for):
 
 # ============================================================ 5. shared fragments
 def chapter_label(n):
+    if LANG != "en":
+        return BOOK["chapters"][n - 1]["title"] if n >= 22 else BOOK["chapters"][n - 1]["label"]
     return "Exercises" if n == 22 else "Glossary" if n == 23 else f"Chapter {n}"
 
 def opener_parts(n, ch):
@@ -532,5 +536,5 @@ exec((ROOT / "scripts" / "build_html.py").read_text(encoding="utf-8")) if DO_HTM
 
 # ============================================================ 8. report
 rep = {k: v for k, v in REPORT.items()}
-(BUILD / "build-report.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+(BUILD / ("build-report.json" if LANG == "en" else f"build-report-{LANG}.json")).write_text(json.dumps(rep, indent=1, ensure_ascii=False))
 print("build report:", {k: len(v) for k, v in rep.items()})

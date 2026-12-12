@@ -93,6 +93,19 @@ PP.nav=function(){
   var p=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
   if(p===here||(/\/specialties\/$/.test(p)&&here.indexOf(p)===0))a.setAttribute('aria-current','page');
  });
+ /* above 1320px the menu is one row; when its labels do not fit (longer translations), switch to the menu button */
+ if(btn&&links){
+  var fit=function(){
+   nav.classList.remove('compact');
+   if(window.innerWidth<=1320)return;
+   var need=0;[].forEach.call(links.querySelectorAll('a'),function(a){need+=a.scrollWidth});
+   if(need>links.clientWidth+1||nav.scrollWidth>nav.clientWidth+1)nav.classList.add('compact');
+   else if(nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  },raf=0;
+  fit();
+  window.addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;fit()})});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ }
 };
 
 
@@ -258,11 +271,11 @@ PP.lang=function(){
    Built from the data already bundled on every page (PP_DATA and PP_DATA_<LANG>), so it works offline and in all 5 languages.
    Open with the magnifier in the nav, "/" or Ctrl/Cmd+K. A hit inside a page links to <page>#find=<name>; PP.seek scrolls to it. */
 PP.ST=PP.pick({
- en:{n1:'1 result',btn:'Search',ph:'Search tools, companies, terms…',close:'Close',none:'Nothing found. Try another word, an abbreviation or a company name.',hint:'↑ ↓ to move · Enter to open · Esc to close',idle:'Type at least 2 letters.',n:'{n} results',g:{page:'Pages',spec:'Specialties',tool:'Tools',co:'Companies',term:'Glossary',course:'Learning roadmap',calc:'Calculators'}},
- ar:{n1:'نتيجة واحدة',btn:'بحث',ph:'ابحث عن أداة أو شركة أو مصطلح…',close:'إغلاق',none:'لا توجد نتائج. جرّب كلمة أخرى أو اختصارًا أو اسم شركة.',hint:'↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق',idle:'اكتب حرفين على الأقل.',n:'{n} نتيجة',g:{page:'الصفحات',spec:'التخصصات',tool:'الأدوات',co:'الشركات',term:'المسرد',course:'خارطة التعلّم',calc:'الحاسبات'}},
- fr:{n1:'1 résultat',btn:'Rechercher',ph:'Outils, entreprises, termes…',close:'Fermer',none:'Aucun résultat. Essayez un autre mot, une abréviation ou un nom d’entreprise.',hint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',idle:'Tapez au moins 2 lettres.',n:'{n} résultats',g:{page:'Pages',spec:'Spécialités',tool:'Outils',co:'Entreprises',term:'Glossaire',course:'Feuille de route',calc:'Calculateurs'}},
- de:{n1:'1 Treffer',btn:'Suche',ph:'Tools, Unternehmen, Begriffe…',close:'Schließen',none:'Nichts gefunden. Versuche ein anderes Wort, eine Abkürzung oder einen Firmennamen.',hint:'↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen',idle:'Mindestens 2 Buchstaben eingeben.',n:'{n} Treffer',g:{page:'Seiten',spec:'Fachgebiete',tool:'Tools',co:'Unternehmen',term:'Glossar',course:'Lernpfad',calc:'Rechner'}},
- es:{n1:'1 resultado',btn:'Buscar',ph:'Herramientas, empresas, términos…',close:'Cerrar',none:'Sin resultados. Prueba otra palabra, una abreviatura o el nombre de una empresa.',hint:'↑ ↓ para moverte · Intro para abrir · Esc para cerrar',idle:'Escribe al menos 2 letras.',n:'{n} resultados',g:{page:'Páginas',spec:'Especialidades',tool:'Herramientas',co:'Empresas',term:'Glosario',course:'Ruta de aprendizaje',calc:'Calculadoras'}}
+ en:{n1:'1 result',btn:'Search',ph:'Search tools, companies, terms…',close:'Close',none:'Nothing found. Try another word, an abbreviation or a company name.',hint:'↑ ↓ to move · Enter to open · Esc to close',idle:'Type at least 2 letters.',n:'{n} results',g:{page:'Pages',spec:'Specialties',tool:'Tools',co:'Companies',term:'Glossary',course:'Learning roadmap',calc:'Calculators',book:'Book'}},
+ ar:{n1:'نتيجة واحدة',btn:'بحث',ph:'ابحث عن أداة أو شركة أو مصطلح…',close:'إغلاق',none:'لا توجد نتائج. جرّب كلمة أخرى أو اختصارًا أو اسم شركة.',hint:'↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق',idle:'اكتب حرفين على الأقل.',n:'{n} نتيجة',g:{page:'الصفحات',spec:'التخصصات',tool:'الأدوات',co:'الشركات',term:'المسرد',course:'خارطة التعلّم',calc:'الحاسبات',book:'الكتاب'}},
+ fr:{n1:'1 résultat',btn:'Rechercher',ph:'Outils, entreprises, termes…',close:'Fermer',none:'Aucun résultat. Essayez un autre mot, une abréviation ou un nom d’entreprise.',hint:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',idle:'Tapez au moins 2 lettres.',n:'{n} résultats',g:{page:'Pages',spec:'Spécialités',tool:'Outils',co:'Entreprises',term:'Glossaire',course:'Feuille de route',calc:'Calculateurs',book:'Livre'}},
+ de:{n1:'1 Treffer',btn:'Suche',ph:'Tools, Unternehmen, Begriffe…',close:'Schließen',none:'Nichts gefunden. Versuche ein anderes Wort, eine Abkürzung oder einen Firmennamen.',hint:'↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen',idle:'Mindestens 2 Buchstaben eingeben.',n:'{n} Treffer',g:{page:'Seiten',spec:'Fachgebiete',tool:'Tools',co:'Unternehmen',term:'Glossar',course:'Lernpfad',calc:'Rechner',book:'Buch'}},
+ es:{n1:'1 resultado',btn:'Buscar',ph:'Herramientas, empresas, términos…',close:'Cerrar',none:'Sin resultados. Prueba otra palabra, una abreviatura o el nombre de una empresa.',hint:'↑ ↓ para moverte · Intro para abrir · Esc para cerrar',idle:'Escribe al menos 2 letras.',n:'{n} resultados',g:{page:'Páginas',spec:'Especialidades',tool:'Herramientas',co:'Empresas',term:'Glosario',course:'Ruta de aprendizaje',calc:'Calculadoras',book:'Libro'}}
 });
 /* fold case and accents so "reservoir" finds "Réservoir"; Arabic diacritics and tatweel are dropped */
 PP.fold=function(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()};
@@ -276,6 +289,9 @@ PP.searchIndex=function(){
  /* pages: read from the nav, already in this page's language */
  document.querySelectorAll('nav.top .links a').forEach(function(a){
   add('page',a.textContent.trim(),'','',a.href)});
+ /* Sheet 11.1 (flashcards) has no menu item, so it is listed here */
+ add('page',PP.pick({en:'Glossary flashcards',fr:'Fiches de révision du glossaire',de:'Lernkarten zum Glossar',es:'Tarjetas del glosario',ar:'البطاقات التعليمية للمسرد'}),
+  PP.pick({en:'Study with flashcards',fr:'Réviser avec les fiches',de:'Mit Lernkarten üben',es:'Estudiar con tarjetas',ar:'ادرس بالبطاقات التعليمية'}),'flashcards spaced repetition',pre+'flashcards.html');
  var sp=D('data/specialties.json'),spName={};
  ((sp&&sp.specialties)||[]).forEach(function(s){spName[s.id]=s.name;add('spec',s.name,s.summary,(s.what_you_do||[]).join(' '),pre+'specialties/'+s.id+'.html')});
  var to=D('data/tools.json');
@@ -291,6 +307,13 @@ PP.searchIndex=function(){
   for(var k in o)walk(o[k])})(rm);
  var ca=D('data/calculators.json');
  if(ca&&ca.calcs)Object.keys(ca.calcs).forEach(function(id){var c=ca.calcs[id];add('calc',c.name,(ca.groups||{})[c.group]||'',[c.what,c.formula,c.where,Object.keys(c.in||{}).map(function(k){return c.in[k]}).join(' ')].join(' '),pre+'calculators.html#'+id)});
+ /* the geology book's chapters: French and Arabic pages open their own edition (/fr/book/, /ar/book/), the others the English one;
+    titles come from data/book.json and data/<lang>/book.json, written by book-source/scripts/site_search_data.py */
+ var bk=D('data/book.json'),bkDir=(L==='fr'||L==='ar')?pre+'book/':base+'book/';
+ ((bk&&bk.chapters)||[]).forEach(function(c){var nn=(c.num<10?'0':'')+c.num;add('book',nn+' · '+c.title,c.part,c.deck,bkDir+'ch'+nn+'.html')});
+ /* PetroBowl practice (Sheet 13B): not in the nav, so it is listed here; its title comes from data/<lang>/petrobowl.json */
+ var pb=D('data/petrobowl.json');
+ if(pb&&pb.page)add('page',pb.page.title,pb.page.summary,'PetroBowl SPE quiz buzzer toss-up',pre+'petrobowl.html');
  return PP._six=out;
 };
 PP.searchRun=function(q){

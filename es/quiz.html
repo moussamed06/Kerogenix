@@ -1,20 +1,4 @@
 <!DOCTYPE html>
-<!--
-  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
-
-  Rules
-  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
-    When data-root is "../", also prefix every href/src below that points to site files (nav links,
-    logo, CSS, JS, prev/next) with "../".
-  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
-    without JavaScript; JS refreshes lists and fills sources.
-  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
-  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
-  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
-    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
-  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
-  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
--->
 <html lang="es" data-root="../">
 <head>
 <meta charset="utf-8">
@@ -38,6 +22,26 @@
 <script src="../assets/js/data.js" defer></script>
 <script src="../assets/js/data-es.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://kerogenix.vercel.app/es/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://kerogenix.vercel.app/es/quiz.html">
+<meta property="og:title" content="Cuestionario de carrera: ¿qué especialidad va contigo? | Kerogenix">
+<meta property="og:description" content="Ocho preguntas breves para descubrir qué especialidad de la ingeniería de petróleos encaja mejor contigo, con primeros pasos para esta semana.">
+<meta property="og:image" content="https://kerogenix.vercel.app/assets/og/og-quiz-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="¿Qué especialidad va contigo? Dibujo técnico: un árbol de decisión de preguntas. Kerogenix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cuestionario de carrera: ¿qué especialidad va contigo? | Kerogenix">
+<meta name="twitter:description" content="Ocho preguntas breves para descubrir qué especialidad de la ingeniería de petróleos encaja mejor contigo, con primeros pasos para esta semana.">
+<meta name="twitter:image" content="https://kerogenix.vercel.app/assets/og/og-quiz-es.png">
+<meta name="twitter:image:alt" content="¿Qué especialidad va contigo? Dibujo técnico: un árbol de decisión de preguntas. Kerogenix">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kerogenix.vercel.app/es/quiz.html#webpage","url":"https://kerogenix.vercel.app/es/quiz.html","name":"Cuestionario de carrera: ¿qué especialidad va contigo? | Kerogenix","description":"Ocho preguntas breves para descubrir qué especialidad de la ingeniería de petróleos encaja mejor contigo, con primeros pasos para esta semana.","inLanguage":"es","isPartOf":{"@id":"https://kerogenix.vercel.app/es/#website"}}]}</script>
+<!-- seo:end -->
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -94,7 +98,7 @@
 <nav class="wrap" aria-label="Lámina anterior y siguiente" style="margin-top:56px">
  <div class="pn">
   <a href="roadmap.html" rel="prev"><span class="mono">Lámina anterior · 12</span><span class="nm">Hoja de ruta de aprendizaje</span></a>
-  <a href="index.html" rel="next"><span class="mono">Siguiente · Inicio</span><span class="nm">Inicio</span></a>
+  <a href="petrobowl.html" rel="next"><span class="mono">Siguiente · 13B</span><span class="nm">Práctica de PetroBowl</span></a>
  </div>
 </nav>
 </main>

@@ -1,0 +1,314 @@
+{
+ "as_of": "2026-12-11",
+ "page": {
+  "title": "PetroBowl-Training",
+  "summary": "Ein Buzzer-Quiz auf Zeit über die sieben Fachgebiete, im Stil des studentischen PetroBowl der SPE."
+ },
+ "questions": [
+  {
+   "id": "geo-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "geo-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "geo-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "geo-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "res-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "res-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "res-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "res-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "dri-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "dri-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "dri-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "dri-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "com-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "com-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "com-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "com-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "pro-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "pro-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "pro-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "pro-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "mid-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "mid-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "mid-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "mid-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "hse-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "hse-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "hse-p03",
+   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
+   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "accept": [],
+   "answers_pool": [
+    "Begriff eins",
+    "Begriff zwei",
+    "Begriff drei",
+    "Begriff vier"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "hse-p04",
+   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "answer": "42",
+   "accept": [
+    "42,0"
+   ],
+   "working": "6 × 7 = 42",
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "gen-p01",
+   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  },
+  {
+   "id": "gen-p02",
+   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
+   "answer": "Testantwort",
+   "accept": [
+    "Test"
+   ],
+   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+  }
+ ]
+}
