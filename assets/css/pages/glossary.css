@@ -39,3 +39,10 @@
  .az{gap:3px}
  .az a,.az span{min-width:36px;min-height:40px;flex:1 0 36px}
 }
+
+/* Entry point to Sheet 11.1 (flashcards.html): button and today's count, filled by assets/js/flashcards.js */
+.fc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.fc-cta .btn{gap:8px;font-weight:500}
+.fc-cta .btn.p:hover{color:light-dark(#fff,#0f1012)}
+.fc-cta .fc-count{margin:0}
+.fc-cta .fc-count b{color:var(--orange-t);font-weight:500}

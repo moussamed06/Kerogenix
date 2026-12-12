@@ -276,6 +276,9 @@ PP.searchIndex=function(){
  /* pages: read from the nav, already in this page's language */
  document.querySelectorAll('nav.top .links a').forEach(function(a){
   add('page',a.textContent.trim(),'','',a.href)});
+ /* Sheet 11.1 (flashcards) has no menu item, so it is listed here */
+ add('page',PP.pick({en:'Glossary flashcards',fr:'Fiches de révision du glossaire',de:'Lernkarten zum Glossar',es:'Tarjetas del glosario',ar:'البطاقات التعليمية للمسرد'}),
+  PP.pick({en:'Study with flashcards',fr:'Réviser avec les fiches',de:'Mit Lernkarten üben',es:'Estudiar con tarjetas',ar:'ادرس بالبطاقات التعليمية'}),'flashcards spaced repetition',pre+'flashcards.html');
  var sp=D('data/specialties.json'),spName={};
  ((sp&&sp.specialties)||[]).forEach(function(s){spName[s.id]=s.name;add('spec',s.name,s.summary,(s.what_you_do||[]).join(' '),pre+'specialties/'+s.id+'.html')});
  var to=D('data/tools.json');
