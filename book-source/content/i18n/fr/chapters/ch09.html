@@ -1,0 +1,2596 @@
+<article class="chapter" id="ch09" data-num="9" lang="fr">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Coupe schématique de la migration primaire et secondaire"><defs><marker id="a" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#A65A2E"/></marker></defs><rect x="60" y="120" width="1620" height="700" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><path d="M120 700 L760 640 L760 740 L120 800 Z" fill="#1F2023" fill-opacity=".55"/><text x="150" y="770" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#F5F1E8">roche mère</text><path d="M760 560 L1180 420 L1180 470 L760 610 Z" fill="#C9B98F"/><text x="800" y="570" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">couche de drainage</text><path d="M1180 420 Q1340 300 1520 430 L1520 760 L1180 760 Z" fill="#1E4D52" fill-opacity=".18" stroke="#1E4D52" stroke-width="3"/><path d="M1180 420 Q1340 300 1520 430" stroke="#1E4D52" stroke-width="6" fill="none"/><text x="1290" y="360" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">couverture étanche</text><path d="M1270 520 L1440 520 L1440 700 L1270 700 Z" fill="#A65A2E" fill-opacity=".45"/><text x="1290" y="620" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">huile</text><path d="M700 640 L700 520" stroke="#A65A2E" stroke-width="5" marker-end="url(#a)"/><path d="M760 540 L1150 430" stroke="#A65A2E" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#a)"/><text x="640" y="500" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">expulsion</text><text x="840" y="460" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">migration secondaire</text><circle cx="1180" cy="420" r="10" fill="#A65A2E"/><text x="1196" y="400" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">point de déversement (spill point)</text><text x="160" y="250" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".6">couche de drainage et couverture étanche saturées en eau</text></svg><span class="tag t-orig">Original · Conceptuel</span></div>
+<p class="cap"><span class="no">Fig. 9.0</span><span class="lead">Le pétrole ne quitte la roche mère qu’une fois sa capacité de rétention remplie, puis il monte vers un piège.</span> Coupe schématique de la migration primaire et secondaire (dessin conceptuel original, sans échelle, sans données de terrain). La flottabilité pousse le pétrole vers le haut du pendage ; la pression d’entrée capillaire de la couverture étanche décide où il s’arrête.<span class="src">Original. <span class="tag t-orig">Original · Conceptuel</span></span></p>
+<div class="op-intro"><div><p>Le trajet comporte trois étapes. La migration primaire expulse le pétrole de la roche mère à grain fin. La migration secondaire le transporte à travers des couches de drainage plus grossières et le long des failles, poussé par la flottabilité et freiné par les forces capillaires. L’accumulation remplit les pièges situés sur le trajet, et parfois perd ou redistribue ce qu’elle a rempli. Le chapitre passe ensuite des processus aux chiffres : comment les modèles de bassin transforment l’enfouissement et la chaleur en un historique du moment où la roche mère a généré, expulsé et chargé, et comment on compare le calendrier du remplissage à celui du piège.</p><p>Le chapitre emploie trois cas. Johan Sverdrup, sur le haut d’Utsira, est le principal exemple en mer du Nord de remplissage à partir du graben Viking, et il montre qu’une distance et un calendrier ne peuvent pas être tirés des sources sans précaution. Le groupe de Brent et le bassin des East Shetland illustrent le remplissage, le déversement et la remigration. Chinguetti et la marge mauritanienne montrent ce que l’on sait, et ce que l’on ignore, du remplissage du principal champ mauritanien. Le comportement cinétique de la roche mère relève du chapitre 3, la théorie de son enfouissement et du flux de chaleur du chapitre 2, et le moment critique du chapitre 4. La capacité des couvertures étanches est traitée au chapitre 8.</p></div>
+<div class="lo"><h3>Objectifs d’apprentissage</h3><p class="pre">Après l’étude de ce chapitre, vous devriez être capable de :</p><ol><li>Distinguer la migration primaire de la migration secondaire, et énoncer les forces qui entraînent et freinent la migration secondaire.</li><li>Calculer la pression de flottabilité et la pression d’entrée capillaire pour une colonne, et décider si un col de pore de la couverture étanche peut la retenir.</li><li>Expliquer comment un écoulement hydrodynamique incline un niveau d’eau libre, et énumérer les tests qui distinguent l’inclinaison hydrodynamique d’autres causes.</li><li>Énoncer le principe de Gussow et l’appliquer à une chaîne de pièges remplis d’huile puis de gaz.</li><li>Décrire les quatre familles de méthodes de modélisation de la migration et une hypothèse de chacune.</li><li>Expliquer comment le flux de chaleur, la conductivité et l’histoire d’enfouissement contrôlent ensemble le taux de transformation, et pourquoi une seule valeur de maturité ne permet pas de les séparer.</li><li>Comparer le calendrier du remplissage à celui de la formation du piège, et dire quelles preuves relèvent de l’observation et lesquelles de l’interprétation.</li><li>Distinguer un modèle calé d’un modèle validé, et énumérer les choix que la description d’un modèle doit énoncer.</li></ol></div></div>
+<ol class="op-toc"><li><b>9.1</b>Migration primaire et expulsion</li><li><b>9.2</b>Migration secondaire</li><li><b>9.3</b>Hydrodynamique et contacts inclinés</li><li><b>9.4</b>Accumulation, remplissage–déversement, pertes, fuites et remigration</li><li><b>9.5</b>Migration à longue distance [Johan Sverdrup] et méthane mauritanien</li><li><b>9.6</b>Modélisation de bassin I : histoire d’enfouissement et histoire thermique</li><li><b>9.7</b>Modélisation de bassin II</li><li><b>9.8</b>Méthodes de modélisation de la migration</li><li><b>9.9</b>Calendrier du remplissage et calendrier du piège</li><li><b>9.10</b>Calage et incertitude</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Encadré 9.1 · Cinq règles employées tout au long de ce chapitre</span><ul class=""><li><span><strong>Nommer le processus avant le chiffre.</strong> Une distance de migration, une hauteur de colonne ou un taux de transformation ne veulent rien dire tant que le processus et ses hypothèses ne sont pas énoncés.</span></li><li><span><strong>La flottabilité entraîne, la capillarité résiste, et l’équilibre est contesté.</strong> L’équilibre classique est étayé par une seule source consultée. Un point de vue concurrent est enseigné comme un débat.</span></li><li><span><strong>Le calendrier du remplissage et celui du piège sont deux questions différentes.</strong> Un piège formé avant l’expulsion peut recevoir une charge ; un piège formé après peut ne pas en recevoir.</span></li><li><span><strong>Beaucoup d’histoires s’accordent avec une seule donnée.</strong> Une seule valeur de maturité peut être reproduite par différents flux de chaleur, conductivités et trajets d’enfouissement.</span></li><li><span><strong>Les chiffres de seconde main sont signalés.</strong> Lorsqu’une valeur provient d’un article secondaire, le chapitre le dit et demande la source originale.</span></li></ul></div>
+<h2 class="sec" id="s9.1"><span class="n">9.1</span>Migration primaire et expulsion</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>migration primaire</dt><dd><span class="fr">angl. primary migration</span></dd><dt>expulsion</dt><dd><span class="fr">angl. expulsion</span></dd><dt>capacité de rétention</dt><dd><span class="fr">angl. retention capacity</span></dd><dt>roche mère</dt><dd><span class="fr">angl. source rock</span></dd><dt>efficacité d’expulsion</dt><dd><span class="fr">angl. expulsion efficiency</span></dd></dl></aside>
+<p>La migration primaire est la libération du pétrole à partir du kérogène et son transport hors de la roche mère à travers les pores fins de la roche. Le pétrole expulsé est enrichi en hydrocarbures saturés et aromatiques, tandis que le bitume qui reste sur place est enrichi en composés polaires (NSO) [S, contexte d’un brevet, résumé ; le point sur la composition est aussi [K]]. La composition est traitée au chapitre 10.</p>
+<p>L’expulsion n’accompagne pas la génération de façon continue. Elle ne commence que lorsque la saturation en pétrole du réseau poreux de la roche mère dépasse un seuil. Deux mises en œuvre sont courantes : une fonction en escalier et une courbe de perméabilité relative. Le résumé d’une revue de 1995 indique que toutes deux s’accordaient avec les corrélations huile–roche mère [C/S]. Les valeurs de seuil sont difficiles à mesurer directement et sont estimées à partir des données Rock-Eval et d’extraction du bitume. Un brevet donne 2 à 20 % de la porosité inorganique comme seuil typique [S]. Cette fourchette est illustrative et ne peut pas être citée comme preuve.</p>
+<p>Un exemple mesuré provient d’une étude de bilan de matière sur des échantillons prélevés du centre de deux unités argileuses de roche mère adjacentes vers leurs bords. L’étude a trouvé des efficacités d’extraction allant jusqu’à 80 % dans certaines parties de l’argilite, plus élevées qu’on ne le supposait, et a relié l’efficacité au degré de remplissage du réseau poreux [P, Leythaeuser, Radke et Schaefer, <em>Nature</em> 311, 745–748]. C’est une étude unique portant sur deux unités, qu’il ne faut pas généraliser.</p>
+<p>Un autre point de vue veut que le kérogène lui-même retienne le pétrole, de sorte que l’efficacité d’expulsion peut être prédite à partir des proportions initiales de kérogène générateur et de kérogène rétenteur de pétrole. Un modèle détaillé du processus d’expulsion traite la limite de débit de deux façons : une perméabilité relative dépendant de la saturation, et une microfracturation sous la surpression de génération. Le second mécanisme reste classé [K] tant qu’une source primaire ne l’a pas confirmé.</p>
+<p>L’expulsion est en retard sur la génération. La capacité de rétention doit se remplir avant que le pétrole ne quitte la roche mère ; la première expulsion survient donc bien après la première génération. Le chapitre illustre ce retard avec un modèle à un compartiment à la section 9.7 (Exemple résolu 9.3).</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Les paramètres de seuil et de rétention ne peuvent pas être mesurés directement et se compensent avec le modèle cinétique. L’efficacité globale masque le fractionnement compositionnel. Un modèle calé sur une unité de roche mère ne se transpose pas à une autre.</p>
+<h2 class="sec" id="s9.2"><span class="n">9.2</span>Migration secondaire : flottabilité et résistance capillaire</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>migration secondaire</dt><dd><span class="fr">angl. secondary migration</span></dd><dt>flottabilité</dt><dd><span class="fr">angl. buoyancy</span></dd><dt>pression d’entrée capillaire</dt><dd><span class="fr">angl. capillary entry pressure</span></dd><dt>couche de drainage</dt><dd><span class="fr">angl. carrier bed</span></dd><dt>cuisine (zone de génération)</dt><dd><span class="fr">angl. kitchen</span></dd><dt>point de déversement (spill point)</dt><dd><span class="fr">angl. spill point</span></dd></dl></aside>
+<p>Une fois expulsé, le pétrole se déplace à travers des couches de drainage perméables et le long des failles. La principale force motrice est la flottabilité. La principale force résistante est la pression capillaire, qui dépend du rayon des cols de pores, de la tension interfaciale entre hydrocarbure et eau, et de la mouillabilité [P, Schowalter 1979, <em>AAPG Bulletin</em> 63, 723–760]. La physique capillaire est traitée au chapitre 5 et la capacité des couvertures étanches au chapitre 8 ; seul l’équilibre des forces est employé ici.</p>
+<p>La flottabilité d’une colonne est la différence entre les gradients de l’eau et du pétrole multipliée par la hauteur de la colonne au-dessus du niveau d’eau libre. Pour l’huile et l’eau, cela fait environ 0,1 psi par pied ; une colonne de 100 ft donne donc environ 10 psi. Les gradients gaz–eau vont de 0,2 à 0,5 psi par pied [P, Schowalter 1979 ; unités telles qu’imprimées, conversions SI à la section 9.10]. Les valeurs typiques de la tension interfaciale huile–eau sont d’environ 21 dyn cm⁻¹ (plage 5–35), et de 30 à 70 dyn cm⁻¹ pour le gaz et l’eau. L’angle de contact est pris égal à zéro [P, Schowalter 1979, données de 1979].</p>
+<p><strong>Figure 9.1 — Trajet de migration de la cuisine au piège</strong>. Coupe conceptuelle originale : une roche mère, une flèche d’expulsion, une couche de drainage, une couverture étanche, un piège, une faille servant de conduit, le point de déversement et les voies de perte, avec des flèches de flottabilité.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:32:47.123575</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.736 293.762592 
+L 155.52 273.027629 
+L 155.52 221.19022 
+L 20.736 241.925184 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #6b6a5e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 155.52 221.19022 
+L 311.04 158.985331 
+L 311.04 127.882886 
+L 155.52 190.087776 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #c9b98f; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 311.04 158.985331 
+L 487.296 127.882886 
+L 487.296 96.780441 
+L 311.04 117.515404 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Trajet de migration de la cuisine au piège (coupe conceptuelle originale)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f5f1e8" x="51.84" y="269.532618" transform="rotate(-0 51.84 269.532618)">roche mère (cuisine)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="228.096" y="171.041543" transform="rotate(-0 228.096 171.041543)">couche de drainage</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 321.408 127.882886 
+L 383.616 86.412959 
+L 445.824 96.780441 
+L 487.296 86.412959 
+L 487.296 65.677996 
+L 311.04 107.147923 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="414.72" y="119.203881" transform="rotate(-0 414.72 119.203881)">piège</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="62.208" y="191.776506" transform="rotate(-0 62.208 191.776506)">expulsion</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="435.456" y="25.8968" transform="rotate(-0 435.456 25.8968)">point de déversement (spill point)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="290.304" y="36.264282" transform="rotate(-0 290.304 36.264282)">flottabilité</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.186286" transform="rotate(-0 20.736 316.186286)">voies de perte : fuite vers la surface le long d’une faille (tirets), déversement au-delà de la fermeture</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 311.04 158.985331 
+L 311.04 107.147923 
+" clip-path="url(#pb7ae4e0ef4)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f2023"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 93.312 231.557702 
+Q 119.232 210.822739 144.278945 190.786185 
+" clip-path="url(#pb7ae4e0ef4)" style="fill: none; stroke: #a65a2e; stroke-linecap: round"/>
+    <path d="M 140.343346 191.629427 
+L 144.278945 190.786185 
+L 142.592179 194.44061 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #a65a2e; stroke: #a65a2e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 259.2 138.250367 
+Q 300.672 120.107275 341.119697 102.412292 
+" clip-path="url(#pb7ae4e0ef4)" style="fill: none; stroke: #a65a2e; stroke-linecap: round"/>
+    <path d="M 337.10006 102.206083 
+L 341.119697 102.412292 
+L 338.542947 105.504276 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #a65a2e; stroke: #a65a2e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 456.192 65.677996 
+Q 456.192 50.126774 456.192 35.693585 
+" clip-path="url(#pb7ae4e0ef4)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 454.392 39.293585 
+L 456.192 35.693585 
+L 457.992 39.293585 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 342.144 86.412959 
+Q 321.408 65.677996 301.462589 45.733582 
+" clip-path="url(#pb7ae4e0ef4)" style="fill: none; stroke: #55565b; stroke-linecap: round"/>
+    <path d="M 302.735477 49.551927 
+L 301.462589 45.733582 
+L 305.280998 47.006279 
+z
+" clip-path="url(#pb7ae4e0ef4)" style="fill: #55565b; stroke: #55565b; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUEL · conceptuel</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb7ae4e0ef4">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 9.1</span><span class="lead">Trajet de migration de la cuisine au piège.</span> Coupe conceptuelle originale d’un trajet de migration : une roche mère, une flèche d’expulsion, une couche de drainage, une couverture étanche, un piège, une faille servant de conduit, le point de déversement et les voies de perte, avec des flèches de flottabilité. Schématique et sans échelle.<span class="src">Original conceptuel. <span class="tag t-orig">Original · Conceptuel</span></span></figcaption></figure>
+<div class="panel we wide"><span class="lbl">Exemple résolu 9.1 · <span class="t">Flottabilité contre pression d’entrée capillaire</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE) figure à la section 9.3, où le cas du contact incliné emploie les mêmes masses volumiques. Ses données sont une masse volumique de l’eau de 1 030 kg m⁻³, une huile à 800 kg m⁻³, un gaz à 200 kg m⁻³, une tension interfaciale de 21 mN m⁻¹ et un angle de contact nul.</p></div>
+<p><strong>L’équilibre est contesté.</strong> Un point de vue concurrent, présenté lors d’une conférence de 2013, soutient que la migration secondaire est un processus très efficace et autorégulé, avec peu ou pas de résistance capillaire. Il fait remarquer que le point de vue classique repose sur peu de données nouvelles depuis Berg (1975), Schowalter (1979) et England et al. (1987) [C, Stainforth, résumé de la conférence Hedberg]. Les mesures de terrain trouvent en général peu d’huile résiduelle le long des trajets de migration, bien qu’un raisonnement par percolation d’invasion exige une saturation non mouillante minimale d’environ 15 % [C, notice OSTI]. Le chapitre enseigne l’équilibre comme le point de vue classique, et le point de vue concurrent comme un débat ouvert.</p>
+<p><strong>Trajets et couches de drainage.</strong> En conditions hydrodynamiques, l’huile et le gaz migrent dans des directions différentes et peuvent aboutir dans des pièges différents [P, Hubbert 1953]. Le pétrole se déplace vers le haut du pendage et le long de la direction dans des couches de drainage continues jusqu’à être piégé, perdu par suintement, ou trop visqueux pour se déplacer [G, USGS OFR 78-1021]. Une thèse soutient que les pertes de charge visqueuses ne peuvent pas toujours être négligées aux débits de la migration secondaire, et peuvent provoquer un piégeage à une limite d’hétérogénéité [P/thèse ; auteur et année NV].</p>
+<p><strong>Les failles comme conduits et comme barrières.</strong> Dans le bassin des East Shetland, l’huile s’est déplacée verticalement à travers des argilites crétacées fracturées et en surpression, puis le long de zones de failles réactivées au Tertiaire jusqu’à un aquifère du Paléocène à l’Éocène inférieur [P/C, résumé de l’AAPG Bulletin, 1984–85]. Les failles hydrodynamiquement étanches montrent deux signes : une différence de pression d’eau à travers la faille après correction du poids de l’eau, et des contacts inclinés [C, Brown, S&amp; D 2006]. Une couche de drainage recoupée par des failles ou des obstacles partiels n’est pas un trajet continu ; le modèle simple de couche de drainage échoue donc là où il y a des failles.</p>
+<p><strong>Modes de défaillance.</strong> Une pression d’entrée unique masque la distribution des cols de pores. Les modèles de couche de drainage supposent des couches continues, mais les couches réelles sont recoupées par des obstacles partiels. L’hydrodynamique modifie la colonne effective, comme le montre la section 9.3.</p>
+<h2 class="sec" id="s9.3"><span class="n">9.3</span>Hydrodynamique et contacts inclinés</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>contact incliné</dt><dd><span class="fr">angl. tilted contact</span></dd><dt>niveau d’eau libre</dt><dd><span class="fr">angl. free water level</span></dd><dt>surface potentiométrique</dt><dd><span class="fr">angl. potentiometric surface</span></dd><dt>piège hydrodynamique</dt><dd><span class="fr">angl. hydrodynamic trap</span></dd><dt>Hubbert</dt><dd><span class="fr">angl. Hubbert</span></dd></dl></aside>
+<p>La théorie anticlinale du piégeage est un cas particulier, valable lorsque les eaux souterraines sont en équilibre hydrostatique. Hubbert (1953) a montré que, lorsque les eaux souterraines s’écoulent, le pétrole se dirige vers un potentiel de fluide plus faible, que les pièges sont des zones de faible potentiel entourées d’un potentiel plus élevé et de barrières, et que les interfaces huile–eau et gaz–eau s’inclinent [P, Hubbert 1953, <em>AAPG Bulletin</em> 37(8), 1954–2026]. L’équation d’inclinaison employée dans les travaux en mer du Nord donne la pente du niveau d’eau libre comme le gradient latéral de surpression divisé par la différence des gradients de pression verticaux de l’eau et du pétrole :</p>
+<div class="eq wide"><div class="m">$$\frac{\mathrm{d}z}{\mathrm{d}x} = \frac{\mathrm{d}p/\mathrm{d}x}{(\rho_\text{w} - \rho_\text{h})\, g} \tag{9.1}$$</div></div>
+<p>où dz/dx est la pente du niveau d’eau libre, dp/dx la variation latérale de la surpression, ρw et ρh les masses volumiques de l’eau et des hydrocarbures, et g l’accélération de la pesanteur.</p>
+<p>Les exemples de la mer du Nord sont donnés de seconde main, par un article secondaire. Le champ d’Ula, un réservoir jurassique, montre une inclinaison d’environ 93 m par km pour une variation de surpression d’environ 324 kPa par km, et son écoulement est relié à un diapir de sel voisin. Le champ de Pierce, un réservoir paléocène, montre environ 310 kPa par km et plus de 300 m de dénivelé du niveau d’eau libre, soit environ 90 m par km. Les champs crayeux de Valhall et Hod montrent environ 48 kPa par km et environ 15 m par km. Les champs crayeux de Kraka et Dan au Danemark montrent des contacts inclinés sans valeurs [P, Dennis et al. 2000 ; chiffres de seconde main]. Une vérification de cohérence de ces valeurs est donnée à la section 9.10.</p>
+<p>Le niveau d’eau libre est le point de pression capillaire nulle. À l’échelle du réservoir, la pression capillaire est dite négligeable devant les effets hydrodynamiques [P, article secondaire ; l’écart OWC–FWL lui-même est [K]].</p>
+<p><strong>Figure 9.2 — Équilibre flottabilité–capillarité et niveau d’eau libre incliné</strong>. Deux panneaux : la hauteur de colonne en fonction du rayon de col, avec les valeurs de l’Exemple résolu 9.1 ; et un niveau d’eau libre plat comparé à un niveau incliné sous une surface potentiométrique. Nouveau dessin original de l’équation 9.1 et de l’équilibre, sans reproduction des figures de Hubbert.</p>
+<figure class=""><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:32:47.143534</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.84 297.216 
+L 238.464 297.216 
+L 238.464 48.384 
+L 51.84 48.384 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 60.322909 297.216 
+L 60.322909 48.384 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="md6221ada28" d="M 0 0 
+L 0 3.5 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md6221ada28" x="60.322909" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: #55565b" transform="translate(50.335409 312.121)">
+       <text>
+        <tspan x="0" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">−</tspan>
+        <tspan x="15.882715" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 116.875636 297.216 
+L 116.875636 48.384 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#md6221ada28" x="116.875636" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: #55565b" transform="translate(109.395636 312.206)">
+       <text>
+        <tspan x="0" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.58125" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 173.428364 297.216 
+L 173.428364 48.384 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#md6221ada28" x="173.428364" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: #55565b" transform="translate(165.948364 312.121)">
+       <text>
+        <tspan x="0" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 229.981091 297.216 
+L 229.981091 48.384 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#md6221ada28" x="229.981091" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: #55565b" transform="translate(222.501091 312.206)">
+       <text>
+        <tspan x="0" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.58125" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <defs>
+       <path id="m39764ba81e" d="M 0 0 
+L 0 2 
+" style="stroke: #55565b; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m39764ba81e" x="54.842384" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m39764ba81e" x="57.735198" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m39764ba81e" x="77.346976" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m39764ba81e" x="87.305417" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m39764ba81e" x="94.371044" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m39764ba81e" x="99.851569" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m39764ba81e" x="104.329485" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m39764ba81e" x="108.115508" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m39764ba81e" x="111.395111" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m39764ba81e" x="114.287925" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m39764ba81e" x="133.899704" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m39764ba81e" x="143.858145" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m39764ba81e" x="150.923771" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m39764ba81e" x="156.404296" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m39764ba81e" x="160.882212" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m39764ba81e" x="164.668235" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m39764ba81e" x="167.947838" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m39764ba81e" x="170.840653" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m39764ba81e" x="190.452431" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m39764ba81e" x="200.410872" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m39764ba81e" x="207.476498" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m39764ba81e" x="212.957024" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m39764ba81e" x="217.434939" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m39764ba81e" x="221.220963" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m39764ba81e" x="224.500565" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m39764ba81e" x="227.39338" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="145.152" y="324.706664" transform="rotate(-0 145.152 324.706664)">rayon de col (µm)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_35">
+      <path d="M 51.84 267.623549 
+L 238.464 267.623549 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <defs>
+       <path id="mcad54f360f" d="M 0 0 
+L -3.5 0 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcad54f360f" x="51.84" y="267.623549" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: #55565b" transform="translate(24.865 271.576049)">
+       <text>
+        <tspan x="0" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">−</tspan>
+        <tspan x="15.882715" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_37">
+      <path d="M 51.84 204.033828 
+L 238.464 204.033828 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mcad54f360f" x="51.84" y="204.033828" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: #55565b" transform="translate(29.88 208.028828)">
+       <text>
+        <tspan x="0" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.58125" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_39">
+      <path d="M 51.84 140.444108 
+L 238.464 140.444108 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#mcad54f360f" x="51.84" y="140.444108" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: #55565b" transform="translate(29.88 144.396608)">
+       <text>
+        <tspan x="0" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.147312" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.657813" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_41">
+      <path d="M 51.84 76.854387 
+L 238.464 76.854387 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #cfc7b6; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#mcad54f360f" x="51.84" y="76.854387" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- $\mathdefault{10^{2}}$ -->
+      <g style="fill: #55565b" transform="translate(29.88 80.849387)">
+       <text>
+        <tspan x="0" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">1</tspan>
+        <tspan x="5.407959" y="-0.07075" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #55565b">0</tspan>
+        <tspan x="10.897266" y="-3.58125" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #55565b">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_43">
+      <defs>
+       <path id="mc76eafec81" d="M 0 0 
+L -2 0 
+" style="stroke: #55565b; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="292.928443" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="286.765962" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="281.730849" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="277.473722" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="273.78603" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="270.533255" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="248.481136" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="237.283542" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="229.338722" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="223.176242" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="218.141129" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="213.884001" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="210.196309" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="206.943535" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="184.891415" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_58">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="173.693821" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="165.749002" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_60">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="159.586521" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_61">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="154.551408" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_62">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="150.29428" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_63">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="146.606588" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_64">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="143.353814" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_65">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="121.301695" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_66">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="110.104101" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_67">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="102.159281" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_68">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="95.996801" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_69">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="90.961687" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_70">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="86.70456" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_71">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="83.016868" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_34">
+     <g id="line2d_72">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="79.764093" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_35">
+     <g id="line2d_73">
+      <g>
+       <use xlink:href="#mc76eafec81" x="51.84" y="57.711974" style="fill: #55565b; stroke: #55565b; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="18.823008" y="172.8" transform="rotate(-90 18.823008 172.8)">hauteur de colonne (m)</text>
+    </g>
+   </g>
+   <g id="line2d_74">
+    <path d="M 60.322909 59.694545 
+L 229.981091 250.463707 
+L 229.981091 250.463707 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #1e4d52; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_75">
+    <path d="M 60.322909 95.136293 
+L 229.981091 285.905455 
+L 229.981091 285.905455 
+" clip-path="url(#p08ad263259)" style="fill: none; stroke: #a65a2e; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 51.84 297.216 
+L 51.84 48.384 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 51.84 297.216 
+L 238.464 297.216 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="51.84" y="42.384" transform="rotate(-0 51.84 42.384)">A · hauteur de colonne en fonction du rayon de col</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_76">
+     <path d="M 153.504375 57.290937 
+L 160.304375 57.290937 
+L 167.104375 57.290937 
+" style="fill: none; stroke: #1e4d52; stroke-width: 1.2; stroke-linecap: square"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="172.544375" y="59.670937" transform="rotate(-0 172.544375 59.670937)">huile (1030 − 800)</text>
+    </g>
+    <g id="line2d_77">
+     <path d="M 153.504375 67.491469 
+L 160.304375 67.491469 
+L 167.104375 67.491469 
+" style="fill: none; stroke: #a65a2e; stroke-width: 1.2; stroke-linecap: square"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="172.544375" y="69.871469" transform="rotate(-0 172.544375 69.871469)">gaz (1030 − 200)</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 300.672 297.216 
+L 487.296 297.216 
+L 487.296 48.384 
+L 300.672 48.384 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="m4a2518ac15" d="M 309.154909 -80.259174 
+L 309.154909 -285.905455 
+L 312.617321 -285.905455 
+L 316.079733 -285.905455 
+L 319.542145 -285.905455 
+L 323.004557 -285.905455 
+L 326.466968 -285.905455 
+L 329.92938 -285.905455 
+L 333.391792 -285.905455 
+L 336.854204 -285.905455 
+L 340.316616 -285.905455 
+L 343.779028 -285.905455 
+L 347.24144 -285.905455 
+L 350.703852 -285.905455 
+L 354.166263 -285.905455 
+L 357.628675 -285.905455 
+L 361.091087 -285.905455 
+L 364.553499 -285.905455 
+L 368.015911 -285.905455 
+L 371.478323 -285.905455 
+L 374.940735 -285.905455 
+L 378.403147 -285.905455 
+L 381.865558 -285.905455 
+L 385.32797 -285.905455 
+L 388.790382 -285.905455 
+L 392.252794 -285.905455 
+L 395.715206 -285.905455 
+L 399.177618 -285.905455 
+L 402.64003 -285.905455 
+L 406.102442 -285.905455 
+L 409.564853 -285.905455 
+L 413.027265 -285.905455 
+L 416.489677 -285.905455 
+L 419.952089 -285.905455 
+L 423.414501 -285.905455 
+L 426.876913 -285.905455 
+L 430.339325 -285.905455 
+L 433.801737 -285.905455 
+L 437.264148 -285.905455 
+L 440.72656 -285.905455 
+L 444.188972 -285.905455 
+L 447.651384 -285.905455 
+L 451.113796 -285.905455 
+L 454.576208 -285.905455 
+L 458.03862 -285.905455 
+L 461.501032 -285.905455 
+L 464.963443 -285.905455 
+L 468.425855 -285.905455 
+L 471.888267 -285.905455 
+L 475.350679 -285.905455 
+L 478.813091 -285.905455 
+L 478.813091 -59.694545 
+L 478.813091 -59.694545 
+L 475.350679 -60.114232 
+L 471.888267 -60.533918 
+L 468.425855 -60.953604 
+L 464.963443 -61.373291 
+L 461.501032 -61.792977 
+L 458.03862 -62.212663 
+L 454.576208 -62.632349 
+L 451.113796 -63.052036 
+L 447.651384 -63.471722 
+L 444.188972 -63.891408 
+L 440.72656 -64.311095 
+L 437.264148 -64.730781 
+L 433.801737 -65.150467 
+L 430.339325 -65.570153 
+L 426.876913 -65.98984 
+L 423.414501 -66.409526 
+L 419.952089 -66.829212 
+L 416.489677 -67.248899 
+L 413.027265 -67.668585 
+L 409.564853 -68.088271 
+L 406.102442 -68.507957 
+L 402.64003 -68.927644 
+L 399.177618 -69.34733 
+L 395.715206 -69.767016 
+L 392.252794 -70.186703 
+L 388.790382 -70.606389 
+L 385.32797 -71.026075 
+L 381.865558 -71.445762 
+L 378.403147 -71.865448 
+L 374.940735 -72.285134 
+L 371.478323 -72.70482 
+L 368.015911 -73.124507 
+L 364.553499 -73.544193 
+L 361.091087 -73.963879 
+L 357.628675 -74.383566 
+L 354.166263 -74.803252 
+L 350.703852 -75.222938 
+L 347.24144 -75.642624 
+L 343.779028 -76.062311 
+L 340.316616 -76.481997 
+L 336.854204 -76.901683 
+L 333.391792 -77.32137 
+L 329.92938 -77.741056 
+L 326.466968 -78.160742 
+L 323.004557 -78.580428 
+L 319.542145 -79.000115 
+L 316.079733 -79.419801 
+L 312.617321 -79.839487 
+L 309.154909 -80.259174 
+z
+" style="stroke: #7fb7bc; stroke-opacity: 0.3"/>
+    </defs>
+    <g clip-path="url(#p9ef6069336)">
+     <use xlink:href="#m4a2518ac15" x="0" y="345.6" style="fill: #7fb7bc; fill-opacity: 0.3; stroke: #7fb7bc; stroke-opacity: 0.3"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_31">
+     <g id="line2d_78">
+      <g>
+       <use xlink:href="#md6221ada28" x="309.154909" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="309.154909" y="310.674008" transform="rotate(-0 309.154909 310.674008)">0</text>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_79">
+      <g>
+       <use xlink:href="#md6221ada28" x="343.086545" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="343.086545" y="310.674008" transform="rotate(-0 343.086545 310.674008)">2</text>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_80">
+      <g>
+       <use xlink:href="#md6221ada28" x="377.018182" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="377.018182" y="310.674008" transform="rotate(-0 377.018182 310.674008)">4</text>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_81">
+      <g>
+       <use xlink:href="#md6221ada28" x="410.949818" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="410.949818" y="310.674008" transform="rotate(-0 410.949818 310.674008)">6</text>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_82">
+      <g>
+       <use xlink:href="#md6221ada28" x="444.881455" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="444.881455" y="310.674008" transform="rotate(-0 444.881455 310.674008)">8</text>
+     </g>
+    </g>
+    <g id="xtick_36">
+     <g id="line2d_83">
+      <g>
+       <use xlink:href="#md6221ada28" x="478.813091" y="297.216" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="478.813091" y="310.674008" transform="rotate(-0 478.813091 310.674008)">10</text>
+     </g>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="393.984" y="323.174672" transform="rotate(-0 393.984 323.174672)">distance vers l’amont-pendage (u. arb.)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_36">
+     <g id="line2d_84">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="59.694545" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="62.923549" transform="rotate(-0 293.672 62.923549)">0</text>
+     </g>
+    </g>
+    <g id="ytick_37">
+     <g id="line2d_85">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="100.823802" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="104.052806" transform="rotate(-0 293.672 104.052806)">1</text>
+     </g>
+    </g>
+    <g id="ytick_38">
+     <g id="line2d_86">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="141.953058" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="145.182062" transform="rotate(-0 293.672 145.182062)">2</text>
+     </g>
+    </g>
+    <g id="ytick_39">
+     <g id="line2d_87">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="183.082314" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="186.311318" transform="rotate(-0 293.672 186.311318)">3</text>
+     </g>
+    </g>
+    <g id="ytick_40">
+     <g id="line2d_88">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="224.21157" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="227.440574" transform="rotate(-0 293.672 227.440574)">4</text>
+     </g>
+    </g>
+    <g id="ytick_41">
+     <g id="line2d_89">
+      <g>
+       <use xlink:href="#mcad54f360f" x="300.672" y="265.340826" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="293.672" y="268.56983" transform="rotate(-0 293.672 268.56983)">5</text>
+     </g>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="282.221883" y="172.8" transform="rotate(-90 282.221883 172.8)">profondeur (u. arb.)</text>
+    </g>
+   </g>
+   <g id="line2d_90">
+    <path d="M 309.154909 265.340826 
+L 312.617321 265.340826 
+L 316.079733 265.340826 
+L 319.542145 265.340826 
+L 323.004557 265.340826 
+L 326.466968 265.340826 
+L 329.92938 265.340826 
+L 333.391792 265.340826 
+L 336.854204 265.340826 
+L 340.316616 265.340826 
+L 343.779028 265.340826 
+L 347.24144 265.340826 
+L 350.703852 265.340826 
+L 354.166263 265.340826 
+L 357.628675 265.340826 
+L 361.091087 265.340826 
+L 364.553499 265.340826 
+L 368.015911 265.340826 
+L 371.478323 265.340826 
+L 374.940735 265.340826 
+L 378.403147 265.340826 
+L 381.865558 265.340826 
+L 385.32797 265.340826 
+L 388.790382 265.340826 
+L 392.252794 265.340826 
+L 395.715206 265.340826 
+L 399.177618 265.340826 
+L 402.64003 265.340826 
+L 406.102442 265.340826 
+L 409.564853 265.340826 
+L 413.027265 265.340826 
+L 416.489677 265.340826 
+L 419.952089 265.340826 
+L 423.414501 265.340826 
+L 426.876913 265.340826 
+L 430.339325 265.340826 
+L 433.801737 265.340826 
+L 437.264148 265.340826 
+L 440.72656 265.340826 
+L 444.188972 265.340826 
+L 447.651384 265.340826 
+L 451.113796 265.340826 
+L 454.576208 265.340826 
+L 458.03862 265.340826 
+L 461.501032 265.340826 
+L 464.963443 265.340826 
+L 468.425855 265.340826 
+L 471.888267 265.340826 
+L 475.350679 265.340826 
+L 478.813091 265.340826 
+" clip-path="url(#p9ef6069336)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #55565b"/>
+   </g>
+   <g id="line2d_91">
+    <path d="M 309.154909 265.340826 
+L 312.617321 265.760513 
+L 316.079733 266.180199 
+L 319.542145 266.599885 
+L 323.004557 267.019572 
+L 326.466968 267.439258 
+L 329.92938 267.858944 
+L 333.391792 268.27863 
+L 336.854204 268.698317 
+L 340.316616 269.118003 
+L 343.779028 269.537689 
+L 347.24144 269.957376 
+L 350.703852 270.377062 
+L 354.166263 270.796748 
+L 357.628675 271.216434 
+L 361.091087 271.636121 
+L 364.553499 272.055807 
+L 368.015911 272.475493 
+L 371.478323 272.89518 
+L 374.940735 273.314866 
+L 378.403147 273.734552 
+L 381.865558 274.154238 
+L 385.32797 274.573925 
+L 388.790382 274.993611 
+L 392.252794 275.413297 
+L 395.715206 275.832984 
+L 399.177618 276.25267 
+L 402.64003 276.672356 
+L 406.102442 277.092043 
+L 409.564853 277.511729 
+L 413.027265 277.931415 
+L 416.489677 278.351101 
+L 419.952089 278.770788 
+L 423.414501 279.190474 
+L 426.876913 279.61016 
+L 430.339325 280.029847 
+L 433.801737 280.449533 
+L 437.264148 280.869219 
+L 440.72656 281.288905 
+L 444.188972 281.708592 
+L 447.651384 282.128278 
+L 451.113796 282.547964 
+L 454.576208 282.967651 
+L 458.03862 283.387337 
+L 461.501032 283.807023 
+L 464.963443 284.226709 
+L 468.425855 284.646396 
+L 471.888267 285.066082 
+L 475.350679 285.485768 
+L 478.813091 285.905455 
+" clip-path="url(#p9ef6069336)" style="fill: none; stroke: #1e4d52; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 300.672 297.216 
+L 300.672 48.384 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 300.672 297.216 
+L 487.296 297.216 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="300.672" y="42.384" transform="rotate(-0 300.672 42.384)">B · niveau d’eau libre incliné (schématique)</text>
+   </g>
+   <g id="legend_2">
+    <g id="line2d_92">
+     <path d="M 306.792 276.881875 
+L 313.592 276.881875 
+L 320.392 276.881875 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #55565b"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="325.832" y="279.261875" transform="rotate(-0 325.832 279.261875)">niveau d’eau libre horizontal</text>
+    </g>
+    <g id="line2d_93">
+     <path d="M 306.792 287.082406 
+L 313.592 287.082406 
+L 320.392 287.082406 
+" style="fill: none; stroke: #1e4d52; stroke-width: 1.4; stroke-linecap: square"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="325.832" y="289.462406" transform="rotate(-0 325.832 289.462406)">niveau d’eau libre incliné</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_31">
+   <text style="font-weight: 600; font-size: 9px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="20.736" transform="rotate(-0 10.368 20.736)">Flottabilité face à la pression d’entrée capillaire</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">HYPOTHÉTIQUE·PÉDAGOGIQUE · σ = 21 mN m⁻¹ et angle de contact nul, d’après l’exemple résolu 9.1 ; les courbes suivent l’équation d’équilibre</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p08ad263259">
+   <rect x="51.84" y="48.384" width="186.624" height="248.832"/>
+  </clipPath>
+  <clipPath id="p9ef6069336">
+   <rect x="300.672" y="48.384" width="186.624" height="248.832"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 9.2</span><span class="lead">Équilibre flottabilité–capillarité et niveau d’eau libre incliné.</span> Deux panneaux. À gauche : hauteur de colonne en fonction du rayon de col, avec les valeurs de l’exemple résolu 9.1 (hypothétiques). À droite : un niveau d’eau libre horizontal et un niveau incliné sous une surface potentiométrique, redessinés de façon originale à partir de l’équilibre de la section 9.3.<span class="src">Valeurs hypothétiques sur un schéma conceptuel original. <span class="tag t-hyp">Hypothétique · Pédagogique</span></span></figcaption></figure>
+<div class="panel we wide"><span class="lbl">Exemple résolu 9.1 · <span class="t">Flottabilité face à la pression d’entrée capillaire</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE).</p><ol class="plain"><li><span>Flottabilité d’une colonne d’huile de 100 m : (1 030 − 800) × 9,81 × 100 = 225,6 kPa (32,7 psi). Colonne de gaz de 100 m : (1 030 − 200) × 9,81 × 100 = 814 kPa.</span></li><li><span>Pression d’entrée capillaire d’un col, Pc = 2σ cos θ / r. Pour r = 10 µm : Pc = 2 × 0,021 / 10⁻⁵ = 4,2 kPa. La colonne d’huile qu’elle équilibre vaut 4,2 × 10³ / (230 × 9,81) ≈ 1,9 m, et la colonne de gaz environ 0,5 m.</span></li><li><span>Pour r = 1 µm : Pc = 42 kPa, ce qui équilibre environ 19 m d’huile et environ 5 m de gaz. Pour r = 0,1 µm : Pc = 420 kPa, ce qui équilibre environ 186 m d’huile et environ 52 m de gaz.</span></li></ol><div class="interp"><span class="lbl">Interprétation</span><p>Un col cent fois plus petit retient une colonne environ cent fois plus haute, et le gaz exige une meilleure couverture étanche que l’huile pour une même hauteur. Un rayon de col unique est une simplification. Les couvertures étanches réelles sont des ensembles de cols, comme le montre le chapitre 8.</p></div></div>
+<p><strong>Erreur fréquente.</strong> L’étudiant compare la flottabilité d’une colonne à la pression capillaire du plus grand pore plutôt qu’à celle des cols de la couverture étanche.</p>
+<p><strong>Contacts inclinés et autres causes.</strong> Une lecture hydrodynamique n’est pas la seule explication d’un contact incliné. Chaque cause concurrente dispose d’un test qui la distingue de l’inclinaison hydrodynamique.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.1</span><b>Causes des contacts non horizontaux et tests qui les distinguent.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Cause</th><th>Indices dans les sources</th><th>Test qui la distingue de l’inclinaison hydrodynamique</th></tr></thead><tbody><tr><td>Écoulement hydrodynamique</td><td>Section 9.3 ci-dessus</td><td>Gradient de pression d’eau mesuré à un niveau de référence commun ; inclinaison dans le sens du gradient potentiométrique ; inclinaison différente pour les colonnes d’huile et de gaz ; amplitude cohérente avec l’équation 9.1</td></tr><tr><td>Compartimentage par failles</td><td>Les variations latérales de surpression sont souvent interprétées comme un compartimentage par failles ou des barrières peu perméables plutôt que comme un écoulement [article secondaire, d’après Dennis et al. 2005]</td><td>Contacts décalés par paliers au droit des failles, plutôt qu’une pente continue ; régimes de pression distincts dans chaque compartiment</td></tr><tr><td>Remplissage en cours ou incomplet</td><td>Cité parmi les mécanismes couramment invoqués pour une inclinaison à Mumbai High [P, <em>Petroleum Geoscience</em>, doi:10.1144/petgeo2019-016]</td><td>Contacts tendant vers l’équilibre avec le temps ; propriétés des fluides hors équilibre</td></tr><tr><td>Variation des propriétés du réservoir et couverture étanche capillaire latérale</td><td>Un résumé sur le Shuaiba (Moyen-Orient) signale un OWC incliné parallèlement au pendage post-tertiaire dans un carbonate microporeux peu perméable, avec des indices d’une couverture étanche capillaire latérale </td><td>Tendances de perméabilité et de pression d’entrée cartographiées en regard de la profondeur des contacts</td></tr><tr><td>Basculement postérieur au remplissage sans rééquilibrage</td><td>Le sud du haut d’Utsira : le rebond glaciaire a probablement basculé le haut et provoqué des fuites, peut-être à plusieurs reprises au cours du dernier million d’années [C, Stoddart, EGU 2014]</td><td>Contact figé dans une position ancienne ; paléocontacts et huile résiduelle sous le contact actuel</td></tr><tr><td>Artefact géophysique</td><td>La conversion en profondeur ou des effets de vitesse peuvent faire paraître incliné un contact horizontal </td><td>Vérifier à l’aide des contacts observés en puits, et pas seulement des « flat spots » sismiques</td></tr></tbody></table></div></div>
+<div class="interp"><span class="lbl">Interprétation</span><p>« Non hydrodynamique » ne signifie pas « compris ». L’article sur Mumbai High indique qu’aucun des quatre mécanismes courants n’explique l’inclinaison observée dans ce champ, et propose un mécanisme différent pour un carbonate peu perméable mouillable à l’huile [P]. L’étudiant doit retenir qu’une inclinaison réclame un test avant de réclamer une explication.</p></div>
+<p><strong>Hydrodynamique et couverture étanche.</strong> Un article de 2024 paru dans <em>Petroleum Geoscience</em> soutient que l’eau traverse les couvertures étanches argileuses sous un gradient hydraulique imposé, ce qui peut modifier la capacité capillaire de la couverture étanche [P, doi:10.1144/petgeo2023-016]. La capacité de la couverture étanche fait l’objet du chapitre 8. Le CO₂ supercritique a une densité proche de celle des huiles de mer du Nord ; on s’attend donc à des niveaux d’eau libre CO₂–eau inclinés dans les aquifères hydrodynamiques [P].</p>
+<h2 class="sec" id="s9.4"><span class="n">9.4</span>Accumulation, remplissage–déversement, pertes, fuites et remigration</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>remplissage jusqu’au déversement</dt><dd><span class="fr">angl. fill-to-spill</span></dd><dt>remigration</dt><dd><span class="fr">angl. remigration</span></dd><dt>fuite</dt><dd><span class="fr">angl. leakage</span></dd><dt>perte</dt><dd><span class="fr">angl. loss</span></dd><dt>accumulation</dt><dd><span class="fr">angl. accumulation</span></dd></dl></aside>
+<p>Gussow (1954) a formulé le principe qui régit l’accumulation le long d’un chemin de migration. Les pièges situés sur le chemin se remplissent de pétrole, et ceux qui sont hors du chemin restent remplis d’eau. Lorsqu’un piège contient plusieurs fluides, la phase la plus légère déplace la plus lourde, si bien que le liquide le plus lourd se déverse en premier. Il en résulte du gaz retenu dans les pièges structuralement les plus bas et de l’huile plus haut sur le chemin de migration, selon le schéma huile peu profonde et gaz profond [S, paraphrasé d’après l’AAPG Wiki et une note de l’AAPG Explorer]. Gussow insistait sur le caractère essentiel d’une migration régionale ou lointaine pour les accumulations commerciales, et un article complémentaire (Gussow 1955) donnait des outils pour dater la migration à partir de l’époque de formation du piège, de la cimentation et de la pression de point de bulle.</p>
+<p>Une étude numérique d’un alignement récifal a montré que les propriétés hydrauliques de la roche de couverture peuvent contrôler le piégeage. Avec des couvertures imperméables, le point de déversement contrôle la hauteur de colonne et la position du piège contrôle le type de fluide. Des couvertures perméables changent cela [C, Rostron, AAPG 1992].</p>
+<div class="panel we wide"><span class="lbl">Exemple résolu 9.2 · <span class="t">Remplissage et déversement entre deux pièges</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE) est présenté à la section 9.4.1 ci-dessous.</p></div>
+<p><strong>Remplissage et déversement dans la région de Brent.</strong> Les réservoirs Brent du Tampen Spur (Ellon, Grant, Alwyn, North Alwyn, Strathspey et South Brent) ont été étudiés par une analyse de drainage de la structure du sommet du Brent, à l’aide d’inclusions fluides provenant de 14 puits. L’analyse indique une charge issue d’une cuisine située du côté d’Oseberg vers Ellon, Grant et Alwyn, puis un déversement vers le nord dans les champs moins profonds. Les champs les plus proches de la cuisine ont été les plus touchés par la migration de gaz, et le gaz arrivé plus tard a progressivement déplacé l’huile plus ancienne [C, Tseng et Pottorf, AAPG 2000, S&amp; D #90914]. Le début de la migration, de 55 à 65 Ma, est l’interprétation que font les auteurs des inclusions combinées à l’histoire thermique <span class="ev ev-int">INT</span>.</p>
+<p><strong>Remigration par déplacement par le gaz.</strong> Dans le bassin des East Shetland, l’huile a probablement été dégradée lors d’un lessivage par eau douce au Miocène, puis chassée des pièges du Tertiaire inférieur vers la plate-forme des East Shetland par une migration de gaz plus tardive [P/C, résumé de l’AAPG Bulletin, 1984–85].</p>
+<p><strong>Pertes et fuites.</strong> Le tableau 9.2 donne les mécanismes de perte, les facteurs qui contrôlent chacun d’eux et le niveau de sourçage de chacun.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.2</span><b>Mécanismes de perte et de fuite.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Mécanisme</th><th>Contrôles</th><th>Sources</th></tr></thead><tbody><tr><td>Rupture capillaire de la couverture étanche</td><td>Pression d’entrée de la couverture étanche face à la flottabilité de la colonne</td><td>Schowalter, lu à travers un résumé ; chapitre 8</td></tr><tr><td>Déversement au point de déversement structural</td><td>Géométrie de la fermeture face au volume de charge</td><td>Gussow [S] ; exemple résolu 9.2</td></tr><tr><td>Fracturation hydraulique ou dilatation des failles</td><td>Pression de fluide face à la contrainte minimale et à la résistance de la faille</td><td>[K] ; chapitre 8</td></tr><tr><td>Basculement et rééquilibrage</td><td>Modification structurale postérieure au remplissage ; isostasie glaciaire</td><td>Stoddart [C] ; AAPG Memoir 113, chapitre 12 [R]</td></tr><tr><td>Balayage et déplacement par le gaz</td><td>Arrivée tardive de gaz dans des pièges remplis d’huile</td><td>Tseng et Pottorf [C] ; résumé de l’AAPG Bulletin</td></tr><tr><td>Biodégradation</td><td>Température du réservoir par rapport à environ 80 °C</td><td>Stoddart [C] ; seuil </td></tr><tr><td>Diffusion et dissolution dans l’eau en écoulement</td><td>Durée et gradients</td><td>[K] ; aucune source consultée</td></tr><tr><td>Dégazage au fond marin</td><td>Chemins perméables et rupture de la couverture étanche</td><td>Davies et al. 2024, section 9.5</td></tr></tbody></table></div></div>
+<p>La <strong>remigration</strong> est le déplacement du pétrole hors d’une accumulation existante vers un nouveau piège. Dans le vocabulaire de modélisation de bassin de Pegaz-Fiornet et al. (2012), il s’agit de migration tertiaire ; la définition de Magoon et Dow (1994) est .</p>
+<h3 class="sub"><span class="n">9.4.1</span>Exemple résolu 9.2 — Remplissage et déversement entre deux pièges (HYPOTHÉTIQUE·PÉDAGOGIQUE)</h3>
+<p>Le piège B est situé en aval-pendage et a une capacité de 20 unités. Le piège A est situé en amont-pendage de B et a une capacité de 25 unités ; les unités sont des volumes d’hydrocarbures aux conditions du piège. Cinquante unités d’huile entrent d’abord dans B, puis trente unités de gaz.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.3</span><b>Remplissage et déversement entre deux pièges.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Étape</th><th>Piège B</th><th>Piège A</th><th>Perdu hors de la chaîne</th></tr></thead><tbody><tr><td>Après 50 unités d’huile</td><td>huile 20</td><td>huile 25</td><td>huile 5</td></tr><tr><td>Après 30 unités de gaz supplémentaires</td><td>gaz 20</td><td>huile 15, gaz 10</td><td>huile 35</td></tr></tbody></table></div></div>
+<p><em>Bilan de masse.</em> Cinquante unités d’huile et trente de gaz entrent, soit 80 unités au total. À la fin, le piège B contient 20 unités, le piège A en contient 25 et 35 unités ont été perdues, ce qui fait 80 unités sortantes.</p>
+<div class="interp"><span class="lbl">Interprétation</span><p>Le gaz finit dans le piège en aval-pendage, l’huile et le gaz se partagent le piège en amont-pendage, et de l’huile est perdue au-delà de la chaîne. C’est le piégeage différentiel de Gussow exprimé sous forme de règle comptable. L’exemple néglige les fuites, la forme du piège et le comportement de phase des fluides.</p></div>
+<h2 class="sec" id="s9.5"><span class="n">9.5</span>Migration à longue distance [Johan Sverdrup] et méthane mauritanien</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>couverture dynamique</dt><dd><span class="fr">angl. dynamic seal</span></dd><dt>pockmark</dt><dd><span class="fr">angl. pockmark</span></dd><dt>réflecteur simulant le fond (BSR)</dt><dd><span class="fr">angl. bottom-simulating reflector (BSR)</span></dd><dt>hydrate de gaz</dt><dd><span class="fr">angl. gas hydrate</span></dd><dt>zone de stabilité des hydrates</dt><dd><span class="fr">angl. hydrate stability zone</span></dd></dl></aside>
+<h3 class="sub">9.5a Ce que « longue distance » signifie dans les sources</h3>
+<p>L’expression « migration à longue distance » est employée dans les sources sans seuil explicite. La Direction norvégienne de l’offshore (Sodir) cite la « migration à longue distance » et la biodégradation parmi les risques majeurs des plays éocènes Grid et Frigg sur le graben Viking et le haut d’Utsira [I, fiches de la Sodir]. Ces plays sont plus jeunes que le réservoir jurassique de Johan Sverdrup et ne doivent pas lui être transposés. Un résumé de séminaire de la Sodir sur le système pétrolier crétacé décrit des systèmes de type bassin d’avant-pays avec des distances de migration de plusieurs centaines de km [I, résumé FORCE 2020]. Sur la plate-forme des East Shetland, les champs sont chargés par migration latérale depuis les cuisines du Moray Firth et du graben Viking, et la Kimmeridge Clay est immature au droit de la plate-forme elle-même [S/C, Reid et Patruno, GeoExPro 2015 ; S&amp; D 2016]. Une étude géochimique a montré que des argiles distales du Kimmeridge pouvaient alimenter une charge sur de longues distances [C].</p>
+<p>Aucune source parmi les éléments de ce chapitre ne définit de distance seuil pour la migration à longue distance. Le chapitre énonce la définition de travail qu’il adopte, et n’en suppose aucune.</p>
+<h3 class="sub">9.5b Johan Sverdrup : faits vérifiés et lacunes</h3>
+<p>Le champ de Johan Sverdrup se trouve sur le haut d’Utsira, en mer du Nord centrale, à environ 65 km au nord-est des champs de Sleipner, par 115 m d’eau. Il a été découvert en 2010 et la production a démarré le 4 octobre 2019 <span class="ev ev-ok">REG</span><span class="evn">fiche de la Direction norvégienne du pétrole</span>. Le réservoir principal est le grès intra-Draupne du Jurassique supérieur, avec de l’huile supplémentaire dans le groupe de Statfjord, le groupe de Vestland, les spiculites du groupe de Viking et les carbonates du Zechstein <span class="ev ev-ok">REG</span><span class="evn">même fiche</span>. Le puits de découverte 16/2-6 (Avaldsnes) présente un contact huile–eau à 1 948,6 m, avec de l’huile résiduelle jusqu’à 1 966 m ; le niveau de référence des profondeurs n’est pas précisé <span class="ev ev-ok">REG</span>.</p>
+<p>Les chiffres globaux font état de réserves d’environ 2,2 à 3,2 milliards de barils équivalent pétrole sur environ 200 km², avec des perméabilités de plusieurs darcys et les groupes de Statfjord et de Viking comme réservoirs principaux <span class="ev ev-op">OP</span><span class="evn">/INT, Ottesen et al., <em>AAPG Bulletin</em> 2022, doi:10.1306/11042120037, résumé ; un résumé de conférence distinct de 2017 donne une huile récupérable supérieure à 300 millions de mètres cubes standard dans de minces grès du Jurassique supérieur</span>.</p>
+<p>La charge est interprétée comme provenant du bassin plus profond situé à l’ouest, le graben Viking Sud, qui en est la source probable <span class="ev ev-int">INT</span><span class="evn">Stoddart, EGU 2014, résumé à auteur unique</span>. La génération a probablement commencé à l’Éocène inférieur, vers 50 Ma, et s’est poursuivie jusqu’à l’enfouissement maximal actuel. Les huiles ne sont pas biodégradées à des températures de réservoir juste supérieures à environ 80 °C ; l’essentiel de l’huile est donc probablement arrivé tard, d’environ 3 Ma à l’actuel <span class="ev ev-int">INT</span><span class="evn">même résumé</span>. La charge du Cénozoïque tardif a migré depuis le graben Viking pour remplir une fermeture créée par l’inversion du Cénozoïque précoce <span class="ev ev-int">INT</span><span class="evn">légende de figure de l’AAPG Bulletin, article BLTN20084</span>. Les paléocontacts huile–eau, les colonnes d’huile résiduelle et les indices d’huile sous les contacts actuels indiquent un basculement passé et une redistribution de l’huile <span class="ev ev-ok">OBS</span><span class="evn">/INT, Stoddart 2014</span>. Un modèle de migration tridimensionnel du haut d’Utsira a utilisé un jeu de calage de 141 puits, avec un écart moyen inférieur à 25 m sur les hauteurs de colonne d’hydrocarbures modélisées. Le résumé ne donne ni distances, ni identification de la source, ni chronologie de la charge <span class="ev ev-ok">OBS</span><span class="evn">/INT, Mencaroni, Tømmerås et Sylta 2017, S&amp;D #90291, résumé</span>.</p>
+<p><strong>Ce que les sources trouvées ne permettent pas d’affirmer.</strong> La distance numérique de migration entre la cuisine et le piège n’est pas publiée. L’identité de la roche mère d’après un article de géochimie primaire n’est pas disponible : il existe un mémoire de master de l’université d’Oslo de 2016 sur la géochimie pétrolière du champ, mais il n’a pas été lu. Le chemin de migration, couche de drainage ou faille, n’est pas établi. L’étiquette « longue distance » appliquée à Johan Sverdrup n’est donc pas étayée par les éléments de ce chapitre.</p>
+<p><strong>Recommandation.</strong> Présenter Johan Sverdrup comme chargé depuis le graben Viking occidental, avec une arrivée au Cénozoïque tardif et des basculements répétés, et indiquer que la distance n’est pas publiée dans les sources trouvées. Si une distance est souhaitée, la déduire comme mesure originale à partir d’une carte publiée, et l’étiqueter <span class="ev ev-int">INT</span> en énonçant les hypothèses.</p>
+<p><strong>Conflit ouvert à signaler.</strong> La fermeture du champ existait tôt, car l’inversion qui l’a formée date du Cénozoïque précoce, et pourtant l’huile est interprétée comme arrivée tard. C’est un point pédagogique clair sur la chronologie du piège face à celle de la charge (section 9.9), et il exige une source primaire avant d’être présenté comme un fait.</p>
+<h3 class="sub">9.5c Migration du méthane en Mauritanie</h3>
+<p>La marge mauritanienne offre un analogue actuel de migration sous une couverture étanche qui se déplace avec le climat. Davies, Yang, Ireland, Berndt, Morales Maqueda et Huuse (2024, <em>Nature Geoscience</em> 17, 32–37, doi:10.1038/s41561-023-01333-w) décrivent une migration à longue distance et un dégazage de méthane depuis la base de la zone de stabilité des hydrates [P ; données dans la collection de l’université de Newcastle, doi:10.25405/data.ncl.c.6842391].</p>
+<p>Leurs observations sont les suivantes. Le levé est constitué de données sismiques tridimensionnelles couvrant environ 3 520 km², du rebord du plateau au pied de la pente, par des profondeurs d’eau d’environ 330 à 2 100 m, avec une résolution verticale d’environ 8 m <span class="ev ev-ok">OBS</span>. Une réflexion simulant le fond (BSR) actuelle recoupe les strates et présente une polarité inversée par rapport au fond marin, et un BSR relique se trouve environ 50 m plus bas <span class="ev ev-ok">OBS</span>. Les strates des clinoformes ont un pendage d’environ 2,0°, et un groupe de failles se trouve au pied de la pente. Des bandes de forte amplitude parallèles au pendage et des traînées d’amplitude en forme de larme apparaissent dans un entonnoir cartographié <span class="ev ev-ok">OBS</span>. Vingt-trois grands pockmarks, de 600 à 900 m de large et de 20 à 50 m de profondeur, se situent à environ 10 à 15 km vers la terre de la limite actuelle des hydrates, en partie enfouis <span class="ev ev-ok">OBS</span>.</p>
+<p>Leur interprétation est la suivante. Le BSR relique s’est formé pendant ou depuis le dernier maximum glaciaire. Des sables ou des silts perméables dans les clinoformes servent de chemin vers l’amont-pendage, et la pression du gaz rompt les couvertures étanches et entraîne une migration progressive vers l’amont-pendage <span class="ev ev-int">INT</span>. Le dégazage est épisodique depuis le Quaternaire moyen, peut-être jusqu’à l’actuel. Les âges d’enfouissement reposent sur des taux de sédimentation moyens d’environ 91 à 116 m par million d’années issus de deux puits projetés <span class="ev ev-int">INT</span>. Le gaz est principalement libéré à partir des hydrates sous la pente à mesure que la base de la zone de stabilité des hydrates remonte, puis transporté latéralement, bien qu’une contribution plus profonde ne soit pas exclue <span class="ev ev-int">INT</span>.</p>
+<p>La distance est rapportée différemment à deux endroits. Le résumé indique que le méthane a migré sur au moins 40 km sous la base de la zone de stabilité des hydrates, tandis que le texte principal met l’accent sur une zone source d’environ 30 km de large. Les deux présentations diffèrent et doivent être vérifiées dans l’article complet.</p>
+<p>Le modèle thermique est un modèle de conduction unidimensionnel, avec un gradient géothermique de 42 °C par km ajusté pour reproduire le BSR observé, du méthane pur et une eau de mer à 35 ‰. Il donne un déplacement modélisé de la base de la zone de stabilité des hydrates depuis le dernier maximum glaciaire d’environ 43 à 54 m, et une base actuelle à environ 1 470 m <span class="ev ev-int">INT</span>. Les auteurs énoncent les limites du modèle : il est unidimensionnel, les paramètres sont constants et le méthane est pur. Le carbone libéré est estimé à environ 0,023 Gt de CH₄ (environ 0,6 Gt éq. CO₂) <span class="ev ev-int">INT</span>.</p>
+<p>Une revue complémentaire sur la dynamique des hydrates de gaz de la même marge signale un BSR bombé au-dessus d’un diapir de sel probable, reproduit par un modèle de conduction bidimensionnel dans lequel la température est d’environ 30 °C plus élevée au-dessus du diapir qu’à profondeur égale loin de celui-ci [P/R, Berndt et al. 2022, PDF du GEOMAR ; détails du chapitre NV]. Il s’agit d’un résultat de modèle, non d’une mesure. La même revue interprète le méthane comme probablement biogénique, ce qui vaut pour la marge et non pour l’entonnoir décrit par Davies et al. Elle cite les puits d’exploration Chinguetti-6-1 et Chinguetti-V1 comme faisant partie du jeu de données <span class="ev ev-ok">OBS</span>.</p>
+<p><strong>Pourquoi cela relève de la section 9.5, et ce que ce n’est pas.</strong> Ces travaux documentent une migration latérale de gaz vers l’amont-pendage, imagée, sur au moins plusieurs dizaines de kilomètres sous une limite assimilable à une couverture étanche qui se déplace avec le climat, ainsi qu’un chemin de perte vers le fond marin. Ce n’est pas un système de charge thermogénique conventionnel, et l’étude n’établit pas si le gaz est biogénique ou thermogénique. On l’enseigne comme un analogue actuel de migration sous une couverture dynamique.</p>
+
+<p><strong>Figure 9.3 — Pente mauritanienne : couches observées et modélisées</strong>. Coupe schématique des éléments décrits dans l’étude source (réflecteur simulant le fond, pockmarks et base de la zone de stabilité des hydrates), avec une géométrie des couches inventée. Les panneaux sismiques de l’article source ne sont pas reproduits.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:32:47.331576</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="me43ca74180" d="M 20.736 -311.024449 
+L 20.736 0 
+L 23.132623 0 
+L 25.529246 0 
+L 27.925869 0 
+L 30.322492 0 
+L 32.719116 0 
+L 35.115739 0 
+L 37.512362 0 
+L 39.908985 0 
+L 42.305608 0 
+L 44.702231 0 
+L 47.098854 0 
+L 49.495477 0 
+L 51.892101 0 
+L 54.288724 0 
+L 56.685347 0 
+L 59.08197 0 
+L 61.478593 0 
+L 63.875216 0 
+L 66.271839 0 
+L 68.668462 0 
+L 71.065085 0 
+L 73.461709 0 
+L 75.858332 0 
+L 78.254955 0 
+L 80.651578 0 
+L 83.048201 0 
+L 85.444824 0 
+L 87.841447 0 
+L 90.23807 0 
+L 92.634693 0 
+L 95.031317 0 
+L 97.42794 0 
+L 99.824563 0 
+L 102.221186 0 
+L 104.617809 0 
+L 107.014432 0 
+L 109.411055 0 
+L 111.807678 0 
+L 114.204302 0 
+L 116.600925 0 
+L 118.997548 0 
+L 121.394171 0 
+L 123.790794 0 
+L 126.187417 0 
+L 128.58404 0 
+L 130.980663 0 
+L 133.377286 0 
+L 135.77391 0 
+L 138.170533 0 
+L 140.567156 0 
+L 142.963779 0 
+L 145.360402 0 
+L 147.757025 0 
+L 150.153648 0 
+L 152.550271 0 
+L 154.946894 0 
+L 157.343518 0 
+L 159.740141 0 
+L 162.136764 0 
+L 164.533387 0 
+L 166.93001 0 
+L 169.326633 0 
+L 171.723256 0 
+L 174.119879 0 
+L 176.516503 0 
+L 178.913126 0 
+L 181.309749 0 
+L 183.706372 0 
+L 186.102995 0 
+L 188.499618 0 
+L 190.896241 0 
+L 193.292864 0 
+L 195.689487 0 
+L 198.086111 0 
+L 200.482734 0 
+L 202.879357 0 
+L 205.27598 0 
+L 207.672603 0 
+L 210.069226 0 
+L 212.465849 0 
+L 214.862472 0 
+L 217.259095 0 
+L 219.655719 0 
+L 222.052342 0 
+L 224.448965 0 
+L 226.845588 0 
+L 229.242211 0 
+L 231.638834 0 
+L 234.035457 0 
+L 236.43208 0 
+L 238.828704 0 
+L 241.225327 0 
+L 243.62195 0 
+L 246.018573 0 
+L 248.415196 0 
+L 250.811819 0 
+L 253.208442 0 
+L 255.605065 0 
+L 258.001688 0 
+L 260.398312 0 
+L 262.794935 0 
+L 265.191558 0 
+L 267.588181 0 
+L 269.984804 0 
+L 272.381427 0 
+L 274.77805 0 
+L 277.174673 0 
+L 279.571296 0 
+L 281.96792 0 
+L 284.364543 0 
+L 286.761166 0 
+L 289.157789 0 
+L 291.554412 0 
+L 293.951035 0 
+L 296.347658 0 
+L 298.744281 0 
+L 301.140905 0 
+L 303.537528 0 
+L 305.934151 0 
+L 308.330774 0 
+L 310.727397 0 
+L 313.12402 0 
+L 315.520643 0 
+L 317.917266 0 
+L 320.313889 0 
+L 322.710513 0 
+L 325.107136 0 
+L 327.503759 0 
+L 329.900382 0 
+L 332.297005 0 
+L 334.693628 0 
+L 337.090251 0 
+L 339.486874 0 
+L 341.883497 0 
+L 344.280121 0 
+L 346.676744 0 
+L 349.073367 0 
+L 351.46999 0 
+L 353.866613 0 
+L 356.263236 0 
+L 358.659859 0 
+L 361.056482 0 
+L 363.453106 0 
+L 365.849729 0 
+L 368.246352 0 
+L 370.642975 0 
+L 373.039598 0 
+L 375.436221 0 
+L 377.832844 0 
+L 380.229467 0 
+L 382.62609 0 
+L 385.022714 0 
+L 387.419337 0 
+L 389.81596 0 
+L 392.212583 0 
+L 394.609206 0 
+L 397.005829 0 
+L 399.402452 0 
+L 401.799075 0 
+L 404.195698 0 
+L 406.592322 0 
+L 408.988945 0 
+L 411.385568 0 
+L 413.782191 0 
+L 416.178814 0 
+L 418.575437 0 
+L 420.97206 0 
+L 423.368683 0 
+L 425.765307 0 
+L 428.16193 0 
+L 430.558553 0 
+L 432.955176 0 
+L 435.351799 0 
+L 437.748422 0 
+L 440.145045 0 
+L 442.541668 0 
+L 444.938291 0 
+L 447.334915 0 
+L 449.731538 0 
+L 452.128161 0 
+L 454.524784 0 
+L 456.921407 0 
+L 459.31803 0 
+L 461.714653 0 
+L 464.111276 0 
+L 466.507899 0 
+L 468.904523 0 
+L 471.301146 0 
+L 473.697769 0 
+L 476.094392 0 
+L 478.491015 0 
+L 480.887638 0 
+L 483.284261 0 
+L 485.680884 0 
+L 488.077508 0 
+L 490.474131 0 
+L 492.870754 0 
+L 495.267377 0 
+L 497.664 0 
+L 497.664 -268.103075 
+L 497.664 -268.103075 
+L 495.267377 -268.31876 
+L 492.870754 -268.534445 
+L 490.474131 -268.750131 
+L 488.077508 -268.965816 
+L 485.680884 -269.181501 
+L 483.284261 -269.397187 
+L 480.887638 -269.612872 
+L 478.491015 -269.828557 
+L 476.094392 -270.044243 
+L 473.697769 -270.259928 
+L 471.301146 -270.475613 
+L 468.904523 -270.691298 
+L 466.507899 -270.906984 
+L 464.111276 -271.122669 
+L 461.714653 -271.338354 
+L 459.31803 -271.55404 
+L 456.921407 -271.769725 
+L 454.524784 -271.98541 
+L 452.128161 -272.201095 
+L 449.731538 -272.416781 
+L 447.334915 -272.632466 
+L 444.938291 -272.848151 
+L 442.541668 -273.063837 
+L 440.145045 -273.279522 
+L 437.748422 -273.495207 
+L 435.351799 -273.710893 
+L 432.955176 -273.926578 
+L 430.558553 -274.142263 
+L 428.16193 -274.357948 
+L 425.765307 -274.573634 
+L 423.368683 -274.789319 
+L 420.97206 -275.005004 
+L 418.575437 -275.22069 
+L 416.178814 -275.436375 
+L 413.782191 -275.65206 
+L 411.385568 -275.867746 
+L 408.988945 -276.083431 
+L 406.592322 -276.299116 
+L 404.195698 -276.514801 
+L 401.799075 -276.730487 
+L 399.402452 -276.946172 
+L 397.005829 -277.161857 
+L 394.609206 -277.377543 
+L 392.212583 -277.593228 
+L 389.81596 -277.808913 
+L 387.419337 -278.024598 
+L 385.022714 -278.240284 
+L 382.62609 -278.455969 
+L 380.229467 -278.671654 
+L 377.832844 -278.88734 
+L 375.436221 -279.103025 
+L 373.039598 -279.31871 
+L 370.642975 -279.534396 
+L 368.246352 -279.750081 
+L 365.849729 -279.965766 
+L 363.453106 -280.181451 
+L 361.056482 -280.397137 
+L 358.659859 -280.612822 
+L 356.263236 -280.828507 
+L 353.866613 -281.044193 
+L 351.46999 -281.259878 
+L 349.073367 -281.475563 
+L 346.676744 -281.691249 
+L 344.280121 -281.906934 
+L 341.883497 -282.122619 
+L 339.486874 -282.338304 
+L 337.090251 -282.55399 
+L 334.693628 -282.769675 
+L 332.297005 -282.98536 
+L 329.900382 -283.201046 
+L 327.503759 -283.416731 
+L 325.107136 -283.632416 
+L 322.710513 -283.848101 
+L 320.313889 -284.063787 
+L 317.917266 -284.279472 
+L 315.520643 -284.495157 
+L 313.12402 -284.710843 
+L 310.727397 -284.926528 
+L 308.330774 -285.142213 
+L 305.934151 -285.357899 
+L 303.537528 -285.573584 
+L 301.140905 -285.789269 
+L 298.744281 -286.004954 
+L 296.347658 -286.22064 
+L 293.951035 -286.436325 
+L 291.554412 -286.65201 
+L 289.157789 -286.867696 
+L 286.761166 -287.083381 
+L 284.364543 -287.299066 
+L 281.96792 -287.514751 
+L 279.571296 -287.730437 
+L 277.174673 -287.946122 
+L 274.77805 -288.161807 
+L 272.381427 -288.377493 
+L 269.984804 -288.593178 
+L 267.588181 -288.808863 
+L 265.191558 -289.024549 
+L 262.794935 -289.240234 
+L 260.398312 -289.455919 
+L 258.001688 -289.671604 
+L 255.605065 -289.88729 
+L 253.208442 -290.102975 
+L 250.811819 -290.31866 
+L 248.415196 -290.534346 
+L 246.018573 -290.750031 
+L 243.62195 -290.965716 
+L 241.225327 -291.181402 
+L 238.828704 -291.397087 
+L 236.43208 -291.612772 
+L 234.035457 -291.828457 
+L 231.638834 -292.044143 
+L 229.242211 -292.259828 
+L 226.845588 -292.475513 
+L 224.448965 -292.691199 
+L 222.052342 -292.906884 
+L 219.655719 -293.122569 
+L 217.259095 -293.338254 
+L 214.862472 -293.55394 
+L 212.465849 -293.769625 
+L 210.069226 -293.98531 
+L 207.672603 -294.200996 
+L 205.27598 -294.416681 
+L 202.879357 -294.632366 
+L 200.482734 -294.848052 
+L 198.086111 -295.063737 
+L 195.689487 -295.279422 
+L 193.292864 -295.495107 
+L 190.896241 -295.710793 
+L 188.499618 -295.926478 
+L 186.102995 -296.142163 
+L 183.706372 -296.357849 
+L 181.309749 -296.573534 
+L 178.913126 -296.789219 
+L 176.516503 -297.004905 
+L 174.119879 -297.22059 
+L 171.723256 -297.436275 
+L 169.326633 -297.65196 
+L 166.93001 -297.867646 
+L 164.533387 -298.083331 
+L 162.136764 -298.299016 
+L 159.740141 -298.514702 
+L 157.343518 -298.730387 
+L 154.946894 -298.946072 
+L 152.550271 -299.161757 
+L 150.153648 -299.377443 
+L 147.757025 -299.593128 
+L 145.360402 -299.808813 
+L 142.963779 -300.024499 
+L 140.567156 -300.240184 
+L 138.170533 -300.455869 
+L 135.77391 -300.671555 
+L 133.377286 -300.88724 
+L 130.980663 -301.102925 
+L 128.58404 -301.31861 
+L 126.187417 -301.534296 
+L 123.790794 -301.749981 
+L 121.394171 -301.965666 
+L 118.997548 -302.181352 
+L 116.600925 -302.397037 
+L 114.204302 -302.612722 
+L 111.807678 -302.828408 
+L 109.411055 -303.044093 
+L 107.014432 -303.259778 
+L 104.617809 -303.475463 
+L 102.221186 -303.691149 
+L 99.824563 -303.906834 
+L 97.42794 -304.122519 
+L 95.031317 -304.338205 
+L 92.634693 -304.55389 
+L 90.23807 -304.769575 
+L 87.841447 -304.98526 
+L 85.444824 -305.200946 
+L 83.048201 -305.416631 
+L 80.651578 -305.632316 
+L 78.254955 -305.848002 
+L 75.858332 -306.063687 
+L 73.461709 -306.279372 
+L 71.065085 -306.495058 
+L 68.668462 -306.710743 
+L 66.271839 -306.926428 
+L 63.875216 -307.142113 
+L 61.478593 -307.357799 
+L 59.08197 -307.573484 
+L 56.685347 -307.789169 
+L 54.288724 -308.004855 
+L 51.892101 -308.22054 
+L 49.495477 -308.436225 
+L 47.098854 -308.651911 
+L 44.702231 -308.867596 
+L 42.305608 -309.083281 
+L 39.908985 -309.298966 
+L 37.512362 -309.514652 
+L 35.115739 -309.730337 
+L 32.719116 -309.946022 
+L 30.322492 -310.161708 
+L 27.925869 -310.377393 
+L 25.529246 -310.593078 
+L 23.132623 -310.808763 
+L 20.736 -311.024449 
+z
+" style="stroke: #f5f1e8"/>
+    </defs>
+    <g clip-path="url(#pe7de9f2863)">
+     <use xlink:href="#me43ca74180" x="0" y="345.6" style="fill: #f5f1e8; stroke: #f5f1e8"/>
+    </g>
+   </g>
+   <g id="patch_2">
+    <path d="M 20.736 34.575551 
+L 23.132623 34.791237 
+L 25.529246 35.006922 
+L 27.925869 35.222607 
+L 30.322492 35.438292 
+L 32.719116 35.653978 
+L 35.115739 35.869663 
+L 37.512362 36.085348 
+L 39.908985 36.301034 
+L 42.305608 36.516719 
+L 44.702231 36.732404 
+L 47.098854 36.948089 
+L 49.495477 37.163775 
+L 51.892101 37.37946 
+L 54.288724 37.595145 
+L 56.685347 37.810831 
+L 59.08197 38.026516 
+L 61.478593 38.242201 
+L 63.875216 38.457887 
+L 66.271839 38.673572 
+L 68.668462 38.889257 
+L 71.065085 39.104942 
+L 73.461709 39.320628 
+L 75.858332 39.536313 
+L 78.254955 39.751998 
+L 80.651578 39.967684 
+L 83.048201 40.183369 
+L 85.444824 40.399054 
+L 87.841447 40.61474 
+L 90.23807 40.830425 
+L 92.634693 41.04611 
+L 95.031317 41.261795 
+L 97.42794 41.477481 
+L 99.824563 41.693166 
+L 102.221186 41.908851 
+L 104.617809 42.124537 
+L 107.014432 42.340222 
+L 109.411055 42.555907 
+L 111.807678 42.771592 
+L 114.204302 42.987278 
+L 116.600925 43.202963 
+L 118.997548 43.418648 
+L 121.394171 43.634334 
+L 123.790794 43.850019 
+L 126.187417 44.065704 
+L 128.58404 44.28139 
+L 130.980663 44.497075 
+L 133.377286 44.71276 
+L 135.77391 44.928445 
+L 138.170533 45.144131 
+L 140.567156 45.359816 
+L 142.963779 45.575501 
+L 145.360402 45.791187 
+L 147.757025 46.006872 
+L 150.153648 46.222557 
+L 152.550271 46.438243 
+L 154.946894 46.653928 
+L 157.343518 46.869613 
+L 159.740141 47.085298 
+L 162.136764 47.300984 
+L 164.533387 47.516669 
+L 166.93001 47.732354 
+L 169.326633 47.94804 
+L 171.723256 48.163725 
+L 174.119879 48.37941 
+L 176.516503 48.595095 
+L 178.913126 48.810781 
+L 181.309749 49.026466 
+L 183.706372 49.242151 
+L 186.102995 49.457837 
+L 188.499618 49.673522 
+L 190.896241 49.889207 
+L 193.292864 50.104893 
+L 195.689487 50.320578 
+L 198.086111 50.536263 
+L 200.482734 50.751948 
+L 202.879357 50.967634 
+L 205.27598 51.183319 
+L 207.672603 51.399004 
+L 210.069226 51.61469 
+L 212.465849 51.830375 
+L 214.862472 52.04606 
+L 217.259095 52.261746 
+L 219.655719 52.477431 
+L 222.052342 52.693116 
+L 224.448965 52.908801 
+L 226.845588 53.124487 
+L 229.242211 53.340172 
+L 231.638834 53.555857 
+L 234.035457 53.771543 
+L 236.43208 53.987228 
+L 238.828704 54.202913 
+L 241.225327 54.418598 
+L 243.62195 54.634284 
+L 246.018573 54.849969 
+L 248.415196 55.065654 
+L 250.811819 55.28134 
+L 253.208442 55.497025 
+L 255.605065 55.71271 
+L 258.001688 55.928396 
+L 260.398312 56.144081 
+L 262.794935 56.359766 
+L 265.191558 56.575451 
+L 267.588181 56.791137 
+L 269.984804 57.006822 
+L 272.381427 57.222507 
+L 274.77805 57.438193 
+L 277.174673 57.653878 
+L 279.571296 57.869563 
+L 281.96792 58.085249 
+L 284.364543 58.300934 
+L 286.761166 58.516619 
+L 289.157789 58.732304 
+L 291.554412 58.94799 
+L 293.951035 59.163675 
+L 296.347658 59.37936 
+L 298.744281 59.595046 
+L 301.140905 59.810731 
+L 303.537528 60.026416 
+L 305.934151 60.242101 
+L 308.330774 60.457787 
+L 310.727397 60.673472 
+L 313.12402 60.889157 
+L 315.520643 61.104843 
+L 317.917266 61.320528 
+L 320.313889 61.536213 
+L 322.710513 61.751899 
+L 325.107136 61.967584 
+L 327.503759 62.183269 
+L 329.900382 62.398954 
+L 332.297005 62.61464 
+L 334.693628 62.830325 
+L 337.090251 63.04601 
+L 339.486874 63.261696 
+L 341.883497 63.477381 
+L 344.280121 63.693066 
+L 346.676744 63.908751 
+L 349.073367 64.124437 
+L 351.46999 64.340122 
+L 353.866613 64.555807 
+L 356.263236 64.771493 
+L 358.659859 64.987178 
+L 361.056482 65.202863 
+L 363.453106 65.418549 
+L 365.849729 65.634234 
+L 368.246352 65.849919 
+L 370.642975 66.065604 
+L 373.039598 66.28129 
+L 375.436221 66.496975 
+L 377.832844 66.71266 
+L 380.229467 66.928346 
+L 382.62609 67.144031 
+L 385.022714 67.359716 
+L 387.419337 67.575402 
+L 389.81596 67.791087 
+L 392.212583 68.006772 
+L 394.609206 68.222457 
+L 397.005829 68.438143 
+L 399.402452 68.653828 
+L 401.799075 68.869513 
+L 404.195698 69.085199 
+L 406.592322 69.300884 
+L 408.988945 69.516569 
+L 411.385568 69.732254 
+L 413.782191 69.94794 
+L 416.178814 70.163625 
+L 418.575437 70.37931 
+L 420.97206 70.594996 
+L 423.368683 70.810681 
+L 425.765307 71.026366 
+L 428.16193 71.242052 
+L 430.558553 71.457737 
+L 432.955176 71.673422 
+L 435.351799 71.889107 
+L 437.748422 72.104793 
+L 440.145045 72.320478 
+L 442.541668 72.536163 
+L 444.938291 72.751849 
+L 447.334915 72.967534 
+L 449.731538 73.183219 
+L 452.128161 73.398905 
+L 454.524784 73.61459 
+L 456.921407 73.830275 
+L 459.31803 74.04596 
+L 461.714653 74.261646 
+L 464.111276 74.477331 
+L 466.507899 74.693016 
+L 468.904523 74.908702 
+L 471.301146 75.124387 
+L 473.697769 75.340072 
+L 476.094392 75.555757 
+L 478.491015 75.771443 
+L 480.887638 75.987128 
+L 483.284261 76.202813 
+L 485.680884 76.418499 
+L 488.077508 76.634184 
+L 490.474131 76.849869 
+L 492.870754 77.065555 
+L 495.267377 77.28124 
+L 497.664 77.496925 
+L 497.664 108.59937 
+L 495.267377 108.383685 
+L 492.870754 108.167999 
+L 490.474131 107.952314 
+L 488.077508 107.736629 
+L 485.680884 107.520944 
+L 483.284261 107.305258 
+L 480.887638 107.089573 
+L 478.491015 106.873888 
+L 476.094392 106.658202 
+L 473.697769 106.442517 
+L 471.301146 106.226832 
+L 468.904523 106.011146 
+L 466.507899 105.795461 
+L 464.111276 105.579776 
+L 461.714653 105.364091 
+L 459.31803 105.148405 
+L 456.921407 104.93272 
+L 454.524784 104.717035 
+L 452.128161 104.501349 
+L 449.731538 104.285664 
+L 447.334915 104.069979 
+L 444.938291 103.854294 
+L 442.541668 103.638608 
+L 440.145045 103.422923 
+L 437.748422 103.207238 
+L 435.351799 102.991552 
+L 432.955176 102.775867 
+L 430.558553 102.560182 
+L 428.16193 102.344496 
+L 425.765307 102.128811 
+L 423.368683 101.913126 
+L 420.97206 101.697441 
+L 418.575437 101.481755 
+L 416.178814 101.26607 
+L 413.782191 101.050385 
+L 411.385568 100.834699 
+L 408.988945 100.619014 
+L 406.592322 100.403329 
+L 404.195698 100.187643 
+L 401.799075 99.971958 
+L 399.402452 99.756273 
+L 397.005829 99.540588 
+L 394.609206 99.324902 
+L 392.212583 99.109217 
+L 389.81596 98.893532 
+L 387.419337 98.677846 
+L 385.022714 98.462161 
+L 382.62609 98.246476 
+L 380.229467 98.030791 
+L 377.832844 97.815105 
+L 375.436221 97.59942 
+L 373.039598 97.383735 
+L 370.642975 97.168049 
+L 368.246352 96.952364 
+L 365.849729 96.736679 
+L 363.453106 96.520993 
+L 361.056482 96.305308 
+L 358.659859 96.089623 
+L 356.263236 95.873938 
+L 353.866613 95.658252 
+L 351.46999 95.442567 
+L 349.073367 95.226882 
+L 346.676744 95.011196 
+L 344.280121 94.795511 
+L 341.883497 94.579826 
+L 339.486874 94.36414 
+L 337.090251 94.148455 
+L 334.693628 93.93277 
+L 332.297005 93.717085 
+L 329.900382 93.501399 
+L 327.503759 93.285714 
+L 325.107136 93.070029 
+L 322.710513 92.854343 
+L 320.313889 92.638658 
+L 317.917266 92.422973 
+L 315.520643 92.207288 
+L 313.12402 91.991602 
+L 310.727397 91.775917 
+L 308.330774 91.560232 
+L 305.934151 91.344546 
+L 303.537528 91.128861 
+L 301.140905 90.913176 
+L 298.744281 90.69749 
+L 296.347658 90.481805 
+L 293.951035 90.26612 
+L 291.554412 90.050435 
+L 289.157789 89.834749 
+L 286.761166 89.619064 
+L 284.364543 89.403379 
+L 281.96792 89.187693 
+L 279.571296 88.972008 
+L 277.174673 88.756323 
+L 274.77805 88.540637 
+L 272.381427 88.324952 
+L 269.984804 88.109267 
+L 267.588181 87.893582 
+L 265.191558 87.677896 
+L 262.794935 87.462211 
+L 260.398312 87.246526 
+L 258.001688 87.03084 
+L 255.605065 86.815155 
+L 253.208442 86.59947 
+L 250.811819 86.383785 
+L 248.415196 86.168099 
+L 246.018573 85.952414 
+L 243.62195 85.736729 
+L 241.225327 85.521043 
+L 238.828704 85.305358 
+L 236.43208 85.089673 
+L 234.035457 84.873987 
+L 231.638834 84.658302 
+L 229.242211 84.442617 
+L 226.845588 84.226932 
+L 224.448965 84.011246 
+L 222.052342 83.795561 
+L 219.655719 83.579876 
+L 217.259095 83.36419 
+L 214.862472 83.148505 
+L 212.465849 82.93282 
+L 210.069226 82.717134 
+L 207.672603 82.501449 
+L 205.27598 82.285764 
+L 202.879357 82.070079 
+L 200.482734 81.854393 
+L 198.086111 81.638708 
+L 195.689487 81.423023 
+L 193.292864 81.207337 
+L 190.896241 80.991652 
+L 188.499618 80.775967 
+L 186.102995 80.560282 
+L 183.706372 80.344596 
+L 181.309749 80.128911 
+L 178.913126 79.913226 
+L 176.516503 79.69754 
+L 174.119879 79.481855 
+L 171.723256 79.26617 
+L 169.326633 79.050484 
+L 166.93001 78.834799 
+L 164.533387 78.619114 
+L 162.136764 78.403429 
+L 159.740141 78.187743 
+L 157.343518 77.972058 
+L 154.946894 77.756373 
+L 152.550271 77.540687 
+L 150.153648 77.325002 
+L 147.757025 77.109317 
+L 145.360402 76.893631 
+L 142.963779 76.677946 
+L 140.567156 76.462261 
+L 138.170533 76.246576 
+L 135.77391 76.03089 
+L 133.377286 75.815205 
+L 130.980663 75.59952 
+L 128.58404 75.383834 
+L 126.187417 75.168149 
+L 123.790794 74.952464 
+L 121.394171 74.736779 
+L 118.997548 74.521093 
+L 116.600925 74.305408 
+L 114.204302 74.089723 
+L 111.807678 73.874037 
+L 109.411055 73.658352 
+L 107.014432 73.442667 
+L 104.617809 73.226981 
+L 102.221186 73.011296 
+L 99.824563 72.795611 
+L 97.42794 72.579926 
+L 95.031317 72.36424 
+L 92.634693 72.148555 
+L 90.23807 71.93287 
+L 87.841447 71.717184 
+L 85.444824 71.501499 
+L 83.048201 71.285814 
+L 80.651578 71.070129 
+L 78.254955 70.854443 
+L 75.858332 70.638758 
+L 73.461709 70.423073 
+L 71.065085 70.207387 
+L 68.668462 69.991702 
+L 66.271839 69.776017 
+L 63.875216 69.560331 
+L 61.478593 69.344646 
+L 59.08197 69.128961 
+L 56.685347 68.913276 
+L 54.288724 68.69759 
+L 51.892101 68.481905 
+L 49.495477 68.26622 
+L 47.098854 68.050534 
+L 44.702231 67.834849 
+L 42.305608 67.619164 
+L 39.908985 67.403478 
+L 37.512362 67.187793 
+L 35.115739 66.972108 
+L 32.719116 66.756423 
+L 30.322492 66.540737 
+L 27.925869 66.325052 
+L 25.529246 66.109367 
+L 23.132623 65.893681 
+L 20.736 65.677996 
+z
+" clip-path="url(#pe7de9f2863)" style="fill: #ece6d9; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Pente mauritanienne : schéma des couches (illustratif, pas de données observées)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="414.72" y="195.449408" transform="rotate(-0 414.72 195.449408)">réflecteur simulant le fond (schématique)</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 248.832 62.882944 
+C 252.269032 62.882944 255.565755 62.445991 257.996104 61.668318 
+C 260.426453 60.890645 261.792 59.835747 261.792 58.735951 
+C 261.792 57.636156 260.426453 56.581257 257.996104 55.803585 
+C 255.565755 55.025912 252.269032 54.588959 248.832 54.588959 
+C 245.394968 54.588959 242.098245 55.025912 239.667896 55.803585 
+C 237.237547 56.581257 235.872 57.636156 235.872 58.735951 
+C 235.872 59.835747 237.237547 60.890645 239.667896 61.668318 
+C 242.098245 62.445991 245.394968 62.882944 248.832 62.882944 
+z
+" clip-path="url(#pe7de9f2863)" style="fill: #cfc7b6; stroke: #1f2023; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="248.832" y="78.567775" transform="rotate(-0 248.832 78.567775)">pockmark</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.108344" transform="rotate(-0 20.736 316.108344)">Schéma seulement : la géométrie des couches est inventée. Les couches observées et modélisées ne sont pas distinguées ici.</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 20.736 127.882886 
+L 497.664 194.649468 
+L 497.664 194.649468 
+" clip-path="url(#pe7de9f2863)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #a65a2e; stroke-width: 1.4"/>
+   </g>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">HYPOTHÉTIQUE·PÉDAGOGIQUE · schématique ; géométrie des couches inventée</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7de9f2863">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 9.3</span><span class="lead">Pente mauritanienne : schéma des couches décrites dans l’étude source.</span> Coupe schématique montrant les types d’éléments que décrit l’étude de la pente mauritanienne : un réflecteur simulant le fond, des pockmarks et les couches situées au-dessus de la base de la zone de stabilité des hydrates. La géométrie des couches est inventée à titre d’illustration ; les couches observées et modélisées ne sont pas distinguées, et aucun panneau sismique de la source n’est reproduit.<span class="src">Schéma original d’après les descriptions de Davies et al. (2024). <span class="tag t-hyp">Hypothétique · Pédagogique</span></span></figcaption></figure>
+<h2 class="sec" id="s9.6"><span class="n">9.6</span>Modélisation de bassin I : histoire d’enfouissement et histoire thermique</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>histoire d’enfouissement</dt><dd><span class="fr">angl. burial history</span></dd><dt>décompaction</dt><dd><span class="fr">angl. decompaction</span></dd><dt>backstripping</dt><dd><span class="fr">angl. backstripping</span></dd><dt>subsidence tectonique</dt><dd><span class="fr">angl. tectonic subsidence</span></dd><dt>histoire thermique</dt><dd><span class="fr">angl. thermal history</span></dd></dl></aside>
+<p>Un modèle de bassin a besoin de l’histoire d’enfouissement de chaque couche depuis son dépôt, afin que la compaction, la pression de pores et les propriétés thermiques évoluent de façon cohérente. Hantschel et Kauerauf (2009) consacrent des chapitres à la pression de pores, à la compaction et à la tectonique, ainsi qu’à l’analyse du flux de chaleur. Allen et Allen (2013) traitent l’histoire d’enfouissement et l’histoire thermique du remplissage d’un bassin comme un seul sujet intégré. La théorie de la compaction et de la subsidence est traitée au chapitre 2.</p>
+<p><strong>Décompaction et backstripping.</strong> La porosité diminue exponentiellement avec la profondeur, et l’épaisseur de solide d’une couche se conserve lorsqu’on la ramène à une position moins profonde [K ; la démonstration relève du chapitre 2]. Le backstripping retire la charge sédimentaire pour isoler la subsidence tectonique. L’exercice sur le flux de chaleur de la section 9.7 impose directement des profondeurs d’enfouissement décompactées, sans les compacter, et énonce cette hypothèse.</p>
+<p><strong>Le flux de chaleur comme condition aux limites.</strong> Avec une conductivité uniforme et sans production de chaleur, la température augmente linéairement avec la profondeur, selon un gradient égal au flux de chaleur en surface divisé par la conductivité. Avec une production de chaleur uniforme A, le flux de chaleur à la base d’une couche est égal au flux de chaleur en surface moins A multiplié par l’épaisseur [K ; équation 9.5]. Hantschel et Kauerauf donnent en annexe des solutions analytiques à certains problèmes de flux de chaleur, utiles pour vérifier un modèle.</p>
+<p>Les rifts suivent une histoire transitoire du flux de chaleur. McKenzie (1978) a proposé un étirement rapide de la lithosphère suivi d’une subsidence thermique, au cours de laquelle le flux de chaleur augmente pendant l’étirement et juste après, puis décroît à mesure que la lithosphère se refroidit [P, <em>Earth and Planetary Science Letters</em> 40, 25–32, doi:10.1016/0012-821X(78)90071-7]. Jarvis et McKenzie (1980) montrent que le modèle d’étirement instantané est une bonne approximation lorsque l’étirement dure moins d’environ 20 Ma [P, <em>EPSL</em> 48, 42–52]. Cochran (1983) traite des durées de rifting finies. Pour une lithosphère d’épaisseur a et de diffusivité κ, la constante de temps thermique est τ = a² / (π²κ). Avec a = 125 km et κ = 10⁻⁶ m² s⁻¹, valeurs utilisées dans les modèles de type McKenzie, τ = 50,2 Ma [CALC]. Waples (2001) soutient que le modèle de McKenzie attribue une partie de la chaleur à une mauvaise source : comme du matériel radiogénique disparaît avec la croûte amincie, le flux de chaleur longtemps après le rifting peut se situer sous sa valeur antérieure au rift. Beglinger et al. (2012) notent que le modèle classique d’étirement uniforme ne reproduit pas la subsidence tectonique observée dans le bassin de Campos [P, <em>Petroleum Geoscience</em>, doi:10.1144/1354-079310-049].</p>
+<p><strong>Conductivité thermique et effet thermique du sel.</strong> Les modèles publiés utilisent des valeurs différentes. Le modèle de la pente mauritanienne de Berndt et al. (2022) retient 6 W m⁻¹ K⁻¹ pour le sel et 1 W m⁻¹ K⁻¹ pour les sédiments encaissants. Un résumé EGU 2026 sur les marges riches en sel utilise environ 6,5 et environ 2,0 W m⁻¹ K⁻¹ [C]. Mello (1994) indique une conductivité du sel jusqu’à cinq fois supérieure à celle des sédiments poreux à température ambiante [S, <em>Oil &amp; Gas Journal</em>]. Ces valeurs relèvent de modèles différents, avec des valeurs différentes pour les sédiments, et le chapitre les présente sous forme de fourchettes.</p>
+<p>Le signe de l’anomalie thermique n’est pas fixé. Le flux de chaleur réfracté autour d’un corps salifère produit une anomalie en forme de dipôle : plus chaude vers le sommet du corps et plus froide en dessous. Le sel qui atteint la surface évacue efficacement la chaleur, si bien que les roches mères subsalifères proches des racines des diapirs peuvent être plus froides et moins matures [P, Mello, Karner et Anderson, <em>Marine and Petroleum Geology</em> 12(7), 697–716, 1995]. Une étude unidimensionnelle dans le bassin de Sogne a mis en évidence une anomalie thermique et un excès de maturité dus à une seule couche de sel [C/G]. Une étude du bassin de Santos indique que le sel abaisse les températures antésalifères et inhibe la maturité des roches mères antésalifères, mais l’unité et la référence de son « taux d’inhibition » ne sont pas claires. Un résumé EGU 2026 sur une marge de rift conclut qu’une faible sédimentation postsalifère laisse dominer la conduction par le sel, tandis qu’une forte sédimentation construit un prisme de faible conductivité [C]. Dans une étude du golfe du Mexique, les plus grandes incertitudes sur le %Ro simulé provenaient de l’épaisseur du sel autochtone bajocien et du modèle de maturité [G/mémoire ; auteurs NV].</p>
+<p><strong>Question ouverte : l’effet thermique du sel sur la chronologie de la charge de Chinguetti.</strong> Aucun modèle publié répondant à cette question n’a été trouvé. La recherche a combiné Chinguetti avec des termes relatifs au sel, au régime thermique, au flux de chaleur, à la maturité, à la chronologie de la charge et à la modélisation de bassin, et a passé en revue les résumés régionaux de modélisation du bassin Mauritanie–Sénégal ainsi que le chapitre de Berndt et al. (2022) sur les hydrates. Le tableau 9.4 liste les éléments les plus proches et explique pourquoi aucun ne comble la lacune.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.4</span><b>Les éléments publiés les plus proches sur le sel et l’histoire thermique de Chinguetti.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Élément</th><th>Ce qu’il couvre</th><th>Pourquoi il ne comble pas la lacune</th></tr></thead><tbody><tr><td>Berndt et al. 2022</td><td>Température modélisée supérieure d’environ 30 °C au-dessus d’un diapir de sel probable sur la pente mauritanienne</td><td>Vise la base de la zone de stabilité des hydrates, et non la maturité de la roche mère ni la charge de Chinguetti</td></tr><tr><td>TGS/IGI 2024 et EAGE 2025 (prestataire)</td><td>Modélisation thermique et d’enfouissement régionale du bassin Mauritanie–Sénégal ; indique que la présence et la maturité de la roche mère sont par endroits meilleures que supposé</td><td>Rédigé par le prestataire, régional ; aucun résultat sur la chronologie de la charge de Chinguetti</td></tr><tr><td>Résumés EAGE 2026 sur Chinguetti</td><td>Anticlinal en dôme faillé à cœur de sel, avec des réservoirs turbiditiques miocènes entre 2 200 et 2 800 m TVDss</td><td>Étude de réservoir, sans modèle thermique ni modèle de charge</td></tr><tr><td>Mello et al. 1995 ; étude du bassin de Santos ; EGU 2026</td><td>L’effet thermique générique du sel</td><td>Autres bassins</td></tr></tbody></table></div></div>
+<p>Un modèle capable de répondre à la question nécessite la position de la roche mère par rapport au sel, l’épaisseur et la géométrie du sel au cours du temps, la condition aux limites de flux de chaleur, la chronologie de l’halocinèse et un jeu de puits de calage. Aucun de ces éléments n’est disponible dans les sources trouvées. Le chapitre ne formule aucune hypothèse sur le signe de l’effet à Chinguetti.</p>
+<h2 class="sec" id="s9.7"><span class="n">9.7</span>Modélisation de bassin II : cinétique, taux de transformation et expulsion</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>taux de transformation</dt><dd><span class="fr">angl. transformation ratio</span></dd><dt>énergie d’activation</dt><dd><span class="fr">angl. activation energy</span></dd><dt>facteur de fréquence</dt><dd><span class="fr">angl. frequency factor</span></dd><dt>fenêtre à huile</dt><dd><span class="fr">angl. oil window</span></dd><dt>expulsion</dt><dd><span class="fr">angl. expulsion</span></dd></dl></aside>
+<p>La cinétique d’Arrhenius, l’indice temps–température et l’algorithme EASY%Ro sont traités au chapitre 3. Cette section les applique. Le taux de transformation est la fraction convertie du kérogène réactif ; il est défini ici comme dans l’équation 9.6. La définition du chapitre 3 n’a pas pu être confrontée au texte du chapitre 3 ; les deux doivent donc être harmonisées avant la rédaction.</p>
+<p>La génération est modélisée par des réactions parallèles du premier ordre avec une distribution d’énergies d’activation, les facteurs de fréquence et les distributions d’énergies d’activation étant mesurés par pyrolyse programmée [K ; chapitre 3]. Des recommandations tirées de 81 roches mères du monde entier indiquent que la cinétique d’un kérogène de type II d’un bassin peut différer de celle d’un autre, qu’il est recommandé d’utiliser une cinétique mesurée sur des équivalents thermiquement immatures de la zone d’étude, et que la cinétique varie latéralement et verticalement. Les cinétiques issues de pyrolyse hydratée ou de pyrolyse programmée à rampe unique ne sont pas recommandées [C, résumé S&amp; D, 2017].</p>
+<p>Les modèles cinétiques génériques représentent la cinétique moyenne d’un organofaciès large, tel qu’une argile marine, un charbon terrigène ou un carbonate. Certaines études de cas ont montré que la cinétique de laboratoire devait être ajustée pour reproduire les observations. La référence standard pour les modèles composites simples est Pepper et Corvi (1995), <em>Marine and Petroleum Geology</em> 12(3), 291–319, doi:10.1016/0264-8172(95)98381-E. Ses tableaux de paramètres n’ont pas été consultés et l’article est en accès payant.</p>
+<p>Les solutions d’Arrhenius optimisées pour une famille de roches mères vont d’un facteur de fréquence d’environ 2,1 × 10¹² s⁻¹ avec une énergie d’activation de 47 kcal mol⁻¹ (un échantillon de Monterey) à environ 1,9 × 10¹⁶ s⁻¹ avec 60,8 kcal mol⁻¹ (un échantillon de Kimmeridge Clay), selon la gamme de vitesses de chauffe [P, rapporté par un article hébergé par le GFZ citant Peters et al. 2015]. Cette dispersion illustre la non-unicité discutée à la section 9.10.</p>
+<p>Dans le modèle détaillé du Lawrence Livermore National Laboratory (LLNL), l’entrée pour la génération d’huile marine est une distribution gaussienne unique d’énergie d’activation, de moyenne 51,0 kcal mol⁻¹ et d’écart type égal à 3 % de la moyenne, avec un facteur de fréquence de 2,4 × 10¹³ s⁻¹. La même prépublication indique une énergie d’activation moyenne typique d’environ 53 kcal mol⁻¹ pour les kérogènes marins, d’après des données de pyrolyse [G, idem].</p>
+<p>Le craquage de l’huile en gaz suit la cinétique simple habituelle de Pepper et Dodd (1995, partie II, <em>Marine and Petroleum Geology</em> 12(3)). La série de données numériques DDS-067 de l’USGS, chapitre D, compare des modèles cinétiques de génération de gaz [G, titres vérifiés ; paramètres non consultés].</p>
+<p><strong>Algorithme de maturité.</strong> Sweeney et Burnham (1990) décrivent un modèle simplifié de la vitrinite, EASY%Ro, qui utilise des réactions parallèles du premier ordre de type Arrhenius avec une distribution d’énergies d’activation, calé sur le modèle VITRIMAT. Il est utilisable entre 0,3 et 4,5 %Ro et pour des vitesses de chauffe allant des vitesses de laboratoire (environ 1 °C par semaine) aux vitesses lentes des bassins (environ 1 °C par 10 Ma) [P, <em>AAPG Bulletin</em> 74(10), 1559–1570]. Burnham et Sweeney (1989) donnent le modèle chimico-cinétique sous-jacent [P, <em>Geochimica et Cosmochimica Acta</em> 53(10), 2649–2657]. Les facteurs stœchiométriques et la liste des énergies d’activation n’ont pas été consultés, et EASY%Ro n’est pas utilisé dans l’exercice.</p>
+<p>Des révisions ultérieures font augmenter la réflectance plus vite aux températures élevées. Nielsen et al. (2015) proposent basin%Ro, et Schenk et al. (2017) publient des paramètres EASY%Ro modifiés ayant le même effet. D’autres propositions utilisent des réactions uniques du premier ordre ou en loi puissance, ou ajoutent la suppression de la réflectance par l’huile cogénérée et par la surpression. Les modèles de cinétique de la vitrinite sont meilleurs que l’indice temps–température, mais comportent une incertitude liée au type de vitrinite, à la dépendance à la pression et à l’interaction avec le bitume issu de la génération d’huile [C, Burnham, AAPG 1992].</p>
+<div class="panel we wide"><span class="lbl">Exemple résolu 9.3 · <span class="t">Flux de chaleur, fenêtre à huile et taux de transformation</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE). Il s’agit d’un modèle unidimensionnel d’une roche mère cénomanienne–turonienne, dont les valeurs sont inventées. Son but est de montrer comment le flux de chaleur déplace le début de la fenêtre à huile et le taux de transformation au moment critique. Le moment critique lui-même est ici un instant choisi, et non déduit [chapitre 4].</p></div>
+<p><strong>Données d’entrée.</strong> La roche mère se dépose à 94 Ma, à une température de surface de 10 °C. L’histoire d’enfouissement est imposée sous forme de profondeurs décompactées : 0 km à 94 Ma, 0,3 km à 90 Ma, 0,7 km à 80 Ma, 1,2 km à 66 Ma, 1,5 km à 56 Ma, 1,9 km à 34 Ma, 2,2 km à 23 Ma, 2,8 km à 10 Ma et 3,6 km aujourd’hui, avec interpolation linéaire. La compaction, l’érosion et les lacunes ne sont pas modélisées. La conductivité est uniforme, égale à 2,0 W m⁻¹ K⁻¹, la production de chaleur est nulle et la conduction est stationnaire, ce qui donne un gradient de 25 °C par km à 50 mW m⁻² et de 35 °C par km à 70 mW m⁻². La source cinétique est l’entrée marine du LLNL de la section 9.7, avec un facteur de fréquence de 2,4 × 10¹³ s⁻¹. Le pas de temps est de 0,05 Ma, et l’intégrale de vitesse est évaluée par la méthode des trapèzes. Le début de la fenêtre à huile est pris au premier instant où le taux de transformation atteint 0,10, et le pic à l’instant où il atteint 0,50.</p>
+<p><strong>Figure 9.4 — Flux de chaleur et fenêtre à huile</strong> (HYPOTHÉTIQUE·PÉDAGOGIQUE). Le taux de transformation en fonction du temps pour les deux cas de flux de chaleur, avec le début de la fenêtre à huile et le pic indiqués sur chaque courbe. Les points sont les valeurs du tableau 9.5 (TR à 10 Ma, 5 Ma et aujourd’hui, avec les âges du début et du pic) ; les lignes qui les relient servent de guides et ne représentent pas l’histoire complète du modèle. La figure montre le décalage chronologique que le tableau répertorie.</p>
+<figure class=""><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="302.4pt" viewBox="0 0 518.4 302.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:18:03.691534</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 302.4 
+L 518.4 302.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.703906 248.503219 
+L 507.6 248.503219 
+L 507.6 14.598828 
+L 47.703906 14.598828 
+z
+" style="fill: #f5f1e8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m54203985eb" d="M 0 0 
+L 0 3.5 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m54203985eb" x="486.695632" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="486.695632" y="263.100875" transform="rotate(-0 486.695632 263.100875)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m54203985eb" x="403.078161" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="403.078161" y="263.100875" transform="rotate(-0 403.078161 263.100875)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m54203985eb" x="319.460689" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="319.460689" y="263.100875" transform="rotate(-0 319.460689 263.100875)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m54203985eb" x="235.843217" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="235.843217" y="263.100875" transform="rotate(-0 235.843217 263.100875)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m54203985eb" x="152.225746" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="152.225746" y="263.100875" transform="rotate(-0 152.225746 263.100875)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m54203985eb" x="68.608274" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #55565b" x="68.608274" y="263.100875" transform="rotate(-0 68.608274 263.100875)">10</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="277.651953" y="277.101656" transform="rotate(-0 277.651953 277.101656)">Âge (Ma ; le plus ancien à gauche)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="mc23ce72a4e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #55565b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="248.503219" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="252.302047" transform="rotate(-0 40.703906 252.302047)">0,0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="215.088306" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="218.887134" transform="rotate(-0 40.703906 218.887134)">0,1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="181.673393" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="185.472221" transform="rotate(-0 40.703906 185.472221)">0,2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="148.25848" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="152.057308" transform="rotate(-0 40.703906 152.057308)">0,3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="114.843567" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="118.642395" transform="rotate(-0 40.703906 118.642395)">0,4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="81.428654" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="85.227482" transform="rotate(-0 40.703906 85.227482)">0,5</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="48.013741" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="51.812569" transform="rotate(-0 40.703906 51.812569)">0,6</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mc23ce72a4e" x="47.703906" y="14.598828" style="fill: #55565b; stroke: #55565b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55565b" x="40.703906" y="18.397656" transform="rotate(-0 40.703906 18.397656)">0,7</text>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 10px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="18.398438" y="131.551023" transform="rotate(-90 18.398438 131.551023)">Taux de transformation, TR</text>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 47.703906 215.088306 
+L 507.6 215.088306 
+" clip-path="url(#pcbcd19d3df)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #55565b; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 47.703906 81.428654 
+L 507.6 81.428654 
+" clip-path="url(#pcbcd19d3df)" style="fill: none; stroke-dasharray: 0.8,1.32; stroke-dashoffset: 0; stroke: #55565b; stroke-width: 0.8"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 68.608274 248.16907 
+L 277.651953 247.500771 
+L 486.695632 242.488534 
+" clip-path="url(#pcbcd19d3df)" style="fill: none; stroke: #7fb7bc; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 68.608274 225.781078 
+L 277.651953 171.31477 
+L 486.695632 52.35768 
+" clip-path="url(#pcbcd19d3df)" style="fill: none; stroke: #d98a5b; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.703906 248.503219 
+L 47.703906 14.598828 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 47.703906 248.503219 
+L 507.6 248.503219 
+" style="fill: none; stroke: #55565b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="64.427401" y="211.495685" transform="rotate(-0 64.427401 211.495685)">TR = 0,10 (début de la fenêtre à huile)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="64.427401" y="77.836033" transform="rotate(-0 64.427401 77.836033)">TR = 0,50 (pic)</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m90d0acfa22" d="M 0 2.645751 
+C 0.701661 2.645751 1.374679 2.366978 1.870829 1.870829 
+C 2.366978 1.374679 2.645751 0.701661 2.645751 0 
+C 2.645751 -0.701661 2.366978 -1.374679 1.870829 -1.870829 
+C 1.374679 -2.366978 0.701661 -2.645751 0 -2.645751 
+C -0.701661 -2.645751 -1.374679 -2.366978 -1.870829 -1.870829 
+C -2.366978 -1.374679 -2.645751 -0.701661 -2.645751 0 
+C -2.645751 0.701661 -2.366978 1.374679 -1.870829 1.870829 
+C -1.374679 2.366978 -0.701661 2.645751 0 2.645751 
+z
+" style="stroke: #1e4d52"/>
+    </defs>
+    <g clip-path="url(#pcbcd19d3df)">
+     <use xlink:href="#m90d0acfa22" x="68.608274" y="248.16907" style="fill: #1e4d52; stroke: #1e4d52"/>
+     <use xlink:href="#m90d0acfa22" x="277.651953" y="247.500771" style="fill: #1e4d52; stroke: #1e4d52"/>
+     <use xlink:href="#m90d0acfa22" x="486.695632" y="242.488534" style="fill: #1e4d52; stroke: #1e4d52"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m304331da23" d="M -2.645751 2.645751 
+L 2.645751 2.645751 
+L 2.645751 -2.645751 
+L -2.645751 -2.645751 
+z
+" style="stroke: #a65a2e"/>
+    </defs>
+    <g clip-path="url(#pcbcd19d3df)">
+     <use xlink:href="#m304331da23" x="68.608274" y="225.781078" style="fill: #a65a2e; stroke: #a65a2e"/>
+     <use xlink:href="#m304331da23" x="277.651953" y="171.31477" style="fill: #a65a2e; stroke: #a65a2e"/>
+     <use xlink:href="#m304331da23" x="486.695632" y="52.35768" style="fill: #a65a2e; stroke: #a65a2e"/>
+     <use xlink:href="#m304331da23" x="139.683125" y="215.088306" style="fill: #a65a2e; stroke: #a65a2e"/>
+     <use xlink:href="#m304331da23" x="440.706023" y="81.428654" style="fill: #a65a2e; stroke: #a65a2e"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="143.683125" y="227.088306" transform="rotate(-0 143.683125 227.088306)">début 8,3 Ma</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a65a2e" x="444.706023" y="93.428654" transform="rotate(-0 444.706023 93.428654)">pic 1,1 Ma</text>
+   </g>
+   <g id="legend_1">
+    <g id="PathCollection_3">
+     <g>
+      <use xlink:href="#m90d0acfa22" x="62.903906" y="25.777578" style="fill: #1e4d52; stroke: #1e4d52"/>
+     </g>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="77.303906" y="27.877578" transform="rotate(-0 77.303906 27.877578)">50 mW m⁻² (points du tableau 9.5)</text>
+    </g>
+    <g id="PathCollection_4">
+     <g>
+      <use xlink:href="#m304331da23" x="62.903906" y="37.778203" style="fill: #a65a2e; stroke: #a65a2e"/>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="77.303906" y="39.878203" transform="rotate(-0 77.303906 39.878203)">70 mW m⁻² (points du tableau 9.5)</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 7.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="5.184" y="299.376" transform="rotate(-0 5.184 299.376)">Hypothétique, pédagogique. Les lignes relient les points du tableau 9.5 à titre indicatif seulement.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcbcd19d3df">
+   <rect x="47.703906" y="14.598828" width="459.896094" height="233.904391"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 9.4</span><span class="lead">Flux de chaleur et fenêtre à huile.</span> Taux de transformation en fonction du temps pour les deux cas de flux de chaleur de l’exemple résolu 9.3 (50 et 70 mW m⁻²), tracé sous forme de points à partir des valeurs du tableau 9.5 ; les lignes servent de guides. La fenêtre à huile s’ouvre plus tôt avec le flux de chaleur le plus élevé. Le modèle est unidimensionnel, avec des données d’entrée inventées ; il est pédagogique et n’est pas un modèle de terrain calé.<span class="src">Hypothétique, calculé à partir de l’exemple résolu 9.3. <span class="tag t-hyp">Hypothétique · Pédagogique</span></span></figcaption></figure>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.5</span><b>Résultats pour les deux cas de flux de chaleur.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Flux de chaleur (mW m⁻²)</th><th>Gradient (°C km⁻¹)</th><th>Température actuelle à 3,6 km (°C)</th><th>TR à 10 Ma</th><th>TR à 5 Ma</th><th>TR actuel</th><th>Début (TR = 0,10) : âge, profondeur, température</th><th>Pic (TR = 0,50)</th></tr></thead><tbody><tr><td>50</td><td>25</td><td>100</td><td>0,001</td><td>0,003</td><td>0,018</td><td>non atteint</td><td>non atteint</td></tr><tr><td>60</td><td>30</td><td>118</td><td>0,009</td><td>0,040</td><td>0,166</td><td>1,9 Ma ; 3,45 km ; 113,4 °C</td><td>non atteint</td></tr><tr><td>70</td><td>35</td><td>136</td><td>0,068</td><td>0,231</td><td>0,587</td><td>8,3 Ma ; 2,94 km ; 112,8 °C</td><td>1,1 Ma ; 3,51 km ; 132,9 °C</td></tr></tbody></table></div></div>
+<p>Le tableau a été recalculé avec une implémentation indépendante du même algorithme, et chaque valeur concorde avec celles de l’équipe de recherche aux trois décimales affichées [CALC]. La sensibilité à la conductivité donne, à 70 mW m⁻², un TR actuel de 0,881, 0,587 et 0,293 pour des conductivités de 1,8, 2,0 et 2,2 W m⁻¹ K⁻¹, et à 50 mW m⁻², un TR actuel de 0,070 et 0,005 pour 1,8 et 2,2 [CALC, valeurs de l’équipe].</p>
+<div class="interp"><span class="lbl">Interprétation</span><p>Une variation de 20 mW m⁻² du flux de chaleur fait passer le TR à 5 Ma de 0,003 à 0,231, et fait passer le début de « non atteint » à 8,3 Ma. La fenêtre à huile s’ouvre tard, car l’enfouissement n’est rapide qu’au cours des 10 derniers Ma. L’expulsion est en retard sur la génération du fait de la capacité de rétention (section 9.1).</p></div>
+<p><strong>Expulsion.</strong> Un module d’expulsion applique un modèle à seuil à un seul compartiment (équation 9.7) avec un carbone organique total de 0,05, un indice d’hydrogène de 500 mg HC par g de COT, une épaisseur de roche mère de 50 m, une masse volumique de la roche de 2 400 kg m⁻³, une porosité de 0,10 et une saturation seuil de 0,20. Le potentiel est de 3 000 kg m⁻² et la rétention de 800 kg m⁻², de sorte que l’expulsion commence à TR = 0,267. Aujourd’hui, rien n’est expulsé à 50 mW m⁻², rien n’est expulsé à 60 mW m⁻², et 961 kg m⁻² sont expulsés à 70 mW m⁻², soit une efficacité de 0,55 [valeurs de l’équipe]. La masse expulsée à 3, 2, 1 et 0 Ma pour 70 mW m⁻² est de 274, 495, 728 et 961 kg m⁻².</p>
+<p><strong>Non-unicité.</strong> La température ne dépend que du produit du flux de chaleur par la profondeur, divisé par la conductivité. Un modèle à 70 mW m⁻² avec une conductivité de 2,8 W m⁻¹ K⁻¹ donne le même gradient, 25 °C par km, et le même TR actuel, 0,018, que le modèle à 50 mW m⁻² avec 2,0. Un modèle à 50 mW m⁻² dont toutes les profondeurs sont multipliées par 1,4 reproduit l’histoire à 70 mW m⁻² (TR actuel de 0,586 contre 0,587). Une valeur de maturité unique à une seule profondeur ne peut donc pas séparer flux de chaleur, conductivité et enfouissement.</p>
+<p><strong>Limites à indiquer avec cet exemple.</strong> Pas de compaction, pas de flux de chaleur transitoire, un seul jeu cinétique, pas de craquage de l’huile, pas de calcul de la vitrinite, et l’histoire d’enfouissement est inventée.</p>
+<h2 class="sec" id="s9.8"><span class="n">9.8</span>Méthodes de modélisation de la migration</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>modélisation de la migration</dt><dd><span class="fr">angl. migration modelling</span></dd><dt>méthode hybride</dt><dd><span class="fr">angl. hybrid method</span></dd><dt>écoulement de Darcy</dt><dd><span class="fr">angl. Darcy flow</span></dd></dl></aside>
+<p>Quatre familles de méthodes sont en usage, et une cinquième, l’hybride, en combine deux. Le <strong>tableau 9.6</strong> indique ce que chacune inclut et où elle échoue.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.6</span><b>Méthodes de modélisation de la migration.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Méthode</th><th>Physique prise en compte</th><th>Hypothèses clés</th><th>Points forts</th><th>Modes de défaillance</th><th>Sources</th></tr></thead><tbody><tr><td>Chemins d’écoulement (lancer de rayons)</td><td>Chemin piloté par la flottabilité le long du sommet de la couche de drainage, généralement sur une carte</td><td>Géométrie de la couche de drainage connue ; écoulement instantané ; effets capillaires et visqueux non résolus</td><td>Rapide ; cartes claires des aires de drainage</td><td>Ne peut pas suivre la composition dans le temps et l’espace ; ignore la rétention capillaire à l’intérieur de la couche de drainage</td><td>Contexte d’un brevet [S] ; Hantschel et al. 2005 [C]</td></tr><tr><td>Percolation d’invasion</td><td>Flottabilité et pression d’entrée capillaire ; viscosité négligée pour un écoulement très lent</td><td>Écoulement lent, contrôlé par la capillarité</td><td>Plus rapide que Darcy ; respecte l’hétérogénéité capillaire à l’échelle de la maille</td><td>Pas de comportement visqueux ni transitoire ; résultats dépendants de la taille de maille</td><td>Kacewicz et al. 2004 [C] ; Pegaz-Fiornet et al. 2012 [R]</td></tr><tr><td>Darcy (multiphasique)</td><td>Flottabilité, pression capillaire, gradient de pression et termes visqueux transitoires</td><td>Milieu continu ; courbes de perméabilité relative et de pression capillaire connues</td><td>Adapté aux déplacements lents et aux fuites à faible perméabilité à travers les roches argileuses ; meilleure base théorique</td><td>Lourd numériquement ; pas toujours efficace dans les couches perméables ; difficile à contraindre</td><td>Pegaz-Fiornet et al. 2012 ; Tscherny et Kacewicz 2013 [C] ; revue chinoise 2020 [R]</td></tr><tr><td>Hybride</td><td>Darcy là où la pression et la viscosité comptent ; chemins d’écoulement ou percolation d’invasion dans les couches de drainage perméables</td><td>Règles de basculement entre méthodes</td><td>Compromis pratique ; largement utilisé</td><td>Les critères de basculement et le couplage ajoutent des choix arbitraires</td><td>Hantschel et al. 2005 [C]</td></tr><tr><td>Migration probabiliste</td><td>Monte-Carlo sur les paramètres de migration, calé sur les hauteurs de colonne d’hydrocarbures dans les puits</td><td>Distributions des paramètres mises à jour par itération</td><td>Montre la probabilité de charge des pièges non testés</td><td>Résultat dépendant du jeu de calage et des a priori</td><td>Mencaroni et al. 2017 [C]</td></tr></tbody></table></div></div>
+<p><strong>Études comparatives.</strong> Quatre méthodes (Darcy, percolation d’invasion, chemins d’écoulement et hybride Darcy–chemins d’écoulement), appliquées aux mêmes modèles bi- et tridimensionnels du bassin de l’Ogaden, ont donné des résultats différents [C, Razali et Abolins, S&amp; D 2008]. Une étude du bassin de Jeanne d'Arc a comparé les chemins d’écoulement, l’hybride et la percolation d’invasion du point de vue du bilan de masse à l’échelle du bassin, dans un modèle quadridimensionnel calé [C]. Un résumé de Chevron note que les approches de Darcy laissent généralement plus d’hydrocarbures en place que des physiques plus simples [C, Tscherny et Kacewicz 2013]. Les trois principales approches cartographiques sont nommées dans un résumé de référence de Hantschel et Kauerauf (2009), dont le chapitre 6 s’intitule « Migration and Accumulation ».</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Couches de drainage plus minces que la maille. Failles traitées comme de pures barrières ou de purs conduits, sans logique capillaire ou de juxtaposition au travers de la faille (chapitre 8). Paramètres de perte ajustés plutôt que mesurés. Sensibilité des résultats à la résolution de la maille. Comportement de phase simplifié [K].</p>
+<h2 class="sec" id="s9.9"><span class="n">9.9</span>Chronologie de la charge et chronologie du piège</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>chronologie de la charge</dt><dd><span class="fr">angl. charge timing</span></dd><dt>chronologie du piège</dt><dd><span class="fr">angl. trap timing</span></dd><dt>moment critique</dt><dd><span class="fr">angl. critical moment</span></dd></dl></aside>
+<p>Le moment critique et le diagramme d’enfouissement relèvent du chapitre 4, où la référence habituelle est Magoon et Dow (1994). Ils ne sont utilisés ici que comme données d’entrée. La question de cette section est différente : le piège existait-il lorsque le pétrole a été généré et expulsé ?</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.7</span><b>Indices sur la chronologie de la charge.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Type de preuve</th><th>Ce que montrent les sources</th><th>Précaution</th></tr></thead><tbody><tr><td>Inclusions fluides</td><td>Réservoirs Brent du Tampen Spur : les volatils des inclusions de 14 puits montrent une migration passée ou une paléo-huile dans la plupart des échantillons de la zone à eau ; combinés aux histoires thermique et d’enfouissement, ils indiquent que la migration a commencé vers 55 à 65 Ma [C, Tseng et Pottorf 2000]</td><td>Une observation d’inclusion <span class="ev ev-ok">OBS</span> se distingue d’une chronologie déduite d’une histoire thermique modélisée <span class="ev ev-int">INT</span></td></tr><tr><td>Âges K–Ar sur illite</td><td>Une revue des données d’illite publiées pour le bassin des East Shetland a montré une croissance d’illite fibreuse sur une période compatible avec la chronologie de la charge en huile issue de la modélisation de la maturité ; les âges de 120 à 30 Ma du champ de Penguin sont inhabituels et s’expliquent par un modèle qui les relie au début de la migration locale [P]</td><td>L’âge de l’illite est un indicateur de la fin de la saturation en eau, et non une date directe de la charge</td></tr><tr><td>Absence de biodégradation</td><td>Les huiles du haut d’Utsira ne sont pas biodégradées à des températures de réservoir juste supérieures à environ 80 °C, ce qui étaye une arrivée tardive [C, Stoddart 2014]</td><td>Le seuil de 80 °C est </td></tr><tr><td>Âges de début propres à chaque cuisine</td><td>L’expulsion de la formation de Draupne dans le nord du graben Viking a commencé vers 56 Ma dans la cuisine de Troll et vers 45 Ma dans celle d’Oseberg, avec une expulsion de gaz et de condensat à partir d’environ 40 et d’environ 30 Ma [C, Chung, Wingert et Claypool 1990]</td><td>Propre à chaque cuisine, d’après un seul résumé de 1990</td></tr><tr><td>Chronologie de formation du piège</td><td>Fermeture de Johan Sverdrup créée par l’inversion du Cénozoïque précoce <span class="ev ev-int">INT</span><span class="evn">légende de figure</span> ; formation du piège de Grand Tortue Ahmeyim liée à une transpression entre le Santonien et le Miocène inférieur <span class="ev ev-int">INT</span></td><td>La chronologie du piège est interprétée à partir de la structure, et non mesurée</td></tr><tr><td>Outils de Gussow</td><td>Époque de la migration déduite de l’époque de formation du piège, de la cimentation et de la pression de point de bulle </td><td>Secondaire</td></tr></tbody></table></div></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.8</span><b>Chronologie de la charge et du piège par cas.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Cas</th><th>Chronologie de la charge dans les sources</th><th>Chronologie du piège dans les sources</th><th>Verdict</th></tr></thead><tbody><tr><td>Chinguetti</td><td>Aucune</td><td>Aucune</td><td><strong>Lacune.</strong> Aucune chronologie n’est déduite des travaux régionaux sur la Mauritanie et le Sénégal</td></tr><tr><td>Grand Tortue Ahmeyim</td><td>Aucune ; le résumé de Kosmos ne donne aucune chronologie de la charge</td><td>Transpression entre le Santonien et le Miocène inférieur <span class="ev ev-int">INT</span><span class="evn">/OP</span></td><td><strong>Faible</strong></td></tr><tr><td>Brent et East Shetland</td><td>Début de la migration vers 55 à 65 Ma au Tampen Spur <span class="ev ev-int">INT</span> ; génération d’huile de l’Éocène au Miocène <span class="ev ev-int">INT</span></td><td>Blocs basculés du rift du Jurassique supérieur, recouverts en onlap par des argilites crétacées <span class="ev ev-int">INT</span></td><td><strong>Modéré à</strong></td></tr><tr><td>Johan Sverdrup</td><td>Génération à partir d’environ 50 Ma ; l’essentiel de l’huile d’environ 3 Ma à l’actuel <span class="ev ev-int">INT</span></td><td>Inversion du Cénozoïque précoce <span class="ev ev-int">INT</span></td><td><strong>Modéré à</strong> ; la chronologie repose sur une source de conférence à auteur unique</td></tr></tbody></table></div></div>
+<div class="interp"><span class="lbl">Interprétation</span><p>Le piège formé avant l’expulsion peut recevoir la charge, et celui formé après peut ne pas la recevoir. Dans l’exemple résolu 9.4, un piège formé à 6 Ma reçoit la totalité de la masse expulsée à ce jour, tandis qu’un piège formé à 2 Ma en reçoit moins.</p></div>
+<div class="panel we wide"><span class="lbl">Exemple résolu 9.4 · <span class="t">Charge disponible pour un piège formé avant ou après l’expulsion</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE). On utilise le modèle de l’exemple résolu 9.3 à 70 mW m⁻². L’expulsion commence à 4,4 Ma. La charge disponible pour un piège est la masse expulsée à ce jour moins la masse expulsée au moment où le piège s’est formé.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.9</span><b>Charge reçue par un piège selon son époque de formation.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Piège formé</th><th>Charge disponible (kg par m² de roche mère)</th><th>Part de la masse expulsée à ce jour</th></tr></thead><tbody><tr><td>60 Ma ou 6 Ma (avant l’expulsion)</td><td>961</td><td>100 %</td></tr><tr><td>2 Ma (après le début)</td><td>466</td><td>48 %</td></tr><tr><td>Aujourd’hui</td><td>0</td><td>0 %</td></tr></tbody></table></div></div>
+<p><em>Contrôle de masse.</em> La masse expulsée à 2 Ma est de 495 kg m⁻², la charge est donc de 961 − 495 = 466 kg m⁻². Convertis avec une masse volumique de 800 kg m⁻³, 961 kg m⁻² représentent environ 1,2 m³ d’huile par m² de surface de roche mère. Pour un piège formé à 60 Ma et un piège formé à 6 Ma, la charge est identique, car toute l’expulsion a lieu après 4,4 Ma. L’exemple ignore l’aire de drainage et les pertes en cours de migration.</p>
+<p><strong>État de la chronologie par cas.</strong> La section 9.9 est l’endroit où les affirmations de chronologie sont confrontées aux preuves. Pour Johan Sverdrup et le groupe de Brent, les résumés apportent un appui modéré. Pour Chinguetti, aucune chronologie de la charge n’est disponible, et le chapitre n’en déduit aucune.</p>
+<h2 class="sec" id="s9.10"><span class="n">9.10</span>Calibration et incertitude</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>calibration</dt><dd><span class="fr">angl. calibration</span></dd><dt>incertitude</dt><dd><span class="fr">angl. uncertainty</span></dd><dt>non-unicité</dt><dd><span class="fr">angl. non-uniqueness</span></dd></dl></aside>
+<p>Les données de calibration contraignent le modèle. Les températures de fond de puits corrigées par la méthode de Horner donnent la température actuelle, bien que la perturbation due au forage et des temps d’arrêt courts rendent la correction incertaine. Les températures des tests de production (DST) sont plus fiables mais peu nombreuses. Le pouvoir réflecteur de la vitrinite (%Ro) enregistre l’échauffement passé intégré, mais dépend du type de vitrinite, de sa suppression par le bitume et de l’algorithme utilisé [Burnham 1992, C ; S&amp;D 2016, 2019, C]. Le Tmax de Rock-Eval donne la maturité, avec des effets liés au type de kérogène. Les traces de fission dans l’apatite donnent la paléotempérature jusqu’à environ 110 °C et l’époque du refroidissement ou de l’exhumation, mais dépendent de la cinétique de cicatrisation. Les inclusions fluides donnent l’époque et la température de la charge et du piégeage, mais l’interprétation de la température de piégeage est incertaine [C, Tseng et Pottorf 2000]. Les pressions actuelles contraignent la compaction et la perméabilité, mais l’origine de la surpression n’est pas unique [K ; chapitre de Hantschel et Kauerauf sur la pression de pores]. Les contacts de fluides et les hauteurs de colonne contraignent la migration et les pertes, bien que l’inclinaison des contacts et les compartiments compliquent la lecture (section 9.3) [C, Mencaroni et al. 2017].</p>
+<p>La non-unicité est le problème central, et l’exemple résolu 9.3 la démontre. Flux de chaleur, conductivité et enfouissement ne peuvent pas être séparés par une valeur de maturité unique à une seule profondeur. Dans les modèles réels, l’épaisseur érodée, la paléotempérature de surface et la géométrie du sel ajoutent d’autres compromis. Verweij et al. (2012) reconstruisent ensemble le flux de chaleur basal et la température de surface, et Hicks et al. (2012) indiquent que la plupart des données d’entrée d’un modèle sont incertaines et que les plus importantes doivent être identifiées et quantifiées [R, volumes Hedberg] <span class="ev ev-int">INT</span>.</p>
+<p><strong>Choix à indiquer dans toute description de modèle.</strong></p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 9.10</span><b>Choix de modélisation à indiquer obligatoirement.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Choix</th><th>Options dans la littérature</th><th>Pourquoi il faut l’indiquer</th></tr></thead><tbody><tr><td>Modèle cinétique</td><td>Propre à la roche mère (mesuré sur l’unité) ou générique fondé sur les organofaciès (Pepper et Corvi 1995)</td><td>Déplace la fenêtre à huile pour une température donnée</td></tr><tr><td>Algorithme de maturité</td><td>EASY%Ro (Sweeney et Burnham 1990) ; révisions ultérieures (Nielsen et al. 2015 ; Schenk et al. 2017)</td><td>Modifie le %Ro modélisé à forte maturité</td></tr><tr><td>Histoire du flux de chaleur</td><td>Constant ; transitoire de type McKenzie ; mesuré</td><td>Contrôle la chronologie de la maturation</td></tr><tr><td>Modèle de conductivité</td><td>Constante ; dépendante de la porosité et de la température ; traitement du sel</td><td>Contrôle le gradient (exemple résolu 9.3)</td></tr><tr><td>Paléotempérature de surface et érosion</td><td>Supposées ou reconstruites</td><td>Compensent le flux de chaleur</td></tr><tr><td>Modèle d’expulsion</td><td>Seuil de saturation ; rétention dans le kérogène</td><td>Modifie la masse expulsée et sa chronologie</td></tr><tr><td>Méthode de migration</td><td>Chemins d’écoulement ; percolation d’invasion ; Darcy ; hybride</td><td>Modifie les volumes et la position des accumulations</td></tr></tbody></table></div></div>
+<p><strong>Calibré ne veut pas dire validé.</strong> Un modèle qui s’accorde avec les données aux puits montre qu’une combinaison de données d’entrée reproduit ces données. Il ne montre pas que le modèle est vrai, et plusieurs histoires peuvent convenir. Les résultats doivent être présentés comme des scénarios avec des fourchettes, comme dans les résultats probabilistes de Mencaroni et al. (2017). Oreskes, Shrader-Frechette et Belitz (1994) est la référence philosophique habituelle, et n’est qu’une piste.</p>
+<p><strong>Calibration ou reconstruction spéculative.</strong> La calibration ajuste les données d’entrée incertaines jusqu’à ce que le modèle reproduise des mesures indépendantes, et l’écart restant est indiqué. La reconstruction spéculative extrapole au-delà des données ; elle doit être signalée comme telle, en identifiant les parties du modèle que les données ne contrôlent pas [K].</p>
+<p><strong>Unités.</strong> Les unités SI sont utilisées partout. Les unités de champ sont données entre crochets : 1 MPa = 145,038 psi, 1 m = 3,28084 ft et 1 MPa km⁻¹ = 0,04421 psi ft⁻¹.</p>
+<h2 class="sec">Résumé du chapitre</h2>
+<p>Le pétrole quitte sa roche mère lorsque le réseau poreux de celle-ci est assez saturé pour expulser, et il se déplace par flottabilité contre la résistance capillaire à travers les couches de drainage et le long des failles. L’équilibre entre ces forces est débattu, et la vision des manuels comme sa concurrente doivent toutes deux être enseignées. L’écoulement hydrodynamique incline le niveau d’eau libre, mais des contacts inclinés naissent aussi de failles, de barrières, d’une charge continue et d’un basculement postérieur à la charge, et chacune de ces causes demande son propre test. Les pièges se remplissent le long du chemin de migration dans l’ordre décrit par Gussow, et ils peuvent déverser, fuir et être rechargés. Les modèles de bassin transforment l’enfouissement et la chaleur en un historique de la génération, de l’expulsion et de la charge, mais flux de chaleur, conductivité et enfouissement se compensent, si bien qu’une seule valeur de maturité ne peut trancher un modèle. La chronologie de la charge par rapport à la formation du piège décide si un piège peut seulement être rempli.</p>
+<p>Les cas montrent les limites des preuves. Johan Sverdrup est bien documenté, mais sa distance de migration n’est pas publiée, et sa fermeture précoce comme sa charge tardive doivent être expliquées par une source primaire. La marge mauritanienne montre une migration latérale et des émanations observées, mais c’est un analogue moderne et sa licence n’est pas éclaircie. Chinguetti n’a aucune description publiée de la chronologie de sa charge ni de l’effet thermique du sel, et le chapitre le dit.</p>
+<h2 class="sec">Liens avec les autres chapitres</h2>
+<p>Le chapitre 2 fournit la théorie de l’enfouissement, de la compaction et de la subsidence dont dépend la section 9.6. Le chapitre 3 fournit la cinétique, l’indice temps–température et le taux de transformation qu’applique la section 9.7. Le chapitre 4 fournit le diagramme d’enfouissement et le moment critique que la section 9.9 utilise comme données d’entrée. Le chapitre 5 fournit la physique capillaire qui sous-tend l’équilibre des forces de la section 9.2. Le chapitre 8 fournit la capacité de la couverture étanche et l’étanchéité des failles, utilisées par les sections 9.2 et 9.4. Le chapitre 10 fournit la composition du pétrole et les corrélations huile–roche mère dont ont besoin les indices sur la direction de la charge. Le chapitre 13 fournit la classification des ressources qui régira les volumes de la section 9.4. Le chapitre 14 fournit la prédiction de la pression de pores, et la surpression est traitée à la section 9.3 comme moteur de l’inclinaison et de l’expulsion.</p>
+<h2 class="sec">Questions de révision</h2>
+<!--RQ-->
+<p class="qgrp">Niveau 1 — Théorie</p>
+<ol class="qs2"><li><span>Distinguez la migration primaire de la migration secondaire, et indiquez la force qui pilote la migration secondaire et celle qui s’y oppose.</span></li><li><span>Énoncez le principe de Gussow en une phrase pour l’huile et en une phrase pour le gaz.</span></li><li><span>Nommez les quatre familles de méthodes de modélisation de la migration et une hypothèse de chacune.</span></li><li><span>Pourquoi une valeur de maturité unique à une seule profondeur ne permet-elle pas de séparer flux de chaleur, conductivité et enfouissement ?</span></li></ol>
+<p><em>Niveau 2 — Calcul technique</em> (réponses entre crochets)</p>
+<ol class="qs2" start="5"><li><span>Une colonne d’huile de 60 m (ρw = 1 030 kg m⁻³, ρo = 800 kg m⁻³) se trouve sous une couverture étanche dont le plus grand seuil de pore a un rayon de 2 µm (σ = 21 mN m⁻¹, θ = 0). Calculez la flottabilité et la pression d’entrée capillaire, et dites si la couverture étanche tient. [flottabilité d’environ 135 kPa ; Pc d’environ 21 kPa ; la couverture étanche ne tient pas]</span></li><li><span>Refaites l’exemple résolu 9.2 avec des capacités de piège de 15 (piège A) et 30 (piège B), puis 40 unités d’huile suivies de 20 unités de gaz. Montrez l’état final et le bilan de masse. [bilan de masse de 60 en entrée ; l’état final doit totaliser 60, volume perdu indiqué]</span></li><li><span>D’après le tableau 9.5, donnez le TR à 5 Ma pour des flux de chaleur de 50 et 70 mW m⁻², et l’âge de début à 70 mW m⁻². <span class="ans">[0,003 et 0,231 ; 8,3 Ma]</span></span></li><li><span>D’après le tableau 9.9, quelle est la charge reçue par un piège formé à 2 Ma, en part de la masse expulsée à ce jour ? <span class="ans">[48 %]</span></span></li></ol>
+<p class="qgrp">Niveau 3 — Décision appliquée</p>
+<ol class="plain" start="9"><li><span>Un contact huile–eau est incliné de 20 m par km. Donnez quatre explications non hydrodynamiques et, pour chacune, nommez une mesure qui permettrait de la tester.</span></li><li><span>Deux modèles avec des couples flux de chaleur–enfouissement différents reproduisent tous deux un %Ro mesuré dans un puits. Expliquez pourquoi cela ne valide ni l’un ni l’autre, et nommez deux autres types de données qui permettraient de les départager.</span></li><li><span>Un article donne une distance de migration, mais seul son résumé est accessible. Indiquez ce qui peut et ne peut pas être écrit dans le chapitre, et comment l’affirmation doit être étiquetée.</span></li></ol>
+<p><em>Base des réponses.</em> Le niveau 1 s’appuie sur les sections 9.1 à 9.4. Le niveau 2 utilise les exemples résolus, tous hypothétiques. Le niveau 3 n’a pas de réponse unique ; une bonne réponse nomme le test, les données et les hypothèses.</p>
+<h2 class="sec">Références</h2>
+
+<ul class="plain"><li><span>Allen, P.A. et Allen, J.R. (2013). <em>Basin Analysis</em>, 3e éd. Wiley-Blackwell. </span></li><li><span>Beglinger, S.E. et al. (2012). <em>Petroleum Geoscience</em>, doi:10.1144/1354-079310-049. </span></li><li><span>Berndt, C. et al. (2022). Dynamique des hydrates de gaz, pente mauritanienne. Chapitre de synthèse hébergé par le GEOMAR. [détails du chapitre NV]</span></li><li><span>Burnham, A.K. et Braun, R.L. UCRL-99776 Rev. 1, Lawrence Livermore National Laboratory. </span></li><li><span>Burnham, A.K. et Sweeney, J.J. (1989). <em>Geochimica et Cosmochimica Acta</em> 53(10), 2649–2657. </span></li><li><span>Burnham, A.K. (1992). Résumé AAPG sur la cinétique de la vitrinite. </span></li><li><span>Chung, H.M., Wingert, M.J. et Claypool, G.E. (1990). Expulsion de la Draupne, graben Viking. </span></li><li><span>Cochran, J.R. (1983). Durées finies de rifting. </span></li><li><span>Davies, R.J., Yang, J., Ireland, M.T., Berndt, C., Morales Maqueda, M.Á. et Huuse, M. (2024). Long-distance migration et venting of methane from the base of the hydrate stability zone. <em>Nature Geoscience</em> 17, 32–37, doi:10.1038/s41561-023-01333-w. </span></li><li><span>Dennis, H. et al. (2000). <em>Norwegian Petroleum Society Special Publication</em> 9, 171–185, doi:10.1016/S0928-8937(00)80016-8. </span></li><li><span>Dennis, H., Bergmo, P. et Holt, R.M. (2005). <em>Petroleum Geology: North-West Europe and Global Perspectives</em>, Geological Society, pp. 145–158. </span></li><li><span>Gussow, W.C. (1954). <em>AAPG Bulletin</em> 38(5), 816–853. [principe paraphrasé d’après des sources secondaires]</span></li><li><span>Gussow, W.C. (1955). <em>Time of migration of oil and gas</em>. </span></li><li><span>Hantschel, T. et Kauerauf, A.I. (2009). <em>Fundamentals of Basin and Petroleum Systems Modeling</em>. Springer. </span></li><li><span>Hantschel, T. et al. (2005). Méthodes de modélisation de la migration. </span></li><li><span>Heinemann, N. et al. Article sur le stockage du CO₂ citant Dennis et al. 2000. </span></li><li><span>Hicks, J. et al. (2012). <em>Hedberg Series</em> 4, chap. 12, doi:10.1306/13311437H41527. </span></li><li><span>Hubbert, M.K. (1953). <em>AAPG Bulletin</em> 37(8), 1954–2026. </span></li><li><span>Jarvis, G.T. et McKenzie, D. (1980). <em>Earth and Planetary Science Letters</em> 48, 42–52. </span></li><li><span>Kacewicz, M. et al. (2004). Comparaison avec la percolation d’invasion. </span></li><li><span>Leythaeuser, D., Radke, M. et Schaefer, R.G. (1984). <em>Nature</em> 311, 745–748. </span></li><li><span>Magoon, L.B. et Dow, W.G. (1994). Moment critique. </span></li><li><span>Mello, U.T., Karner, G.D. et Anderson, R.N. (1995). <em>Marine and Petroleum Geology</em> 12(7), 697–716. </span></li><li><span>Mello, U.T. (1994). <em>Oil &amp; Gas Journal</em>, 31 janvier 1994. [résumé]</span></li><li><span>Mencaroni, G., Tømmerås, A. et Sylta, Ø. (2017). Migration probabiliste sur le haut d’Utsira. S&amp;D #90291. </span></li><li><span>McKenzie, D. (1978). <em>Earth and Planetary Science Letters</em> 40, 25–32, doi:10.1016/0012-821X(78)90071-7. </span></li><li><span>Nielsen, S.B. et al. (2015). basin%Ro. </span></li><li><span>Oreskes, N., Shrader-Frechette, K. et Belitz, K. (1994). <em>Science</em>. </span></li><li><span>Ottesen, S. et al. (2022). <em>AAPG Bulletin</em>, doi:10.1306/11042120037. </span></li><li><span>Pegaz-Fiornet, S. et al. (2012). Terminologie et méthodes de la migration. </span></li><li><span>Pepper, A.S. (1991). Modèle de rétention dans le kérogène. </span></li><li><span>Pepper, A.S. et Corvi, P.J. (1995). <em>Marine and Petroleum Geology</em> 12(3), 291–319, doi:10.1016/0264-8172(95)98381-E. [notice de dépôt ; accès payant]</span></li><li><span>Pepper, A.S. et Dodd, T.A. (1995). partie II, <em>Marine and Petroleum Geology</em> 12(3). </span></li><li><span>Peters, K.E. et al. (2015). Optimisation cinétique. [quoted in a GFZ-hosted paper; authors et year NV]</span></li><li><span>Razali, M. et Abolins, P. (2008). S&amp;D. </span></li><li><span>Reid, I. et Patruno, S. (2015). <em>GeoExPro</em>. [résumé]</span></li><li><span>Rostron, B.J. (1992). Résumé AAPG sur la simulation d’un alignement récifal. </span></li><li><span>Schenk, O. et al. (2017). EASY%Ro modifié. </span></li><li><span>Schowalter, T.T. (1979). <em>AAPG Bulletin</em> 63, 723–760. </span></li><li><span>Sclater, J.G. et Christie, P.A.F. (1980). </span></li><li><span>Stainforth, J.G. (2013). Migration secondaire, résumé de conférence Hedberg. </span></li><li><span>Stoddart, D. (2014). Sud du haut d’Utsira. Résumé EGU. [auteur unique]</span></li><li><span>Sweeney, J.J. et Burnham, A.K. (1990). EASY%Ro. <em>AAPG Bulletin</em> 74(10), 1559–1570. </span></li><li><span>Tseng, Y. et Pottorf, R. (2000). Inclusions fluides du Brent au Tampen Spur. AAPG, S&amp;D #90914. </span></li><li><span>Tscherny, W. et Kacewicz, M. (2013). Résumé Chevron. </span></li><li><span>USGS (1978). Open-File Report 78-1021, couches de drainage. </span></li><li><span>USGS (2010s). Digital Data Series DDS-067, chapitre D. </span></li><li><span>Verweij, J.M. et al. (2012). <em>Hedberg Series</em> 4, chap. 10, doi:10.1306/13311435H43470. </span></li><li><span>Waples, D.W. (2001). Critique du flux de chaleur. </span></li></ul>
+<h2 class="sec">Glossaire · français / anglais</h2>
+<div class="gloss wide"><span class="h">Français</span><span class="h">Anglais</span><span>accumulation</span><span class="fr">accumulation</span><span>backstripping</span><span class="fr">backstripping</span><span>calibration</span><span class="fr">calibration</span><span>capacité de rétention</span><span class="fr">retention capacity</span><span>chronologie de la charge</span><span class="fr">charge timing</span><span>chronologie du piège</span><span class="fr">trap timing</span><span>contact incliné</span><span class="fr">tilted contact</span><span>couche de drainage</span><span class="fr">carrier bed</span><span>couverture dynamique</span><span class="fr">dynamic seal</span><span>cuisine (zone de génération)</span><span class="fr">kitchen</span><span>décompaction</span><span class="fr">decompaction</span><span>écoulement de Darcy</span><span class="fr">Darcy flow</span><span>efficacité d’expulsion</span><span class="fr">expulsion efficiency</span><span>énergie d’activation</span><span class="fr">activation energy</span><span>expulsion</span><span class="fr">expulsion</span><span>facteur de fréquence</span><span class="fr">frequency factor</span><span>fenêtre à huile</span><span class="fr">oil window</span><span>flottabilité</span><span class="fr">buoyancy</span><span>fuite</span><span class="fr">leakage</span><span>histoire d’enfouissement</span><span class="fr">burial history</span><span>histoire thermique</span><span class="fr">thermal history</span><span>Hubbert</span><span class="fr">Hubbert</span><span>hydrate de gaz</span><span class="fr">gas hydrate</span><span>incertitude</span><span class="fr">uncertainty</span><span>méthode hybride</span><span class="fr">hybrid method</span><span>migration primaire</span><span class="fr">primary migration</span><span>migration secondaire</span><span class="fr">secondary migration</span><span>modélisation de la migration</span><span class="fr">migration modelling</span><span>moment critique</span><span class="fr">critical moment</span><span>niveau d’eau libre</span><span class="fr">free water level</span><span>non-unicité</span><span class="fr">non-uniqueness</span><span>perte</span><span class="fr">loss</span><span>piège hydrodynamique</span><span class="fr">hydrodynamic trap</span><span>pockmark</span><span class="fr">pockmark</span><span>point de déversement (spill point)</span><span class="fr">spill point</span><span>pression d’entrée capillaire</span><span class="fr">capillary entry pressure</span><span>réflecteur simulant le fond (BSR)</span><span class="fr">bottom-simulating reflector (BSR)</span><span>remigration</span><span class="fr">remigration</span><span>remplissage jusqu’au déversement</span><span class="fr">fill-to-spill</span><span>roche mère</span><span class="fr">source rock</span><span>subsidence tectonique</span><span class="fr">tectonic subsidence</span><span>surface potentiométrique</span><span class="fr">potentiometric surface</span><span>taux de transformation</span><span class="fr">transformation ratio</span><span>zone de stabilité des hydrates</span><span class="fr">hydrate stability zone</span></div>
+
+</div>
+</article>

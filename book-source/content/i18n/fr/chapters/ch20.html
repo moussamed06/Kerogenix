@@ -1,0 +1,628 @@
+<article class="chapter" id="ch20" data-num="20" lang="fr">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schéma d’une séquence d’alerte précoce sur le site de forage"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><rect x="120" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="142" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">observer</text><text x="142" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">gaz, ROP, débit</text><rect x="480" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="502" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">interpréter</text><text x="502" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">un signal, pas encore une cause</text><rect x="840" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#A65A2E" stroke-width="2.5"/><text x="862" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">décider</text><text x="862" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">échelle L0 à L3</text><rect x="1200" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1F2023" stroke-width="2.5"/><text x="1222" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">consigner</text><text x="1222" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">lectures, heure, personne prévenue</text><path d="M430 465 L470 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M790 465 L830 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M1150 465 L1190 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><text x="120" y="650" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">une décision d’arrêt des travaux est consignée avec ses lectures</text><text x="120" y="700" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">une moyenne basse n’efface pas un pic bref</text><text x="120" y="900" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".55" font-size="20">schéma ; l’échelle est un outil pédagogique</text></svg><span class="tag t-orig">Original · Conceptuel</span></div>
+<p class="cap"><span class="no">Fig. 20.0</span><span class="lead">Le géologue est souvent le premier à voir qu’un puits devient dangereux, et son devoir est de le voir tôt et de dire ce que c’est.</span> Schéma d’une séquence d’alerte précoce sur le site de forage, d’une lecture de gaz à une décision d’arrêt des travaux (dessin conceptuel original ; valeurs inventées, aucun événement réel).<span class="src">Original. <span class="tag t-orig">Original · Conceptuel</span></span></p>
+<div class="op-intro"><div><p>Une lecture de gaz qui monte, un échantillon qui change, un débit qui ne correspond pas au volume des bacs : chacun est une petite observation qui peut précéder un événement grave. Le devoir du géologue n’est pas de réparer le puits. Il est de voir le signal tôt, de dire ce qu’il est et ce qu’il n’est pas, et de s’assurer que les personnes qui contrôlent le puits le savent.</p><p>Ce chapitre expose ce devoir. Il traite des rôles sur le site de forage, de l’alerte précoce pour la pression et les gaz toxiques, du principe d’arrêt des travaux et des déclarations qui le suivent, de la gestion des rejets dans l’environnement, du cycle de vie d’une installation en mer de la production au démantèlement avec l’apport géologique à l’abandon des puits, et du stockage géologique du dioxyde de carbone et de sa surveillance. Les sources sont réglementaires et opérationnelles, et les exemples montrent ce qu’exige un régulateur ; ils ne constituent le manuel d’aucun opérateur.</p><p>À la fin de ce chapitre, l’étudiant devrait être capable de :</p></div>
+<div class="lo"><h3>Objectifs d’apprentissage</h3><p class="pre">Après avoir étudié ce chapitre, vous devriez être capable de :</p><ol><li>Décrire les rôles du site de forage qui portent les données et l’autorité, et dire où s’arrête le devoir du géologue.</li><li>Énoncer les indicateurs d’exposition au H₂S (TWA, STEL, valeur plafond, IDLH), convertir entre ppm et mg m⁻³, et distinguer une limite d’exposition d’un seuil d’alarme.</li><li>Appliquer une décision d’arrêt des travaux à une lecture de gaz qui monte, et rédiger l’entrée du journal qui la consigne.</li><li>Nommer les cinq étapes du démantèlement et indiquer quels éléments de preuve étayent chacune.</li><li>Expliquer les apports géologiques à l’abandon définitif, y compris la barrière d’argile fluante et sa vérification.</li><li>Définir un complexe de stockage de CO₂, et dire pourquoi il est plus étendu que son réservoir et pourquoi un projet de permis n’est pas un permis définitif.</li></ol></div></div>
+<ol class="op-toc"><li><b>20.1</b>Rôles et responsabilités sur le site de forage</li><li><b>20.2</b>Risques géologiques et alerte précoce</li><li><b>20.3</b>Droit d’arrêt des travaux et déclaration des incidents</li><li><b>20.4</b>Gestion environnementale</li><li><b>20.5</b>Le cycle de vie du démantèlement et l’apport géologique à l’abandon</li><li><b>20.6</b>Stockage géologique du dioxyde de carbone et sa surveillance</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">Encadré 20.1 · Cinq règles appliquées dans tout ce chapitre</span><ul class=""><li><span>Une exposition moyenne basse ne rend pas sûre une exposition brève. Lisez la période de calcul de la moyenne et le pic.</span></li><li><span>Un seuil d’alarme est un choix de conception ; une limite d’exposition est une valeur légale ou recommandée. Ne les confondez pas.</span></li><li><span>L’arrêt des travaux est un acte que l’on attend du géologue lorsqu’une limite est atteinte. Ce n’est pas un dernier recours.</span></li><li><span>Une date dans un programme de démantèlement est une déclaration de l’opérateur tant que le registre du régulateur ne l’a pas confirmée. Indiquez sa précision.</span></li><li><span>Un projet de permis, un projet soumis à consultation et une proposition ne sont pas des décisions définitives. Dites lequel vous avez lu.</span></li></ul></div>
+<h2 class="sec" id="s20.1"><span class="n">20.1</span>Rôles et responsabilités sur le site de forage</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>rôles sur le site de forage</dt><dd><span class="fr">angl. wellsite roles</span></dd><dt>incident de contrôle de puits</dt><dd><span class="fr">angl. well-control incident</span></dd><dt>représentant de la compagnie</dt><dd><span class="fr">angl. company representative</span></dd><dt>mud logger</dt><dd><span class="fr">angl. mud logger</span></dd></dl></aside>
+<p>La réglementation norvégienne sur les activités exige que la partie responsable surveille et collecte les données de forage et de puits afin de vérifier le pronostic du puits. Les données susceptibles d’indiquer un incident de contrôle de puits doivent être surveillées, enregistrées et traitées [R ; Havtil, Activities Regulations §84 et directive]. Le devoir du géologue de collecter et de déclarer ces données découle de ce texte, et il s’agit d’une interprétation de ce devoir plutôt que de son énoncé <span class="ev ev-int">INT</span>.</p>
+<p>La réglementation américaine des opérations en mer donne à tout le personnel le droit d’arrêter un travail qui présente un risque imminent, sans crainte de représailles. La personne responsable du travail doit l’arrêter de manière ordonnée et sûre [R ; 30 CFR 250.1930]. Les deux régimes diffèrent dans le détail, mais tous deux donnent aux personnes présentes sur l’appareil de forage, et pas seulement au représentant de la compagnie, le devoir d’arrêter.</p>
+<p>Une enquête réalisée pour le régulateur norvégien a montré que des catégories d’emploi comme le superviseur de forage et le mud logger existent dans l’industrie, et que le rôle du mud logger dans le contrôle de puits devrait être défini formellement. Les répondants ont indiqué qu’ils n’avaient pas toujours connaissance d’un rôle formel [G ; DNV GL 2020]. L’enquête ne définit pas le géologue de site, et aucun texte de régulateur ou d’opérateur définissant ce rôle n’a été trouvé pour ce chapitre. Les responsabilités indiquées ci-dessous sont donc déduites de la réglementation, et elles devraient être remplacées par le manuel d’un opérateur lorsqu’il est disponible.</p>
+<p>Les intitulés de poste diffèrent selon les opérateurs et les pays. Le géologue doit lire les descriptions de rôle de l’opérateur à chaque puits et ne doit pas supposer qu’un intitulé implique partout les mêmes obligations.</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Présenter un intitulé de rôle comme universel. Laisser entendre que le géologue dirige la réponse de contrôle de puits. Supposer que les obligations d’un mud logger en matière de contrôle de puits sont écrites sur chaque appareil de forage.</p>
+<h2 class="sec" id="s20.2"><span class="n">20.2</span>Risques géologiques et alerte précoce</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>sulfure d’hydrogène (H₂S)</dt><dd><span class="fr">angl. hydrogen sulphide (H₂S)</span></dd><dt>moyenne pondérée dans le temps (TWA)</dt><dd><span class="fr">angl. time-weighted average (TWA)</span></dd><dt>limite d’exposition à court terme (STEL)</dt><dd><span class="fr">angl. short-term exposure limit (STEL)</span></dd><dt>IDLH</dt><dd><span class="fr">angl. IDLH</span></dd><dt>diagramme en nœud papillon</dt><dd><span class="fr">angl. bow-tie diagram</span></dd></dl></aside>
+<h3 class="sub">Sulfure d’hydrogène</h3>
+<p>Le sulfure d’hydrogène (H₂S) est un gaz incolore et inflammable à l’odeur d’œuf pourri, présent dans les gisements naturels d’huile et de gaz [G ; archives NIOSH]. Ses limites d’exposition diffèrent selon les pays. Au Royaume-Uni, la limite sur le lieu de travail est de 5 ppm en moyenne sur huit heures (la moyenne pondérée dans le temps, TWA) et de 10 ppm en moyenne sur quinze minutes (la limite d’exposition à court terme, STEL) [R ; HSE EH40/2005, 4e édition 2020 ; une édition plus récente n’a pas été vérifiée]. La limite d’exposition recommandée par le NIOSH américain est une valeur plafond de 10 ppm sur dix minutes [G ; archives NIOSH].</p>
+<p>La réglementation américaine des opérations en mer considère le H₂S comme présent lorsque les opérations pourraient en produire 20 ppm ou plus dans l’atmosphère, et elle prévoit des classes distinctes pour « absent » et « inconnu ». Le plan de l’opérateur doit indiquer les actions à 20 ppm, les alarmes et les zones de rassemblement. La réglementation fixe aussi une surveillance renforcée du dioxyde de soufre à 2 ppm et une protection ou une évacuation à 5 ppm [R ; 30 CFR 250.490]. L’alerte de sécurité du régulateur de mai 2023 donne des seuils d’alarme types de 20 ppm pour les détecteurs fixes et de 10 ppm pour les détecteurs portables, une concentration immédiatement dangereuse (IDLH) de 100 ppm, et des lectures lors d’incidents de 124 à 250 ppm déclarées par des opérateurs [I ; BSEE Safety Alert 464]. L’alerte rappelle aussi que le H₂S peut se former de manière inattendue, par activité microbienne dans les réservoirs et les cales, même sur des installations enregistrées comme exemptes de H₂S. Aucune règle mauritanienne sur le H₂S n’a été trouvée.</p>
+<p>La conversion des parties par million en milligrammes par mètre cube utilise la masse molaire du H₂S, 34,08 g mol⁻¹, et le volume molaire à 20 °C et 101,325 kPa, 24,055 L mol⁻¹ :</p>
+<div class="eq wide"><div class="m">$$C\,[\mathrm{mg\,m^{-3}}] = C\,[\mathrm{ppm}] \times \frac{34.08}{24.055}\tag{20.1}$$</div></div>
+<p>On obtient 7,08 mg m⁻³ pour 5 ppm et 14,17 mg m⁻³ pour 10 ppm, ce qui concorde avec les valeurs britanniques de 7 et 14 mg m⁻³ à l’arrondi près [CALC].</p>
+<p>La moyenne sur huit heures est la somme pondérée dans le temps des concentrations :</p>
+<div class="eq wide"><div class="m">$$\mathrm{TWA} = \frac{\sum_i C_i\, t_i}{8\ \mathrm{h}}\tag{20.2}$$</div></div>
+<p>et la moyenne sur quinze minutes est la moyenne des lectures des quinze dernières minutes. C’est une approximation lorsque les lectures sont ponctuelles plutôt qu’un enregistrement continu [K ; CALC].</p>
+<h3 class="sub">Gaz superficiel et surveillance des venues</h3>
+<p>La réglementation norvégienne exige que la partie responsable planifie des mesures contre le gaz superficiel, afin que l’architecture du puits et les paramètres de forage empêchent le gaz de mettre en danger les personnes, l’environnement ou l’installation [R ; Havtil §83]. La prévision du gaz superficiel est traitée au chapitre 14, et sa détection pendant le forage au chapitre 16. La même réglementation exige une surveillance continue des données susceptibles d’indiquer une venue, et elle exige que les barrières soient testées et suffisamment indépendantes. Si une barrière défaille, seuls les travaux qui la rétablissent peuvent être effectués [R ; Havtil §§84–85]. La mécanique d’une venue est traitée au chapitre 15.</p>
+<p>La figure 20.1 est un diagramme en nœud papillon d’un événement de contrôle de puits. Les noms de ses barrières suivent la réglementation norvégienne, et la figure n’est pas tirée de la norme industrielle NORSOK D-010.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:49:13.885218</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Diagramme en nœud papillon d’une perte de contrôle de puits (schéma)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 13.4784 87.449708 
+L 90.2016 87.449708 
+Q 94.3488 87.449708 94.3488 83.302715 
+L 94.3488 42.869537 
+Q 94.3488 38.722544 90.2016 38.722544 
+L 13.4784 38.722544 
+Q 9.3312 38.722544 9.3312 42.869537 
+L 9.3312 83.302715 
+Q 9.3312 87.449708 13.4784 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(25.24875 61.180266)">la pression de formation</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(22.836813 67.901798)">dépasse le poids de la boue</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.1584 92.633448 
+L 183.5136 92.633448 
+Q 187.6608 92.633448 187.6608 88.486456 
+L 187.6608 53.237018 
+Q 187.6608 49.090025 183.5136 49.090025 
+L 117.1584 49.090025 
+Q 113.0112 49.090025 113.0112 53.237018 
+L 113.0112 88.486456 
+Q 113.0112 92.633448 117.1584 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(128.381625 69.023944)">poids de la boue et</text>
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(135.596953 75.505421)">surveillance</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 13.4784 160.022079 
+L 90.2016 160.022079 
+Q 94.3488 160.022079 94.3488 155.875086 
+L 94.3488 115.441908 
+Q 94.3488 111.294915 90.2016 111.294915 
+L 13.4784 111.294915 
+Q 9.3312 111.294915 9.3312 115.441908 
+L 9.3312 155.875086 
+Q 9.3312 160.022079 13.4784 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="137.113403" transform="rotate(-0 51.84 137.113403)">gaz superficiel</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.1584 165.20582 
+L 183.5136 165.20582 
+Q 187.6608 165.20582 187.6608 161.058827 
+L 187.6608 125.80939 
+Q 187.6608 121.662397 183.5136 121.662397 
+L 117.1584 121.662397 
+Q 113.0112 121.662397 113.0112 125.80939 
+L 113.0112 161.058827 
+Q 113.0112 165.20582 117.1584 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="144.837054" transform="rotate(-0 150.336 144.837054)">conception du tubage</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 13.4784 232.59445 
+L 90.2016 232.59445 
+Q 94.3488 232.59445 94.3488 228.447458 
+L 94.3488 188.014279 
+Q 94.3488 183.867287 90.2016 183.867287 
+L 13.4784 183.867287 
+Q 9.3312 183.867287 9.3312 188.014279 
+L 9.3312 228.447458 
+Q 9.3312 232.59445 13.4784 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="209.685775" transform="rotate(-0 51.84 209.685775)">pistonnage en manœuvre</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 117.1584 237.778191 
+L 183.5136 237.778191 
+Q 187.6608 237.778191 187.6608 233.631198 
+L 187.6608 198.381761 
+Q 187.6608 194.234768 183.5136 194.234768 
+L 117.1584 194.234768 
+Q 113.0112 194.234768 113.0112 198.381761 
+L 113.0112 233.631198 
+Q 113.0112 237.778191 117.1584 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="217.409425" transform="rotate(-0 150.336 217.409425)">procédures de manœuvre</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 186.624 138.250367 
+L 311.04 174.536553 
+L 186.624 210.822739 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #a65a2e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(218.501188 172.766827)">perte du</text>
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(210.861656 179.008248)">contrôle de puits</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 324.5184 92.633448 
+L 390.8736 92.633448 
+Q 395.0208 92.633448 395.0208 88.486456 
+L 395.0208 53.237018 
+Q 395.0208 49.090025 390.8736 49.090025 
+L 324.5184 49.090025 
+Q 320.3712 49.090025 320.3712 53.237018 
+L 320.3712 88.486456 
+Q 320.3712 92.633448 324.5184 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="72.264682" transform="rotate(-0 357.696 72.264682)">fermeture du BOP</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 417.8304 87.449708 
+L 504.9216 87.449708 
+Q 509.0688 87.449708 509.0688 83.302715 
+L 509.0688 42.869537 
+Q 509.0688 38.722544 504.9216 38.722544 
+L 417.8304 38.722544 
+Q 413.6832 38.722544 413.6832 42.869537 
+L 413.6832 83.302715 
+Q 413.6832 87.449708 417.8304 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="461.376" y="64.541032" transform="rotate(-0 461.376 64.541032)">éruption</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 324.5184 165.20582 
+L 390.8736 165.20582 
+Q 395.0208 165.20582 395.0208 161.058827 
+L 395.0208 125.80939 
+Q 395.0208 121.662397 390.8736 121.662397 
+L 324.5184 121.662397 
+Q 320.3712 121.662397 320.3712 125.80939 
+L 320.3712 161.058827 
+Q 320.3712 165.20582 324.5184 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="144.837054" transform="rotate(-0 357.696 144.837054)">procédure de neutralisation</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 417.8304 160.022079 
+L 504.9216 160.022079 
+Q 509.0688 160.022079 509.0688 155.875086 
+L 509.0688 115.441908 
+Q 509.0688 111.294915 504.9216 111.294915 
+L 417.8304 111.294915 
+Q 413.6832 111.294915 413.6832 115.441908 
+L 413.6832 155.875086 
+Q 413.6832 160.022079 417.8304 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.464813 133.752638)">rejet dans</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(443.543938 140.474169)">l’environnement</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 324.5184 237.778191 
+L 390.8736 237.778191 
+Q 395.0208 237.778191 395.0208 233.631198 
+L 395.0208 198.381761 
+Q 395.0208 194.234768 390.8736 194.234768 
+L 324.5184 194.234768 
+Q 320.3712 194.234768 320.3712 198.381761 
+L 320.3712 233.631198 
+Q 320.3712 237.778191 324.5184 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="217.409425" transform="rotate(-0 357.696 217.409425)">puits de secours</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 417.8304 232.59445 
+L 504.9216 232.59445 
+Q 509.0688 232.59445 509.0688 228.447458 
+L 509.0688 188.014279 
+Q 509.0688 183.867287 504.9216 183.867287 
+L 417.8304 183.867287 
+Q 413.6832 183.867287 413.6832 188.014279 
+L 413.6832 228.447458 
+Q 413.6832 232.59445 417.8304 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.305125 206.325009)">blessures et</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.624063 213.04654)">perte d’actifs</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="326.423865" transform="rotate(-0 20.736 326.423865)">Noms des barrières d’après Havtil §§83–86 et la règle américaine d’arrêt des travaux ; génériques, non propres à un appareil.</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 93.312 63.086126 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 186.624 70.861737 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 93.312 135.658497 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 186.624 143.434108 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 93.312 208.230868 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 186.624 216.00648 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 321.408 174.536553 
+L 393.984 70.861737 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 393.984 70.861737 
+L 414.72 63.086126 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 321.408 174.536553 
+L 393.984 143.434108 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 393.984 143.434108 
+L 414.72 135.658497 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 321.408 174.536553 
+L 393.984 216.00648 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 393.984 216.00648 
+L 414.72 208.230868 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUEL · menaces définies aux chapitres 14 et 15</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pad9ca902e4">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 20.1</span><span class="lead">Diagramme en nœud papillon d’une perte de contrôle de puits.</span> Les menaces à gauche, les barrières de prévention, l’événement redouté de perte de contrôle de puits, les barrières de récupération et les conséquences à droite. Les noms des barrières suivent la réglementation norvégienne et la règle américaine d’arrêt des travaux. La figure est schématique et ne constitue pas un plan de barrières propre à un appareil.<span class="src">Original conceptuel. Barrières : Havtil §§83–86 (texte public) ; arrêt des travaux : 30 CFR 250.1930. NORSOK D-010 non utilisée (D7, D112). <span class="tag t-orig">Original · Conceptuel</span></span></figcaption></figure>
+<p><strong>Figure 20.1 — Diagramme en nœud papillon d’une perte de contrôle de puits</strong>. Les menaces à gauche ; les barrières de prévention ; l’événement redouté, la perte de contrôle de puits ; les barrières de récupération ; et les conséquences à droite. Les noms des barrières suivent la réglementation Havtil §§83–86 et la règle américaine d’arrêt des travaux. La figure est schématique et ne constitue pas un plan de barrières propre à un appareil. Les menaces sont définies aux chapitres 14 et 15.</p>
+<h3 class="sub">Une échelle d’alarme pour le H₂S</h3>
+<p>Le tableau 20.1 présente une échelle de réponses pour un événement H₂S inventé. L’échelle est un outil pédagogique construit à partir des seuils ci-dessus. Aucun régulateur ne publie cette échelle exacte, et le plan H₂S de l’opérateur prime toujours.</p>
+<div class="panel we wide"><span class="lbl">Exemple résolu 20.1 · <span class="t">Événement H₂S avec hausse de la ROP et du gaz</span> <span class="tag t-hyp">Hypothétique · Pédagogique</span></span><p>(HYPOTHÉTIQUE·PÉDAGOGIQUE). Toutes les lectures sont inventées. L’échelle est la suivante. L0, moins de 5 ppm : continuer. L1, de 5 à moins de 10 ppm : continuer, renforcer la surveillance et informer le superviseur. L2, 10 ppm ou plus : informer le représentant de la compagnie et le foreur, et vérifier les détecteurs. L3, 20 ppm ou plus à un détecteur fixe : arrêter les travaux et faire remonter l’alerte. L4, 100 ppm ou plus : urgence.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 20.1</span><b>H₂S, gaz et vitesse d’avancement sur 45 minutes, lignes choisies d’un événement inventé.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Temps (min)</th><th>MD de l’outil (m)</th><th>ROP (m h⁻¹)</th><th>Gaz total (unités)</th><th>H₂S fixe (ppm)</th><th>H₂S portable (ppm)</th><th>Moyenne fixe sur 15 min (ppm)</th><th>Moyenne portable sur 15 min (ppm)</th><th>Décision</th></tr></thead><tbody><tr><td>0</td><td>3 120</td><td>14,0</td><td>40</td><td>0</td><td>0</td><td>0,0</td><td>0,0</td><td>L0</td></tr><tr><td>15</td><td>3 131</td><td>22,0</td><td>130</td><td>2</td><td>3</td><td>0,5</td><td>1,0</td><td>L0 (rupture de forage ; contrôle de débit : pas de débit)</td></tr><tr><td>20</td><td>3 134</td><td>21,0</td><td>210</td><td>4</td><td>6</td><td>1,5</td><td>2,5</td><td>L1</td></tr><tr><td>30</td><td>3 142</td><td>20,0</td><td>290</td><td>7</td><td>11</td><td>4,8</td><td>7,2</td><td>L2</td></tr><tr><td>40</td><td>3 149</td><td>19,0</td><td>310</td><td>14</td><td>15</td><td>9,0</td><td>11,8</td><td>L2</td></tr><tr><td>45</td><td>3 153</td><td>19,0</td><td>320</td><td>21</td><td>24</td><td>12,8</td><td>15,5</td><td><strong>L3 : arrêter les travaux et faire remonter l’alerte</strong></td></tr></tbody></table></div></div>
+<p>La moyenne glissante maximale sur quinze minutes au détecteur fixe est de 12,75 ppm, au-dessus de la référence STEL de 10 ppm. Une moyenne illustrative sur huit heures pour une personne présente au détecteur fixe pendant ces 45 minutes est de 0,44 ppm, très en dessous de la limite britannique de 5 ppm. Une moyenne basse ne rend pas la situation sûre, car le pic et la moyenne à court terme sont les mesures qui comptent pour cet événement.</p>
+<p>La décision à 45 minutes est d’arrêter les travaux et de faire remonter l’alerte au représentant de la compagnie et au superviseur de forage, puis de suivre le plan H₂S de l’opérateur. Le contrôle de débit était négatif ; l’événement n’est donc pas une venue, et le journal ne doit pas le qualifier ainsi. Savoir si 21 ppm satisfait au critère de risque imminent de la règle américaine relève du plan de l’opérateur et du représentant de la compagnie. L’exemple enseigne ce que l’on attend du géologue : arrêter, signaler, communiquer les données et tenir le journal.</p>
+<p>L’entrée du journal pour l’événement est rédigée ainsi (inventée). À 14 h 45, outil à 3 153 m MD, vitesse d’avancement 19 m h⁻¹, gaz total 320 unités, en hausse depuis la rupture de forage à 3 131 m, avec un contrôle de débit à 3 131 m ne montrant aucun débit. H₂S au détecteur fixe 21 ppm et au portable 24 ppm ; 14 et 15 ppm à 14 h 40. L’arrêt des travaux a été déclenché au niveau d’alarme H₂S. Le représentant de la compagnie et le superviseur de forage ont été informés à 14 h 45, et le mud logger a confirmé la lecture. Les échantillons ne sont pas manipulés avant autorisation. La source du H₂S n’est pas identifiée, l’événement n’est pas traité comme une venue, et la suite des actions relève du plan H₂S de l’opérateur.</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Citer la limite d’un pays comme universelle. Considérer comme sûre une moyenne basse sur huit heures alors qu’une limite à court terme ou un niveau d’alarme a été dépassé. Supposer qu’un champ enregistré comme exempt de H₂S exclut le H₂S, alors qu’il peut se former dans les réservoirs. Confondre les ppm dans l’air avec le H₂S dans la boue. Mélanger un seuil d’alarme et une limite d’exposition.</p>
+<h2 class="sec" id="s20.3"><span class="n">20.3</span>Droit d’arrêt des travaux et déclaration des incidents</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>droit d’arrêt de travail</dt><dd><span class="fr">angl. stop-work authority</span></dd><dt>risque imminent</dt><dd><span class="fr">angl. imminent risk</span></dd><dt>règle de sauvetage vitale</dt><dd><span class="fr">angl. life-saving rule</span></dd></dl></aside>
+<p>La réglementation américaine exige une procédure d’arrêt des travaux, et elle donne à tout le personnel la responsabilité et le droit, sans crainte de représailles, d’arrêter une tâche ou de refuser de l’exécuter. Un risque imminent est un risque dont on peut raisonnablement attendre qu’il cause la mort, une atteinte physique grave ou un dommage important à l’environnement [R ; 30 CFR 250.1930(a)]. La personne responsable doit veiller à ce que l’arrêt soit ordonné et sûr, et toute personne qui reçoit l’instruction doit s’y conformer immédiatement. La décision de reprendre est prise par la personne qui détient l’autorité finale sur le travail, et elle est consignée par écrit. La réglementation exige aussi une mention de l’arrêt des travaux dans chaque analyse de sécurité des tâches et une formation lors de l’accueil [R ; 30 CFR 250.1930(b)–(e)].</p>
+<p>L’organisme professionnel IOGP publie des règles de sauvetage vitales (Life-Saving Rules). L’une d’elles prévoit que, si une règle ne peut pas être respectée, le travail est arrêté, un superviseur est appelé et une évaluation des risques est réalisée ; les infractions sont signalées et traitées [I ; IOGP Life-Saving Rules]. </p>
+<p>La déclaration des incidents n’est traitée ici qu’au niveau des concepts. Pour notifier un incident au régulateur, le géologue doit suivre la procédure de l’opérateur et les règles du régulateur, qui ne sont pas résumées ici.</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Confondre le droit d’arrêt des travaux avec le droit de diriger la réponse. Traiter l’arrêt des travaux comme un dernier recours plutôt que comme un acte attendu. Ne laisser aucune trace écrite de la décision de reprendre.</p>
+<h2 class="sec" id="s20.4"><span class="n">20.4</span>Gestion environnementale</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>convention OSPAR</dt><dd><span class="fr">angl. OSPAR Convention</span></dd><dt>tas de déblais</dt><dd><span class="fr">angl. cuttings pile</span></dd><dt>boue à base d’huile (OBM)</dt><dd><span class="fr">angl. oil-based mud (OBM)</span></dd></dl></aside>
+<p>Les fluides de forage à base d’huile et les déblais contaminés par ces fluides sont réglementés par la convention OSPAR pour l’Atlantique du Nord-Est. Le rejet du fluide entier à phase organique, et des déblais contaminés à plus de 1 % en poids sur déblais secs, est interdit depuis 2001, en vertu d’une décision de 2000 qui a remplacé une décision antérieure de 1992 [I ; OSPAR].</p>
+<p>Les anciens tas de déblais, accumulés pendant les années où le rejet était autorisé, sont évalués au regard des seuils OSPAR. Le programme de démantèlement de Brent évalue ses tas par rapport à ces seuils, et il propose de laisser en place, sans le perturber, un tas situé au sommet d’une cellule lorsque c’est l’option privilégiée [O ; Shell 2017]. Les seuils chiffrés n’ont pas été lus dans le texte primaire ; ils ne sont donc pas donnés ici.</p>
+<p>La gestion des déchets, la lutte contre les déversements et le rejet des eaux de production ne sont pas traités en détail. Aucune source sur ces sujets n’a été lue pour ce chapitre.</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Présenter les règles OSPAR comme mondiales. Dire qu’un tas de déblais a été enlevé alors que l’option proposée est de le laisser en place.</p>
+<h2 class="sec" id="s20.5"><span class="n">20.5</span>Le cycle de vie du démantèlement et l’apport géologique à l’abandon</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>arrêt de production</dt><dd><span class="fr">angl. cessation of production (CoP)</span></dd><dt>abandon définitif (P&amp;A)</dt><dd><span class="fr">angl. permanent abandonment (P&amp;A)</span></dd><dt>démantèlement</dt><dd><span class="fr">angl. decommissioning</span></dd><dt>dérogation</dt><dd><span class="fr">angl. derogation</span></dd><dt>argile fluante (creeping shale)</dt><dd><span class="fr">angl. creeping shale</span></dd></dl></aside>
+<h3 class="sub">Cinq étapes</h3>
+<p>Le démantèlement est décrit ici en cinq étapes, qui constituent le vocabulaire employé dans les sources des études de cas. L’étape 1 est l’arrêt de production, que l’opérateur déclare dans un avis d’arrêt de production (CoP). L’étape 2 est l’abandon définitif des puits. L’étape 3 est l’enlèvement des installations de surface (topsides) et des équipements sous-marins. L’étape 4 est le démantèlement et l’élimination à terre. L’étape 5 est la responsabilité résiduelle ou héritée et sa surveillance. Les équivalents anglais sont cessation of production (étape 1), permanent abandonment (étape 2), removal (étape 3), onshore dismantling and disposal (étape 4) et residual liability (étape 5).</p>
+<p>Les sources montrent à quoi ressemble chaque étape en pratique. Pour le champ de Brent, en mer du Nord, le programme de l’opérateur consigne l’arrêt de production le 31 décembre 2011 pour la plateforme Delta et le 1er novembre 2014 pour les plateformes Alpha et Bravo [O ; projet soumis à consultation Shell 2017, tableau 8 ; programme des installations de surface Shell 2018, tableau 4]. Les déclarations environnementales annuelles de 2022, 2023 et 2025 donnent le 31 mars 2021 pour l’arrêt de la plateforme Charlie [O ; déclarations environnementales annuelles de Shell]. Seule la date de Charlie figure dans les trois déclarations ; les dates de Delta et d’Alpha/Bravo apparaissent dans les tableaux du programme, et les déclarations ne donnent que les années. Les installations de surface de Delta ont été enlevées en avril 2017 [O ; Shell 2018], et celles de Charlie en 2024 [O ; Shell 2025].</p>
+<p>Le champ de Chinguetti, dans le bassin Mauritanie–Sénégal–Gambie–Guinée-Bissau–Guinée (MSGBC) sur la marge de l’Atlantique central, est le second cas. La page de l’opérateur indique que la production s’est arrêtée en décembre 2017, que la première phase a été achevée en 2018, et que les quinze puits ont été suspendus en 2018 puis abandonnés définitivement en 2020 et 2021 [O ; SMH, page non datée]. La date d’arrêt est donnée au mois près, et aucun jour n’est vérifié. L’abandon des équipements sous-marins était prévu pour la fin de 2022, et cet achèvement n’est pas vérifié.</p>
+<p>Le tableau 20.2 donne les dates dans l’ordre des étapes, avec la précision de la formulation des sources.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">Tableau 20.2</span><b>Événements de démantèlement de Brent et de Chinguetti, datés selon la formulation des sources.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>Cas</th><th>Étape</th><th>Événement</th><th>Au plus tôt</th><th>Au plus tard</th><th>Source</th></tr></thead><tbody><tr><td>Brent</td><td>1</td><td>Arrêt de production de Delta</td><td>31 déc. 2011</td><td>31 déc. 2011</td><td>Shell 2017, tableau 8 ; Shell 2018, tableau 4</td></tr><tr><td>Brent</td><td>1</td><td>Arrêt d’Alpha et de Bravo</td><td>1er nov. 2014</td><td>1er nov. 2014</td><td>Shell 2017, tableau 8 ; Shell 2018, tableau 4</td></tr><tr><td>Brent</td><td>3</td><td>Installations de surface de Delta enlevées (avril 2017)</td><td>1er avr. 2017</td><td>30 avr. 2017</td><td>Shell 2018, §2.4</td></tr><tr><td>Brent</td><td>1</td><td>Arrêt de Charlie</td><td>31 mars 2021</td><td>31 mars 2021</td><td>Déclarations annuelles de Shell 2022, 2023, 2025</td></tr><tr><td>Brent</td><td>2</td><td>Début du démantèlement des puits de Charlie (« fin 2017 »)</td><td>1er oct. 2017</td><td>31 déc. 2017</td><td>Shell 2023</td></tr><tr><td>Brent</td><td>3</td><td>Installations de surface de Charlie enlevées (2024)</td><td>1er janv. 2024</td><td>31 déc. 2024</td><td>Shell 2025</td></tr><tr><td>Chinguetti</td><td>1</td><td>Arrêt de production (décembre 2017)</td><td>1er déc. 2017</td><td>31 déc. 2017</td><td>SMH, non daté</td></tr><tr><td>Chinguetti</td><td>3</td><td>Phase 1 achevée (2018)</td><td>1er janv. 2018</td><td>31 déc. 2018</td><td>SMH, non daté</td></tr><tr><td>Chinguetti</td><td>2</td><td>Quinze puits abandonnés définitivement (2020 et 2021)</td><td>1er janv. 2020</td><td>31 déc. 2021</td><td>SMH, non daté</td></tr><tr><td>Chinguetti</td><td>3</td><td>Abandon sous-marin prévu pour fin 2022</td><td>31 déc. 2022</td><td>31 déc. 2022</td><td>SMH, non daté (plan ; achèvement non vérifié)</td></tr></tbody></table></div></div>
+<p>Les durées écoulées dépendent de la précision de la formulation. L’arrêt de la plateforme Delta de Brent est intervenu environ cinq ans et trois mois avant l’enlèvement de ses installations de surface, et les travaux sur les puits de Charlie ont commencé environ trois ans et un trimestre avant son arrêt, ce qui est possible parce que les étapes se chevauchent. De l’arrêt de Chinguetti à la fin prévue de l’abandon sous-marin, il s’écoule environ cinq ans, et ce chiffre est un plan. Ces intervalles sont de l’arithmétique sur des événements datés et ne constituent pas une règle du démantèlement.</p>
+<p><strong>Figure 20.2 — Chronologie du démantèlement, Chinguetti et Brent, dates seulement</strong>. Un schéma illustratif à cinq couloirs d’étapes (arrêt, abandon, enlèvement, à terre, résiduel). Les longueurs des barres sont inventées et ne portent aucune date tirée d’une source ; les barres hachurées indiquent les étapes prévues. </p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.437437</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.312 104.556052 
+L 300.672 104.556052 
+L 300.672 89.00483 
+L 93.312 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 321.408 104.556052 
+L 414.72 104.556052 
+L 414.72 89.00483 
+L 321.408 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 108.864 146.025979 
+L 342.144 146.025979 
+L 342.144 130.474756 
+L 108.864 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 321.408 146.025979 
+L 414.72 146.025979 
+L 414.72 130.474756 
+L 321.408 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.416 187.495905 
+L 383.616 187.495905 
+L 383.616 171.944683 
+L 124.416 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 321.408 187.495905 
+L 414.72 187.495905 
+L 414.72 171.944683 
+L 321.408 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 139.968 228.965832 
+L 425.088 228.965832 
+L 425.088 213.414609 
+L 139.968 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 321.408 228.965832 
+L 414.72 228.965832 
+L 414.72 213.414609 
+L 321.408 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 155.52 270.435758 
+L 466.56 270.435758 
+L 466.56 254.884536 
+L 155.52 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 321.408 270.435758 
+L 414.72 270.435758 
+L 414.72 254.884536 
+L 321.408 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">Étapes du démantèlement, couloirs schématiques (aucune date indiquée)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="98.547113" transform="rotate(-0 10.368 98.547113)">arrêt</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="140.017039" transform="rotate(-0 10.368 140.017039)">abandon</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="181.486966" transform="rotate(-0 10.368 181.486966)">enlèvement</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="222.956892" transform="rotate(-0 10.368 222.956892)">à terre</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="264.426819" transform="rotate(-0 10.368 264.426819)">résiduel</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.056383" transform="rotate(-0 20.736 316.056383)">Calendrier des étapes purement illustratif ; les longueurs des barres ne sont pas des dates tirées d’une source. Hachuré = prévu dans le schéma.</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">ORIGINAL·CONCEPTUEL · calendrier illustratif des étapes</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7af77f7fe">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hc15e45474c" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="none"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #a65a2e; stroke: #a65a2e; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
+</div><figcaption><span class="no">Fig. 20.2</span><span class="lead">Étapes du démantèlement, couloirs schématiques.</span> Cinq couloirs d’étapes (arrêt, abandon, enlèvement, démantèlement à terre et responsabilité résiduelle) sur un axe de temps illustratif. Les longueurs des barres sont inventées et ne portent aucune date ; les barres hachurées indiquent les étapes prévues. Les événements datés de Chinguetti et de Brent sont donnés dans le texte et dans le tableau 20.2.<span class="src">Schéma original. <span class="tag t-orig">Original · Conceptuel</span></span></figcaption></figure>
+<p>Les lacunes sont les dates d’enlèvement des installations de surface d’Alpha et de Bravo, l’achèvement à terre de Delta, la fin à terre de Charlie, l’issue de la dérogation pour les structures gravitaires, une entrée de mai 2022 pour Charlie qui n’a été trouvée sur aucune page lue, le jour de l’arrêt de Chinguetti, l’achèvement de la phase sous-marine de Chinguetti, et l’état des étapes 4 et 5 à Chinguetti. Aucune valeur n’est inventée pour elles.</p>
+<h3 class="sub">Cadre juridique</h3>
+<p>La décision OSPAR 98/3 interdit l’immersion des installations en mer désaffectées et leur maintien en place, en tout ou en partie, sauf si un permis est accordé. Un permis peut être accordé pour les embases des installations en acier de plus de 10 000 tonnes mises en place avant le 9 février 1999, et pour les installations gravitaires en béton, après une évaluation au regard de l’annexe de la décision et une consultation. Un permis doit fixer la surveillance, la responsabilité et l’obligation de réparation [R ; décision OSPAR 98/3, telle qu’hébergée par le régulateur norvégien].</p>
+<p>Brent compte quatre installations, et le programme de l’opérateur propose que trois structures gravitaires soient laissées en place avec leurs jambes debout et obturées, et que le contenu des cellules reste scellé, après l’enlèvement de l’huile des combles des cellules (attic oil) [O ; Shell 2017, §§1–2, 14]. Il s’agit d’une proposition, et aucune décision à son sujet n’a été vérifiée.</p>
+<p>Le Code des hydrocarbures mauritanien de 2010 inclut l’abandon des puits et des champs dans la définition de l’exploitation. Aucune disposition sur le démantèlement n’a été trouvée dans le texte lu, qui était une numérisation de mauvaise qualité [R ; Code 2010-033]. Les obligations de démantèlement de l’opérateur mauritanien ne sont donc pas décrites ici.</p>
+<h3 class="sub">Apport géologique à l’abandon définitif</h3>
+<p>Un puits est abandonné définitivement lorsque ses zones à hydrocarbures sont isolées et que ses barrières sont vérifiées. La réglementation norvégienne exige que les puits soient sécurisés avant l’abandon. Les puits d’exploration qui n’ont pas été abandonnés définitivement dans les deux ans suivant un abandon temporaire sont soumis à des règles supplémentaires, et les puits de production abandonnés après le 1er janvier 2014 doivent avoir leurs zones à hydrocarbures obturées définitivement dans un délai de trois ans s’ils ne sont pas surveillés en continu [R ; Havtil §88]. Les règles des autres régulateurs, comme la sous-partie américaine sur les bouchons de ciment, ne sont pas traitées ici.</p>
+<p>L’argile fluante est une roche qui flue dans l’espace annulaire entre le tubage de production et la formation et le scelle. Sur le plateau norvégien, elle est utilisée comme élément de barrière de puits depuis 2006. Les critères d’acceptation sont fixés dans la norme NORSOK D-010, révision 5 de 2021, tableau 52. La preuve d’une barrière d’argile fluante est une diagraphie ultrasonique ou d’adhérence (bond log) montrant un contact au-dessus du toit de ciment documenté. Trois des quatre opérateurs interrogés l’utilisent, et les stratégies diffèrent selon la teneur en smectite et en argile [G ; Reflekt pour Havtil, 2025 ; la base d’entretiens est une source <span class="ev ev-int">INT</span>]. L’argile fluante n’est pas une solution de remplacement universelle du ciment. Elle dépend de la formation et de la vérification par une diagraphie d’adhérence, et elle doit être acceptée au moyen d’un test.</p>
+<p>L’intégrité de la roche au-dessus du réservoir est contrôlée par des essais d’intégrité en pression et vérifiée par des diagraphies d’adhérence [G ; Reflekt 2025]. Le concept de barrière de la réglementation exige que les barrières testées soient suffisamment indépendantes, et que l’état de chaque barrière soit testé, vérifié et documenté lors de la passation [R ; Havtil §85].</p>
+<p>L’abandon de Chinguetti est certifié par Lloyd’s Register comme réalisé conformément à la norme NORSOK D-010 [O ; SMH, non daté].</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Assimiler « arrêt de production » à « démantelé ». Réduire les étapes 2 à 4 à une seule date. Qualifier une dérogation d’« abandon achevé ». Présenter l’argile fluante comme une solution de remplacement universelle du ciment.</p>
+<h2 class="sec" id="s20.6"><span class="n">20.6</span>Stockage géologique du dioxyde de carbone et sa surveillance</h2>
+<aside class="side"><span class="k">Termes clés · français / anglais</span><dl><dt>complexe de stockage</dt><dd><span class="fr">angl. storage complex</span></dd><dt>panache</dt><dd><span class="fr">angl. plume</span></dd><dt>injectivité</dt><dd><span class="fr">angl. injectivity</span></dd><dt>roche de couverture</dt><dd><span class="fr">angl. caprock</span></dd></dl></aside>
+<h3 class="sub">Le complexe de stockage</h3>
+<p>La directive européenne relative au stockage géologique du CO₂ définit le site de stockage et le domaine géologique environnant qui peut influer sur l’intégrité et la sécurité du stockage. Les orientations de la Commission ajoutent que le complexe doit inclure le volume dans lequel un panache de CO₂ peut être présent [R ; directive UE 2009/31/CE, art. 3(6), citée dans une décision de l’AELE]. Le complexe est donc plus étendu que le réservoir. Il comprend les couvertures, les terrains sus-jacents et les environs, et le géologue doit décrire chacun d’eux.</p>
+<h3 class="sub">Sleipner</h3>
+<p>Le champ de Sleipner, dans la mer du Nord norvégienne, injecte environ 1 Mt de CO₂ par an depuis 1996 dans le sable d’Utsira, un aquifère salin. Le CO₂ est séparé du gaz naturel en raison de la taxe carbone norvégienne sur les activités en mer. À la fin de 2011, plus de 13 Mt avaient été injectées [P/R ; Chadwick et Eiken 2013]. La roche de couverture est une argilite d’extension limitée au bassin, épaisse de 50 à 100 m, et les terrains sus-jacents se situent vers 700 m. Aucun indice sismique de migration vers les terrains sus-jacents n’avait été trouvé jusque vers 2010 <span class="ev ev-ok">OBS</span><span class="evn">Chadwick et Eiken 2013</span>.</p>
+<p>La surveillance a comporté des campagnes sismiques 3D en 1994 (l’état de référence), 1999, 2001, 2002, 2004, 2006, 2008 et 2010 ; de la gravimétrie sur le fond marin en 2002, 2005 et 2009, alors que 5,19, 7,74 et 11,05 Mt avaient été injectées ; des levés électromagnétiques ; de l’imagerie du fond marin en 2006 ; et des vidéos par ROV <span class="ev ev-ok">OBS</span><span class="evn">Chadwick et Eiken 2013</span>. Il n’y a pas de surveillance de la pression au fond du puits. Les décalages en temps des réflexions sismiques, 0,097 ms en 2001 et 0,175 ms en 2006, impliquent une hausse de pression inférieure à 0,1 MPa, ce qui est cohérent avec une large connexion hydraulique dans l’aquifère [P ; Chadwick et al. 2012 ; l’interprétation est <span class="ev ev-int">INT</span>].</p>
+<h3 class="sub">Northern Lights</h3>
+<p>Le projet Northern Lights prévoit de stocker le CO₂ dans la formation de Cook du groupe de Dunlin, avec une extension possible dans la formation de Johansen, sur le champ d’Aurora, à environ 100 km au large et à une profondeur d’environ 2 700 m. Le projet de permis, tel qu’examiné par l’Autorité de surveillance AELE en avril 2025, autorise 37,5 Mt de CO₂ sur 25 ans à raison de 1,5 Mt par an, avec un maximum de 4 920 t par jour. Le complexe de stockage comprend la formation de Statfjord, et la formation de Drake est la couverture principale [I ; décision de l’ESA 040/25/COL]. Le projet de permis limite l’injection par la pression et par la vitesse de migration, et non par la capacité totale [I ; ESA].</p>
+<p>Le plan de surveillance comprend la pression et la température en continu dans le puits, des contrôles périodiques de l’intégrité du puits et de l’injectivité, des campagnes sismiques avant que le volume stocké n’atteigne 5, 15, 25 et 37,5 Mt et une fois après la fin des opérations, la détection de bulles sur le fond marin et des levés par ROV, ainsi qu’une mise à jour du plan tous les cinq ans [I ; ESA]. Le permis impose à l’opérateur de poursuivre la surveillance pendant au moins 20 ans après la fermeture, sauf si un confinement permanent complet est démontré. L’ESA note que le CO₂ devrait migrer latéralement au-delà du complexe défini par la licence au fil du temps, et elle demande des éclaircissements sur ce point [I ; ESA].</p>
+<p>L’arithmétique du permis est simple. À 1,5 Mt par an, 37,5 Mt sont atteintes au bout de 25 ans. Le débit moyen est de 4 107 t par jour, et le maximum vaut 1,20 fois cette moyenne [CALC]. Les déclencheurs sismiques à 5, 15, 25 et 37,5 Mt seraient atteints au bout de 3,3, 10,0, 16,7 et 25,0 ans au débit nominal. Ce sont des durées nominales et non un calendrier.</p>
+<p>L’opérateur du projet a annoncé le 6 mai 2025 que les permis étaient confirmés, et le 25 août 2025 que le premier CO₂ avait été injecté et stocké [O ; Northern Lights]. Le texte définitif du permis et les données postérieures au démarrage n’ont pas été obtenus.</p>
+<p><strong>Modes de défaillance à enseigner.</strong> Présenter le stockage du CO₂ comme un sujet purement de réservoir ; le complexe comprend les couvertures et les environs. Prendre la masse injectée pour la capacité ; le projet de permis limite l’injection par la pression et la vitesse de migration. Citer Sleipner comme preuve de confinement dans d’autres contextes. Traiter un projet de permis comme définitif.</p>
+<p><strong>Vérification de l’équation.</strong> Le débit moyen d’injection est la masse stockée divisée par le temps écoulé :</p>
+<div class="eq wide"><div class="m">$$\bar{r} = \frac{M}{t}\tag{20.3}$$</div></div>
+<p>Pour Sleipner, 13 Mt sur 15,1 à 15,9 ans donnent 0,82 à 0,86 Mt par an, ce qui est cohérent avec « environ 1 Mt par an » [CALC].</p>
+<h2 class="sec">Résumé du chapitre</h2>
+<ul class="plain"><li><span>Le géologue doit observer, interpréter et signaler les signes d’un puits qui devient dangereux. Le devoir d’arrêter appartient à tous les présents sur l’appareil de forage, et pas seulement au représentant de la compagnie.</span></li><li><span>Le H₂S a une limite à court terme, une limite en moyenne et un niveau d’alarme, et chacun se mesure différemment. Une moyenne basse n’efface pas un pic.</span></li><li><span>Une décision d’arrêt des travaux est consignée avec ses lectures, son heure, les personnes informées et la source, si elle est connue.</span></li><li><span>Le démantèlement compte cinq étapes, et chacune est datée par sa source. Une date est une déclaration de l’opérateur tant que le régulateur ne l’a pas confirmée.</span></li><li><span>L’abandon définitif dépend de barrières vérifiées. L’argile fluante est une barrière vérifiée, et non un substitut du ciment, et elle exige une diagraphie d’adhérence.</span></li><li><span>Un complexe de stockage de CO₂ comprend les couvertures et les environs. La surveillance est planifiée en volume et en temps, et un projet de permis n’est pas un permis définitif.</span></li></ul>
+<h2 class="sec">Liens avec les autres chapitres</h2>
+<ul class="plain"><li><span><strong>Chapitre 5 (Propriétés des réservoirs).</strong> Le réservoir de stockage et ses couvertures, pour le stockage du CO₂.</span></li><li><span><strong>Chapitre 8 (Surpression et couvertures).</strong> La mécanique du comportement des couvertures sous injection.</span></li><li><span><strong>Chapitre 11 (Études de cas).</strong> La découverte de Chinguetti et ses dates.</span></li><li><span><strong>Chapitre 13 (Ressources).</strong> La classification des ressources de stockage, qui n’est pas le permis d’injection.</span></li><li><span><strong>Chapitre 14 (Pression et préparation du puits).</strong> La prévision des risques peu profonds et les menaces pour le puits.</span></li><li><span><strong>Chapitre 15 (Forage).</strong> La mécanique des venues et les barrières de contrôle de puits.</span></li><li><span><strong>Chapitre 16 (Mud logging).</strong> La détection des gaz et les niveaux d’alarme sur le site de forage.</span></li><li><span><strong>Chapitre 21 (Synthèse des cas).</strong> Les récits complets des cas, qui utilisent les dates et le vocabulaire de ce chapitre.</span></li></ul>
+<h2 class="sec">Questions de révision</h2>
+<!--RQ-->
+<p><strong>Niveau 1 — Connaissances.</strong></p>
+<ol class="qs2"><li><span>Définissez l’arrêt de production et nommez les quatre étapes suivantes avec leurs équivalents anglais. [CoP, cessation of production ; puis P&amp;A, removal, onshore dismantling et residual liability.]</span></li><li><span>Indiquez la TWA sur huit heures et la STEL sur quinze minutes du Royaume-Uni pour le H₂S, en ppm et en mg m⁻³. <span class="ans">[5 ppm (7 mg m⁻³) et 10 ppm (14 mg m⁻³).]</span></span></li><li><span>Qu’interdit la décision OSPAR 98/3, et pour quelles structures un permis peut-il accorder une dérogation ? [L’immersion ou le maintien en place des installations, sauf sous permis ; les embases des installations en acier de plus de 10 000 tonnes mises en place avant le 9 février 1999, et les installations gravitaires en béton.]</span></li></ol>
+<p><strong>Niveau 2 — Explication.</strong></p>
+<ol class="qs2" start="4"><li><span>Pourquoi une moyenne sur huit heures inférieure à 5 ppm peut-elle coexister avec une exposition au niveau d’alarme ? [La moyenne dilue un pic bref ; la limite à court terme et l’alarme réagissent au pic.]</span></li><li><span>Distinguez une limite d’exposition d’un seuil d’alarme. [Une limite d’exposition est une valeur légale ou recommandée ; un seuil d’alarme est un choix de conception fait dans le plan de l’opérateur.]</span></li><li><span>Expliquez pourquoi les travaux sur les puits de Brent Charlie ont commencé avant son arrêt de production. [Les étapes se chevauchent ; la formulation de l’opérateur place le début des travaux sur les puits fin 2017, avant l’arrêt de 2021.]</span></li><li><span>Pourquoi l’argile fluante n’est-elle acceptée comme barrière qu’avec une vérification ? [Son étanchéité dépend de la formation et d’un contact au-dessus du toit de ciment, montré par une diagraphie d’adhérence.]</span></li><li><span>Définissez le complexe de stockage et dites pourquoi il est plus étendu que le réservoir. [Il comprend les couvertures et les environs qui influent sur l’intégrité et où le panache peut être présent.]</span></li></ol>
+<p><strong>Niveau 3 — Décision.</strong></p>
+<ol class="plain" start="9"><li><span>Dans l’exemple résolu 20.1, à quelle ligne faites-vous remonter l’alerte, et à quelle ligne arrêtez-vous les travaux ? Justifiez votre choix. [Remonter l’alerte en L2 (10 ppm au détecteur fixe, ou la lecture portable de 15 ppm) ; arrêter les travaux en L3, 21 ppm au détecteur fixe à 45 minutes.]</span></li><li><span>La rupture de forage et la hausse du gaz dans l’exemple résolu 20.1 se sont accompagnées d’un contrôle de débit négatif. Qu’écrivez-vous dans le journal, et que n’écrivez-vous pas ? [Écrire les lectures, le contrôle de débit et les données H₂S ; ne pas parler de venue.]</span></li><li><span>À l’aide du tableau 20.2, donnez l’intervalle d’années entre l’arrêt de Chinguetti et l’abandon de ses puits, et dites pourquoi il s’agit d’un intervalle. [Environ deux à quatre ans, selon la formulation des dates d’abandon ; c’est un intervalle parce que la source donne des années et non des jours.]</span></li><li><span>Northern Lights : nommez trois méthodes de surveillance et les seuils de volume déclenchant des campagnes sismiques. [Pression et température du puits, levés du fond marin et contrôles d’injectivité ; sismique à 5, 15, 25 et 37,5 Mt.]</span></li></ol>
+<h2 class="sec">Références</h2>
+<p>Havtil (Autorité norvégienne de sécurité pétrolière). Activities Regulations §§83–88 et directives (dernière modification le 18 décembre 2024). [I ; REG].</p>
+<p>Havtil. Reflekt AS (Dick, G.) (2025). Knowledge acquisition for qualification and use of creeping shale as a well barrier element on the Norwegian shelf. [G].</p>
+<p>DNV GL (2020). Mapping of well control competence. Rapport 2020-0635 pour la Petroleum Safety Authority. [G].</p>
+<p>BSEE (2023). Safety Alert No. 464: unexpected H₂S detection at offshore facilities. [I].</p>
+<p>Chadwick, R.A. &amp; Eiken, O. (2013). Offshore CO₂ storage: Sleipner natural gas field beneath the North Sea. In Gluyas, J. &amp; Mathias, S. (éd.), <em>Geological Storage of Carbon Dioxide</em>, Woodhead, 227–253. [P/R].</p>
+<p>Chadwick, R.A., Williams, G.A., Williams, J.D.O. &amp; Noy, D.J. (2012). <em>International Journal of Greenhouse Gas Control</em> 10, 374–388. DOI 10.1016/j.ijggc.2012.06.022. [P].</p>
+<p>EFTA Surveillance Authority (9 avril 2025). Décision 040/25/COL, avis sur le projet de permis de stockage de CO₂ sur le champ d’Aurora. [I].</p>
+<p>HSE (2020). EH40/2005: Workplace exposure limits, 4e édition. [R ; REG].</p>
+<p>IOGP. Life-Saving Rules. [I].</p>
+<p>NIOSH (archives). 1988 OSHA PEL project: hydrogen sulfide. [G].</p>
+<p>Northern Lights JV et Equinor (6 mai 2025 ; 25 août 2025). Communiqués de presse. [O].</p>
+<p>OSPAR Commission. Decision 98/3 on the disposal of disused offshore installations (copie hébergée par le régulateur norvégien). [I ; REG].</p>
+<p>OSPAR Commission. Offshore industry response, Quality Status Report 2023. [I].</p>
+<p>Shell U.K. Ltd (2017). Brent Field Decommissioning Programmes, projet soumis à consultation, rapport BDE-F-GEN-AA-5880-00015. [O].</p>
+<p>Shell U.K. Ltd (2018). Brent Field Topsides Decommissioning Programme, version définitive. [O].</p>
+<p>Shell U.K. Ltd. Déclarations environnementales annuelles 2022, 2023 et 2025 (OSPAR). [O].</p>
+<p>SMH (Société Mauritanienne des Hydrocarbures). Page sur l’abandon (non datée). [O].</p>
+<p>Title 30 CFR §250.490 (sulfure d’hydrogène) et §250.1930 (droit d’arrêt des travaux). [R ; REG].</p>
+<p>Acuna, C., et al. (2023). The Northern Lights: how we built a robust monitoring and response plan. IEAGHG Offshore CO₂ Storage Workshop, diapositives. [O ; C].</p>
+<h2 class="sec">Glossaire · français / anglais</h2>
+<div class="gloss wide"><span class="h">Français</span><span class="h">Anglais</span><span>abandon définitif (P&amp;A)</span><span class="fr">permanent abandonment (P&amp;A)</span><span>argile fluante (creeping shale)</span><span class="fr">creeping shale</span><span>arrêt de production</span><span class="fr">cessation of production (CoP)</span><span>boue à base d’huile (OBM)</span><span class="fr">oil-based mud (OBM)</span><span>complexe de stockage</span><span class="fr">storage complex</span><span>convention OSPAR</span><span class="fr">OSPAR Convention</span><span>couverture (caprock)</span><span class="fr">caprock</span><span>démantèlement</span><span class="fr">decommissioning</span><span>dérogation</span><span class="fr">derogation</span><span>diagramme en nœud papillon</span><span class="fr">bow-tie diagram</span><span>droit d’arrêt de travail</span><span class="fr">stop-work authority</span><span>IDLH</span><span class="fr">IDLH</span><span>incident de contrôle de puits</span><span class="fr">well-control incident</span><span>injectivité</span><span class="fr">injectivity</span><span>limite d’exposition à court terme (STEL)</span><span class="fr">short-term exposure limit (STEL)</span><span>moyenne pondérée dans le temps (TWA)</span><span class="fr">time-weighted average (TWA)</span><span>mud logger</span><span class="fr">mud logger</span><span>panache</span><span class="fr">plume</span><span>règle de sauvetage vitale</span><span class="fr">life-saving rule</span><span>représentant de la compagnie</span><span class="fr">company representative</span><span>risque imminent</span><span class="fr">imminent risk</span><span>rôles sur le site de forage</span><span class="fr">wellsite roles</span><span>sulfure d’hydrogène (H₂S)</span><span class="fr">hydrogen sulphide (H₂S)</span><span>tas de déblais</span><span class="fr">cuttings pile</span></div>
+
+</div>
+</article>
