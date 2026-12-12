@@ -1,0 +1,628 @@
+<article class="chapter" id="ch20" data-num="20" lang="ar" dir="rtl">
+<header class="opener">
+<div class="op-fig"><svg viewBox="0 0 1740 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مخطط لتسلسل إنذار مبكر في موقع البئر"><rect x="60" y="60" width="1620" height="860" fill="#F5F1E8" fill-opacity=".55" stroke="#1F2023" stroke-opacity=".35" stroke-width="1.4"/><rect x="120" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="142" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">لاحِظ</text><text x="142" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">الغاز، ROP، التدفق</text><rect x="480" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1E4D52" stroke-width="2.5"/><text x="502" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1E4D52">فسِّر</text><text x="502" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">إشارة، لا سبب بعد</text><rect x="840" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#A65A2E" stroke-width="2.5"/><text x="862" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#A65A2E">قرِّر</text><text x="862" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">سُلَّم L0 إلى L3</text><rect x="1200" y="380" width="300" height="170" rx="14" fill="#FFFFFF" stroke="#1F2023" stroke-width="2.5"/><text x="1222" y="430" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">دوِّن</text><text x="1222" y="480" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".75" font-size="20">القراءات، الوقت، من أُبلِغ</text><path d="M430 465 L470 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M790 465 L830 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><path d="M1150 465 L1190 465" stroke="#1F2023" stroke-opacity=".6" stroke-width="4"/><text x="120" y="650" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023">يُدوَّن قرار إيقاف العمل مع قراءاته</text><text x="120" y="700" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".7">المتوسط المنخفض لا يُلغي ذروة قصيرة</text><text x="120" y="900" font-family="'Geist Mono', 'DejaVu Sans Mono', monospace" font-size="24" fill="#1F2023" fill-opacity=".55" font-size="20">مخطط؛ السُّلَّم أداة تعليمية</text></svg><span class="tag t-orig">أصلي · مفاهيمي</span></div>
+<p class="cap"><span class="no">الشكل 20.0</span><span class="lead">كثيرًا ما يكون الجيولوجي أول من يرى أن البئر تتحول إلى خطر، وواجبه أن يرى ذلك مبكرًا وأن يقول ما هو.</span> مخطط لتسلسل إنذار مبكر في موقع البئر، من قراءة غاز إلى قرار إيقاف العمل (رسم مفاهيمي أصلي؛ قيم مُختلَقة، لا حدث حقيقي).<span class="src">أصلي. <span class="tag t-orig">أصلي · مفاهيمي</span></span></p>
+<div class="op-intro"><div><p>قراءة غاز ترتفع، وعينة تتغير، وتدفق لا يطابق حجم الأحواض: كلٌّ منها ملاحظة صغيرة قد تسبق حدثًا خطيرًا. وليس واجب الجيولوجي إصلاح البئر، بل أن يرى الإشارة مبكرًا، وأن يقول ما هي وما ليست هي، وأن يتأكد من أن الأشخاص الذين يتحكمون في البئر على علم بها.</p><p>يعرض هذا الفصل ذلك الواجب. ويتناول الأدوار في موقع البئر، والإنذار المبكر بالضغط والغازات السامة، ومبدأ إيقاف العمل والإبلاغ الذي يليه، وإدارة التصريفات البيئية، ودورة حياة المنشأة البحرية من الإنتاج إلى إيقاف التشغيل والتفكيك مع المساهمة الجيولوجية في هجر الآبار، والتخزين الجيولوجي لثاني أكسيد الكربون ورصده. والمصادر تنظيمية وتشغيلية، والأمثلة تبيّن ما تشترطه الجهة التنظيمية؛ وليست دليلًا لأي مشغّل.</p><p>في نهاية هذا الفصل ينبغي أن يكون الطالب قادرًا على:</p></div>
+<div class="lo"><h3>أهداف التعلم</h3><p class="pre">بعد دراسة هذا الفصل ينبغي أن تكون قادرًا على:</p><ol><li>وصف الأدوار في موقع البئر التي تحمل البيانات والصلاحية، وبيان أين ينتهي واجب الجيولوجي.</li><li>ذكر مقاييس التعرض لـH₂S (TWA وSTEL والحد الأقصى المطلق وIDLH)، والتحويل بين ppm وmg m⁻³، والتمييز بين حد التعرض ونقطة ضبط الإنذار.</li><li>تطبيق قرار إيقاف العمل على قراءة غاز مرتفعة، وكتابة قيد السجل الذي يدوّنه.</li><li>تسمية المراحل الخمس لإيقاف التشغيل والتفكيك، وبيان الأدلة التي تدعم كل مرحلة.</li><li>شرح المدخلات الجيولوجية في الهجر الدائم، بما في ذلك حاجز الطفل الزاحف والتحقق منه.</li><li>تعريف مجمّع تخزين CO₂، وبيان لماذا يكون أوسع من مكمنه ولماذا لا يكون مشروع التصريح تصريحًا نهائيًا.</li></ol></div></div>
+<ol class="op-toc"><li><b>20.1</b>الأدوار والمسؤوليات في موقع البئر</li><li><b>20.2</b>المخاطر الجيولوجية والإنذار المبكر</li><li><b>20.3</b>صلاحية إيقاف العمل والإبلاغ عن الحوادث</li><li><b>20.4</b>الإدارة البيئية</li><li><b>20.5</b>دورة حياة إيقاف التشغيل والتفكيك والمساهمة الجيولوجية في الهجر</li><li><b>20.6</b>التخزين الجيولوجي لثاني أكسيد الكربون ورصده</li></ol>
+</header>
+<div class="chapter-body">
+<div class="panel box conv wide"><span class="lbl">الإطار 20.1 · خمس قواعد مستخدمة في هذا الفصل كله</span><ul class=""><li><span>التعرض المتوسط المنخفض لا يجعل التعرض القصير آمنًا. اقرأ فترة حساب المتوسط والذروة.</span></li><li><span>نقطة ضبط الإنذار خيار تصميمي؛ أما حد التعرض فقيمة قانونية أو موصى بها. لا تخلط بينهما.</span></li><li><span>إيقاف العمل فعلٌ يُنتظر من الجيولوجي القيام به عند بلوغ حدٍّ ما. وهو ليس الملاذ الأخير.</span></li><li><span>التاريخ الوارد في برنامج إيقاف التشغيل والتفكيك تصريحٌ من المشغّل إلى أن يؤكده سجل الجهة التنظيمية. اذكر درجة دقته.</span></li><li><span>مشروع التصريح ومسودة التشاور والمقترح ليست قرارات نهائية. قل أيها قرأت.</span></li></ul></div>
+<h2 class="sec" id="s20.1"><span class="n">20.1</span>الأدوار والمسؤوليات في موقع البئر</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>الأدوار في موقع البئر</dt><dd><span class="fr">en. wellsite roles · fr. rôles sur le site de forage</span></dd><dt>حادث التحكم في البئر</dt><dd><span class="fr">en. well-control incident · fr. incident de contrôle de puits</span></dd><dt>ممثل الشركة</dt><dd><span class="fr">en. company representative · fr. représentant de la compagnie</span></dd><dt>مسجّل الطين (mud logger)</dt><dd><span class="fr">en. mud logger · fr. mud logger</span></dd></dl></aside>
+<p>تشترط اللوائح النرويجية للأنشطة أن يرصد الطرف المسؤول بيانات الحفر والبئر ويجمعها للتحقق من تنبؤ البئر. ويجب رصد البيانات التي قد تدل على حادث في التحكم في البئر وتسجيلها ومعالجتها [R؛ Havtil, Activities Regulations §84 والإرشادات]. وواجب الجيولوجي في جمع هذه البيانات والإبلاغ عنها مستمَدٌّ من هذا النص، وهو تفسير للواجب لا نصٌّ عليه <span class="ev ev-int">INT</span>.</p>
+<p>تمنح اللائحة الأمريكية للعمليات البحرية جميع العاملين صلاحية إيقاف العمل الذي يشكل خطرًا وشيكًا، دون خوف من الانتقام. ويجب على المسؤول عن العمل إيقافه بطريقة منظمة وآمنة [R؛ 30 CFR 250.1930]. ويختلف النظامان في التفاصيل، لكن كليهما يمنح العاملين على جهاز الحفر، لا ممثل الشركة وحده، واجب الإيقاف.</p>
+<p>وجد مسح أُجري لصالح الجهة التنظيمية النرويجية أن فئات وظيفية مثل مشرف الحفر ومسجّل الطين موجودة في الصناعة، وأنه يُتوقَّع تحديد دور مسجّل الطين في التحكم في البئر تحديدًا رسميًا. وأفاد المشاركون بأنهم لم يكونوا دائمًا على علم بدور رسمي [G؛ DNV GL 2020]. ولا يعرّف المسح جيولوجي الموقع، ولم يُعثر لهذا الفصل على نص صادر عن جهة تنظيمية أو مشغّل يعرّف هذا الدور. ولذلك فالمسؤوليات المذكورة أدناه مستمَدّة من اللوائح، وينبغي أن يحل محلها دليل المشغّل حين يتوفر.</p>
+<p>تختلف المسميات الوظيفية بين المشغّلين والبلدان. وينبغي للجيولوجي أن يقرأ أوصاف الأدوار لدى المشغّل في كل بئر، وألا يفترض أن المسمى يحمل الواجبات نفسها في كل مكان.</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> تقديم مسمى الدور على أنه عالمي. الإيحاء بأن الجيولوجي يدير الاستجابة للتحكم في البئر. افتراض أن واجبات مسجّل الطين في التحكم في البئر مكتوبة على كل جهاز حفر.</p>
+<h2 class="sec" id="s20.2"><span class="n">20.2</span>المخاطر الجيولوجية والإنذار المبكر</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>كبريتيد الهيدروجين (H₂S)</dt><dd><span class="fr">en. hydrogen sulphide (H₂S) · fr. sulfure d’hydrogène (H₂S)</span></dd><dt>المتوسط المرجح زمنياً (TWA)</dt><dd><span class="fr">en. time-weighted average (TWA) · fr. moyenne pondérée dans le temps (TWA)</span></dd><dt>حد التعرض قصير المدى (STEL)</dt><dd><span class="fr">en. short-term exposure limit (STEL) · fr. limite d’exposition à court terme (STEL)</span></dd><dt>IDLH (خطر فوري على الحياة والصحة)</dt><dd><span class="fr">en. IDLH · fr. IDLH</span></dd><dt>مخطط ربطة العنق (bow-tie)</dt><dd><span class="fr">en. bow-tie diagram · fr. diagramme en nœud papillon</span></dd></dl></aside>
+<h3 class="sub">كبريتيد الهيدروجين</h3>
+<p>كبريتيد الهيدروجين (H₂S) غاز عديم اللون قابل للاشتعال ذو رائحة البيض الفاسد، ويوجد في رواسب النفط والغاز الطبيعية [G؛ أرشيف NIOSH]. وتختلف حدود التعرض له من بلد إلى آخر. ففي المملكة المتحدة يبلغ حد مكان العمل 5 ppm في المتوسط على مدى ثماني ساعات (المتوسط المرجح زمنياً، TWA)، و10 ppm في المتوسط على مدى خمس عشرة دقيقة (حد التعرض قصير المدى، STEL) [R؛ HSE EH40/2005، الطبعة الرابعة 2020؛ لم يُتحقق من طبعة أحدث]. أما حد التعرض الموصى به من NIOSH الأمريكي فهو حد أقصى مطلق قدره 10 ppm على مدى عشر دقائق [G؛ أرشيف NIOSH].</p>
+<p>تعدّ اللائحة الأمريكية للعمليات البحرية H₂S موجودًا حيث يمكن أن تنتج العمليات 20 ppm أو أكثر في الجو، ولها فئتان منفصلتان لحالتي «غير موجود» و«غير معروف». ويجب أن تحدد خطة المشغّل الإجراءات عند 20 ppm، والإنذارات، ومناطق الإحاطة. وتحدد اللائحة أيضًا رصدًا مكثفًا لثاني أكسيد الكبريت عند 2 ppm، والحماية أو الإخلاء عند 5 ppm [R؛ 30 CFR 250.490]. ويعطي تنبيه السلامة الصادر عن الجهة التنظيمية في مايو 2023 نقاط ضبط إنذار نموذجية قدرها 20 ppm للكواشف الثابتة و10 ppm للمحمولة، وتركيزًا خطرًا فوريًا (IDLH) قدره 100 ppm، وقراءات حوادث من 124 إلى 250 ppm أبلغ عنها مشغّلون [I؛ BSEE Safety Alert 464]. ويسجل التنبيه أيضًا أن H₂S قد يتكوّن على نحو غير متوقع من النشاط الميكروبي في الخزانات وقيعان السفن، حتى في المنشآت المسجلة على أنها خالية من H₂S. ولم يُعثر على قاعدة موريتانية بشأن H₂S.</p>
+<p>يستخدم التحويل من أجزاء في المليون إلى مليغرامات في المتر المكعب الكتلةَ المولية لـH₂S، وهي 34.08 g mol⁻¹، والحجمَ المولي عند 20 °C و101.325 kPa، وهو 24.055 L mol⁻¹:</p>
+<div class="eq wide"><div class="m">$$C\,[\mathrm{mg\,m^{-3}}] = C\,[\mathrm{ppm}] \times \frac{34.08}{24.055}\tag{20.1}$$</div></div>
+<p>ويعطي ذلك 7.08 mg m⁻³ لـ5 ppm و14.17 mg m⁻³ لـ10 ppm، وهما تتفقان مع القيمتين البريطانيتين 7 و14 mg m⁻³ في حدود التقريب [CALC].</p>
+<p>المتوسط على مدى ثماني ساعات هو المجموع المرجح زمنياً للتراكيز:</p>
+<div class="eq wide"><div class="m">$$\mathrm{TWA} = \frac{\sum_i C_i\, t_i}{8\ \mathrm{h}}\tag{20.2}$$</div></div>
+<p>والمتوسط على مدى خمس عشرة دقيقة هو متوسط القراءات في آخر خمس عشرة دقيقة. وهو تقريب حين تكون القراءات نقاطًا لا تسجيلًا متصلًا [K؛ CALC].</p>
+<h3 class="sub">الغاز الضحل ورصد التدفق المفاجئ</h3>
+<p>تشترط اللائحة النرويجية أن يخطط الطرف المسؤول تدابير ضد الغاز الضحل، بحيث يمنع تصميم البئر ومعاملات الحفر الغازَ من تعريض الأشخاص أو البيئة أو المنشأة للخطر [R؛ Havtil §83]. ويُعالَج التنبؤ بالغاز الضحل في الفصل 14، والكشف عنه أثناء الحفر في الفصل 16. وتشترط اللائحة نفسها رصدًا مستمرًا للبيانات التي قد تدل على تدفق مفاجئ، وتشترط اختبار الحواجز وأن تكون مستقلة بقدر كافٍ. وإذا أخفق حاجز، فلا يجوز تنفيذ إلا الأعمال التي تعيده [R؛ Havtil §§84–85]. أما آلية التدفق المفاجئ ففي الفصل 15.</p>
+<p>الشكل 20.1 مخطط ربطة عنق لحدث تحكم في البئر. وتتبع أسماء حواجزه اللوائح النرويجية، والشكل غير مأخوذ من المعيار الصناعي NORSOK D-010.</p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:49:13.885218</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">مخطط ربطة العنق لفقدان التحكم في البئر (مخطط)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 13.4784 87.449708 
+L 90.2016 87.449708 
+Q 94.3488 87.449708 94.3488 83.302715 
+L 94.3488 42.869537 
+Q 94.3488 38.722544 90.2016 38.722544 
+L 13.4784 38.722544 
+Q 9.3312 38.722544 9.3312 42.869537 
+L 9.3312 83.302715 
+Q 9.3312 87.449708 13.4784 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(25.24875 61.180266)">ضغط التكوين</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(22.836813 67.901798)">يتجاوز وزن الطين</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.1584 92.633448 
+L 183.5136 92.633448 
+Q 187.6608 92.633448 187.6608 88.486456 
+L 187.6608 53.237018 
+Q 187.6608 49.090025 183.5136 49.090025 
+L 117.1584 49.090025 
+Q 113.0112 49.090025 113.0112 53.237018 
+L 113.0112 88.486456 
+Q 113.0112 92.633448 117.1584 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(128.381625 69.023944)">وزن الطين</text>
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(135.596953 75.505421)">والرصد</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 13.4784 160.022079 
+L 90.2016 160.022079 
+Q 94.3488 160.022079 94.3488 155.875086 
+L 94.3488 115.441908 
+Q 94.3488 111.294915 90.2016 111.294915 
+L 13.4784 111.294915 
+Q 9.3312 111.294915 9.3312 115.441908 
+L 9.3312 155.875086 
+Q 9.3312 160.022079 13.4784 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="137.113403" transform="rotate(-0 51.84 137.113403)">الغاز الضحل</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.1584 165.20582 
+L 183.5136 165.20582 
+Q 187.6608 165.20582 187.6608 161.058827 
+L 187.6608 125.80939 
+Q 187.6608 121.662397 183.5136 121.662397 
+L 117.1584 121.662397 
+Q 113.0112 121.662397 113.0112 125.80939 
+L 113.0112 161.058827 
+Q 113.0112 165.20582 117.1584 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="144.837054" transform="rotate(-0 150.336 144.837054)">تصميم أنابيب التغليف</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 13.4784 232.59445 
+L 90.2016 232.59445 
+Q 94.3488 232.59445 94.3488 228.447458 
+L 94.3488 188.014279 
+Q 94.3488 183.867287 90.2016 183.867287 
+L 13.4784 183.867287 
+Q 9.3312 183.867287 9.3312 188.014279 
+L 9.3312 228.447458 
+Q 9.3312 232.59445 13.4784 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="51.84" y="209.685775" transform="rotate(-0 51.84 209.685775)">الشفط أثناء المناورة</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 117.1584 237.778191 
+L 183.5136 237.778191 
+Q 187.6608 237.778191 187.6608 233.631198 
+L 187.6608 198.381761 
+Q 187.6608 194.234768 183.5136 194.234768 
+L 117.1584 194.234768 
+Q 113.0112 194.234768 113.0112 198.381761 
+L 113.0112 233.631198 
+Q 113.0112 237.778191 117.1584 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="150.336" y="217.409425" transform="rotate(-0 150.336 217.409425)">إجراءات المناورة</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 186.624 138.250367 
+L 311.04 174.536553 
+L 186.624 210.822739 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #a65a2e; stroke: #1f2023; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(218.501188 172.766827)">فقدان</text>
+    <text style="font-weight: 600; font-size: 5.2px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #f5f1e8" transform="translate(210.861656 179.008248)">التحكم في البئر</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 324.5184 92.633448 
+L 390.8736 92.633448 
+Q 395.0208 92.633448 395.0208 88.486456 
+L 395.0208 53.237018 
+Q 395.0208 49.090025 390.8736 49.090025 
+L 324.5184 49.090025 
+Q 320.3712 49.090025 320.3712 53.237018 
+L 320.3712 88.486456 
+Q 320.3712 92.633448 324.5184 92.633448 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="72.264682" transform="rotate(-0 357.696 72.264682)">إغلاق BOP</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 417.8304 87.449708 
+L 504.9216 87.449708 
+Q 509.0688 87.449708 509.0688 83.302715 
+L 509.0688 42.869537 
+Q 509.0688 38.722544 504.9216 38.722544 
+L 417.8304 38.722544 
+Q 413.6832 38.722544 413.6832 42.869537 
+L 413.6832 83.302715 
+Q 413.6832 87.449708 417.8304 87.449708 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="461.376" y="64.541032" transform="rotate(-0 461.376 64.541032)">الانفجار</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 324.5184 165.20582 
+L 390.8736 165.20582 
+Q 395.0208 165.20582 395.0208 161.058827 
+L 395.0208 125.80939 
+Q 395.0208 121.662397 390.8736 121.662397 
+L 324.5184 121.662397 
+Q 320.3712 121.662397 320.3712 125.80939 
+L 320.3712 161.058827 
+Q 320.3712 165.20582 324.5184 165.20582 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="144.837054" transform="rotate(-0 357.696 144.837054)">إجراء الإخماد</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 417.8304 160.022079 
+L 504.9216 160.022079 
+Q 509.0688 160.022079 509.0688 155.875086 
+L 509.0688 115.441908 
+Q 509.0688 111.294915 504.9216 111.294915 
+L 417.8304 111.294915 
+Q 413.6832 111.294915 413.6832 115.441908 
+L 413.6832 155.875086 
+Q 413.6832 160.022079 417.8304 160.022079 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.464813 133.752638)">الانطلاق إلى</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(443.543938 140.474169)">البيئة</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 324.5184 237.778191 
+L 390.8736 237.778191 
+Q 395.0208 237.778191 395.0208 233.631198 
+L 395.0208 198.381761 
+Q 395.0208 194.234768 390.8736 194.234768 
+L 324.5184 194.234768 
+Q 320.3712 194.234768 320.3712 198.381761 
+L 320.3712 233.631198 
+Q 320.3712 237.778191 324.5184 237.778191 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #7fb7bc; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.4px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f2023" x="357.696" y="217.409425" transform="rotate(-0 357.696 217.409425)">بئر الإغاثة</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 417.8304 232.59445 
+L 504.9216 232.59445 
+Q 509.0688 232.59445 509.0688 228.447458 
+L 509.0688 188.014279 
+Q 509.0688 183.867287 504.9216 183.867287 
+L 417.8304 183.867287 
+Q 413.6832 183.867287 413.6832 188.014279 
+L 413.6832 228.447458 
+Q 413.6832 232.59445 417.8304 232.59445 
+z
+" clip-path="url(#pad9ca902e4)" style="fill: #f5f1e8; stroke: #55565b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.305125 206.325009)">الإصابات</text>
+    <text style="font-size: 5.6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; fill: #1f2023" transform="translate(447.624063 213.04654)">وخسارة الأصول</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="326.423865" transform="rotate(-0 20.736 326.423865)">أسماء الحواجز وفق Havtil §§83–86 وقاعدة إيقاف العمل الأمريكية؛ عامة، لا تخص جهاز حفر بعينه.</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 93.312 63.086126 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 186.624 70.861737 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 93.312 135.658497 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 186.624 143.434108 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 93.312 208.230868 
+L 196.992 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 186.624 216.00648 
+L 259.2 174.536553 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 321.408 174.536553 
+L 393.984 70.861737 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 393.984 70.861737 
+L 414.72 63.086126 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 321.408 174.536553 
+L 393.984 143.434108 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 393.984 143.434108 
+L 414.72 135.658497 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 321.408 174.536553 
+L 393.984 216.00648 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 393.984 216.00648 
+L 414.72 208.230868 
+" clip-path="url(#pad9ca902e4)" style="fill: none; stroke: #55565b; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">أصلي·مفاهيمي · التهديدات معرّفة في الفصلين 14 و15</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pad9ca902e4">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><span class="no">الشكل 20.1</span><span class="lead">مخطط ربطة العنق لفقدان التحكم في البئر.</span> التهديدات على اليسار، والحواجز الوقائية، والحدث الرئيسي وهو فقدان التحكم في البئر، وحواجز الاستعادة، والعواقب على اليمين. وتتبع أسماء الحواجز اللوائح النرويجية وقاعدة إيقاف العمل الأمريكية. والشكل تخطيطي وليس خطة حواجز خاصة بجهاز حفر بعينه.<span class="src">أصلي مفاهيمي. الحواجز: Havtil §§83–86 (نص مفتوح)؛ إيقاف العمل: 30 CFR 250.1930. لم يُستخدم NORSOK D-010 (D7، D112). <span class="tag t-orig">أصلي · مفاهيمي</span></span></figcaption></figure>
+<p><strong>الشكل 20.1 — مخطط ربطة العنق لفقدان التحكم في البئر</strong>. التهديدات على اليسار؛ والحواجز الوقائية؛ والحدث الرئيسي، فقدان التحكم في البئر؛ وحواجز الاستعادة؛ والعواقب على اليمين. وتتبع أسماء الحواجز لوائح Havtil §§83–86 وقاعدة إيقاف العمل الأمريكية. والشكل تخطيطي وليس خطة حواجز خاصة بجهاز حفر بعينه. والتهديدات معرّفة في الفصلين 14 و15.</p>
+<h3 class="sub">سُلَّم إنذار لـH₂S</h3>
+<p>يعرض الجدول 20.1 سُلَّمًا من الاستجابات لحدث H₂S مُختلَق. والسُّلَّم أداة تعليمية مبنية على العتبات المذكورة أعلاه. ولا تنشر أي جهة تنظيمية هذا السُّلَّم بعينه، وخطة H₂S لدى المشغّل لها الأولوية دائمًا.</p>
+<div class="panel we wide"><span class="lbl">مثال محلول 20.1 · <span class="t">حدث H₂S مع ارتفاع ROP والغاز</span> <span class="tag t-hyp">افتراضي · تعليمي</span></span><p>(افتراضي·تعليمي). جميع القراءات مُختلَقة. والسُّلَّم كالتالي. L0، أقل من 5 ppm: الاستمرار. L1، من 5 إلى أقل من 10 ppm: الاستمرار وتكثيف الرصد وإبلاغ المشرف. L2، 10 ppm أو أكثر: إبلاغ ممثل الشركة والحفّار، والتحقق من الكواشف. L3، 20 ppm أو أكثر عند كاشف ثابت: إيقاف العمل والتصعيد. L4، 100 ppm أو أكثر: طوارئ.</p></div>
+<div class="tbl wide"><p class="tcap"><span class="no">الجدول 20.1</span><b>H₂S والغاز ومعدل الاختراق على مدى 45 دقيقة، صفوف مختارة من حدث مُختلَق.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>الزمن (min)</th><th>MD لرأس الحفر (m)</th><th>ROP (m h⁻¹)</th><th>الغاز الكلي (وحدات)</th><th>H₂S الثابت (ppm)</th><th>H₂S المحمول (ppm)</th><th>متوسط 15 دقيقة للثابت (ppm)</th><th>متوسط 15 دقيقة للمحمول (ppm)</th><th>القرار</th></tr></thead><tbody><tr><td>0</td><td>3,120</td><td>14.0</td><td>40</td><td>0</td><td>0</td><td>0.0</td><td>0.0</td><td>L0</td></tr><tr><td>15</td><td>3,131</td><td>22.0</td><td>130</td><td>2</td><td>3</td><td>0.5</td><td>1.0</td><td>L0 (تغير مفاجئ في معدل الحفر؛ فحص التدفق: لا تدفق)</td></tr><tr><td>20</td><td>3,134</td><td>21.0</td><td>210</td><td>4</td><td>6</td><td>1.5</td><td>2.5</td><td>L1</td></tr><tr><td>30</td><td>3,142</td><td>20.0</td><td>290</td><td>7</td><td>11</td><td>4.8</td><td>7.2</td><td>L2</td></tr><tr><td>40</td><td>3,149</td><td>19.0</td><td>310</td><td>14</td><td>15</td><td>9.0</td><td>11.8</td><td>L2</td></tr><tr><td>45</td><td>3,153</td><td>19.0</td><td>320</td><td>21</td><td>24</td><td>12.8</td><td>15.5</td><td><strong>L3: إيقاف العمل والتصعيد</strong></td></tr></tbody></table></div></div>
+<p>يبلغ أقصى متوسط متحرك على مدى خمس عشرة دقيقة عند الكاشف الثابت 12.75 ppm، وهو أعلى من مرجع STEL البالغ 10 ppm. ويبلغ متوسط توضيحي على مدى ثماني ساعات لشخص كان عند الكاشف الثابت طوال هذه الدقائق الـ45 قيمة 0.44 ppm، وهي أدنى بكثير من الحد البريطاني البالغ 5 ppm. والمتوسط المنخفض لا يجعل الوضع آمنًا، لأن الذروة والمتوسط قصير المدى هما المقياسان المهمان في هذا الحدث.</p>
+<p>القرار عند الدقيقة 45 هو إيقاف العمل والتصعيد إلى ممثل الشركة ومشرف الحفر، واتباع خطة H₂S لدى المشغّل. وكان فحص التدفق سلبيًا، فالحدث ليس تدفقًا مفاجئًا، ويجب ألا يسميه السجل كذلك. أما هل تستوفي قراءة 21 ppm معيار الخطر الوشيك في القاعدة الأمريكية، فذلك تقدير يعود إلى خطة المشغّل وممثل الشركة. ويعلّم المثال ما يُنتظر من الجيولوجي: أن يوقف، وينبّه، ويبلغ البيانات، ويحفظ السجل.</p>
+<p>يُكتب قيد السجل لهذا الحدث على النحو التالي (مُختلَق). عند الساعة 14:45، رأس الحفر عند 3,153 m MD، ومعدل الاختراق 19 m h⁻¹، والغاز الكلي 320 وحدة، في ارتفاع منذ التغير المفاجئ في معدل الحفر عند 3,131 m، مع فحص تدفق عند 3,131 m لم يُظهر أي تدفق. H₂S عند الكاشف الثابت 21 ppm وعند المحمول 24 ppm؛ و14 و15 ppm عند 14:40. أُعلن إيقاف العمل عند مستوى إنذار H₂S. وأُبلغ ممثل الشركة ومشرف الحفر عند 14:45، وأكد مسجّل الطين القراءة. ولا تُتداوَل العينات قبل الإذن. ومصدر H₂S غير محدد، ولا يُعامَل الحدث على أنه تدفق مفاجئ، ويتبع أي إجراء لاحق خطة H₂S لدى المشغّل.</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> الاستشهاد بحد بلد واحد على أنه عالمي. اعتبار متوسط منخفض على مدى ثماني ساعات آمنًا مع أن حدًا قصير المدى أو مستوى إنذار قد تم تجاوزه. افتراض أن الحقل المسجل على أنه خالٍ من H₂S يستبعد وجوده، مع أنه قد يتكوّن في الخزانات. الخلط بين ppm في الهواء وH₂S في الطين. الخلط بين نقطة ضبط الإنذار وحد التعرض.</p>
+<h2 class="sec" id="s20.3"><span class="n">20.3</span>صلاحية إيقاف العمل والإبلاغ عن الحوادث</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>صلاحية إيقاف العمل</dt><dd><span class="fr">en. stop-work authority · fr. droit d’arrêt de travail</span></dd><dt>خطر وشيك</dt><dd><span class="fr">en. imminent risk · fr. risque imminent</span></dd><dt>قاعدة إنقاذ الحياة</dt><dd><span class="fr">en. life-saving rule · fr. règle de sauvetage vitale</span></dd></dl></aside>
+<p>تشترط اللائحة الأمريكية وجود إجراء لإيقاف العمل، وتمنح جميع العاملين المسؤولية والصلاحية، دون خوف من الانتقام، لإيقاف مهمة أو رفض أدائها. والخطر الوشيك هو الخطر الذي يُتوقع على نحو معقول أن يسبب الوفاة أو ضررًا جسديًا جسيمًا أو ضررًا بيئيًا كبيرًا [R؛ 30 CFR 250.1930(a)]. ويجب على المسؤول أن يضمن أن يكون الإيقاف منظمًا وآمنًا، ويجب على كل من يتلقى التعليمات الامتثال فورًا. ويتخذ قرارَ الاستئناف الشخصُ صاحب السلطة النهائية على العمل، ويُوثَّق كتابةً. وتشترط اللائحة أيضًا بندًا لإيقاف العمل في كل تحليل لسلامة المهام وتدريبًا عند التعريف بالموقع [R؛ 30 CFR 250.1930(b)–(e)].</p>
+<p>تنشر الهيئة الصناعية IOGP قواعد إنقاذ الحياة (Life-Saving Rules). وتنص إحداها على أنه إذا تعذّر اتباع قاعدة، يُوقَف العمل ويُستدعى مشرف ويُجرى تقييم للمخاطر، ويُبلَّغ عن المخالفات ويُتخذ إجراء بشأنها [I؛ IOGP Life-Saving Rules]. </p>
+<p>لا يُعالَج الإبلاغ عن الحوادث هنا إلا على مستوى المفاهيم. ولإخطار الجهة التنظيمية بحادث، ينبغي للجيولوجي اتباع إجراء المشغّل وقواعد الجهة التنظيمية، وهي غير ملخصة هنا.</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> الخلط بين صلاحية إيقاف العمل وصلاحية إدارة الاستجابة. معاملة إيقاف العمل على أنه الملاذ الأخير لا فعلًا متوقعًا. عدم ترك سجل مكتوب لقرار الاستئناف.</p>
+<h2 class="sec" id="s20.4"><span class="n">20.4</span>الإدارة البيئية</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>اتفاقية أوسبار</dt><dd><span class="fr">en. OSPAR Convention · fr. convention OSPAR</span></dd><dt>كومة فتات الحفر</dt><dd><span class="fr">en. cuttings pile · fr. tas de déblais</span></dd><dt>طين أساسه الزيت (OBM)</dt><dd><span class="fr">en. oil-based mud (OBM) · fr. boue à base d’huile (OBM)</span></dd></dl></aside>
+<p>تخضع موائع الحفر الزيتية الأساس والفتات الملوث بها لاتفاقية أوسبار لشمال شرق المحيط الأطلسي. ويُحظَر منذ عام 2001 تصريف المائع الكامل ذي الطور العضوي، والفتات الملوث بأكثر من 1 % وزنًا على أساس الفتات الجاف، بموجب قرار صادر عام 2000 حلّ محل قرار سابق صادر عام 1992 [I؛ OSPAR].</p>
+<p>تُقيَّم أكوام الفتات القديمة، التي تراكمت في السنوات التي كان التصريف فيها مسموحًا، مقابل عتبات أوسبار. ويقيّم برنامج إيقاف تشغيل وتفكيك Brent أكوامه مقابلها، ويقترح ترك كومة أعلى إحدى الخلايا دون مساس حيث يكون ذلك هو الخيار المفضل [O؛ Shell 2017]. ولم تُقرأ العتبات العددية في النص الأصلي، ولذلك لا تُذكر هنا.</p>
+<p>لا تُعالَج إدارة النفايات والاستجابة للانسكابات وتصريف المياه المصاحبة بالتفصيل. ولم يُقرأ أي مصدر عنها لهذا الفصل.</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> عرض قواعد أوسبار على أنها عالمية. القول إن كومة فتات قد أُزيلت بينما الخيار المقترح هو تركها في مكانها.</p>
+<h2 class="sec" id="s20.5"><span class="n">20.5</span>دورة حياة إيقاف التشغيل والتفكيك والمساهمة الجيولوجية في الهجر</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>توقف الإنتاج (CoP)</dt><dd><span class="fr">en. cessation of production (CoP) · fr. arrêt de production</span></dd><dt>الهجر الدائم (P&amp;A)</dt><dd><span class="fr">en. permanent abandonment (P&amp;A) · fr. abandon définitif (P&amp;A)</span></dd><dt>إيقاف التشغيل والتفكيك</dt><dd><span class="fr">en. decommissioning · fr. démantèlement</span></dd><dt>استثناء (إعفاء تنظيمي)</dt><dd><span class="fr">en. derogation · fr. dérogation</span></dd><dt>الطفل الزاحف</dt><dd><span class="fr">en. creeping shale · fr. argile fluante (creeping shale)</span></dd></dl></aside>
+<h3 class="sub">خمس مراحل</h3>
+<p>يُوصف إيقاف التشغيل والتفكيك هنا في خمس مراحل، وهي المفردات المستخدمة في مصادر الحالات. المرحلة 1 هي توقف الإنتاج، الذي يبلغ عنه المشغّل في إشعار توقف الإنتاج (CoP). والمرحلة 2 هي الهجر الدائم للآبار. والمرحلة 3 هي إزالة المنشآت السطحية (topsides) والمعدات تحت سطح البحر. والمرحلة 4 هي التفكيك والتخلص على اليابسة. والمرحلة 5 هي المسؤولية المتبقية أو الموروثة ورصدها. ومقابلاتها بالفرنسية هي arrêt de production (المرحلة 1)، وabandon définitif des puits (المرحلة 2)، وdémantèlement (المرحلة 3)، وdémantèlement à terre (المرحلة 4)، وresponsabilité résiduelle (المرحلة 5).</p>
+<p>تُظهر المصادر شكل كل مرحلة في الممارسة. ففي حقل برنت في بحر الشمال، يسجل برنامج المشغّل توقف الإنتاج في 31 ديسمبر 2011 للمنصة Delta وفي 1 نوفمبر 2014 للمنصتين Alpha وBravo [O؛ مسودة Shell للتشاور 2017، الجدول 8؛ برنامج المنشآت السطحية Shell 2018، الجدول 4]. وتعطي البيانات البيئية السنوية لأعوام 2022 و2023 و2025 تاريخ 31 مارس 2021 لتوقف المنصة Charlie [O؛ البيانات البيئية السنوية لـShell]. ولا يرد في البيانات الثلاثة كلها إلا تاريخ Charlie؛ أما تواريخ Delta وAlpha/Bravo فتظهر في جداول البرنامج، ولا تعطي البيانات سوى السنوات. وأُزيلت المنشآت السطحية لـDelta في أبريل 2017 [O؛ Shell 2018]، والمنشأة السطحية لـCharlie في عام 2024 [O؛ Shell 2025].</p>
+<p>حقل شنقيط، في حوض موريتانيا–السنغال–غامبيا–غينيا بيساو–غينيا (MSGBC) على حافة الأطلسي الأوسط، هو الحالة الثانية. وتذكر صفحة المشغّل أن الإنتاج توقف في ديسمبر 2017، وأن المرحلة الأولى اكتملت في عام 2018، وأن الآبار الخمس عشرة عُلِّقت في عام 2018 ثم هُجرت هجرًا دائمًا في عامي 2020 و2021 [O؛ SMH، صفحة غير مؤرخة]. ويُعطى تاريخ التوقف بدقة الشهر، ولم يُتحقق من أي يوم. وكان من المخطط هجر المعدات تحت سطح البحر بحلول نهاية عام 2022، ولم يُتحقق من اكتمال ذلك.</p>
+<p>يعطي الجدول 20.2 التواريخ بترتيب المراحل، بدقة صياغة المصادر.</p>
+<div class="tbl wide"><p class="tcap"><span class="no">الجدول 20.2</span><b>أحداث إيقاف التشغيل والتفكيك في برنت وشنقيط، مؤرخة وفق صياغة المصادر.</b> </p><div class="tscroll"><table class="stack"><thead><tr><th>الحالة</th><th>المرحلة</th><th>الحدث</th><th>الأبكر</th><th>الأخير</th><th>المصدر</th></tr></thead><tbody><tr><td>برنت</td><td>1</td><td>توقف إنتاج Delta</td><td>31 ديسمبر 2011</td><td>31 ديسمبر 2011</td><td>Shell 2017، الجدول 8؛ Shell 2018، الجدول 4</td></tr><tr><td>برنت</td><td>1</td><td>توقف Alpha وBravo</td><td>1 نوفمبر 2014</td><td>1 نوفمبر 2014</td><td>Shell 2017، الجدول 8؛ Shell 2018، الجدول 4</td></tr><tr><td>برنت</td><td>3</td><td>إزالة المنشأة السطحية لـDelta (أبريل 2017)</td><td>1 أبريل 2017</td><td>30 أبريل 2017</td><td>Shell 2018، §2.4</td></tr><tr><td>برنت</td><td>1</td><td>توقف Charlie</td><td>31 مارس 2021</td><td>31 مارس 2021</td><td>البيانات السنوية لـShell 2022، 2023، 2025</td></tr><tr><td>برنت</td><td>2</td><td>بدء إيقاف تشغيل آبار Charlie («أواخر 2017»)</td><td>1 أكتوبر 2017</td><td>31 ديسمبر 2017</td><td>Shell 2023</td></tr><tr><td>برنت</td><td>3</td><td>إزالة المنشأة السطحية لـCharlie (2024)</td><td>1 يناير 2024</td><td>31 ديسمبر 2024</td><td>Shell 2025</td></tr><tr><td>شنقيط</td><td>1</td><td>توقف الإنتاج (ديسمبر 2017)</td><td>1 ديسمبر 2017</td><td>31 ديسمبر 2017</td><td>SMH، غير مؤرخ</td></tr><tr><td>شنقيط</td><td>3</td><td>اكتمال المرحلة 1 (2018)</td><td>1 يناير 2018</td><td>31 ديسمبر 2018</td><td>SMH، غير مؤرخ</td></tr><tr><td>شنقيط</td><td>2</td><td>هجر خمس عشرة بئرًا هجرًا دائمًا (2020 و2021)</td><td>1 يناير 2020</td><td>31 ديسمبر 2021</td><td>SMH، غير مؤرخ</td></tr><tr><td>شنقيط</td><td>3</td><td>هجر تحت سطح البحر مخطط لنهاية 2022</td><td>31 ديسمبر 2022</td><td>31 ديسمبر 2022</td><td>SMH، غير مؤرخ (خطة؛ لم يُتحقق من الاكتمال)</td></tr></tbody></table></div></div>
+<p>تتوقف المدد المنقضية على دقة الصياغة. فقد جاء توقف المنصة Delta في برنت قبل إزالة منشأتها السطحية بنحو خمس سنوات وثلاثة أشهر، وبدأت أعمال آبار Charlie قبل توقفها بنحو ثلاث سنوات وربع، وهذا ممكن لأن المراحل تتداخل. ومن توقف شنقيط إلى النهاية المخططة للهجر تحت سطح البحر نحو خمس سنوات، وهذا الرقم خطة. وهذه الفترات حساب على أحداث مؤرخة وليست قاعدة لإيقاف التشغيل والتفكيك.</p>
+<p><strong>الشكل 20.2 — الجدول الزمني لإيقاف التشغيل والتفكيك، شنقيط وبرنت، تواريخ فقط</strong>. مخطط توضيحي بخمسة مسارات للمراحل (التوقف، الهجر، الإزالة، اليابسة، المتبقي). أطوال الأشرطة مُختلَقة ولا تحمل أي تاريخ من أي مصدر؛ والأشرطة المظللة بخطوط تشير إلى المراحل المخططة. </p>
+<figure class="wide"><div class="fig-svg">
+
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="345.6pt" viewBox="0 0 518.4 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T19:35:25.437437</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 518.4 345.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #f5f1e8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.312 104.556052 
+L 300.672 104.556052 
+L 300.672 89.00483 
+L 93.312 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 321.408 104.556052 
+L 414.72 104.556052 
+L 414.72 89.00483 
+L 321.408 89.00483 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 108.864 146.025979 
+L 342.144 146.025979 
+L 342.144 130.474756 
+L 108.864 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 321.408 146.025979 
+L 414.72 146.025979 
+L 414.72 130.474756 
+L 321.408 130.474756 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.416 187.495905 
+L 383.616 187.495905 
+L 383.616 171.944683 
+L 124.416 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 321.408 187.495905 
+L 414.72 187.495905 
+L 414.72 171.944683 
+L 321.408 171.944683 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 139.968 228.965832 
+L 425.088 228.965832 
+L 425.088 213.414609 
+L 139.968 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #7fb7bc; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 321.408 228.965832 
+L 414.72 228.965832 
+L 414.72 213.414609 
+L 321.408 213.414609 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 155.52 270.435758 
+L 466.56 270.435758 
+L 466.56 254.884536 
+L 155.52 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: #e2cc8e; stroke: #1f2023; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 321.408 270.435758 
+L 414.72 270.435758 
+L 414.72 254.884536 
+L 321.408 254.884536 
+z
+" clip-path="url(#pe7af77f7fe)" style="fill: url(#hc15e45474c); stroke: #a65a2e; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 8.5px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e4d52" x="10.368" y="18.640798" transform="rotate(-0 10.368 18.640798)">مراحل إيقاف التشغيل والتفكيك، مسارات تخطيطية (دون تواريخ)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="98.547113" transform="rotate(-0 10.368 98.547113)">التوقف</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="140.017039" transform="rotate(-0 10.368 140.017039)">الهجر</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="181.486966" transform="rotate(-0 10.368 181.486966)">الإزالة</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="222.956892" transform="rotate(-0 10.368 222.956892)">اليابسة</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 6.8px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2023" x="10.368" y="264.426819" transform="rotate(-0 10.368 264.426819)">المتبقي</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6px; font-family: Geist, 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #55565b" x="20.736" y="316.056383" transform="rotate(-0 20.736 316.056383)">توقيت توضيحي للمراحل فقط؛ أطوال الأشرطة ليست تواريخ من أي مصدر. المظلل بخطوط = مخطط في المخطط التوضيحي.</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 6.5px; font-family: 'Geist Mono', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #55565b" x="10.368" y="338.688" transform="rotate(-0 10.368 338.688)">أصلي·مفاهيمي · توقيت توضيحي للمراحل</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7af77f7fe">
+   <rect x="0" y="0" width="518.4" height="345.6"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hc15e45474c" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="none"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #a65a2e; stroke: #a65a2e; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
+</div><figcaption><span class="no">الشكل 20.2</span><span class="lead">مراحل إيقاف التشغيل والتفكيك، مسارات تخطيطية.</span> خمسة مسارات للمراحل (التوقف، والهجر، والإزالة، والتفكيك على اليابسة، والمسؤولية المتبقية) على محور زمني توضيحي. أطوال الأشرطة مُختلَقة ولا تحمل تواريخ؛ والأشرطة المظللة بخطوط تشير إلى المراحل المخططة. وترد أحداث شنقيط وبرنت المؤرخة في النص وفي الجدول 20.2.<span class="src">مخطط أصلي. <span class="tag t-orig">أصلي · مفاهيمي</span></span></figcaption></figure>
+<p>الثغرات هي تواريخ إزالة المنشآت السطحية لـAlpha وBravo، واكتمال أعمال Delta على اليابسة، ونهاية أعمال Charlie على اليابسة، ونتيجة الاستثناء الخاص بالهياكل الثقالية، وقيد لـCharlie في مايو 2022 لم يُعثر عليه في أي صفحة مقروءة، ويوم توقف شنقيط، واكتمال مرحلة شنقيط تحت سطح البحر، وحالة المرحلتين 4 و5 في شنقيط. ولم تُختلَق أي قيمة لها.</p>
+<h3 class="sub">الإطار القانوني</h3>
+<p>يحظر قرار أوسبار 98/3 إغراق المنشآت البحرية المهجورة وتركها في مكانها، كليًا أو جزئيًا، إلا إذا مُنح تصريح. ويجوز منح تصريح لقواعد المنشآت الفولاذية التي تزيد على 10,000 طن والمركّبة قبل 9 فبراير 1999، وللمنشآت الخرسانية الثقالية، بعد تقييم مقابل ملحق القرار وإجراء تشاور. ويجب أن يحدد التصريح الرصد والمسؤولية والالتزام بالتعويض [R؛ قرار أوسبار 98/3، كما تستضيفه الجهة التنظيمية النرويجية].</p>
+<p>يضم برنت أربع منشآت، ويقترح برنامج المشغّل ترك ثلاثة هياكل ثقالية في مكانها مع إبقاء أرجلها قائمة ومغطاة، وترك محتويات الخلايا محكمة الإغلاق، بعد إزالة الزيت المتجمع في أعلى الخلايا (attic oil) [O؛ Shell 2017، §§1–2، 14]. وهذا مقترح، ولم يُتحقق من أي قرار بشأنه.</p>
+<p>يُدرج قانون المحروقات الموريتاني لعام 2010 هجر الآبار والحقول ضمن تعريف الاستغلال. ولم يُعثر على أحكام بشأن إيقاف التشغيل والتفكيك في النص المقروء، وكان نسخة ممسوحة ضوئيًا رديئة الجودة [R؛ القانون 2010-033]. ولذلك لا تُوصف هنا التزامات إيقاف التشغيل والتفكيك المترتبة على المشغّل الموريتاني.</p>
+<h3 class="sub">المساهمة الجيولوجية في الهجر الدائم</h3>
+<p>تُهجر البئر هجرًا دائمًا حين تُعزل نطاقاتها الهيدروكربونية وتُتحقق حواجزها. وتشترط اللائحة النرويجية تأمين الآبار قبل هجرها. وتخضع آبار الاستكشاف التي لم تُهجر هجرًا دائمًا خلال سنتين من هجر مؤقت لقواعد إضافية، ويجب أن تُسَد النطاقات الهيدروكربونية لآبار الإنتاج المهجورة بعد 1 يناير 2014 سدًّا دائمًا خلال ثلاث سنوات إذا لم تكن مرصودة باستمرار [R؛ Havtil §88]. ولا تُعالَج هنا قواعد الجهات التنظيمية الأخرى، مثل الجزء الفرعي الأمريكي الخاص بالسدادات الإسمنتية.</p>
+<p>الطفل الزاحف صخرٌ يزحف إلى الحيز الحلقي بين أنابيب تغليف الإنتاج والتكوين فيغلقه. ويُستخدم على الجرف النرويجي عنصرًا من عناصر حواجز البئر منذ عام 2006. وتحدد معايير القبول في المعيار NORSOK D-010، المراجعة 5 لعام 2021، الجدول 52. والدليل على حاجز الطفل الزاحف تسجيلٌ بالموجات فوق الصوتية أو تسجيلُ ترابط (bond log) يُظهر تلامسًا فوق قمة الإسمنت الموثقة. ويستخدمه ثلاثة من أربعة مشغّلين أُجريت معهم مقابلات، وتختلف الاستراتيجيات باختلاف محتوى السمكتيت والطفل [G؛ Reflekt لصالح Havtil، 2025؛ أساس المقابلات مصدر <span class="ev ev-int">INT</span>]. والطفل الزاحف ليس بديلًا عامًّا للإسمنت. فهو يعتمد على التكوين وعلى التحقق بتسجيل الترابط، ويجب قبوله باختبار.</p>
+<p>تُفحص سلامة الصخر فوق المكمن باختبارات سلامة الضغط ويُتحقق منها بتسجيلات الترابط [G؛ Reflekt 2025]. ويشترط مفهوم الحواجز في اللائحة أن تكون الحواجز المختبرة مستقلة بقدر كافٍ، وأن تُختبر حالة كل حاجز وتُتحقق وتُوثَّق عند التسليم [R؛ Havtil §85].</p>
+<p>تشهد Lloyd’s Register بأن هجر شنقيط أُنجز وفقًا للمعيار NORSOK D-010 [O؛ SMH، غير مؤرخ].</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> المساواة بين «توقف الإنتاج» و«اكتمال إيقاف التشغيل والتفكيك». دمج المراحل من 2 إلى 4 في تاريخ واحد. تسمية الاستثناء «اكتمال الهجر». عرض الطفل الزاحف بديلًا عامًّا للإسمنت.</p>
+<h2 class="sec" id="s20.6"><span class="n">20.6</span>التخزين الجيولوجي لثاني أكسيد الكربون ورصده</h2>
+<aside class="side"><span class="k">مصطلحات رئيسية · العربية / الإنجليزية / الفرنسية</span><dl><dt>مجمّع التخزين</dt><dd><span class="fr">en. storage complex · fr. complexe de stockage</span></dd><dt>العمود المنتشر (plume)</dt><dd><span class="fr">en. plume · fr. panache</span></dd><dt>قابلية الحقن</dt><dd><span class="fr">en. injectivity · fr. injectivité</span></dd><dt>الصخر المانع (صخر الغطاء)</dt><dd><span class="fr">en. caprock · fr. roche de couverture</span></dd></dl></aside>
+<h3 class="sub">مجمّع التخزين</h3>
+<p>يعرّف التوجيه الأوروبي بشأن التخزين الجيولوجي لـCO₂ موقعَ التخزين والنطاقَ الجيولوجي المحيط الذي قد يؤثر في سلامة التخزين وأمنه. وتضيف إرشادات المفوضية أن المجمّع يجب أن يشمل الحجم الذي قد يوجد فيه عمود منتشر من CO₂ [R؛ التوجيه الأوروبي 2009/31/EC، المادة 3(6)، كما يرد مقتبسًا في قرار لـEFTA]. فالمجمّع إذن أوسع من المكمن. ويشمل الصخور المانعة والطبقات العلوية والمحيط، وعلى الجيولوجي أن يصف كلًّا منها.</p>
+<h3 class="sub">سليبنر</h3>
+<p>يحقن حقل سليبنر في بحر الشمال النرويجي نحو 1 Mt من CO₂ سنويًا منذ عام 1996 في رمل Utsira، وهو طبقة مائية مالحة. ويُفصل CO₂ عن الغاز الطبيعي بسبب ضريبة الكربون النرويجية على الأنشطة البحرية. وبحلول أواخر عام 2011 كان قد حُقن أكثر من 13 Mt [P/R؛ Chadwick و Eiken 2013]. والصخر المانع حجر طيني محصور في الحوض سمكه 50 إلى 100 m، وتقع الطبقات العلوية عند نحو 700 m. ولم يُعثر حتى نحو عام 2010 على دليل سيزمي على هجرة إلى الطبقات العلوية <span class="ev ev-ok">OBS</span><span class="evn">Chadwick و Eiken 2013</span>.</p>
+<p>شمل الرصد مسوحًا سيزمية ثلاثية الأبعاد في الأعوام 1994 (خط الأساس) و1999 و2001 و2002 و2004 و2006 و2008 و2010؛ وقياسات جاذبية على قاع البحر في 2002 و2005 و2009، حين كان قد حُقن 5.19 و7.74 و11.05 Mt؛ ومسوحًا كهرومغناطيسية؛ وتصويرًا لقاع البحر في 2006؛ وتصويرًا بالفيديو بمركبة ROV <span class="ev ev-ok">OBS</span><span class="evn">Chadwick و Eiken 2013</span>. ولا يوجد رصد للضغط في قاع البئر. وتدل الإزاحات الزمنية للانعكاسات السيزمية، 0.097 ms في 2001 و0.175 ms في 2006، على ارتفاع في الضغط يقل عن 0.1 MPa، وهو ما يتسق مع اتصال هيدروليكي واسع في الطبقة المائية [P؛ Chadwick وآخرون 2012؛ والتفسير <span class="ev ev-int">INT</span>].</p>
+<h3 class="sub">Northern Lights</h3>
+<p>يخطط مشروع Northern Lights لتخزين CO₂ في تكوين Cook من مجموعة Dunlin، مع امتداد محتمل إلى تكوين Johansen، في حقل Aurora على بعد نحو 100 km من الساحل وعلى عمق نحو 2,700 m. ويسمح مشروع التصريح، كما راجعته هيئة الرقابة التابعة لـEFTA في أبريل 2025، بتخزين 37.5 Mt من CO₂ على مدى 25 سنة بمعدل 1.5 Mt سنويًا، وبحد أقصى قدره 4,920 t يوميًا. ويشمل مجمّع التخزين تكوين Statfjord، وتكوين Drake هو الصخر المانع الرئيسي [I؛ قرار ESA 040/25/COL]. ويقيّد مشروع التصريح الحقن بالضغط وبمعدل الهجرة، لا بالسعة الإجمالية [I؛ ESA].</p>
+<p>تشمل خطة الرصد الضغط ودرجة الحرارة في البئر باستمرار، وفحوصًا دورية لسلامة البئر وقابلية الحقن، ومسوحًا سيزمية قبل أن يبلغ الحجم المخزن 5 و15 و25 و37.5 Mt ومرة بعد انتهاء العمليات، وكشف الفقاعات على قاع البحر ومسوحًا بمركبات ROV، وتحديث الخطة كل خمس سنوات [I؛ ESA]. ويلزم التصريح المشغّلَ بمواصلة الرصد مدة 20 سنة على الأقل بعد الإغلاق، ما لم يُثبت الاحتواء الدائم الكامل. وتلاحظ ESA أنه يُتوقع أن يهاجر CO₂ جانبيًا مع الوقت إلى ما وراء المجمّع المحدد بالترخيص، وتطلب توضيح هذه النقطة [I؛ ESA].</p>
+<p>حساب التصريح بسيط. فبمعدل 1.5 Mt سنويًا تُبلغ 37.5 Mt بعد 25 سنة. ويبلغ المعدل المتوسط 4,107 t يوميًا، والحد الأقصى 1.20 مرة من هذا المتوسط [CALC]. وتُبلغ عتبات المسوح السيزمية عند 5 و15 و25 و37.5 Mt بعد 3.3 و10.0 و16.7 و25.0 سنة بالمعدل الاسمي. وهذه أزمنة اسمية وليست جدولًا زمنيًا.</p>
+<p>أعلن مشغّل المشروع في 6 مايو 2025 أن التصاريح قد أُكدت، وفي 25 أغسطس 2025 أن أول كمية من CO₂ قد حُقنت وخُزنت [O؛ Northern Lights]. ولم يُحصل على النص النهائي للتصريح ولا على البيانات اللاحقة لبدء التشغيل.</p>
+<p><strong>أنماط الإخفاق التي ينبغي تعليمها.</strong> اعتبار تخزين CO₂ موضوعًا يخص المكمن وحده؛ فالمجمّع يشمل الصخور المانعة والمحيط. اعتبار الكتلة المحقونة هي السعة؛ فمشروع التصريح يقيّد الحقن بالضغط ومعدل الهجرة. الاستشهاد بسليبنر دليلًا على الاحتواء في بيئات أخرى. معاملة مشروع التصريح على أنه نهائي.</p>
+<p><strong>التحقق من المعادلة.</strong> المعدل المتوسط للحقن هو الكتلة المخزنة مقسومة على الزمن المنقضي:</p>
+<div class="eq wide"><div class="m">$$\bar{r} = \frac{M}{t}\tag{20.3}$$</div></div>
+<p>في سليبنر، تعطي 13 Mt على مدى 15.1 إلى 15.9 سنة ما بين 0.82 و0.86 Mt سنويًا، وهو ما يتسق مع «نحو 1 Mt سنويًا» [CALC].</p>
+<h2 class="sec">ملخص الفصل</h2>
+<ul class="plain"><li><span>على الجيولوجي أن يلاحظ إشارات البئر التي تتحول إلى خطر ويفسرها ويبلغ عنها. وواجب الإيقاف يقع على كل من على جهاز الحفر، لا على ممثل الشركة وحده.</span></li><li><span>لـH₂S حدٌّ قصير المدى، وحدٌّ متوسط، ومستوى إنذار، ولكلٍّ منها طريقة قياس مختلفة. والمتوسط المنخفض لا يُلغي الذروة.</span></li><li><span>يُدوَّن قرار إيقاف العمل مع قراءاته ووقته والأشخاص الذين أُبلغوا والمصدر إن كان معروفًا.</span></li><li><span>لإيقاف التشغيل والتفكيك خمس مراحل، ولكل منها تاريخ من مصدره. والتاريخ تصريح من المشغّل إلى أن تؤكده الجهة التنظيمية.</span></li><li><span>يعتمد الهجر الدائم على حواجز مُتحقق منها. والطفل الزاحف حاجز مُتحقق منه، وليس بديلًا عن الإسمنت، ويحتاج إلى تسجيل ترابط.</span></li><li><span>يشمل مجمّع تخزين CO₂ الصخور المانعة والمحيط. ويُخطَّط الرصد بالحجم والزمن، ومشروع التصريح ليس تصريحًا نهائيًا.</span></li></ul>
+<h2 class="sec">الصلة بالفصول الأخرى</h2>
+<ul class="plain"><li><span><strong>الفصل 5 (خصائص المكامن).</strong> مكمن التخزين وصخوره المانعة، لتخزين CO₂.</span></li><li><span><strong>الفصل 8 (الضغط الزائد والصخور المانعة).</strong> آلية سلوك الصخور المانعة تحت الحقن.</span></li><li><span><strong>الفصل 11 (دراسات الحالة).</strong> اكتشاف شنقيط وتواريخه.</span></li><li><span><strong>الفصل 13 (الموارد).</strong> تصنيف موارد التخزين، وهو ليس تصريح الحقن.</span></li><li><span><strong>الفصل 14 (الضغط وتحضير البئر).</strong> التنبؤ بالمخاطر الضحلة والتهديدات التي تواجه البئر.</span></li><li><span><strong>الفصل 15 (الحفر).</strong> آلية التدفق المفاجئ وحواجز التحكم في البئر.</span></li><li><span><strong>الفصل 16 (تسجيل الطين).</strong> الكشف عن الغاز ومستويات الإنذار في موقع البئر.</span></li><li><span><strong>الفصل 21 (توليف الحالات).</strong> الروايات الكاملة للحالات، التي تستخدم تواريخ هذا الفصل ومفرداته.</span></li></ul>
+<h2 class="sec">أسئلة المراجعة</h2>
+<!--RQ-->
+<p><strong>المستوى 1 — التذكر.</strong></p>
+<ol class="qs2"><li><span>عرّف توقف الإنتاج واذكر المراحل الأربع التالية مع مقابلاتها الفرنسية. [CoP، arrêt de production؛ ثم P&amp;A، وdémantèlement، وdémantèlement à terre، والمسؤولية المتبقية.]</span></li><li><span>اذكر قيمة TWA لثماني ساعات وقيمة STEL لخمس عشرة دقيقة في المملكة المتحدة لـH₂S بوحدتي ppm وmg m⁻³. <span class="ans">[5 ppm (7 mg m⁻³) و10 ppm (14 mg m⁻³).]</span></span></li><li><span>ماذا يحظر قرار أوسبار 98/3، ولأي هياكل يجوز للتصريح أن يمنح استثناءً؟ [إغراق المنشآت أو تركها في مكانها، إلا بتصريح؛ قواعد المنشآت الفولاذية التي تزيد على 10,000 طن والمركّبة قبل 9 فبراير 1999، والمنشآت الخرسانية الثقالية.]</span></li></ol>
+<p><strong>المستوى 2 — الشرح.</strong></p>
+<ol class="qs2" start="4"><li><span>لماذا يمكن أن يتعايش متوسط لثماني ساعات أقل من 5 ppm مع تعرض عند مستوى الإنذار؟ [المتوسط يخفف الذروة القصيرة؛ أما الحد قصير المدى والإنذار فيستجيبان للذروة.]</span></li><li><span>ميّز بين حد التعرض ونقطة ضبط الإنذار. [حد التعرض قيمة قانونية أو موصى بها؛ ونقطة ضبط الإنذار خيار تصميمي يُتخذ في خطة المشغّل.]</span></li><li><span>اشرح لماذا بدأت أعمال آبار Charlie في برنت قبل توقف إنتاجها. [المراحل تتداخل؛ وصياغة المشغّل تضع بدء أعمال الآبار في أواخر 2017، قبل التوقف في 2021.]</span></li><li><span>لماذا لا يُقبل الطفل الزاحف حاجزًا إلا بالتحقق؟ [يعتمد إغلاقه على التكوين وعلى التلامس فوق قمة الإسمنت، الذي يُظهره تسجيل الترابط.]</span></li><li><span>عرّف مجمّع التخزين وبيّن لماذا هو أوسع من المكمن. [يشمل الصخور المانعة والمحيط الذي يؤثر في السلامة وحيث قد يوجد العمود المنتشر.]</span></li></ol>
+<p><strong>المستوى 3 — القرار.</strong></p>
+<ol class="plain" start="9"><li><span>في المثال المحلول 20.1، عند أي صف تصعّد، وعند أي صف توقف العمل؟ علّل اختيارك. [التصعيد عند L2 (10 ppm عند الكاشف الثابت، أو القراءة المحمولة 15 ppm)؛ وإيقاف العمل عند L3، 21 ppm عند الكاشف الثابت عند الدقيقة 45.]</span></li><li><span>صاحَبَ التغيرَ المفاجئ في معدل الحفر وارتفاعَ الغاز في المثال المحلول 20.1 فحصُ تدفق سلبي. ماذا تكتب في السجل، وماذا لا تكتب؟ [اكتب القراءات وفحص التدفق وبيانات H₂S؛ ولا تسمِّه تدفقًا مفاجئًا.]</span></li><li><span>باستخدام الجدول 20.2، أعطِ مدى السنوات بين توقف شنقيط وهجر آبارها، وبيّن لماذا هو مدى. [نحو سنتين إلى أربع سنوات، بحسب صياغة تواريخ الهجر؛ وهو مدى لأن المصدر يعطي سنوات لا أيامًا.]</span></li><li><span>Northern Lights: اذكر ثلاث طرائق للرصد وعتبات الحجم للمسوح السيزمية. [ضغط البئر ودرجة حرارتها، ومسوح قاع البحر، وفحوص قابلية الحقن؛ والسيزمية عند 5 و15 و25 و37.5 Mt.]</span></li></ol>
+<h2 class="sec">المراجع</h2>
+<p>⁦Havtil (Norwegian Petroleum Safety Authority). Activities Regulations §§83–88 and guidelines (last amended 18 December 2024). [I؛ REG].⁩</p>
+<p>⁦Havtil. Reflekt AS (Dick, G.) (2025). Knowledge acquisition for qualification and use of creeping shale as a well barrier element on the Norwegian shelf. [G].⁩</p>
+<p>⁦DNV GL (2020). Mapping of well control competence. Report 2020-0635 for the Petroleum Safety Authority. [G].⁩</p>
+<p>⁦BSEE (2023). Safety Alert No. 464: unexpected H₂S detection at offshore facilities. [I].⁩</p>
+<p>⁦Chadwick, R.A. &amp; Eiken, O. (2013). Offshore CO₂ storage: Sleipner natural gas field beneath the North Sea. In Gluyas, J. &amp; Mathias, S. (eds), <em>Geological Storage of Carbon Dioxide</em>, Woodhead, 227–253. [P/R].⁩</p>
+<p>⁦Chadwick, R.A., Williams, G.A., Williams, J.D.O. &amp; Noy, D.J. (2012). <em>International Journal of Greenhouse Gas Control</em> 10, 374–388. DOI 10.1016/j.ijggc.2012.06.022. [P].⁩</p>
+<p>⁦EFTA Surveillance Authority (9 April 2025). Decision 040/25/COL, opinion on the draft permit to store CO₂ on the Aurora field. [I].⁩</p>
+<p>⁦HSE (2020). EH40/2005: Workplace exposure limits, 4th edition. [R؛ REG].⁩</p>
+<p>⁦IOGP. Life-Saving Rules. [I].⁩</p>
+<p>⁦NIOSH (archive). 1988 OSHA PEL project: hydrogen sulfide. [G].⁩</p>
+<p>⁦Northern Lights JV and Equinor (6 May 2025; 25 August 2025). Press releases. [O].⁩</p>
+<p>⁦OSPAR Commission. Decision 98/3 on the disposal of disused offshore installations (copy hosted by the Norwegian regulator). [I؛ REG].⁩</p>
+<p>⁦OSPAR Commission. Offshore industry response, Quality Status Report 2023. [I].⁩</p>
+<p>⁦Shell U.K. Ltd (2017). Brent Field Decommissioning Programmes, consultation draft, report BDE-F-GEN-AA-5880-00015. [O].⁩</p>
+<p>⁦Shell U.K. Ltd (2018). Brent Field Topsides Decommissioning Programme, final. [O].⁩</p>
+<p>⁦Shell U.K. Ltd. Annual environmental statements 2022, 2023 and 2025 (OSPAR). [O].⁩</p>
+<p>⁦SMH (Société Mauritanienne des Hydrocarbures). Abandonment page (undated). [O].⁩</p>
+<p>⁦Title 30 CFR §250.490 (hydrogen sulphide) and §250.1930 (stop-work authority). [R؛ REG].⁩</p>
+<p>⁦Acuna, C., et al. (2023). The Northern Lights: how we built a robust monitoring and response plan. IEAGHG Offshore CO₂ Storage Workshop, slides. [O؛ C].⁩</p>
+<h2 class="sec">مسرد · العربية / الإنجليزية / الفرنسية</h2>
+<div class="gloss wide"><span class="h">العربية</span><span class="h">الإنجليزية · الفرنسية</span><span>IDLH (خطر فوري على الحياة والصحة)</span><span class="fr">IDLH · IDLH</span><span>اتفاقية أوسبار</span><span class="fr">OSPAR Convention · convention OSPAR</span><span>الأدوار في موقع البئر</span><span class="fr">wellsite roles · rôles sur le site de forage</span><span>استثناء (إعفاء تنظيمي)</span><span class="fr">derogation · dérogation</span><span>إيقاف التشغيل والتفكيك</span><span class="fr">decommissioning · démantèlement</span><span>توقف الإنتاج</span><span class="fr">cessation of production (CoP) · arrêt de production</span><span>حادث التحكم في البئر</span><span class="fr">well-control incident · incident de contrôle de puits</span><span>حد التعرض قصير المدى</span><span class="fr">short-term exposure limit (STEL) · limite d’exposition à court terme (STEL)</span><span>خطر وشيك</span><span class="fr">imminent risk · risque imminent</span><span>الصخر المانع (صخر الغطاء)</span><span class="fr">caprock · couverture (caprock)</span><span>صلاحية إيقاف العمل</span><span class="fr">stop-work authority · droit d’arrêt de travail</span><span>الطفل الزاحف</span><span class="fr">creeping shale · argile fluante (creeping shale)</span><span>طين أساسه الزيت</span><span class="fr">oil-based mud (OBM) · boue à base d’huile (OBM)</span><span>العمود المنتشر</span><span class="fr">plume · panache</span><span>قابلية الحقن</span><span class="fr">injectivity · injectivité</span><span>قاعدة إنقاذ الحياة</span><span class="fr">life-saving rule · règle de sauvetage vitale</span><span>كبريتيد الهيدروجين</span><span class="fr">hydrogen sulphide (H₂S) · sulfure d’hydrogène (H₂S)</span><span>كومة فتات الحفر</span><span class="fr">cuttings pile · tas de déblais</span><span>المتوسط المرجح زمنياً</span><span class="fr">time-weighted average (TWA) · moyenne pondérée dans le temps (TWA)</span><span>مجمّع التخزين</span><span class="fr">storage complex · complexe de stockage</span><span>مخطط ربطة العنق</span><span class="fr">bow-tie diagram · diagramme en nœud papillon</span><span>مسجّل الطين</span><span class="fr">mud logger · mud logger</span><span>ممثل الشركة</span><span class="fr">company representative · représentant de la compagnie</span><span>الهجر الدائم</span><span class="fr">permanent abandonment (P&amp;A) · abandon définitif (P&amp;A)</span></div>
+
+</div>
+</article>

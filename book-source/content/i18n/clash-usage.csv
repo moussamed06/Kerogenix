@@ -1,0 +1,132 @@
+English,Chapter,Segments,Segment ids,French used now,Note
+abandonment,ch01,8,S0230 S0262 S0291 S0301 S0487 S0566 S0617 S0639,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+caprock,ch01,5,S0550 S0568 S0572 S0577 S0639,roche couverture,book glossary has: couverture (caprock) · roche couverture · roche de couverture; Arabic matched to the Kerogenix site glossary
+CO₂ storage,ch01,12,S0008 S0020 S0548 S0555 S0556 S0562 S0568 S0585 S0619 S0622 S0632 S0639,stockage géologique du CO₂,book glossary has: stockage de CO₂ · stockage géologique du CO₂
+compartmentalisation,ch01,1,S0254,compartimentage,book glossary has: compartimentage · compartimentation
+cuttings,ch01,9,S0471 S0472 S0506 S0522 S0527 S0537 S0539 S0584 S0639,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+formation volume factor,ch01,6,S0015 S0051 S0105 S0146 S0151 S0639,Facteur volumétrique de formation (FVF),book glossary has: facteur volumétrique de fond · facteur volumétrique de formation · facteur volumétrique de formation (Bo); site FR: Facteur volumétrique de formation (FVF)
+play,ch01,29,S0008 S0017 S0285 S0287 S0308 S0332 S0336 S0338 S0342 S0347 S0351 S0356 S0357 S0360 S0361 S0363 S0365 S0375 S0376 S0377 S0383 S0384 S0445 S0479 S0582 S0596 S0606 S0607 S0618,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+recovery factor,ch01,1,S0254,Taux de récupération (RF),site FR: Taux de récupération (RF)
+seal,ch01,9,S0318 S0333 S0353 S0357 S0404 S0555 S0560 S0619 S0639,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+seal rock,ch01,1,S0353,roche couverture,Arabic matched to the Kerogenix site glossary
+source rock,ch01,6,S0314 S0331 S0353 S0403 S0417 S0639,roche mère,Arabic matched to the Kerogenix site glossary
+well test,ch01,2,S0192 S0248,Test de puits,site FR: Test de puits
+compartmentalisation,ch02,1,S0595,compartimentage,book glossary has: compartimentage · compartimentation
+hiatus,ch02,1,S0245,lacune (hiatus),book glossary has: hiatus (lacune) · lacune
+play,ch02,3,S0528 S0529 S0676,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+seal,ch02,9,S0396 S0476 S0510 S0537 S0541 S0549 S0557 S0569 S0570,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+source rock,ch02,3,S0396 S0533 S0567,roche mère,Arabic matched to the Kerogenix site glossary
+cuttings,ch03,1,S0326,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+play,ch03,2,S0475 S0503,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+recovery factor,ch03,2,S0475 S0481,Taux de récupération (RF),site FR: Taux de récupération (RF)
+seal,ch03,1,S0451,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+source rock,ch03,34,S0007 S0008 S0028 S0030 S0056 S0069 S0089 S0092 S0095 S0098 S0102 S0104 S0195 S0198 S0233 S0234 S0274 S0278 S0323 S0423 S0438 S0451 S0458 S0464 S0475 S0484 S0485 S0490 S0513 S0536 S0537 S0539 S0558 S0562,roche mère,Arabic matched to the Kerogenix site glossary
+transformation ratio,ch03,14,S0005 S0007 S0020 S0032 S0340 S0350 S0386 S0388 S0395 S0397 S0418 S0419 S0424 S0566,taux de transformation (TR),book glossary has: taux de transformation · taux de transformation (TR)
+hiatus,ch04,12,S0013 S0224 S0237 S0238 S0253 S0279 S0285 S0287 S0300 S0311 S0327 S0649,lacune (hiatus),book glossary has: hiatus (lacune) · lacune
+play,ch04,4,S0064 S0065 S0495 S0593,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+seal,ch04,24,S0003 S0013 S0053 S0064 S0075 S0080 S0085 S0096 S0160 S0170 S0245 S0298 S0310 S0320 S0322 S0462 S0519 S0531 S0539 S0549 S0560 S0570 S0585 S0649,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+seal rock,ch04,8,S0003 S0053 S0085 S0096 S0160 S0170 S0322 S0649,roche couverture,Arabic matched to the Kerogenix site glossary
+source rock,ch04,40,S0001 S0014 S0019 S0036 S0045 S0049 S0061 S0062 S0063 S0065 S0075 S0080 S0085 S0096 S0124 S0125 S0127 S0158 S0170 S0195 S0197 S0199 S0202 S0253 S0320 S0322 S0345 S0347 S0350 S0356 S0374 S0377 S0403 S0462 S0489 S0560 S0570 S0601 S0630 S0649,roche mère,Arabic matched to the Kerogenix site glossary
+transformation ratio,ch04,8,S0016 S0155 S0366 S0375 S0377 S0403 S0438 S0583,taux de transformation (TR),book glossary has: taux de transformation · taux de transformation (TR)
+compartmentalisation,ch05,4,S0283 S0388 S0415 S0478,compartimentage,book glossary has: compartimentage · compartimentation
+net pay,ch05,4,S0009 S0409 S0410 S0423,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+pore pressure,ch05,1,S0240,Pression de pores,site FR: Pression de pores
+sorting,ch05,8,S0012 S0042 S0053 S0057 S0073 S0206 S0398 S0478,classement granulométrique,book glossary has: classement (tri) · classement granulométrique
+well test,ch05,2,S0184 S0402,Test de puits,site FR: Test de puits
+abandonment,ch06,2,S0220 S0224,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+compartmentalisation,ch06,1,S0466,compartimentage,book glossary has: compartimentage · compartimentation
+hiatus,ch06,8,S0047 S0065 S0066 S0100 S0127 S0134 S0648 S0737,lacune (hiatus),book glossary has: hiatus (lacune) · lacune
+net pay,ch06,2,S0608 S0660,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+seal,ch06,2,S0461 S0480,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+sorting,ch06,1,S0589,classement granulométrique,book glossary has: classement (tri) · classement granulométrique
+compartmentalisation,ch07,5,S0436 S0468 S0470 S0480 S0538,compartimentage,book glossary has: compartimentage · compartimentation
+cuttings,ch07,3,S0102 S0103 S0491,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+formation volume factor,ch07,2,S0440 S0538,Facteur volumétrique de formation (FVF),book glossary has: facteur volumétrique de fond · facteur volumétrique de formation · facteur volumétrique de formation (Bo); site FR: Facteur volumétrique de formation (FVF)
+recovery factor,ch07,1,S0470,Taux de récupération (RF),site FR: Taux de récupération (RF)
+seal,ch07,5,S0010 S0165 S0477 S0480 S0485,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+caprock,ch08,3,S0436 S0443 S0510,roche couverture,book glossary has: couverture (caprock) · roche couverture · roche de couverture; Arabic matched to the Kerogenix site glossary
+CO₂ storage,ch08,5,S0020 S0434 S0442 S0448 S0510,stockage géologique du CO₂,book glossary has: stockage de CO₂ · stockage géologique du CO₂
+compartmentalisation,ch08,6,S0030 S0418 S0428 S0429 S0431 S0449,compartimentage,book glossary has: compartimentage · compartimentation
+net pay,ch08,1,S0252,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+pore pressure,ch08,17,S0010 S0015 S0026 S0264 S0268 S0283 S0287 S0288 S0294 S0297 S0299 S0316 S0331 S0332 S0349 S0351 S0510,Pression de pores,site FR: Pression de pores
+seal,ch08,58,S0008 S0009 S0013 S0017 S0018 S0019 S0020 S0028 S0029 S0031 S0033 S0034 S0046 S0059 S0064 S0065 S0068 S0069 S0088 S0102 S0103 S0106 S0115 S0132 S0133 S0136 S0141 S0179 S0228 S0242 S0331 S0333 S0335 S0339 S0345 S0346 S0347 S0348 S0349 S0352 S0353 S0354 S0370 S0371 S0372 S0384 S0388 S0415 S0422 S0424 S0428 S0432 S0442 S0443 S0444 S0448 S0456 S0510,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+source rock,ch08,1,S0228,roche mère,Arabic matched to the Kerogenix site glossary
+compartmentalisation,ch09,2,S0138 S0139,compartimentage,book glossary has: compartimentage · compartimentation
+hiatus,ch09,1,S0317,lacune (hiatus),book glossary has: hiatus (lacune) · lacune
+play,ch09,1,S0235,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+pore pressure,ch09,1,S0271,Pression de pores,site FR: Pression de pores
+seal,ch09,23,S0003 S0008 S0011 S0013 S0017 S0072 S0074 S0084 S0128 S0129 S0144 S0145 S0155 S0179 S0180 S0201 S0224 S0245 S0247 S0251 S0506 S0514 S0574,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+source rock,ch09,15,S0001 S0011 S0012 S0013 S0048 S0052 S0074 S0076 S0084 S0276 S0294 S0308 S0310 S0316 S0574,roche mère,Arabic matched to the Kerogenix site glossary
+transformation ratio,ch09,13,S0021 S0035 S0295 S0297 S0307 S0315 S0316 S0317 S0318 S0320 S0328 S0506 S0574,taux de transformation (TR),book glossary has: taux de transformation · taux de transformation (TR)
+cuttings,ch10,4,S0008 S0287 S0288 S0289,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+play,ch10,1,S0320,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+source rock,ch10,4,S0008 S0049 S0287 S0293,roche mère,Arabic matched to the Kerogenix site glossary
+transformation ratio,ch10,5,S0104 S0114 S0129 S0291 S0324,taux de transformation (TR),book glossary has: taux de transformation · taux de transformation (TR)
+play,ch11,34,S0016 S0021 S0028 S0030 S0058 S0066 S0073 S0079 S0082 S0083 S0103 S0105 S0111 S0120 S0123 S0124 S0125 S0137 S0138 S0139 S0140 S0181 S0192 S0193 S0218 S0235 S0250 S0251 S0302 S0306 S0308 S0311 S0332 S0346,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+seal,ch11,7,S0137 S0142 S0152 S0153 S0234 S0308 S0316,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+kick,ch12,2,S0079 S0080,Venue (kick),Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+seal,ch12,1,S0336,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+CO₂ storage,ch13,5,S0257 S0267 S0273 S0369 S0378,stockage géologique du CO₂,book glossary has: stockage de CO₂ · stockage géologique du CO₂
+formation volume factor,ch13,4,S0056 S0071 S0107 S0378,Facteur volumétrique de formation (FVF),book glossary has: facteur volumétrique de fond · facteur volumétrique de formation · facteur volumétrique de formation (Bo); site FR: Facteur volumétrique de formation (FVF)
+net pay,ch13,1,S0338,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+play,ch13,18,S0014 S0182 S0183 S0189 S0197 S0199 S0200 S0202 S0203 S0204 S0215 S0216 S0251 S0270 S0294 S0336 S0349 S0378,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+pore pressure,ch13,1,S0338,Pression de pores,site FR: Pression de pores
+recovery factor,ch13,9,S0060 S0071 S0072 S0075 S0086 S0231 S0247 S0250 S0378,Taux de récupération (RF),site FR: Taux de récupération (RF)
+seal,ch13,5,S0006 S0186 S0189 S0196 S0338,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+abandonment,ch14,1,S0175,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+kick,ch14,7,S0073 S0133 S0134 S0138 S0151 S0221 S0236,Venue (kick),Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+offset well,ch14,7,S0010 S0029 S0065 S0066 S0073 S0074 S0236,Puits de référence (offset well),Arabic matched to the Kerogenix site glossary; site FR: Puits de référence (offset well)
+pore pressure,ch14,17,S0001 S0008 S0078 S0103 S0135 S0138 S0140 S0152 S0157 S0158 S0159 S0162 S0211 S0224 S0229 S0232 S0236,Pression de pores,site FR: Pression de pores
+well test,ch14,2,S0187 S0236,Test de puits,site FR: Test de puits
+wireline logging,ch14,2,S0185 S0236,Diagraphie au câble (wireline logging),site FR: Diagraphie au câble (wireline logging)
+cuttings,ch15,16,S0012 S0024 S0049 S0068 S0081 S0082 S0094 S0096 S0109 S0198 S0207 S0218 S0240 S0244 S0249 S0250,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+kick,ch15,18,S0013 S0021 S0124 S0160 S0162 S0163 S0166 S0170 S0171 S0173 S0188 S0191 S0202 S0217 S0229 S0232 S0233 S0252,Venue (kick),Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+pore pressure,ch15,5,S0065 S0083 S0132 S0174 S0223,Pression de pores,site FR: Pression de pores
+cuttings,ch16,11,S0050 S0066 S0073 S0112 S0177 S0202 S0215 S0244 S0271 S0272 S0300,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+pore pressure,ch16,2,S0230 S0304,Pression de pores,site FR: Pression de pores
+cuttings,ch17,28,S0002 S0007 S0009 S0011 S0015 S0021 S0034 S0036 S0037 S0046 S0047 S0048 S0049 S0050 S0077 S0090 S0091 S0148 S0154 S0193 S0194 S0280 S0288 S0290 S0297 S0301 S0320 S0328,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+gravel pack,ch17,3,S0271 S0272 S0328,Gravel pack (massif de gravier),Arabic matched to the Kerogenix site glossary; site FR: Gravel pack (massif de gravier)
+offset well,ch17,2,S0154 S0306,Puits de référence (offset well),Arabic matched to the Kerogenix site glossary; site FR: Puits de référence (offset well)
+sorting,ch17,12,S0016 S0058 S0069 S0072 S0076 S0092 S0093 S0095 S0099 S0281 S0300 S0328,classement granulométrique,book glossary has: classement (tri) · classement granulométrique
+cuttings,ch18,3,S0015 S0032 S0262,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+net pay,ch18,20,S0015 S0023 S0029 S0038 S0168 S0170 S0178 S0183 S0186 S0189 S0191 S0195 S0207 S0208 S0301 S0307 S0324 S0341 S0346 S0356,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+wireline logging,ch18,4,S0042 S0284 S0330 S0356,Diagraphie au câble (wireline logging),site FR: Diagraphie au câble (wireline logging)
+abandonment,ch19,3,S0101 S0103 S0274,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+cuttings,ch19,3,S0059 S0063 S0178,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+pore pressure,ch19,1,S0071,Pression de pores,site FR: Pression de pores
+abandonment,ch20,20,S0016 S0024 S0030 S0144 S0148 S0157 S0214 S0218 S0219 S0222 S0228 S0233 S0234 S0235 S0238 S0239 S0269 S0294 S0313 S0317,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+caprock,ch20,4,S0248 S0249 S0253 S0317,roche couverture,book glossary has: couverture (caprock) · roche couverture · roche de couverture; Arabic matched to the Kerogenix site glossary
+CO₂ storage,ch20,6,S0025 S0260 S0270 S0272 S0301 S0315,stockage géologique du CO₂,book glossary has: stockage de CO₂ · stockage géologique du CO₂
+cuttings,ch20,5,S0136 S0140 S0141 S0143 S0317,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+kick,ch20,6,S0074 S0075 S0117 S0118 S0277 S0293,Venue (kick),Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+seal,ch20,9,S0236 S0251 S0256 S0260 S0270 S0272 S0273 S0289 S0290,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+abandonment,ch21,7,S0098 S0101 S0115 S0118 S0120 S0229 S0491,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+compartmentalisation,ch21,1,S0109,compartimentage,book glossary has: compartimentage · compartimentation
+cuttings,ch21,1,S0258,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+net pay,ch21,2,S0143 S0153,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+recovery factor,ch21,3,S0263 S0275 S0514,Taux de récupération (RF),site FR: Taux de récupération (RF)
+abandonment,ch22,3,S0015 S0363 S0381,"Abandonnement (bouchage et abandon, P&A)","site FR: Abandonnement (bouchage et abandon, P&A)"
+CO₂ storage,ch22,1,S0017,stockage géologique du CO₂,book glossary has: stockage de CO₂ · stockage géologique du CO₂
+cuttings,ch22,4,S0120 S0264 S0290 S0296,déblais de forage (cuttings),book glossary has: déblais (cuttings) · déblais de forage (cuttings)
+kick,ch22,3,S0253 S0263 S0362,Venue (kick),Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+net pay,ch22,1,S0321,Épaisseur utile (net pay),site FR: Épaisseur utile (net pay)
+offset well,ch22,1,S0301,Puits de référence (offset well),Arabic matched to the Kerogenix site glossary; site FR: Puits de référence (offset well)
+play,ch22,5,S0004 S0005 S0016 S0184 S0228,play (concept d’exploration),book glossary has: play · play (concept d’exploration)
+pore pressure,ch22,4,S0235 S0237 S0243 S0269,Pression de pores,site FR: Pression de pores
+seal,ch22,7,S0017 S0137 S0158 S0189 S0222 S0358 S0359,Couverture étanche (seal),Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+sorting,ch22,1,S0293,classement granulométrique,book glossary has: classement (tri) · classement granulométrique
+source rock,ch22,2,S0042 S0059,roche mère,Arabic matched to the Kerogenix site glossary
+abandonment,ch23,1,S0006,"abandonnement (bouchage et abandon, P&A)","glossary entry; site FR: Abandonnement (bouchage et abandon, P&A)"
+caprock,ch23,1,S0139,couverture (caprock) · roche couverture · roche de couverture,glossary entry; book glossary has: couverture (caprock) · roche couverture · roche de couverture; Arabic matched to the Kerogenix site glossary
+formation volume factor,ch23,1,S0533,facteur volumétrique de formation (FVF),glossary entry; book glossary has: facteur volumétrique de fond · facteur volumétrique de formation · facteur volumétrique de formation (Bo); site FR: Facteur volumétrique de formation (FVF)
+gravel pack,ch23,1,S0613,gravel pack (massif de gravier),glossary entry; Arabic matched to the Kerogenix site glossary; site FR: Gravel pack (massif de gravier)
+kick,ch23,1,S0719,venue (kick),glossary entry; Arabic matched to the Kerogenix site glossary; site FR: Venue (kick)
+net pay,ch23,1,S0871,épaisseur utile (net pay),glossary entry; site FR: Épaisseur utile (net pay)
+offset well,ch23,1,S0909,puits de référence (offset well),glossary entry; Arabic matched to the Kerogenix site glossary; site FR: Puits de référence (offset well)
+pore pressure,ch23,1,S1001,pression de pores,glossary entry; site FR: Pression de pores
+recovery factor,ch23,1,S1083,taux de récupération (RF),glossary entry; site FR: Taux de récupération (RF)
+seal,ch23,1,S1163,couverture étanche (seal),glossary entry; Arabic matched to the Kerogenix site glossary; site FR: Couverture étanche (seal)
+seal rock,ch23,1,S1165,roche couverture,glossary entry; Arabic matched to the Kerogenix site glossary
+source rock,ch23,1,S1233,roche mère,glossary entry; Arabic matched to the Kerogenix site glossary
+well test,ch23,1,S1425,test de puits,glossary entry; site FR: Test de puits
+wireline logging,ch23,1,S1447,diagraphie au câble (wireline logging),glossary entry; site FR: Diagraphie au câble (wireline logging)

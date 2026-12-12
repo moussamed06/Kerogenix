@@ -1,0 +1,90 @@
+/* ==========================================================================
+   ARABIC EDITION (right to left) — loaded after book.css on /ar/book/ pages only.
+   Arabic text: Noto Naskh Arabic for reading, IBM Plex Sans Arabic for headings and labels (the same two families as the site's /ar/ pages).
+   Latin text, numbers and equations keep the book's own typefaces. Layout is mirrored rule by rule; grids and flex rows mirror by themselves.
+   ========================================================================== */
+:root{
+  --sans:"Inter","IBM Plex Sans Arabic","Book Greek","Book Symbols",system-ui,sans-serif;
+  --serif:"Source Serif 4","Noto Naskh Arabic","Book Greek","Book Symbols",Georgia,serif;
+  --display:"Cormorant Garamond","Noto Naskh Arabic",Georgia,serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Arabic","Book Greek","Book Symbols",ui-monospace,monospace;
+}
+/* Arabic letters join, so no tracking and no synthetic italics or capitals */
+html[dir=rtl] body,html[dir=rtl] body *{letter-spacing:0 !important}
+html[dir=rtl] body{line-height:1.85}
+html[dir=rtl] .hero .deck,html[dir=rtl] .hero p.deck,html[dir=rtl] .op-deck,html[dir=rtl] .invite .hand{font-style:normal;font-size:21px;line-height:1.6}
+html[dir=rtl] em,html[dir=rtl] .fr{font-style:normal}
+html[dir=rtl] .glossary dt,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.5}
+
+/* equations, figures and code stay left to right inside the mirrored page */
+.eq .m,.eq .m svg,figure svg,.stage svg,.bigstage svg,.lightbox svg,code,pre,.kbd{direction:ltr;unicode-bidi:isolate}
+.eq .eqno{direction:ltr;unicode-bidi:isolate}
+
+/* mirrored positions */
+.skip{left:auto;right:-999px} .skip:focus{left:auto;right:12px}
+.rail{padding:40px 22px 40px 0}
+.rail::before{left:auto;right:6px}
+.rail .marker{left:auto;right:2px}
+.rail a{padding:5px 12px 5px 8px}
+.rail a .n{margin-right:0;margin-left:6px}
+.rail a.on::before{left:auto;right:-16px;border-left:0;border-right:1px solid;border-bottom-left-radius:0;border-bottom-right-radius:10px;border-color:var(--orange)}
+.rail .lv3{padding-left:0;padding-right:28px}
+.rail .pdf{padding-left:0;padding-right:12px}
+.hero .bignum{float:left;margin:-6px 20px 0 0}
+.stage{padding:16px 16px 0 0;margin:0 0 10px -1px}
+.stage .plate{border-radius:0 6px 0 21px}
+.stage .tagpos{right:auto;left:16px}
+p.cap .no,figcaption .no,p.tcap .no{margin-right:0;margin-left:8px}
+p.cap .lead,figcaption .lead{margin-right:0;margin-left:4px}
+.lo ol{padding-left:0;padding-right:20px}
+h2.sec .n{margin-right:0;margin-left:12px}
+h3.sub .n{margin-right:0;margin-left:10px}
+h2 .anchor,h3 .anchor{margin-left:0;margin-right:8px}
+@media (min-width:1360px){
+  aside.side{float:left;clear:left;margin:4px 0 20px -292px}
+  figure.wide,figure{margin-right:0;margin-left:-292px}
+  .tbl.wide{margin-right:0;margin-left:-292px}
+}
+figure,.eq,.tbl{clear:left}
+ul.plain,ol.plain{padding-left:0;padding-right:22px}
+ul.plain{padding-right:0}
+ul.plain>li{padding-left:0;padding-right:20px}
+ul.plain>li::before{left:auto;right:2px}
+ol.plain>li{padding-left:0;padding-right:4px}
+.panel .lbl .t{margin-left:0;margin-right:2px}
+.interp{border-left:0;border-right:2px solid var(--orange);padding:2px 16px 2px 0}
+.zoom{right:auto;left:10px}
+thead th{text-align:right}
+ol.qs2{padding-left:0;padding-right:28px}
+ol.qs2>li{padding-left:0;padding-right:4px}
+.glossary .gref{margin-left:0;margin-right:8px}
+.pager .next{text-align:left}
+.drawer .sheet{left:auto;right:0;border-right:0;border-left:1px solid var(--edge)}
+.drawer .close{right:auto;left:12px}
+.invite .hand{right:auto;left:16%;transform:rotate(4deg)}
+.invite svg{right:auto;left:calc(16% - 70px);transform:scaleX(-1)}
+.bigstage{padding:20px 20px 0 0}
+.bigstage .app{border-radius:0 6px 0 21px}
+.app .col{border-right:0;border-left:1px solid var(--edge)}
+.app .col:last-child{border-left:0}
+.numbers div{border-right:0;border-left:1px solid var(--edge)}
+.numbers div:last-child{border-left:0}
+.index .inner li b{margin-right:0;margin-left:8px}
+.offer::before{left:auto;right:40px}
+.offer .r div{border-left:0;border-right:1px solid}
+.keys td{padding:6px 0 6px 8px}
+.kx-author{padding:12px 12px 12px 16px}
+.kx-author .uni{margin-left:0;margin-right:6px}
+@media (max-width:1100px){
+  .numbers div:nth-child(3){border-left:0}
+}
+@media (max-width:760px){
+  .stage{padding:10px 10px 0 0}
+  .stage .plate{border-radius:0 4px 0 14px}
+  .stage .tagpos{right:auto;left:10px}
+  .eq .eqno{text-align:left}
+  .bigstage{padding:10px 10px 0 0}
+  .panel.we > .lbl{margin-left:-14px;margin-right:-14px}
+  .numbers div:nth-child(2n){border-left:0}
+  .numbers div:nth-child(3){border-left:1px solid var(--edge)}
+}

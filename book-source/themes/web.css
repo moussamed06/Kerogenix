@@ -460,3 +460,13 @@ h1,h2,h3,h4,.nav,.btn,.rail a,.label,th,.toc,figcaption b{font-family:var(--sans
 .kx-author b{display:block;font:500 16px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink)}
 .kx-author span{display:block;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .kx-author .uni{width:52px;height:auto;background:#fff;border-radius:8px;padding:3px;margin-left:6px}
+
+/* ---------------------------------------------------------------- edition switcher (EN · FR · AR), December 2026 */
+.langs{display:inline-flex;align-items:center;height:28px;border:1px solid var(--edge);border-radius:96px;padding:2px;background:var(--control)}
+.langs a{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:96px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--muted);text-decoration:none}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current]{background:var(--hover);color:var(--ink)}
+@media (max-width:760px){
+  .langs a{padding:0 6px}
+  .brand span{max-width:30vw}
+}
