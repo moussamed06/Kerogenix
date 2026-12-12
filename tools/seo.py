@@ -132,6 +132,11 @@ START, END = "<!-- seo:start -->", "<!-- seo:end -->"
 BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(END) + r"\n?", re.S)
 ORG_ID = SITE + "/#organization"
 BOOK_ID = SITE + "/book/index.html#book"
+BOOK_TRANSLATIONS = ["fr", "ar"]  # built from book-source/content/i18n/<lang>/ into /<lang>/book/
+
+
+def book_id(lang):
+    return BOOK_ID if lang == "en" else f"{SITE}/{lang}/book/index.html#book"
 
 
 def served_pages():
@@ -142,6 +147,8 @@ def served_pages():
         out += sorted(base.glob("*.html"))
         out += sorted((base / "specialties").glob("*.html"))
     out += sorted((ROOT / "book").glob("*.html"))
+    for code in BOOK_TRANSLATIONS:  # the French and Arabic editions of the book (book-source/content/i18n/)
+        out += sorted((ROOT / code / "book").glob("*.html"))
     skip = {"_template.html", "404.html"}
     return [p for p in out if p.name not in skip]
 
@@ -173,16 +180,17 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def book_meta():
+def book_meta(lang="en"):
+    src = "book-source/content/book.json" if lang == "en" else f"book-source/content/i18n/{lang}/book.json"
     try:
-        return json.loads((ROOT / "book-source/content/book.json").read_text(encoding="utf-8"))
+        return json.loads((ROOT / src).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
-def book_entity(b):
-    """The textbook, with facts taken from book-source/content/book.json only."""
-    e = {"@type": "Book", "@id": BOOK_ID, "url": SITE + "/book/index.html",
+def book_entity(b, lang="en"):
+    """The textbook, with facts taken from book-source/content/book.json (or the translated edition's book.json) only."""
+    e = {"@type": "Book", "@id": book_id(lang), "url": book_id(lang).split("#")[0],
          "name": b.get("title", "Petroleum Geology, Mineralogy and Petrography"),
          "inLanguage": b.get("language", "en"), "isAccessibleForFree": True,
          "image": SITE + "/assets/img/book-cover.jpg", "publisher": {"@id": ORG_ID}}
@@ -192,7 +200,15 @@ def book_entity(b):
         e["author"] = {"@type": "Person", "name": b["author"]}
     if b.get("edition"):
         e["bookEdition"] = b["edition"]
+    if lang != "en":
+        e["translationOfWork"] = {"@id": BOOK_ID}
     return e
+
+
+def is_book_page(rel):
+    """A page of the built book: book/*.html, or fr/book/*.html and ar/book/*.html for the translations."""
+    parts = rel.split("/")
+    return parts[0] == "book" or (len(parts) == 3 and parts[0] in BOOK_TRANSLATIONS and parts[1] == "book")
 
 
 def jsonld(rel, lang, url, title, desc, book):
@@ -208,24 +224,27 @@ def jsonld(rel, lang, url, title, desc, book):
         return graph
     page = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
             "description": desc, "inLanguage": lang, "isPartOf": {"@id": site_id}}
-    if rel.startswith("book/"):
-        page["isPartOf"] = {"@id": SITE + "/#website"}
+    if is_book_page(rel):
+        page["isPartOf"] = {"@id": site_id}
+        if lang != "en":
+            book = book_meta(lang)
         m = re.fullmatch(r"ch(\d+)\.html", name)
         if name == "index.html":
-            page["mainEntity"] = {"@id": BOOK_ID}
-            graph += [page, book_entity(book)]
+            page["mainEntity"] = {"@id": book_id(lang)}
+            graph += [page, book_entity(book, lang)]
         elif m:
             n = int(m.group(1))
             ch = next((c for c in book.get("chapters", []) if c.get("num") == n), {})
             chapter = {"@type": "Chapter", "@id": url + "#chapter", "url": url, "position": n,
-                       "name": ch.get("title") or title, "inLanguage": "en", "isPartOf": {"@id": BOOK_ID}}
+                       "name": ch.get("title") or title, "inLanguage": lang, "isPartOf": {"@id": book_id(lang)}}
             page["mainEntity"] = {"@id": chapter["@id"]}
             graph += [page, chapter]
         else:
             graph.append(page)
     elif name == "book.html":
-        page["about"] = {"@id": BOOK_ID}
-        graph += [page, book_entity(book)]
+        ed = lang if lang in BOOK_TRANSLATIONS else "en"  # de and es pages point to the English edition
+        page["about"] = {"@id": book_id(ed)}
+        graph += [page, book_entity(book if ed == "en" else book_meta(ed), ed)]
     else:
         graph.append(page)
     return graph
@@ -251,10 +270,10 @@ def block_for(rel, src, book):
     title = text_of(src, r"<title>(.*?)</title>")
     desc = text_of(src, r'<meta\s+name="description"\s+content="(.*?)"\s*/?>')
     key = share_key(rel)
-    img_lang = "en" if rel.startswith("book/") else lang  # the book chapters are English only
+    img_lang = "en" if rel.startswith("book/") else lang  # English book pages; /fr/book/ and /ar/book/ get their language's card
     img = f"{SITE}/{SHARE_DIR}/og-{key}-{img_lang}.png"
     alt = SHARE_ALT[img_lang][key]
-    og_type = "book" if rel.endswith("book.html") or rel == "book/index.html" else "website"
+    og_type = "book" if rel.endswith("book.html") or (is_book_page(rel) and rel.endswith("/index.html")) else "website"
     data = {"@context": "https://schema.org", "@graph": jsonld(rel, lang, url, title, desc, book)}
     ld = json.dumps(data, ensure_ascii=False, indent=None, separators=(",", ":")).replace("</", "<\\/")
     lines = [

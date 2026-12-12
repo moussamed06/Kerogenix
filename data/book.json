@@ -1,0 +1,143 @@
+{
+ "title": "Petroleum Geology, Mineralogy and Petrography",
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Introduction to Petroleum Geology",
+   "deck": "Chapter 1 sets out the vocabulary and the frame of reference that the other twenty chapters assume.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 2,
+   "title": "Sedimentary Basins and Tectonics",
+   "deck": "A sedimentary basin is the container of every petroleum system.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 3,
+   "title": "Origin and Maturation of Hydrocarbons",
+   "deck": "Chapter 3 explains how sedimentary organic matter becomes petroleum.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 4,
+   "title": "The Petroleum System and Events Chart",
+   "deck": "Chapter 4 turns the separate ingredients of earlier chapters into one working concept: the petroleum system.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 5,
+   "title": "Sedimentary Rocks and Reservoirs",
+   "deck": "Chapter 5 explains what makes a rock a reservoir and why reservoir quality is so uneven.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 6,
+   "title": "Depositional Environments and Facies",
+   "deck": "Chapter 6 teaches how to read a sedimentary rock as the record of an environment, and why that reading matters for a reservoir.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 7,
+   "title": "Stratigraphy and Correlation",
+   "deck": "Chapter 7 explains how rocks are ordered in time and space, and why that ordering decides where a reservoir is and whether it connects to the well.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 8,
+   "title": "Structural Geology and Traps",
+   "deck": "Chapter 8 explains why hydrocarbons stay where they are, and why they sometimes do not.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 9,
+   "title": "Migration and Accumulation",
+   "deck": "Chapter 9 follows petroleum from the rock where it was made to the trap where it is found.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 10,
+   "title": "Petroleum Geochemistry",
+   "deck": "Geochemistry turns a rock or a drop of oil into a record of where it came from, how hot it became and what has happened to it since.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 11,
+   "title": "The Exploration Workflow",
+   "deck": "Exploration is a sequence of decisions, each made with less uncertainty than the one before and at a higher cost.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 12,
+   "title": "Seismic Data and Interpretation",
+   "deck": "A seismic section is a picture of contrasts in acoustic impedance, not a picture of rock.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 13,
+   "title": "Prospect Evaluation",
+   "deck": "A prospect is an estimate of what might be there, and every number in it is a claim about uncertainty.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 14,
+   "title": "Geological Preparation of a Well",
+   "deck": "Before the drill bit turns, the well has to be predicted: how hot, how high in pressure, how close to breaking, and where the hazards lie.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 15,
+   "title": "Drilling Fundamentals for Geologists",
+   "deck": "A geologist who cannot read the drilling record is reading the rock through a filter that somebody else built.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 16,
+   "title": "Mud Logging and Wellsite Monitoring",
+   "deck": "The mud log is a record of the mud, not of the rock.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 17,
+   "title": "Sampling and Description",
+   "deck": "A description is only as good as the sample it describes.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 18,
+   "title": "Well Logs and Integration",
+   "deck": "A log is a measurement of the rock's response to a tool, not of the rock.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 19,
+   "title": "Reports and Data",
+   "deck": "A well that is not recorded properly has not been fully drilled.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 20,
+   "title": "HSE and Responsibilities",
+   "deck": "The geologist is often the first person to see that a well is turning dangerous.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 21,
+   "title": "Case Studies",
+   "deck": "A field's history is a sequence of estimates, each with a date, a category and a basis.",
+   "part": "Part I · Core academic textbook"
+  },
+  {
+   "num": 22,
+   "title": "Exercises",
+   "deck": "Review questions for Chapters 1–21 by level, with answers and worked answer keys, followed by additional exercises.",
+   "part": "Part II · Exercises and glossary"
+  },
+  {
+   "num": 23,
+   "title": "Glossary",
+   "deck": "English–French glossary of the terms defined in Chapters 1–21, with the chapters in which each term is introduced.",
+   "part": "Part II · Exercises and glossary"
+  }
+ ]
+}

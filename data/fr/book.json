@@ -1,0 +1,143 @@
+{
+ "title": "Géologie pétrolière, minéralogie et pétrographie",
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Introduction à la géologie pétrolière",
+   "deck": "Le chapitre 1 pose le vocabulaire et le cadre de référence que supposent les vingt autres chapitres.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 2,
+   "title": "Bassins sédimentaires et tectonique",
+   "deck": "Un bassin sédimentaire est le contenant de tout système pétrolier.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 3,
+   "title": "Origine et maturation des hydrocarbures",
+   "deck": "Le chapitre 3 explique comment la matière organique sédimentaire devient du pétrole.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 4,
+   "title": "Le système pétrolier et le diagramme des événements",
+   "deck": "Le chapitre 4 réunit les ingrédients séparés des chapitres précédents en un seul concept opérationnel : le système pétrolier.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 5,
+   "title": "Roches sédimentaires et réservoirs",
+   "deck": "Le chapitre 5 explique ce qui fait d’une roche un réservoir et pourquoi la qualité des réservoirs est si inégale.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 6,
+   "title": "Milieux de dépôt et faciès",
+   "deck": "Le chapitre 6 apprend à lire une roche sédimentaire comme l’enregistrement d’un milieu, et montre pourquoi cette lecture compte pour un réservoir.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 7,
+   "title": "Stratigraphie et corrélation",
+   "deck": "Le chapitre 7 explique comment les roches s’ordonnent dans le temps et l’espace, et pourquoi cet ordre décide de l’emplacement d’un réservoir et de sa connexion au puits.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 8,
+   "title": "Géologie structurale et pièges",
+   "deck": "Le chapitre 8 explique pourquoi les hydrocarbures restent là où ils sont, et pourquoi ils n’y restent parfois pas.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 9,
+   "title": "Migration et accumulation",
+   "deck": "Le chapitre 9 suit le pétrole depuis la roche où il s’est formé jusqu’au piège où on le trouve.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 10,
+   "title": "Géochimie pétrolière",
+   "deck": "La géochimie fait d’une roche ou d’une goutte d’huile un enregistrement de son origine, de la température qu’elle a atteinte et de ce qu’elle a subi depuis.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 11,
+   "title": "Le processus d’exploration",
+   "deck": "L’exploration est une suite de décisions, chacune prise avec moins d’incertitude que la précédente et à un coût plus élevé.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 12,
+   "title": "Données sismiques et interprétation",
+   "deck": "Une section sismique est une image des contrastes d’impédance acoustique, non une image de la roche.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 13,
+   "title": "Évaluation des prospects",
+   "deck": "Un prospect est une estimation de ce qui pourrait se trouver là, et chacun de ses chiffres est un énoncé sur l’incertitude.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 14,
+   "title": "Préparation géologique d’un puits",
+   "deck": "Avant que l’outil ne tourne, il faut prévoir le puits : sa température, sa pression, sa marge avant fracturation et l’emplacement des dangers.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 15,
+   "title": "Bases du forage pour géologues",
+   "deck": "Un géologue qui ne sait pas lire l’enregistrement du forage voit la roche à travers un filtre construit par quelqu’un d’autre.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 16,
+   "title": "Mud logging et surveillance sur le site du puits",
+   "deck": "Le mud log est un enregistrement de la boue, pas de la roche.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 17,
+   "title": "Échantillonnage et description",
+   "deck": "Une description ne vaut que par l’échantillon qu’elle décrit.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 18,
+   "title": "Diagraphies et intégration",
+   "deck": "Une diagraphie mesure la réponse de la roche à un outil, non la roche elle-même.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 19,
+   "title": "Rapports et données",
+   "deck": "Un puits mal documenté n’a pas été entièrement foré.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 20,
+   "title": "HSE et responsabilités",
+   "deck": "Le géologue est souvent le premier à voir qu’un puits devient dangereux.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 21,
+   "title": "Études de cas",
+   "deck": "L’histoire d’un champ est une suite d’estimations, chacune avec une date, une catégorie et une base.",
+   "part": "Partie I · Manuel universitaire de base"
+  },
+  {
+   "num": 22,
+   "title": "Exercices",
+   "deck": "Questions de révision des chapitres 1 à 21 par niveau, avec réponses et corrigés détaillés, suivies d’exercices complémentaires.",
+   "part": "Partie II · Exercices et glossaire"
+  },
+  {
+   "num": 23,
+   "title": "Glossaire",
+   "deck": "Glossaire français–anglais des termes définis dans les chapitres 1 à 21, avec les chapitres où chaque terme est introduit.",
+   "part": "Partie II · Exercices et glossaire"
+  }
+ ]
+}
