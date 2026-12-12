@@ -30,7 +30,7 @@
 .nf h1 .code{display:block;font:500 clamp(64px,12vw,148px)/.9 Inter,sans-serif;letter-spacing:-.06em;color:var(--ink);margin-bottom:12px}
 .nf .dwg svg{display:block;width:100%;height:auto}
 .nf .dwg text{font:400 12px var(--mono);fill:var(--sec);letter-spacing:.04em}
-@media (max-width:600px){.nf .dwg text{font-size:20px}.nf .dwg text[data-k=miss]{font-size:16px;letter-spacing:0}}
+@media (max-width:600px){.nf .dwg text{font-size:20px}.nf .dwg text[data-k=miss]{font-size:14px;letter-spacing:0;transform:translate(0,50px)}}
 .nf .dwg .lab-o{fill:var(--orange-t)}.nf .dwg .lab-b{fill:var(--blue)}
 html[dir=rtl] .nf h1 .code{font-family:Inter,sans-serif}
 @media (max-width:760px){.nf-langs{display:none}}
@@ -112,6 +112,8 @@ var t=T[l];r.setAttribute('lang',l);if(l==='ar')r.setAttribute('dir','rtl');docu
 document.querySelectorAll('[data-k]').forEach(function(e){var k=e.getAttribute('data-k');if(t[k])e.textContent=t[k]});
 if(l==='ar')document.querySelectorAll('svg text[data-k=target],svg text[data-k=miss]').forEach(function(e){e.setAttribute('direction','rtl')});
 var nav=document.querySelector('.nf-langs');if(nav)nav.setAttribute('aria-label',{fr:'Langues',de:'Sprachen',es:'Idiomas',ar:'اللغات'}[l]);
+var top=document.querySelector('nav.top');if(top)top.setAttribute('aria-label',{fr:'Navigation principale',de:'Hauptnavigation',es:'Principal',ar:'التنقل الرئيسي'}[l]);
+var br=document.querySelector('nav.top .brand');if(br)br.setAttribute('aria-label',{fr:'Kerogenix, accueil',de:'Kerogenix, Startseite',es:'Inicio de Kerogenix',ar:'Kerogenix، الصفحة الرئيسية'}[l]);
 })();
 </script>
 </body>
