@@ -37,17 +37,17 @@
         "verified": true
       },
       {
-        "claim": "بلغ حرق الغاز العالمي 151 مليار متر مكعب (bcm) في عام 2024، بزيادة 3 bcm عن عام 2023 (متتبع البنك الدولي لحرق الغاز العالمي، يوليو 2025)",
-        "value": "151 bcm في عام 2024",
+        "claim": "وفق متتبع البنك الدولي لعام 2025، بلغ حرق الغاز العالمي 151 bcm في عام 2024، بزيادة 3 bcm عن عام 2023، وهو أعلى مستوى منذ عام 2007. ويعتمد متتبع 2026 طريقة جديدة تعدّل رقم 2024 إلى 157 bcm.",
+        "value": "151 bcm في عام 2024 (إصدار 2025)",
         "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
       },
       {
-        "claim": "بلغ حرق الغاز العالمي 167 bcm في عام 2025، وهو الأعلى منذ عام 2019 ويرتفع للعام الثالث على التوالي (تقرير البنك الدولي لمتتبع حرق الغاز العالمي 2026)",
+        "claim": "ارتفع حرق الغاز العالمي من 157 bcm في عام 2024 إلى 167 bcm في عام 2025، وهو أعلى مستوى منذ عام 2019 وثالث زيادة سنوية على التوالي (تقرير البنك الدولي لمتتبع حرق الغاز العالمي 2026، الذي عدّل أرقام السنوات السابقة بطريقة جديدة)",
         "value": "167 bcm في عام 2025",
-        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (June 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
@@ -202,8 +202,8 @@
       },
       {
         "topic": "development",
-        "claim": "يقول البنك الدولي إن الحرق القياسي للغاز يقوّض أمن الطاقة والوصول إليها وأهداف خفض الانبعاثات",
-        "value": "151 bcm من الغاز المحروق في عام 2024",
+        "claim": "يقول البنك الدولي إن حرق الغاز، وقد بلغ أعلى مستوى له منذ عام 2007، يقوّض أمن الطاقة والوصول إليها وأهداف خفض الانبعاثات",
+        "value": "151 bcm من الغاز المحروق في عام 2024 (إصدار 2025)",
         "source_name": "World Bank press release (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
@@ -238,10 +238,10 @@
       },
       {
         "topic": "حرق الغاز",
-        "claim": "ارتفع حرق الغاز العالمي إلى 151 bcm في عام 2024 ثم إلى 167 bcm في عام 2025، رغم توفر تقنيات الاحتجاز",
-        "value": "151 bcm (2024)؛ 167 bcm (2025)",
-        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "claim": "ارتفع حرق الغاز العالمي من 157 bcm في عام 2024 إلى 167 bcm في عام 2025، رغم توفر تقنيات الاحتجاز (أرقام متتبع البنك الدولي لعام 2026)",
+        "value": "157 bcm (2024)؛ 167 bcm (2025)",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (June 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {

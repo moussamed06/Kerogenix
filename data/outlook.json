@@ -19,17 +19,17 @@
         "verified": true
       },
       {
-        "claim": "Global gas flaring reached 151 bcm in 2024, up 3 bcm from 2023 (World Bank Global Gas Flaring Tracker, July 2025)",
-        "value": "151 bcm in 2024",
+        "claim": "The World Bank's 2025 tracker put global gas flaring at 151 bcm in 2024, up 3 bcm from 2023 and the highest level since 2007. The 2026 tracker uses a new method and revises 2024 to 157 bcm.",
+        "value": "151 bcm in 2024 (2025 edition)",
         "source_name": "World Bank press release, Global gas flaring hits highest level since 2007 (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
       },
       {
-        "claim": "Global gas flaring in 2025 reached 167 bcm, the highest since 2019 and rising for the third consecutive year (World Bank 2026 Global Gas Flaring Tracker)",
+        "claim": "Global gas flaring rose from 157 bcm in 2024 to 167 bcm in 2025, the highest level since 2019 and the third yearly rise in a row (World Bank 2026 Global Gas Flaring Tracker, with earlier years revised by a new method)",
         "value": "167 bcm in 2025",
-        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (June 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {
@@ -162,8 +162,8 @@
       },
       {
         "topic": "development",
-        "claim": "The World Bank says record flaring undermines energy security, access and emissions goals",
-        "value": "151 bcm of flaring in 2024",
+        "claim": "The World Bank says flaring at its highest level since 2007 undermines energy security, access and emissions goals",
+        "value": "151 bcm of flaring in 2024 (2025 edition)",
         "source_name": "World Bank press release (July 18, 2025)",
         "source_url": "https://www.worldbank.org/en/news/press-release/2025/07/18/global-gas-flaring-hits-highest-level-since-2007-undermining-energy-security-access-and-emissions-goals",
         "verified": true
@@ -198,10 +198,10 @@
       },
       {
         "topic": "flaring",
-        "claim": "Global gas flaring rose to 151 bcm in 2024 and to 167 bcm in 2025, despite available capture technologies",
-        "value": "151 bcm (2024); 167 bcm (2025)",
-        "source_name": "World Bank Global Gas Flaring Tracker (2025 and 2026 reports)",
-        "source_url": "https://www.worldbank.org/en/programs/gasflaringreduction/publication/2026-global-gas-flaring-tracker-report",
+        "claim": "Global gas flaring rose from 157 bcm in 2024 to 167 bcm in 2025, despite available capture technologies (World Bank 2026 tracker figures)",
+        "value": "157 bcm (2024); 167 bcm (2025)",
+        "source_name": "World Bank, 2026 Global Gas Flaring Tracker report (June 2026)",
+        "source_url": "https://documents1.worldbank.org/curated/en/099071626222036730/pdf/P507104-60bded2c-d259-4881-a42f-d24e983b3eca.pdf",
         "verified": true
       },
       {

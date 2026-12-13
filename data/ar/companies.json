@@ -346,7 +346,7 @@
       "name": "Chevron",
       "former_names": [],
       "type": "International major",
-      "hq": "سان رامون، كاليفورنيا، الولايات المتحدة",
+      "hq": "هيوستن، تكساس، الولايات المتحدة (أُعلن نقل المقر من سان رامون، كاليفورنيا، في 2 أغسطس 2024)",
       "main_regions": [
         "الولايات المتحدة",
         "كازاخستان",
@@ -361,13 +361,14 @@
       ],
       "latest_revenue_usd_bn": null,
       "revenue_year": null,
-      "notable_recent": "أتمّت الاستحواذ على Hess في يوليو 2025 (نحو 53 مليار دولار)",
+      "notable_recent": "أتمّت الاستحواذ على Hess في يوليو 2025 (صفقة بالأسهم بالكامل قُدّرت قيمتها بـ 53 مليار دولار عند الاتفاق عليها في أكتوبر 2023)",
       "graduate_program": null,
       "careers_url": "",
       "website": "https://www.chevron.com",
       "verified": true,
-      "source_name": "World Oil",
-      "source_url": "https://worldoil.com/news/2025/7/18/chevron-completes-53-billion-hess-takeover-following-lengthy-exxon-arbitration/"
+      "source_name": "بيان صحفي من Chevron بعنوان Chevron Announces Headquarters Relocation and Senior Leadership Changes (2 أغسطس 2024، نموذج 8-K لدى SEC)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341024000037/a20240802form8-kexhibit991.htm",
+      "recent_url": "https://www.sec.gov/Archives/edgar/data/93410/000095014225001949/eh250652625_ex9901.htm"
     },
     {
       "name": "Shell",
@@ -883,13 +884,13 @@
       ],
       "latest_revenue_usd_bn": null,
       "revenue_year": null,
-      "notable_recent": "غيّرت اسمها من CGG إلى Viridien في 2025",
+      "notable_recent": "غيّرت اسمها من CGG إلى Viridien في مايو 2024 بعد تصويت المساهمين",
       "graduate_program": null,
       "careers_url": "",
       "website": "https://www.viridien.com",
       "verified": true,
-      "source_name": "Marine Technology News",
-      "source_url": "https://www.marinetechnologynews.com/news/rebrands-viridien-636825"
+      "source_name": "بيان صحفي من Viridien بعنوان CGG Changes Name to Viridien (16 مايو 2024)",
+      "source_url": "https://www.viridiengroup.com/company/newsroom/press-release/cgg-changes-name-viridien"
     },
     {
       "name": "TGS",
