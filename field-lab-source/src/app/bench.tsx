@@ -41,7 +41,7 @@ export function Bench({ onDone, readyAt }: { onDone: (r: BenchResult) => void; r
 
   useFrame((_, dt) => {
     const s = st.current
-    if (!s.firstFrame) s.firstFrame = performance.now()
+    if (!s.firstFrame && readyAt !== null) s.firstFrame = performance.now() // first frame with the scene data, not the empty view
     if (s.done) { gl.render(scene, camera); return }
     const p = poseAt(Math.max(0, s.t))
     camera.position.copy(p.pos); camera.lookAt(p.target)

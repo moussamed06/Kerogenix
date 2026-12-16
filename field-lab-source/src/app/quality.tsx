@@ -1,5 +1,6 @@
 // Adaptive quality (G4, owner: "make it as smooth as possible" on hardware we cannot test).
-// Tier 0: full. Tier 1: resolution capped at 1x, wire overlays off. Tier 2: 0.7x resolution, coarse ocean.
+// Tier 0: full. Tier 1: resolution capped at 1x, wire overlays off. Tier 2: 0.7x resolution on 1x screens and 1x on high-density screens
+// (a fixed 0.7 drew a 3x iPhone at about 1/18 of its pixels: G4 owner run), coarse ocean.
 // Start-up probe (plan section 6): median frame time over 50 ms for 3 s at tier 2 -> drawing mode.
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
@@ -9,7 +10,7 @@ export const TIER_TEXT = ['High', 'Medium', 'Low'] as const
 
 export function dprFor(tier: Tier): number {
   const native = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1
-  return tier === 0 ? Math.min(native, 2) : tier === 1 ? Math.min(native, 1) : 0.7
+  return tier === 0 ? Math.min(native, 2) : tier === 1 ? Math.min(native, 1) : native >= 1.5 ? 1 : 0.7
 }
 
 const SLOW_MS = 24      // a 1 s window slower than this (below ~42 fps) steps quality down

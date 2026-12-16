@@ -249,3 +249,25 @@ How to read it:
 - **Load time against the budget** is judged from the N-2 runs here (1.28–1.42 s, section 3.3), plus about 1 s of compilation and first drawing.
 
 Still needed: the iPhone run (section 3.4).
+
+## 12. Your iPhone at Milestone 1 load, 2026-12-16
+
+iPhone 17, iOS 27, Safari, on the preview at commit 58d73ed with `?bench=1&load=m1&tier=2`. The `&tier=2` came from my instructions and forced the lowest quality tier. Your comment: "for iPhone it did poorly". Raw result: `docs/bench/g4-owner-iphone-m1.json`.
+
+| Metric | Budget (tier 2) | Your iPhone | Verdict |
+|---|---|---|---|
+| p50 / p95 frame time | ≤ 33 / ≤ 50 ms | **17 / 17 ms** | Pass. This is Safari's 60 fps limit; no frame was slower than it |
+| GPU time per frame | — | Not available (Safari has no GPU timer) | — |
+| Draw calls / triangles, maximum | ≤ 100 / ≤ 300k | 53 / 201k | Pass |
+| Page transfer | ≤ 3 MB | 0.75 MB | Pass |
+| Scene data loaded | ≤ 6 s on N-2 | 1.0 s on your network | Not an N-2 measurement |
+
+How to read it:
+- **Speed passed; the picture was the problem.** Tier 2 drew at a fixed pixel ratio of 0.7. On a 3× screen the 3D view (342×467 points) was drawn at **238×327 pixels** and stretched over about 1026×1401 screen pixels, about 1/18 of the screen's pixels. That looks very blurry, and is the likely cause of the poor result.
+- **The fixed 0.7 was a design fault in tier 2**, not a result of the phone being slow. With automatic quality, a phone holding 60 fps stays at tier 0 and never sees it.
+- **Fix (this commit):** tier 2 now draws at a pixel ratio of 1 on screens of ratio 1.5 or more (0.7 stays for ratio-1 screens). On an emulated 402×754 3× screen, tier 2 now draws 342×467 pixels, twice the pixels of before; tier 0 draws 684×934.
+- **Benchmark fix (this commit):** "first frame" now counts only frames drawn after the scene data has loaded (section 11).
+- **Geometry count:** 137 here against 68 on your laptop. I have not explained this yet. Changing tier rebuilds the ocean, but that accounts for one geometry, not 69. To check at the rerun.
+- **Browser string:** Safari on iOS 27 reports "iPhone OS 18_7" with "Version/27.0". Apple freezes the OS number in this string, so it does not mean the phone is on iOS 18.
+
+Still needed: a rerun on the iPhone at automatic quality, with no tier forced (`?bench=1&load=m1`), on the new preview.
