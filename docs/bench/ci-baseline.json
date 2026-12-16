@@ -1,0 +1,45 @@
+{
+ "note": "CI regression baseline (plan section 7). Copied from the bench-regression job log of the GitHub Actions run for commit 58d73ed; the artifact store is not reachable from the authoring container. SwiftShader on a GitHub runner: relative regressions only.",
+ "commit": "58d73ed",
+ "case": "M1 placeholder load, tier 0, 1920x1080, 1 run",
+ "summary": {
+  "normal": {
+   "runs": 1,
+   "p50_ms_median": 135.7,
+   "p95_ms_median": 273.7,
+   "gpu_p50_ms_median": 132.44,
+   "draw_calls_max": 55,
+   "triangles_max": 247520
+  }
+ },
+ "load_ms": 1852,
+ "budget_checks": {
+  "note": "Draw calls, triangles, transfer and memory are hardware-independent and checked here. Frame-time and time-to-interactive budgets apply only on reference hardware.",
+  "draw_calls": {
+   "value": 55,
+   "budget": 150,
+   "ok": true
+  },
+  "triangles": {
+   "value": 247520,
+   "budget": 600000,
+   "ok": true
+  },
+  "lab_js_gzip_kb": {
+   "value": 317,
+   "budget": 450,
+   "ok": true
+  },
+  "page_transfer_mb": {
+   "value": 0.93,
+   "budget": 3,
+   "ok": true
+  },
+  "heap_growth_excluding_compiled_code_pct": {
+   "value": -1.6,
+   "budget": 10,
+   "ok": true,
+   "raw_growth_pct": 3
+  }
+ }
+}
