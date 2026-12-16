@@ -1,20 +1,25 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls, Sky } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
-import { loadScene, type SceneData } from '../data/scene'
+import { BLOCK, exaggerate, loadScene, type SceneData } from '../data/scene'
 import { CATALOG, CLASS_TEXT } from '../catalog'
-import { Ocean, Picks, Rig, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
+import { Ocean, Picks, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
+import { Block, type BlockColours } from '../scene/Block'
+import { Rig, RIG_PARTS } from '../scene/Rig'
 import { PlaceholderLoad } from '../scene/Placeholder'
 import { Adaptive, dprFor, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
 
-type View = 'surface' | 'subsurface'
+type View = 'overview' | 'surface' | 'subsurface' | 'apart'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
-  surface: { pos: new THREE.Vector3(430, 150, 560), target: new THREE.Vector3(-60, 20, -200) },
+  overview: { pos: new THREE.Vector3(4700, 900, 5600), target: new THREE.Vector3(50, -1650, 300) },
+  surface: { pos: new THREE.Vector3(240, 120, 210), target: new THREE.Vector3(-10, 30, -45) },
+  apart: { pos: new THREE.Vector3(360, 190, 330), target: new THREE.Vector3(0, 70, -30) },
   subsurface: { pos: new THREE.Vector3(1900, -1300, 2300), target: new THREE.Vector3(0, -2750, 250) },
 }
 const params = new URLSearchParams(location.search)
@@ -32,35 +37,52 @@ function initialReduced(): boolean {
 const hasWebGL2 = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
 
 
-function useThemePalette(): [Palette, boolean] {
-  const read = (): [Palette, boolean] => {
-    const cs = getComputedStyle(document.documentElement)
-    const v = (n: string, f: string) => cs.getPropertyValue(n).trim() || f
-    const probe = document.createElement('span'); probe.style.color = 'var(--bg)'; document.body.appendChild(probe)
-    const bg = getComputedStyle(probe).color; probe.remove()
-    const dark = /rgb\((\d+)/.test(bg) && Number(RegExp.$1) < 80
-    const resolve = (name: string, fallback: string) => {
-      const p = document.createElement('span'); p.style.color = `var(${name}, ${fallback})`; document.body.appendChild(p)
-      const c = getComputedStyle(p).color; p.remove(); return c || v(name, fallback)
-    }
-    return [{
-      ink: resolve('--ink', '#111'), blue: resolve('--blue', '#0007cb'), paleBlue: dark ? '#c7caff' : '#b4b8ff', orange: '#ff5600',
-      sea: dark ? '#123a5e' : '#3f7fa8', sand: dark ? '#5d5444' : '#b8a888',
-      steel: dark ? '#9aa0a6' : '#5b6168', hull: dark ? '#c9c4b8' : '#e9e5dc',
-    }, dark]
-  }
-  const [state, set] = useState(read)
+// Dark showcase palette (owner, G4 quality pass): fixed, whatever the site theme, so the model reads the same.
+const PALETTE: Palette = { ink: '#f2efe8', blue: '#3d5bff', paleBlue: '#a9b6ff', orange: '#ff5600', sea: '#2f6f9f', sand: '#8a7a5e', steel: '#7d858d', hull: '#e8e4da' }
+const BLOCK_COLOURS: BlockColours = { rockTop: '#8c6b47', rockDeep: '#4a3a2c', below: '#262b33', hugin: '#ff7a2a', water: '#2f6f9f', base: '#3a3f47' }
+
+/** Image-based light from a generated room (no download), for metal and paint to read as materials. */
+function EnvLight() {
+  const { gl, scene } = useThree()
   useEffect(() => {
-    const mo = new MutationObserver(() => set(read()))
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => set(read()); mq.addEventListener('change', f)
-    return () => { mo.disconnect(); mq.removeEventListener('change', f) }
-  }, [])
-  return state
+    const pm = new THREE.PMREMGenerator(gl), env = pm.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environment = env; scene.environmentIntensity = 0.55
+    return () => { scene.environment = null; env.dispose(); pm.dispose() }
+  }, [gl, scene])
+  return null
+}
+
+type V3 = [number, number, number]
+interface LabelItem { key: string; text: string; at: () => V3; sel?: string; part?: boolean }
+
+/** Projects label anchors to screen each frame and moves the overlay elements (no per-label React roots). */
+function LabelSync({ items, els }: { items: LabelItem[]; els: React.RefObject<Map<string, HTMLElement>> }) {
+  const { camera, size } = useThree()
+  const v = useMemo(() => new THREE.Vector3(), [])
+  const dims = useMemo(() => new WeakMap<HTMLElement, [number, number]>(), [])
+  useFrame(() => {
+    const placed: { x: number; y: number; w: number; h: number }[] = []
+    const vis = items.flatMap((it) => {
+      const el = els.current.get(it.key); if (!el) return []
+      v.set(...it.at()).project(camera)
+      const off = v.z > 1 || v.z < -1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1
+      el.style.visibility = off ? 'hidden' : 'visible'
+      if (off) return []
+      let sz = dims.get(el); if (!sz) { sz = [el.offsetWidth + 6, el.offsetHeight + 3]; dims.set(el, sz) } // measured once: no layout per frame
+      return [{ el, x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, w: sz[0], h: sz[1] }]
+    }).sort((p, q) => q.y - p.y)
+    for (const l of vis) { // lift a label above any label it would overlap (greedy, bottom first)
+      let y = l.y, moved = true
+      while (moved) { moved = false; for (const o of placed) if (Math.abs(l.x - o.x) < (l.w + o.w) / 2 && Math.abs(y - o.y) < (l.h + o.h) / 2) { y = o.y - (l.h + o.h) / 2; moved = true } }
+      placed.push({ x: l.x, y, w: l.w, h: l.h })
+      l.el.style.transform = `translate(${l.x}px, ${y}px) translate(-50%, -100%)`
+    }
+  })
+  return null
 }
 
 function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; controls: React.RefObject<OrbitImpl | null> }) {
-  const { camera, scene } = useThree()
+  const { camera } = useThree()
   const anim = useRef<{ t: number; from: THREE.Vector3; to: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3 } | null>(null)
   const first = useRef(true)
   useEffect(() => {
@@ -77,9 +99,6 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
       camera.position.lerpVectors(a.from, a.to, e); c.target.lerpVectors(a.fromT, a.toT, e); c.update()
       if (a.t >= 1) anim.current = null
     }
-    const under = camera.position.y < 0
-    const fog = scene.fog as THREE.FogExp2
-    fog.color.set(under ? '#0b2236' : '#cfd8de'); fog.density = under ? 0.00022 : 0.00004
   })
   return null
 }
@@ -87,7 +106,9 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
 export function App() {
   const [data, setData] = useState<SceneData | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const [view, setView] = useState<View>('surface')
+  const [view, setView] = useState<View>('overview')
+  const [apart, setApart] = useState(false)
+  const [part, setPart] = useState<string | null>(null)
   const [ve, setVe] = useState(1)
   const [sel, setSel] = useState<string>('rig')
   const [reduced, setReducedState] = useState(initialReduced)
@@ -99,7 +120,19 @@ export function App() {
   const [canvasKey, setCanvasKey] = useState(0)
   const [probing, setProbing] = useState(true)
   const [visible, setVisible] = useState(true)
-  const [palette, dark] = useThemePalette()
+  const palette = PALETTE
+  const explode = useRef(0)
+  const labelEls = useRef(new Map<string, HTMLElement>())
+  const labels: LabelItem[] = useMemo(() => apart
+    ? RIG_PARTS.map((p) => ({ key: 'p-' + p.id, text: p.name, part: true, at: () => [p.anchor[0] + p.offset[0] * explode.current, p.anchor[1] + p.offset[1] * explode.current, p.anchor[2] + p.offset[2] * explode.current] as V3 }))
+    : [
+      { key: 'rig', text: 'Mærsk Inspirer', sel: 'rig', at: () => [0, 130, -45] },
+      { key: 'vessel', text: 'Navion Saga', sel: 'vessel', at: () => [-640, 45, -620] },
+      { key: 'sea', text: 'Sea level 0 m', sel: 'ocean', at: () => [BLOCK.x0, 0, BLOCK.z1] },
+      { key: 'seabed', text: 'Seabed −91 m', sel: 'seabed', at: () => [BLOCK.x1, -91, BLOCK.z0] },
+      { key: 'hugin', text: 'Top Hugin (reservoir)', sel: 'surface', at: () => [BLOCK.x1, exaggerate(-2818, ve), BLOCK.z1] },
+      { key: 'well', text: 'Well F-12', sel: 'well', at: () => [-420, exaggerate(-3053, ve) - 40, 360] },
+    ], [apart, ve])
   const controls = useRef<OrbitImpl | null>(null)
   const box = useRef<HTMLDivElement | null>(null)
   const lost = useRef({ retried: false, timer: 0 })
@@ -138,28 +171,37 @@ export function App() {
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
         onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
-        <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 45, near: 1, far: 40000, position: VIEWS.surface.pos.toArray() }} dpr={dprFor(tier)}
-          gl={{ antialias: true, preserveDrawingBuffer: BENCH || params.has('shot') }}
-          onCreated={({ scene, gl }) => { scene.fog = new THREE.FogExp2('#cfd8de', 0.00004); onContext(gl) }}>
+        <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 40, near: 2, far: 60000, position: VIEWS.overview.pos.toArray() }} dpr={dprFor(tier)} shadows={detail ? 'percentage' : false}
+          gl={{ antialias: true, alpha: true, preserveDrawingBuffer: BENCH || params.has('shot') }}
+          onCreated={({ gl }) => { gl.localClippingEnabled = true; onContext(gl) }}>
           <Suspense fallback={null}>
-            <Sky distance={30000} sunPosition={dark ? [-200, 40, -1000] : [300, 400, -1000]} turbidity={dark ? 12 : 6} rayleigh={dark ? 0.6 : 1.4} />
-            <hemisphereLight args={['#ffffff', '#334455', dark ? 0.7 : 1.1]} />
-            <directionalLight position={[800, 1500, 600]} intensity={dark ? 1.2 : 2.2} />
+            {detail && <EnvLight />}
+            <hemisphereLight args={['#dfe8ff', '#2a2420', 0.9]} />
+            <directionalLight position={[260, 420, 180]} intensity={2.6} castShadow={detail}
+              shadow-mapSize={[2048, 2048]} shadow-camera-left={-170} shadow-camera-right={170} shadow-camera-top={170} shadow-camera-bottom={-170}
+              shadow-camera-near={50} shadow-camera-far={1200} shadow-bias={-0.0004} />
+            <directionalLight position={[-900, 300, -400]} intensity={0.6} color={'#9fb6ff'} />
             <Ocean palette={palette} still={reduced} onSelect={setSel} segments={tier === 2 ? 48 : 160} />
-            <Rig palette={palette} onSelect={setSel} />
-            <Vessel palette={palette} onSelect={setSel} />
+            <Rig exploded={apart} focus={part} still={reduced} amountOut={explode} onSelect={setSel} onPart={(id) => { setSel('rig'); setPart(id) }} />
+            <Vessel onSelect={setSel} />
             {data && <>
+              <Block data={data} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
               <Seabed data={data} palette={palette} onSelect={setSel} wire={detail} />
               <TopHugin data={data} ve={ve} palette={palette} onSelect={setSel} wire={detail} />
               <Well data={data} ve={ve} palette={palette} onSelect={setSel} />
               <Picks picks={data.picks.picks} ve={ve} palette={palette} onSelect={setSel} />
-              {LOAD_M1 && <PlaceholderLoad data={data} ve={ve} palette={palette} />}
+              {LOAD_M1 && <PlaceholderLoad data={data} ve={ve} palette={palette} wire={detail} />}
             </>}
           </Suspense>
-          <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={15000} />
+          <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={20000} minDistance={20} />
           {ADAPT && FORCE_TIER === null && <Adaptive key={canvasKey} tier={tier} setTier={setTier} onFail={() => setDraw('probe')} ready={!!data} />}
+          {!BENCH && data && <LabelSync items={labels} els={labelEls} />}
           {BENCH ? <Bench onDone={setBench} readyAt={readyAt} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
         </Canvas>
+        {!BENCH && data && <div className="fl-lbls" aria-hidden="true">
+          {labels.map((l) => <span key={l.key} className={'fl-lbl' + (l.part ? ' part' : '')} ref={(el) => { if (el) labelEls.current.set(l.key, el); else labelEls.current.delete(l.key) }}
+            onClick={l.sel ? () => setSel(l.sel!) : undefined} style={{ visibility: 'hidden' }}>{l.text}</span>)}
+        </div>}
         <p id="fl-keys" className="fl-keys mono">Drag or use arrow keys to turn · Shift + arrows to move · + and − to zoom · Home to reset</p>
         {LOAD_M1 && <p className="fl-load mono" role="note">Load test: grey and orange shapes are placeholders at Milestone 1 scale, not Volve data.</p>}
         {ve !== 1 && <p className="fl-ve mono" role="status">Vertical exaggeration {ve}× below the seabed</p>}
@@ -174,8 +216,8 @@ export function App() {
       <aside className="fl-side" aria-label="Field lab controls and inspector">
         {!draw && <>
           <div className="fl-ctl" role="group" aria-label="View">
-            <button type="button" className={'btn' + (view === 'surface' ? ' p' : '')} aria-pressed={view === 'surface'} onClick={() => setView('surface')}>Surface</button>
-            <button type="button" className={'btn' + (view === 'subsurface' ? ' p' : '')} aria-pressed={view === 'subsurface'} onClick={() => setView('subsurface')}>Subsurface</button>
+            {(['overview', 'surface', 'subsurface'] as const).map((v) => (
+              <button key={v} type="button" className={'btn' + (view === v ? ' p' : '')} aria-pressed={view === v} onClick={() => setView(v)}>{v === 'overview' ? 'Overview' : v === 'surface' ? 'Rig' : 'Subsurface'}</button>))}
           </div>
           <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
@@ -197,6 +239,15 @@ export function App() {
           <p className="mono fl-cls"><i className={'cls ' + e.cls} aria-hidden="true" />{CLASS_TEXT[e.cls]}</p>
           <h2 id="insp-h">{e.name}</h2>
           <p className="serif">{e.what}</p>
+          {e.id === 'rig' && !draw && <div className="fl-apart">
+            <button type="button" className={'btn' + (apart ? ' p' : '')} aria-pressed={apart}
+              onClick={() => { const on = !apart; setApart(on); setView(on ? 'apart' : 'surface'); if (!on) setPart(null) }}>{apart ? 'Put back together' : 'Take apart'}</button>
+            {apart && <ol className="fl-parts mono" aria-label="Rig parts">
+              {RIG_PARTS.map((p) => <li key={p.id}><button type="button" className={part === p.id ? 'on' : ''} aria-pressed={part === p.id}
+                onClick={() => setPart(part === p.id ? null : p.id)} onMouseEnter={() => setPart(p.id)} onFocus={() => setPart(p.id)}>{p.name}</button></li>)}
+            </ol>}
+            {apart && part && (() => { const p = RIG_PARTS.find((q) => q.id === part)!; return <p className="serif fl-partinfo"><b>{p.name}.</b> {p.what}</p> })()}
+          </div>}
           <dl>
             <dt className="mono">Source</dt><dd>{e.source}</dd>
             {e.method && <><dt className="mono">Method</dt><dd>{e.method}</dd></>}

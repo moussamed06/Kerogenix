@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16T21:18:49.625Z",
+ "date": "2026-12-16T23:03:29.778Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -31,7 +31,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 15
+     "nodes": 23
     }
    ]
   },
@@ -56,7 +56,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 15
+     "nodes": 23
     }
    ]
   },
@@ -72,6 +72,10 @@
        "in_field_lab": false
       },
       {
+       "target": ".sb-i[href$=\"github.com\"][target=\"_blank\"]:nth-child(8) > .tint[data-m=\"GI\"]",
+       "in_field_lab": false
+      },
+      {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
@@ -81,7 +85,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 15
+     "nodes": 23
     }
    ]
   },
@@ -149,7 +153,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 3
+     "nodes": 9
     }
    ]
   },

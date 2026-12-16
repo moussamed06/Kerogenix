@@ -2,7 +2,7 @@
 // Expected values come from the committed G1/G2 artefacts, never from the scene file itself.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { exaggerate, FRAME, gridMesh, pointAtMd, toScene, type SceneData } from '../src/data/scene'
+import { BLOCK, cropToBlock, exaggerate, FRAME, gridMesh, gridSampler, pointAtMd, toScene, type SceneData } from '../src/data/scene'
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'))
 const scene: SceneData = read('../public/data/scene.json')
@@ -66,5 +66,44 @@ describe('Top Hugin surface', () => {
 describe('seabed', () => {
   it('reads about 91 m at the template (regulator water depth)', () => {
     expect(Math.abs(scene.seabed.check.template_cell_depth_m + 91)).toBeLessThan(1.5)
+  })
+})
+
+describe('cut-away block', () => {
+  it('crops the seabed mesh to triangles that meet the block', () => {
+    const m = gridMesh(scene.seabed, 1), c = cropToBlock(m.positions, m.indices)
+    expect(c.length).toBeGreaterThan(0); expect(c.length).toBeLessThan(m.indices.length / 5)
+    for (let t = 0; t < c.length; t += 3) {
+      const xs = [0, 1, 2].map((k) => m.positions[c[t + k] * 3]), zs = [0, 1, 2].map((k) => m.positions[c[t + k] * 3 + 2])
+      expect(Math.max(...xs)).toBeGreaterThanOrEqual(BLOCK.x0); expect(Math.min(...xs)).toBeLessThanOrEqual(BLOCK.x1)
+      expect(Math.max(...zs)).toBeGreaterThanOrEqual(BLOCK.z0); expect(Math.min(...zs)).toBeLessThanOrEqual(BLOCK.z1)
+    }
+  })
+  const edge = (f: (x: number, z: number) => number | null) => {
+    const miss: string[] = []
+    for (let t = 0; t <= 1.0001; t += 1 / 240) {
+      const x = BLOCK.x0 + t * (BLOCK.x1 - BLOCK.x0), z = BLOCK.z0 + t * (BLOCK.z1 - BLOCK.z0)
+      for (const [px, pz] of [[x, BLOCK.z0], [x, BLOCK.z1], [BLOCK.x0, z], [BLOCK.x1, z], [x, z]]) if (f(px, pz) === null) miss.push(`${px},${pz}`)
+    }
+    return miss
+  }
+  it('sampler returns grid nodes within 0.25 m (node positions are rounded to 1 cm)', () => {
+    const s = gridSampler(scene.surface); let n = 0
+    scene.surface.nodes.forEach((row, r) => row.forEach((p, c) => {
+      if (p && r < scene.surface.rows - 1 && c < scene.surface.cols - 1 && s(p[0], p[2]) !== null) { expect(Math.abs(s(p[0], p[2])! - p[1])).toBeLessThan(0.25); n++ }
+    }))
+    expect(n).toBeGreaterThan(5000)
+  })
+  it('Top Hugin covers every face of the block', () => expect(edge(gridSampler(scene.surface))).toEqual([]))
+  it('seabed covers every face of the block', () => expect(edge(gridSampler(scene.seabed))).toEqual([]))
+  it('Top Hugin at the F-12 pick is within 0.5 m of the G2 tie', () => {
+    const g = f12('Hugin Fm. VOLVE Top'); const [px, , pz] = toScene(g.easting, g.northing, g.tvdss_m)
+    const tie = g2.find((r) => r.well === 'F-12')!.picks.hugin_top[0]
+    expect(Math.abs(-gridSampler(scene.surface)(px, pz)! - tie.surface_tvdss)).toBeLessThan(0.5)
+  })
+  it('contains the well, and its bottom lies below the deepest Top Hugin node', () => {
+    for (const p of scene.well.points) { expect(p[0]).toBeGreaterThan(BLOCK.x0); expect(p[0]).toBeLessThan(BLOCK.x1); expect(p[2]).toBeGreaterThan(BLOCK.z0); expect(p[2]).toBeLessThan(BLOCK.z1); expect(p[1]).toBeGreaterThan(BLOCK.bottom) }
+    let lo = 0; scene.surface.nodes.forEach((row) => row.forEach((p) => { if (p) lo = Math.min(lo, p[1]) }))
+    expect(BLOCK.bottom).toBeLessThan(lo)
   })
 })

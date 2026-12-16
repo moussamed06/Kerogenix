@@ -69,3 +69,53 @@ export async function loadScene(url = './data/scene.json'): Promise<SceneData> {
   if (!r.ok) throw new Error(`scene data ${r.status}`)
   return r.json()
 }
+
+/**
+ * Bilinear height sampler for a regular (possibly rotated) grid with holes. Returns null where any of
+ * the four surrounding nodes is missing, so nothing is drawn outside the data.
+ */
+export function gridSampler(g: Grid): (x: number, z: number) => number | null {
+  // Affine map (row, col) -> (x, z) from far-apart valid nodes (node positions are rounded to 1 cm, so short
+  // baselines would let the error grow across the grid): the longest valid row and column through one node.
+  let best = -1, o: [number, number] = [0, 0], ar: [number, number] = [0, 0], ac: [number, number] = [0, 0]
+  for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) {
+    if (!g.nodes[r][c]) continue
+    let rr = -1; for (let k = g.rows - 1; k >= 0; k--) if (k !== r && g.nodes[k][c]) { if (Math.abs(k - r) > Math.abs(rr - r) || rr < 0) rr = k }
+    let cc = -1; for (let k = g.cols - 1; k >= 0; k--) if (k !== c && g.nodes[r][k]) { if (Math.abs(k - c) > Math.abs(cc - c) || cc < 0) cc = k }
+    if (rr < 0 || cc < 0) continue
+    const score = Math.abs(rr - r) * Math.abs(cc - c)
+    if (score > best) { best = score; o = [r, c]; ar = [rr, c]; ac = [r, cc] }
+  }
+  if (best < 0) return () => null
+  const n0 = g.nodes[o[0]][o[1]]!, nr = g.nodes[ar[0]][ar[1]]!, nc = g.nodes[ac[0]][ac[1]]!
+  const sr = ar[0] - o[0], sc = ac[1] - o[1]
+  const a = (nr[0] - n0[0]) / sr, b = (nc[0] - n0[0]) / sc, c = (nr[2] - n0[2]) / sr, d = (nc[2] - n0[2]) / sc // [x;z] = n0 + [a b; c d][dr; dc]
+  const det = a * d - b * c
+  return (x, z) => {
+    const dx = x - n0[0], dz = z - n0[2]
+    const r = o[0] + (d * dx - b * dz) / det, cc = o[1] + (-c * dx + a * dz) / det
+    const r0 = Math.floor(r), c0 = Math.floor(cc)
+    if (r0 < 0 || c0 < 0 || r0 + 1 >= g.rows || c0 + 1 >= g.cols) return null
+    const p00 = g.nodes[r0][c0], p01 = g.nodes[r0][c0 + 1], p10 = g.nodes[r0 + 1][c0], p11 = g.nodes[r0 + 1][c0 + 1]
+    if (!p00 || !p01 || !p10 || !p11) return null
+    const u = r - r0, v = cc - c0
+    return (1 - u) * ((1 - v) * p00[1] + v * p01[1]) + u * ((1 - v) * p10[1] + v * p11[1])
+  }
+}
+
+/**
+ * Cut-away block (owner, G4 quality pass): an axis-aligned 2.4 × 2.4 km square around the F template that
+ * the Top Hugin grid covers completely, so every face is cut through real data. Bottom 3.3 km below sea.
+ */
+export const BLOCK = { x0: -1150, x1: 1250, z0: -900, z1: 1500, bottom: -3300 } as const
+
+/** Keep only triangles whose footprint meets the block, so clipping trims edge cells instead of discarding a 10 km mesh. */
+export function cropToBlock(positions: Float32Array, indices: Uint32Array, b: { x0: number; x1: number; z0: number; z1: number } = BLOCK): Uint32Array {
+  const keep: number[] = []
+  for (let t = 0; t < indices.length; t += 3) {
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity
+    for (let k = 0; k < 3; k++) { const i = indices[t + k] * 3; x0 = Math.min(x0, positions[i]); x1 = Math.max(x1, positions[i]); z0 = Math.min(z0, positions[i + 2]); z1 = Math.max(z1, positions[i + 2]) }
+    if (x1 >= b.x0 && x0 <= b.x1 && z1 >= b.z0 && z0 <= b.z1) keep.push(indices[t], indices[t + 1], indices[t + 2])
+  }
+  return Uint32Array.from(keep)
+}

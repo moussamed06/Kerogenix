@@ -26,7 +26,9 @@ export function Adaptive({ tier, setTier, onFail, ready }: { tier: Tier; setTier
   useEffect(() => { setDpr(dprFor(tier)) }, [tier, setDpr])
   useFrame((_, dt) => {
     const s = st.current
-    if (dt > 0.25 || s.failed || !ready) return // pauses, hidden tabs and on-demand gaps are not frame times
+    // Pauses, hidden tabs and on-demand gaps are not frame times. During start-up the loop runs continuously,
+    // so a frame up to 1 s long is a real (very slow) frame and must count towards the drawing-mode decision.
+    if (dt > (s.elapsed < PROBE_S ? 1 : 0.25) || s.failed || !ready) return
     if (s.warm < 1) { s.warm += dt; return } // skip the first second after the scene data arrives (shader compiles)
     s.elapsed += dt; s.win.push(dt * 1000); s.winT += dt
     if (tier === 2 && s.elapsed < PROBE_S) {

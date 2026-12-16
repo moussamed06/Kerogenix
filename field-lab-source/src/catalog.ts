@@ -10,13 +10,13 @@ export const CATALOG: Record<string, Entry> = {
     id: 'rig', name: 'Mærsk Inspirer (jack-up rig)', cls: 'reconstructed',
     what: 'The self-elevating drilling and production rig that stood over the F template. Its legs rest on the seabed.',
     source: 'Facility name: Volve production file (NPD_FACILITY_NAME). Design class GustoMSC CJ70-X150: three legs, about 70 m apart (Semco Maritime), legs over 200 m long, hull about 88.8 × 102.5 m (NOV CJ70 page, not yet confirmed). Drill-floor reference (RKB) 54.9 m above mean sea level (Equinor).',
-    method: 'Built by Kerogenix from simple shapes. Leg spacing, leg length, hull plan and drill-floor height follow the cited figures; all other proportions are illustrative.',
+    method: 'Built by Kerogenix as named parts you can take apart. Leg spacing, leg length, hull plan and drill-floor height follow the cited figures. Every other part (truss pattern, derrick, quarters, helideck, cranes, process modules, flare boom, lifeboats) is a generic jack-up arrangement, not this rig’s layout.',
   },
   vessel: {
     id: 'vessel', name: 'Navion Saga (storage vessel)', cls: 'reconstructed',
     what: 'A converted tanker that stored Volve oil until shuttle tankers took it to market.',
     source: 'Length 269 m, beam 46 m (public ship register, IMO 8914740).',
-    method: 'Built by Kerogenix from simple shapes. Length and beam are cited; hull form, draft and superstructure are illustrative.',
+    method: 'Built by Kerogenix. Length and beam are cited; hull form, draft, colours and superstructure are schematic.',
     note: 'Position and heading are illustrative. The mooring position and the oil-transfer arrangement are still open (assumption A12).',
   },
   seabed: {
@@ -48,9 +48,15 @@ export const CATALOG: Record<string, Entry> = {
     what: 'Atmosphere only. Waves, colour and light carry no data.',
     source: 'None (visual representation).',
   },
+  rock: {
+    id: 'rock', name: 'Rock between the seabed and the reservoir', cls: 'visual',
+    what: 'The cut faces of the block. Their top edge follows the measured seabed and the orange line follows the Top Hugin horizon, both sampled along each face. The colours and grain carry no data.',
+    source: 'Edges: EMODnet seabed and Equinor Top Hugin horizon (see those objects). Fill: none (visual representation).',
+    method: 'The block is a 2.4 × 2.4 km square chosen so the Top Hugin grid covers every face (checked in the unit tests). Rock layers above the reservoir are known only where the well crosses them, so none are drawn on the faces; see the formation tops on F-12.',
+  },
   sky: {
-    id: 'sky', name: 'Sky and light', cls: 'visual',
-    what: 'Atmosphere only. Sun position, haze and the underwater fog carry no data.',
+    id: 'sky', name: 'Background and light', cls: 'visual',
+    what: 'Presentation only. The dark background, the base the block stands on, the lights and shadows carry no data.',
     source: 'None (visual representation).',
   },
 }

@@ -11,7 +11,7 @@ const N_WELLS = 8, N_FAULTS = 66, N_COMPONENTS = 12
 
 function rng(seed: number) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32) }
 
-export function PlaceholderLoad({ data, ve, palette }: { data: SceneData; ve: number; palette: Palette }) {
+export function PlaceholderLoad({ data, ve, palette, wire = true }: { data: SceneData; ve: number; palette: Palette; wire?: boolean }) {
   const wells = useMemo(() => Array.from({ length: N_WELLS }, (_, i) => {
     const a = (i / N_WELLS) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a)
     const pts = data.well.points.map((p) => new THREE.Vector3(p[0] * c - p[2] * s, exaggerate(p[1], ve), p[0] * s + p[2] * c))
@@ -48,7 +48,7 @@ export function PlaceholderLoad({ data, ve, palette }: { data: SceneData; ve: nu
   return (
     <group name="placeholder-m1">
       {wells.map((g, i) => <mesh key={i} geometry={g}><meshStandardMaterial color={palette.ink} /></mesh>)}
-      <GridSurface grid={base} ve={ve} colorA={palette.steel} colorB={palette.steel} id="placeholder" onSelect={() => {}} wire />
+      <GridSurface grid={base} ve={ve} colorA={palette.steel} colorB={palette.steel} id="placeholder" onSelect={() => {}} wire={wire} /> {/* same tier rule as the real horizons */}
       <lineSegments geometry={faults}><lineBasicMaterial color={palette.orange} /></lineSegments>
       {flowlines.map((g, i) => <mesh key={i} geometry={g}><meshStandardMaterial color={palette.steel} /></mesh>)}
       {Array.from({ length: N_COMPONENTS }, (_, i) => (
