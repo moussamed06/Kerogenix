@@ -1,6 +1,6 @@
 # G4 gate report: performance, accessibility and technical validation
 
-**Status:** ready for owner review, 2026-12-16. **Not yet passable:** criterion 1 needs your laptop and iPhone runs at Milestone 1 load (section 3.4), and three items need your decision (section 9).
+**Status:** ready for owner review, 2026-12-16. **Not yet passable:** criterion 1 needs your laptop and iPhone runs at Milestone 1 load (section 3.4), and criteria 1, 2, 4 and 5 each depend on a decision from you (section 9).
 **Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/ (commit 58d73ed). Commits for this gate: 5b6570f, 0a2e4e2, 75d2a20, 7db642d, 2f5bd58, 58d73ed, plus this report.
 **Scope:** checks on the G3 prototype plus un-styled Milestone 1 placeholder load (`?load=m1`). No new features. The physics architecture (`docs/field-lab/physics/`, approved 2026-12-16) adds nothing to the shipped lab.
 
@@ -13,13 +13,13 @@
 
 ## 1. Verdict by criterion
 
-| # | Criterion (plan section 5, G4) | Status | Evidence |
+| # | Criterion (plan section 3, G4) | Status | Evidence |
 |---|---|---|---|
-| 1 | Section 7 budgets met on RH-1 and RH-3 at Milestone 1 placeholder load; RH-2 meets the reduced-tier budget. | **Partly met. Frame time and load time on real hardware are pending your runs.** | The hardware-independent budgets are met at M1 load: draw calls, triangles, JS size, transfer, textures and memory (section 3). RH-2 and RH-3 are not available. At G3 you accepted that low-end hardware will not be tested; section 9 asks whether that acceptance also covers this criterion. |
-| 2 | Zero serious or critical axe findings; keyboard and reduced-motion checklists pass. | **Met for the Field Lab. 2–3 serious findings remain in the shared site sidebar.** | No axe findings inside the lab in any of 7 page states. Keyboard, focus, persistence and drawing-label contrast pass (section 4). The remaining findings are white letters on some coloured fallback logo tiles in the site-wide sidebar. Those tiles appear only when an external logo fails to load. |
+| 1 | Section 7 budgets met on RH-1 and RH-3 at Milestone 1 placeholder load; RH-2 meets the reduced-tier budget. | **Partly met. Frame time and load time on real hardware are pending your runs.** | The hardware-independent budgets are met at M1 load: draw calls, triangles, JS size, transfer, textures and memory (section 3). RH-2 and RH-3 are not available (decision 2). |
+| 2 | Zero serious or critical axe findings; keyboard and reduced-motion checklists pass. | **Partly met** | No axe findings inside the lab in any of 7 page states. 2–3 serious findings are in the shared site sidebar: white letters on some coloured fallback logo tiles, which appear only when an external logo fails to load (decision 3). Keyboard was tested for Tab, the arrow keys and Home only. Pan (Shift+arrows), zoom (+/−), the full focus order, a screen reader by hand, and the section 6 reduced-motion visuals (still water, instant camera cuts) were not tested (section 4). |
 | 3 | Context loss and no WebGL reach drawing mode with an explanation; reduced motion alone never triggers drawing mode. | **Met** | `scripts/paths.mjs`: all 5 paths pass (section 5). |
-| 4 | Zero critical and zero high vulnerabilities in production and build dependencies. | **Met (one check not available)** | `npm audit`, production and build tools: 0. `pip-audit` on the pinned pipeline packages: 0. Both run in CI. GitHub's Dependabot alerts are turned off for the repository, so that scan cannot run until you turn them on (section 9). |
-| 5 | All licences permissive and listed; attribution texts in the UI and `CREDITS.md`. | **Met except one licence that needs your approval** | 153 packages checked by `scripts/licenses.mjs`. Every package that ships to visitors is MIT. One build-only tool, `lightningcss` (MPL-2.0), is outside the allow-list and blocks the CI licence job until you decide (section 9). Attribution texts are in the footer and `CREDITS.md` (section 6). |
+| 4 | Zero critical and zero high vulnerabilities in production and build dependencies. | **Partly met** | `npm audit`, production and build tools: 0. `pip-audit` on the pinned pipeline packages: 0. Both run in CI. GitHub's own vulnerability alerts (Dependabot alerts) are turned off for the repository, so that scan cannot run until you turn them on (decision 4). |
+| 5 | All licences permissive and listed; attribution texts in the UI and `CREDITS.md`. | **Not met until decision 1** | 153 packages checked by `scripts/licenses.mjs`. Every package that ships to visitors is MIT. One build-only tool, `lightningcss` (MPL-2.0), is outside the allow-list, and the CI licence job fails on it. Attribution texts are in the footer and `CREDITS.md`; the plan's Sources panel and `sources.html` are not done (sections 6 and 7). |
 | 6 | Reproducible build verified in CI. | **Met** | The GitHub Actions job "Committed build is up to date" runs `npm ci` and `npm run build`, then fails on any difference from `field-lab/`. It has passed on every push since CI was enabled for this branch. |
 
 ## 2. What changed in this gate
@@ -67,23 +67,24 @@ The script serves files gzipped, as Vercel does, so transfer sizes are realistic
 |---|---|---|---|---|
 | Draw calls, maximum over the path | ≤ 150 (≤ 100) | 23 | **55** | 53 |
 | Triangles, maximum | ≤ 600k (≤ 300k) | 117k | **248k** | 201k |
-| Lab JS, gzipped | ≤ 450 KB | 317 KB | 317 KB | 317 KB |
-| Page transfer, cold | ≤ 3 MB | 0.69 MB | 0.69 MB | 0.88 MB |
+| JS, gzipped: lab (lab plus site scripts) | ≤ 450 KB | 317 KB (397 KB) | 317 KB (397 KB) | 317 KB (397 KB) |
+| Page transfer, cold | ≤ 3 MB | 0.88 MB | 0.88 MB | 0.88 MB |
 | Textures in GPU memory | ≤ 128 MB (≤ 64 MB) | 1 texture | 1 texture | 1 texture |
-| Heap growth after 20 view switches, excluding compiled code | < 10% | 1.1% | 0.7% | −2.0% |
+| Heap growth after 20 view switches | < 10% | 6.6% | 4.8% | 3.1% |
+| (the same, excluding V8 compiled code) | — | 1.1% | 0.7% | −2.0% |
 
 The M1 load at the full tier fits even the reduced-tier budget (100 / 300k).
 
 Notes:
-- **Transfer:** external partner logos in the shared sidebar cannot load in this container, so the real page transfer is somewhat higher. The 0.69 and 0.88 MB runs served the same lab code; the difference was not traced.
+- **Transfer:** the load run records transfer at the moment the scene is ready, before the sidebar images finish (PNG 37 KB there against 237 KB in every frame run). The full page is 0.88 MB, and 0.93 MB on CI. External partner logos cannot load in this container, so the real page is somewhat larger.
 - **Textures:** the textures figure is three.js's count, not a byte measure. The scene's materials are untextured.
-- **Memory (definition change for your approval, section 9):** raw heap growth was 6.6%, 4.8% and 3.1%. Heap snapshots show the growth beyond the first few switches is all V8 compiled code (about 1 MB as the engine optimises the code), with no growth in the page's own objects from switch 20 to switch 80. I report both figures and judge the budget on growth excluding compiled code.
+- **Memory:** met on the plan's own definition: raw growth 3.1–6.6%, against under 10%. Growth excluding V8 compiled code is extra information. Heap snapshots show that, beyond the first few switches, the growth is all compiled code (about 1 MB, the engine optimising), with no growth in the page's own objects from switch 20 to switch 80.
 
 ### 3.3 Frame time and load time in software rendering (for comparison only)
 
 Container: Intel Xeon at 2.30 GHz, 4 vCPU, Chromium 158 with SwiftShader, 1280×720. These numbers are not comparable with the frame-time budgets.
 
-| Case | p50 / p95, normal (median of 3 runs) | p50 / p95, reduced motion | Time to interactive, N-2, cold |
+| Case | p50 / p95, normal (median of 3 runs) | p50 / p95, reduced motion | Scene data loaded, N-2, cold (1 run) |
 |---|---|---|---|
 | G3 scene, tier 0 | 56.3 / 78.9 ms | 55.5 / 78.2 ms | 1.28 s |
 | M1 load, tier 0 | 66.0 / 103.2 ms | 63.2 / 94.3 ms | 1.36 s |
@@ -91,8 +92,9 @@ Container: Intel Xeon at 2.30 GHz, 4 vCPU, Chromium 158 with SwiftShader, 1280×
 
 What these show:
 - The M1 placeholder load adds about 17% to frame time at the same tier.
-- Tier 2 halves it.
-- The spread across runs was small: p50 within ±5%.
+- Tier 2 halves it, with about half the pixels (602×362 against 860×518).
+- The spread across runs was small: p50 within about ±7%.
+- "Time to interactive" here means the scene data has loaded. It is from one load run, and comes before shader compilation and the first frame: in the G3 frame runs, data was ready at 266–567 ms and the first frame drawn at 518–824 ms. Plan section 7 asks for 3 runs; only the frame timings had 3.
 - GPU timer queries were not available in this container's Chromium. They do work on the CI runner (section 3.5).
 
 The result files' `commit` field records the checked-out commit at run time. For the first two cases that is 75d2a20, but the build served was the working tree later committed as 7db642d, which has the same lab code.
@@ -106,8 +108,10 @@ Files:
 
 No RH-1 (Iris Xe), RH-2 or RH-3 machine is available. As at G3, your laptop stands in for RH-1 and your iPhone for the phone tier. Your G3 runs used the G3 scene and the old 20 s path, so G4 needs the M1 load on the new protocol. On the preview, with each device on mains power and other apps closed:
 
-1. **Laptop (Brave or Chrome), window at 1920×1080:** open `https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/?bench=1&load=m1`. Wait about 40 s for the results box, then press **Copy results**.
+1. **Laptop (Brave or Chrome), window at 1920×1080:** open `https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/?bench=1&load=m1`. Wait about 40 s for the results box (longer on a slow device), then press **Copy results**.
 2. **iPhone (Safari), plugged in, screen on:** open `https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/?bench=1&load=m1&tier=2` and copy the results the same way.
+
+Use a private window, so nothing is cached. The load time recorded is on your own network, not the N-2 profile, so it does not test the ≤ 4 s / ≤ 6 s budgets on its own.
 
 Both devices are far above the reference classes, so a pass on them does not prove Iris Xe or iPhone 12 performance. That gap is the one you accepted at G3.
 
@@ -122,6 +126,7 @@ The `bench-regression` job runs the protocol once in SwiftShader and compares th
 - **The job now runs the heaviest case:** M1 load, tier 0, 1920×1080. On the runner this gives p50 135.7 ms and p95 273.7 ms, well above the cap.
 - **The baseline is committed:** `docs/bench/ci-baseline.json`, copied from that job's log (commit 58d73ed). The artifact store is blocked from this container, but the log is readable.
 - GPU timer queries work on the runner's Chromium (GPU p50 132.4 ms) but not in this container's headless Chromium.
+- **The comparison has not run yet.** The baseline was committed after that run, so the first real comparison happens on the next push. Each job does 1 run, not the plan's 3, so it may fail on noise.
 
 ## 4. Accessibility (criterion 2)
 
@@ -130,13 +135,13 @@ The `bench-regression` job runs the protocol once in SwiftShader and compares th
 | Check | Result |
 |---|---|
 | axe findings inside the Field Lab | **0** in every state |
-| axe findings elsewhere on the page | 2–3 serious `color-contrast` findings in the **shared site sidebar**: white letters on green or yellow fallback logo tiles (2.96–3.52:1 against 4.5:1). The tiles are `aria-hidden` and appear only when an external logo fails to load. The site script `assets/js/petropath.js` produces them, not the lab. A fix has been suggested as a separate task, so the site's look is not changed in this gate. |
-| Drawing-mode labels | At least **6.15:1** in both themes. Measured from pixels, with the text fill hidden and its halo kept, because axe cannot judge SVG text. All labels render 13 px tall. |
+| axe findings elsewhere on the page | 2–3 serious `color-contrast` findings in the **shared site sidebar**: white letters on green or yellow fallback logo tiles (2.96–3.52:1 against 4.5:1, from axe's messages in the first audit run; `a11y.json` keeps only the element names). The tiles are `aria-hidden` and appear only when an external logo fails to load. The site script `assets/js/petropath.js` produces them, not the lab. A fix has been suggested as a separate task, so the site's look is not changed in this gate. |
+| Drawing-mode labels | At least **6.15:1** in both themes. Measured from pixels, with the text fill hidden and its halo kept, because axe cannot judge SVG text. Labels are set at 13 px (a 17 px text box). |
 | Keyboard | Tab reaches the 3D view, with a visible solid outline. Arrow keys move the view, and Home restores it exactly (compared by screenshot). View buttons, inspector buttons, the reduced-motion switch and the exaggeration slider are native controls. |
 | Reduced motion | The choice survives a reload (`localStorage`). The URL `?motion=` and the OS setting are respected. |
 | Touch targets | At least 44 px (from 5b6570f); no sideways scrolling at 390 px wide. |
 
-Focus order was not checked tab by tab beyond reaching the 3D view. A screen reader was not tried by hand; screen-reader names were checked only through axe.
+Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab beyond reaching the 3D view; a screen reader by hand (names were checked only through axe); and the section 6 reduced-motion visuals (still water, instant camera cuts, static chevrons), beyond the scene staying in 3D.
 
 ## 5. Failure handling (criterion 3)
 
@@ -148,7 +153,7 @@ Focus order was not checked tab by tab beyond reaching the 3D view. A screen rea
 | Graphics context lost twice | The first loss remounts the 3D view. The second goes to drawing mode with "lost its graphics context", plus a retry button. **Pass** |
 | Start-up probe fails on a slow device (CPU slowed 20×, M1 load) | Drawing mode with "drew the 3D view too slowly … even at low quality". **Pass** |
 | User choice, by URL and by button; "Try 3D again" | All three work. **Pass** |
-| Reduced motion alone, OS setting plus the lab's switch, G3 and M1 load, past the 9 s probe | Stays in 3D. In software rendering the quality drops to tier 2 as designed. **Pass** |
+| Reduced motion alone, OS setting plus `?motion=reduce` in the URL (the switch was not clicked), G3 and M1 load, past the 9 s probe | Stays in 3D. In software rendering the quality drops to tier 2 as designed. **Pass** |
 
 ## 6. Security and licences (criteria 4 and 5)
 
@@ -157,11 +162,11 @@ Focus order was not checked tab by tab beyond reaching the 3D view. A screen rea
   - **Blocked:** `unsafe-eval`, WebAssembly and workers (`worker-src 'none'`); `object-src 'none'`.
   - **Connections:** `connect-src 'self'`.
   - **Styles:** `'unsafe-inline'` is allowed for styles only, because the site script writes style attributes.
-  - **Images:** `img-src` allows any `https:` host, because the sidebar shows logos from many sites.
+  - **Images:** `img-src` allows any `https:` host, because the sidebar shows logos from many sites. So images can still contact any https host: the policy would not stop data leaking through an image request if markup were ever injected. The page builds no HTML from data, so that risk is low.
   - **Checks:** a browser check across the 3D view, drawing mode, the phone menu and M1 load found 0 policy violations, with the logo fallback still working. `tests/csp.test.ts` checks the built page. The Vercel preview serves the policy.
 - **Vulnerabilities:**
   - `npm audit --audit-level=high` reports 0 vulnerabilities, build tools included. The CI step previously covered production packages only; it now covers both.
-  - `pip-audit 2.10.1` on `pipeline/requirements.txt` finds no known vulnerabilities. The file is new and pins numpy 2.5.3, pandas 3.0.5, pyproj 3.8.0, scipy 1.18.1, Pillow 13.0.0 and pytest 9.1.1. The container has a distribution build of Pillow (13.0.0.post1), so the pin uses the matching PyPI release.
+  - `pip-audit 2.10.1` on `field-lab-source/pipeline/requirements.txt` finds no known vulnerabilities. The file is new and pins numpy 2.5.3, pandas 3.0.5, pyproj 3.8.0, scipy 1.18.1, Pillow 13.0.0 and pytest 9.1.1. The container has a distribution build of Pillow (13.0.0.post1), so the pin uses the matching PyPI release.
   - `.github/dependabot.yml` sets weekly checks for npm, pip and GitHub Actions. They start only once the file is on `main`.
 - **Licences:** `scripts/licenses.mjs` checks every package in the lockfile against plan section 8's allow-list. For packages with no licence field it reads a LICENSE file, which applies to `webgl-constants`: an MIT LICENSE file, and it is not in the bundle.
   - Results: MIT 107, Apache-2.0 28, ISC 4, BSD-3-Clause 2, and **MPL-2.0 12**: `lightningcss` and its per-platform builds, the CSS minifier Vite 8 requires.
@@ -175,11 +180,14 @@ Focus order was not checked tab by tab beyond reaching the 3D view. A screen rea
 
 | Plan | Done instead | Why |
 |---|---|---|
-| Heap growth under 10% after 20 switches | Judged on growth excluding V8 compiled code; both figures reported | The raw figure counts the engine's optimised code, not a leak (section 3.2) |
 | CI benchmark on the G3 scene at 1280×720 | M1 load, tier 0, 1920×1080 | The light case sits at the 60 fps cap on the runner (section 3.5) |
 | RH-1, RH-2, RH-3, RH-M1 and RH-M2 runs | Your laptop and iPhone as stand-ins; RH-2 and RH-3 not run | No reference hardware is available; you accepted the gap at G3 |
 | GPU timer queries | Implemented; recorded on the CI runner, not in this container | They appear in results from browsers that offer the extension |
 | `sources.html` entry | Deferred to G5 | Avoids exposing the prototype on the live site |
+| A "Sources" panel in the lab | Not built | The inspector already names each object's source; a panel is G5 work |
+| Licence PDF snapshot in `pipeline/raw/` | A text snapshot is in `docs/field-lab/g1/licence-snapshot.md`; no PDF | The raw folder is not in this repository (G1 rule) |
+| CSP with styles "from Google Fonts only" | Inline styles, any-https images and one hashed inline handler also allowed | Needed by the shared site script and sidebar (section 6) |
+| 3 runs for load metrics | 1 load run; 3 frame runs | Kept the run time down; load time on real devices comes from your runs |
 
 ## 8. Data and security rules kept
 
@@ -192,11 +200,30 @@ Focus order was not checked tab by tab beyond reaching the 3D view. A screen rea
 ## 9. Decisions requested
 
 1. **`lightningcss` (MPL-2.0, build only).** Approve it as an exception, so the CI licence job can pass? MPL-2.0 is file-level copyleft. It covers the tool's own files and puts no terms on the CSS it produces. It is not shipped. The alternative is a different CSS minifier, which means a Vite configuration change.
-2. **Memory budget definition.** Accept "heap growth excluding compiled code below 10%", with raw growth also reported?
-3. **Low-end hardware.** Does your G3 acceptance ("Accept the gap") also cover G4 criterion 1, so that frame time and load time are judged on your laptop and iPhone only?
-4. **Shared sidebar contrast.** Accept it as outside the lab for this gate? The suggested separate task would darken the fallback tile colours site-wide.
-5. **Dependabot alerts.** Turn them on in the repository settings (GitHub → Settings → Code security). This session cannot.
-6. **`sources.html`.** Defer it to the G5 release?
-7. **Budgets.** Plan section 7 says budgets are confirmed or revised at G4. I propose keeping all of them unchanged: the M1 load uses at most 37% of the draw-call budget and 41% of the triangle budget.
+2. **Missing reference hardware.** RH-2 (low-end) and RH-3 (Mac, ≤ 16.7 / ≤ 25 ms) cannot be run. Do you accept judging criterion 1 on your laptop against the RH-1 budget (≤ 20 / ≤ 33 ms) and your iPhone against tier 2 (≤ 33 / ≤ 50 ms), with load time judged from the N-2 runs here (section 3.3)?
+3. **Shared sidebar contrast.** Accept it as outside the lab for this gate? The suggested separate task would darken the fallback tile colours site-wide.
+4. **Dependabot alerts.** Turn them on in the repository settings (GitHub → Settings → Code security). This session cannot.
+5. **Sources placement.** Defer `sources.html` and the Sources panel to G5?
+6. **Untested accessibility items** (section 4). Accept them as open for G5, or should I test them before G4 closes?
+7. **Budgets.** Plan section 7 says budgets are confirmed or revised at G4. I propose keeping all of them unchanged: the M1 load uses at most 37% of the draw-call budget and 41% of the triangle budget. Frame time is confirmed only once your device runs are in.
 
 Then: run the two benchmarks in section 3.4.
+
+## 10. Independent review of this report
+
+A separate reviewer checked this report against the result files, the scripts and the plan. It edited nothing. Its numbers check found the figures correct, apart from those listed below. All of its points were applied:
+
+- **Verdicts toned down:**
+  - Criterion 2 → partly met. Pan, zoom, focus order, a screen reader and the reduced-motion visuals were not tested.
+  - Criterion 4 → partly met. Dependabot alerts are off.
+  - Criterion 5 → not met until decision 1.
+- **Memory:** the plan's own definition is already met (raw growth 3.1–6.6%), so the memory decision was removed.
+- **Reference hardware:** RH-3 (Mac) is not low-end, so the hardware decision now names RH-2 and RH-3 and their budgets.
+- **Device runs:** your runs will not give an N-2 load time. They need a private window.
+- **Transfer:** the 0.69 / 0.88 MB difference is the sidebar images loading after the scene. The table now uses 0.88 MB.
+- **Load time:** "time to interactive" is the scene data loading (1 run), not the first drawn frame.
+- **Run spread:** about ±7%, not ±5%.
+- **CI regression:** the comparison has not yet run against its baseline.
+- **Labels:** 13 px type in a 17 px box.
+- **JS budget:** it includes the site scripts (397 KB in total).
+- **Deviations added to section 7:** the CSP, the Sources panel, the licence PDF snapshot, and 1 load run.
