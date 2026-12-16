@@ -9,7 +9,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "a11y": "node scripts/a11y.mjs ../docs/field-lab/g4/a11y.json"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

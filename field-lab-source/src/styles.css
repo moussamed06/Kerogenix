@@ -60,8 +60,12 @@
 .fl-reason { margin: 0 0 12px; font-size: 15px }
 .fl-draw .btn { cursor: pointer; margin-bottom: 12px }
 .fl-draw figure { margin: 8px 0 0 }
-.fl-sec { display: block; width: 100%; max-height: 62vh; background: var(--chalk) }
-.fl-sec text { font: 400 44px var(--mono, monospace); fill: var(--ink) }
+.fl-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: start }
+.fl-sec { display: block; height: min(50vh, 560px); width: auto; max-width: 100%; background: var(--chalk) }
+.fl-sec text { font-family: var(--mono, monospace); font-weight: 400; fill: var(--ink); paint-order: stroke; stroke: var(--chalk); stroke-width: 0.25em; stroke-linejoin: round }
+.fl-sec .lead { stroke: var(--sec); stroke-width: 3; fill: none }
+.fl-picks { margin: 0; padding-left: 2.2em; font-size: 13px; line-height: 1.6; text-transform: none }
+.fl-fig figcaption { grid-column: 1 / -1 }
 .fl-sec .axis { fill: var(--sec) }
 .fl-sec .sea-l { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 24 12 }
 .fl-sec .seabed-l { stroke: var(--ink); stroke-width: 8; fill: none }
@@ -71,4 +75,4 @@
 .fl-sec .pick-m { fill: var(--bg); stroke: var(--ink); stroke-width: 5 }
 .fl-sec .bar { stroke: var(--ink); stroke-width: 10 }
 .fl-draw figcaption { font-size: 11px; color: var(--sec); margin-top: 8px; text-transform: none }
-@media (max-width: 860px) { .fl-draw { max-height: none } .fl-keys { display: none } }
+@media (max-width: 860px) { .fl-draw { max-height: none } .fl-keys { display: none } .fl-fig { grid-template-columns: 1fr } .fl-sec { height: auto; width: 100% } }
