@@ -11,7 +11,7 @@
 | 1 | The prototype runs from a Vercel preview URL. Existing pages are byte-identical, and existing CI passes. | **Met for this branch; one check already fails on `main`** | Preview `/field-lab/` returns 200 and serves `data/scene.json` (743 KB). `/field-lab-source/` returns 404, so `.vercelignore` works. No Vercel settings were changed (closes A17). The new Field Lab workflow has not yet run on GitHub, because it runs only on pull requests and on `main`; its steps pass when run here (section 2). Against `origin/main`, the only modified file is `.vercelignore` (one line added); every other change is a new file. `tools/check-sheets.py` passes. `tools/check-petrobowl.py` fails, but it also fails on `main` for the last three runs (d11d944, a0fbfcc, da44e66): 30 placeholder questions in `data/petrobowl.json`, a file this branch does not touch. |
 | 2 | The well and surface render in the G2-verified positions; an automated test asserts 3 pick positions against G2 values. | **Met** | `field-lab-source/tests/positions.test.ts`, 12 tests passing. The test checks the scene data that the 3D view draws from, not pixels on screen. See section 3. |
 | 3 | The owner approves the look: screenshots at 1280 and 1920, Gas and Oil themes (Gas = light mode, Oil = dark mode), normal and reduced motion. | **Met (owner approved 2026-12-16, section 12)** | 16 screenshots were taken, covering every combination (2 widths × 2 themes × 2 motion settings × 2 views). Five are in `shots/`; the owner has the full set. See section 4. |
-| 4 | Bundle size measured. First benchmark results on **at least RH-1**. | **Met, on a substitute machine** | Bundle measured (section 5). First real-hardware run on the owner's laptop, recorded as the RH-1 substitute that A13 allows: p50 6.1 ms and p95 6.3 ms against ≤ 20 / ≤ 33 ms (section 13). The laptop is very likely stronger than RH-1, so the Iris Xe class is not yet proven; that is G4 work. |
+| 4 | Bundle size measured. First benchmark results on **at least RH-1**. | **Met, on a substitute machine** | Bundle measured (section 5). First real-hardware run on the owner's laptop, recorded as the RH-1 substitute that A13 allows: p50 6.1 ms and p95 6.3 ms against ≤ 20 / ≤ 33 ms (section 13). The laptop (RTX 5060) is far stronger than RH-1, so the Iris Xe class is not yet proven; that is G4 work. |
 | 5 | Every visible object shows its data class in the inspector. | **Met** | A Playwright script clicked each of the 8 entries and read the inspector's class line: rig, vessel and well show *Reconstructed by Kerogenix*; seabed shows *Measured*; formation tops and Top Hugin show *Interpreted*; sea surface and sky show *Visual representation*. The sky entry was added during this gate after the check found it missing. |
 
 ## 2. What was built
@@ -212,17 +212,17 @@ Raw result: `bench-owner-laptop.json`. Run on the preview of commit 42820e0.
 
 | Item | Value |
 |---|---|
-| Machine | Owner's Windows laptop, the RH-1 substitute under A13. The model is not yet recorded. |
-| Browser | Brave, Chromium 159. Brave hides the graphics chip name, so the GPU is unknown. |
+| Machine | Owner's Lenovo Legion 7i Gen 10 with an NVIDIA RTX 5060 laptop graphics card (owner's statement, 2026-12-16). It is the RH-1 substitute under A13. |
+| Browser | Brave, Chromium 159. Brave hides the graphics chip name, so the run does not show whether the RTX 5060 or the processor's built-in graphics drew the scene. |
 | Window | 1463×752 CSS px at pixel ratio 1.75 (canvas 1506×947 px). The plan asks for 1920×1080 at ratio 1. |
 | p50 / p95 frame time | **6.1 / 6.3 ms**, against a budget of ≤ 20 / ≤ 33 ms. |
 | Draw calls / triangles | 24 / 117k, against ≤ 150 / ≤ 600k. |
 | Transfer | **992 KB** as the browser reported it on this load, against ≤ 3 MB. It is compressed by Vercel, but it may undercount: cached files and some cross-origin files (such as web fonts) count as 0, and the cache was not confirmed empty. |
 
 **How to read it:**
-- 6.1 ms matches one refresh of a screen running at about 165 Hz (1000 / 165 = 6.06 ms). The browser rounds its timer to about 0.1 ms, so anything from about 160 to 167 Hz, or a frame-rate cap, fits too.
-  - So the browser drew at least 95% of frames at the screen's refresh rate; the real drawing cost per frame is lower still, and this run cannot measure it.
-  - The GPU is unknown, because Brave hides it. The laptop may have a dedicated graphics card, but the browser may have used the integrated chip. Until `brave://gpu` is recorded, we cannot say how this laptop compares with RH-1's Intel Iris Xe.
+- 6.1 ms fits a screen running at about 165 Hz (1000 / 165 = 6.06 ms). The browser rounds its timer to about 0.1 ms, so anything from about 160 to 167 Hz fits. The screen's refresh setting was not recorded, so a frame-rate cap is also possible.
+  - So the browser drew at least 95% of frames at a steady rate; the real drawing cost per frame is lower still, and this run cannot measure it.
+  - The laptop has a dedicated RTX 5060, far stronger than RH-1's Intel Iris Xe, and also a chip built into its processor. Brave hides which of the two it used; `brave://gpu` would show it. Either way, this machine is well above RH-1, so the result does not show performance on RH-1-class graphics.
 - Verdict:
   - The scene meets the budget on this laptop.
   - Whether it meets the budget on RH-1-class integrated graphics is **not yet shown**.
@@ -232,12 +232,12 @@ Raw result: `bench-owner-laptop.json`. Run on the preview of commit 42820e0.
   - This was one manual run in Brave, not 3 scripted Playwright runs in Chrome.
   - There was no 5 s warm-up and no reduced-motion pass.
 
-**To complete the record:** the laptop's model. If convenient, open `brave://gpu` and copy the "GL_RENDERER" line.
+**Record:** the owner gave the model on 2026-12-16. The graphics chip the browser used is still unrecorded; it would only matter if this laptop were used as a lower-end stand-in.
 
 A second independent review of sections 1, 12 and 13 made these changes:
 - removed old status sentences that contradicted the new status;
 - named the qualifications on criteria 1 and 4;
-- withdrew the claim that the laptop has a dedicated graphics card;
+- withdrew the claim that the laptop has a dedicated graphics card (restored after the owner confirmed the RTX 5060 on 2026-12-16);
 - softened the 165 Hz reading;
 - explained that the transfer figure may undercount;
 - listed the protocol differences.
@@ -248,7 +248,7 @@ Raw result: `bench-owner-phone.json`. Run on the preview of commit 42820e0, a fe
 
 | Item | Value |
 |---|---|
-| Device | Owner's iPhone, Safari 27. The user agent says "iPhone OS 18_7", but recent Safari freezes that part of the user agent, so this is most likely iOS 27. The model is not recorded; a 402-px-wide screen at pixel ratio 3 fits an iPhone 16 Pro, 17 or 17 Pro. Safari reports only "Apple GPU". |
+| Device | Owner's iPhone, Safari 27. The user agent says "iPhone OS 18_7", because recent Safari freezes that part of the user agent. The owner confirmed on 2026-12-16 that it is an **iPhone 17 on iOS 27**, which fits the 402-px-wide screen at pixel ratio 3. Safari reports only "Apple GPU". |
 | Canvas | 682×934 px. That is the 3D box of about 341×467 CSS px drawn at pixel ratio 2, because the scene caps the ratio at 2 (`dpr={[1, 2]}`). The screen's ratio is 3, so the scene draws about 44% fewer pixels than full resolution. |
 | p50 / p95 frame time | **17 / 17 ms**, against the tier-2 budget of ≤ 33 / ≤ 50 ms. |
 | Draw calls / triangles | 22 / 117k, against ≤ 100 / ≤ 300k. |
@@ -256,7 +256,7 @@ Raw result: `bench-owner-phone.json`. Run on the preview of commit 42820e0, a fe
 
 **How to read it:**
 - 17 ms matches one refresh at 60 Hz (16.7 ms). Safari coarsens its timer (`performance.now()`) to 1 ms unless the page is cross-origin isolated.
-- By default Safari limits web pages to 60 frames per second, even on 120 Hz (ProMotion) iPhone screens; 120 Hz is off for web content unless turned on in Safari's feature flags. So the phone hit the browser's 60 fps cap on at least 95% of frames.
+- By default Safari limits web pages to 60 frames per second, even on this iPhone 17's 120 Hz ProMotion screen; 120 Hz is off for web content unless turned on in Safari's feature flags. So the phone hit the browser's 60 fps cap on at least 95% of frames.
 - The real drawing cost per frame is likely lower, and this run cannot measure it.
 - This was one run of the 1,200-frame path, not the protocol's 3 scripted runs on the 30 s path.
 - Verdict: the scene meets the tier-2 budget on this iPhone, which is a much faster substitute for RH-M2 (iPhone 12 class). RH-M2-class and Android (RH-M1) phones are not yet tested. G4 tests the larger Milestone 1 load, where the margin matters more.
@@ -267,3 +267,9 @@ A third independent review of section 14 made these changes:
 - explained the canvas size;
 - added the protocol difference;
 - hedged the Safari timing claims.
+
+A fourth independent review, after the owner named the devices, made these changes:
+- removed contradictions with the confirmed RTX 5060;
+- updated criterion 4's wording;
+- softened the 165 Hz reading, because the screen's refresh setting is unknown;
+- removed a repeated sentence.
