@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "as_of": "2026-12-16",
+ "rules": [
+  "Derived values inherit the lowest class of their inputs and show the formula.",
+  "Anything computed by Kerogenix says 'computed by Kerogenix from <dataset id>'.",
+  "Exaggeration, decimation and simplification are disclosed where shown."
+ ],
+ "datasets": [
+  {
+   "id": "production_daily",
+   "class": "measured",
+   "source": "Volve production data.xlsx / Daily",
+   "units": "Sm3, h, bar*, degC*, %",
+   "note": "*inferred, consistent with PDO"
+  },
+  {
+   "id": "production_monthly",
+   "class": "measured",
+   "source": "Volve production data.xlsx / Monthly",
+   "units": "Sm3, h (documented)"
+  },
+  {
+   "id": "regulator_yearly_totals",
+   "class": "measured",
+   "source": "Sodir FactPages (NLOD 2.0)",
+   "units": "MSm3, GSm3"
+  },
+  {
+   "id": "wellbore_registry",
+   "class": "measured",
+   "source": "Sodir FactMaps layer 205 (NLOD 2.0)",
+   "note": "dates, purpose, KB, water depth, wellhead"
+  },
+  {
+   "id": "survey_stations",
+   "class": "measured",
+   "source": "Volve F.edm.xml, definitive ACTUAL"
+  },
+  {
+   "id": "trajectory_xyz",
+   "class": "reconstructed",
+   "method": "minimum curvature from survey stations; EDM MSL datum; grid convergence rotation",
+   "inputs": [
+    "survey_stations"
+   ]
+  },
+  {
+   "id": "well_picks",
+   "class": "interpreted",
+   "source": "Well_picks_Volve_v1.dat",
+   "note": "Qlf FP/NR/ER shown as qualifiers"
+  },
+  {
+   "id": "perforations",
+   "class": "interpreted",
+   "source": "Well_perforations_Volve.dat",
+   "note": "as reported; F-4 #2 top only"
+  },
+  {
+   "id": "top_hugin_surface",
+   "class": "interpreted",
+   "source": "Hugin_Fm_Top ...DEPTH.dat",
+   "note": "crop + decimation = reconstructed display, disclosed"
+  },
+  {
+   "id": "base_hugin_surface",
+   "class": "interpreted",
+   "source": "Hugin_Fm_Base ...DEPTH.dat"
+  },
+  {
+   "id": "fault_traces_top_hugin",
+   "class": "reconstructed",
+   "method": "TWT fault sticks intersected with Top Hugin TWT horizon; depth from depth horizon at crossing XY",
+   "inputs": [
+    "fault_sticks",
+    "top_hugin_twt",
+    "top_hugin_surface"
+   ]
+  },
+  {
+   "id": "fault_sticks",
+   "class": "interpreted",
+   "source": "Volve_Official_Faults.dat (TWT)"
+  },
+  {
+   "id": "bathymetry",
+   "class": "measured",
+   "source": "EMODnet DTM (to be fetched at G3)",
+   "note": "decimated display disclosed"
+  },
+  {
+   "id": "pdo_reservoir_facts",
+   "class": "measured",
+   "source": "Volve PUD (PDO) 2005",
+   "note": "340 bar @3060 m, 110 degC, Bo 1.33-1.45, GOR 111-157 (ranges, quoted as ranges)"
+  },
+  {
+   "id": "water_cut",
+   "class": "measured",
+   "derived": true,
+   "formula": "Qw / (Qo + Qw), surface volumes"
+  },
+  {
+   "id": "gor",
+   "class": "measured",
+   "derived": true,
+   "formula": "Qg / Qo, Sm3/Sm3"
+  },
+  {
+   "id": "injection_withdrawal_surface_ratio",
+   "class": "measured",
+   "derived": true,
+   "formula": "Qwi / (Qo + Qw), surface volumes",
+   "label": "surface-volume ratio, not reservoir voidage"
+  },
+  {
+   "id": "arps_forecast",
+   "class": "synthetic",
+   "label": "Scenario: not Volve data",
+   "assumptions_block": true
+  }
+ ],
+ "objects": [
+  {
+   "id": "rig_maersk_inspirer",
+   "class": "reconstructed",
+   "note": "proportions from cited specs or 'illustrative proportions' (A11, G3)"
+  },
+  {
+   "id": "storage_vessel_navion_saga",
+   "class": "reconstructed",
+   "note": "as above"
+  },
+  {
+   "id": "wellheads_template",
+   "class": "measured",
+   "note": "positions from regulator/EDM; geometry reconstructed"
+  },
+  {
+   "id": "well_tubes",
+   "class": "reconstructed",
+   "inputs": [
+    "trajectory_xyz"
+   ]
+  },
+  {
+   "id": "seabed",
+   "class": "reconstructed",
+   "inputs": [
+    "bathymetry"
+   ],
+   "note": "-91.0 m at template (regulator)"
+  },
+  {
+   "id": "flowline_animation",
+   "class": "visual encoding",
+   "label": "Flow animation: visual representation of reported daily volumes. Not a fluid-flow simulation; speed and spacing are illustrative."
+  },
+  {
+   "id": "ocean_waves_lighting",
+   "class": "visual encoding",
+   "label": "atmosphere, no data claim"
+  }
+ ]
+}
