@@ -26,7 +26,7 @@ const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.9
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
 
 async function open(opts, theme, query) {
-  const ctx = await browser.newContext({ ...opts, deviceScaleFactor: 1 })
+  const ctx = await browser.newContext({ ...opts, deviceScaleFactor: 1, bypassCSP: true }) // the page CSP blocks axe's injected script
   await ctx.addInitScript((t) => localStorage.setItem('pp-theme', t), theme)
   const page = await ctx.newPage()
   await page.goto(base + query)

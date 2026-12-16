@@ -1,0 +1,17 @@
+# Dependabot (plan section 8): weekly checks for the Field Lab's npm packages and pipeline Python packages.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /field-lab-source
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: pip
+    directory: /field-lab-source/pipeline
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

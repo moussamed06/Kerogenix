@@ -76,3 +76,5 @@
 .fl-sec .bar { stroke: var(--ink); stroke-width: 10 }
 .fl-draw figcaption { font-size: 11px; color: var(--sec); margin-top: 8px; text-transform: none }
 @media (max-width: 860px) { .fl-draw { max-height: none } .fl-keys { display: none } .fl-fig { grid-template-columns: 1fr } .fl-sec { height: auto; width: 100% } }
+.fl-attr p { margin: 0 0 10px }
+.fl-attr p:last-child { margin-bottom: 0 }

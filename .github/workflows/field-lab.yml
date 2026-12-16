@@ -1,22 +1,24 @@
 name: Field Lab
 
-# Builds and tests the Digital Field Lab, and checks that the committed field-lab/ build matches its source.
+# Builds and tests the Digital Field Lab, checks that the committed field-lab/ build matches its source,
+# and runs the G4 release checks (plan section 8): vulnerabilities, licences, accessibility.
 on:
   pull_request:
     paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', '.github/workflows/field-lab.yml']
   push:
-    branches: [main]
-    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**']
+    branches: [main, 'claude/**']
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', '.github/workflows/field-lab.yml']
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: field-lab-source
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: field-lab-source
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,9 +27,50 @@ jobs:
           cache: npm
           cache-dependency-path: field-lab-source/package-lock.json
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
+      - name: No high or critical advisories (production and build tools)
+        run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - name: Committed build is up to date
         run: git diff --exit-code -- ../field-lab || (echo "field-lab/ is stale; run npm run build in field-lab-source and commit" && exit 1)
+
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - name: Every licence on the allow-list or approved by the owner
+        run: node scripts/licenses.mjs
+
+  python-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pip-audit==2.10.1
+      - name: No known vulnerabilities in the pipeline's Python packages
+        run: pip-audit -r pipeline/requirements.txt
+
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      # Test tools only, never added to package.json: axe-core is MPL-2.0.
+      - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - name: axe audit, drawing label contrast, keyboard and persistence
+        run: node scripts/a11y.mjs ${{ runner.temp }}/a11y.json

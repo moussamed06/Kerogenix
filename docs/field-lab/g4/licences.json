@@ -1,0 +1,1415 @@
+{
+ "date": "2026-12-16",
+ "allowed": [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "CC0-1.0",
+  "0BSD"
+ ],
+ "approved": {},
+ "total": 153,
+ "by_licence": {
+  "MIT": 107,
+  "Apache-2.0": 28,
+  "BSD-3-Clause": 2,
+  "ISC": 4,
+  "MPL-2.0": 12
+ },
+ "blocked": [
+  "lightningcss-android-arm64@1.33.0 MPL-2.0",
+  "lightningcss-darwin-arm64@1.33.0 MPL-2.0",
+  "lightningcss-darwin-x64@1.33.0 MPL-2.0",
+  "lightningcss-freebsd-x64@1.33.0 MPL-2.0",
+  "lightningcss-linux-arm-gnueabihf@1.33.0 MPL-2.0",
+  "lightningcss-linux-arm64-gnu@1.33.0 MPL-2.0",
+  "lightningcss-linux-arm64-musl@1.33.0 MPL-2.0",
+  "lightningcss-linux-x64-gnu@1.33.0 MPL-2.0",
+  "lightningcss-linux-x64-musl@1.33.0 MPL-2.0",
+  "lightningcss-win32-arm64-msvc@1.33.0 MPL-2.0",
+  "lightningcss-win32-x64-msvc@1.33.0 MPL-2.0",
+  "lightningcss@1.33.0 MPL-2.0"
+ ],
+ "packages": [
+  {
+   "id": "@babel/runtime@7.29.20",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@dimforge/rapier3d-compat@0.12.0",
+   "license": "Apache-2.0",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@jridgewell/resolve-uri@3.1.3",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@jridgewell/sourcemap-codec@1.6.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@jridgewell/trace-mapping@0.3.31",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@mediapipe/tasks-vision@0.10.17",
+   "license": "Apache-2.0",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@monogrid/gainmap-js@3.7.5",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@oxc-project/types@0.163.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@react-three/drei@10.7.9",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@react-three/fiber@9.8.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-android-arm-eabi@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-android-arm64@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-darwin-arm64@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-darwin-x64@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-freebsd-x64@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-arm-gnueabihf@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-arm64-gnu@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-arm64-musl@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-ppc64-gnu@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-s390x-gnu@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-x64-gnu@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-linux-x64-musl@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-openharmony-arm64@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-wasm32-wasi@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-win32-arm64-msvc@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/binding-win32-x64-msvc@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@rolldown/pluginutils@1.1.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@tweenjs/tween.js@23.1.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/chai@5.2.3",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/deep-eql@4.0.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/draco3d@1.4.10",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/estree@1.0.11",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/node@22.20.8",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/offscreencanvas@2019.7.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/react-dom@19.3.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/react-reconciler@0.28.9",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/react@19.3.4",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/stats.js@0.17.4",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/three@0.187.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@types/webxr@0.5.24",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-aix-ppc64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-darwin-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-darwin-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-freebsd-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-freebsd-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-arm@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-loong64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-mips64el@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-ppc64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-riscv64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-s390x@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-linux-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-netbsd-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-netbsd-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-openbsd-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-openbsd-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-sunos-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-win32-arm64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@typescript/typescript-win32-x64@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@use-gesture/core@10.3.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@use-gesture/react@10.3.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@vitejs/plugin-react@6.3.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@vitest/mocker@5.1.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "@vitest/spy@5.1.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "assertion-error@2.0.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "base64-js@1.5.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "bidi-js@1.1.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "buffer@6.0.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "camera-controls@3.1.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "chai@6.3.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "cross-env@7.0.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "cross-spawn@7.1.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "csstype@3.2.4",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "detect-gpu@5.0.70",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "detect-libc@2.1.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "draco3d@1.5.9",
+   "license": "Apache-2.0",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "es-module-lexer@2.3.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "estree-walker@3.0.3",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "expect-type@1.4.0",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "fdir@6.5.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "fflate@0.6.11",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "fflate@0.8.4",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "fsevents@2.3.3",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "glsl-noise@0.0.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "hls.js@1.7.5",
+   "license": "Apache-2.0",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "ieee754@1.2.1",
+   "license": "BSD-3-Clause",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "immediate@3.0.6",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "is-promise@2.2.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "isexe@2.0.0",
+   "license": "ISC",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "its-fine@2.1.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "lie@3.3.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "lightningcss-android-arm64@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-darwin-arm64@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-darwin-x64@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-freebsd-x64@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-linux-arm-gnueabihf@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-linux-arm64-gnu@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-linux-arm64-musl@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-linux-x64-gnu@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-linux-x64-musl@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-win32-arm64-msvc@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss-win32-x64-msvc@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "lightningcss@1.33.0",
+   "license": "MPL-2.0",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "blocked"
+  },
+  {
+   "id": "maath@0.10.8",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "magic-string@1.5.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "meshline@3.3.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "meshoptimizer@1.1.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "nanoid@3.3.20",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "napi-windows-process-start-time@0.1.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": true,
+   "installed": false,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "obug@3.0.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "path-key@3.1.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "picocolors@1.1.1",
+   "license": "ISC",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "picomatch@4.0.7",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "postcss@8.5.35",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "potpack@1.0.2",
+   "license": "ISC",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "promise-worker-transferable@1.0.4",
+   "license": "Apache-2.0",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "react-dom@19.3.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "react-use-measure@2.1.7",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "react@19.3.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "require-from-string@2.0.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "rolldown@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "scheduler@0.28.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "shebang-command@2.0.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "shebang-regex@3.0.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "source-map-js@1.3.0",
+   "license": "BSD-3-Clause",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "stats-gl@2.4.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "stats.js@0.17.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "std-env@4.3.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "suspend-react@0.1.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "three-mesh-bvh@0.8.3",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "three-stdlib@2.36.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "three@0.170.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "three@0.187.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "tinybench@6.2.5",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "tinyexec@1.5.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "tinyglobby@0.2.17",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "troika-three-text@0.52.5",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "troika-three-utils@0.52.5",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "troika-worker-utils@0.52.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "tunnel-rat@0.1.2",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "typescript@7.0.2",
+   "license": "Apache-2.0",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "undici-types@6.21.0",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "use-sync-external-store@1.7.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "utility-types@3.11.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "vite@8.4.4",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "vitest@5.1.2",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "webgl-constants@1.1.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "LICENSE file",
+   "status": "allowed"
+  },
+  {
+   "id": "webgl-sdf-generator@1.1.1",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "which@2.0.2",
+   "license": "ISC",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "why-is-node-running@3.2.1",
+   "license": "MIT",
+   "dev": true,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "zustand@4.5.7",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  },
+  {
+   "id": "zustand@5.1.0",
+   "license": "MIT",
+   "dev": false,
+   "optional": false,
+   "installed": true,
+   "licence_from": "package.json",
+   "status": "allowed"
+  }
+ ]
+}
