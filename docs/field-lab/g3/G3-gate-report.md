@@ -241,3 +241,29 @@ A second independent review of sections 1, 12 and 13 made these changes:
 - softened the 165 Hz reading;
 - explained that the transfer figure may undercount;
 - listed the protocol differences.
+
+## 14. Phone benchmark (owner's iPhone), 2026-12-16
+
+Raw result: `bench-owner-phone.json`. Run on the preview of commit 42820e0, a few minutes before the laptop run.
+
+| Item | Value |
+|---|---|
+| Device | Owner's iPhone, Safari 27. The user agent says "iPhone OS 18_7", but recent Safari freezes that part of the user agent, so this is most likely iOS 27. The model is not recorded; a 402-px-wide screen at pixel ratio 3 fits an iPhone 16 Pro, 17 or 17 Pro. Safari reports only "Apple GPU". |
+| Canvas | 682×934 px. That is the 3D box of about 341×467 CSS px drawn at pixel ratio 2, because the scene caps the ratio at 2 (`dpr={[1, 2]}`). The screen's ratio is 3, so the scene draws about 44% fewer pixels than full resolution. |
+| p50 / p95 frame time | **17 / 17 ms**, against the tier-2 budget of ≤ 33 / ≤ 50 ms. |
+| Draw calls / triangles | 22 / 117k, against ≤ 100 / ≤ 300k. |
+| Transfer | 747 KB as reported. It may undercount for the same reasons as in section 13. |
+
+**How to read it:**
+- 17 ms matches one refresh at 60 Hz (16.7 ms). Safari coarsens its timer (`performance.now()`) to 1 ms unless the page is cross-origin isolated.
+- By default Safari limits web pages to 60 frames per second, even on 120 Hz (ProMotion) iPhone screens; 120 Hz is off for web content unless turned on in Safari's feature flags. So the phone hit the browser's 60 fps cap on at least 95% of frames.
+- The real drawing cost per frame is likely lower, and this run cannot measure it.
+- This was one run of the 1,200-frame path, not the protocol's 3 scripted runs on the 30 s path.
+- Verdict: the scene meets the tier-2 budget on this iPhone, which is a much faster substitute for RH-M2 (iPhone 12 class). RH-M2-class and Android (RH-M1) phones are not yet tested. G4 tests the larger Milestone 1 load, where the margin matters more.
+
+A third independent review of section 14 made these changes:
+- corrected the iOS version reading;
+- said that this iPhone is much faster than the plan's reference phone;
+- explained the canvas size;
+- added the protocol difference;
+- hedged the Safari timing claims.
