@@ -1,6 +1,6 @@
 # G3 gate report: minimal visual prototype
 
-**Status:** all 5 criteria met, two with qualifications: criterion 1 (a check already failing on `main`) and criterion 4 (met on the owner's laptop as the RH-1 substitute under A13, so performance on RH-1-class graphics is not yet shown). The owner approved the look on 2026-12-16. Waiting for the owner to close G3. The phone run is optional for G3 and planned for G4.
+**Status:** **approved by the owner on 2026-12-16.** All 5 criteria are met. Criterion 1 is qualified by a check that already fails on `main`. Criterion 4 is met on the owner's laptop as the RH-1 substitute under A13. The owner accepted the low-end hardware gap (section 15).
 **Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-q666of1un-moussa-med.vercel.app/field-lab/ (built from commit 376856a, which adds this report and the sky entry). The laptop benchmark ran on https://kerogenix-lmz2ueif1-moussa-med.vercel.app/field-lab/ (commit 42820e0).
 **Scope delivered (fixed by the plan):** ocean, sky, rig, storage vessel, seabed, one well (15/9-F-12) and one reservoir surface (Top Hugin). The prototype has no dashboard, tours, cards or flowlines.
 
@@ -273,3 +273,12 @@ A fourth independent review, after the owner named the devices, made these chang
 - updated criterion 4's wording;
 - softened the 165 Hz reading, because the screen's refresh setting is unknown;
 - removed a repeated sentence.
+
+## 15. Approval, 2026-12-16
+
+The owner approved G3 and started G4 with these words: "Accept the gap just try to make as smooth as possible, start G4".
+- **A13 is resolved by acceptance.** No RH-1-class (Iris Xe), RH-2, RH-3, RH-M1 or RH-M2 hardware will be tested. The owner's Legion 7i (RTX 5060) and iPhone 17 are the only real devices. Performance on weaker hardware is a known, accepted limitation.
+- **Instruction for G4:** make the scene as smooth as possible on hardware we cannot test. In practice that means:
+  - quality that adapts to the frame rate it measures;
+  - drawing only when something changes;
+  - software-rendering runs as a stand-in for weak hardware.
