@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-16T21:18:45.349Z",
+ "renderer": "SwiftShader",
+ "no_webgl2": {
+  "drawing": true,
+  "reason": "This browser cannot draw 3D graphics (WebGL 2 is not available), so the field is shown as a drawing.",
+  "retry_button": false,
+  "canvas": false,
+  "pass": true
+ },
+ "context_lost_twice": {
+  "after_first_loss": {
+   "drawing": false,
+   "reason": null,
+   "retry_button": false,
+   "canvas": true
+  },
+  "drawing": true,
+  "reason": "The 3D view stopped working twice (the browser lost its graphics context), so the field is shown as a drawing.",
+  "retry_button": true,
+  "canvas": false,
+  "pass": true
+ },
+ "probe_fails_on_slow_device": {
+  "cpu_throttle": 20,
+  "drawing": true,
+  "reason": "This device drew the 3D view too slowly to move smoothly, even at low quality, so the field is shown as a drawing.",
+  "retry_button": true,
+  "canvas": false,
+  "pass": true
+ },
+ "user_choice": {
+  "from_url": {
+   "drawing": true,
+   "reason": "You chose drawing mode.",
+   "retry_button": true,
+   "canvas": false
+  },
+  "after_try_3d": {
+   "drawing": false,
+   "reason": null,
+   "retry_button": false,
+   "canvas": true
+  },
+  "from_button": {
+   "drawing": true,
+   "reason": "You chose drawing mode.",
+   "retry_button": true,
+   "canvas": false
+  },
+  "pass": true
+ },
+ "reduced_motion_never_draws": {
+  "runs": [
+   {
+    "query": "?motion=reduce",
+    "drawing": false,
+    "reason": null,
+    "retry_button": false,
+    "canvas": true,
+    "tier": "2"
+   },
+   {
+    "query": "?load=m1&motion=reduce",
+    "drawing": false,
+    "reason": null,
+    "retry_button": false,
+    "canvas": true,
+    "tier": "2"
+   }
+  ],
+  "pass": true
+ }
+}

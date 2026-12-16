@@ -34,7 +34,7 @@ const srv = createServer((req, res) => {
 await new Promise((r) => srv.on('listening', r))
 const base = `http://127.0.0.1:${port}/field-lab/index.html`
 const query = (extra) => `?seed=1&tier=${TIER}${LOAD === 'm1' ? '&load=m1' : ''}${extra}`
-const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-vsync', '--disable-frame-rate-limit'] }) // uncapped, so a regression is not hidden behind the 60 fps cap
 const median = (xs) => { const v = xs.filter((x) => typeof x === 'number').sort((a, b) => a - b); return v.length ? v[Math.floor((v.length - 1) / 2)] : null }
 
 /** Load metrics on a cold cache over N-2: time until the scene is ready, transfer by type. */
