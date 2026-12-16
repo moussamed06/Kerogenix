@@ -9,7 +9,7 @@ export const CATALOG: Record<string, Entry> = {
   rig: {
     id: 'rig', name: 'Mærsk Inspirer (jack-up rig)', cls: 'reconstructed',
     what: 'The self-elevating drilling and production rig that stood over the F template. Its legs rest on the seabed.',
-    source: 'Facility name: Volve production file (NPD_FACILITY_NAME). Design class GustoMSC CJ70-X150: three legs, about 70 m apart (Semco Maritime), legs over 200 m long, hull about 88.8 × 102.5 m (NOV CJ70 page). Drill floor 54.9 m above sea level (Equinor RKB datum).',
+    source: 'Facility name: Volve production file (NPD_FACILITY_NAME). Design class GustoMSC CJ70-X150: three legs, about 70 m apart (Semco Maritime), legs over 200 m long, hull about 88.8 × 102.5 m (NOV CJ70 page, not yet confirmed). Drill-floor reference (RKB) 54.9 m above mean sea level (Equinor).',
     method: 'Built by Kerogenix from simple shapes. Leg spacing, leg length, hull plan and drill-floor height follow the cited figures; all other proportions are illustrative.',
   },
   vessel: {
@@ -46,6 +46,11 @@ export const CATALOG: Record<string, Entry> = {
   ocean: {
     id: 'ocean', name: 'Sea surface', cls: 'visual',
     what: 'Atmosphere only. Waves, colour and light carry no data.',
+    source: 'None (visual representation).',
+  },
+  sky: {
+    id: 'sky', name: 'Sky and light', cls: 'visual',
+    what: 'Atmosphere only. Sun position, haze and the underwater fog carry no data.',
     source: 'None (visual representation).',
   },
 }
