@@ -92,7 +92,7 @@ async function memoryRun() {
   await page.goto(base + query('&motion=reduce')); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 120000 })
   await page.waitForTimeout(3000); await cdp.send('HeapProfiler.enable')
   const before = await heapTotals(cdp)
-  for (let i = 0; i < 20; i++) { await page.getByRole('button', { name: i % 2 ? 'Surface' : 'Subsurface', exact: true }).click(); await page.waitForTimeout(400) }
+  for (let i = 0; i < 20; i++) { await page.getByRole('button', { name: i % 2 ? 'Rig' : 'Subsurface', exact: true }).click(); await page.waitForTimeout(400) }
   await page.waitForTimeout(1000)
   const after = await heapTotals(cdp)
   await ctx.close()

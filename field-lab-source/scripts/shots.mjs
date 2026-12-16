@@ -28,7 +28,7 @@ try {
       return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)
     })
     await page.waitForTimeout(2500)
-    for (const view of ['Surface', 'Subsurface']) {
+    for (const view of ['Overview', 'Rig', 'Subsurface']) {
       await page.getByRole('button', { name: view, exact: true }).click()
       await page.waitForTimeout(motion === 'reduce' ? 800 : 3000)
       const f = `g3-${width}-${theme}-${motion}-${view.toLowerCase()}.png`

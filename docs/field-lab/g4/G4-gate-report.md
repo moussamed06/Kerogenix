@@ -271,3 +271,77 @@ How to read it:
 - **Browser string:** Safari on iOS 27 reports "iPhone OS 18_7" with "Version/27.0". Apple freezes the OS number in this string, so it does not mean the phone is on iOS 18.
 
 Still needed: a rerun on the iPhone at automatic quality, with no tier forced (`?bench=1&load=m1`), on the new preview.
+
+## 13. Quality pass after your review, 2026-12-16
+
+You compared the lab with the public repository MatinShahin/digital-oil-field (MIT licence, three.js r128) and said the overall quality was poor. I agreed: our scene was a few boxes on an open ocean, with no shadows, flat lighting and a reservoir surface with sawtooth edges. You chose a **dark cut-away block** and a **take-apart mode** for the rig. I read your choice as the presentation work plus take-apart, without the production timeline, which would be a separate scope change.
+
+Nothing was copied from that repository. Its code and images are not in ours. We took three ideas: the cut-away block, see-through rock, and taking a machine apart. Its production model, sensor data and AI are invented, and its own README says so. Nothing like that was added here.
+
+### 13.1 What changed
+
+| Area | Before | Now |
+|---|---|---|
+| Framing | Open ocean to the horizon, light background | A 2.4 × 2.4 km block, 3.3 km deep, on a base, against a dark background. Views: **Overview** (new default), **Rig**, **Subsurface** |
+| Rock faces | None | See-through ("X-ray") faces. Their top follows the EMODnet seabed and an orange line follows Top Hugin, both sampled along each face. Below Top Hugin the face is near-solid |
+| Reservoir | Pale blue ramp, sawtooth edges | Depth colour ramp (deep blue → teal → orange for the shallowest part), cut cleanly at the block edges |
+| Light | Sky shader, one sun, fog | Sun with shadows and image-based light (top tier only), fill light, tone mapping. No fog |
+| Sea | Flat-coloured waves over 24 km | Lit waves (reflection and sun glint) over the block only |
+| Rig | About ten boxes and a wireframe cone | 13 named parts: truss legs, spudcans, jacking houses, hull, process modules, cantilever, drill floor, derrick, living quarters, helideck, cranes, flare boom (animated flame) and lifeboats |
+| Take-apart | — | **Take apart** in the rig inspector. Parts spread out and are labelled; the list highlights a part and explains it. Instant under reduced motion |
+| Storage ship | Flat slab | Hull with bow, deck, accommodation, bridge, funnel and deck piping |
+| Labels | None in the 3D view | Labels for the rig, ship, sea level, seabed, Top Hugin and F-12. Clicking a label selects the object. Overlapping labels move apart |
+
+### 13.2 Data honesty
+
+- **The block's extent was chosen from the data.** The Top Hugin grid covers every face of the block completely. A unit test checks this, as well as the seabed coverage, and that Top Hugin at the F-12 pick still matches the G2 tie within 0.5 m.
+- **The rock faces carry no layer boundaries.** Formation tops are known only where F-12 crosses them, so none are extended across the faces. The face colour and grain are labelled visual. A new inspector entry, "Rock between the seabed and the reservoir", says so.
+- **Base Hugin is not drawn** across the block. Only its pick on F-12 exists in our data.
+- **Rig parts.** Four are cited: leg spacing and length, hull plan, and drill-floor height. The other nine are a generic jack-up arrangement, and each part's text says it is schematic. The rig inspector says the same.
+- **Storage ship.** Length and beam are cited; everything else is schematic. It now sits inside the block (west-north-west of the rig), because the block replaced the open sea. Its position was already illustrative (assumption A12, still open).
+- **The dark palette is fixed** and does not follow the site's light/dark theme, so the model reads the same everywhere. The rest of the page keeps the site's identity.
+
+### 13.3 Performance
+
+The first build of the new look was too heavy: in software rendering, tier 2 ran at 56 ms and tier 0 at 126 ms per frame, with 98 and 139 draw calls (budgets 100 and 150). Four fixes:
+
+1. **Merged meshes.** Each rig part and the ship are merged into one mesh at load, with their colours kept. Draw calls fell by about half.
+2. **Cropped surfaces.** Clipping planes throw pixels away after drawing them, so the full 10 km seabed was still being drawn outside the block. The seabed and Top Hugin meshes are now cut to the block before drawing; clipping only trims the edge cells.
+3. **Image-based light and shadows at the top tier only.** In software rendering the image-based light alone cost about 35% of tier 2's frame time (50 → 32.6 ms in a single run).
+4. **The M1 placeholder's second horizon** follows the same wireframe rule as the real horizons: top tier only.
+
+Software rendering (SwiftShader), 1280×720, plan section 7 path. The new look has 2 runs per case, without the reduced-motion and memory passes; a full run takes about 13 minutes here. These numbers are for comparison only and are not reference hardware.
+
+| Case (M1 load) | Before: p50 / p95 ms | Before: draw calls / triangles | Now: p50 / p95 ms | Now: draw calls / triangles |
+|---|---|---|---|---|
+| Tier 0 | 66.0 / 103.2 | 55 / 248k | **124.3 / 292.3** | 73 / 233k |
+| Tier 2 | 32.1 / 57.9 | 53 / 201k | **30.4 / 58.1** | 56 / 175k |
+
+Raw results: `docs/bench/g4q-swiftshader-m1-tier0.json` and `g4q-swiftshader-m1-tier2.json`. The G3-load case was not rerun.
+
+- **Hardware-independent budgets are still met.** At M1 load the scene uses 73 of 150 draw calls (49%) and 233k of 600k triangles (39%) at tier 0, and 56 of 100 draw calls and 175k of 300k triangles at tier 2. Decision 7 quoted 37% and 41% for the old look; the draw-call share is now higher but still within budget.
+- **Tier 0 costs more than before in software rendering**, because of shadows and image-based light. On a real GPU these are cheap; your laptop run will show it. A device that cannot keep up drops to tier 1 or 2 automatically, as before.
+- **The CI regression check fails until it is re-baselined.** It compares tier 0 frame time with the old look's baseline. The first CI run of the new look (a55f643) also stopped early: the memory pass clicked a "Surface" button, which is now called "Rig". The script is fixed. Once you approve the new look, I will take the new baseline from the CI log, as at commit 58d73ed.
+- **Memory (heap growth)** was not rerun locally. The CI memory pass will measure it once the script fix runs.
+
+### 13.4 A bug found and fixed in the quality probe
+
+During start-up, frames longer than 250 ms were treated as pauses and ignored. On a very slow device every frame is that long, so the probe never decided and the device never fell back to drawing mode. The new scene exposed this under the 20× CPU slowdown test. During start-up, frames up to 1 s now count. After start-up the 250 ms rule stays, so pauses and on-demand gaps are still ignored.
+
+### 13.5 Checks rerun on the new look
+
+| Check | Result |
+|---|---|
+| Unit tests | 27 / 27 pass (6 new: block coverage, the height sampler, the G2 tie through the sampler, mesh cropping, the well inside the block) |
+| axe, 7 page states | 0 findings in the Field Lab; label contrast at least 6.15:1; keyboard and persistence pass (`docs/field-lab/g4/a11y.json`) |
+| axe, take-apart state | 0 findings, with the parts list open and a part focused |
+| Failure paths | 5 / 5 pass (`docs/field-lab/g4/paths.json`) |
+| Typecheck | Pass |
+
+Not yet rerun: CI (on push), the CSP browser check, and your two devices.
+
+### 13.6 What I need from you
+
+1. **Approve the new look** in place of the G3 look, or tell me what to change.
+2. **Rerun the benchmark on both devices**, at automatic quality: `?bench=1&load=m1` on the laptop and on the iPhone. The new preview link will be in my message.
+3. **Allow the CI baseline to be re-taken** from the first CI run of the approved look.
