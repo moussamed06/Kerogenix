@@ -2,7 +2,7 @@
 
 **Status:** ready for owner review, 2026-12-16. **Not yet passable:** criterion 1 needs your laptop and iPhone runs at Milestone 1 load (section 3.4), and criteria 1, 2, 4 and 5 each depend on a decision from you (section 9).
 **Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/ (commit 58d73ed). Commits for this gate: 5b6570f, 0a2e4e2, 75d2a20, 7db642d, 2f5bd58, 58d73ed, plus this report.
-**Scope:** checks on the G3 prototype plus un-styled Milestone 1 placeholder load (`?load=m1`). No new features. The physics architecture (`docs/field-lab/physics/`, approved 2026-12-16) adds nothing to the shipped lab.
+**Scope:** checks on the G3 prototype plus un-styled Milestone 1 placeholder load (`?load=m1`). No new features, except the quality pass you asked for in section 13 (new look and the rig take-apart mode). **Section 13 updates the preview, the device-run links, decision 7 and several figures in section 3; see 13.7.** The physics architecture (`docs/field-lab/physics/`, approved 2026-12-16) adds nothing to the shipped lab.
 
 **Terms:**
 - **p50 / p95 frame time:** the time per frame that half / 95% of frames beat.
@@ -106,6 +106,8 @@ Files:
 
 ### 3.4 Real hardware: your runs are needed
 
+> Superseded by section 13.6: use the new preview and the links given there. The `&tier=2` iPhone link below caused the blurry iPhone run (section 12).
+
 No RH-1 (Iris Xe), RH-2 or RH-3 machine is available. As at G3, your laptop stands in for RH-1 and your iPhone for the phone tier. Your G3 runs used the G3 scene and the old 20 s path, so G4 needs the M1 load on the new protocol. On the preview, with each device on mains power and other apps closed:
 
 1. **Laptop (Brave or Chrome), window at 1920×1080:** open `https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/?bench=1&load=m1`. Wait about 40 s for the results box (longer on a slow device), then press **Copy results**.
@@ -205,9 +207,9 @@ Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab
 4. **Dependabot alerts.** Turn them on in the repository settings (GitHub → Settings → Code security). This session cannot.
 5. **Sources placement.** Defer `sources.html` and the Sources panel to G5?
 6. **Untested accessibility items** (section 4). Accept them as open for G5, or should I test them before G4 closes?
-7. **Budgets.** Plan section 7 says budgets are confirmed or revised at G4. I propose keeping all of them unchanged: the M1 load uses at most 37% of the draw-call budget and 41% of the triangle budget. Frame time is confirmed only once your device runs are in.
+7. **Budgets.** Plan section 7 says budgets are confirmed or revised at G4. I propose keeping all of them unchanged: the M1 load uses at most 49% of the draw-call budget and 39% of the triangle budget at tier 0 with the new look (section 13.3; 37% and 41% with the old look). Frame time is confirmed only once your device runs are in.
 
-Then: run the two benchmarks in section 3.4.
+Then: run the two benchmarks in section 13.6.
 
 ## 10. Independent review of this report
 
@@ -270,20 +272,20 @@ How to read it:
 - **Geometry count:** 137 here against 68 on your laptop. I have not explained this yet. Changing tier rebuilds the ocean, but that accounts for one geometry, not 69. To check at the rerun.
 - **Browser string:** Safari on iOS 27 reports "iPhone OS 18_7" with "Version/27.0". Apple freezes the OS number in this string, so it does not mean the phone is on iOS 18.
 
-Still needed: a rerun on the iPhone at automatic quality, with no tier forced (`?bench=1&load=m1`), on the new preview.
+Still needed: a rerun on the iPhone at automatic quality; see section 13.6 for the link.
 
 ## 13. Quality pass after your review, 2026-12-16
 
 You compared the lab with the public repository MatinShahin/digital-oil-field (MIT licence, three.js r128) and said the overall quality was poor. I agreed: our scene was a few boxes on an open ocean, with no shadows, flat lighting and a reservoir surface with sawtooth edges. You chose a **dark cut-away block** and a **take-apart mode** for the rig. I read your choice as the presentation work plus take-apart, without the production timeline, which would be a separate scope change.
 
-Nothing was copied from that repository. Its code and images are not in ours. We took three ideas: the cut-away block, see-through rock, and taking a machine apart. Its production model, sensor data and AI are invented, and its own README says so. Nothing like that was added here.
+Nothing was copied from that repository. Its code and images are not in ours. We took three ideas: the cut-away block, see-through rock, and taking a machine apart. Its README calls its field, production model and sensor data "illustrative", not a real asset. Nothing like that was added here.
 
 ### 13.1 What changed
 
 | Area | Before | Now |
 |---|---|---|
 | Framing | Open ocean to the horizon, light background | A 2.4 × 2.4 km block, 3.3 km deep, on a base, against a dark background. Views: **Overview** (new default), **Rig**, **Subsurface** |
-| Rock faces | None | See-through ("X-ray") faces. Their top follows the EMODnet seabed and an orange line follows Top Hugin, both sampled along each face. Below Top Hugin the face is near-solid |
+| Rock faces | None | See-through ("X-ray") faces. Their top follows the EMODnet seabed and an orange line follows Top Hugin, both sampled along each face. Below Top Hugin the face is near-solid down to the block's base. That fill is visual only: it does not show the reservoir's thickness |
 | Reservoir | Pale blue ramp, sawtooth edges | Depth colour ramp (deep blue → teal → orange for the shallowest part), cut cleanly at the block edges |
 | Light | Sky shader, one sun, fog | Sun with shadows and image-based light (top tier only), fill light, tone mapping. No fog |
 | Sea | Flat-coloured waves over 24 km | Lit waves (reflection and sun glint) over the block only |
@@ -295,10 +297,10 @@ Nothing was copied from that repository. Its code and images are not in ours. We
 ### 13.2 Data honesty
 
 - **The block's extent was chosen from the data.** The Top Hugin grid covers every face of the block completely. A unit test checks this, as well as the seabed coverage, and that Top Hugin at the F-12 pick still matches the G2 tie within 0.5 m.
-- **The rock faces carry no layer boundaries.** Formation tops are known only where F-12 crosses them, so none are extended across the faces. The face colour and grain are labelled visual. A new inspector entry, "Rock between the seabed and the reservoir", says so.
+- **The rock faces carry no layer boundaries.** Formation tops are known only where F-12 crosses them, so none are extended across the faces. The face colour and grain are labelled visual. A new inspector entry, "Rock between the seabed and the reservoir", says so, including that the fill below Top Hugin does not show the reservoir's thickness.
 - **Base Hugin is not drawn** across the block. Only its pick on F-12 exists in our data.
-- **Rig parts.** Four are cited: leg spacing and length, hull plan, and drill-floor height. The other nine are a generic jack-up arrangement, and each part's text says it is schematic. The rig inspector says the same.
-- **Storage ship.** Length and beam are cited; everything else is schematic. It now sits inside the block (west-north-west of the rig), because the block replaced the open sea. Its position was already illustrative (assumption A12, still open).
+- **Rig parts.** Three parts carry cited figures: the legs (spacing and length), the hull (plan size, cited but not yet confirmed) and the drill floor (height). Their other features are schematic. The other ten parts are a generic jack-up arrangement, and each part's text says it is schematic. The rig inspector says the same.
+- **Storage ship.** Length and beam are cited; everything else is schematic. It now sits inside the block, north-west of the rig and about 0.9 km away (before: about 1.6 km), because the block replaced the open sea. The distance is illustrative too. Its position was already illustrative (assumption A12, still open).
 - **The dark palette is fixed** and does not follow the site's light/dark theme, so the model reads the same everywhere. The rest of the page keeps the site's identity.
 
 ### 13.3 Performance
@@ -312,15 +314,19 @@ The first build of the new look was too heavy: in software rendering, tier 2 ran
 
 Software rendering (SwiftShader), 1280×720, plan section 7 path. The new look has 2 runs per case, without the reduced-motion and memory passes; a full run takes about 13 minutes here. These numbers are for comparison only and are not reference hardware.
 
-| Case (M1 load) | Before: p50 / p95 ms | Before: draw calls / triangles | Now: p50 / p95 ms | Now: draw calls / triangles |
+| Case (M1 load) | Before (median of 3): p50 / p95 ms | Before: draw calls / triangles | Now (2 runs, range): p50 / p95 ms | Now: draw calls / triangles |
 |---|---|---|---|---|
-| Tier 0 | 66.0 / 103.2 | 55 / 248k | **124.3 / 292.3** | 73 / 233k |
-| Tier 2 | 32.1 / 57.9 | 53 / 201k | **30.4 / 58.1** | 56 / 175k |
+| Tier 0 | 66.0 / 103.2 | 55 / 248k | **124–128 / 292–331** | 73 / 233k |
+| Tier 2 | 32.1 / 57.9 | 53 / 201k | **30–35 / 58–62** | 56 / 175k |
+| Scene data loaded on N-2 (1 run each) | 1.36 s (tier 0) | — | **3.05 s (tier 0), 1.54 s (tier 2)** | — |
+
+Two runs do not make a median, so ranges are shown. Tier 2 is about the same as before, within run-to-run spread. The tool's summary field reports the faster run (124.3 and 30.4 ms).
 
 Raw results: `docs/bench/g4q-swiftshader-m1-tier0.json` and `g4q-swiftshader-m1-tier2.json`. The G3-load case was not rerun.
 
 - **Hardware-independent budgets are still met.** At M1 load the scene uses 73 of 150 draw calls (49%) and 233k of 600k triangles (39%) at tier 0, and 56 of 100 draw calls and 175k of 300k triangles at tier 2. Decision 7 quoted 37% and 41% for the old look; the draw-call share is now higher but still within budget.
-- **Tier 0 costs more than before in software rendering**, because of shadows and image-based light. On a real GPU these are cheap; your laptop run will show it. A device that cannot keep up drops to tier 1 or 2 automatically, as before.
+- **Tier 0 costs more than before in software rendering**, because of shadows and image-based light. They are usually much cheaper on a graphics card; your laptop run will test this.
+- **Load time at tier 0 rose to 3.05 s on N-2** (one run), against the ≤ 4 s budget. Transfer did not change (0.73 MB), so the extra time is start-up work on the main thread, probably preparing the image-based light and compiling more shaders. It is within budget but with less margin; section 11's estimate of "1.28–1.42 s plus about 1 s" no longer holds. A device that cannot keep up drops to tier 1 or 2 automatically, as before.
 - **The CI regression check fails until it is re-baselined.** It compares tier 0 frame time with the old look's baseline. The first CI run of the new look (a55f643) also stopped early: the memory pass clicked a "Surface" button, which is now called "Rig". The script is fixed. Once you approve the new look, I will take the new baseline from the CI log, as at commit 58d73ed.
 - **Memory (heap growth)** was not rerun locally. The CI memory pass will measure it once the script fix runs.
 
@@ -333,15 +339,39 @@ During start-up, frames longer than 250 ms were treated as pauses and ignored. O
 | Check | Result |
 |---|---|
 | Unit tests | 27 / 27 pass (6 new: block coverage, the height sampler, the G2 tie through the sampler, mesh cropping, the well inside the block) |
-| axe, 7 page states | 0 findings in the Field Lab; label contrast at least 6.15:1; keyboard and persistence pass (`docs/field-lab/g4/a11y.json`) |
-| axe, take-apart state | 0 findings, with the parts list open and a part focused |
+| axe, 7 page states | 0 findings in the Field Lab; keyboard and persistence pass (`docs/field-lab/g4/a11y.json`). The 6.15:1 contrast figure is for the drawing-mode labels only |
+| axe, take-apart state | 0 findings, with the parts list open and a part focused. Run separately; not recorded in `a11y.json` |
+| New 3D labels | Not measured from pixels. By calculation, their light text (#f2efe8) on an 82%-opaque dark box stays above 9:1 even over the white hull; axe leaves colour contrast over the canvas as "needs review" |
 | Failure paths | 5 / 5 pass (`docs/field-lab/g4/paths.json`) |
 | Typecheck | Pass |
 
-Not yet rerun: CI (on push), the CSP browser check, and your two devices.
+Not yet rerun: CI with the script fix, the CSP browser check, heap growth, the G3-load benchmark, and your two devices.
 
 ### 13.6 What I need from you
 
 1. **Approve the new look** in place of the G3 look, or tell me what to change.
-2. **Rerun the benchmark on both devices**, at automatic quality: `?bench=1&load=m1` on the laptop and on the iPhone. The new preview link will be in my message.
+2. **Rerun the benchmark on both devices**, with automatic quality on: `https://kerogenix-9xub49wac-moussa-med.vercel.app/field-lab/?bench=1&load=m1&adaptive=1`, on the laptop and on the iPhone. Without `&adaptive=1` the benchmark runs at a fixed top tier.
 3. **Allow the CI baseline to be re-taken** from the first CI run of the approved look.
+
+### 13.7 Earlier statements this section replaces
+
+- **Header:** the preview and commit list (new preview: `kerogenix-9xub49wac-moussa-med.vercel.app`, commits a55f643 and later).
+- **Section 3.2:** lab JavaScript is now about 323 KB gzipped (was 317). At tier 0 the scene uses 6 textures (environment light, shadow map, rock grain), so "materials are untextured" no longer holds. Heap growth was not rerun.
+- **Section 3.4:** replaced by 13.6.
+- **Decision 7:** updated above to the new shares.
+- **Section 11:** the load-time estimate is replaced by 13.3.
+- **Section 12:** its rerun link becomes the one in 13.6.
+
+### 13.8 Independent review of this section
+
+A subagent checked section 13 against the code, tests and result files. Its 8 required fixes are applied:
+- the device link needs `&adaptive=1`;
+- 2-run results are shown as ranges, not medians;
+- load time added;
+- the rig counts three cited parts, not four;
+- the 6.15:1 figure applies to drawing mode only;
+- the cost of shadows on a graphics card is now a hypothesis, not a claim;
+- stale earlier statements are marked;
+- the fill below Top Hugin is labelled visual.
+
+Its 3 optional fixes are also applied: the ship's position, the reference README's own word "illustrative", and a code comment.

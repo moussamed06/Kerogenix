@@ -53,6 +53,7 @@ export const CATALOG: Record<string, Entry> = {
     what: 'The cut faces of the block. Their top edge follows the measured seabed and the orange line follows the Top Hugin horizon, both sampled along each face. The colours and grain carry no data.',
     source: 'Edges: EMODnet seabed and Equinor Top Hugin horizon (see those objects). Fill: none (visual representation).',
     method: 'The block is a 2.4 × 2.4 km square chosen so the Top Hugin grid covers every face (checked in the unit tests). Rock layers above the reservoir are known only where the well crosses them, so none are drawn on the faces; see the formation tops on F-12.',
+    note: 'The darker fill below the orange Top Hugin line, down to the base of the block, is visual only. It does not show the thickness of the reservoir, which in our data is known only at F-12.',
   },
   sky: {
     id: 'sky', name: 'Background and light', cls: 'visual',

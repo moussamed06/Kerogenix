@@ -1,5 +1,5 @@
 // Cut-away block (owner, G4 quality pass): the field shown as a 2.4 × 2.4 km section, like a model on a table.
-// Every face is cut through real data: the sea surface, the EMODnet seabed and the Equinor Top Hugin horizon,
+// Every face is cut through real data: the sea level, the EMODnet seabed and the Equinor Top Hugin horizon,
 // sampled along the block edges. Rock colour and grain are visual only; no formation boundary is drawn on
 // the faces, because those are known only where the well crosses them.
 import { useMemo } from 'react'
