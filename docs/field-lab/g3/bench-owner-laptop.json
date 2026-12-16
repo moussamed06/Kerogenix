@@ -1,0 +1,4 @@
+{
+ "note": "Owner's Windows laptop (RH-1 substitute, A13), Brave browser, preview of commit 42820e0. Pasted by the owner on 2026-12-16. Brave masks the WebGL renderer name, so the GPU is not recorded.",
+ "result": {"frames":1170,"p50_ms":6.1,"p95_ms":6.3,"draw_calls":24,"triangles":116918,"renderer":"Brave","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36","viewport":"1463x752","dpr":1.75,"canvas":"1506x947","date":"2026-12-16T19:32:14.083Z","transfer_bytes":992045}
+}

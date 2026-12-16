@@ -1,7 +1,7 @@
 # G3 gate report: minimal visual prototype
 
-**Status:** look approved by the owner on 2026-12-16 (criterion 3). Waiting for the owner's laptop and phone benchmark runs (criterion 4); see section 12. 3 of 5 criteria are met (1, 2 and 5). Criterion 3 is the owner's decision on the look. Criterion 4 is partly met: the RH-1 run needs the owner's hardware.
-**Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-q666of1un-moussa-med.vercel.app/field-lab/ (built from commit 376856a, which adds this report and the sky entry).
+**Status:** all 5 criteria met, two with qualifications: criterion 1 (a check already failing on `main`) and criterion 4 (met on the owner's laptop as the RH-1 substitute under A13, so performance on RH-1-class graphics is not yet shown). The owner approved the look on 2026-12-16. Waiting for the owner to close G3. The phone run is optional for G3 and planned for G4.
+**Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-q666of1un-moussa-med.vercel.app/field-lab/ (built from commit 376856a, which adds this report and the sky entry). The laptop benchmark ran on https://kerogenix-lmz2ueif1-moussa-med.vercel.app/field-lab/ (commit 42820e0).
 **Scope delivered (fixed by the plan):** ocean, sky, rig, storage vessel, seabed, one well (15/9-F-12) and one reservoir surface (Top Hugin). The prototype has no dashboard, tours, cards or flowlines.
 
 ## 1. Verdict by criterion
@@ -10,8 +10,8 @@
 |---|---|---|---|
 | 1 | The prototype runs from a Vercel preview URL. Existing pages are byte-identical, and existing CI passes. | **Met for this branch; one check already fails on `main`** | Preview `/field-lab/` returns 200 and serves `data/scene.json` (743 KB). `/field-lab-source/` returns 404, so `.vercelignore` works. No Vercel settings were changed (closes A17). The new Field Lab workflow has not yet run on GitHub, because it runs only on pull requests and on `main`; its steps pass when run here (section 2). Against `origin/main`, the only modified file is `.vercelignore` (one line added); every other change is a new file. `tools/check-sheets.py` passes. `tools/check-petrobowl.py` fails, but it also fails on `main` for the last three runs (d11d944, a0fbfcc, da44e66): 30 placeholder questions in `data/petrobowl.json`, a file this branch does not touch. |
 | 2 | The well and surface render in the G2-verified positions; an automated test asserts 3 pick positions against G2 values. | **Met** | `field-lab-source/tests/positions.test.ts`, 12 tests passing. The test checks the scene data that the 3D view draws from, not pixels on screen. See section 3. |
-| 3 | The owner approves the look: screenshots at 1280 and 1920, Gas and Oil themes (Gas = light mode, Oil = dark mode), normal and reduced motion. | **Owner decision** | 16 screenshots were taken, covering every combination (2 widths × 2 themes × 2 motion settings × 2 views). Five are in `shots/`; the owner has the full set. See section 4. |
-| 4 | Bundle size measured. First benchmark results on **at least RH-1**. | **Partly met** | Bundle measured (section 5). The benchmark mode works, and a first run was made on software rendering (SwiftShader) in the build container. **No RH-1 run yet**; it needs the owner's hardware (A13). |
+| 3 | The owner approves the look: screenshots at 1280 and 1920, Gas and Oil themes (Gas = light mode, Oil = dark mode), normal and reduced motion. | **Met (owner approved 2026-12-16, section 12)** | 16 screenshots were taken, covering every combination (2 widths × 2 themes × 2 motion settings × 2 views). Five are in `shots/`; the owner has the full set. See section 4. |
+| 4 | Bundle size measured. First benchmark results on **at least RH-1**. | **Met, on a substitute machine** | Bundle measured (section 5). First real-hardware run on the owner's laptop, recorded as the RH-1 substitute that A13 allows: p50 6.1 ms and p95 6.3 ms against ≤ 20 / ≤ 33 ms (section 13). The laptop is very likely stronger than RH-1, so the Iris Xe class is not yet proven; that is G4 work. |
 | 5 | Every visible object shows its data class in the inspector. | **Met** | A Playwright script clicked each of the 8 entries and read the inspector's class line: rig, vessel and well show *Reconstructed by Kerogenix*; seabed shows *Measured*; formation tops and Top Hugin show *Interpreted*; sea surface and sky show *Visual representation*. The sky entry was added during this gate after the check found it missing. |
 
 ## 2. What was built
@@ -197,11 +197,47 @@ Following the owner's rule, a separate reviewer read only this report against th
 ## 12. Owner response, 2026-12-16
 
 1. **Look: approved** as shown, including the known limitations in section 4.
-2. **Hardware (A13):** the owner will run the benchmark on their own laptop, as the RH-1 substitute, and on their phone (tier 2: RH-M1/M2). The laptop is connected to Claude through Remote Control. This cloud session cannot use a Windows computer on this account, so the owner runs both benchmarks by hand.
-3. **Approve now or hold:** no answer yet. When the laptop run arrives, criterion 4 can be judged directly, so this question may not need an answer.
+2. **Hardware (A13):** the owner will run the benchmark on their own laptop, as the RH-1 substitute, and on their phone (tier 2: RH-M1/M2). This session cannot run commands on the laptop, so the owner runs the benchmarks by hand.
+3. **Approve now or hold:** the laptop run has arrived (section 13). The owner's decision to close G3 is still needed.
 
-**Benchmark changes for this (commit after 44eb807):**
+**Benchmark changes for this (commit 42820e0):**
 - The results box shows a **Copy results** button, so a phone, which has no developer console, can send its results.
 - The results now include the graphics renderer, browser, viewport, pixel ratio, canvas size, date and bytes downloaded. This closes the reviewer's point that the output named no machine or browser.
 - A "Benchmark running" note shows while the benchmark runs.
 - Phone layout check in Playwright emulation (iPhone 13, Pixel 7): no sideways scrolling. The 3D view stacks above the controls. The benchmark completes: 22 draw calls and 117k triangles, inside the tier-2 limits of 100 and 300k. Frame times on software rendering are again not comparable with any budget.
+
+## 13. First real-hardware benchmark (owner's laptop), 2026-12-16
+
+Raw result: `bench-owner-laptop.json`. Run on the preview of commit 42820e0.
+
+| Item | Value |
+|---|---|
+| Machine | Owner's Windows laptop, the RH-1 substitute under A13. The model is not yet recorded. |
+| Browser | Brave, Chromium 159. Brave hides the graphics chip name, so the GPU is unknown. |
+| Window | 1463×752 CSS px at pixel ratio 1.75 (canvas 1506×947 px). The plan asks for 1920×1080 at ratio 1. |
+| p50 / p95 frame time | **6.1 / 6.3 ms**, against a budget of ≤ 20 / ≤ 33 ms. |
+| Draw calls / triangles | 24 / 117k, against ≤ 150 / ≤ 600k. |
+| Transfer | **992 KB** as the browser reported it on this load, against ≤ 3 MB. It is compressed by Vercel, but it may undercount: cached files and some cross-origin files (such as web fonts) count as 0, and the cache was not confirmed empty. |
+
+**How to read it:**
+- 6.1 ms matches one refresh of a screen running at about 165 Hz (1000 / 165 = 6.06 ms). The browser rounds its timer to about 0.1 ms, so anything from about 160 to 167 Hz, or a frame-rate cap, fits too.
+  - So the browser drew at least 95% of frames at the screen's refresh rate; the real drawing cost per frame is lower still, and this run cannot measure it.
+  - The GPU is unknown, because Brave hides it. The laptop may have a dedicated graphics card, but the browser may have used the integrated chip. Until `brave://gpu` is recorded, we cannot say how this laptop compares with RH-1's Intel Iris Xe.
+- Verdict:
+  - The scene meets the budget on this laptop.
+  - Whether it meets the budget on RH-1-class integrated graphics is **not yet shown**.
+  - G4 needs a run on weaker hardware: an Iris Xe-class laptop if available, otherwise the owner's phone (tier 2, ≤ 33 / ≤ 50 ms).
+- Differences from the protocol:
+  - The window size and pixel ratio differ from the protocol's; G4 records them as the substitute's settings.
+  - This was one manual run in Brave, not 3 scripted Playwright runs in Chrome.
+  - There was no 5 s warm-up and no reduced-motion pass.
+
+**To complete the record:** the laptop's model. If convenient, open `brave://gpu` and copy the "GL_RENDERER" line.
+
+A second independent review of sections 1, 12 and 13 made these changes:
+- removed old status sentences that contradicted the new status;
+- named the qualifications on criteria 1 and 4;
+- withdrew the claim that the laptop has a dedicated graphics card;
+- softened the 165 Hz reading;
+- explained that the transfer figure may undercount;
+- listed the protocol differences.
