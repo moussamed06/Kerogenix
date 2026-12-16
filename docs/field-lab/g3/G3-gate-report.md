@@ -1,7 +1,7 @@
 # G3 gate report: minimal visual prototype
 
 **Status:** waiting for owner approval. 3 of 5 criteria are met (1, 2 and 5). Criterion 3 is the owner's decision on the look. Criterion 4 is partly met: the RH-1 run needs the owner's hardware.
-**Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** PREVIEW_URL (built from the commit that adds this report).
+**Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-q666of1un-moussa-med.vercel.app/field-lab/ (built from commit 376856a, which adds this report and the sky entry).
 **Scope delivered (fixed by the plan):** ocean, sky, rig, storage vessel, seabed, one well (15/9-F-12) and one reservoir surface (Top Hugin). The prototype has no dashboard, tours, cards or flowlines.
 
 ## 1. Verdict by criterion
