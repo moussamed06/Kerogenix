@@ -227,3 +227,25 @@ A separate reviewer checked this report against the result files, the scripts an
 - **Labels:** 13 px type in a 17 px box.
 - **JS budget:** it includes the site scripts (397 KB in total).
 - **Deviations added to section 7:** the CSP, the Sources panel, the licence PDF snapshot, and 1 load run.
+
+## 11. Your laptop at Milestone 1 load, 2026-12-16
+
+Lenovo Legion 7i Gen 10 (RTX 5060 laptop GPU), Windows, Brave, on the preview at commit 58d73ed with `?bench=1&load=m1`. Tier 0, no automatic quality changes. Raw result: `docs/bench/g4-owner-laptop-m1.json`.
+
+| Metric | Budget (RH-1) | Your laptop | Verdict |
+|---|---|---|---|
+| p50 / p95 frame time | ≤ 20 / ≤ 33 ms | **6.1 / 6.2 ms** | Pass, with a large margin |
+| GPU time per frame, p50 / p95 | — | **2.29 / 3.31 ms** (1,799 timer samples) | The graphics card is busy about 37% of each frame |
+| Draw calls / triangles, maximum | ≤ 150 / ≤ 600k | 55 / 248k | Pass; identical to the container runs, as expected |
+| Page transfer | ≤ 3 MB | 0.998 MB (JS 418 KB as sent) | Pass |
+| Scene data loaded | ≤ 4 s on N-2 | 2.9 s on your own network | Not an N-2 measurement; see below |
+
+How to read it:
+- **The frame time is the screen's refresh limit, not the scene's cost.** 6.1 ms is about 165 Hz, as at G3. The GPU timer shows the real drawing cost: 2.3 ms per frame.
+- **This is a far stronger machine than RH-1** (Iris Xe). Under the accepted gap (decision 2), it shows the scene is not near any limit on a capable laptop. It does not prove Iris Xe performance.
+- **Window size:** the window was 1463×752 at a pixel ratio of 1.75, so the canvas was 1506×947 device pixels, not the protocol's 1920×1080 at ratio 1. The pixel count is about 69% of 1920×1080, which does not change the verdict.
+- **Runs:** one run with no reduced-motion pass. The in-page benchmark does one pass at a time.
+- **Load timing:** "first frame" (2.26 s) comes before "scene data loaded" (2.91 s), because the 3D canvas starts drawing before the scene data arrives. That figure measures an empty view, and will be fixed in the benchmark to count only frames that include the scene.
+- **Load time against the budget** is judged from the N-2 runs here (1.28–1.42 s, section 3.3), plus about 1 s of compilation and first drawing.
+
+Still needed: the iPhone run (section 3.4).
