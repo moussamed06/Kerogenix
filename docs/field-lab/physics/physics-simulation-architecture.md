@@ -1,6 +1,6 @@
 # Kerogenix Physics and Simulation Architecture (G4/G5 roadmap)
 
-**Status:** proposal for owner approval, 2026-12-16.
+**Status:** approved by the owner, 2026-12-16 (including the 1.7 MB physics budget and deterministic-compat as the default build, which supersede ADR-002 on those two points).
 **Builds on:** ADR-002, the owner's four-layer architecture with Rapier as an optional module. This document turns that decision into tested rules.
 **Evidence:** an isolated prototype in `field-lab-source/prototypes/physics/`, and its results in this folder:
 - `bench-node.json`
