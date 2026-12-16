@@ -67,7 +67,9 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
   return null
 }
 
-function Bench({ onDone }: { onDone: (r: Record<string, number>) => void }) {
+type BenchResult = Record<string, number | string>
+
+function Bench({ onDone }: { onDone: (r: BenchResult) => void }) {
   const { camera, gl } = useThree()
   const t = useRef(0), dts = useRef<number[]>([]), done = useRef(false)
   useFrame((_, dt) => {
@@ -80,7 +82,14 @@ function Bench({ onDone }: { onDone: (r: Record<string, number>) => void }) {
     if (t.current >= 20) {
       done.current = true; const d = [...dts.current].sort((p, q) => p - q)
       const q = (k: number) => +d[Math.floor(k * (d.length - 1))].toFixed(2)
-      onDone({ frames: d.length, p50_ms: q(0.5), p95_ms: q(0.95), draw_calls: gl.info.render.calls, triangles: gl.info.render.triangles })
+      const ctx = gl.getContext(), dbg = ctx.getExtension('WEBGL_debug_renderer_info')
+      onDone({
+        frames: d.length, p50_ms: q(0.5), p95_ms: q(0.95), draw_calls: gl.info.render.calls, triangles: gl.info.render.triangles,
+        renderer: dbg ? String(ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(ctx.getParameter(ctx.RENDERER)),
+        user_agent: navigator.userAgent, viewport: `${innerWidth}x${innerHeight}`, dpr: devicePixelRatio,
+        canvas: `${gl.domElement.width}x${gl.domElement.height}`, date: new Date().toISOString(),
+        transfer_bytes: (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).concat(performance.getEntriesByType('navigation') as PerformanceResourceTiming[]).reduce((n, r) => n + (r.transferSize || 0), 0),
+      })
     }
   })
   return null
@@ -94,7 +103,8 @@ export function App() {
   const [sel, setSel] = useState<string>('rig')
   const sysReduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, [])
   const [reduced, setReduced] = useState(sysReduced || params.get('motion') === 'reduce')
-  const [bench, setBench] = useState<Record<string, number> | null>(null)
+  const [bench, setBench] = useState<BenchResult | null>(null)
+  const [copied, setCopied] = useState(false)
   const [palette, dark] = useThemePalette()
   const controls = useRef<OrbitImpl | null>(null)
   const webgl = useMemo(() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }, [])
@@ -130,7 +140,12 @@ export function App() {
           {BENCH ? <Bench onDone={setBench} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
         </Canvas>
         {ve !== 1 && <p className="fl-ve mono" role="status">Vertical exaggeration {ve}× below the seabed</p>}
-        {bench && <pre id="bench" className="mono">{JSON.stringify(bench)}</pre>}
+        {BENCH && !bench && <p id="bench" className="mono" role="status">Benchmark running. Keep this tab open and in front.</p>}
+        {bench && <div id="bench" className="mono" role="status">
+          <p>Benchmark done: p50 {bench.p50_ms} ms, p95 {bench.p95_ms} ms.</p>
+          <button type="button" onClick={() => navigator.clipboard?.writeText(JSON.stringify(bench)).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy results'}</button>
+          <pre>{JSON.stringify(bench, null, 1)}</pre>
+        </div>}
       </div>
 
       <aside className="fl-side" aria-label="Field lab controls and inspector">

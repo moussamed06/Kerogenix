@@ -1,6 +1,6 @@
 # G3 gate report: minimal visual prototype
 
-**Status:** waiting for owner approval. 3 of 5 criteria are met (1, 2 and 5). Criterion 3 is the owner's decision on the look. Criterion 4 is partly met: the RH-1 run needs the owner's hardware.
+**Status:** look approved by the owner on 2026-12-16 (criterion 3). Waiting for the owner's laptop and phone benchmark runs (criterion 4); see section 12. 3 of 5 criteria are met (1, 2 and 5). Criterion 3 is the owner's decision on the look. Criterion 4 is partly met: the RH-1 run needs the owner's hardware.
 **Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-q666of1un-moussa-med.vercel.app/field-lab/ (built from commit 376856a, which adds this report and the sky entry).
 **Scope delivered (fixed by the plan):** ocean, sky, rig, storage vessel, seabed, one well (15/9-F-12) and one reservoir surface (Top Hugin). The prototype has no dashboard, tours, cards or flowlines.
 
@@ -112,7 +112,7 @@ Raw output: `bench-swiftshader.json`.
 
 G3 asked only for *first* results. The full protocol is G4 work.
 
-**Needed from the owner (A13):** either access to RH-1 (Windows 11, Iris Xe, Chrome, 1920×1080), or the name of the closest machine available. To run it: laptop on mains power, other apps closed, Chrome window at 1920×1080. Open `<preview>/field-lab/?bench=1`, wait until the numbers appear below the 3D view (about 25 s on a fast machine, longer on a slow one), then run `copy(JSON.stringify(window.__BENCH__))` in the DevTools console. Send the result with the machine name and the Chrome version (`chrome://version`).
+**Needed from the owner (A13):** either access to RH-1 (Windows 11, Iris Xe, Chrome, 1920×1080), or the name of the closest machine available. To run it: laptop on mains power, other apps closed, Chrome window at 1920×1080. Open `<preview>/field-lab/?bench=1`, wait until the results box appears over the 3D view (about 25 s on a fast machine, longer on a slow one), press **Copy results** and send the text with the machine's name and model. The results record the graphics card, browser, screen size and pixel ratio, and bytes downloaded. On a phone, use the same address with the phone plugged in and the screen kept on.
 
 ## 6. Deviations from the plan's task list
 
@@ -193,3 +193,15 @@ Following the owner's rule, a separate reviewer read only this report against th
 - **App changes:**
   - the inspector now says the hull size is "not yet confirmed";
   - "drill floor" is reworded as the drill-floor reference (RKB), in the inspector and on the page.
+
+## 12. Owner response, 2026-12-16
+
+1. **Look: approved** as shown, including the known limitations in section 4.
+2. **Hardware (A13):** the owner will run the benchmark on their own laptop, as the RH-1 substitute, and on their phone (tier 2: RH-M1/M2). The laptop is connected to Claude through Remote Control. This cloud session cannot use a Windows computer on this account, so the owner runs both benchmarks by hand.
+3. **Approve now or hold:** no answer yet. When the laptop run arrives, criterion 4 can be judged directly, so this question may not need an answer.
+
+**Benchmark changes for this (commit after 44eb807):**
+- The results box shows a **Copy results** button, so a phone, which has no developer console, can send its results.
+- The results now include the graphics renderer, browser, viewport, pixel ratio, canvas size, date and bytes downloaded. This closes the reviewer's point that the output named no machine or browser.
+- A "Benchmark running" note shows while the benchmark runs.
+- Phone layout check in Playwright emulation (iPhone 13, Pixel 7): no sideways scrolling. The 3D view stacks above the controls. The benchmark completes: 22 draw calls and 117k triangles, inside the tier-2 limits of 100 and 300k. Frame times on software rendering are again not comparable with any budget.

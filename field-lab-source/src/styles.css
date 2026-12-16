@@ -11,7 +11,11 @@
 .fl-canvas { position: relative; height: min(72vh, 720px); min-height: 420px; background: var(--chalk) }
 .fl-canvas canvas { display: block; touch-action: none }
 .fl-ve { position: absolute; left: 12px; top: 12px; margin: 0; padding: 4px 8px; background: var(--bg); border: 1px solid var(--orange); color: var(--ink); font-size: 12px }
-#bench { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 6px 8px; background: var(--bg); border: 1px solid var(--ink); font-size: 11px }
+#bench { position: absolute; left: 12px; right: 12px; bottom: 12px; max-height: 60%; overflow: auto; margin: 0; padding: 6px 8px; background: var(--bg); border: 1px solid var(--ink); font-size: 11px }
+#bench, #bench * { text-transform: none; letter-spacing: 0 }
+#bench p { margin: 0 0 6px }
+#bench pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-all }
+#bench button { min-height: 44px; padding: 0 14px; font: inherit; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer }
 .fl-side { border-left: 1px solid var(--ink); padding: 14px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
 .fl-ctl { display: flex; gap: 8px; margin-bottom: 12px }
 .fl-ctl .btn { flex: 1; cursor: pointer }
