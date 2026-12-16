@@ -9,7 +9,7 @@ const pick = (id: string, onSelect: Sel) => (e: ThreeEvent<MouseEvent>) => { e.s
 export interface Palette { ink: string; blue: string; paleBlue: string; orange: string; sea: string; sand: string; steel: string; hull: string }
 
 /** Sea surface: gentle procedural waves (atmosphere only). Static when motion is reduced. */
-export function Ocean({ palette, still, onSelect }: { palette: Palette; still: boolean; onSelect: Sel }) {
+export function Ocean({ palette, still, onSelect, segments = 160 }: { palette: Palette; still: boolean; onSelect: Sel; segments?: number }) {
   const mat = useMemo(() => new THREE.ShaderMaterial({
     transparent: true, side: THREE.DoubleSide, depthWrite: false,
     uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(palette.sea) } },
@@ -23,12 +23,12 @@ export function Ocean({ palette, still, onSelect }: { palette: Palette; still: b
   useFrame((_, dt) => { if (!still) mat.uniforms.uTime.value += dt })
   return (
     <mesh rotation-x={-Math.PI / 2} material={mat} onClick={pick('ocean', onSelect)} renderOrder={2}>
-      <planeGeometry args={[24000, 24000, 160, 160]} />
+      <planeGeometry args={[24000, 24000, segments, segments]} />
     </mesh>
   )
 }
 
-function GridSurface({ grid, ve, colorA, colorB, id, onSelect, wire }: {
+export function GridSurface({ grid, ve, colorA, colorB, id, onSelect, wire }: {
   grid: Grid; ve: number; colorA: string; colorB: string; id: string; onSelect: Sel; wire?: boolean
 }) {
   const geom = useMemo(() => {
@@ -60,13 +60,13 @@ function GridSurface({ grid, ve, colorA, colorB, id, onSelect, wire }: {
   )
 }
 
-export function Seabed({ data, palette, onSelect }: { data: SceneData; palette: Palette; onSelect: Sel }) {
+export function Seabed({ data, palette, onSelect, wire = true }: { data: SceneData; palette: Palette; onSelect: Sel; wire?: boolean }) {
   // Seabed relief is never exaggerated (it is the exaggeration reference).
-  return <GridSurface grid={data.seabed} ve={1} colorA={palette.sand} colorB={palette.sand} id="seabed" onSelect={onSelect} wire />
+  return <GridSurface grid={data.seabed} ve={1} colorA={palette.sand} colorB={palette.sand} id="seabed" onSelect={onSelect} wire={wire} />
 }
 
-export function TopHugin({ data, ve, palette, onSelect }: { data: SceneData; ve: number; palette: Palette; onSelect: Sel }) {
-  return <GridSurface grid={data.surface} ve={ve} colorA={palette.blue} colorB={palette.paleBlue} id="surface" onSelect={onSelect} wire />
+export function TopHugin({ data, ve, palette, onSelect, wire = true }: { data: SceneData; ve: number; palette: Palette; onSelect: Sel; wire?: boolean }) {
+  return <GridSurface grid={data.surface} ve={ve} colorA={palette.blue} colorB={palette.paleBlue} id="surface" onSelect={onSelect} wire={wire} />
 }
 
 export function Well({ data, ve, palette, onSelect }: { data: SceneData; ve: number; palette: Palette; onSelect: Sel }) {

@@ -23,7 +23,7 @@
 .fl-ve-ctl input { width: 100%; accent-color: var(--blue) }
 .fl-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); margin: 16px 0 6px; font-weight: 500 }
 .fl-objs, .fl-legend { list-style: none; margin: 0; padding: 0 }
-.fl-obj { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; border-left: 2px solid transparent }
+.fl-obj { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; border-left: 2px solid transparent }
 .fl-obj:hover, .fl-obj.on { background: var(--warm); border-left-color: var(--blue) }
 .fl-obj:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
 .fl-insp { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
@@ -48,3 +48,27 @@
   .fl-side { border-left: 0; border-top: 1px solid var(--ink); max-height: none }
   .fl-canvas { height: 62vh }
 }
+
+.fl-load { position: absolute; right: 12px; top: 12px; max-width: 46%; margin: 0; padding: 4px 8px; background: var(--bg); border: 1px dashed var(--orange); font-size: 11px; text-transform: none }
+.fl-canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px }
+.fl-keys { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 3px 8px; background: var(--bg); font-size: 11px; color: var(--sec); text-transform: none; max-width: calc(100% - 24px) }
+.fl-ve-ctl input { min-height: 44px }
+.fl-chk { display: flex; align-items: center; gap: 8px; min-height: 44px }
+.fl-chk input { width: 20px; height: 20px; accent-color: var(--blue) }
+.fl-drawbtn { width: 100%; cursor: pointer; margin-top: 4px }
+.fl-draw { padding: 20px 24px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
+.fl-reason { margin: 0 0 12px; font-size: 15px }
+.fl-draw .btn { cursor: pointer; margin-bottom: 12px }
+.fl-draw figure { margin: 8px 0 0 }
+.fl-sec { display: block; width: 100%; max-height: 62vh; background: var(--chalk) }
+.fl-sec text { font: 400 44px var(--mono, monospace); fill: var(--ink) }
+.fl-sec .axis { fill: var(--sec) }
+.fl-sec .sea-l { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 24 12 }
+.fl-sec .seabed-l { stroke: var(--ink); stroke-width: 8; fill: none }
+.fl-sec .top-l { stroke: var(--blue); stroke-width: 8; fill: none }
+.fl-sec .rig-l { stroke: var(--ink); stroke-width: 6; fill: none }
+.fl-sec .well-l { stroke: var(--ink); stroke-width: 10; fill: none }
+.fl-sec .pick-m { fill: var(--bg); stroke: var(--ink); stroke-width: 5 }
+.fl-sec .bar { stroke: var(--ink); stroke-width: 10 }
+.fl-draw figcaption { font-size: 11px; color: var(--sec); margin-top: 8px; text-transform: none }
+@media (max-width: 860px) { .fl-draw { max-height: none } .fl-keys { display: none } }

@@ -6,6 +6,10 @@ import type { OrbitControls as OrbitImpl } from 'three-stdlib'
 import { loadScene, type SceneData } from '../data/scene'
 import { CATALOG, CLASS_TEXT } from '../catalog'
 import { Ocean, Picks, Rig, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
+import { PlaceholderLoad } from '../scene/Placeholder'
+import { Adaptive, dprFor, TIER_TEXT, type Tier } from './quality'
+import { Drawing, type DrawReason } from './Drawing'
+import { handleKey } from './keys'
 
 type View = 'surface' | 'subsurface'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
@@ -14,6 +18,18 @@ const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
 }
 const params = new URLSearchParams(location.search)
 const BENCH = params.get('bench') === '1'
+const LOAD_M1 = params.get('load') === 'm1' // G4 load test: un-styled Milestone 1-scale geometry
+const ADAPT = !BENCH || params.get('adaptive') === '1' // the benchmark runs at fixed quality unless asked
+const FORCE_TIER = (['0', '1', '2'].includes(params.get('tier') ?? '') ? Number(params.get('tier')) : null) as Tier | null
+const MOTION_KEY = 'fl-motion'
+
+function initialReduced(): boolean {
+  const q = params.get('motion'); if (q === 'reduce') return true; if (q === 'full') return false
+  try { const v = localStorage.getItem(MOTION_KEY); if (v === 'reduce') return true; if (v === 'full') return false } catch { /* storage blocked */ }
+  return matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+const hasWebGL2 = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
+
 
 function useThemePalette(): [Palette, boolean] {
   const read = (): [Palette, boolean] => {
@@ -101,67 +117,104 @@ export function App() {
   const [view, setView] = useState<View>('surface')
   const [ve, setVe] = useState(1)
   const [sel, setSel] = useState<string>('rig')
-  const sysReduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, [])
-  const [reduced, setReduced] = useState(sysReduced || params.get('motion') === 'reduce')
+  const [reduced, setReducedState] = useState(initialReduced)
   const [bench, setBench] = useState<BenchResult | null>(null)
   const [copied, setCopied] = useState(false)
+  const [tier, setTier] = useState<Tier>(FORCE_TIER ?? 0)
+  const [draw, setDraw] = useState<DrawReason | null>(() => (params.get('mode') === 'drawing' ? 'user' : hasWebGL2() ? null : 'nowebgl'))
+  const [canvasKey, setCanvasKey] = useState(0)
+  const [probing, setProbing] = useState(true)
+  const [visible, setVisible] = useState(true)
   const [palette, dark] = useThemePalette()
   const controls = useRef<OrbitImpl | null>(null)
-  const webgl = useMemo(() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }, [])
+  const box = useRef<HTMLDivElement | null>(null)
+  const lost = useRef({ retried: false, timer: 0 })
+
+  const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
   useEffect(() => { loadScene().then(setData).catch((e) => setErr(String(e))) }, [])
-  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = bench }, [bench])
+  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, load: LOAD_M1 ? 'm1' : 'g3' } }, [bench])
+  useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
+  useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
+    const el = box.current; if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting)); io.observe(el); return () => io.disconnect()
+  }, [draw])
 
-  if (!webgl) return <p className="serif fl-msg">This browser cannot draw WebGL 2. A drawing-mode fallback is planned for Milestone 1.</p>
+  const onContext = (gl: THREE.WebGLRenderer) => {
+    const cv = gl.domElement
+    cv.addEventListener('webglcontextlost', (ev) => {
+      ev.preventDefault()
+      lost.current.timer = window.setTimeout(() => { // not restored within 3 s
+        if (!lost.current.retried) { lost.current.retried = true; setCanvasKey((k) => k + 1) } else setDraw('context')
+      }, 3000)
+    })
+    cv.addEventListener('webglcontextrestored', () => clearTimeout(lost.current.timer))
+  }
+  const retry3D = () => { lost.current.retried = false; setTier(FORCE_TIER ?? 0); setProbing(true); setDraw(null); setCanvasKey((k) => k + 1) }
+  const resetView = () => { const c = controls.current, v = VIEWS[view]; if (c) { c.object.position.copy(v.pos); c.target.copy(v.target); c.update() } }
+
   if (err) return <p className="serif fl-msg">The scene data did not load ({err}).</p>
   const e = CATALOG[sel]
+  const frameloop = BENCH || probing ? 'always' : !visible ? 'never' : reduced ? 'demand' : 'always'
+  const detail = tier === 0
 
   return (
     <div className="fl-grid">
-      <div className="fl-canvas" data-ready={data ? 'true' : 'false'}>
-        <Canvas camera={{ fov: 45, near: 1, far: 40000, position: VIEWS.surface.pos.toArray() }} dpr={[1, 2]}
+      {draw ? <Drawing data={data} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
+      <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
+        aria-label="3D view of the Volve field" aria-describedby="fl-keys"
+        onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
+        <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 45, near: 1, far: 40000, position: VIEWS.surface.pos.toArray() }} dpr={dprFor(tier)}
           gl={{ antialias: true, preserveDrawingBuffer: BENCH || params.has('shot') }}
-          onCreated={({ scene }) => { scene.fog = new THREE.FogExp2('#cfd8de', 0.00004) }}>
+          onCreated={({ scene, gl }) => { scene.fog = new THREE.FogExp2('#cfd8de', 0.00004); onContext(gl) }}>
           <Suspense fallback={null}>
             <Sky distance={30000} sunPosition={dark ? [-200, 40, -1000] : [300, 400, -1000]} turbidity={dark ? 12 : 6} rayleigh={dark ? 0.6 : 1.4} />
             <hemisphereLight args={['#ffffff', '#334455', dark ? 0.7 : 1.1]} />
             <directionalLight position={[800, 1500, 600]} intensity={dark ? 1.2 : 2.2} />
-            <Ocean palette={palette} still={reduced} onSelect={setSel} />
+            <Ocean palette={palette} still={reduced} onSelect={setSel} segments={tier === 2 ? 48 : 160} />
             <Rig palette={palette} onSelect={setSel} />
             <Vessel palette={palette} onSelect={setSel} />
             {data && <>
-              <Seabed data={data} palette={palette} onSelect={setSel} />
-              <TopHugin data={data} ve={ve} palette={palette} onSelect={setSel} />
+              <Seabed data={data} palette={palette} onSelect={setSel} wire={detail} />
+              <TopHugin data={data} ve={ve} palette={palette} onSelect={setSel} wire={detail} />
               <Well data={data} ve={ve} palette={palette} onSelect={setSel} />
               <Picks picks={data.picks.picks} ve={ve} palette={palette} onSelect={setSel} />
+              {LOAD_M1 && <PlaceholderLoad data={data} ve={ve} palette={palette} />}
             </>}
           </Suspense>
           <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={15000} />
+          {ADAPT && FORCE_TIER === null && <Adaptive key={canvasKey} tier={tier} setTier={setTier} onFail={() => setDraw('probe')} ready={!!data} />}
           {BENCH ? <Bench onDone={setBench} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
         </Canvas>
+        <p id="fl-keys" className="fl-keys mono">Drag or use arrow keys to turn · Shift + arrows to move · + and − to zoom · Home to reset</p>
+        {LOAD_M1 && <p className="fl-load mono" role="note">Load test: grey and orange shapes are placeholders at Milestone 1 scale, not Volve data.</p>}
         {ve !== 1 && <p className="fl-ve mono" role="status">Vertical exaggeration {ve}× below the seabed</p>}
         {BENCH && !bench && <p id="bench" className="mono" role="status">Benchmark running. Keep this tab open and in front.</p>}
         {bench && <div id="bench" className="mono" role="status">
           <p>Benchmark done: p50 {bench.p50_ms} ms, p95 {bench.p95_ms} ms.</p>
-          <button type="button" onClick={() => navigator.clipboard?.writeText(JSON.stringify(bench)).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy results'}</button>
+          <button type="button" onClick={() => navigator.clipboard?.writeText(JSON.stringify((window as unknown as { __BENCH__: unknown }).__BENCH__)).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy results'}</button>
           <pre>{JSON.stringify(bench, null, 1)}</pre>
         </div>}
-      </div>
+      </div>)}
 
       <aside className="fl-side" aria-label="Field lab controls and inspector">
-        <div className="fl-ctl" role="group" aria-label="View">
-          <button className={'btn' + (view === 'surface' ? ' p' : '')} aria-pressed={view === 'surface'} onClick={() => setView('surface')}>Surface</button>
-          <button className={'btn' + (view === 'subsurface' ? ' p' : '')} aria-pressed={view === 'subsurface'} onClick={() => setView('subsurface')}>Subsurface</button>
-        </div>
-        <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
-          <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} />
-        </label>
-        <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
+        {!draw && <>
+          <div className="fl-ctl" role="group" aria-label="View">
+            <button type="button" className={'btn' + (view === 'surface' ? ' p' : '')} aria-pressed={view === 'surface'} onClick={() => setView('surface')}>Surface</button>
+            <button type="button" className={'btn' + (view === 'subsurface' ? ' p' : '')} aria-pressed={view === 'subsurface'} onClick={() => setView('subsurface')}>Subsurface</button>
+          </div>
+          <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
+            <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
+          </label>
+          <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
+          <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? ' (set automatically to keep movement smooth)' : ''}</p>
+          <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
+        </>}
 
         <h2 className="mono fl-h">Objects</h2>
         <ul className="fl-objs">
           {Object.values(CATALOG).map((c) => (
-            <li key={c.id}><button className={'fl-obj' + (sel === c.id ? ' on' : '')} aria-pressed={sel === c.id} onClick={() => setSel(c.id)}>
+            <li key={c.id}><button type="button" className={'fl-obj' + (sel === c.id ? ' on' : '')} aria-pressed={sel === c.id} onClick={() => setSel(c.id)}>
               <i className={'cls ' + c.cls} aria-hidden="true" />{c.name}</button></li>
           ))}
         </ul>
