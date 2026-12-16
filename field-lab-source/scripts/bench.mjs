@@ -2,6 +2,7 @@
 // Usage (after npm run build):
 //   node scripts/bench.mjs --out ../docs/bench/<name>.json [--runs 3] [--load g3|m1] [--tier 0|1|2]
 //        [--viewport 1280x720] [--no-reduced] [--no-memory] [--baseline <file>] [--gpu]
+//        [--load-runs 3] [--load-only]   (plan section 7 asks for 3 load runs; default 1 keeps CI short)
 // Without --gpu, Chromium uses SwiftShader (software GL): results are for relative regressions only,
 // never for absolute budgets. Real-hardware runs use /field-lab/?bench=1 in the browser itself.
 import { createRequire } from 'node:module'
@@ -35,7 +36,7 @@ await new Promise((r) => srv.on('listening', r))
 const base = `http://127.0.0.1:${port}/field-lab/index.html`
 const query = (extra) => `?seed=1&tier=${TIER}${LOAD === 'm1' ? '&load=m1' : ''}${extra}`
 const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
-const median = (xs) => { const v = xs.filter((x) => typeof x === 'number').sort((a, b) => a - b); return v.length ? v[Math.floor((v.length - 1) / 2)] : null }
+const median = (xs) => { const v = xs.filter((x) => typeof x === 'number').sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : +((v[m - 1] + v[m]) / 2).toFixed(1) } // even count: mean of the middle two
 
 /** Load metrics on a cold cache over N-2: time until the scene is ready, transfer by type. */
 async function loadRun() {
@@ -66,7 +67,7 @@ async function loadRun() {
 async function frameRun(reduced) {
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' })
   const page = await ctx.newPage()
-  await page.goto(base + query(`&bench=1${reduced ? '&motion=reduce' : '&motion=full'}`))
+  await page.goto(base + query(`&bench=1${reduced ? '&motion=reduce' : '&motion=full'}`), { waitUntil: 'domcontentloaded', timeout: 120000 }) // the 'load' event can starve while software GL renders
   await page.waitForFunction(() => window.__BENCH__, null, { timeout: 1800000, polling: 1000 })
   const r = await page.evaluate(() => window.__BENCH__)
   await ctx.close()
@@ -89,7 +90,7 @@ async function heapTotals(cdp) {
 async function memoryRun() {
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 })
   const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page)
-  await page.goto(base + query('&motion=reduce')); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 120000 })
+  await page.goto(base + query('&motion=reduce'), { waitUntil: 'domcontentloaded', timeout: 120000 }); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 120000 })
   await page.waitForTimeout(3000); await cdp.send('HeapProfiler.enable')
   const before = await heapTotals(cdp)
   for (let i = 0; i < 20; i++) { await page.getByRole('button', { name: i % 2 ? 'Rig' : 'Subsurface', exact: true }).click(); await page.waitForTimeout(400) }
@@ -106,9 +107,12 @@ async function memoryRun() {
 const result = { protocol: 'plan section 7, v1', date: new Date().toISOString(), commit: null, load: LOAD, tier: Number(TIER), viewport: `${VW}x${VH}`, renderer_mode: flag('gpu') ? 'GPU' : 'SwiftShader (software GL): relative regressions only', machine: { cpu: os.cpus()[0]?.model, cores: os.cpus().length, os: `${os.platform()} ${os.release()}`, memory_gb: +(os.totalmem() / 2 ** 30).toFixed(1) }, browser: `Chromium ${browser.version()}` }
 try { result.commit = execSync('git rev-parse HEAD', { cwd: root }).toString().trim() } catch { /* not a git checkout */ }
 try {
-  result.load_metrics = await loadRun()
+  const loads = []
+  for (let i = 0; i < Number(arg('load-runs', 1)); i++) { loads.push(await loadRun()); console.error(`load run ${i + 1} done`) }
+  const ttis = loads.map((l) => l.time_to_interactive_ms)
+  result.load_metrics = { ...loads[0], time_to_interactive_ms: median(ttis), time_to_interactive_runs_ms: ttis, runs: loads.length }
   result.runs = []
-  for (let i = 0; i < RUNS; i++) {
+  for (let i = 0; i < (flag('load-only') ? 0 : RUNS); i++) {
     result.runs.push({ motion: 'normal', ...(await frameRun(false)) })
     if (!flag('no-reduced')) result.runs.push({ motion: 'reduced', ...(await frameRun(true)) })
     console.error(`run ${i + 1}/${RUNS} done`)
@@ -116,6 +120,10 @@ try {
   if (!flag('no-memory')) result.memory = await memoryRun()
 } finally { await browser.close(); srv.close() }
 
+if (flag('load-only')) {
+  mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, JSON.stringify(result, null, 1) + '\n')
+  console.log(JSON.stringify({ load: result.load_metrics })); process.exit(0)
+}
 const pick = (motion, k) => median(result.runs.filter((r) => r.motion === motion).map((r) => r[k]))
 result.summary = Object.fromEntries(['normal', 'reduced'].filter((m) => result.runs.some((r) => r.motion === m)).map((m) => [m, {
   runs: result.runs.filter((r) => r.motion === m).length, p50_ms_median: pick(m, 'p50_ms'), p95_ms_median: pick(m, 'p95_ms'), gpu_p50_ms_median: pick(m, 'gpu_p50_ms'),

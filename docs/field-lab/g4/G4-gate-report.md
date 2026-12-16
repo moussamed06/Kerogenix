@@ -143,7 +143,7 @@ The `bench-regression` job runs the protocol once in SwiftShader and compares th
 | Reduced motion | The choice survives a reload (`localStorage`). The URL `?motion=` and the OS setting are respected. |
 | Touch targets | At least 44 px (from 5b6570f); no sideways scrolling at 390 px wide. |
 
-Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab beyond reaching the 3D view; a screen reader by hand (names were checked only through axe); and the section 6 reduced-motion visuals (still water, instant camera cuts, static chevrons), beyond the scene staying in 3D.
+Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab beyond reaching the 3D view; a screen reader by hand (names were checked only through axe); and the section 6 reduced-motion visuals (still water, instant camera cuts, static chevrons), beyond the scene staying in 3D. **Update (section 13.9): all of these are now tested except the screen reader and the chevrons.**
 
 ## 5. Failure handling (criterion 3)
 
@@ -189,7 +189,7 @@ Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab
 | A "Sources" panel in the lab | Not built | The inspector already names each object's source; a panel is G5 work |
 | Licence PDF snapshot in `pipeline/raw/` | A text snapshot is in `docs/field-lab/g1/licence-snapshot.md`; no PDF | The raw folder is not in this repository (G1 rule) |
 | CSP with styles "from Google Fonts only" | Inline styles, any-https images and one hashed inline handler also allowed | Needed by the shared site script and sidebar (section 6) |
-| 3 runs for load metrics | 1 load run; 3 frame runs | Kept the run time down; load time on real devices comes from your runs |
+| 3 runs for load metrics | 1 load run; 3 frame runs | Kept the run time down; load time on real devices comes from your runs. **Resolved in section 13.9:** 3 load runs per tier for the new look |
 
 ## 8. Data and security rules kept
 
@@ -375,3 +375,28 @@ A subagent checked section 13 against the code, tests and result files. Its 8 re
 - the fill below Top Hugin is labelled visual.
 
 Its 3 optional fixes are also applied: the ship's position, the reference README's own word "illustrative", and a code comment.
+
+### 13.9 Open items closed after the review
+
+**Load time, 3 runs (closes the section 7 deviation).** `bench.mjs` gained `--load-runs` and `--load-only`. With an even number of runs, its median is now the mean of the two middle runs (before, it took the faster one). Results at M1 load, N-2 network, cold cache, software rendering:
+
+| Tier | Scene data loaded, 3 runs | Median | Budget |
+|---|---|---|---|
+| 0 | 2.77, 2.71, 2.70 s | **2.71 s** | ≤ 4 s (RH-1) |
+| 2 | 1.30, 1.27, 1.27 s | **1.27 s** | ≤ 6 s (tier 2) |
+
+Raw results: `docs/bench/g4q-load-m1-tier0.json` and `g4q-load-m1-tier2.json`. Page transfer was 0.93 MB, against 0.73 MB in the single run in 13.3, because more of the sidebar images arrived before the scene was ready. These figures replace that single 3.05 s run. As before, "scene data loaded" comes before the first drawn frame, and this container's CPU is not reference hardware.
+
+**Accessibility items from section 4.** A new script, `scripts/a11y-extra.mjs`, writes its results to `docs/field-lab/g4/a11y-extra.json`. All 3 checks pass:
+
+| Check | Result |
+|---|---|
+| Pan and zoom keys | Shift+→ ×4 changed 46% of the picture; + ×4 and − ×4 changed 74% each. After panning, Home restored the view exactly (0% difference) |
+| Focus order | 3D view → Overview → Rig → Subsurface → vertical exaggeration → reduced motion → Show as a drawing → the 9 objects → Take apart. Tab then leaves the lab normally (no trap) |
+| Reduced motion | Over 2 s nothing in the picture changed (sea and flame still). The camera cut to Subsurface and the take-apart were both complete within 150 ms |
+
+Limits:
+- The full-motion comparison changed only 0.03% of the picture in 2 s. The sea and flame are small in the Overview, so this proves stillness under reduced motion but is a weak check that motion runs otherwise.
+- **Still not tested:** a screen reader by hand (VoiceOver or NVDA), and the static chevrons from section 6.
+
+**CI regression comparison.** The run for c1b0158 failed before measuring: at 1920×1080 the top tier kept the browser busy enough that the page's "load" event did not fire within 30 s. The script now waits for the page structure and then for the scene. The comparison itself is shown in 13.10, once CI has run.
