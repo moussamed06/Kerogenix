@@ -10,6 +10,7 @@ import { PlaceholderLoad } from '../scene/Placeholder'
 import { Adaptive, dprFor, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
+import { Bench, type BenchResult } from './bench'
 
 type View = 'surface' | 'subsurface'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
@@ -83,34 +84,6 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
   return null
 }
 
-type BenchResult = Record<string, number | string>
-
-function Bench({ onDone }: { onDone: (r: BenchResult) => void }) {
-  const { camera, gl } = useThree()
-  const t = useRef(0), dts = useRef<number[]>([]), done = useRef(false)
-  useFrame((_, dt) => {
-    if (done.current) return
-    t.current += 1 / 60 // fixed path: 1200 frames, independent of frame rate
-    const s = t.current / 20, a = s * Math.PI * 2
-    const y = s < 0.5 ? 200 - s * 2 * 3000 : -2800 + (s - 0.5) * 2 * 3000
-    camera.position.set(Math.cos(a) * 1800, y + 600, Math.sin(a) * 1800); camera.lookAt(0, Math.min(0, y), 0)
-    if (t.current > 0.5) dts.current.push(dt * 1000)
-    if (t.current >= 20) {
-      done.current = true; const d = [...dts.current].sort((p, q) => p - q)
-      const q = (k: number) => +d[Math.floor(k * (d.length - 1))].toFixed(2)
-      const ctx = gl.getContext(), dbg = ctx.getExtension('WEBGL_debug_renderer_info')
-      onDone({
-        frames: d.length, p50_ms: q(0.5), p95_ms: q(0.95), draw_calls: gl.info.render.calls, triangles: gl.info.render.triangles,
-        renderer: dbg ? String(ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(ctx.getParameter(ctx.RENDERER)),
-        user_agent: navigator.userAgent, viewport: `${innerWidth}x${innerHeight}`, dpr: devicePixelRatio,
-        canvas: `${gl.domElement.width}x${gl.domElement.height}`, date: new Date().toISOString(),
-        transfer_bytes: (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).concat(performance.getEntriesByType('navigation') as PerformanceResourceTiming[]).reduce((n, r) => n + (r.transferSize || 0), 0),
-      })
-    }
-  })
-  return null
-}
-
 export function App() {
   const [data, setData] = useState<SceneData | null>(null)
   const [err, setErr] = useState<string | null>(null)
@@ -119,6 +92,7 @@ export function App() {
   const [sel, setSel] = useState<string>('rig')
   const [reduced, setReducedState] = useState(initialReduced)
   const [bench, setBench] = useState<BenchResult | null>(null)
+  const [readyAt, setReadyAt] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
   const [tier, setTier] = useState<Tier>(FORCE_TIER ?? 0)
   const [draw, setDraw] = useState<DrawReason | null>(() => (params.get('mode') === 'drawing' ? 'user' : hasWebGL2() ? null : 'nowebgl'))
@@ -132,8 +106,8 @@ export function App() {
 
   const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
-  useEffect(() => { loadScene().then(setData).catch((e) => setErr(String(e))) }, [])
-  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, load: LOAD_M1 ? 'm1' : 'g3' } }, [bench])
+  useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setData(d) }).catch((e) => setErr(String(e))) }, [])
+  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
   useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
   useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
     const el = box.current; if (!el || !('IntersectionObserver' in window)) return
@@ -184,14 +158,14 @@ export function App() {
           </Suspense>
           <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={15000} />
           {ADAPT && FORCE_TIER === null && <Adaptive key={canvasKey} tier={tier} setTier={setTier} onFail={() => setDraw('probe')} ready={!!data} />}
-          {BENCH ? <Bench onDone={setBench} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
+          {BENCH ? <Bench onDone={setBench} readyAt={readyAt} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
         </Canvas>
         <p id="fl-keys" className="fl-keys mono">Drag or use arrow keys to turn · Shift + arrows to move · + and − to zoom · Home to reset</p>
         {LOAD_M1 && <p className="fl-load mono" role="note">Load test: grey and orange shapes are placeholders at Milestone 1 scale, not Volve data.</p>}
         {ve !== 1 && <p className="fl-ve mono" role="status">Vertical exaggeration {ve}× below the seabed</p>}
         {BENCH && !bench && <p id="bench" className="mono" role="status">Benchmark running. Keep this tab open and in front.</p>}
         {bench && <div id="bench" className="mono" role="status">
-          <p>Benchmark done: p50 {bench.p50_ms} ms, p95 {bench.p95_ms} ms.</p>
+          <p>Benchmark done: p50 {String(bench.p50_ms)} ms, p95 {String(bench.p95_ms)} ms.</p>
           <button type="button" onClick={() => navigator.clipboard?.writeText(JSON.stringify((window as unknown as { __BENCH__: unknown }).__BENCH__)).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy results'}</button>
           <pre>{JSON.stringify(bench, null, 1)}</pre>
         </div>}

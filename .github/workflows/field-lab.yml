@@ -74,3 +74,26 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: axe audit, drawing label contrast, keyboard and persistence
         run: node scripts/a11y.mjs ${{ runner.temp }}/a11y.json
+
+  # Plan section 7: the CI runner is for relative regressions only (SwiftShader, never absolute budgets).
+  # Fails if the median frame time is more than 15% worse than docs/bench/ci-baseline.json, which must
+  # come from a CI run (download the artifact). Without a baseline it only records the result.
+  bench-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - run: npm i --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - name: Benchmark protocol, one run, G3 scene
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --baseline ../docs/bench/ci-baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-ci
+          path: ${{ runner.temp }}/bench-ci.json
