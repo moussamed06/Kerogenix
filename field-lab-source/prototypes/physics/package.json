@@ -1,0 +1,21 @@
+{
+  "name": "kerogenix-physics-spike",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Isolated physics prototype for ADR-002. Not part of the Field Lab build or deployment.",
+  "scripts": {
+    "bench:node": "node bench-node.mjs",
+    "build": "vite build",
+    "bench:browser": "node bench-browser.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@dimforge/rapier3d-deterministic-compat": "0.21.0",
+    "@dimforge/rapier3d-simd-compat": "0.21.0",
+    "cannon-es": "0.20.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}

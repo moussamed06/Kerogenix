@@ -1,0 +1,249 @@
+{
+ "runtime": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+ "results": [
+  {
+   "engine": "rapier3d-compat 0.21.0, no CCD",
+   "bodies": 20,
+   "steps": 600,
+   "create_ms": 9.6,
+   "step_p50_ms": 0.2,
+   "step_p95_ms": 0.6,
+   "max_speed_end": 0.0003,
+   "min_y_end": 0.0884,
+   "hash": "22d6ccaf",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-compat 0.21.0, no CCD",
+   "bodies": 100,
+   "steps": 600,
+   "create_ms": 18.7,
+   "step_p50_ms": 0.8,
+   "step_p95_ms": 1.6,
+   "max_speed_end": 1.2074,
+   "min_y_end": 0.0871,
+   "hash": "c93e9c4c",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-compat 0.21.0, no CCD",
+   "bodies": 400,
+   "steps": 600,
+   "create_ms": 14.2,
+   "step_p50_ms": 2.7,
+   "step_p95_ms": 4.4,
+   "max_speed_end": 1.108,
+   "min_y_end": 0.0868,
+   "hash": "1cdb21d4",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-compat 0.21.0",
+   "bodies": 20,
+   "steps": 600,
+   "create_ms": 8.9,
+   "step_p50_ms": 0.1,
+   "step_p95_ms": 0.2,
+   "max_speed_end": 0.0003,
+   "min_y_end": 0.0884,
+   "hash": "22d6ccaf",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-compat 0.21.0",
+   "bodies": 100,
+   "steps": 600,
+   "create_ms": 9.7,
+   "step_p50_ms": 0.6,
+   "step_p95_ms": 1,
+   "max_speed_end": 1.2074,
+   "min_y_end": 0.0871,
+   "hash": "c93e9c4c",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-compat 0.21.0",
+   "bodies": 400,
+   "steps": 600,
+   "create_ms": 10.3,
+   "step_p50_ms": 2.6,
+   "step_p95_ms": 4.5,
+   "max_speed_end": 1.108,
+   "min_y_end": 0.0871,
+   "hash": "ec49a9ac",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-deterministic-compat 0.21.0",
+   "bodies": 20,
+   "steps": 600,
+   "create_ms": 9.4,
+   "step_p50_ms": 0.2,
+   "step_p95_ms": 0.6,
+   "max_speed_end": 0.0003,
+   "min_y_end": 0.0884,
+   "hash": "22d6ccaf",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-deterministic-compat 0.21.0",
+   "bodies": 100,
+   "steps": 600,
+   "create_ms": 10.6,
+   "step_p50_ms": 0.9,
+   "step_p95_ms": 2.5,
+   "max_speed_end": 1.2074,
+   "min_y_end": 0.0871,
+   "hash": "c93e9c4c",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-deterministic-compat 0.21.0",
+   "bodies": 400,
+   "steps": 600,
+   "create_ms": 18.3,
+   "step_p50_ms": 4.6,
+   "step_p95_ms": 8.4,
+   "max_speed_end": 1.108,
+   "min_y_end": 0.0871,
+   "hash": "ec49a9ac",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-simd-compat 0.21.0",
+   "bodies": 20,
+   "steps": 600,
+   "create_ms": 17.8,
+   "step_p50_ms": 0.2,
+   "step_p95_ms": 1,
+   "max_speed_end": 0.8449,
+   "min_y_end": 0.0881,
+   "hash": "9275c29b",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-simd-compat 0.21.0",
+   "bodies": 100,
+   "steps": 600,
+   "create_ms": 11.7,
+   "step_p50_ms": 0.8,
+   "step_p95_ms": 1.4,
+   "max_speed_end": 1.0538,
+   "min_y_end": 0.0871,
+   "hash": "095d396e",
+   "repeatable": true
+  },
+  {
+   "engine": "rapier3d-simd-compat 0.21.0",
+   "bodies": 400,
+   "steps": 600,
+   "create_ms": 13,
+   "step_p50_ms": 1.8,
+   "step_p95_ms": 4.9,
+   "max_speed_end": 1.1179,
+   "min_y_end": 0.0856,
+   "hash": "a6d9a4d3",
+   "repeatable": true
+  },
+  {
+   "engine": "cannon-es 0.20.0",
+   "bodies": 20,
+   "steps": 600,
+   "create_ms": 2.5,
+   "step_p50_ms": 1.3,
+   "step_p95_ms": 2.4,
+   "max_speed_end": 0.0462,
+   "min_y_end": 0.0821,
+   "hash": "fe938af2",
+   "repeatable": true
+  },
+  {
+   "engine": "cannon-es 0.20.0",
+   "bodies": 100,
+   "steps": 600,
+   "create_ms": 2.7,
+   "step_p50_ms": 10.8,
+   "step_p95_ms": 13.9,
+   "max_speed_end": 0.1706,
+   "min_y_end": 0.0787,
+   "hash": "d27d0f14",
+   "repeatable": true
+  },
+  {
+   "engine": "cannon-es 0.20.0",
+   "bodies": 400,
+   "steps": 600,
+   "create_ms": 11.7,
+   "step_p50_ms": 51.2,
+   "step_p95_ms": 80.1,
+   "max_speed_end": 0.3762,
+   "min_y_end": 0.0749,
+   "hash": "a92b1c88",
+   "repeatable": true
+  }
+ ],
+ "first_load_ms": {
+  "rapier3d-compat 0.21.0, no CCD": 181.5,
+  "rapier3d-compat 0.21.0": 9.9,
+  "rapier3d-deterministic-compat 0.21.0": 166,
+  "rapier3d-simd-compat 0.21.0": 275.5,
+  "cannon-es 0.20.0": 8.5
+ },
+ "validation": {
+  "rapier3d-deterministic-compat 0.21.0": {
+   "free_fall_err_m": -0.04093444824218295,
+   "incline30": {
+    "a_sim": 1.5067,
+    "a_true": 1.5067,
+    "err_pct": 0,
+    "slid_m": 4.5264
+   },
+   "incline20": {
+    "a_sim": 0,
+    "a_true": 0,
+    "err_pct": null,
+    "slid_m": 0
+   }
+  },
+  "rapier3d-compat 0.21.0": {
+   "free_fall_err_m": -0.04093444824218295,
+   "incline30": {
+    "a_sim": 1.5067,
+    "a_true": 1.5067,
+    "err_pct": 0,
+    "slid_m": 4.5264
+   },
+   "incline20": {
+    "a_sim": 0,
+    "a_true": 0,
+    "err_pct": null,
+    "slid_m": 0
+   }
+  },
+  "cannon-es 0.20.0": {
+   "free_fall_err_m": -0.032708644190691416,
+   "incline30": {
+    "a_sim": 0,
+    "a_true": 1.5067,
+    "err_pct": -100,
+    "slid_m": 0
+   },
+   "incline20": {
+    "a_sim": 0,
+    "a_true": 0,
+    "err_pct": null,
+    "slid_m": 0
+   }
+  }
+ },
+ "transfer": [
+  {
+   "name": "index-U7wptvxq.js",
+   "bytes": 1177
+  },
+  {
+   "name": "worker-DQsWq1Ba.js",
+   "bytes": 6626
+  }
+ ]
+}
