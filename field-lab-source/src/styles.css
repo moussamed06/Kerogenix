@@ -1,0 +1,46 @@
+/* Field Lab layout. Colours and type come from the site's petropath.css tokens. */
+.fl-head { padding-bottom: 8px }
+.fl-facts { display: flex; align-items: center; padding: 24px 32px }
+.fl-facts dl { margin: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--ink) }
+.fl-facts dl > div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--edge) }
+.fl-facts dt { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale) }
+.fl-facts dd { margin: 4px 0 0; font-size: 26px; letter-spacing: -.01em }
+.fl-facts dd.src { font-size: 10.5px; color: var(--sec); margin-top: 2px; letter-spacing: 0 }
+.fl-lab { margin-top: 8px }
+.fl-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; border: 1px solid var(--ink) }
+.fl-canvas { position: relative; height: min(72vh, 720px); min-height: 420px; background: var(--chalk) }
+.fl-canvas canvas { display: block; touch-action: none }
+.fl-ve { position: absolute; left: 12px; top: 12px; margin: 0; padding: 4px 8px; background: var(--bg); border: 1px solid var(--orange); color: var(--ink); font-size: 12px }
+#bench { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 6px 8px; background: var(--bg); border: 1px solid var(--ink); font-size: 11px }
+.fl-side { border-left: 1px solid var(--ink); padding: 14px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
+.fl-ctl { display: flex; gap: 8px; margin-bottom: 12px }
+.fl-ctl .btn { flex: 1; cursor: pointer }
+.fl-ve-ctl, .fl-chk { display: block; font-size: 12px; margin: 8px 0 }
+.fl-ve-ctl input { width: 100%; accent-color: var(--blue) }
+.fl-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); margin: 16px 0 6px; font-weight: 500 }
+.fl-objs, .fl-legend { list-style: none; margin: 0; padding: 0 }
+.fl-obj { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; border-left: 2px solid transparent }
+.fl-obj:hover, .fl-obj.on { background: var(--warm); border-left-color: var(--blue) }
+.fl-obj:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-insp { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
+.fl-insp h2 { font-size: 18px; margin: 4px 0 6px }
+.fl-insp p.serif { margin: 0 0 8px; font-size: 14px }
+.fl-insp dl { margin: 0; font-size: 12.5px }
+.fl-insp dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--pale); margin-top: 8px }
+.fl-insp dd { margin: 2px 0 0 }
+.fl-cls { font-size: 11px; margin: 0; display: flex; align-items: center; gap: 6px; color: var(--sec) }
+.fl-legend li { display: flex; align-items: center; gap: 8px; font-size: 11.5px; padding: 2px 0 }
+.fl-note { font-size: 10.5px; color: var(--pale); margin-top: 12px }
+.fl-msg { padding: 24px }
+/* Data-class markers (phase 1 plan, section 4) */
+.cls { flex: none; width: 10px; height: 10px; display: inline-block; box-sizing: border-box }
+.cls.measured { background: var(--ink) }
+.cls.interpreted { border: 1.5px solid var(--ink) }
+.cls.reconstructed { border: 1px solid var(--ink); background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px) }
+.cls.synthetic { border: 1.5px dashed var(--orange); background: var(--orange) }
+.cls.visual { border-radius: 50%; border: 1px solid var(--pale); background: linear-gradient(var(--chalk), var(--edge)) }
+@media (max-width: 860px) {
+  .fl-grid { grid-template-columns: 1fr }
+  .fl-side { border-left: 0; border-top: 1px solid var(--ink); max-height: none }
+  .fl-canvas { height: 62vh }
+}

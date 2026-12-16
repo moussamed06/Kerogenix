@@ -1,0 +1,33 @@
+name: Field Lab
+
+# Builds and tests the Digital Field Lab, and checks that the committed field-lab/ build matches its source.
+on:
+  pull_request:
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', '.github/workflows/field-lab.yml']
+  push:
+    branches: [main]
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**']
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: field-lab-source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Committed build is up to date
+        run: git diff --exit-code -- ../field-lab || (echo "field-lab/ is stale; run npm run build in field-lab-source and commit" && exit 1)

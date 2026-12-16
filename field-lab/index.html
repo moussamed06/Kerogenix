@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <link rel="stylesheet" href="../assets/css/petropath.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Digital Field Lab (prototype) | Kerogenix</title>
+<meta name="description" content="A 3D drawing of the Volve oil field, built from Equinor's open data: rig, storage vessel, seabed, well F-12 and the top of the Hugin reservoir.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-xbxyCAGH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-eAAYeea2.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/petropath.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="../index.html" aria-label="Kerogenix home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="../index.html" class="home-l">Home</a></li><li><a href="../what-is.html">What is PE</a></li><li><a href="../specialties/index.html">Specialties</a></li><li><a href="../tools.html">Tools</a></li><li><a href="../opportunities.html">Opportunities</a></li><li><a href="../leaders.html">Leaders</a></li><li><a href="../countries.html">Countries</a></li><li><a href="../future.html">Future</a></li><li><a href="../influence.html">Influence</a></li><li><a href="../sustainability.html">Sustainability</a></li><li><a href="../ai.html">AI</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../glossary.html">Glossary</a></li><li><a href="../quiz.html">Quiz</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../book.html">Book</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <header class="inner fl-head">
+   <div class="copy">
+    <p class="mono" style="margin:0">Sheet 16 · Digital Field Lab · Prototype G3</p>
+    <h1>The Volve field <span class="pale">in three dimensions, from its own data.</span></h1>
+    <p class="serif">A North Sea oil field that produced from 2008 to 2016. Move between the sea surface and the reservoir 3 km below it. Select anything to see where its numbers come from.</p>
+   </div>
+   <div class="draw fl-facts">
+    <dl>
+     <div><dt class="mono">Water depth at the rig</dt><dd>91 m</dd><dd class="mono src">Norwegian Offshore Directorate</dd></div>
+     <div><dt class="mono">Drill floor above sea</dt><dd>54.9 m</dd><dd class="mono src">Equinor well data (RKB)</dd></div>
+     <div><dt class="mono">Top of reservoir at F-12</dt><dd>2,818 m</dd><dd class="mono src">below sea level · Equinor well pick</dd></div>
+     <div><dt class="mono">Oil produced</dt><dd>10.07 million Sm³</dd><dd class="mono src">2008–2016 · Norwegian Offshore Directorate</dd></div>
+    </dl>
+   </div>
+  </header>
+  <div id="lab" class="fl-lab"></div>
+  <noscript><p class="serif">The field lab needs JavaScript and WebGL.</p></noscript>
+ </div>
+</div>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Title block">
+   <div><span>Project</span><b>Kerogenix</b></div>
+   <div><span>Sheet</span><b>16 · Field Lab</b></div>
+   <div><span>Title</span><b>VOLVE, PROTOTYPE</b></div>
+   <div><span>Rev</span><b>G3</b></div>
+   <div><span>Scene date</span><b id="tb-date">30 Jun 2014</b></div>
+  </div>
+  <p>Contains data from the Volve field data set, made available by Equinor and the former Volve licence partners under the <a href="https://www.equinor.com/energy/volve-data-sharing">Equinor Open Data Licence</a>. Seabed: EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM), <a href="https://emodnet.ec.europa.eu/en/bathymetry">CC BY 4.0</a>. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Norwegian Offshore Directorate. Kerogenix converted coordinates and decimated surfaces; no endorsement is implied.</p>
+ </div>
+</footer>
+</body>
+</html>
