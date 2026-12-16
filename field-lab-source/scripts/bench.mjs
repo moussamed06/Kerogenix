@@ -34,7 +34,7 @@ const srv = createServer((req, res) => {
 await new Promise((r) => srv.on('listening', r))
 const base = `http://127.0.0.1:${port}/field-lab/index.html`
 const query = (extra) => `?seed=1&tier=${TIER}${LOAD === 'm1' ? '&load=m1' : ''}${extra}`
-const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-vsync', '--disable-frame-rate-limit'] }) // uncapped, so a regression is not hidden behind the 60 fps cap
+const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const median = (xs) => { const v = xs.filter((x) => typeof x === 'number').sort((a, b) => a - b); return v.length ? v[Math.floor((v.length - 1) / 2)] : null }
 
 /** Load metrics on a cold cache over N-2: time until the scene is ready, transfer by type. */
@@ -133,8 +133,9 @@ result.budget_checks = {
 const bl = arg('baseline')
 if (bl && existsSync(bl)) {
   const b = JSON.parse(readFileSync(bl, 'utf8'))
-  const was = b.summary?.normal?.p50_ms_median, now = result.summary.normal.p50_ms_median
-  result.regression = { baseline: bl, baseline_commit: b.commit, baseline_p50_ms: was, p50_ms: now, limit_pct: 15, ok: !(was && now > was * 1.15) }
+  const key = 'p50_ms_median'
+  const was = b.summary?.normal?.[key], now = result.summary.normal[key]
+  result.regression = { baseline: bl, baseline_commit: b.commit, metric: key, baseline_ms: was, ms: now, limit_pct: 15, ok: !(was && now > was * 1.15) }
 }
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, JSON.stringify(result, null, 1) + '\n')

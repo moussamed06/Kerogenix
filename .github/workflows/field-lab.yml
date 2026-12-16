@@ -90,8 +90,9 @@ jobs:
       - run: npm ci
       - run: npm i --no-save playwright@1.63.0
       - run: npx playwright install --with-deps chromium
-      - name: Benchmark protocol, one run, G3 scene
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --baseline ../docs/bench/ci-baseline.json
+      # Heaviest case (M1 load, tier 0, 1920x1080): lighter cases sit at the 60 fps cap on the runner, which hides regressions.
+      - name: Benchmark protocol, one run, M1 placeholder load
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080 --baseline ../docs/bench/ci-baseline.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
