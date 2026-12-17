@@ -99,7 +99,7 @@ Each gate ends with a short gate report (one Markdown file in `field-lab-source/
 4. Folder 4: PDO and Discovery Report, **only if** under 50 MB each (facility facts).
 5. The readme files at every folder level we touch, plus the "Volve Inventory" listing files from folders 8 and 9 (text only).
 
-**Never download:** seismic (7), OpenWorks archive (2), Eclipse (5) or RMS projects (6) beyond any small export already listed, logs (8, 9), or WITSML (11).
+**Never download:** seismic (7), OpenWorks archive (2), Eclipse (5) or RMS projects (6) beyond any small export already listed, logs (8, 9), or WITSML (11). *Update 2026-12-17: the owner lifted this rule for Eclipse (5) and logs (8, 9); see `g4.5/G4.5-plan.md`. The rest stands.*
 
 **Tasks:**
 1. List the share contents (listing only) and write `data-inventory.md`: path, size, SHA-256, retrieval date, licence.
