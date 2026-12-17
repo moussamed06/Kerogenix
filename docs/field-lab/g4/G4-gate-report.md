@@ -164,7 +164,7 @@ Not tested: pan (Shift+arrows) and zoom (+/−) keys; the focus order tab by tab
   - **Blocked:** `unsafe-eval`, WebAssembly and workers (`worker-src 'none'`); `object-src 'none'`.
   - **Connections:** `connect-src 'self'`.
   - **Styles:** `'unsafe-inline'` is allowed for styles only, because the site script writes style attributes.
-  - **Images:** `img-src` allows any `https:` host, because the sidebar shows logos from many sites. So images can still contact any https host: the policy would not stop data leaking through an image request if markup were ever injected. The page builds no HTML from data, so that risk is low.
+  - **Images:** `img-src` allows any `https:` host, because the sidebar shows logos from many sites. So images can still contact any https host: the policy would not stop data leaking through an image request if markup were ever injected. The page builds no HTML from data, so that risk is low. *Correction 2026-12-17 (independent review): the shared site sidebar script (`assets/js/petropath.js:121`) builds HTML from first-party `data.js` without escaping; first-party data, so the risk stays low, but the statement was inaccurate.*
   - **Checks:** a browser check across the 3D view, drawing mode, the phone menu and M1 load found 0 policy violations, with the logo fallback still working. `tests/csp.test.ts` checks the built page. The Vercel preview serves the policy.
 - **Vulnerabilities:**
   - `npm audit --audit-level=high` reports 0 vulnerabilities, build tools included. The CI step previously covered production packages only; it now covers both.
@@ -298,7 +298,7 @@ Nothing was copied from that repository. Its code and images are not in ours. We
 
 - **The block's extent was chosen from the data.** The Top Hugin grid covers every face of the block completely. A unit test checks this, as well as the seabed coverage, and that Top Hugin at the F-12 pick still matches the G2 tie within 0.5 m.
 - **The rock faces carry no layer boundaries.** Formation tops are known only where F-12 crosses them, so none are extended across the faces. The face colour and grain are labelled visual. A new inspector entry, "Rock between the seabed and the reservoir", says so, including that the fill below Top Hugin does not show the reservoir's thickness.
-- **Base Hugin is not drawn** across the block. Only its pick on F-12 exists in our data.
+- **Base Hugin is not drawn** across the block. Only its pick on F-12 exists in our data. *Correction 2026-12-17 (independent review): wrong for the data. The official Base Hugin depth grid is in the approved G1 archive (186,756 nodes); only the G1 sample omitted it. See `docs/reviews/g4-independent-engineering-review.md` section 5.*
 - **Rig parts.** Three parts carry cited figures: the legs (spacing and length), the hull (plan size, cited but not yet confirmed) and the drill floor (height). Their other features are schematic. The other ten parts are a generic jack-up arrangement, and each part's text says it is schematic. The rig inspector says the same.
 - **Storage ship.** Length and beam are cited; everything else is schematic. It now sits inside the block, north-west of the rig and about 0.9 km away (before: about 1.6 km), because the block replaced the open sea. The distance is illustrative too. Its position was already illustrative (assumption A12, still open).
 - **The dark palette is fixed** and does not follow the site's light/dark theme, so the model reads the same everywhere. The rest of the page keeps the site's identity.
