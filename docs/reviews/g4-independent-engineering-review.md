@@ -54,13 +54,13 @@ Benchmarks, a11y and paths were **not rerun** in this review. Their committed ou
 
 | # | Criterion | Report verdict | Review finding | Review verdict |
 |---|---|---|---|---|
-| 1 | Performance at M1 load | Met, under decision 2 and waiver | The classification above is correct. **New:** (a) the step-down threshold of 24 ms with a tier lock after two steps (`quality.tsx:28,55`) could hold a 30 fps-capped browser at the lowest tier although 33 ms meets the reduced budget. That browser case is an assumption, e.g. a low-power mode. (b) `quality.test.ts:13` stubs `matchMedia`, so the real phone query and `Adaptive` are untested. | Met with waivers |
-| 1b | Memory | 3.3% / 10% | **New:** the CI gate checks growth excluding compiled code (`scripts/bench.mjs:139`); the plan defines raw growth, which is only recorded. Only the JS heap is measured, over two views. **New:** geometries rebuilt on vertical-exaggeration change are never disposed (`src/scene/Objects.tsx:41-60`, `src/scene/Block.tsx:48`); `dispose` occurs only in `merge.tsx` and `App.tsx`. That is a likely GPU-buffer leak (inferred from source, not measured), and possibly the unexplained geometry count in report section 12 | Met for the tested path; condition C-2 |
+| 1 | Performance at M1 load | Met, under decision 2 and waiver | The classification above is correct. **New:** (a) the step-down threshold of 24 ms with a tier lock after two steps (`src/app/quality.tsx:28,55`) could hold a 30 fps-capped browser at the lowest tier although 33 ms meets the reduced budget. That browser case is an assumption, e.g. a low-power mode. (b) `quality.test.ts:13` stubs `matchMedia`, so the real phone query and `Adaptive` are untested. | Met with waivers |
+| 1b | Memory | 3.3% / 10% | **New:** the CI gate checks growth excluding compiled code (`scripts/bench.mjs:139`); the plan defines raw growth, which is only recorded. Only the JS heap is measured, over two views. **New:** geometries rebuilt on vertical-exaggeration change are never disposed (`src/scene/Objects.tsx:41-58`, `src/scene/Block.tsx:48`). React Three Fiber disposes objects only on unmount, and three.js frees GPU buffers only on `dispose()`, so each change likely leaves the old buffers (inferred from source, not measured; Reviewer 4). The geometry count in report section 12 stays unexplained | Met for the tested path; condition G4-C2 |
 | 2 | Accessibility | Met, decisions 3 and 6 | Supported by `docs/field-lab/g4/a11y.json`: 0 lab violations in 7 states, keyboard and persistence passing, minimum label contrast 6.15. **Not disclosed:** 9–31 axe "incomplete" contrast nodes per state; `a11y-extra.mjs` not in CI; the take-apart run not recorded as a file. VoiceOver/NVDA and static chevrons **remain open for G5** | Met; disclose |
-| 3 | Failure handling | Met, 5/5 | The 5 tested paths pass (`docs/field-lab/g4/paths.json`). **Untested:** scene-data fetch failure, hung fetch (no timeout, `src/data/scene.ts:67-71`), malformed JSON (no validation), context-restored | Met for the defined paths; condition C-3 |
-| 4 | Vulnerabilities | Met, decision 4 | npm and pip audits in CI. `.github/dependabot.yml` is **not on main yet**; after merge it covers `/field-lab-source` (npm), the pipeline (pip) and Actions, but not `book-source/tools`. The repo API reports `dependabot_security_updates: disabled`. Alerts answer with 0, but whether alerts cover the lab is unverifiable until merge | Met; condition C-4 |
-| 5 | Licences | Met, decisions 1 and 5 | The lightningcss exception is well documented (`scripts/licenses.mjs:9-10`: MPL-2.0, 12 packages pinned to 1.33.0, build-only, decision 1) and CI-enforced (`field-lab.yml:38-49`). Gaps: the approval does not check that the package stays dev-only; Python packages have no licence check | Met; condition C-5 |
-| 6 | Reproducible CI build | Met | build-test passes on every push. **New:** (a) the baseline commit is read from the branch's own tree (`field-lab.yml:98`), so a branch can move its baseline and pass. (b) The baseline build runs its own in-page protocol, so a future protocol change would compare different protocols silently. (c) The baseline-drift figure is computed but never gates. (d) There is no `concurrency` group, and `docs/field-lab/**` triggers the 55-minute bench, so docs-only pushes queue full benchmark runs (six were running at 10:35 UTC) | Met; condition C-1 |
+| 3 | Failure handling | Met, 5/5 | The 5 tested paths pass (`docs/field-lab/g4/paths.json`). **Untested:** scene-data fetch failure, hung fetch (no timeout, `src/data/scene.ts:67-71`), malformed JSON (no validation), context-restored | Met for the defined paths; condition G4-C3 |
+| 4 | Vulnerabilities | Met, decision 4 | npm and pip audits in CI. `.github/dependabot.yml` is **not on main yet**; after merge it covers `/field-lab-source` (npm), the pipeline (pip) and Actions, but not `book-source/tools`. The repo API reports `dependabot_security_updates: disabled`. Alerts answer with 0, but whether alerts cover the lab is unverifiable until merge | Met; condition G4-C4 |
+| 5 | Licences | Met, decisions 1 and 5 | The lightningcss exception is well documented (`scripts/licenses.mjs:9-11`: MPL-2.0, 12 packages pinned to 1.33.0, build-only, decision 1) and CI-enforced (`field-lab.yml:38-49`). Gaps: the approval does not check that the package stays dev-only; Python packages have no licence check | Met; condition G4-C5 |
+| 6 | Reproducible CI build | Met | build-test passes on every push. **New:** (a) the baseline commit is read from the branch's own tree (`field-lab.yml:98`), so a branch can move its baseline and pass. (b) The baseline build runs its own in-page protocol, so a future protocol change would compare different protocols silently. (c) The baseline-drift figure is computed but never gates. (d) There is no `concurrency` group, and `docs/field-lab/**` triggers the 55-minute bench, so docs-only pushes queue full benchmark runs (six were running at 10:35 UTC) | Met; condition G4-C1 |
 
 **Security statements:**
 - Report section 6 says the page "builds no HTML from data". The shared site script `assets/js/petropath.js:121` writes names from first-party `data.js` into `innerHTML` without escaping. The data is first-party, so the risk is low, but the statement is inaccurate; corrected in section 5.
@@ -80,13 +80,13 @@ Both are added as a dated note, without rewriting history:
 
 | ID | Condition | Goes to |
 |---|---|---|
-| C-1 | CI hardening: protected baseline (CODEOWNERS), protocol-string check, drift gate, a capped-new-build guard, `concurrency` plus docs-only skip | G4.5-0 (D-CI1) |
-| C-2 | Dispose rebuilt geometries; add a `renderer.info.memory` test; report raw heap growth beside the current metric | G4.5-0 |
-| C-3 | Data-access module with timeout, validation and hash check; tests for fetch failure and malformed data | G4.5-0 |
-| C-4 | After merge: owner enables Dependabot security updates; add `book-source/tools` if wanted | G5 / owner |
-| C-5 | Python licence check; confirm lightningcss stays dev-only | G4.5-0 |
-| C-6 | `frame-ancestors` via a Vercel header (site-wide decision, owner) | owner / G5 |
-| C-7 | Already carried: VoiceOver/NVDA, static chevrons, a device timing of the phone preset, A11, A12, the Sources panel and `sources.html` | G5 |
+| G4-C1 | CI hardening: protected baseline (CODEOWNERS), protocol-string check, drift gate, a capped-new-build guard, `concurrency` plus docs-only skip | G4.5-0 (D-CI1) |
+| G4-C2 | Dispose rebuilt geometries; add a `renderer.info.memory` test; report raw heap growth beside the current metric | G4.5-0 |
+| G4-C3 | Data-access module with timeout, validation and hash check; tests for fetch failure and malformed data | G4.5-0 |
+| G4-C4 | After merge: owner enables Dependabot security updates; add `book-source/tools` if wanted | G5 / owner |
+| G4-C5 | Python licence check; confirm lightningcss stays dev-only | G4.5-0 |
+| G4-C6 | `frame-ancestors` via a Vercel header (site-wide decision, owner) | owner / G5 |
+| G4-C7 | Already carried: VoiceOver/NVDA, static chevrons, a device timing of the phone preset, A11, A12, the Sources panel and `sources.html` | G5 |
 
 ## 7. Accepted limitations (owner decisions, not reopened)
 
@@ -99,8 +99,28 @@ Both are added as a dated note, without rewriting history:
 
 ## 8. Recommended closure decision
 
-**APPROVE WITH CONDITIONS C-1 to C-7.** No criterion fails on new evidence. The conditions are cheap, and C-1 to C-3 and C-5 are scheduled in G4.5-0, before any reservoir data reaches the browser.
+**APPROVE WITH CONDITIONS G4-C1 to G4-C7.** No criterion fails on new evidence. The conditions are cheap, and G4-C1 to G4-C3 and G4-C5 are scheduled in G4.5-0, before any reservoir data reaches the browser.
 
 ## 9. Independent reviewer conclusions (sixth reviewer, on all seven deliverables)
 
-The sixth reviewer's findings are listed below.
+The sixth reviewer checked the seven documents and spot-checked 17 references. All the measured thickness, datum, grid and size figures matched the reviewer reports; three references were off by a line or a path, and are now fixed.
+
+Its conclusion: "The evidence supports the decision: approve G4 with conditions G4-C1 to G4-C7, and approve G4.5 with conditions, simulation pilot first. The G4 waivers are stated honestly, and the new issues are real but none invalidates a criterion. The simulation budgets cannot hold as written and the comparison design was partly circular, which justifies running the pilot first."
+
+**Findings applied:**
+1. Inventory prompt:
+   - binary arrays span several data records (1000 items, or 105 for CHAR), so the parser now skips data records until the count is used up;
+   - DLIS label offsets corrected (`V1.00` at bytes 5–9, `RECORD` at 10–15), with an "uncertain" result;
+   - 1-based and Python positions for INTEHEAD and GRIDHEAD;
+   - LAS comment lines allowed;
+   - a licence-file exception to the no-copy rule;
+   - "unknown" if a page cannot be fetched;
+   - answer (v) added.
+2. ID collisions: validation checks are now `VA-`…`VX-`, and G4 conditions `G4-C1`…`G4-C7`.
+3. Budgets are given per tier, including the phone preset's 300k triangles and 100 draw calls.
+4. Labels:
+   - the 4.6 mm quantisation error relabelled as inferred (arithmetic);
+   - the pick-tie figures backed by committed output (`evidence/g45b-horizon-checks.txt`);
+   - the leak claim gives Reviewer 4's mechanism and no longer claims to explain the geometry count.
+5. The schema's changes to approved architecture (rename, new class, ranking, label wording) are listed explicitly under decision D-G3a.
+6. Redundancy reduced: the leak evidence lives here (row 1b) and the thickness-class decision in the schema; other documents link to them.
