@@ -2,7 +2,7 @@
 // Usage (after npm run build):
 //   node scripts/bench.mjs --out ../docs/bench/<name>.json [--runs 3] [--load g3|m1] [--tier 0|1|2]
 //        [--viewport 1280x720] [--no-reduced] [--no-memory] [--baseline <file>] [--gpu]
-//        [--load-runs 3] [--load-only]   (plan section 7 asks for 3 load runs; default 1 keeps CI short)
+//        [--root <checkout>] [--load-runs 3] [--load-only]   (plan section 7 asks for 3 load runs; default 1 keeps CI short)
 // Without --gpu, Chromium uses SwiftShader (software GL): results are for relative regressions only,
 // never for absolute budgets. Real-hardware runs use /field-lab/?bench=1 in the browser itself.
 import { createRequire } from 'node:module'
@@ -20,7 +20,7 @@ const out = resolve(arg('out', 'bench.json'))
 const RUNS = Number(arg('runs', 3)), LOAD = arg('load', 'g3'), TIER = arg('tier', '0'), [VW, VH] = arg('viewport', '1280x720').split('x').map(Number)
 const N2 = { offline: false, latency: 85, downloadThroughput: (9e6) / 8, uploadThroughput: (1.5e6) / 8 } // plan "N-2 Mobile 4G"
 
-const root = resolve(import.meta.dirname, '../..')
+const root = resolve(arg('root', resolve(import.meta.dirname, '../..'))) // --root: serve another checkout (the CI baseline build)
 const port = 8790 + Math.floor(Math.random() * 100)
 // Static server that gzips text files, as the production host does, so transfer sizes are realistic.
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' }
@@ -147,5 +147,5 @@ if (bl && existsSync(bl)) {
 }
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, JSON.stringify(result, null, 1) + '\n')
-console.log(JSON.stringify({ summary: result.summary, load: result.load_metrics.time_to_interactive_ms, budget_checks: result.budget_checks, memory: result.memory, regression: result.regression }))
+console.log(JSON.stringify({ summary: result.summary, machine: result.machine, load: result.load_metrics.time_to_interactive_ms, budget_checks: result.budget_checks, memory: result.memory, regression: result.regression }))
 if (Object.values(result.budget_checks).some((c) => c.ok === false) || result.regression?.ok === false) process.exitCode = 1

@@ -76,12 +76,16 @@ jobs:
         run: node scripts/a11y.mjs ${{ runner.temp }}/a11y.json
 
   # Plan section 7: the CI runner is for relative regressions only (SwiftShader, never absolute budgets).
-  # Fails if the median frame time is more than 15% worse than docs/bench/ci-baseline.json, which must
-  # come from a CI run (download the artifact). Without a baseline it only records the result.
+  # Runners differ in speed (the same build measured 277 and 534 ms in two jobs), so the approved build
+  # (the commit in docs/bench/ci-baseline.json) is measured in the same job, before and after the new build.
+  # Fails if the new median frame time is more than 15% above the baseline runs' mean, or a hard budget fails.
+  # To re-baseline after the owner approves a new look, change "commit" in ci-baseline.json.
   bench-regression:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -90,11 +94,19 @@ jobs:
       - run: npm ci
       - run: npm i --no-save playwright@1.63.0
       - run: npx playwright install --with-deps chromium
-      # Heaviest case (M1 load, tier 0, 1920x1080): lighter cases sit at the 60 fps cap on the runner, which hides regressions.
-      - name: Benchmark protocol, one run, M1 placeholder load
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080 --baseline ../docs/bench/ci-baseline.json
+      - name: Check out the approved baseline build
+        run: git worktree add --detach ${{ runner.temp }}/base "$(node -p "require('../docs/bench/ci-baseline.json').commit")"
+      # M1 load, tier 0, 1280x720: well above the runner's 60 fps cap, which hides regressions in lighter cases.
+      - name: Baseline build, run 1
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
+      - name: New build (also checks draw calls, triangles, JS, transfer and memory)
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1280x720
+      - name: Baseline build, run 2
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
+      - name: Compare on the same runner
+        run: node scripts/bench-compare.mjs --base ${{ runner.temp }}/base-1.json,${{ runner.temp }}/base-2.json --new ${{ runner.temp }}/bench-ci.json --out ${{ runner.temp }}/regression.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bench-ci
-          path: ${{ runner.temp }}/bench-ci.json
+          path: ${{ runner.temp }}/*.json

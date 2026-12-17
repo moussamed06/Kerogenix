@@ -1,5 +1,5 @@
 {
- "note": "CI regression baseline (plan section 7), re-taken after the owner approved the new look and the phone preset on 2026-12-17. Copied from the bench-regression job log of GitHub Actions run 49998407690 (commit d318592); the artifact store is not reachable from the authoring container. Previous baseline: commit 58d73ed (old look), p50 135.7 ms. SwiftShader on a GitHub runner: relative regressions only.",
+ "note": "Approved build for the CI regression check: the bench-regression job checks out this commit and benchmarks it twice in the same job as the new build (same runner), so only 'commit' is used by CI. The figures below are a record of run 49998407690 (1920x1080, one run) for commit d318592, after the owner approved the new look and the phone preset on 2026-12-17; they are not compared against, because runner speed varies (the same build later measured 534 ms). SwiftShader: relative regressions only.",
  "commit": "d318592",
  "case": "M1 placeholder load, tier 0, 1920x1080, 1 run (desktop preset)",
  "summary": {
