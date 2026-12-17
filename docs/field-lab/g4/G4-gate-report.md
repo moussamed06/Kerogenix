@@ -1,6 +1,6 @@
 # G4 gate report: performance, accessibility and technical validation
 
-**Status:** ready for owner review, 2026-12-16. **Not yet passable:** criterion 1 needs your laptop and iPhone runs at Milestone 1 load (section 3.4), and criteria 1, 2, 4 and 5 each depend on a decision from you (section 9).
+**Status (2026-12-17):** all six criteria met, three of them with owner decisions; see section 17, which replaces the verdicts in section 1. Ready for G4 approval.
 **Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/ (commit 58d73ed). Commits for this gate: 5b6570f, 0a2e4e2, 75d2a20, 7db642d, 2f5bd58, 58d73ed, plus this report.
 **Scope:** checks on the G3 prototype plus un-styled Milestone 1 placeholder load (`?load=m1`). No new features, except the quality pass you asked for in section 13 (new look and the rig take-apart mode). **Section 13 updates the preview, the device-run links, decision 7 and several figures in section 3; see 13.7.** The physics architecture (`docs/field-lab/physics/`, approved 2026-12-16) adds nothing to the shipped lab.
 
@@ -516,3 +516,32 @@ First run of the new check (run 50007797909, commit 5890ee6, AMD EPYC 9V74 runne
 - In the run for 55f8a4a the memory pass stalled once on a button click; it passed here. Watch for repeats.
 - `ci-baseline.json` now names the approved commit; its figures are kept as a record and are not compared against.
 - The CI step now prints the runner's CPU, so speed differences show in the log.
+
+## 17. Owner decisions, 2026-12-17, and final verdicts
+
+You answered: (1) the laptop rerun is not needed, "it run on phone so consider it great"; (2) Dependabot alerts are set; (3) the seven decisions in section 9 are approved as proposed.
+
+| # | Decision | Outcome |
+|---|---|---|
+| 1 | lightningcss (MPL-2.0, build only) | Approved as an exception. `scripts/licenses.mjs` lists the 12 lightningcss packages at version 1.33.0 only, with the reason, so an upgrade is checked again. Locally: 0 blocked, 12 approved |
+| 2 | Reference hardware | Criterion 1 is judged on your devices: laptop against RH-1, iPhone against the reduced-tier budget; RH-2 and RH-3 are not run |
+| 3 | Shared sidebar contrast | Outside the lab for this gate; the separate site task stays suggested |
+| 4 | Dependabot alerts | On. GitHub's alerts list for the repository now answers (it reported "disabled" before) with 0 open alerts |
+| 5 | `sources.html` and the Sources panel | Deferred to G5 |
+| 6 | Screen reader by hand, static chevrons | Left open for G5 |
+| 7 | Budgets (plan section 7) | Kept unchanged |
+
+**Laptop on the new look: not measured.** Your laptop was measured on the old look (section 11: p50 6.1 ms at the 165 Hz cap, GPU 2.3 ms). You waived a rerun on the new look because the iPhone ran it at the top tier within budget (section 14). The new look's top tier adds shadows and image-based light; the RTX 5060 laptop is far above the iPhone in graphics power, so a problem there is unlikely, but it is an inference, not a measurement.
+
+**Final verdict by criterion** (replaces section 1):
+
+| # | Criterion | Verdict | Basis |
+|---|---|---|---|
+| 1 | Performance budgets at M1 load | **Met, under decision 2** | Hardware-independent budgets met (73 / 150 draw calls, 233k / 600k triangles, 323 / 450 KB JS, 0.93 / 3 MB, memory 3.3% / 10%). iPhone 17 on the new look: 17 / 17 ms against 33 / 50 ms. Laptop: old look only (above). Load on N-2: median 2.71 s (≤ 4 s) and 1.27 s (≤ 6 s). No low-end device tested (accepted at G3) |
+| 2 | Accessibility | **Met, with decisions 3 and 6** | 0 axe findings in the lab in 7 states and in take-apart; keyboard, focus order, pan/zoom and reduced motion pass. Screen reader and chevrons open for G5 |
+| 3 | Failure handling | **Met** | 5 / 5 paths, rerun with the phone preset |
+| 4 | Vulnerabilities | **Met** | npm audit 0, pip-audit 0, Dependabot alerts on with 0 open |
+| 5 | Licences and attribution | **Met, with decisions 1 and 5** | All shipped packages MIT; lightningcss approved as a build-only exception; attribution in the footer and `CREDITS.md`; Sources panel and `sources.html` deferred to G5. The CI licence job is expected to pass from this commit on |
+| 6 | Reproducible build in CI | **Met** | Passes on every push |
+
+Carried to G5: the Sources panel and `sources.html`, the screen-reader test and chevrons, assumption A11 (hull size not confirmed) and A12 (ship position illustrative), and the CI benchmark's length (up to about 55 minutes).

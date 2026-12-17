@@ -5,8 +5,9 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const ALLOWED = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'Zlib', 'CC0-1.0', '0BSD'])
-// name@version → reason and approval. Empty until the owner approves an exception.
-const APPROVED = {}
+// name@version → reason and approval. Version-pinned, so an upgrade is checked again.
+const LCSS = 'Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.'
+const APPROVED = Object.fromEntries(['', '-android-arm64', '-darwin-arm64', '-darwin-x64', '-freebsd-x64', '-linux-arm-gnueabihf', '-linux-arm64-gnu', '-linux-arm64-musl', '-linux-x64-gnu', '-linux-x64-musl', '-win32-arm64-msvc', '-win32-x64-msvc'].map((p) => [`lightningcss${p}@1.33.0`, LCSS]))
 
 const dir = resolve(import.meta.dirname, '..')
 const lock = JSON.parse(readFileSync(resolve(dir, 'package-lock.json'), 'utf8'))
