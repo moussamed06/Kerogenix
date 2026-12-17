@@ -443,3 +443,33 @@ Run on the preview `kerogenix-lv81pdre1` (commit c1b0158) with automatic quality
 - The picture is sharp this time: 2 pixels per CSS pixel, against the blurry 238×327 canvas of the forced tier-2 run (section 12).
 - Safari freezes its user-agent string, so "iPhone OS 18_7" in the file does not reflect iOS 27.
 - As at G3, the iPhone 17 is far above the iPhone 12 reference class (accepted gap, decision 2). The new look on your laptop has not been run yet.
+
+## 15. Phone preset (your choice, 2026-12-17)
+
+After your iPhone run you asked for separate desktop and phone tiers, and chose a **lighter phone preset**: the same scene and content, with lighter rendering on phones. This is performance tuning, not new content.
+
+| | Desktop and tablet | Phone |
+|---|---|---|
+| Starting quality | High (tier 0) | Medium (tier 1) |
+| Highest quality allowed | High | Medium: never steps up to High |
+| Shadows and image-based light | Yes, at High | No |
+| Resolution at Medium | 1 pixel per CSS pixel | Up to 1.5 pixels per CSS pixel (sharper than desktop Medium, below the 2× of High) |
+| Steps down automatically if slow | Yes | Yes |
+
+- **What counts as a phone:** a touch-only screen (no mouse hover) whose short side is 600 CSS pixels or less. Tablets and touch laptops keep the desktop preset. `?device=phone` or `?device=desktop` in the address forces one or the other.
+- The quality note under the 3D view says so on phones: "Medium (phone setting: no shadows, to save battery; lowered further if needed)".
+- The benchmark result now records `preset` (phone or desktop).
+- **Why:** your iPhone ran the full top tier at the 60 fps cap, so this is not needed for speed on your phone. It saves battery and heat, and gives weaker phones (the iPhone 12 class we cannot test) more headroom.
+- **Section 14 still stands** as the measurement of the top tier on your iPhone. With this preset, phones no longer reach that tier unless `?device=desktop` is used.
+
+**Checks** (emulated iPhone 15 in Chromium; real-device timing still to come):
+
+| Check | Result |
+|---|---|
+| Emulated iPhone, automatic | Medium; canvas 499×630 for a 333×420 CSS-pixel view (1.5×) |
+| Same, `?device=desktop` | High; 666×840 (2×) |
+| Laptop 1280×720 | High; 860×518, unchanged |
+| Unit tests | 30 / 30 pass (3 new: overrides, phone detection including iPad and laptop, resolution per tier) |
+| Failure paths | 5 / 5 pass (`paths.json`, rerun) |
+| axe, 7 page states including 2 phone states | 0 findings in the Field Lab (`a11y.json`, rerun) |
+| Typecheck | Pass |

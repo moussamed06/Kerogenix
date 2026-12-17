@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16T23:03:29.778Z",
+ "date": "2026-12-17T07:08:31.559Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -69,10 +69,6 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"github.com\"][target=\"_blank\"]:nth-child(8) > .tint[data-m=\"GI\"]",
        "in_field_lab": false
       },
       {

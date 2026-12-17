@@ -8,9 +8,21 @@ import { useFrame, useThree } from '@react-three/fiber'
 export type Tier = 0 | 1 | 2
 export const TIER_TEXT = ['High', 'Medium', 'Low'] as const
 
-export function dprFor(tier: Tier): number {
+// Phone preset (G4, owner choice 2026-12-17): phones start at tier 1 and never step up to tier 0, so no shadows or
+// image-based light (battery and heat), at up to 1.5x resolution instead of 2x. Same scene and content as desktop.
+// A phone: touch-only pointer and a short screen side of 600 CSS px or less. ?device=phone|desktop overrides it.
+export function isPhone(param: string | null): boolean {
+  if (param === 'phone') return true
+  if (param === 'desktop' || typeof window === 'undefined') return false
+  const touchOnly = window.matchMedia?.('(pointer: coarse) and (hover: none)').matches ?? false
+  return touchOnly && Math.min(screen.width, screen.height) <= 600
+}
+
+export function dprFor(tier: Tier, phone = false): number {
   const native = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1
-  return tier === 0 ? Math.min(native, 2) : tier === 1 ? Math.min(native, 1) : native >= 1.5 ? 1 : 0.7
+  if (tier === 0) return Math.min(native, 2)
+  if (tier === 1) return Math.min(native, phone ? 1.5 : 1)
+  return native >= 1.5 ? 1 : 0.7
 }
 
 const SLOW_MS = 24      // a 1 s window slower than this (below ~42 fps) steps quality down
@@ -20,10 +32,10 @@ const PROBE_S = 15      // the drawing-mode decision is only taken during start-
 
 const median = (a: number[]) => { const s = [...a].sort((p, q) => p - q); return s[Math.floor(s.length / 2)] }
 
-export function Adaptive({ tier, setTier, onFail, ready }: { tier: Tier; setTier: (t: Tier) => void; onFail: () => void; ready: boolean }) {
+export function Adaptive({ tier, setTier, onFail, ready, best = 0, phone = false }: { tier: Tier; setTier: (t: Tier) => void; onFail: () => void; ready: boolean; best?: Tier; phone?: boolean }) {
   const { setDpr } = useThree()
   const st = useRef({ warm: 0, win: [] as number[], winT: 0, slowLow: [] as number[], fast: 0, elapsed: 0, downs: 0, upLocked: false, failed: false })
-  useEffect(() => { setDpr(dprFor(tier)) }, [tier, setDpr])
+  useEffect(() => { setDpr(dprFor(tier, phone)) }, [tier, phone, setDpr])
   useFrame((_, dt) => {
     const s = st.current
     // Pauses, hidden tabs and on-demand gaps are not frame times. During start-up the loop runs continuously,
@@ -42,7 +54,7 @@ export function Adaptive({ tier, setTier, onFail, ready }: { tier: Tier; setTier
     if (m > SLOW_MS && tier < 2) {
       s.downs++; s.fast = 0; if (s.downs > 1) s.upLocked = true
       setTier((tier + 1) as Tier)
-    } else if (m < FAST_MS && tier > 0 && !s.upLocked) {
+    } else if (m < FAST_MS && tier > best && !s.upLocked) {
       if (++s.fast >= 5) { s.fast = 0; setTier((tier - 1) as Tier) }
     } else s.fast = 0
   })

@@ -10,7 +10,7 @@ import { Ocean, Picks, Seabed, TopHugin, Vessel, Well, type Palette } from '../s
 import { Block, type BlockColours } from '../scene/Block'
 import { Rig, RIG_PARTS } from '../scene/Rig'
 import { PlaceholderLoad } from '../scene/Placeholder'
-import { Adaptive, dprFor, TIER_TEXT, type Tier } from './quality'
+import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
@@ -26,6 +26,8 @@ const params = new URLSearchParams(location.search)
 const BENCH = params.get('bench') === '1'
 const LOAD_M1 = params.get('load') === 'm1' // G4 load test: un-styled Milestone 1-scale geometry
 const ADAPT = !BENCH || params.get('adaptive') === '1' // the benchmark runs at fixed quality unless asked
+const PHONE = isPhone(params.get('device'))
+const BEST_TIER: Tier = PHONE ? 1 : 0 // phone preset: medium at most
 const FORCE_TIER = (['0', '1', '2'].includes(params.get('tier') ?? '') ? Number(params.get('tier')) : null) as Tier | null
 const MOTION_KEY = 'fl-motion'
 
@@ -115,7 +117,7 @@ export function App() {
   const [bench, setBench] = useState<BenchResult | null>(null)
   const [readyAt, setReadyAt] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
-  const [tier, setTier] = useState<Tier>(FORCE_TIER ?? 0)
+  const [tier, setTier] = useState<Tier>(FORCE_TIER ?? BEST_TIER)
   const [draw, setDraw] = useState<DrawReason | null>(() => (params.get('mode') === 'drawing' ? 'user' : hasWebGL2() ? null : 'nowebgl'))
   const [canvasKey, setCanvasKey] = useState(0)
   const [probing, setProbing] = useState(true)
@@ -140,7 +142,7 @@ export function App() {
   const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
   useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setData(d) }).catch((e) => setErr(String(e))) }, [])
-  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
+  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
   useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
   useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
     const el = box.current; if (!el || !('IntersectionObserver' in window)) return
@@ -157,7 +159,7 @@ export function App() {
     })
     cv.addEventListener('webglcontextrestored', () => clearTimeout(lost.current.timer))
   }
-  const retry3D = () => { lost.current.retried = false; setTier(FORCE_TIER ?? 0); setProbing(true); setDraw(null); setCanvasKey((k) => k + 1) }
+  const retry3D = () => { lost.current.retried = false; setTier(FORCE_TIER ?? BEST_TIER); setProbing(true); setDraw(null); setCanvasKey((k) => k + 1) }
   const resetView = () => { const c = controls.current, v = VIEWS[view]; if (c) { c.object.position.copy(v.pos); c.target.copy(v.target); c.update() } }
 
   if (err) return <p className="serif fl-msg">The scene data did not load ({err}).</p>
@@ -171,7 +173,7 @@ export function App() {
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
         onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
-        <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 40, near: 2, far: 60000, position: VIEWS.overview.pos.toArray() }} dpr={dprFor(tier)} shadows={detail ? 'percentage' : false}
+        <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 40, near: 2, far: 60000, position: VIEWS.overview.pos.toArray() }} dpr={dprFor(tier, PHONE)} shadows={detail ? 'percentage' : false}
           gl={{ antialias: true, alpha: true, preserveDrawingBuffer: BENCH || params.has('shot') }}
           onCreated={({ gl }) => { gl.localClippingEnabled = true; onContext(gl) }}>
           <Suspense fallback={null}>
@@ -194,7 +196,7 @@ export function App() {
             </>}
           </Suspense>
           <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={20000} minDistance={20} />
-          {ADAPT && FORCE_TIER === null && <Adaptive key={canvasKey} tier={tier} setTier={setTier} onFail={() => setDraw('probe')} ready={!!data} />}
+          {ADAPT && FORCE_TIER === null && <Adaptive key={canvasKey} tier={tier} setTier={setTier} onFail={() => setDraw('probe')} ready={!!data} best={BEST_TIER} phone={PHONE} />}
           {!BENCH && data && <LabelSync items={labels} els={labelEls} />}
           {BENCH ? <Bench onDone={setBench} readyAt={readyAt} /> : <CameraRig view={view} reduced={reduced} controls={controls} />}
         </Canvas>
@@ -223,7 +225,7 @@ export function App() {
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
-          <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? ' (set automatically to keep movement smooth)' : ''}</p>
+          <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: no shadows, to save battery; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
 
