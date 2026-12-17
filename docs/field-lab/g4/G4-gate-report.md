@@ -425,3 +425,21 @@ The script fix worked: the `bench-regression` job on a163f5c measured the new lo
 Source: GitHub Actions run 49936231086 (https://github.com/moussamed06/Kerogenix/actions/runs/49936231086), job `bench-regression`; the other jobs' results are on the same run page.
 
 **Independent review of 13.10 and the published summary.** A subagent checked both against the result files, the CI log and the code. Applied: the baseline heap figure (3.0%, not a dash), the stale preview link in 13.6 and 13.7, the open-item notes in 13.3 and 13.5, the single-run caveat and the run link. The summary doc received the same fixes and its wording fixes.
+
+## 14. Your iPhone on the new look, 2026-12-17
+
+Run on the preview `kerogenix-lv81pdre1` (commit c1b0158) with automatic quality, M1 load. Raw result: `docs/bench/g4q-owner-iphone-m1-adaptive.json`.
+
+| Measure | iPhone 17, Safari 27 | Budget for the phone tier |
+|---|---|---|
+| Quality tier at the end | **0 (top)**: automatic quality never stepped down | — |
+| p50 / p95 frame time | 17 / 17 ms | ≤ 33 / ≤ 50 ms |
+| Canvas | 682×934 pixels at 2× (341×467 CSS pixels) | — |
+| Draw calls / triangles, maximum | 73 / 233k | ≤ 100 / ≤ 300k |
+| Scene data loaded / first frame | 1.67 s / 3.08 s, on your own network | ≤ 6 s (on N-2) |
+| Transfer | 0.76 MB | ≤ 3 MB |
+
+- **It passes the phone budget at the top tier**, with shadows and image-based light on. 17 ms is Safari's 60 fps cap, so the real headroom is unknown.
+- The picture is sharp this time: 2 pixels per CSS pixel, against the blurry 238×327 canvas of the forced tier-2 run (section 12).
+- Safari freezes its user-agent string, so "iPhone OS 18_7" in the file does not reflect iOS 27.
+- As at G3, the iPhone 17 is far above the iPhone 12 reference class (accepted gap, decision 2). The new look on your laptop has not been run yet.
