@@ -475,3 +475,21 @@ After your iPhone run you asked for separate desktop and phone tiers, and chose 
 | Typecheck | Pass |
 
 **Independent review of sections 14 and 15.** A subagent checked both against the code, tests and result files; every number matched. Applied: the list of what phones lose (also rock grain and grid lines, not only shadows), and the on-screen note now says "lighter detail"; battery saving marked as not measured; phone benchmark comparability; "ended at" the top tier; the limits of the axe phone states; decision 2 wording in the summary doc.
+
+## 16. New look approved; CI baseline re-taken, 2026-12-17
+
+You approved the new look with the phone preset in place of the G3 look, and allowed the CI baseline to be re-taken.
+
+`docs/bench/ci-baseline.json` now holds the `bench-regression` result of GitHub Actions run 49998407690, commit d318592, the approved build. It was copied from the job log, as before.
+
+| Measure (GitHub runner, SwiftShader, M1 load, tier 0, 1920×1080, 1 run) | Old baseline (58d73ed) | New baseline (d318592) |
+|---|---|---|
+| p50 / p95 frame time | 135.7 / 273.7 ms | 277.0 / 509.2 ms |
+| GPU p50 | 132.4 ms | 274.9 ms |
+| Draw calls / triangles | 55 / 248k | 73 / 233k |
+| Heap growth after 20 view switches | 3.0% raw | 4.0% raw, −1.5% excluding compiled code |
+
+- The new figure agrees with the first full run in 13.10 (279.1 ms), within 1%.
+- From now on the check fails if tier-0 frame time on the runner rises more than 15% above 277 ms, that is above about 319 ms.
+- The CI benchmark uses the desktop preset, so the phone preset does not change it.
+- Scene data on the runner loaded in 3.42 s, against 1.61 s in the 13.10 run of the same look: runner load times vary between runs, and they are not used for any budget.

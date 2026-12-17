@@ -1,32 +1,32 @@
 {
- "note": "CI regression baseline (plan section 7). Copied from the bench-regression job log of the GitHub Actions run for commit 58d73ed; the artifact store is not reachable from the authoring container. SwiftShader on a GitHub runner: relative regressions only.",
- "commit": "58d73ed",
- "case": "M1 placeholder load, tier 0, 1920x1080, 1 run",
+ "note": "CI regression baseline (plan section 7), re-taken after the owner approved the new look and the phone preset on 2026-12-17. Copied from the bench-regression job log of GitHub Actions run 49998407690 (commit d318592); the artifact store is not reachable from the authoring container. Previous baseline: commit 58d73ed (old look), p50 135.7 ms. SwiftShader on a GitHub runner: relative regressions only.",
+ "commit": "d318592",
+ "case": "M1 placeholder load, tier 0, 1920x1080, 1 run (desktop preset)",
  "summary": {
   "normal": {
    "runs": 1,
-   "p50_ms_median": 135.7,
-   "p95_ms_median": 273.7,
-   "gpu_p50_ms_median": 132.44,
-   "draw_calls_max": 55,
-   "triangles_max": 247520
+   "p50_ms_median": 277,
+   "p95_ms_median": 509.2,
+   "gpu_p50_ms_median": 274.92,
+   "draw_calls_max": 73,
+   "triangles_max": 232697
   }
  },
- "load_ms": 1852,
+ "load_ms": 3422,
  "budget_checks": {
   "note": "Draw calls, triangles, transfer and memory are hardware-independent and checked here. Frame-time and time-to-interactive budgets apply only on reference hardware.",
   "draw_calls": {
-   "value": 55,
+   "value": 73,
    "budget": 150,
    "ok": true
   },
   "triangles": {
-   "value": 247520,
+   "value": 232697,
    "budget": 600000,
    "ok": true
   },
   "lab_js_gzip_kb": {
-   "value": 317,
+   "value": 323,
    "budget": 450,
    "ok": true
   },
@@ -36,10 +36,19 @@
    "ok": true
   },
   "heap_growth_excluding_compiled_code_pct": {
-   "value": -1.6,
+   "value": -1.5,
    "budget": 10,
    "ok": true,
-   "raw_growth_pct": 3
+   "raw_growth_pct": 4
   }
+ },
+ "memory": {
+  "switches": 20,
+  "heap_before_mb": 27.13,
+  "heap_after_mb": 28.21,
+  "growth_pct": 4,
+  "growth_excluding_compiled_code_pct": -1.5,
+  "compiled_code_growth_kb": 1478,
+  "budget_pct": 10
  }
 }
