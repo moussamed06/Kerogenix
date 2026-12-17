@@ -1,7 +1,7 @@
 # G4 gate report: performance, accessibility and technical validation
 
-**Status (2026-12-17):** all six criteria met, three of them with owner decisions; see section 17, which replaces the verdicts in section 1. Ready for G4 approval.
-**Branch:** `claude/nice-goodall-8gvdoe`. **Preview:** https://kerogenix-b6hwvg4xe-moussa-med.vercel.app/field-lab/ (commit 58d73ed). Commits for this gate: 5b6570f, 0a2e4e2, 75d2a20, 7db642d, 2f5bd58, 58d73ed, plus this report.
+**Status (2026-12-17):** all six criteria met, four of them resting on owner decisions or waivers; see section 17, which replaces the verdicts in section 1. Desktop frame time on the approved look is inferred, not measured (you waived the laptop rerun). Ready for G4 approval.
+**Branch:** `claude/nice-goodall-8gvdoe`. **Preview of the approved build:** https://kerogenix-lp7sk2ny0-moussa-med.vercel.app/field-lab/ (commit d318592; the G4 draft used kerogenix-b6hwvg4xe at 58d73ed). Commits for this gate: 5b6570f, 0a2e4e2, 75d2a20, 7db642d, 2f5bd58, 58d73ed, plus this report.
 **Scope:** checks on the G3 prototype plus un-styled Milestone 1 placeholder load (`?load=m1`). No new features, except the quality pass you asked for in section 13 (new look and the rig take-apart mode). **Section 13 updates the preview, the device-run links, decision 7 and several figures in section 3; see 13.7.** The physics architecture (`docs/field-lab/physics/`, approved 2026-12-16) adds nothing to the shipped lab.
 
 **Terms:**
@@ -496,7 +496,7 @@ You approved the new look with the phone preset in place of the G3 look, and all
 
 ### 16.1 The committed-number check was unreliable; replaced by a same-runner comparison
 
-The first CI run after the re-baseline (a298e79, documentation only, so the lab code was identical) measured **534 ms** against the new 277 ms baseline and failed. Its frame run took 20 minutes against 10.5 minutes before: the runner itself was about half as fast. A third runner (Intel Xeon Platinum 8573C) drew the same build at the 60 fps cap at 1280×720. GitHub's runners differ too much for a committed number to be a reference.
+The first CI run after the re-baseline (a298e79, documentation only, so the lab code was identical) measured **534 ms** against the new 277 ms baseline and failed. Its frame run took 20 minutes against about 11 minutes before: the runner itself was about half as fast. A third runner (Intel Xeon Platinum 8573C) drew the same build at the 60 fps cap at 1280×720. GitHub's runners differ too much for a committed number to be a reference.
 
 Two fixes were tried:
 - **A calibration workload** (a fixed WebGL drawing timed on the same runner, frame time divided by it). Not adopted: with 4 busy processes on this container the scene slowed 29% (25.1 → 32.4 ms) but the calibration did not move (135 → 132 ms).
@@ -523,12 +523,12 @@ You answered: (1) the laptop rerun is not needed, "it run on phone so consider i
 
 | # | Decision | Outcome |
 |---|---|---|
-| 1 | lightningcss (MPL-2.0, build only) | Approved as an exception. `scripts/licenses.mjs` lists the 12 lightningcss packages at version 1.33.0 only, with the reason, so an upgrade is checked again. Locally: 0 blocked, 12 approved |
+| 1 | lightningcss (MPL-2.0, build only) | Approved as an exception. `scripts/licenses.mjs` lists the 12 lightningcss packages at version 1.33.0 only, with the reason, so an upgrade is checked again. `licences.json` regenerated: 0 blocked, 12 approved; the CI licences job passed on c738dcb (run 50027094828) |
 | 2 | Reference hardware | Criterion 1 is judged on your devices: laptop against RH-1, iPhone against the reduced-tier budget; RH-2 and RH-3 are not run |
 | 3 | Shared sidebar contrast | Outside the lab for this gate; the separate site task stays suggested |
-| 4 | Dependabot alerts | On. GitHub's alerts list for the repository now answers (it reported "disabled" before) with 0 open alerts |
+| 4 | Dependabot alerts | On. GitHub's alerts list now answers (it reported "disabled" before) with 0 open alerts. Dependabot scans only `main`, which does not yet contain the Field Lab's lockfile, so that 0 does not cover the lab yet; it will once the branch is merged |
 | 5 | `sources.html` and the Sources panel | Deferred to G5 |
-| 6 | Screen reader by hand, static chevrons | Left open for G5 |
+| 6 | Screen reader by hand, static chevrons | Left open for G5. Section 9 offered two options (accept as open for G5, or test before G4 closes); I read "approved" as the first. Say if you want them tested before G4 closes |
 | 7 | Budgets (plan section 7) | Kept unchanged |
 
 **Laptop on the new look: not measured.** Your laptop was measured on the old look (section 11: p50 6.1 ms at the 165 Hz cap, GPU 2.3 ms). You waived a rerun on the new look because the iPhone ran it at the top tier within budget (section 14). The new look's top tier adds shadows and image-based light; the RTX 5060 laptop is far above the iPhone in graphics power, so a problem there is unlikely, but it is an inference, not a measurement.
@@ -537,11 +537,13 @@ You answered: (1) the laptop rerun is not needed, "it run on phone so consider i
 
 | # | Criterion | Verdict | Basis |
 |---|---|---|---|
-| 1 | Performance budgets at M1 load | **Met, under decision 2** | Hardware-independent budgets met (73 / 150 draw calls, 233k / 600k triangles, 323 / 450 KB JS, 0.93 / 3 MB, memory 3.3% / 10%). iPhone 17 on the new look: 17 / 17 ms against 33 / 50 ms. Laptop: old look only (above). Load on N-2: median 2.71 s (≤ 4 s) and 1.27 s (≤ 6 s). No low-end device tested (accepted at G3) |
-| 2 | Accessibility | **Met, with decisions 3 and 6** | 0 axe findings in the lab in 7 states and in take-apart; keyboard, focus order, pan/zoom and reduced motion pass. Screen reader and chevrons open for G5 |
+| 1 | Performance budgets at M1 load | **Met, under decision 2 and your waiver of the laptop rerun** | Hardware-independent budgets met (73 / 150 draw calls, 233k / 600k triangles, 323 / 450 KB JS, 0.93 / 3 MB, memory 3.3% / 10%). iPhone 17 on the new look at the top tier, before the phone preset: 17 / 17 ms against 33 / 50 ms; phones at the preset's medium tier were not measured on a device. Laptop: old look only, so desktop frame time on the approved look is inferred, not measured. Load on N-2: median 2.71 s (≤ 4 s) and 1.27 s (≤ 6 s), software rendering in the container, before the phone preset (tier 1 not load-tested). No low-end device tested (accepted at G3) |
+| 2 | Accessibility | **Met, with decisions 3 and 6** | 0 axe findings in the lab in 7 states and in take-apart. 2–3 serious contrast findings remain on the page, in the shared sidebar, accepted under decision 3 (the plan criterion has no "in the lab" qualifier). Keyboard, focus order and pan/zoom pass; reduced motion passes except the static chevrons (untested). Screen reader and chevrons open for G5 |
 | 3 | Failure handling | **Met** | 5 / 5 paths, rerun with the phone preset |
-| 4 | Vulnerabilities | **Met** | npm audit 0, pip-audit 0, Dependabot alerts on with 0 open |
-| 5 | Licences and attribution | **Met, with decisions 1 and 5** | All shipped packages MIT; lightningcss approved as a build-only exception; attribution in the footer and `CREDITS.md`; Sources panel and `sources.html` deferred to G5. The CI licence job is expected to pass from this commit on |
-| 6 | Reproducible build in CI | **Met** | Passes on every push |
+| 4 | Vulnerabilities | **Met, with decision 4** | npm audit 0 and pip-audit 0 on the lab's dependencies (both in CI). Dependabot alerts are on but scan only `main`, which does not yet hold the lab's dependencies |
+| 5 | Licences and attribution | **Met, with decisions 1 and 5** | All shipped packages MIT; lightningcss approved as a build-only exception; attribution in the footer and `CREDITS.md`; Sources panel and `sources.html` deferred to G5. The CI licence job passed on c738dcb (run 50027094828) |
+| 6 | Reproducible build in CI | **Met** | The build-test job passes on every push. Not every CI job has been green: bench-regression failed until the same-runner check (16.1), and licences until decision 1 |
 
-Carried to G5: the Sources panel and `sources.html`, the screen-reader test and chevrons, assumption A11 (hull size not confirmed) and A12 (ship position illustrative), and the CI benchmark's length (up to about 55 minutes).
+Carried to G5: the Sources panel and `sources.html`, the screen-reader test and chevrons, a device timing of the phone preset, Dependabot coverage of the lab (after merge to main), assumption A11 (hull size not confirmed) and A12 (ship position illustrative), and the CI benchmark's length (up to about 55 minutes).
+
+**Independent review of sections 16–17 and the summary doc.** A subagent checked them against the plan, the result files and the CI logs before this approval request. Applied: Dependabot covers only `main` (not yet the lab); `licences.json` regenerated; the CI licence result cited; criterion 1 marks desktop frame time on the approved look as inferred and the phone preset as unmeasured on a device; decision 6 reading stated; the sidebar findings and untested chevrons named under criterion 2; four criteria rest on decisions; timing and preview link corrected; stale lines in the summary doc fixed.

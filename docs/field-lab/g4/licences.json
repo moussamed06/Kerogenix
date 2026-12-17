@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "allowed": [
   "MIT",
   "Apache-2.0",
@@ -10,7 +10,20 @@
   "CC0-1.0",
   "0BSD"
  ],
- "approved": {},
+ "approved": {
+  "lightningcss@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-android-arm64@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-darwin-arm64@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-darwin-x64@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-freebsd-x64@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-linux-arm-gnueabihf@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-linux-arm64-gnu@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-linux-arm64-musl@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-linux-x64-gnu@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-linux-x64-musl@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-win32-arm64-msvc@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17.",
+  "lightningcss-win32-x64-msvc@1.33.0": "Build-only CSS minifier required by Vite 8; not shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on the CSS it produces. Approved by the owner, G4 decision 1, 2026-12-17."
+ },
  "total": 153,
  "by_licence": {
   "MIT": 107,
@@ -19,20 +32,7 @@
   "ISC": 4,
   "MPL-2.0": 12
  },
- "blocked": [
-  "lightningcss-android-arm64@1.33.0 MPL-2.0",
-  "lightningcss-darwin-arm64@1.33.0 MPL-2.0",
-  "lightningcss-darwin-x64@1.33.0 MPL-2.0",
-  "lightningcss-freebsd-x64@1.33.0 MPL-2.0",
-  "lightningcss-linux-arm-gnueabihf@1.33.0 MPL-2.0",
-  "lightningcss-linux-arm64-gnu@1.33.0 MPL-2.0",
-  "lightningcss-linux-arm64-musl@1.33.0 MPL-2.0",
-  "lightningcss-linux-x64-gnu@1.33.0 MPL-2.0",
-  "lightningcss-linux-x64-musl@1.33.0 MPL-2.0",
-  "lightningcss-win32-arm64-msvc@1.33.0 MPL-2.0",
-  "lightningcss-win32-x64-msvc@1.33.0 MPL-2.0",
-  "lightningcss@1.33.0 MPL-2.0"
- ],
+ "blocked": [],
  "packages": [
   {
    "id": "@babel/runtime@7.29.20",
@@ -869,7 +869,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-darwin-arm64@1.33.0",
@@ -878,7 +878,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-darwin-x64@1.33.0",
@@ -887,7 +887,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-freebsd-x64@1.33.0",
@@ -896,7 +896,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-linux-arm-gnueabihf@1.33.0",
@@ -905,7 +905,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-linux-arm64-gnu@1.33.0",
@@ -914,7 +914,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-linux-arm64-musl@1.33.0",
@@ -923,7 +923,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-linux-x64-gnu@1.33.0",
@@ -932,7 +932,7 @@
    "optional": true,
    "installed": true,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-linux-x64-musl@1.33.0",
@@ -941,7 +941,7 @@
    "optional": true,
    "installed": true,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-win32-arm64-msvc@1.33.0",
@@ -950,7 +950,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss-win32-x64-msvc@1.33.0",
@@ -959,7 +959,7 @@
    "optional": true,
    "installed": false,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "lightningcss@1.33.0",
@@ -968,7 +968,7 @@
    "optional": false,
    "installed": true,
    "licence_from": "package.json",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "maath@0.10.8",
