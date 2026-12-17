@@ -328,7 +328,7 @@ Raw results: `docs/bench/g4q-swiftshader-m1-tier0.json` and `g4q-swiftshader-m1-
 - **Tier 0 costs more than before in software rendering**, because of shadows and image-based light. They are usually much cheaper on a graphics card; your laptop run will test this.
 - **Load time at tier 0 rose to 3.05 s on N-2** (one run), against the ≤ 4 s budget. Transfer did not change (0.73 MB), so the extra time is start-up work on the main thread, probably preparing the image-based light and compiling more shaders. It is within budget but with less margin; section 11's estimate of "1.28–1.42 s plus about 1 s" no longer holds. A device that cannot keep up drops to tier 1 or 2 automatically, as before.
 - **The CI regression check fails until it is re-baselined.** It compares tier 0 frame time with the old look's baseline. The first CI run of the new look (a55f643) also stopped early: the memory pass clicked a "Surface" button, which is now called "Rig". The script is fixed. Once you approve the new look, I will take the new baseline from the CI log, as at commit 58d73ed.
-- **Memory (heap growth)** was not rerun locally. The CI memory pass will measure it once the script fix runs.
+- **Memory (heap growth)** was not rerun locally. Tier 0 has since been measured on CI (13.10); tier 2 on the new look is still unmeasured.
 
 ### 13.4 A bug found and fixed in the quality probe
 
@@ -345,17 +345,17 @@ During start-up, frames longer than 250 ms were treated as pauses and ignored. O
 | Failure paths | 5 / 5 pass (`docs/field-lab/g4/paths.json`) |
 | Typecheck | Pass |
 
-Not yet rerun: CI with the script fix, the CSP browser check, heap growth, the G3-load benchmark, and your two devices.
+Not yet rerun: the CSP browser check, heap growth at tier 2, the G3-load benchmark, and your two devices. CI with the script fix and tier-0 heap growth have since run (13.10).
 
 ### 13.6 What I need from you
 
 1. **Approve the new look** in place of the G3 look, or tell me what to change.
-2. **Rerun the benchmark on both devices**, with automatic quality on: `https://kerogenix-9xub49wac-moussa-med.vercel.app/field-lab/?bench=1&load=m1&adaptive=1`, on the laptop and on the iPhone. Without `&adaptive=1` the benchmark runs at a fixed top tier.
+2. **Rerun the benchmark on both devices**, with automatic quality on: `https://kerogenix-lv81pdre1-moussa-med.vercel.app/field-lab/?bench=1&load=m1&adaptive=1`, on the laptop and on the iPhone. Without `&adaptive=1` the benchmark runs at a fixed top tier.
 3. **Allow the CI baseline to be re-taken** from the first CI run of the approved look.
 
 ### 13.7 Earlier statements this section replaces
 
-- **Header:** the preview and commit list (new preview: `kerogenix-9xub49wac-moussa-med.vercel.app`, commits a55f643 and later).
+- **Header:** the preview and commit list (new preview: `kerogenix-lv81pdre1-moussa-med.vercel.app`, commit c1b0158; the lab build is unchanged since).
 - **Section 3.2:** lab JavaScript is now about 323 KB gzipped (was 317). At tier 0 the scene uses 6 textures (environment light, shadow map, rock grain), so "materials are untextured" no longer holds. Heap growth was not rerun.
 - **Section 3.4:** replaced by 13.6.
 - **Decision 7:** updated above to the new shares.
@@ -413,12 +413,15 @@ The script fix worked: the `bench-regression` job on a163f5c measured the new lo
 | Draw calls / triangles | 55 / 248k | 73 / 233k | 150 / 600k |
 | JS, gzipped (lab) | 317 KB | 323 KB | 450 KB |
 | Page transfer | 0.93 MB | 0.93 MB | 3 MB |
-| Heap growth after 20 view switches | — | 4.1% raw, −1.4% excluding compiled code | < 10% |
+| Heap growth after 20 view switches | 3.0% raw, −1.6% excluding compiled code | 4.1% raw, −1.4% excluding compiled code | < 10% |
 | Scene data loaded (runner, no throttling) | 1.85 s | 1.61 s | — |
 
 - The rise matches the local software-rendering runs (13.3): shadows and image-based light run at tier 0 only and are expensive without a graphics card. Tier 2 was unchanged locally.
-- **Heap growth on the new look is now measured** (closes that open item from 13.3 for tier 0): 4.1% raw, within the plan's under-10% budget.
-- Other jobs on a163f5c: build-test, python-audit and accessibility pass; licences fails on lightningcss (decision 1).
+- **Heap growth on the new look is now measured at tier 0** (closes that part of the open item in 13.3): 4.1% raw against the old look's 3.0% on the same runner, within the plan's under-10% budget. Tier 2 on the new look is still unmeasured.
+- Other jobs in the same run: build-test, python-audit and accessibility pass; licences fails on lightningcss (decision 1).
+- All figures here are from 1 run in software rendering on a CI machine. They are not real-device frame times.
 - **Next step:** once you approve the new look, I copy this run's figures into `docs/bench/ci-baseline.json`, as at 58d73ed. Until then the job stays red on purpose.
 
-Source: the job log of GitHub Actions run 49936231086, job `bench-regression`.
+Source: GitHub Actions run 49936231086 (https://github.com/moussamed06/Kerogenix/actions/runs/49936231086), job `bench-regression`; the other jobs' results are on the same run page.
+
+**Independent review of 13.10 and the published summary.** A subagent checked both against the result files, the CI log and the code. Applied: the baseline heap figure (3.0%, not a dash), the stale preview link in 13.6 and 13.7, the open-item notes in 13.3 and 13.5, the single-run caveat and the run link. The summary doc received the same fixes and its wording fixes.
