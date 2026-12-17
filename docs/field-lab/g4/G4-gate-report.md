@@ -513,6 +513,6 @@ First run of the new check (run 50007797909, commit 5890ee6, AMD EPYC 9V74 runne
 - **Result: pass.** The new build's GPU time is −0.7% against the baseline mean; the two baseline runs differ by 1%. On this slow runner the same build measured 392 ms, against 277 ms on the runner that gave the committed figures: the comparison is now unaffected by that.
 - New build's other checks: memory growth 3.3% raw (−1.6% excluding compiled code), JS 323 KB, transfer 0.93 MB; all within budget.
 - **Cost:** the job now takes about 55 minutes on a slow runner (three runs at about 17 minutes each), against about 12 before. It runs in parallel with the other jobs and blocks nothing; it can be shortened later (for example two runs instead of three) if that is a problem.
-- The memory pass on the earlier 5890ee6-predecessor run (55f8a4a) stalled once on a button click; it passed here. Watch for repeats.
+- In the run for 55f8a4a the memory pass stalled once on a button click; it passed here. Watch for repeats.
 - `ci-baseline.json` now names the approved commit; its figures are kept as a record and are not compared against.
 - The CI step now prints the runner's CPU, so speed differences show in the log.
