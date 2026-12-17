@@ -493,3 +493,26 @@ You approved the new look with the phone preset in place of the G3 look, and all
 - From now on the check fails if tier-0 frame time on the runner rises more than 15% above 277 ms, that is above about 319 ms.
 - The CI benchmark uses the desktop preset, so the phone preset does not change it.
 - Scene data on the runner loaded in 3.42 s, against 1.61 s in the 13.10 run of the same look: runner load times vary between runs, and they are not used for any budget.
+
+### 16.1 The committed-number check was unreliable; replaced by a same-runner comparison
+
+The first CI run after the re-baseline (a298e79, documentation only, so the lab code was identical) measured **534 ms** against the new 277 ms baseline and failed. Its frame run took 20 minutes against 10.5 minutes before: the runner itself was about half as fast. A third runner (Intel Xeon Platinum 8573C) drew the same build at the 60 fps cap at 1280×720. GitHub's runners differ too much for a committed number to be a reference.
+
+Two fixes were tried:
+- **A calibration workload** (a fixed WebGL drawing timed on the same runner, frame time divided by it). Not adopted: with 4 busy processes on this container the scene slowed 29% (25.1 → 32.4 ms) but the calibration did not move (135 → 132 ms).
+- **Same-runner comparison, adopted** (55f8a4a, 5890ee6). The job checks out the approved build (the `commit` in `ci-baseline.json`, now d318592) and benchmarks it, then the new build, then the approved build again, all on one runner. It fails if the new figure is more than 15% above the mean of the two baseline runs. It uses GPU time per frame when all three runs report it (vsync does not cap it), else frame time. If a baseline frame time is under 18 ms (the 60 fps cap) and there is no GPU timer, it reports "inconclusive" as a warning instead of passing or failing silently. `scripts/bench-compare.mjs` does the comparison.
+
+First run of the new check (run 50007797909, commit 5890ee6, AMD EPYC 9V74 runner, 4 cores, M1 load, tier 0, 1920×1080):
+
+| | Approved build, run 1 | New build | Approved build, run 2 |
+|---|---|---|---|
+| GPU p50 | 392.7 ms | 392.1 ms | 396.8 ms |
+| Frame time p50 | 385.0 ms | 404.0 ms | 390.8 ms |
+| Draw calls / triangles | 73 / 233k | 73 / 233k | 73 / 233k |
+
+- **Result: pass.** The new build's GPU time is −0.7% against the baseline mean; the two baseline runs differ by 1%. On this slow runner the same build measured 392 ms, against 277 ms on the runner that gave the committed figures: the comparison is now unaffected by that.
+- New build's other checks: memory growth 3.3% raw (−1.6% excluding compiled code), JS 323 KB, transfer 0.93 MB; all within budget.
+- **Cost:** the job now takes about 55 minutes on a slow runner (three runs at about 17 minutes each), against about 12 before. It runs in parallel with the other jobs and blocks nothing; it can be shortened later (for example two runs instead of three) if that is a problem.
+- The memory pass on the earlier 5890ee6-predecessor run (55f8a4a) stalled once on a button click; it passed here. Watch for repeats.
+- `ci-baseline.json` now names the approved commit; its figures are kept as a record and are not compared against.
+- The CI step now prints the runner's CPU, so speed differences show in the log.
