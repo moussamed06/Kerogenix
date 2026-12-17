@@ -399,4 +399,26 @@ Limits:
 - The full-motion comparison changed only 0.03% of the picture in 2 s. The sea and flame are small in the Overview, so this proves stillness under reduced motion but is a weak check that motion runs otherwise.
 - **Still not tested:** a screen reader by hand (VoiceOver or NVDA), and the static chevrons from section 6.
 
-**CI regression comparison.** The run for c1b0158 failed before measuring: at 1920×1080 the top tier kept the browser busy enough that the page's "load" event did not fire within 30 s. The script now waits for the page structure and then for the scene. The comparison itself is shown in 13.10, once CI has run.
+**CI regression comparison.** The run for c1b0158 failed before measuring: at 1920×1080 the top tier kept the browser busy enough that the page's "load" event did not fire within 30 s. The script now waits for the page structure and then for the scene. The comparison is in 13.10.
+
+### 13.10 CI regression comparison, first full run (a163f5c)
+
+The script fix worked: the `bench-regression` job on a163f5c measured the new look end to end and compared it with the committed baseline. It fails, as expected, because the baseline is the old look.
+
+| Measure (GitHub runner, SwiftShader, M1 load, tier 0, 1920×1080, 1 run) | Old look baseline (58d73ed) | New look (a163f5c) | Limit |
+|---|---|---|---|
+| p50 frame time | 135.7 ms | 279.1 ms (+106%) | +15% |
+| p95 frame time | 273.7 ms | 510.7 ms | — |
+| GPU p50 | 132.4 ms | 276.6 ms | — |
+| Draw calls / triangles | 55 / 248k | 73 / 233k | 150 / 600k |
+| JS, gzipped (lab) | 317 KB | 323 KB | 450 KB |
+| Page transfer | 0.93 MB | 0.93 MB | 3 MB |
+| Heap growth after 20 view switches | — | 4.1% raw, −1.4% excluding compiled code | < 10% |
+| Scene data loaded (runner, no throttling) | 1.85 s | 1.61 s | — |
+
+- The rise matches the local software-rendering runs (13.3): shadows and image-based light run at tier 0 only and are expensive without a graphics card. Tier 2 was unchanged locally.
+- **Heap growth on the new look is now measured** (closes that open item from 13.3 for tier 0): 4.1% raw, within the plan's under-10% budget.
+- Other jobs on a163f5c: build-test, python-audit and accessibility pass; licences fails on lightningcss (decision 1).
+- **Next step:** once you approve the new look, I copy this run's figures into `docs/bench/ci-baseline.json`, as at 58d73ed. Until then the job stays red on purpose.
+
+Source: the job log of GitHub Actions run 49936231086, job `bench-regression`.
