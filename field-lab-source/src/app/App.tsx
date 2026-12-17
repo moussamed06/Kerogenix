@@ -225,7 +225,7 @@ export function App() {
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
-          <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: no shadows, to save battery; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
+          <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: lighter detail, no shadows; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
 

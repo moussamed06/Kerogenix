@@ -432,34 +432,34 @@ Run on the preview `kerogenix-lv81pdre1` (commit c1b0158) with automatic quality
 
 | Measure | iPhone 17, Safari 27 | Budget for the phone tier |
 |---|---|---|
-| Quality tier at the end | **0 (top)**: automatic quality never stepped down | — |
+| Quality tier at the end | **0 (top)**: the run ended at the top tier (the file records only the final tier) | — |
 | p50 / p95 frame time | 17 / 17 ms | ≤ 33 / ≤ 50 ms |
 | Canvas | 682×934 pixels at 2× (341×467 CSS pixels) | — |
 | Draw calls / triangles, maximum | 73 / 233k | ≤ 100 / ≤ 300k |
 | Scene data loaded / first frame | 1.67 s / 3.08 s, on your own network | ≤ 6 s (on N-2) |
 | Transfer | 0.76 MB | ≤ 3 MB |
 
-- **It passes the phone budget at the top tier**, with shadows and image-based light on. 17 ms is Safari's 60 fps cap, so the real headroom is unknown.
+- **It passes the phone budget while at the top tier**, with shadows and image-based light on. 17 ms is Safari's 60 fps cap, so the real headroom is unknown.
 - The picture is sharp this time: 2 pixels per CSS pixel, against the blurry 238×327 canvas of the forced tier-2 run (section 12).
 - Safari freezes its user-agent string, so "iPhone OS 18_7" in the file does not reflect iOS 27.
 - As at G3, the iPhone 17 is far above the iPhone 12 reference class (accepted gap, decision 2). The new look on your laptop has not been run yet.
 
 ## 15. Phone preset (your choice, 2026-12-17)
 
-After your iPhone run you asked for separate desktop and phone tiers, and chose a **lighter phone preset**: the same scene and content, with lighter rendering on phones. This is performance tuning, not new content.
+After your iPhone run you asked for separate desktop and phone tiers, and chose a **lighter phone preset**: the same objects and data, with lighter rendering on phones. This is performance tuning, not new content.
 
 | | Desktop and tablet | Phone |
 |---|---|---|
 | Starting quality | High (tier 0) | Medium (tier 1) |
 | Highest quality allowed | High | Medium: never steps up to High |
-| Shadows and image-based light | Yes, at High | No |
+| High-only detail: shadows, image-based light, rock-grain texture on the block faces, grid lines on the seabed and Top Hugin | Yes, at High | No (the picture is visibly plainer) |
 | Resolution at Medium | 1 pixel per CSS pixel | Up to 1.5 pixels per CSS pixel (sharper than desktop Medium, below the 2× of High) |
 | Steps down automatically if slow | Yes | Yes |
 
 - **What counts as a phone:** a touch-only screen (no mouse hover) whose short side is 600 CSS pixels or less. Tablets and touch laptops keep the desktop preset. `?device=phone` or `?device=desktop` in the address forces one or the other.
-- The quality note under the 3D view says so on phones: "Medium (phone setting: no shadows, to save battery; lowered further if needed)".
-- The benchmark result now records `preset` (phone or desktop).
-- **Why:** your iPhone ran the full top tier at the 60 fps cap, so this is not needed for speed on your phone. It saves battery and heat, and gives weaker phones (the iPhone 12 class we cannot test) more headroom.
+- The quality note under the 3D view says so on phones: "Picture quality: Medium (phone setting: lighter detail, no shadows; lowered further if needed)". After a step down it reads "Low (…)".
+- The benchmark result now records `preset` (phone or desktop). Phone benchmarks now start at Medium, so they are not comparable with section 14 unless `?device=desktop` is added. Without `&adaptive=1`, a phone benchmark stays at Medium and never steps down.
+- **Why:** your iPhone ran the full top tier at the 60 fps cap, so this is not needed for speed on your phone. It is expected to save battery and heat (not measured), and gives weaker phones (the iPhone 12 class we cannot test) more headroom.
 - **Section 14 still stands** as the measurement of the top tier on your iPhone. With this preset, phones no longer reach that tier unless `?device=desktop` is used.
 
 **Checks** (emulated iPhone 15 in Chromium; real-device timing still to come):
@@ -471,5 +471,7 @@ After your iPhone run you asked for separate desktop and phone tiers, and chose 
 | Laptop 1280×720 | High; 860×518, unchanged |
 | Unit tests | 30 / 30 pass (3 new: overrides, phone detection including iPad and laptop, resolution per tier) |
 | Failure paths | 5 / 5 pass (`paths.json`, rerun) |
-| axe, 7 page states including 2 phone states | 0 findings in the Field Lab (`a11y.json`, rerun) |
+| axe, 7 page states including 2 phone states (390×844, touch emulation, 1× pixels) | 0 findings in the Field Lab (`a11y.json`, rerun). The phone preset is very likely active there but not recorded, and the 1.5× resolution was not exercised |
 | Typecheck | Pass |
+
+**Independent review of sections 14 and 15.** A subagent checked both against the code, tests and result files; every number matched. Applied: the list of what phones lose (also rock grain and grid lines, not only shadows), and the on-screen note now says "lighter detail"; battery saving marked as not measured; phone benchmark comparability; "ended at" the top tier; the limits of the axe phone states; decision 2 wording in the summary doc.
