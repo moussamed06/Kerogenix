@@ -180,7 +180,7 @@ def read_las(path):
 
 
 # ---- datum gate (VC-2) -------------------------------------------------------------------------------------------
-EXPLORATION_PREFIX = "15/9-19"   # exploration wells drilled before the F template, from another rig: the 54.9 m datum does not apply
+EXPLORATION_PREFIX = "15/9-19"   # exploration wells drilled before the F template: the F template 54.9 m datum is not assumed
 SEABED_MD_M = 91.0 + EQUINOR_DATUM_M   # 91.0 m water depth at the F template (G1) + 54.9 m datum = 145.9 m MD RKB
 NOT_EXPORTED = "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
 
@@ -220,11 +220,11 @@ def trailing_fill(values, min_n=FILL_MIN_SAMPLES):
 
 def datum_gate(rec, tol=DATUM_TOL_M, expected=EQUINOR_DATUM_M, wellbore=""):
     """Return the datum record for one file. status 'header' when the header states a KB / drill-floor elevation,
-    'inferred' when it states nothing, 'unknown' for the 15/9-19 exploration wells (another rig; not exported).
+    'inferred' when it states nothing (resolved later by datum_support), 'unknown' for the 15/9-19 exploration wells (datum not stated; not exported).
     A stated value outside expected +/- tol fails the gate."""
     h = rec["header"]
     if wellbore.startswith(EXPLORATION_PREFIX):
-        return {"status": "unknown", "datum": "unknown: exploration well drilled from another rig before the F template", "value_m": None,
+        return {"status": "unknown", "datum": "unknown: exploration well drilled before the F template; its datum is not stated", "value_m": None,
                 "header_key": None, "pass": False, "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
                 "other_header": {}, "evidence": "the Equinor 54.9 m datum belongs to the F template wells"}
 

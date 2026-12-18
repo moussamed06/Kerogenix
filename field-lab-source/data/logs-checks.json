@@ -5,7 +5,7 @@
   {
    "bytes": 1100423,
    "datum_gate": {
-    "datum": "unknown: exploration well drilled from another rig before the F template",
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
     "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
     "header_key": null,
     "other_header": {},
@@ -93,7 +93,7 @@
   {
    "bytes": 666161,
    "datum_gate": {
-    "datum": "unknown: exploration well drilled from another rig before the F template",
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
     "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
     "header_key": null,
     "other_header": {},
@@ -171,7 +171,7 @@
   {
    "bytes": 29521,
    "datum_gate": {
-    "datum": "unknown: exploration well drilled from another rig before the F template",
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
     "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
     "header_key": null,
     "other_header": {},
@@ -237,7 +237,7 @@
   {
    "bytes": 2621599,
    "datum_gate": {
-    "datum": "unknown: exploration well drilled from another rig before the F template",
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
     "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
     "header_key": null,
     "other_header": {},
@@ -317,7 +317,7 @@
   {
    "bytes": 948421,
    "datum_gate": {
-    "datum": "unknown: exploration well drilled from another rig before the F template",
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
     "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
     "header_key": null,
     "other_header": {},

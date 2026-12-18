@@ -13,7 +13,8 @@
 | G4.5-0 foundations | **Approved** (18 Dec), after CI passed on `23b8ffb` (bench +0.8%). G45-0-CI2 approved and built on branch `claude/zealous-cannon-gpvczi` (bench job now about 80 min) |
 | G4.5a inventory | **Approved** (18 Dec): D1–D4 and the 74-file download list. Copy done: 74/74 files hashed in the owner's volume `kerogenix_g45a` |
 | G4.5b thickness, faults, geology context | **Approved** (18 Dec), with D1–D4 as proposed. Report: `g4.5b/G4.5b-gate-report.md` |
-| G4.5c, d, e | Not started |
+| G4.5c well logs | **Awaiting owner approval** (18 Dec): built, independently reviewed, findings applied; decisions D1–D6. Report: `g4.5c/G4.5c-gate-report.md` |
+| G4.5d, e | Not started |
 
 ## Open owner decisions
 
@@ -41,7 +42,8 @@
 
 1. Done: G4.5-0, CI2 and G4.5a approved; the 3×3 bench passed on 0df65eb; G45-0-BP declined by the owner (check `git log` on the bench files instead).
 2. Done 18 Dec: G4.5b approved (D1–D4).
-3. Next: G4.5c well logs (the 31 copied LAS files; datum gate first), and the G4.5d Eclipse pilot.
+3. G4.5c well logs built and reviewed; awaiting owner approval of D1–D6 (datum rule, ties, export scope F-12/F-4, 3D thinning, VC-11 bytes, fill rule).
+4. Next: the G4.5d Eclipse pilot (1 property, 3 report steps, 3 wells).
 
 ## Databricks connection (optional, read-only)
 

@@ -38,7 +38,7 @@ MD is RKB with Equinor's 54.9 m above MSL. `datum.status` is one of:
 
 - `header`: the file states a drill-floor/kelly-bushing elevation. It must be 54.9 +/- 0.05 m; a different value fails the gate and the file is excluded.
 - `inferred` (`inferred: Equinor 54.9 m (G2)`): the file states none, no `ELZ`, `APD` or `EPD` field states a value other than 54.9 +/- 0.05 m, and the file's own data support 54.9 m: an end within 0.45 m of a pick of the same wellbore (the `tie` block: first and last non-null depth against the nearest unflagged pick, with the pick name and the difference in MD and TVDSS), or a first sample at the seabed MD of 145.9 m (91.0 m water + 54.9 m) within 0.15 m.
-- `unknown`: not exported. The 15/9-19 exploration wells (another rig); files with no stated elevation whose header says another reference (the F-1, F-1 A and F-1 B files state `ELZ` 0.0 m, permanent datum MSL); files with no stated elevation and no supporting evidence.
+- `unknown`: not exported. The 15/9-19 exploration wells (drilled before the F template; datum not stated); files with no stated elevation whose header says another reference (the F-1, F-1 A and F-1 B files state `ELZ` 0.0 m, permanent datum MSL); files with no stated elevation and no supporting evidence.
 
 On the real data: 13 files `header`, 7 `inferred` (all `KLOGH_NEW` files), 11 `unknown`, none failed.
 
