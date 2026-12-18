@@ -160,8 +160,6 @@
    "SCH_010916_10DAYS.SCH"
   ],
   "dates_entries": 341,
-  "first_date": "1 OCT 2016",
-  "last_date": "20 SEP 2016",
   "welspecs_wells": [
    "I-F-1B",
    "I-F-4",
@@ -196,7 +194,15 @@
    "PIL-N": "WCONHIST:ORAT",
    "PIL-NW": "WCONHIST:ORAT"
   },
-  "MAPAXES": null
+  "MAPAXES": null,
+  "first_date_file_order": "1 OCT 2016",
+  "last_date_file_order": "20 SEP 2016",
+  "date_range_chronological": {
+   "first": "2008-01-11",
+   "last": "2016-12-01",
+   "source": "fix-output.txt (scripts/fix.py)"
+  },
+  "includes_scope": "deck-level INCLUDE lines of VOLVE_2016.DATA only; nested includes not checked"
  },
  "note": "VOLVE_2016_EXPAND.DATA (233 MB) not parsed: an expanded copy of the deck; headers-only rule."
 }
