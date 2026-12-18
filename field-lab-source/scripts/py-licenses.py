@@ -32,8 +32,13 @@ CLASSIFIERS = {
     'License :: OSI Approved :: The Unlicense (Unlicense)': 'unlicense',
 }
 COPYLEFT = re.compile(r'\b(a?l?gpl|gnu|lesser general|affero|general public)', re.I)
-# name (normalised) -> reason; version-pinned approvals by the owner go here, like APPROVED in licenses.mjs.
-APPROVED = {}
+# "name==version" (name normalised) -> reason. Version-pinned owner approvals, like APPROVED in licenses.mjs,
+# so an upgrade is checked again.
+APPROVED = {
+    'certifi==2026.11.20': 'Trusted-certificate bundle pulled in by pyproj (and pip-audit) in the external data pipeline; '
+                           'never shipped to visitors. MPL-2.0 is file-level copyleft and puts no terms on our code or data. '
+                           'Approved by the owner, G4.5-0 decision G45-0-L1, 2026-12-18.',
+}
 
 
 def norm(s):
@@ -136,7 +141,7 @@ def main():
         d = dists[n]
         lic, src = licence_of(d)
         ok = bool(lic) and expr_ok(lic) and not (COPYLEFT.search(lic) and not expr_ok(lic))
-        status = 'allowed' if ok else ('approved' if n in APPROVED else ('blocked' if lic else 'unknown'))
+        status = 'allowed' if ok else ('approved' if f"{n}=={d.version}" in APPROVED else ('blocked' if lic else 'unknown'))
         rows.append({'package': f"{n}=={d.version}", 'license': lic, 'licence_from': src, 'pinned': n in pinned, 'status': status})
         if status in ('blocked', 'unknown'):
             blocked.append(rows[-1])
@@ -153,7 +158,7 @@ def main():
         for r in blocked:
             print(f"  {r['package']}: {r['license'] or 'unknown licence'} ({r['status']})", file=sys.stderr)
         sys.exit(1)
-    print(f"\nOK: {len(rows)} packages, all on the allow-list")
+    print(f"\nOK: {len(rows)} packages, on the allow-list or approved by the owner")
 
 
 if __name__ == '__main__':
