@@ -1,0 +1,13 @@
+{
+ "note": "scripts/paths.mjs, reduced_motion_never_draws, run in this container 2026-12-18 (SwiftShader). Timing-sensitive at M1 load.",
+ "new_build": [
+  false,
+  true,
+  false
+ ],
+ "approved_build_d318592": [
+  false,
+  false,
+  false
+ ]
+}

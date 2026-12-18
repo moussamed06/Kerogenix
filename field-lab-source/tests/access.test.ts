@@ -70,3 +70,11 @@ describe('loadScene failures', () => {
     await expect(loadScene()).rejects.toThrow(/not valid JSON/)
   })
 })
+
+describe('loadScene stalled download', () => {
+  it('times out when the body stops arriving after the headers', async () => {
+    const stalled = (o: RequestInit) => new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array([123])); o.signal!.addEventListener('abort', () => c.error(new DOMException('aborted', 'AbortError'))) } }), { status: 200 })
+    vi.stubGlobal('fetch', vi.fn((_u: string, o: RequestInit) => Promise.resolve(stalled(o))))
+    await expect(loadScene({ timeoutMs: 50 })).rejects.toThrow(/no answer within/)
+  })
+})

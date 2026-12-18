@@ -73,10 +73,14 @@ def licence_of(dist):
     if expr:
         return expr, 'License-Expression'
     lic = (md.get('License') or '').strip()
-    if lic and lic.upper() != 'UNKNOWN' and '\n' not in lic and len(lic) < 100:
-        return lic, 'License'
     cls = [c for c in md.get_all('Classifier') or [] if c.startswith('License ::')]
     mapped = [CLASSIFIERS.get(c) or c.split('::')[-1].strip() for c in cls]
+    # Free-text License fields such as "Dual License" say nothing checkable: when every trove classifier is a
+    # known licence, the classifiers decide (python-dateutil, review of 18 Dec).
+    if cls and all(CLASSIFIERS.get(c) for c in cls):
+        return ' OR '.join(mapped) if len(set(mapped)) > 1 else mapped[0], 'Classifier'
+    if lic and lic.upper() != 'UNKNOWN' and '\n' not in lic and len(lic) < 100:
+        return lic, 'License'
     if mapped:
         return ' OR '.join(mapped) if len(set(mapped)) > 1 and all(CLASSIFIERS.get(c) for c in cls) else ' AND '.join(mapped), 'Classifier'
     if lic and '\n' in lic:  # long licence text: first line only for well-known texts
@@ -154,7 +158,7 @@ def main():
     if out:
         Path(out).write_text(json.dumps(rows, indent=1) + '\n')
     if blocked:
-        print('\nFAIL: packages without an allowed licence (GPL/LGPL/AGPL and unknown licences are never allowed):', file=sys.stderr)
+        print('\nFAIL: packages not on the allow-list and not approved by the owner (copyleft such as GPL, LGPL, AGPL, and unknown licences are never allowed):', file=sys.stderr)
         for r in blocked:
             print(f"  {r['package']}: {r['license'] or 'unknown licence'} ({r['status']})", file=sys.stderr)
         sys.exit(1)

@@ -52,7 +52,7 @@ const TEXT: Record<string, Text> = {
   },
   rock: {
     id: 'rock', reg: 'block_rock_fill', name: 'Rock between the seabed and the reservoir',
-    what: 'The cut faces of the block. Their top edge follows the measured seabed and the orange line follows the Top Hugin horizon, both sampled along each face. The colours and grain carry no data.',
+    what: 'The cut faces of the block. Their top edge follows the seabed (computed from measured EMODnet depths) and the orange line follows the Top Hugin horizon, both sampled along each face. The colours and grain carry no data.',
     source: 'Edges: EMODnet seabed and Equinor Top Hugin horizon (see those objects). Fill: none (illustrative).',
     method: 'The block is a 2.4 × 2.4 km square chosen so the Top Hugin grid covers every face (checked in the unit tests). Rock layers above the reservoir are known only where the well crosses them, so none are drawn on the faces; see the formation tops on F-12.',
     note: 'The darker fill below the orange Top Hugin line, down to the base of the block, is illustrative only. It does not show the thickness of the reservoir, which in our data is known only at F-12.',

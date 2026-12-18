@@ -12,13 +12,14 @@ const BASE = './data/'
 
 export class DataError extends Error {}
 
-async function fetchWithTimeout(url: string, ms: number, outer?: AbortSignal): Promise<Response> {
+/** Fetches a file and reads its whole body; the timeout covers both the response and the download. */
+async function fetchBytes(url: string, ms: number, outer?: AbortSignal): Promise<ArrayBuffer> {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms)
   const stop = () => ac.abort(); outer?.addEventListener('abort', stop)
   try {
     const r = await fetch(url, { signal: ac.signal, cache: url.endsWith('manifest.json') ? 'no-cache' : 'default' })
     if (!r.ok) throw new DataError(`${url}: HTTP ${r.status}`)
-    return r
+    return await r.arrayBuffer()
   } catch (e) {
     if (ac.signal.aborted && !outer?.aborted) throw new DataError(`${url}: no answer within ${ms / 1000} s`)
     throw e
@@ -87,10 +88,11 @@ export function labelScene(data: SceneData): LabelledScene {
 
 export async function loadScene(opts: { timeoutMs?: number; signal?: AbortSignal } = {}): Promise<LabelledScene> {
   const ms = opts.timeoutMs ?? TIMEOUT_MS
-  const man = (await (await fetchWithTimeout(BASE + 'manifest.json', ms, opts.signal)).json()) as Manifest
+  let man: Manifest
+  try { man = JSON.parse(new TextDecoder().decode(await fetchBytes(BASE + 'manifest.json', ms, opts.signal))) } catch (e) { if (e instanceof DataError) throw e; throw new DataError('manifest is not valid JSON') }
   const f = man?.files?.scene
   if (!f || typeof f.path !== 'string' || !/^[\w.-]+$/.test(f.path)) throw new DataError('manifest has no valid scene entry')
-  const buf = await (await fetchWithTimeout(BASE + f.path, ms, opts.signal)).arrayBuffer()
+  const buf = await fetchBytes(BASE + f.path, ms, opts.signal)
   await verify(buf, f)
   let d: unknown
   try { d = JSON.parse(new TextDecoder().decode(buf)) } catch { throw new DataError('scene data is not valid JSON') }

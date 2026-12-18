@@ -71,6 +71,10 @@ describe('inheritance', () => {
     // a measured input cannot produce an interpreted-filed value through plain arithmetic
     expect(() => derive('well_picks', (v) => v, q)).toThrow(/filed as interpreted/)
   })
+  it('derive() refuses a value filed above its inputs (an interpreted input cannot give a measured water cut)', () => {
+    const picks = labelled('well_picks', [1, 2])
+    expect(() => derive('water_cut', (v) => v[0], picks)).toThrow(/filed as measured but its inputs give interpreted/)
+  })
   it('labelled() refuses an id that is not registered', () => {
     expect(() => labelled('nope' as never, 1)).toThrow(/no registry entry/)
   })

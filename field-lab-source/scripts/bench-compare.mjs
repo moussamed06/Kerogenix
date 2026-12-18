@@ -15,8 +15,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const arg = (k) => { const i = process.argv.indexOf('--' + k); return i < 0 ? undefined : process.argv[i + 1] }
 const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const LIMIT_PCT = 15, DRIFT_LIMIT_PCT = 10, CAP_MS = 18
-/** Protocol string = bench.mjs "protocol" field + the settings that change what is measured (load, tier, viewport, runs, renderer). */
-export const protocolOf = (j) => [j.protocol, `load=${j.load}`, `tier=${j.tier}`, `viewport=${j.viewport}`, `runs=${j.summary?.normal?.runs}`, `renderer=${j.renderer_mode}`].join('; ')
+/** Protocol string = bench.mjs "protocol" field + each build's own in-page protocol (src/app/bench.tsx) + the settings that change what is measured (load, tier, viewport, runs, renderer). */
+export const protocolOf = (j) => [j.protocol, `page=${[...new Set((j.runs ?? []).map((r) => r.protocol))].join('+') || 'none'}`, `load=${j.load}`, `tier=${j.tier}`, `viewport=${j.viewport}`, `runs=${j.summary?.normal?.runs}`, `renderer=${j.renderer_mode}`].join('; ')
 
 const files = [...arg('base').split(','), arg('new')], docs = files.map(readJson)
 const bases = docs.slice(0, -1).map((d) => d.summary.normal), now = docs.at(-1).summary.normal

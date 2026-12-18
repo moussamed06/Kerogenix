@@ -4,10 +4,10 @@ name: Field Lab
 # and runs the G4 release checks (plan section 8): vulnerabilities, licences, accessibility.
 on:
   pull_request:
-    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', '.github/workflows/field-lab.yml']
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
   push:
     branches: [main, 'claude/**']
-    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', '.github/workflows/field-lab.yml']
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
 
 permissions:
   contents: read
