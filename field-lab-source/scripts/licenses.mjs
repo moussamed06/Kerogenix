@@ -45,7 +45,9 @@ for (const [path, meta] of Object.entries(lock.packages)) {
   const name = path.replace(/^.*node_modules\//, '')
   const id = `${name}@${meta.version}`
   const ok = allowed(lic)
-  rows.push({ id, license: lic, dev: !!meta.dev, optional: !!meta.optional, installed: !!installed, licence_from: from, status: ok ? 'allowed' : APPROVED[id] ? 'approved' : 'blocked' })
+  // An approval covers build-only use (G4-C5): an approved package that becomes a runtime dependency is blocked again.
+  const status = ok ? 'allowed' : APPROVED[id] && meta.dev ? 'approved' : 'blocked'
+  rows.push({ id, license: lic, dev: !!meta.dev, optional: !!meta.optional, installed: !!installed, licence_from: from, status, ...(APPROVED[id] && !meta.dev ? { reason: 'approved for build-only use, but now a runtime dependency' } : {}) })
 }
 rows.sort((a, b) => a.id.localeCompare(b.id))
 const blocked = rows.filter((r) => r.status === 'blocked')

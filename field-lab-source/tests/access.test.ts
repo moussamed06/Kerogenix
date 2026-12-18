@@ -56,3 +56,17 @@ describe('loadScene', () => {
     await expect(loadScene({ timeoutMs: 50 })).rejects.toThrow(/no answer within/)
   })
 })
+
+describe('loadScene failures', () => {
+  it('reports an HTTP error', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('', { status: 404 }))))
+    await expect(loadScene()).rejects.toThrow(/HTTP 404/)
+  })
+  it('reports export bytes that are not JSON', async () => {
+    const bad = new TextEncoder().encode('{"version": 1, ')
+    const h = createHash('sha256').update(bad).digest('hex')
+    const man = JSON.stringify({ version: 1, files: { scene: { path: 'scene.bad.json', sha256: h, bytes: bad.length } } })
+    vi.stubGlobal('fetch', vi.fn((u: string) => Promise.resolve(new Response(u.endsWith('manifest.json') ? man : bad, { status: 200 }))))
+    await expect(loadScene()).rejects.toThrow(/not valid JSON/)
+  })
+})
