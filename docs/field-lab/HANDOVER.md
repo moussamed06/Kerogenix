@@ -11,8 +11,9 @@
 | G4 performance, accessibility, security | **Approved** with conditions G4-C1 to G4-C7 (18 Dec) |
 | G4.5 roadmap | **Approved**, including the G4.5b scope amendment (ages, burial history as a scenario, source rock, maturity and migration, plate position) |
 | G4.5-0 foundations | **Approved** (18 Dec), after CI passed on `23b8ffb` (bench +0.8%). G45-0-CI2 approved and built on branch `claude/zealous-cannon-gpvczi` (bench job now about 80 min) |
-| G4.5a inventory | **Approved** (18 Dec): D1–D4 and the 74-file download list. Next: copy and hash inside Databricks, then G4.5b |
-| G4.5b, c, d, e | Not started. G4.5b starts after G4.5a; faults moved into G4.5b (owner, 18 Dec; traces per ADR-001) |
+| G4.5a inventory | **Approved** (18 Dec): D1–D4 and the 74-file download list. Copy done: 74/74 files hashed in the owner's volume `kerogenix_g45a` |
+| G4.5b thickness, faults, geology context | **Built; awaiting review and owner approval.** Report: `g4.5b/G4.5b-gate-report.md`. Open decisions G45b-D1 to D3 |
+| G4.5c, d, e | Not started |
 
 ## Open owner decisions
 
@@ -38,12 +39,10 @@
 
 ## Next steps, in order
 
-1. Confirm CI on `23b8ffb` is green (or only the bench result is pending).
-2. Done 18 Dec: G4.5-0 and G45-0-CI2 approved. Confirm the first CI run with the new 3×3 bench passes; G45-0-BP still open.
-3. Owner runs the G4.5a prompt in Databricks (`docs/field-lab/g4.5-databricks-inventory-prompt.md`) and uploads the small outputs.
-4. Check the outputs for consistency, write the G4.5a report, get a subagent review, ask for approval of the download list.
-5. Only after G4.5a approval: start G4.5b.
+1. Done: G4.5-0, CI2 and G4.5a approved; the 3×3 bench passed on 0df65eb; G45-0-BP declined by the owner (check `git log` on the bench files instead).
+2. G4.5b: confirm CI is green on the latest commit, run the independent review of the G4.5b report, apply the findings, then ask the owner for approval and decisions G45b-D1 to D3.
+3. After G4.5b: G4.5c (production and wells from the 74 copied files), then the G4.5d pilot.
 
 ## Databricks connection (optional, read-only)
 
-Workspace: `https://dbc-c66c08c2-7446.cloud.databricks.com`. Connect only through a read-only token stored in the environment as `DATABRICKS_TOKEN` (owner adds it in the environment settings). Do not accept a token in chat.
+Workspace: `https://dbc-c66c08c2-7446.cloud.databricks.com`. Since G4.5a the session environment injects the credential at the network proxy, so no token is handled in chat, files or environment variables. Do not accept a token in chat. Used so far: Files API reads, volume writes in `workspace.default.kerogenix_g45a`, and serverless notebook jobs (a `.py` file in a volume cannot run as a job; use a notebook task).
