@@ -550,7 +550,7 @@
      "script": "field-lab-source/pipeline/build_burial.py"
     }
    ],
-   "datasetVersion": "sha256:cc5ae47e8499485f4e412c421c69911ab94a5799a577a2f39798a759fde82cff",
+   "datasetVersion": "sha256:75329904c792009f184465737672a791aecacce72b86ad06fa20708817c81eb1",
    "assumptions": [
     "Assumptions are listed beside the chart wherever it is shown."
    ],

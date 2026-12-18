@@ -74,7 +74,7 @@ if __name__ == "__main__":
                            "paleo-water depth, sea level and isostasy ignored: depths are below the sea floor of the time",
                            "partly deposited units grow linearly in solid thickness"],
            "inputs": [{"dataset": src.name, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()}],
-           "sources": ["Sclater J.G., Christie P.A.F. (1980) J. Geophys. Res. 85(B7) 3711-3739, doi:10.1029/JB085iB07p03711 (constants as widely reproduced; not re-checked against the paper)",
+           "sources": ["Sclater J.G., Christie P.A.F. (1980) J. Geophys. Res. 85(B7) 3711-3739, doi:10.1029/JB085iB07p03711 (constants checked against secondary reproductions: pyBacktrack lithology table, TNO 2017 salt-tectonics report; the original paper was not read)",
                        "NW European Stratigraphic Lexicon (NPD bulletins); ICS chart v2024-12 (Cohen et al. 2013, updated)"],
            "layers": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in u.items()} for u in layers], "steps": steps}
     dst.write_text(json.dumps(doc, indent=1))

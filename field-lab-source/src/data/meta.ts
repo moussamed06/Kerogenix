@@ -46,7 +46,7 @@ export const THICKNESS_VERSION = 'sha256:f540a14bf0793da20ac066c5c6b24f66ab27084
 export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e'
 /** SHA-256 of the geology-context and F-12 burial exports (G4.5b): checked against data/manifest.json by the loaders and tests. */
 export const GEOLOGY_VERSION = 'sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4'
-export const BURIAL_VERSION = 'sha256:cc5ae47e8499485f4e412c421c69911ab94a5799a577a2f39798a759fde82cff'
+export const BURIAL_VERSION = 'sha256:75329904c792009f184465737672a791aecacce72b86ad06fa20708817c81eb1'
 /** Fixed banner of the burial scenario (same wording as the Arps forecast scenario). */
 export const SCENARIO_BANNER = 'Scenario: not Volve data'
 /** Fixed label of the regional source-rock facts. */
