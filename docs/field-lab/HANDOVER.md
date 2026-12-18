@@ -16,10 +16,11 @@
 
 ## Open owner decisions
 
-- **G45-0-BP:** turn on "Require review from Code Owners" for `main` (GitHub setting, owner only).
 - **Burial history, source rock, migration, plate position:** approved as G4.5b additions. The gate report must say which were left out and why.
 
 ## Rules that must not be broken
+
+- G45-0-BP was declined: `main` has no branch protection. Before trusting a bench result, run `git log -- docs/bench/ci-baseline.json .github/workflows/field-lab.yml field-lab-source/scripts/bench-compare.mjs` and account for every change.
 
 - No Volve file is downloaded until the owner approves the G4.5a download list.
 - Never ask for or store a token in chat. Credentials go in the environment settings. The owner's Databricks token was pasted in chat on 18 Dec; it must be **revoked** (Settings → Developer → Access tokens).
