@@ -94,8 +94,12 @@ jobs:
   # Documentation-only pushes skip the bench job (it is the 55-minute one). A job-level check is used instead of
   # workflow-level paths-ignore, which would also skip build-test, licences, python-audit and accessibility.
   # "Documentation" = docs/** (but not docs/bench/**, the baseline) and *.md; the workflow file itself always counts as code.
+  # The diff is taken from the last fully successful run on the branch (fail safe: none found means the bench runs).
   changes:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       docs_only: ${{ steps.diff.outputs.docs_only }}
     steps:
@@ -106,10 +110,20 @@ jobs:
         shell: bash
         working-directory: .
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           docs_only=false
+          # Compare with the last fully successful run of this workflow on the branch, not the previous push:
+          # a newer push cancels a running job (concurrency), so the previous push may never have been benchmarked.
+          BASE_SHA="$PR_BASE"
+          if [ -z "$BASE_SHA" ]; then
+            BASE_SHA=$(gh api "repos/$REPO/actions/workflows/field-lab.yml/runs?branch=$BRANCH&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+          fi
+          echo "base: ${BASE_SHA:-none (bench runs)}"
           if [ -n "$BASE_SHA" ] && ! echo "$BASE_SHA" | grep -qE '^0+$' && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             echo "$files"
