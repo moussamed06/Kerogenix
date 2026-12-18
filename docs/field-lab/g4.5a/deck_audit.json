@@ -1,0 +1,202 @@
+{
+ "VOLVE_2016.DATA": {
+  "units": [
+   "METRIC"
+  ],
+  "DIMENS": [
+   "108",
+   "100",
+   "63"
+  ],
+  "START": "31 'DEC' 2007",
+  "phases": [
+   "OIL",
+   "WATER",
+   "GAS",
+   "DISGAS"
+  ],
+  "keywords_present": {
+   "MAPAXES": false,
+   "MAPUNITS": false,
+   "GRIDUNIT": false,
+   "COORD": false,
+   "ZCORN": false,
+   "ACTNUM": false
+  },
+  "includes": [
+   {
+    "path": "GRID_postF1B_Nov2013_locupd_12112013.grdecl",
+    "exists_in_folder": true
+   },
+   {
+    "path": "ACTNUM_2013",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FAULT_NW_NEG.GRDECL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "PHIF_NW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "KLOGH_NW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "PERMZ_NW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "UH-perm-corr-main-mod13",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FLUXNUM_2013",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FAULT_NW-15NOV13.GRDECL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "CONTACT_MAIN-NW-AP2014.GRDECL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FAULT_MAIN-F14-AP2014.GRDECL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FAULT_MAIN-F12-F14-AP2014.GRDECL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "UH-Upflank-NW-perm-corr",
+    "exists_in_folder": true
+   },
+   {
+    "path": "pvt_input_new_combined_PVDG_020610_perch_water_2914m.E100",
+    "exists_in_folder": true
+   },
+   {
+    "path": "SOF3_NEW_PESS_2TABLES.INCL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "SGFN_NEW_BASE_2TABLES.INCL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "SWFN_NEW_PESS_C15_2TABLES.INCL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "SWIRR_NW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "pp03_SORW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "pp03_KRW",
+    "exists_in_folder": true
+   },
+   {
+    "path": "PVTNUM_2013",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FIPNUM_2013",
+    "exists_in_folder": true
+   },
+   {
+    "path": "EQLNUM_2013",
+    "exists_in_folder": true
+   },
+   {
+    "path": "FIPNUM13_REMOVAL",
+    "exists_in_folder": true
+   },
+   {
+    "path": "RSVD_input_new_combined_020610_perch_water_2914m.E100",
+    "exists_in_folder": true
+   },
+   {
+    "path": "WELL_WSEG_TRACER_HK3_MA.SUMMARY",
+    "exists_in_folder": true
+   },
+   {
+    "path": "MOD2013_VOLVE_HM_NTRANS_BASE-SHUT-DEF-F11-BHP-F12-3.SCH",
+    "exists_in_folder": true
+   },
+   {
+    "path": "MOD2010_VOLVE_AMAP2012_WELLS_IOR_N_UPPERHUGIN_L-F15D.SCH",
+    "exists_in_folder": true
+   },
+   {
+    "path": "MOD2013_VOLVE_NW-OPTIONS-SHUT-PF1C_H.SCH",
+    "exists_in_folder": true
+   },
+   {
+    "path": "i_f5_7_ju.ecl",
+    "exists_in_folder": true
+   },
+   {
+    "path": "F-12_NOV_10_TEST_2.Ecl",
+    "exists_in_folder": true
+   },
+   {
+    "path": "SCH_010916_10DAYS.SCH",
+    "exists_in_folder": true
+   }
+  ],
+  "schedule_files_read": [
+   "MOD2013_VOLVE_HM_NTRANS_BASE-SHUT-DEF-F11-BHP-F12-3.SCH",
+   "MOD2010_VOLVE_AMAP2012_WELLS_IOR_N_UPPERHUGIN_L-F15D.SCH",
+   "MOD2013_VOLVE_NW-OPTIONS-SHUT-PF1C_H.SCH",
+   "SCH_010916_10DAYS.SCH"
+  ],
+  "dates_entries": 341,
+  "first_date": "1 OCT 2016",
+  "last_date": "20 SEP 2016",
+  "welspecs_wells": [
+   "I-F-1B",
+   "I-F-4",
+   "I-F-5",
+   "I-F4G",
+   "P-F-11B",
+   "P-F-12",
+   "P-F-14",
+   "P-F-15C",
+   "P-F-15D",
+   "P-F-1C",
+   "P-F-5",
+   "PIL-N",
+   "PIL-NW"
+  ],
+  "control_counts": {
+   "WCONHIST": 1033,
+   "WCONINJE": 595
+  },
+  "most_common_mode_per_well": {
+   "I-F-1B": "WCONINJE:WATER",
+   "I-F-4": "WCONINJE:WATER",
+   "I-F-5": "WCONINJE:WATER",
+   "I-F4G": "WCONHIST:ORAT",
+   "P-F-11B": "WCONHIST:ORAT",
+   "P-F-12": "WCONHIST:ORAT",
+   "P-F-14": "WCONHIST:ORAT",
+   "P-F-15C": "WCONHIST:ORAT",
+   "P-F-15D": "WCONHIST:ORAT",
+   "P-F-1C": "WCONHIST:ORAT",
+   "P-F-5": "WCONHIST:ORAT",
+   "PIL-N": "WCONHIST:ORAT",
+   "PIL-NW": "WCONHIST:ORAT"
+  },
+  "MAPAXES": null
+ },
+ "note": "VOLVE_2016_EXPAND.DATA (233 MB) not parsed: an expanded copy of the deck; headers-only rule."
+}
