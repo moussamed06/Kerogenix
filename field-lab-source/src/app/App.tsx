@@ -4,7 +4,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
-import { BLOCK, exaggerate, loadScene, type SceneData } from '../data/scene'
+import { BLOCK, exaggerate } from '../data/scene'
+import { loadScene, type LabelledScene } from '../data/access'
+import { CLASSES, SWATCH } from '../data/meta'
 import { CATALOG, CLASS_TEXT } from '../catalog'
 import { Ocean, Picks, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
 import { Block, type BlockColours } from '../scene/Block'
@@ -29,6 +31,7 @@ const ADAPT = !BENCH || params.get('adaptive') === '1' // the benchmark runs at 
 const PHONE = isPhone(params.get('device'))
 const BEST_TIER: Tier = PHONE ? 1 : 0 // phone preset: medium at most
 const FORCE_TIER = (['0', '1', '2'].includes(params.get('tier') ?? '') ? Number(params.get('tier')) : null) as Tier | null
+const MEMTEST = params.get('memtest') === '1' // exposes the renderer to scripts/memory.mjs (GPU memory check)
 const MOTION_KEY = 'fl-motion'
 
 function initialReduced(): boolean {
@@ -106,7 +109,8 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
 }
 
 export function App() {
-  const [data, setData] = useState<SceneData | null>(null)
+  const [scene, setScene] = useState<LabelledScene | null>(null)
+  const data = scene?.data ?? null
   const [err, setErr] = useState<string | null>(null)
   const [view, setView] = useState<View>('overview')
   const [apart, setApart] = useState(false)
@@ -141,7 +145,7 @@ export function App() {
 
   const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
-  useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setData(d) }).catch((e) => setErr(String(e))) }, [])
+  useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setScene(d) }).catch((e) => setErr(e instanceof Error ? e.message : String(e))) }, [])
   useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
   useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
   useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
@@ -169,13 +173,13 @@ export function App() {
 
   return (
     <div className="fl-grid">
-      {draw ? <Drawing data={data} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
+      {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
         onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
         <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 40, near: 2, far: 60000, position: VIEWS.overview.pos.toArray() }} dpr={dprFor(tier, PHONE)} shadows={detail ? 'percentage' : false}
           gl={{ antialias: true, alpha: true, preserveDrawingBuffer: BENCH || params.has('shot') }}
-          onCreated={({ gl }) => { gl.localClippingEnabled = true; onContext(gl) }}>
+          onCreated={({ gl }) => { gl.localClippingEnabled = true; onContext(gl); if (MEMTEST) (window as unknown as { __FL_GL__: unknown }).__FL_GL__ = gl }}>
           <Suspense fallback={null}>
             {detail && <EnvLight />}
             <hemisphereLight args={['#dfe8ff', '#2a2420', 0.9]} />
@@ -186,13 +190,13 @@ export function App() {
             <Ocean palette={palette} still={reduced} onSelect={setSel} segments={tier === 2 ? 48 : 160} />
             <Rig exploded={apart} focus={part} still={reduced} amountOut={explode} onSelect={setSel} onPart={(id) => { setSel('rig'); setPart(id) }} />
             <Vessel onSelect={setSel} />
-            {data && <>
-              <Block data={data} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
-              <Seabed data={data} palette={palette} onSelect={setSel} wire={detail} />
-              <TopHugin data={data} ve={ve} palette={palette} onSelect={setSel} wire={detail} />
-              <Well data={data} ve={ve} palette={palette} onSelect={setSel} />
-              <Picks picks={data.picks.picks} ve={ve} palette={palette} onSelect={setSel} />
-              {LOAD_M1 && <PlaceholderLoad data={data} ve={ve} palette={palette} wire={detail} />}
+            {scene && <>
+              <Block seabed={scene.seabed} surface={scene.surface} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
+              <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
+              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} />
+              <Well well={scene.well} ve={ve} palette={palette} onSelect={setSel} />
+              <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />
+              {LOAD_M1 && <PlaceholderLoad data={scene.data} ve={ve} palette={palette} wire={detail} />}
             </>}
           </Suspense>
           <OrbitControls ref={controls} makeDefault enableDamping={!reduced} maxDistance={20000} minDistance={20} />
@@ -233,12 +237,12 @@ export function App() {
         <ul className="fl-objs">
           {Object.values(CATALOG).map((c) => (
             <li key={c.id}><button type="button" className={'fl-obj' + (sel === c.id ? ' on' : '')} aria-pressed={sel === c.id} onClick={() => setSel(c.id)}>
-              <i className={'cls ' + c.cls} aria-hidden="true" />{c.name}</button></li>
+              <i className={SWATCH[c.cls]} aria-hidden="true" />{c.name}</button></li>
           ))}
         </ul>
 
         <section className="fl-insp" aria-live="polite" aria-labelledby="insp-h">
-          <p className="mono fl-cls"><i className={'cls ' + e.cls} aria-hidden="true" />{CLASS_TEXT[e.cls]}</p>
+          <p className="mono fl-cls"><i className={SWATCH[e.cls]} aria-hidden="true" />{CLASS_TEXT[e.cls]}</p>
           <h2 id="insp-h">{e.name}</h2>
           <p className="serif">{e.what}</p>
           {e.id === 'rig' && !draw && <div className="fl-apart">
@@ -259,8 +263,8 @@ export function App() {
 
         <h2 className="mono fl-h">Legend</h2>
         <ul className="fl-legend mono">
-          {(['measured', 'interpreted', 'reconstructed', 'synthetic', 'visual'] as const).map((k) => (
-            <li key={k}><i className={'cls ' + k} aria-hidden="true" />{CLASS_TEXT[k]}</li>
+          {CLASSES.map((k) => (
+            <li key={k}><i className={SWATCH[k]} aria-hidden="true" />{CLASS_TEXT[k]}</li>
           ))}
         </ul>
         <p className="mono fl-note">Scene date {data?.scene_date ?? '2014-06-30'} · ED50 / UTM 31N · metres · tube widths not to scale</p>

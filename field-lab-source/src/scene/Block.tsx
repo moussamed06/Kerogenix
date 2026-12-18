@@ -1,10 +1,11 @@
 // Cut-away block (owner, G4 quality pass): the field shown as a 2.4 × 2.4 km section, like a model on a table.
 // Every face is cut through real data: the sea level, the EMODnet seabed and the Equinor Top Hugin horizon,
-// sampled along the block edges. Rock colour and grain are visual only; no formation boundary is drawn on
+// sampled along the block edges. Rock colour and grain are illustrative only; no formation boundary is drawn on
 // the faces, because those are known only where the well crosses them.
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
-import { BLOCK, exaggerate, gridSampler, type SceneData } from '../data/scene'
+import { BLOCK, exaggerate, gridSampler, type Grid } from '../data/scene'
+import type { Labelled } from '../data/meta'
 
 export const CLIP_PLANES = [
   new THREE.Plane(new THREE.Vector3(1, 0, 0), -BLOCK.x0),
@@ -44,9 +45,9 @@ function grainTexture(): THREE.DataTexture {
 
 export interface BlockColours { rockTop: string; rockDeep: string; below: string; hugin: string; water: string; base: string }
 
-export function Block({ data, ve, colours, onSelect, detail = true }: { data: SceneData; ve: number; colours: BlockColours; onSelect: (id: string) => void; detail?: boolean }) {
+export function Block({ seabed, surface, ve, colours, onSelect, detail = true }: { seabed: Labelled<Grid>; surface: Labelled<Grid>; ve: number; colours: BlockColours; onSelect: (id: string) => void; detail?: boolean }) {
   const geo = useMemo(() => {
-    const sea = gridSampler(data.seabed), top = gridSampler(data.surface)
+    const sea = gridSampler(seabed.value), top = gridSampler(surface.value)
     const bottom = exaggerate(BLOCK.bottom, ve)
     const rockTop = new THREE.Color(colours.rockTop), rockDeep = new THREE.Color(colours.rockDeep), below = new THREE.Color(colours.below)
     const rock = { p: [] as number[], n: [] as number[], c: [] as number[], uv: [] as number[], i: [] as number[] }
@@ -88,8 +89,11 @@ export function Block({ data, ve, colours, onSelect, detail = true }: { data: Sc
       g.setIndex(m.i); return g
     }
     return { rock: mk(rock), water: mk(water), line: mk(line), bottom }
-  }, [data, ve, colours])
+  }, [seabed, surface, ve, colours])
+  // free the old buffers when exaggeration changes (G4.5-0; they leaked before) and on unmount
+  useEffect(() => () => { geo.rock.dispose(); geo.water.dispose(); geo.line.dispose() }, [geo])
   const grain = useMemo(grainTexture, [])
+  useEffect(() => () => grain.dispose(), [grain])
   const cx = BLOCK_CENTRE.x, cz = BLOCK_CENTRE.z
   return (
     <group>

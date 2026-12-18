@@ -1,0 +1,581 @@
+{
+ "version": 2,
+ "as_of": "2026-12-18",
+ "generated_from": "field-lab-source/src/data/meta.ts (do not edit by hand)",
+ "classes": [
+  "measured",
+  "interpreted",
+  "computed",
+  "simulated",
+  "illustrative"
+ ],
+ "rules": [
+  "A value that is only arithmetic on its inputs keeps the lowest class of its inputs (measured > interpreted > computed > simulated > illustrative) and records the formula.",
+  "Anything computed by Kerogenix with a method or assumption is class computed and names its method.",
+  "Every simulated value shows the banner \"Simulation model output — not measurement\".",
+  "Exaggeration, decimation and simplification are disclosed where shown."
+ ],
+ "entries": [
+  {
+   "id": "production_daily",
+   "class": "measured",
+   "allocated": true,
+   "legacyClass": "measured",
+   "name": "Daily production per well",
+   "units": "Sm3, h, bar, degC, %",
+   "unitStatus": "inferred",
+   "unitEvidence": "Volume and hour units documented; bar and degC inferred from values consistent with the PDO (G1 report).",
+   "source": [
+    {
+     "dataset": "Volve production data.xlsx",
+     "path": "Daily"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Per-well volumes are allocated, not metered per well."
+  },
+  {
+   "id": "production_monthly",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Monthly production per well",
+   "units": "Sm3, h",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Volve production data.xlsx",
+     "path": "Monthly"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "regulator_yearly_totals",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Regulator yearly totals",
+   "units": "MSm3, GSm3",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Sodir FactPages"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "wellbore_registry",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Wellbore registry (dates, purpose, KB, water depth, wellhead)",
+   "units": "m, degrees",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Sodir FactMaps",
+     "path": "layer 205"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "survey_stations",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Directional survey stations (definitive, ACTUAL)",
+   "units": "m, degrees",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Volve F.edm.xml"
+    }
+   ],
+   "processing": [
+    {
+     "step": "international feet to metres; EDM MD and TVD referenced to mean sea level",
+     "script": "docs/field-lab/g1/scripts/edm_surveys.py"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "trajectory_xyz",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Well path coordinates",
+   "method": "minimum curvature from survey stations; EDM MSL datum; grid convergence −0.948°",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "survey_stations"
+    }
+   ],
+   "processing": [
+    {
+     "step": "minimum curvature, grid convergence rotation",
+     "script": "docs/field-lab/g2/scripts/g2_verify.py"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "well_picks",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "legacyClass": "interpreted",
+   "name": "Formation tops (well picks)",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_picks_Volve_v1.dat"
+    }
+   ],
+   "processing": [
+    {
+     "step": "ED50 / UTM 31N to scene frame",
+     "script": "field-lab-source/pipeline/build_scene_data.py"
+    }
+   ],
+   "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Qualifiers FP, NR and ER are shown as reported."
+  },
+  {
+   "id": "perforations",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "legacyClass": "interpreted",
+   "name": "Perforation intervals",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_perforations_Volve.dat"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "As reported; F-4 interval 2 has a top only."
+  },
+  {
+   "id": "top_hugin_surface",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "legacyClass": "interpreted",
+   "name": "Top of the Hugin Formation (depth)",
+   "units": "m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The grid file does not state its Z unit; values tie the metre well picks within 0.39 m at F-12 (gate G2).",
+   "source": [
+    {
+     "dataset": "Hugin_Fm_Top depth horizon"
+    }
+   ],
+   "processing": [
+    {
+     "step": "cropped to 900 m around F-12 and F-4; every second inline and crossline",
+     "script": "field-lab-source/pipeline/build_scene_data.py"
+    }
+   ],
+   "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "base_hugin_surface",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "legacyClass": "interpreted",
+   "name": "Base of the Hugin Formation (depth)",
+   "units": "m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The grid file does not state its Z unit; unflagged well picks tie it within 6.9 m (G4.5 review, horizon checks).",
+   "source": [
+    {
+     "dataset": "Hugin_Fm_Base depth horizon"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_sticks",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "legacyClass": "interpreted",
+   "name": "Fault sticks (two-way time)",
+   "units": "ms, m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Volve_Official_Faults.dat"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_traces_top_hugin",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Fault traces on Top Hugin",
+   "method": "TWT fault sticks intersected with the Top Hugin TWT horizon; depth from the depth horizon at the crossing (ADR-001)",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "fault_sticks"
+    },
+    {
+     "dataset": "top_hugin_twt"
+    },
+    {
+     "dataset": "top_hugin_surface"
+    }
+   ],
+   "processing": [
+    {
+     "step": "stick and horizon intersection",
+     "script": "docs/field-lab/g2/scripts/fault_traces.py"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [
+    "No velocity model is used (ADR-001)."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "bathymetry",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Bathymetry cells (EMODnet DTM, mean depth)",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "EMODnet DTM"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM)."
+  },
+  {
+   "id": "pdo_reservoir_facts",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Reservoir facts quoted from the PDO",
+   "units": "bar, m, degC, Rm3/Sm3, Sm3/Sm3",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Volve PUD (PDO) 2005"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Quoted as ranges where the PDO gives ranges."
+  },
+  {
+   "id": "water_cut",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Water cut",
+   "units": "fraction",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "production_daily"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: Qw / (Qo + Qw), surface volumes"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "gor",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Gas-oil ratio",
+   "units": "Sm3/Sm3",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "production_daily"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: Qg / Qo"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "injection_withdrawal_surface_ratio",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Injection to withdrawal ratio (surface volumes)",
+   "units": "ratio",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "production_daily"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: Qwi / (Qo + Qw), surface volumes"
+    }
+   ],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "A surface-volume ratio, not reservoir voidage."
+  },
+  {
+   "id": "arps_forecast",
+   "class": "computed",
+   "kind": "scenario",
+   "legacyClass": "synthetic",
+   "name": "Decline forecast (Arps)",
+   "method": "Arps decline fitted to production history; shown with the label \"Scenario: not Volve data\" and its assumptions block",
+   "units": "Sm3/d",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "production_daily"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [
+    "Assumptions are listed beside the forecast wherever it is shown."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "rig_maersk_inspirer",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Mærsk Inspirer (jack-up rig)",
+   "method": "Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Volve production file (facility name)"
+    },
+    {
+     "dataset": "Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Rig.tsx",
+   "assumptions": [
+    "Parts other than the cited ones are schematic."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "storage_vessel_navion_saga",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Navion Saga (storage vessel)",
+   "method": "Length and beam cited; hull form, draft, colours, superstructure and position schematic",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Public ship register, IMO 8914740"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Objects.tsx",
+   "assumptions": [
+    "Position and heading are illustrative (A12 open)."
+   ],
+   "attribution": "Ship register data (facts)."
+  },
+  {
+   "id": "wellheads_template",
+   "class": "measured",
+   "legacyClass": "measured",
+   "name": "Wellhead positions on the F template",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "wellbore_registry"
+    },
+    {
+     "dataset": "Volve F.edm.xml"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate.",
+   "note": "Positions measured; drawn geometry computed."
+  },
+  {
+   "id": "well_tubes",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Well 15/9-F-12 path",
+   "method": "tube along the minimum-curvature path, drawn 8 m wide",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "trajectory_xyz"
+    }
+   ],
+   "processing": [
+    {
+     "step": "scene frame",
+     "script": "field-lab-source/pipeline/build_scene_data.py"
+    }
+   ],
+   "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
+   "assumptions": [
+    "The tube width is not to scale."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "seabed",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Seabed",
+   "method": "EMODnet cells transformed WGS 84 to ED50 / UTM 31N (EPSG:1133), cropped, drawn as a mesh",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "bathymetry"
+    }
+   ],
+   "processing": [
+    {
+     "step": "datum transform and crop",
+     "script": "field-lab-source/pipeline/build_scene_data.py"
+    }
+   ],
+   "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
+   "assumptions": [
+    "Cells about 115 m wide, so the seabed is smoothed."
+   ],
+   "attribution": "CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM).",
+   "note": "−90.98 m at the template against the regulator’s 91.0 m."
+  },
+  {
+   "id": "flowline_animation",
+   "class": "illustrative",
+   "legacyClass": "visual encoding",
+   "name": "Flow animation",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "not-exported",
+   "assumptions": [],
+   "attribution": "None (not data).",
+   "note": "Visual representation of reported daily volumes. Not a fluid-flow simulation; speed and spacing are illustrative."
+  },
+  {
+   "id": "ocean_waves_lighting",
+   "class": "illustrative",
+   "legacyClass": "visual encoding",
+   "name": "Sea surface",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Objects.tsx",
+   "assumptions": [],
+   "attribution": "None (not data).",
+   "note": "Atmosphere only; waves, colour and light carry no data."
+  },
+  {
+   "id": "block_rock_fill",
+   "class": "illustrative",
+   "name": "Rock fill of the cut-away block",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Block.tsx",
+   "assumptions": [],
+   "attribution": "None (not data).",
+   "note": "Colour and grain carry no data; the edges follow the seabed and Top Hugin."
+  },
+  {
+   "id": "m1_load_placeholder",
+   "class": "illustrative",
+   "name": "Milestone 1 load-test placeholders (?load=m1)",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Placeholder.tsx",
+   "assumptions": [],
+   "attribution": "None (not data).",
+   "note": "Grey and orange shapes at Milestone 1 scale for performance tests; not Volve data."
+  },
+  {
+   "id": "background_lighting",
+   "class": "illustrative",
+   "name": "Background, base and light",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "code:src/app/App.tsx",
+   "assumptions": [],
+   "attribution": "None (not data)."
+  }
+ ]
+}

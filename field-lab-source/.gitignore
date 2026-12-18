@@ -2,3 +2,4 @@ node_modules/
 pipeline/raw/
 *.log
 shots/
+public/data/

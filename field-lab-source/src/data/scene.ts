@@ -6,7 +6,6 @@ export const FRAME = { originE: 435049.98, originN: 6478563.52 } as const
 export const SEABED_REF_Y = -91.0 // regulator water depth at the F template (Sodir, NLOD)
 
 export type XYZ = [number, number, number]
-export type DataClass = 'measured' | 'interpreted' | 'reconstructed' | 'synthetic' | 'visual'
 
 export interface Pick {
   surface: string; md_rkb_m: number; qlf: string | null
@@ -62,12 +61,6 @@ export function gridMesh(g: Grid, ve: number): { positions: Float32Array; indice
     if (g.nodes[r][c] && g.nodes[r][c + 1] && g.nodes[r + 1][c] && g.nodes[r + 1][c + 1]) idx.push(a, d, b, b, d, e)
   }
   return { positions, indices: Uint32Array.from(idx), ys }
-}
-
-export async function loadScene(url = './data/scene.json'): Promise<SceneData> {
-  const r = await fetch(url)
-  if (!r.ok) throw new Error(`scene data ${r.status}`)
-  return r.json()
 }
 
 /**

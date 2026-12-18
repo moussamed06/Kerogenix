@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same ref cancels the stale run (the bench job alone takes about 55 minutes).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     working-directory: field-lab-source
@@ -58,6 +63,10 @@ jobs:
       - run: python -m pip install pip-audit==2.10.1
       - name: No known vulnerabilities in the pipeline's Python packages
         run: pip-audit -r pipeline/requirements.txt
+      # Installs the pinned packages (not pip-audit's isolated check) so their metadata can be read.
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: Every Python licence on the allow-list (GPL, LGPL, AGPL and unknown fail)
+        run: python scripts/py-licenses.py pipeline/requirements.txt ${{ runner.temp }}/py-licenses.json
 
   accessibility:
     runs-on: ubuntu-latest
@@ -74,13 +83,48 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: axe audit, drawing label contrast, keyboard and persistence
         run: node scripts/a11y.mjs ${{ runner.temp }}/a11y.json
+      - name: GPU memory returns to baseline after 10 exaggeration changes (check VX-3)
+        run: node scripts/memory.mjs ${{ runner.temp }}/memory.json
 
   # Plan section 7: the CI runner is for relative regressions only (SwiftShader, never absolute budgets).
   # Runners differ in speed (the same build measured 277 and 534 ms in two jobs), so the approved build
   # (the commit in docs/bench/ci-baseline.json) is measured in the same job, before and after the new build.
   # Fails if the new median frame time is more than 15% above the baseline runs' mean, or a hard budget fails.
   # To re-baseline after the owner approves a new look, change "commit" in ci-baseline.json.
+  # Documentation-only pushes skip the bench job (it is the 55-minute one). A job-level check is used instead of
+  # workflow-level paths-ignore, which would also skip build-test, licences, python-audit and accessibility.
+  # "Documentation" = docs/** (but not docs/bench/**, the baseline) and *.md; the workflow file itself always counts as code.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        shell: bash
+        working-directory: .
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          docs_only=false
+          if [ -n "$BASE_SHA" ] && ! echo "$BASE_SHA" | grep -qE '^0+$' && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            echo "$files"
+            # Fail safe: an empty list or any non-documentation file means the bench runs.
+            if [ -n "$files" ] && ! echo "$files" | grep -qvE '^(docs/|[^/]+\.md$|.*\.md$)' \
+               && ! echo "$files" | grep -qE '^docs/bench/'; then
+              docs_only=true
+            fi
+          fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+          echo "docs_only=$docs_only"
+
   bench-regression:
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

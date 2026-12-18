@@ -5,6 +5,10 @@ import sys, json, math, re, datetime as dt
 import xml.etree.ElementTree as ET
 import numpy as np
 
+# minimum-curvature + convergence maths lives in the importable module (G4.5-0 item 5)
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[4] / 'field-lab-source' / 'pipeline'))
+from wellpath import minimum_curvature, rotate_to_grid
+
 edm, regf, picksf, topf, out = sys.argv[1:6]
 FT = 0.3048
 # milestone-1 wells: label -> (EDM wellbore name, picks name, regulator name)
@@ -72,18 +76,9 @@ def surf_at(e, n, k=4):
     w = 1 / np.maximum(d[i], 1e-3); return float((S[i, 4] * w).sum() / w.sum()), float(d[i[0]])
 
 def min_curv(s):
-    """Minimum curvature from MD/inc/azi (true north). Start at first station's stored TVD and offsets."""
-    md, inc, az = (np.radians(np.array(c)) if j else np.array(c) for j, c in enumerate(zip(*[(r[0], r[1], r[2]) for r in s])))
-    tvd, e, n = [s[0][3]], [s[0][4]], [s[0][5]]
-    for i in range(1, len(s)):
-        dmd = md[i] - md[i - 1]
-        cosb = math.cos(inc[i] - inc[i - 1]) - math.sin(inc[i - 1]) * math.sin(inc[i]) * (1 - math.cos(az[i] - az[i - 1]))
-        b = math.acos(max(-1, min(1, cosb)))
-        rf = 1 if b < 1e-9 else 2 / b * math.tan(b / 2)
-        n.append(n[-1] + dmd / 2 * (math.sin(inc[i - 1]) * math.cos(az[i - 1]) + math.sin(inc[i]) * math.cos(az[i])) * rf)
-        e.append(e[-1] + dmd / 2 * (math.sin(inc[i - 1]) * math.sin(az[i - 1]) + math.sin(inc[i]) * math.sin(az[i])) * rf)
-        tvd.append(tvd[-1] + dmd / 2 * (math.cos(inc[i - 1]) + math.cos(inc[i])) * rf)
-    return np.array(tvd), np.array(e), np.array(n)
+    """Minimum curvature from EDM stations (md, inc, azi, tvd, e, n); start at first station's stored values."""
+    tvd, n, e = minimum_curvature([r[0] for r in s], [r[1] for r in s], [r[2] for r in s], tvd0=s[0][3], north0=s[0][5], east0=s[0][4])
+    return tvd, e, n
 
 RKB_PICKS = 54.9
 results = []
@@ -105,8 +100,8 @@ for label, (en, pn, rn) in WELLS.items():
     r["td_md_rkb"] = round(last[0] + RKB_PICKS, 1)
     r["td_tvd_diff_m"] = round(tvd[-1] - last[3], 3)
     r["td_lateral_diff_m"] = round(math.hypot(e[-1] - last[4], n[-1] - last[5]), 3)
-    c, sn = math.cos(math.radians(W["conv"])), math.sin(math.radians(W["conv"]))
-    gx = W["e"] + e * c - n * sn; gy = W["n"] + e * sn + n * c
+    de_g, dn_g = rotate_to_grid(e, n, W["conv"])
+    gx = W["e"] + de_g; gy = W["n"] + dn_g
     r["convergence_deg"] = round(W["conv"], 4)
     md_rkb = np.array([x[0] for x in s]) + RKB_PICKS
     ties = {}

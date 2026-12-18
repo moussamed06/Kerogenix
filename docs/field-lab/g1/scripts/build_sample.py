@@ -73,6 +73,7 @@ def parse_picks(path, wells):
         get = lambda i: line[pos[i]:pos[i + 1]].strip() if pos[i] < len(line) else ""
         num = lambda s: float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s) else None
         out.append({"well": name, "surface": line[27:68].strip(), "obs": int(line[68:74].strip() or 1),
+                    # NB: for PICKS, "tvd_rkb_m" is genuinely RKB-referenced (TVDSS + 54.9 m; e.g. Utsira 882.82 - 827.92 = 54.9)
                     "qlf": line[74:78].strip() or None, "md_rkb_m": num(get(0)), "tvd_rkb_m": num(get(1)),
                     "tvdss_m": None if num(get(2)) is None else -num(get(2)), "twt_ms": num(get(3)),
                     "easting": num(get(6)), "northing": num(get(7))})
@@ -113,7 +114,7 @@ for well in ("F-12", "F-4"):
     pts = []
     for _, r in d.iterrows():
         de, dn = r.offset_east_m, r.offset_north_m
-        pts.append([round(r.md_m + RKB, 2), round(r.inc_deg, 3), round(r.azi_deg, 3), round(r.tvd_rkb_m, 2),
+        pts.append([round(r.md_m + RKB, 2), round(r.inc_deg, 3), round(r.azi_deg, 3), round(r.tvd_msl_m, 2),
                     round(e0 + de * c - dn * s_, 2), round(n0 + de * s_ + dn * c, 2)])
     surveys[well] = {"columns": ["md_rkb_m", "inc_deg", "azi_true_deg", "tvdss_m", "easting", "northing"], "stations": pts}
 dump(envelope("surveys", "measured (definitive directional survey, phase ACTUAL)", [edm_f],

@@ -43,7 +43,8 @@ for k, h in hdr.items():
         fn = f"{outdir}/survey_{n.replace('/', '_').replace(' ', '')}.csv"
         with open(fn, "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["md_m", "inc_deg", "azi_deg", "tvd_rkb_m", "offset_east_m", "offset_north_m"])
+            # EDM TVD is referenced to mean sea level (= TVDSS), NOT RKB; column was formerly mis-named tvd_rkb_m
+            w.writerow(["md_m", "inc_deg", "azi_deg", "tvd_msl_m", "offset_east_m", "offset_north_m"])
             for r in rows:
                 w.writerow([round(r[0] * FT, 3), round(r[1], 4), round(r[2], 4), round(r[3] * FT, 3),
                             round(r[4] * FT, 3), round(r[5] * FT, 3)])

@@ -1,7 +1,8 @@
 // Drawing mode (plan section 6): a static, true-scale section through well F-12, used only when
 // WebGL2 is missing, the context is lost twice, the start-up frame-rate probe fails, or the user asks.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Grid, SceneData } from '../data/scene'
+import type { Grid } from '../data/scene'
+import type { LabelledScene } from '../data/access'
 
 export type DrawReason = 'nowebgl' | 'context' | 'probe' | 'user'
 export const REASON_TEXT: Record<DrawReason, string> = {
@@ -54,20 +55,20 @@ export function spread(ds: number[], gap: number, max: number): number[] {
   return y
 }
 
-export function Drawing({ data, reason, onRetry }: { data: SceneData | null; reason: DrawReason; onRetry: (() => void) | null }) {
+export function Drawing({ scene, reason, onRetry }: { scene: LabelledScene | null; reason: DrawReason; onRetry: (() => void) | null }) {
   const sec = useMemo(() => {
-    if (!data) return null
-    const pts = data.well.points, end = pts[pts.length - 1], len = Math.hypot(end[0], end[2])
+    if (!scene) return null
+    const pts = scene.well.value.points, end = pts[pts.length - 1], len = Math.hypot(end[0], end[2])
     const ux = end[0] / len, uz = end[2] / len
     const az = ((Math.atan2(end[0], -end[2]) * 180) / Math.PI + 360) % 360
     return {
       az, ux, uz,
       well: pts.map((p) => `${(p[0] * ux + p[2] * uz).toFixed(1)},${(-p[1]).toFixed(1)}`).join(' '),
-      picks: groupPicks(data.picks.picks.filter((p) => p.surface !== 'Seabed').map((p) => ({ s: p.x * ux + p.z * uz, d: -p.y, name: p.surface }))),
-      top: path(profile(data.surface, ux, uz, 30)),
-      sea: path(profile(data.seabed, ux, uz, 120)),
+      picks: groupPicks(scene.picks.value.filter((p) => p.surface !== 'Seabed').map((p) => ({ s: p.x * ux + p.z * uz, d: -p.y, name: p.surface }))),
+      top: path(profile(scene.surface.value, ux, uz, 30)),
+      sea: path(profile(scene.seabed.value, ux, uz, 120)),
     }
-  }, [data])
+  }, [scene])
 
   // SVG units per screen pixel, so labels stay LABEL_PX tall at any window size.
   const ref = useRef<SVGSVGElement>(null)
@@ -108,7 +109,7 @@ export function Drawing({ data, reason, onRetry }: { data: SceneData | null; rea
           </ol>
           <figcaption className="mono">
             True scale, no vertical exaggeration. Section line from the F-12 wellhead toward its bottom hole, {Math.round(sec.az)}° from grid north.
-            Seabed: EMODnet, measured. Top Hugin and formation tops: Equinor, interpreted (outlined squares). Well path: reconstructed from the survey.
+            Seabed: EMODnet depths, computed by Kerogenix (datum-transformed). Top Hugin and formation tops: Equinor, interpreted (outlined squares). Well path: computed by Kerogenix from the survey.
           </figcaption>
         </figure>
       ) : <p className="serif">The scene data did not load, so the drawing cannot be shown.</p>}

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { BLOCK, cropToBlock, exaggerate, FRAME, gridMesh, gridSampler, pointAtMd, toScene, type SceneData } from '../src/data/scene'
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'))
-const scene: SceneData = read('../public/data/scene.json')
+const scene: SceneData = read('../data/scene.json')
 const g1picks = read('../../docs/field-lab/g1/sample/well_picks.json').records as
   { well: string; surface: string; md_rkb_m: number; tvdss_m: number; easting: number; northing: number }[]
 const g2 = read('../../docs/field-lab/g2/g2_wells.json') as

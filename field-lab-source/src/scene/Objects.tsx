@@ -1,11 +1,15 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { cropToBlock, exaggerate, gridMesh, type Grid, type Pick, type SceneData } from '../data/scene'
+import type { Labelled } from '../data/meta'
 import { BLOCK_CENTRE, BLOCK_D, BLOCK_W, CLIP_PLANES } from './Block'
 import { MergeStatic } from './merge'
 
 type Sel = (id: string) => void
+/** Frees GPU buffers of a memoised geometry when it is replaced (e.g. a new vertical exaggeration) or unmounted. */
+export function useDisposable<T extends { dispose(): void }>(o: T): T { useEffect(() => () => o.dispose(), [o]); return o }
+
 const pick = (id: string, onSelect: Sel) => (e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(id) }
 
 export interface Palette { ink: string; blue: string; paleBlue: string; orange: string; sea: string; sand: string; steel: string; hull: string }
@@ -36,10 +40,11 @@ export function Ocean({ palette, still, onSelect, segments = 160 }: { palette: P
   )
 }
 
-export function GridSurface({ grid, ve, colorA, colorB, colorM, id, onSelect, wire }: {
-  grid: Grid; ve: number; colorA: string; colorB: string; colorM?: string; id: string; onSelect: Sel; wire?: boolean
+export function GridSurface({ grid: lg, ve, colorA, colorB, colorM, id, onSelect, wire }: {
+  grid: Labelled<Grid>; ve: number; colorA: string; colorB: string; colorM?: string; id: string; onSelect: Sel; wire?: boolean
 }) {
-  const geom = useMemo(() => {
+  const grid = lg.value
+  const geom = useDisposable(useMemo(() => {
     const { positions, indices, ys } = gridMesh(grid, ve)
     const g = new THREE.BufferGeometry()
     g.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -56,15 +61,15 @@ export function GridSurface({ grid, ve, colorA, colorB, colorM, id, onSelect, wi
     g.setAttribute('color', new THREE.BufferAttribute(cols, 3))
     g.computeVertexNormals()
     return g
-  }, [grid, ve, colorA, colorB, colorM])
+  }, [grid, ve, colorA, colorB, colorM]))
+  const wireGeom = useDisposable(useMemo(() => new THREE.WireframeGeometry(geom), [geom]))
   return (
     <group>
       <mesh geometry={geom} onClick={pick(id, onSelect)}>
         <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.8} metalness={0} clippingPlanes={CLIP_PLANES} envMapIntensity={0.3} />
       </mesh>
       {wire && (
-        <lineSegments onClick={pick(id, onSelect)}>
-          <wireframeGeometry args={[geom]} />
+        <lineSegments geometry={wireGeom} onClick={pick(id, onSelect)}>
           <lineBasicMaterial color={'#000000'} transparent opacity={0.14} clippingPlanes={CLIP_PLANES} />
         </lineSegments>
       )}
@@ -72,21 +77,21 @@ export function GridSurface({ grid, ve, colorA, colorB, colorM, id, onSelect, wi
   )
 }
 
-export function Seabed({ data, palette, onSelect, wire = true }: { data: SceneData; palette: Palette; onSelect: Sel; wire?: boolean }) {
+export function Seabed({ grid, palette, onSelect, wire = true }: { grid: Labelled<Grid>; palette: Palette; onSelect: Sel; wire?: boolean }) {
   // Seabed relief is never exaggerated (it is the exaggeration reference).
-  return <GridSurface grid={data.seabed} ve={1} colorA={palette.sand} colorB={palette.sand} id="seabed" onSelect={onSelect} wire={wire} />
+  return <GridSurface grid={grid} ve={1} colorA={palette.sand} colorB={palette.sand} id="seabed" onSelect={onSelect} wire={wire} />
 }
 
-export function TopHugin({ data, ve, palette, onSelect, wire = true }: { data: SceneData; ve: number; palette: Palette; onSelect: Sel; wire?: boolean }) {
-  return <GridSurface grid={data.surface} ve={ve} colorA={'#1b2a7a'} colorM={'#2b8f8c'} colorB={'#e2892c'} id="surface" onSelect={onSelect} wire={wire} />
+export function TopHugin({ grid, ve, palette, onSelect, wire = true }: { grid: Labelled<Grid>; ve: number; palette: Palette; onSelect: Sel; wire?: boolean }) {
+  return <GridSurface grid={grid} ve={ve} colorA={'#1b2a7a'} colorM={'#2b8f8c'} colorB={'#e2892c'} id="surface" onSelect={onSelect} wire={wire} />
 }
 
-export function Well({ data, ve, palette, onSelect }: { data: SceneData; ve: number; palette: Palette; onSelect: Sel }) {
-  const geom = useMemo(() => {
-    const pts = data.well.points.map((p) => new THREE.Vector3(p[0], exaggerate(p[1], ve), p[2]))
+export function Well({ well, ve, palette, onSelect }: { well: Labelled<SceneData['well']>; ve: number; palette: Palette; onSelect: Sel }) {
+  const geom = useDisposable(useMemo(() => {
+    const pts = well.value.points.map((p) => new THREE.Vector3(p[0], exaggerate(p[1], ve), p[2]))
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal')
     return new THREE.TubeGeometry(curve, Math.min(600, pts.length * 3), 4, 10, false)
-  }, [data, ve])
+  }, [well, ve]))
   return (
     <mesh geometry={geom} onClick={pick('well', onSelect)}>
       <meshStandardMaterial color={palette.ink} roughness={0.5} />
@@ -94,10 +99,10 @@ export function Well({ data, ve, palette, onSelect }: { data: SceneData; ve: num
   )
 }
 
-export function Picks({ picks, ve, palette, onSelect }: { picks: Pick[]; ve: number; palette: Palette; onSelect: Sel }) {
+export function Picks({ picks, ve, palette, onSelect }: { picks: Labelled<Pick[]>; ve: number; palette: Palette; onSelect: Sel }) {
   return (
     <group onClick={pick('picks', onSelect)}>
-      {picks.map((p) => (
+      {picks.value.map((p) => (
         <mesh key={p.surface + p.md_rkb_m} position={[p.x, exaggerate(p.y, ve), p.z]}>
           <boxGeometry args={[16, 3, 16]} />
           <meshBasicMaterial color={p.surface.startsWith('Hugin') ? palette.orange : palette.blue} />

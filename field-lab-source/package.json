@@ -5,12 +5,17 @@
   "type": "module",
   "description": "Kerogenix Digital Field Lab (Volve). Source for the built site in ../field-lab/.",
   "scripts": {
+    "manifest": "node scripts/manifest.mjs",
+    "predev": "node scripts/manifest.mjs",
+    "prebuild": "node scripts/manifest.mjs",
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/manifest.mjs",
     "test": "vitest run",
     "shots": "node scripts/shots.mjs",
-    "a11y": "node scripts/a11y.mjs ../docs/field-lab/g4/a11y.json"
+    "a11y": "node scripts/a11y.mjs ../docs/field-lab/g4/a11y.json",
+    "registry": "UPDATE_REGISTRY=1 vitest run tests/registry.test.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

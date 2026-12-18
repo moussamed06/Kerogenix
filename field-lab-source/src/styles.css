@@ -40,9 +40,11 @@
 .cls { flex: none; width: 10px; height: 10px; display: inline-block; box-sizing: border-box }
 .cls.measured { background: var(--ink) }
 .cls.interpreted { border: 1.5px solid var(--ink) }
-.cls.reconstructed { border: 1px solid var(--ink); background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px) }
-.cls.synthetic { border: 1.5px dashed var(--orange); background: var(--orange) }
-.cls.visual { border-radius: 50%; border: 1px solid var(--pale); background: linear-gradient(var(--chalk), var(--edge)) }
+.cls.computed { border: 1px solid var(--ink); background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px) }
+/* simulated: dotted ring with a centre dot, so it never reads as measured (solid) or interpreted (ring) */
+.cls.simulated { border-radius: 2px; border: 1.5px dotted var(--ink); background: radial-gradient(circle, var(--ink) 0 1.5px, transparent 2px) }
+.cls.scenario { border: 1.5px dashed var(--orange); background: var(--orange) }
+.cls.illustrative { border-radius: 50%; border: 1px solid var(--pale); background: linear-gradient(var(--chalk), var(--edge)) }
 @media (max-width: 860px) {
   .fl-grid { grid-template-columns: 1fr }
   .fl-side { border-left: 0; border-top: 1px solid var(--ink); max-height: none }

@@ -1,0 +1,188 @@
+// Data governance (G4.5-0, owner decisions D-G3a/b/c, 18 Dec 2026): the single source of data classes and
+// metadata. Spec: docs/field-lab/g4.5-data-governance-schema.md. docs/field-lab/registry.json is generated
+// from REGISTRY (tests/registry.test.ts) and must never be edited by hand.
+
+/** The five classes, best first. A value that is only arithmetic on its inputs keeps the lowest class of its inputs. */
+export const CLASSES = ['measured', 'interpreted', 'computed', 'simulated', 'illustrative'] as const
+export type DataClass = (typeof CLASSES)[number]
+export const RANK: Record<DataClass, number> = { measured: 0, interpreted: 1, computed: 2, simulated: 3, illustrative: 4 }
+
+export interface SourceRef { dataset: string; path?: string; sha256?: string }
+export interface Step { step: string; script?: string }
+type UnitStatus = 'documented' | 'inferred' | 'unknown'
+
+interface Base {
+  name: string
+  units: string
+  unitStatus: UnitStatus
+  /** Required when unitStatus is 'inferred': the evidence for the unit. */
+  unitEvidence?: string
+  source: SourceRef[]
+  processing: Step[]
+  /** Content hash of the exported file that carries the value, or 'not-exported' until a layer ships it. */
+  datasetVersion: string
+  assumptions: string[]
+  attribution: string
+  /** The class name used in G1–G3 documents and registry v1. */
+  legacyClass?: 'measured' | 'interpreted' | 'reconstructed' | 'synthetic' | 'visual encoding'
+  note?: string
+}
+export type Meta =
+  | (Base & { class: 'measured'; allocated?: boolean })
+  | (Base & { class: 'interpreted'; interpreter: string })
+  | (Base & { class: 'computed'; kind: 'geometry' | 'derived' | 'scenario'; method: string })
+  | (Base & { class: 'simulated'; model: 'operator' | 'kerogenix-rerun'; reportStep: string })
+  | (Base & { class: 'illustrative' })
+
+// ---- shared texts --------------------------------------------------------------------------------------------
+const EQ = 'Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.'
+const SODIR = 'Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate.'
+const EMOD = 'CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM).'
+const NONE = 'None (not data).'
+/** SHA-256 of the scene export: kept equal to data/manifest.json by tests/registry.test.ts. */
+export const SCENE_VERSION = 'sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69'
+const NX = 'not-exported'
+const meta = <M extends Meta>(m: M): M => m
+
+// ---- the registry --------------------------------------------------------------------------------------------
+// Migration from registry v1 (docs/field-lab/g2/registry.json): reconstructed → computed (geometry),
+// synthetic → computed (scenario, D-G3b), visual encoding → illustrative. Seabed corrected from 'measured'
+// (catalog) to computed (geometry): EMODnet depths are cropped and datum-transformed (schema section 5).
+export const REGISTRY = {
+  production_daily: meta({ class: 'measured', allocated: true, legacyClass: 'measured', name: 'Daily production per well',
+    units: 'Sm3, h, bar, degC, %', unitStatus: 'inferred', unitEvidence: 'Volume and hour units documented; bar and degC inferred from values consistent with the PDO (G1 report).',
+    source: [{ dataset: 'Volve production data.xlsx', path: 'Daily' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ,
+    note: 'Per-well volumes are allocated, not metered per well.' }),
+  production_monthly: meta({ class: 'measured', legacyClass: 'measured', name: 'Monthly production per well', units: 'Sm3, h', unitStatus: 'documented',
+    source: [{ dataset: 'Volve production data.xlsx', path: 'Monthly' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ }),
+  regulator_yearly_totals: meta({ class: 'measured', legacyClass: 'measured', name: 'Regulator yearly totals', units: 'MSm3, GSm3', unitStatus: 'documented',
+    source: [{ dataset: 'Sodir FactPages' }], processing: [], datasetVersion: NX, assumptions: [], attribution: SODIR }),
+  wellbore_registry: meta({ class: 'measured', legacyClass: 'measured', name: 'Wellbore registry (dates, purpose, KB, water depth, wellhead)', units: 'm, degrees', unitStatus: 'documented',
+    source: [{ dataset: 'Sodir FactMaps', path: 'layer 205' }], processing: [], datasetVersion: NX, assumptions: [], attribution: SODIR }),
+  survey_stations: meta({ class: 'measured', legacyClass: 'measured', name: 'Directional survey stations (definitive, ACTUAL)', units: 'm, degrees', unitStatus: 'documented',
+    source: [{ dataset: 'Volve F.edm.xml' }], processing: [{ step: 'international feet to metres; EDM MD and TVD referenced to mean sea level', script: 'docs/field-lab/g1/scripts/edm_surveys.py' }],
+    datasetVersion: NX, assumptions: [], attribution: EQ }),
+  trajectory_xyz: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Well path coordinates',
+    method: 'minimum curvature from survey stations; EDM MSL datum; grid convergence −0.948°', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'survey_stations' }], processing: [{ step: 'minimum curvature, grid convergence rotation', script: 'docs/field-lab/g2/scripts/g2_verify.py' }],
+    datasetVersion: NX, assumptions: [], attribution: EQ }),
+  well_picks: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Formation tops (well picks)', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Well_picks_Volve_v1.dat' }], processing: [{ step: 'ED50 / UTM 31N to scene frame', script: 'field-lab-source/pipeline/build_scene_data.py' }],
+    datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ, note: 'Qualifiers FP, NR and ER are shown as reported.' }),
+  perforations: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Perforation intervals', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ, note: 'As reported; F-4 interval 2 has a top only.' }),
+  top_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Top of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',
+    unitEvidence: 'The grid file does not state its Z unit; values tie the metre well picks within 0.39 m at F-12 (gate G2).',
+    source: [{ dataset: 'Hugin_Fm_Top depth horizon' }], processing: [{ step: 'cropped to 900 m around F-12 and F-4; every second inline and crossline', script: 'field-lab-source/pipeline/build_scene_data.py' }],
+    datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ }),
+  base_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Base of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',
+    unitEvidence: 'The grid file does not state its Z unit; unflagged well picks tie it within 6.9 m (G4.5 review, horizon checks).',
+    source: [{ dataset: 'Hugin_Fm_Base depth horizon' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ }),
+  fault_sticks: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Fault sticks (two-way time)', units: 'ms, m', unitStatus: 'documented',
+    source: [{ dataset: 'Volve_Official_Faults.dat' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ }),
+  fault_traces_top_hugin: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Fault traces on Top Hugin',
+    method: 'TWT fault sticks intersected with the Top Hugin TWT horizon; depth from the depth horizon at the crossing (ADR-001)', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'fault_sticks' }, { dataset: 'top_hugin_twt' }, { dataset: 'top_hugin_surface' }],
+    processing: [{ step: 'stick and horizon intersection', script: 'docs/field-lab/g2/scripts/fault_traces.py' }], datasetVersion: NX, assumptions: ['No velocity model is used (ADR-001).'], attribution: EQ }),
+  bathymetry: meta({ class: 'measured', legacyClass: 'measured', name: 'Bathymetry cells (EMODnet DTM, mean depth)', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'EMODnet DTM' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EMOD }),
+  pdo_reservoir_facts: meta({ class: 'measured', legacyClass: 'measured', name: 'Reservoir facts quoted from the PDO', units: 'bar, m, degC, Rm3/Sm3, Sm3/Sm3', unitStatus: 'documented',
+    source: [{ dataset: 'Volve PUD (PDO) 2005' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ, note: 'Quoted as ranges where the PDO gives ranges.' }),
+  water_cut: meta({ class: 'measured', legacyClass: 'measured', name: 'Water cut', units: 'fraction', unitStatus: 'documented',
+    source: [{ dataset: 'production_daily' }], processing: [{ step: 'computed by Kerogenix: Qw / (Qo + Qw), surface volumes' }], datasetVersion: NX, assumptions: [], attribution: EQ }),
+  gor: meta({ class: 'measured', legacyClass: 'measured', name: 'Gas-oil ratio', units: 'Sm3/Sm3', unitStatus: 'documented',
+    source: [{ dataset: 'production_daily' }], processing: [{ step: 'computed by Kerogenix: Qg / Qo' }], datasetVersion: NX, assumptions: [], attribution: EQ }),
+  injection_withdrawal_surface_ratio: meta({ class: 'measured', legacyClass: 'measured', name: 'Injection to withdrawal ratio (surface volumes)', units: 'ratio', unitStatus: 'documented',
+    source: [{ dataset: 'production_daily' }], processing: [{ step: 'computed by Kerogenix: Qwi / (Qo + Qw), surface volumes' }], datasetVersion: NX, assumptions: [], attribution: EQ,
+    note: 'A surface-volume ratio, not reservoir voidage.' }),
+  arps_forecast: meta({ class: 'computed', kind: 'scenario', legacyClass: 'synthetic', name: 'Decline forecast (Arps)',
+    method: 'Arps decline fitted to production history; shown with the label "Scenario: not Volve data" and its assumptions block', units: 'Sm3/d', unitStatus: 'documented',
+    source: [{ dataset: 'production_daily' }], processing: [], datasetVersion: NX, assumptions: ['Assumptions are listed beside the forecast wherever it is shown.'], attribution: EQ }),
+  rig_maersk_inspirer: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Mærsk Inspirer (jack-up rig)',
+    method: 'Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Volve production file (facility name)' }, { dataset: 'Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)' }], processing: [],
+    datasetVersion: 'code:src/scene/Rig.tsx', assumptions: ['Parts other than the cited ones are schematic.'], attribution: EQ }),
+  storage_vessel_navion_saga: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Navion Saga (storage vessel)',
+    method: 'Length and beam cited; hull form, draft, colours, superstructure and position schematic', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Public ship register, IMO 8914740' }], processing: [], datasetVersion: 'code:src/scene/Objects.tsx',
+    assumptions: ['Position and heading are illustrative (A12 open).'], attribution: 'Ship register data (facts).' }),
+  wellheads_template: meta({ class: 'measured', legacyClass: 'measured', name: 'Wellhead positions on the F template', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'wellbore_registry' }, { dataset: 'Volve F.edm.xml' }], processing: [], datasetVersion: NX, assumptions: [], attribution: SODIR, note: 'Positions measured; drawn geometry computed.' }),
+  well_tubes: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Well 15/9-F-12 path', method: 'tube along the minimum-curvature path, drawn 8 m wide',
+    units: 'm', unitStatus: 'documented', source: [{ dataset: 'trajectory_xyz' }], processing: [{ step: 'scene frame', script: 'field-lab-source/pipeline/build_scene_data.py' }],
+    datasetVersion: SCENE_VERSION, assumptions: ['The tube width is not to scale.'], attribution: EQ }),
+  seabed: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Seabed', method: 'EMODnet cells transformed WGS 84 to ED50 / UTM 31N (EPSG:1133), cropped, drawn as a mesh',
+    units: 'm', unitStatus: 'documented', source: [{ dataset: 'bathymetry' }], processing: [{ step: 'datum transform and crop', script: 'field-lab-source/pipeline/build_scene_data.py' }],
+    datasetVersion: SCENE_VERSION, assumptions: ['Cells about 115 m wide, so the seabed is smoothed.'], attribution: EMOD, note: '−90.98 m at the template against the regulator’s 91.0 m.' }),
+  flowline_animation: meta({ class: 'illustrative', legacyClass: 'visual encoding', name: 'Flow animation', units: 'none', unitStatus: 'documented', source: [], processing: [], datasetVersion: NX,
+    assumptions: [], attribution: NONE, note: 'Visual representation of reported daily volumes. Not a fluid-flow simulation; speed and spacing are illustrative.' }),
+  ocean_waves_lighting: meta({ class: 'illustrative', legacyClass: 'visual encoding', name: 'Sea surface', units: 'none', unitStatus: 'documented', source: [], processing: [],
+    datasetVersion: 'code:src/scene/Objects.tsx', assumptions: [], attribution: NONE, note: 'Atmosphere only; waves, colour and light carry no data.' }),
+  block_rock_fill: meta({ class: 'illustrative', name: 'Rock fill of the cut-away block', units: 'none', unitStatus: 'documented', source: [], processing: [],
+    datasetVersion: 'code:src/scene/Block.tsx', assumptions: [], attribution: NONE, note: 'Colour and grain carry no data; the edges follow the seabed and Top Hugin.' }),
+  m1_load_placeholder: meta({ class: 'illustrative', name: 'Milestone 1 load-test placeholders (?load=m1)', units: 'none', unitStatus: 'documented', source: [], processing: [],
+    datasetVersion: 'code:src/scene/Placeholder.tsx', assumptions: [], attribution: NONE, note: 'Grey and orange shapes at Milestone 1 scale for performance tests; not Volve data.' }),
+  background_lighting: meta({ class: 'illustrative', name: 'Background, base and light', units: 'none', unitStatus: 'documented', source: [], processing: [],
+    datasetVersion: 'code:src/app/App.tsx', assumptions: [], attribution: NONE }),
+} as const satisfies Record<string, Meta>
+
+export type PropertyId = keyof typeof REGISTRY
+
+// ---- labelled values -----------------------------------------------------------------------------------------
+declare const brand: unique symbol
+/** A value that cannot exist without its metadata. Only labelled() and derive() create one. */
+export type Labelled<T, C extends DataClass = DataClass> = { readonly id: PropertyId; readonly value: T; readonly meta: Extract<Meta, { class: C }>; readonly [brand]: true }
+
+export function labelled<T>(id: PropertyId, value: T): Labelled<T> {
+  const m = (REGISTRY as Record<string, Meta>)[id]
+  if (!m) throw new Error(`no registry entry for ${String(id)}`)
+  return Object.freeze({ id, value, meta: m }) as unknown as Labelled<T>
+}
+
+/** Lowest class of the inputs (measured > interpreted > computed > simulated > illustrative). */
+export const lowest = (cs: DataClass[]): DataClass => cs.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), 'measured' as DataClass)
+
+/**
+ * A value computed only by arithmetic on labelled inputs. Its registry entry must carry exactly the lowest input
+ * class (the inheritance rule); otherwise this throws, so a derived value can never be filed above its inputs.
+ */
+export function derive<T, I extends Labelled<unknown>[]>(id: PropertyId, fn: (...v: { [K in keyof I]: I[K]['value'] }) => T, ...inputs: I): Labelled<T> {
+  const want = lowest(inputs.map((i) => i.meta.class))
+  const m = (REGISTRY as Record<string, Meta>)[id]
+  if (!m) throw new Error(`no registry entry for ${String(id)}`)
+  if (m.class !== want) throw new Error(`${String(id)} is filed as ${m.class} but its inputs give ${want}`)
+  return labelled(id, fn(...(inputs.map((i) => i.value) as { [K in keyof I]: I[K]['value'] })))
+}
+
+// ---- presentation by class (rule 2: the only place that chooses the class look) ------------------------------
+export const CLASS_TEXT: Record<DataClass, string> = {
+  measured: 'Measured',
+  interpreted: 'Interpreted',
+  computed: 'Computed by Kerogenix',
+  simulated: 'Simulated (operator’s model)',
+  illustrative: 'Illustrative',
+}
+/** CSS class of the legend swatch. Scenario values keep their own approved look whatever their class. */
+export const SWATCH: Record<DataClass | 'scenario', string> = {
+  measured: 'cls measured', interpreted: 'cls interpreted', computed: 'cls computed', simulated: 'cls simulated', illustrative: 'cls illustrative', scenario: 'cls scenario',
+}
+export const swatchFor = (m: Meta): string => (m.class === 'computed' && m.kind === 'scenario' ? SWATCH.scenario : SWATCH[m.class])
+/** Fixed text of the banner every simulated value carries (rule 3). */
+export const SIMULATED_BANNER = 'Simulation model output — not measurement'
+
+/** registry.json v2, generated from REGISTRY. */
+export function registryJson(asOf: string) {
+  return {
+    version: 2,
+    as_of: asOf,
+    generated_from: 'field-lab-source/src/data/meta.ts (do not edit by hand)',
+    classes: CLASSES,
+    rules: [
+      'A value that is only arithmetic on its inputs keeps the lowest class of its inputs (measured > interpreted > computed > simulated > illustrative) and records the formula.',
+      'Anything computed by Kerogenix with a method or assumption is class computed and names its method.',
+      'Every simulated value shows the banner "' + SIMULATED_BANNER + '".',
+      'Exaggeration, decimation and simplification are disclosed where shown.',
+    ],
+    entries: Object.entries(REGISTRY).map(([id, m]) => ({ id, ...m })),
+  }
+}

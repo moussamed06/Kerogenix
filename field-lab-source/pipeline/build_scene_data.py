@@ -1,5 +1,5 @@
 """Build data/scene.json for the Field Lab prototype (G3) from the G1 validated sample and the EMODnet crop.
-Usage (from field-lab-source/): python3 -I pipeline/build_scene_data.py ../docs/field-lab/g1/sample pipeline/raw/emodnet_mean.tif public/data/scene.json
+Usage (from field-lab-source/): python3 -I pipeline/build_scene_data.py ../docs/field-lab/g1/sample pipeline/raw/emodnet_mean.tif data/scene.json (then npm run manifest)
 Scene frame (ADR in docs/field-lab/g2/G2-gate-report.md, section 2): origin = F template centre
 E 435049.98, N 6478563.52 (ED50 / UTM 31N, EPSG:23031), y = 0 at MSL; x = east, y = up, z = south.
 """

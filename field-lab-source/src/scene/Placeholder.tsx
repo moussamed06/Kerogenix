@@ -2,10 +2,11 @@
 // before the full scene is built. Nothing here is Volve data and none of it is shown without ?load=m1.
 // Scale (plan section 5): 8 Milestone 1 wells, a second horizon, fault traces, risers and flowlines,
 // about 12 components. Architecture under test: one mesh per selectable object, fault traces merged.
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { exaggerate, type Grid, type SceneData } from '../data/scene'
-import { GridSurface, type Palette } from './Objects'
+import { GridSurface, useDisposable, type Palette } from './Objects'
+import { labelled } from '../data/meta'
 
 const N_WELLS = 8, N_FAULTS = 66, N_COMPONENTS = 12
 
@@ -18,13 +19,14 @@ export function PlaceholderLoad({ data, ve, palette, wire = true }: { data: Scen
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal')
     return new THREE.TubeGeometry(curve, Math.min(600, pts.length * 3), 4, 10, false)
   }), [data, ve])
+  useEffect(() => () => wells.forEach((g) => g.dispose()), [wells])
 
-  const base: Grid = useMemo(() => ({
+  const base = useMemo(() => labelled<Grid>('m1_load_placeholder', {
     rows: data.surface.rows, cols: data.surface.cols,
     nodes: data.surface.nodes.map((r) => r.map((n) => (n ? [n[0], n[1] - 120, n[2]] : null))),
   }), [data])
 
-  const faults = useMemo(() => {
+  const faults = useDisposable(useMemo(() => {
     const r = rng(7), seg: number[] = []
     for (let f = 0; f < N_FAULTS; f++) {
       let x = (r() - 0.5) * 3000, z = (r() - 0.5) * 3000
@@ -35,7 +37,7 @@ export function PlaceholderLoad({ data, ve, palette, wire = true }: { data: Scen
       }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); return g
-  }, [ve])
+  }, [ve]))
 
   const flowlines = useMemo(() => Array.from({ length: N_WELLS + 2 }, (_, i) => {
     const riser = i >= N_WELLS, a = (i / N_WELLS) * Math.PI * 2
@@ -44,6 +46,7 @@ export function PlaceholderLoad({ data, ve, palette, wire = true }: { data: Scen
       : [new THREE.Vector3(Math.cos(a) * 20, -91, Math.sin(a) * 20), new THREE.Vector3(-300, -91, -700 + i * 10), new THREE.Vector3(-640, -91, -1490)]
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, 1.5, 8, false)
   }), [])
+  useEffect(() => () => flowlines.forEach((g) => g.dispose()), [flowlines])
 
   return (
     <group name="placeholder-m1">
