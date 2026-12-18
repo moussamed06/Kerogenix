@@ -1,0 +1,118 @@
+# Kerogenix: whole-project roadmap
+
+**Updated:** 18 Dec 2026. **Owner:** Moussa. **Builder:** Claude (director's role, under the owner's delegation of 5 Dec 2026).
+**Detail for the current work:** [`field-lab/g4.5-execution-roadmap.md`](field-lab/g4.5-execution-roadmap.md). This file is the map of everything; that one is the step-by-step for G4.5.
+
+## 1. What Kerogenix is
+
+A free website for every petroleum engineering student. It has two parts:
+1. **The site:** the landing page (scroll down a real well), the chapters, the study tools and the book. It is static HTML, in 5 languages.
+2. **The Digital Field Lab:** a 3D, data-true model of the Volve field (Equinor open data) at `/field-lab/`, built from `field-lab-source/`.
+
+## 2. The site: done and open
+
+**Done (on `main`):**
+- **Landing page** `index.html`: the well-descent journey with a depth counter, casing shoes as chapters and the log track drawing itself (brief: `docs/brief/BRIEF.md`).
+- **Chapters:**
+  - what-is;
+  - specialties: 7 pages, plus an index;
+  - opportunities, tools, leaders, countries, influence;
+  - future, sustainability, ai.
+- **Study tools:** glossary, flashcards, quiz, calculators, PetroBowl, roadmap page, sources.
+- **Book:** *Petroleum Geology, Mineralogy, Petrography*, in HTML chapters and a PDF; French and Arabic editions merged.
+- **Languages:** English, French, Arabic, German and Spanish page sets (`fr/`, `ar/`, `de/`, `es/`).
+- **Fact corrections against primary sources**, merged (PR 39).
+- **Marketing kit** (`marketing/`): posters, video, captions.
+
+**Open site items:**
+
+| Item | State | When |
+|---|---|---|
+| PetroBowl check fails on `main` | `docs/petrobowl-questions.md` still holds placeholder questions; the CI check flags them | next site task (separate from the Field Lab) |
+| Sidebar tile contrast (site-wide) | Found in G4, approved as a separate task | next site task |
+| `sources.html` entries for the Field Lab | Deferred to G5 (G4 decision) | G5 |
+| Merge the Field Lab branch into `main` | Branch `claude/zealous-cannon-gpvczi` (from `claude/nice-goodall-8gvdoe`) | after G5 approval, by pull request |
+| Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
+| Field Lab link in the site navigation and in the 4 translations | Not started | G5 |
+
+## 3. The Field Lab: milestones
+
+The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five milestones. G4.5 has since pulled some Milestone 2 and 4 work forward. This is the current plan.
+
+### Milestone 1: Volve in 3D, data-true (in progress)
+
+| Gate | What | State |
+|---|---|---|
+| G1 | Data acquisition: 36 files, 132 MB, checksums, reconciled with the regulator | Approved 16 Dec |
+| G2 | Petroleum and coordinate checks (CRS, datums, wellheads, trajectories, faults ADR-001) | Approved 16 Dec |
+| G3 | Visual prototype | Approved 16 Dec |
+| G4 | Performance, accessibility, security | Approved 18 Dec, conditions G4-C1 to C7 |
+| G4.5-0 | Foundations: data classes, safe loading, CI hardening, 3×3 bench | Approved 18 Dec |
+| G4.5a | Inventory of Eclipse and log folders; 74 files copied and hashed inside Databricks | Approved 18 Dec |
+| **G4.5b** | **Next.** Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history (scenario), source rock, maturity and migration (scenario or illustrative), plate position. Every value is cited or not shown | Not started |
+| G4.5c | Well logs: log tracks and one curve along the well in 3D (pulled forward from M2). Datum gate first | Ready to start |
+| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Ready to start |
+| G4.5e | Location map inset | Any time; owner decision on Google tiles |
+| **G5** | **Integration**: tour, inspector, dashboard, well and property selection, time playback, Sources panel and `sources.html`, accessibility (VoiceOver and NVDA), phone timing; then merge to `main` | After G4.5b–d |
+
+**Milestone 1 ends** when G5 is approved and the lab is merged and live.
+
+### Milestone 2: wells in depth
+
+- **Well schematics:** completion strings from the Volve well technical data. That folder is not yet inventoried, so it needs its own inventory gate, like G4.5a.
+- **More log tracks** beyond G4.5c's first set, for example the LWD curves that are DLIS-only. This needs the DLIS reader decision (dlisio, LGPL, external).
+- **Formation tops per well** in the inspector; more guided tours.
+- **Depends on:** the M1 data pipeline and the G4.5c datum gate.
+
+### Milestone 3: engineering sandbox
+
+- Material balance with PVT, IPR and nodal analysis, waterflood what-ifs.
+- All of these are **synthetic** and clearly marked; they run in Web Workers if needed.
+- Rapier physics may be used here, per ADR-002 and the approved physics architecture. Any scenario ships with its CI validation (closed-form checks, invariants, golden hash).
+- **Depends on:** the M1 simulation layer (G4.5d).
+
+### Milestone 4: advanced visualisation and accounts
+
+What I will do in M4:
+1. **Property volumes and slices** from the Eclipse grid (porosity, permeability, saturation over time). These come in a separate VTK.js view (BSD-3), next to the main scene. They build on G4.5d's pilot and conversion.
+2. **Seismic slices.** Volve seismic is multi-terabyte (ST10010 alone is a 2.8 TB zip). It needs:
+   - its own inventory and licence gate;
+   - a small, decimated cube or a few inlines and crosslines prepared inside Databricks;
+   - an owner decision on the compute cost.
+
+   Raw seismic never enters the repository.
+3. **WebGPU renderer path**, with the current WebGL2 path kept as the fallback, and the 3×3 CI bench extended to both.
+4. **Accounts and progress (optional, owner decision):**
+   - Fastify, zod validation and rate limiting, with managed authentication;
+   - PostgreSQL with least-privilege roles and secrets in Vercel environment variables.
+
+   This would be the first backend in the project, so it needs a security review and a privacy page before launch.
+5. **Gates:** like M1, each part has a gate report, an independent review and owner approval. Budgets are re-measured, because volumes are the heaviest data so far.
+
+**Depends on:** M2, and the owner's decisions on accounts and seismic compute.
+
+### Milestone 5: second field
+
+- **Huldra**, as a gas-depletion comparison to Volve, built from regulator data. Its geology is clearly declared illustrative, because no open subsurface dataset like Volve's exists for it.
+
+## 4. Rules that apply to every milestone
+
+- **Approvals:** every gate has a report, an independent subagent review of that report, and explicit owner approval before the next starts.
+- **Downloads:** no data download before an inventory and licence check.
+- **Raw data:** raw Volve files stay in the owner's Databricks volume. Only small derived exports are committed, with provenance and checksums.
+- **Labels:** every value on screen carries its class (measured, interpreted, reconstructed, computed, illustrative) and its source. Scenarios are labelled as scenarios. Nothing is shown as a Volve measurement without a source.
+- **Credit:** Equinor and the former Volve licence partners are credited, and the terms are linked, everywhere Volve data is shown.
+- **Models:** Opus for data, decisions and reviews; Haiku or Sonnet helpers for routine work.
+- **Benchmark baseline:** `main` has no branch protection (the owner's choice). Each session checks the history of the benchmark baseline files before it trusts a benchmark result.
+
+## 5. Open owner decisions
+
+| Decision | Milestone |
+|---|---|
+| Colour of negative thickness; tolerance VB-7 | M1 (G4.5b) |
+| Log thresholds VC-2 and VC-8 | M1 (G4.5c) |
+| Simulation budgets after the pilot | M1 (G4.5d) |
+| Location map: default only, or with Google tiles (D-M1) | M1 (G4.5e) |
+| G5 scope amendment (D-G5) | M1 |
+| DLIS reader | M2 |
+| Accounts and backend; seismic compute cost | M4 |
