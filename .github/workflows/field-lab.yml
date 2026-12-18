@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same ref cancels the stale run (the bench job alone takes about 55 minutes).
+# A newer push to the same ref cancels the stale run (the bench job alone takes about 80 minutes).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -91,7 +91,7 @@ jobs:
   # (the commit in docs/bench/ci-baseline.json) is measured in the same job, before and after the new build.
   # Fails if the new median frame time is more than 15% above the baseline runs' mean, or a hard budget fails.
   # To re-baseline after the owner approves a new look, change "commit" in ci-baseline.json.
-  # Documentation-only pushes skip the bench job (it is the 55-minute one). A job-level check is used instead of
+  # Documentation-only pushes skip the bench job (it is the 80-minute one). A job-level check is used instead of
   # workflow-level paths-ignore, which would also skip build-test, licences, python-audit and accessibility.
   # "Documentation" = docs/** (but not docs/bench/**, the baseline) and *.md; the workflow file itself always counts as code.
   # The diff is taken from the last fully successful run on the branch (fail safe: none found means the bench runs).
@@ -155,14 +155,21 @@ jobs:
       - name: Check out the approved baseline build
         run: git worktree add --detach ${{ runner.temp }}/base "$(node -p "require('../docs/bench/ci-baseline.json').commit")"
       # M1 load, tier 0, 1920x1080: lighter cases sit at the 60 fps cap on fast runners, which hides regressions.
+      # G45-0-CI2 (approved 2026-12-18): three interleaved runs per build, medians compared (bench-compare.mjs).
       - name: Baseline build, run 1
         run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
-      - name: New build (also checks draw calls, triangles, JS, transfer and memory)
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/bench-ci.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080
+      - name: New build, run 1 (also checks draw calls, triangles, JS, transfer and memory)
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-1.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080
       - name: Baseline build, run 2
         run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
-      - name: Compare on the same runner
-        run: node scripts/bench-compare.mjs --base ${{ runner.temp }}/base-1.json,${{ runner.temp }}/base-2.json --new ${{ runner.temp }}/bench-ci.json --out ${{ runner.temp }}/regression.json
+      - name: New build, run 2
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: Baseline build, run 3
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: New build, run 3
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: Compare medians on the same runner
+        run: node scripts/bench-compare.mjs --base ${{ runner.temp }}/base-1.json,${{ runner.temp }}/base-2.json,${{ runner.temp }}/base-3.json --new ${{ runner.temp }}/new-1.json,${{ runner.temp }}/new-2.json,${{ runner.temp }}/new-3.json --out ${{ runner.temp }}/regression.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
