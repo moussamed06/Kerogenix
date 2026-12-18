@@ -41,6 +41,9 @@ const EMOD = 'CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymet
 const NONE = 'None (not data).'
 /** SHA-256 of the scene export: kept equal to data/manifest.json by tests/registry.test.ts. */
 export const SCENE_VERSION = 'sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69'
+/** SHA-256 of the thickness binary (Top, Base, TVT) and of the fault-trace export: kept equal to data/manifest.json by tests/registry.test.ts. */
+export const THICKNESS_VERSION = 'sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32'
+export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e'
 const NX = 'not-exported'
 const meta = <M extends Meta>(m: M): M => m
 
@@ -77,13 +80,24 @@ export const REGISTRY = {
     datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ }),
   base_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Base of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',
     unitEvidence: 'The grid file does not state its Z unit; unflagged well picks tie it within 6.9 m (G4.5 review, horizon checks).',
-    source: [{ dataset: 'Hugin_Fm_Base depth horizon' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ }),
+    source: [{ dataset: 'Hugin_Fm_Base depth horizon' }], processing: [{ step: 'cropped to the scene block; Uint16 quantisation, error at most 4 mm', script: 'field-lab-source/pipeline/build_thickness.py' }],
+    datasetVersion: THICKNESS_VERSION, assumptions: [], attribution: EQ }),
+  hugin_thickness_gross: meta({ class: 'interpreted', interpreter: 'Equinor', name: 'true vertical thickness (TVT), gross; not stratigraphic thickness', units: 'm', unitStatus: 'inferred',
+    unitEvidence: 'The grid files do not state their Z unit; unflagged in-block well picks tie both grids within 6.9 m, so metres TVDSS positive down (G4.5 review).',
+    source: [{ dataset: 'Hugin_Fm_Top depth horizon' }, { dataset: 'Hugin_Fm_Base depth horizon' }],
+    processing: [{ step: 'computed by Kerogenix: Base − Top at identical IL/XL nodes; no interpolation; negative values kept, never clipped', script: 'field-lab-source/pipeline/build_thickness.py' }],
+    datasetVersion: THICKNESS_VERSION, assumptions: ['Gross vertical thickness between two surfaces, not stratigraphic thickness.', 'Where Base lies above Top the value is negative and shown as such.'],
+    attribution: EQ, note: '1,301 of 36,875 block nodes are negative, in a band near the south face next to fault F3.' }),
   fault_sticks: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Fault sticks (two-way time)', units: 'ms, m', unitStatus: 'documented',
     source: [{ dataset: 'Volve_Official_Faults.dat' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EQ }),
   fault_traces_top_hugin: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Fault traces on Top Hugin',
     method: 'TWT fault sticks intersected with the Top Hugin TWT horizon; depth from the depth horizon at the crossing (ADR-001)', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'fault_sticks' }, { dataset: 'top_hugin_twt' }, { dataset: 'top_hugin_surface' }],
-    processing: [{ step: 'stick and horizon intersection', script: 'docs/field-lab/g2/scripts/fault_traces.py' }], datasetVersion: NX, assumptions: ['No velocity model is used (ADR-001).'], attribution: EQ }),
+    processing: [{ step: 'stick and horizon intersection', script: 'field-lab-source/pipeline/build_faults.py' }], datasetVersion: FAULTS_VERSION, assumptions: ['No velocity model is used (ADR-001).', 'Not all faults are mapped.'], attribution: EQ }),
+  fault_traces_base_hugin: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Fault traces on Base Hugin',
+    method: 'TWT fault sticks intersected with the Base Hugin TWT horizon; depth from the depth horizon at the crossing (ADR-001)', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'fault_sticks' }, { dataset: 'base_hugin_twt' }, { dataset: 'base_hugin_surface' }],
+    processing: [{ step: 'stick and horizon intersection', script: 'field-lab-source/pipeline/build_faults.py' }], datasetVersion: FAULTS_VERSION, assumptions: ['No velocity model is used (ADR-001).', 'Not all faults are mapped.'], attribution: EQ }),
   bathymetry: meta({ class: 'measured', legacyClass: 'measured', name: 'Bathymetry cells (EMODnet DTM, mean depth)', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'EMODnet DTM' }], processing: [], datasetVersion: NX, assumptions: [], attribution: EMOD }),
   pdo_reservoir_facts: meta({ class: 'measured', legacyClass: 'measured', name: 'Reservoir facts quoted from the PDO', units: 'bar, m, degC, Rm3/Sm3, Sm3/Sm3', unitStatus: 'documented',

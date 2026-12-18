@@ -1,0 +1,444 @@
+{
+ "id": "burial_f12",
+ "class": "computed",
+ "kind": "scenario",
+ "banner": "Scenario: not Volve data",
+ "well": "NO 15/9-F-12",
+ "method": "decompaction (backstripping without isostasy), Sclater & Christie 1980 constants",
+ "assumptions": [
+  "no erosion modelled (the Draupne pick at F-12 is flagged ER: some erosion is likely)",
+  "unit boundary ages are chosen inside the published stage ranges",
+  "hiatus where units are absent (e.g. Cromer Knoll Gp)",
+  "paleo-water depth, sea level and isostasy ignored: depths are below the sea floor of the time",
+  "partly deposited units grow linearly in solid thickness"
+ ],
+ "inputs": [
+  {
+   "dataset": "well_picks.json",
+   "sha256": "86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e"
+  }
+ ],
+ "sources": [
+  "Sclater J.G., Christie P.A.F. (1980) J. Geophys. Res. 85(B7) 3711-3739, doi:10.1029/JB085iB07p03711",
+  "NW European Stratigraphic Lexicon (NPD bulletins); ICS chart v2024-12 (Cohen et al. 2013, updated)"
+ ],
+ "layers": [
+  {
+   "name": "Nordland Gp (above Utsira)",
+   "lith": "shale",
+   "start_ma": 3.0,
+   "end_ma": 0.0,
+   "present_top": 0.0,
+   "present_base": 736.82,
+   "solid": 349.87
+  },
+  {
+   "name": "Utsira Fm",
+   "lith": "sandstone",
+   "start_ma": 11.63,
+   "end_ma": 3.0,
+   "present_top": 736.82,
+   "present_base": 918.78,
+   "solid": 110.65
+  },
+  {
+   "name": "Hordaland Gp (incl. unpicked Paleocene shales)",
+   "lith": "shale",
+   "start_ma": 59.0,
+   "end_ma": 15.98,
+   "present_top": 918.78,
+   "present_base": 2305.22,
+   "solid": 994.51
+  },
+  {
+   "name": "Ty Fm",
+   "lith": "sandstone",
+   "start_ma": 63.0,
+   "end_ma": 59.0,
+   "present_top": 2305.22,
+   "present_base": 2440.3,
+   "solid": 100.2
+  },
+  {
+   "name": "Ekofisk and Tor (chalk)",
+   "lith": "chalk",
+   "start_ma": 72.2,
+   "end_ma": 63.0,
+   "present_top": 2440.3,
+   "present_base": 2585.97,
+   "solid": 128.54
+  },
+  {
+   "name": "Hod Fm",
+   "lith": "chalk",
+   "start_ma": 93.9,
+   "end_ma": 72.2,
+   "present_top": 2585.97,
+   "present_base": 2713.16,
+   "solid": 113.62
+  },
+  {
+   "name": "Heather Fm",
+   "lith": "shale",
+   "start_ma": 158.0,
+   "end_ma": 149.2,
+   "present_top": 2713.16,
+   "present_base": 2727.29,
+   "solid": 11.91
+  },
+  {
+   "name": "Hugin Fm",
+   "lith": "sandstone",
+   "start_ma": 168.2,
+   "end_ma": 158.0,
+   "present_top": 2727.29,
+   "present_base": 2818.53,
+   "solid": 70.09
+  },
+  {
+   "name": "Sleipner Fm",
+   "lith": "shaly sand",
+   "start_ma": 170.9,
+   "end_ma": 168.2,
+   "present_top": 2818.53,
+   "present_base": 2852.57,
+   "solid": 27.73
+  }
+ ],
+ "steps": [
+  {
+   "age_ma": 0.0,
+   "column": [
+    {
+     "name": "Nordland Gp (above Utsira)",
+     "top_m": 0.0,
+     "base_m": 736.8
+    },
+    {
+     "name": "Utsira Fm",
+     "top_m": 736.8,
+     "base_m": 918.8
+    },
+    {
+     "name": "Hordaland Gp (incl. unpicked Paleocene shales)",
+     "top_m": 918.8,
+     "base_m": 2305.2
+    },
+    {
+     "name": "Ty Fm",
+     "top_m": 2305.2,
+     "base_m": 2440.3
+    },
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 2440.3,
+     "base_m": 2586.0
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 2586.0,
+     "base_m": 2713.2
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 2713.2,
+     "base_m": 2727.3
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 2727.3,
+     "base_m": 2818.5
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 2818.5,
+     "base_m": 2852.6
+    }
+   ]
+  },
+  {
+   "age_ma": 3.0,
+   "column": [
+    {
+     "name": "Utsira Fm",
+     "top_m": 0.0,
+     "base_m": 211.3
+    },
+    {
+     "name": "Hordaland Gp (incl. unpicked Paleocene shales)",
+     "top_m": 211.3,
+     "base_m": 1828.8
+    },
+    {
+     "name": "Ty Fm",
+     "top_m": 1828.8,
+     "base_m": 1970.6
+    },
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 1970.6,
+     "base_m": 2124.3
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 2124.3,
+     "base_m": 2257.6
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 2257.6,
+     "base_m": 2272.5
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 2272.5,
+     "base_m": 2367.5
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 2367.5,
+     "base_m": 2403.1
+    }
+   ]
+  },
+  {
+   "age_ma": 11.63,
+   "column": [
+    {
+     "name": "Hordaland Gp (incl. unpicked Paleocene shales)",
+     "top_m": 0.0,
+     "base_m": 1714.6
+    },
+    {
+     "name": "Ty Fm",
+     "top_m": 1714.6,
+     "base_m": 1858.2
+    },
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 1858.2,
+     "base_m": 2014.4
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 2014.4,
+     "base_m": 2149.6
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 2149.6,
+     "base_m": 2164.7
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 2164.7,
+     "base_m": 2260.7
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 2260.7,
+     "base_m": 2296.7
+    }
+   ]
+  },
+  {
+   "age_ma": 15.98,
+   "column": [
+    {
+     "name": "Hordaland Gp (incl. unpicked Paleocene shales)",
+     "top_m": 0.0,
+     "base_m": 1714.6
+    },
+    {
+     "name": "Ty Fm",
+     "top_m": 1714.6,
+     "base_m": 1858.2
+    },
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 1858.2,
+     "base_m": 2014.4
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 2014.4,
+     "base_m": 2149.6
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 2149.6,
+     "base_m": 2164.7
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 2164.7,
+     "base_m": 2260.7
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 2260.7,
+     "base_m": 2296.7
+    }
+   ]
+  },
+  {
+   "age_ma": 59.0,
+   "column": [
+    {
+     "name": "Ty Fm",
+     "top_m": 0.0,
+     "base_m": 191.8
+    },
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 191.8,
+     "base_m": 479.1
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 479.1,
+     "base_m": 690.5
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 690.5,
+     "base_m": 711.8
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 711.8,
+     "base_m": 828.2
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 828.2,
+     "base_m": 874.6
+    }
+   ]
+  },
+  {
+   "age_ma": 63.0,
+   "column": [
+    {
+     "name": "Ekofisk and Tor (chalk)",
+     "top_m": 0.0,
+     "base_m": 340.0
+    },
+    {
+     "name": "Hod Fm",
+     "top_m": 340.0,
+     "base_m": 570.5
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 570.5,
+     "base_m": 592.9
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 592.9,
+     "base_m": 711.9
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 711.9,
+     "base_m": 759.8
+    }
+   ]
+  },
+  {
+   "age_ma": 72.2,
+   "column": [
+    {
+     "name": "Hod Fm",
+     "top_m": 0.0,
+     "base_m": 306.3
+    },
+    {
+     "name": "Heather Fm",
+     "top_m": 306.3,
+     "base_m": 332.0
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 332.0,
+     "base_m": 457.2
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 457.2,
+     "base_m": 509.0
+    }
+   ]
+  },
+  {
+   "age_ma": 93.9,
+   "column": [
+    {
+     "name": "Heather Fm",
+     "top_m": 0.0,
+     "base_m": 31.7
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 31.7,
+     "base_m": 165.8
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 165.8,
+     "base_m": 223.5
+    }
+   ]
+  },
+  {
+   "age_ma": 149.2,
+   "column": [
+    {
+     "name": "Heather Fm",
+     "top_m": 0.0,
+     "base_m": 31.7
+    },
+    {
+     "name": "Hugin Fm",
+     "top_m": 31.7,
+     "base_m": 165.8
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 165.8,
+     "base_m": 223.5
+    }
+   ]
+  },
+  {
+   "age_ma": 158.0,
+   "column": [
+    {
+     "name": "Hugin Fm",
+     "top_m": 0.0,
+     "base_m": 135.1
+    },
+    {
+     "name": "Sleipner Fm",
+     "top_m": 135.1,
+     "base_m": 193.5
+    }
+   ]
+  },
+  {
+   "age_ma": 168.2,
+   "column": [
+    {
+     "name": "Sleipner Fm",
+     "top_m": 0.0,
+     "base_m": 62.1
+    }
+   ]
+  },
+  {
+   "age_ma": 170.9,
+   "column": []
+  }
+ ]
+}

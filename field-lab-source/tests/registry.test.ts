@@ -1,7 +1,7 @@
 // G4.5-0 governance (D-G3a/b/c): the registry is the single source of classes; registry.json is generated from it.
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { CLASSES, derive, labelled, lowest, REGISTRY, registryJson, SCENE_VERSION, SWATCH, type Meta } from '../src/data/meta'
+import { CLASSES, derive, FAULTS_VERSION, THICKNESS_VERSION, labelled, lowest, REGISTRY, registryJson, SCENE_VERSION, SWATCH, type Meta } from '../src/data/meta'
 import { CATALOG } from '../src/catalog'
 
 const REG_PATH = new URL('../../docs/field-lab/registry.json', import.meta.url)
@@ -56,6 +56,22 @@ describe('registry', () => {
     expect(SWATCH.simulated).not.toBe(SWATCH.measured)
     const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
     for (const k of [...CLASSES, 'scenario']) expect(css, k).toContain(`.cls.${k} {`)
+  })
+})
+
+describe('G4.5b exports', () => {
+  it('thickness and fault versions equal the manifest hashes', () => {
+    const man = JSON.parse(readFileSync(new URL('../public/data/manifest.json', import.meta.url), 'utf8'))
+    expect(THICKNESS_VERSION).toBe('sha256:' + man.files.thickness.sha256)
+    expect(FAULTS_VERSION).toBe('sha256:' + man.files.faults.sha256)
+    for (const id of ['hugin_thickness_gross', 'base_hugin_surface'] as const) expect(REGISTRY[id].datasetVersion).toBe(THICKNESS_VERSION)
+    for (const id of ['fault_traces_top_hugin', 'fault_traces_base_hugin'] as const) expect(REGISTRY[id].datasetVersion).toBe(FAULTS_VERSION)
+  })
+  it('thickness is Interpreted (inheritance rule), labelled as gross TVT, with its processing note', () => {
+    const t = REGISTRY.hugin_thickness_gross
+    expect(t.class).toBe('interpreted')
+    expect(t.name).toBe('true vertical thickness (TVT), gross; not stratigraphic thickness')
+    expect(t.processing[0].step).toContain('computed by Kerogenix')
   })
 })
 

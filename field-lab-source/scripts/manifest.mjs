@@ -6,6 +6,9 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 
 const SRC = new URL('../data/', import.meta.url), OUT = new URL('../public/data/', import.meta.url)
 const FILES = { scene: 'scene.json' } // dataset key -> export in data/
+// Versioned exports (G4.5b): the pipeline names them <stem>.<first 16 hex of SHA-256>.<ext>. Exactly one per key; the name is checked
+// against the content hash, so a stale or hand-edited file stops the build. The browser still loads them only through the manifest.
+const VERSIONED = { thickness: /^thickness\.[0-9a-f]{16}\.bin$/, thickness_meta: /^thickness-meta\.[0-9a-f]{16}\.json$/, faults: /^faults\.[0-9a-f]{16}\.json$/ }
 
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true })
 const files = {}
@@ -14,6 +17,15 @@ for (const [key, name] of Object.entries(FILES)) {
   const [stem, ext] = name.split(/\.(?=[^.]+$)/), path = `${stem}.${sha256.slice(0, 16)}.${ext}`
   writeFileSync(new URL(path, OUT), buf)
   files[key] = { path, sha256, bytes: buf.length }
+}
+for (const [key, re] of Object.entries(VERSIONED)) {
+  const found = readdirSync(SRC).filter((n) => re.test(n))
+  if (found.length !== 1) throw new Error(`manifest: expected one ${key} export in data/, found ${found.length}`)
+  const name = found[0], buf = readFileSync(new URL(name, SRC)), sha256 = createHash('sha256').update(buf).digest('hex')
+  // thickness.bin is named by its own content hash; the JSON exports are named by theirs too (build scripts hash the file text)
+  if (!name.includes(sha256.slice(0, 16))) throw new Error(`manifest: ${name} does not carry its content hash ${sha256.slice(0, 16)}`)
+  writeFileSync(new URL(name, OUT), buf)
+  files[key] = { path: name, sha256, bytes: buf.length }
 }
 writeFileSync(new URL('manifest.json', OUT), JSON.stringify({ version: 1, files }, null, 1) + '\n')
 console.log('manifest:', readdirSync(OUT).join(', '))

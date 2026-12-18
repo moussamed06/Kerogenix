@@ -217,10 +217,45 @@
      "dataset": "Hugin_Fm_Base depth horizon"
     }
    ],
-   "processing": [],
-   "datasetVersion": "not-exported",
+   "processing": [
+    {
+     "step": "cropped to the scene block; Uint16 quantisation, error at most 4 mm",
+     "script": "field-lab-source/pipeline/build_thickness.py"
+    }
+   ],
+   "datasetVersion": "sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "hugin_thickness_gross",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "true vertical thickness (TVT), gross; not stratigraphic thickness",
+   "units": "m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The grid files do not state their Z unit; unflagged in-block well picks tie both grids within 6.9 m, so metres TVDSS positive down (G4.5 review).",
+   "source": [
+    {
+     "dataset": "Hugin_Fm_Top depth horizon"
+    },
+    {
+     "dataset": "Hugin_Fm_Base depth horizon"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: Base − Top at identical IL/XL nodes; no interpolation; negative values kept, never clipped",
+     "script": "field-lab-source/pipeline/build_thickness.py"
+    }
+   ],
+   "datasetVersion": "sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+   "assumptions": [
+    "Gross vertical thickness between two surfaces, not stratigraphic thickness.",
+    "Where Base lies above Top the value is negative and shown as such."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "1,301 of 36,875 block nodes are negative, in a band near the south face next to fault F3."
   },
   {
    "id": "fault_sticks",
@@ -263,12 +298,46 @@
    "processing": [
     {
      "step": "stick and horizon intersection",
-     "script": "docs/field-lab/g2/scripts/fault_traces.py"
+     "script": "field-lab-source/pipeline/build_faults.py"
     }
    ],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e",
    "assumptions": [
-    "No velocity model is used (ADR-001)."
+    "No velocity model is used (ADR-001).",
+    "Not all faults are mapped."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_traces_base_hugin",
+   "class": "computed",
+   "kind": "geometry",
+   "legacyClass": "reconstructed",
+   "name": "Fault traces on Base Hugin",
+   "method": "TWT fault sticks intersected with the Base Hugin TWT horizon; depth from the depth horizon at the crossing (ADR-001)",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "fault_sticks"
+    },
+    {
+     "dataset": "base_hugin_twt"
+    },
+    {
+     "dataset": "base_hugin_surface"
+    }
+   ],
+   "processing": [
+    {
+     "step": "stick and horizon intersection",
+     "script": "field-lab-source/pipeline/build_faults.py"
+    }
+   ],
+   "datasetVersion": "sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e",
+   "assumptions": [
+    "No velocity model is used (ADR-001).",
+    "Not all faults are mapped."
    ],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
