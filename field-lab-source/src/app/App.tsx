@@ -18,6 +18,7 @@ import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
 import { FaultLegend, initialLayers, LayerControls, ThicknessLegend, useFaultData, useThicknessData, type LayerId } from './layers'
 import { FaultLines, ThicknessLayer } from '../scene/Layers'
+import { GeologyPanel, useGeologyData } from './geology'
 
 type View = 'overview' | 'surface' | 'subsurface' | 'apart'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
@@ -146,6 +147,8 @@ export function App() {
   const [layers, setLayers] = useState(() => initialLayers(location.search))
   const [fault, setFault] = useState<string | null>(null)
   const [hoverFault, setHoverFault] = useState<string | null>(null)
+  const [geoOpen, setGeoOpen] = useState(() => params.get('geology') === '1')
+  const geo = useGeologyData(geoOpen)
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const palette = PALETTE
   const explode = useRef(0)
@@ -259,6 +262,8 @@ export function App() {
           <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12)' : 'Geology context (F-12)'}</button>
+        {geoOpen && <GeologyPanel state={geo} />}
 
         <h2 className="mono fl-h">Objects</h2>
         <ul className="fl-objs">

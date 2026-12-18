@@ -462,6 +462,101 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "geology_ages",
+   "class": "interpreted",
+   "interpreter": "published literature (NW European Stratigraphic Lexicon, NPD bulletins; ICS chart v2024-12)",
+   "name": "Formation ages (published, stage level)",
+   "units": "Ma",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "geology_context.json",
+     "path": "ages"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "assumptions": [
+    "Stage-level ranges, not dated formation boundaries.",
+    "Skagerrak Fm left out: no cited age."
+   ],
+   "attribution": "Cited from the NW European Stratigraphic Lexicon and the ICS International Chronostratigraphic Chart; not Volve measurements."
+  },
+  {
+   "id": "plate_position",
+   "class": "interpreted",
+   "interpreter": "Merdith et al. 2021 plate reconstruction",
+   "name": "Paleolatitude of the F-12 area (published reconstruction, latitude only)",
+   "units": "degrees north",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "geology_context.json",
+     "path": "plate_position"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table"
+    }
+   ],
+   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "assumptions": [
+    "Latitude only: longitude is not constrained in a paleomagnetic frame.",
+    "Uncertainty several degrees."
+   ],
+   "attribution": "Merdith et al. 2021, Earth-Science Reviews; model data CC BY 4.0 (Zenodo 10.5281/zenodo.13635864)."
+  },
+  {
+   "id": "source_rock_regional",
+   "class": "interpreted",
+   "interpreter": "Justwan 2006 (published thesis)",
+   "name": "Source-rock facts, South Viking Graben (regional)",
+   "units": "wt %, mg HC/g TOC",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "geology_context.json",
+     "path": "source_rock"
+    }
+   ],
+   "processing": [],
+   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "assumptions": [
+    "Regional averages, not Volve measurements."
+   ],
+   "attribution": "Justwan H. (2006), University of Bergen; facts paraphrased and cited."
+  },
+  {
+   "id": "burial_f12",
+   "class": "computed",
+   "kind": "scenario",
+   "name": "Burial history at F-12 (scenario)",
+   "method": "decompaction (backstripping without isostasy), Sclater & Christie 1980 constants; shown with the label \"Scenario: not Volve data\" and its assumptions block",
+   "units": "m below the sea floor of the time, Ma",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "well_picks.json",
+     "sha256": "86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e"
+    },
+    {
+     "dataset": "geology_ages"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: decompaction of the present-day column step by step",
+     "script": "field-lab-source/pipeline/build_burial.py"
+    }
+   ],
+   "datasetVersion": "sha256:cc5ae47e8499485f4e412c421c69911ab94a5799a577a2f39798a759fde82cff",
+   "assumptions": [
+    "Assumptions are listed beside the chart wherever it is shown."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
    "id": "rig_maersk_inspirer",
    "class": "computed",
    "kind": "geometry",

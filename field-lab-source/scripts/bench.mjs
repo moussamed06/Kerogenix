@@ -2,6 +2,7 @@
 // Usage (after npm run build):
 //   node scripts/bench.mjs --out ../docs/bench/<name>.json [--runs 3] [--load g3|m1] [--tier 0|1|2]
 //        [--viewport 1280x720] [--no-reduced] [--no-memory] [--baseline <file>] [--gpu]
+//        [--layers thickness,faults] (G4.5b: layers on; changes the protocol string)
 //        [--root <checkout>] [--load-runs 3] [--load-only]   (plan section 7 asks for 3 load runs; default 1 keeps CI short)
 // Without --gpu, Chromium uses SwiftShader (software GL): results are for relative regressions only,
 // never for absolute budgets. Real-hardware runs use /field-lab/?bench=1 in the browser itself.
@@ -17,7 +18,7 @@ const { chromium } = createRequire(import.meta.url)('playwright') // preinstalle
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1] }
 const flag = (k) => process.argv.includes('--' + k)
 const out = resolve(arg('out', 'bench.json'))
-const RUNS = Number(arg('runs', 3)), LOAD = arg('load', 'g3'), TIER = arg('tier', '0'), [VW, VH] = arg('viewport', '1280x720').split('x').map(Number)
+const RUNS = Number(arg('runs', 3)), LOAD = arg('load', 'g3'), TIER = arg('tier', '0'), LAYERS = arg('layers', ''), [VW, VH] = arg('viewport', '1280x720').split('x').map(Number)
 const N2 = { offline: false, latency: 85, downloadThroughput: (9e6) / 8, uploadThroughput: (1.5e6) / 8 } // plan "N-2 Mobile 4G"
 
 const root = resolve(arg('root', resolve(import.meta.dirname, '../..'))) // --root: serve another checkout (the CI baseline build)
@@ -34,7 +35,7 @@ const srv = createServer((req, res) => {
 }).listen(port, '127.0.0.1')
 await new Promise((r) => srv.on('listening', r))
 const base = `http://127.0.0.1:${port}/field-lab/index.html`
-const query = (extra) => `?seed=1&tier=${TIER}${LOAD === 'm1' ? '&load=m1' : ''}${extra}`
+const query = (extra) => `?seed=1&tier=${TIER}${LOAD === 'm1' ? '&load=m1' : ''}${LAYERS ? '&layers=' + LAYERS : ''}${extra}`
 const browser = await chromium.launch({ args: flag('gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const median = (xs) => { const v = xs.filter((x) => typeof x === 'number').sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : +((v[m - 1] + v[m]) / 2).toFixed(1) } // even count: mean of the middle two
 
@@ -104,7 +105,7 @@ async function memoryRun() {
   }
 }
 
-const result = { protocol: 'plan section 7, v1', date: new Date().toISOString(), commit: null, load: LOAD, tier: Number(TIER), viewport: `${VW}x${VH}`, renderer_mode: flag('gpu') ? 'GPU' : 'SwiftShader (software GL): relative regressions only', machine: { cpu: os.cpus()[0]?.model, cores: os.cpus().length, os: `${os.platform()} ${os.release()}`, memory_gb: +(os.totalmem() / 2 ** 30).toFixed(1) }, browser: `Chromium ${browser.version()}` }
+const result = { protocol: 'plan section 7, v1' + (LAYERS ? `; layers=${LAYERS}` : ''), layers: LAYERS || null, date: new Date().toISOString(), commit: null, load: LOAD, tier: Number(TIER), viewport: `${VW}x${VH}`, renderer_mode: flag('gpu') ? 'GPU' : 'SwiftShader (software GL): relative regressions only', machine: { cpu: os.cpus()[0]?.model, cores: os.cpus().length, os: `${os.platform()} ${os.release()}`, memory_gb: +(os.totalmem() / 2 ** 30).toFixed(1) }, browser: `Chromium ${browser.version()}` }
 try { result.commit = execSync('git rev-parse HEAD', { cwd: root }).toString().trim() } catch { /* not a git checkout */ }
 try {
   const loads = []

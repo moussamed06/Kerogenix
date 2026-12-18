@@ -32,6 +32,7 @@ async function open(opts, theme, query) {
   await page.goto(base + query)
   if (query.includes('drawing')) await page.waitForSelector('.fl-draw svg', { timeout: 30000 })
   else await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
+  if (query.includes('geology=1')) await page.waitForSelector('#geo-panel [data-section="left-out"]', { timeout: 30000 })
   await page.waitForTimeout(1500)
   return { ctx, page }
 }
@@ -67,7 +68,8 @@ try {
     ['desktop-light-3d', DESK, 'light', '?shot=1'], ['desktop-dark-3d', DESK, 'dark', '?shot=1'],
     ['desktop-dark-reduced', DESK, 'dark', '?shot=1&motion=reduce'],
     ['desktop-light-drawing', DESK, 'light', '?mode=drawing'], ['desktop-dark-drawing', DESK, 'dark', '?mode=drawing'],
-    ['phone-light-3d', PHONE, 'light', '?shot=1'], ['phone-dark-drawing', PHONE, 'dark', '?mode=drawing'],
+    ['desktop-light-geology', DESK, 'light', '?shot=1&geology=1'], ['desktop-dark-geology', DESK, 'dark', '?shot=1&geology=1'],
+    ['phone-light-3d', PHONE, 'light', '?shot=1'], ['phone-light-drawing-geology', PHONE, 'light', '?mode=drawing&geology=1'], ['phone-dark-drawing', PHONE, 'dark', '?mode=drawing'],
   ]
   for (const [name, opts, theme, q] of states) {
     const { ctx, page } = await open(opts, theme, q)

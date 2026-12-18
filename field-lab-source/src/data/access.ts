@@ -1,7 +1,7 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { FAULT_LABEL, FAULTS_VERSION, labelled, REGISTRY, THICKNESS_VERSION, type Labelled } from './meta'
+import { BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
 import { BLOCK, FRAME, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -239,4 +239,94 @@ export async function loadFaults(opts: LoadOpts = {}): Promise<LabelledFaults> {
   const { buf, file } = await fetchExport(man, 'faults', ms, opts.signal)
   checkVersion(file, FAULTS_VERSION, 'faults')
   return labelFaults(parseJson(buf, 'fault data'))
+}
+
+// ---- geology context and F-12 burial scenario (G4.5b) ------------------------------------------------------------------
+export interface AgeUnit { unit: string; published_age: string; approx_base_ma: number; approx_top_ma: number }
+export interface Geology {
+  ages: { source: string[]; display: string; units: AgeUnit[]; left_out: { unit: string; reason: string }[] }
+  plate: { source: string; point: string; display: string; paleolatitude: { age_ma: number; lat_deg_n: number }[] }
+  sourceRock: { scope: string; source: string; units: { unit: string; toc_wt_pct: number; hi: number; summary: string }[] }
+  leftOut: { item: string; reason: string }[]
+}
+export interface LabelledGeology { ages: Labelled<Geology['ages']>; plate: Labelled<Geology['plate']>; sourceRock: Labelled<Geology['sourceRock']>; leftOut: Geology['leftOut'] }
+export interface BurialStep { age_ma: number; column: { name: string; top_m: number; base_m: number }[] }
+export interface Burial { banner: string; well: string; method: string; assumptions: string[]; sources: string[]; steps: BurialStep[] }
+export const PLATE_AGES = [0, 66, 100, 150, 165] as const
+export const TOP_HUGIN_UNIT = 'Hugin Fm'
+
+function gfail(what: string): never { throw new DataError(`geology data: ${what}`) }
+function bfail(what: string): never { throw new DataError(`burial data: ${what}`) }
+const str = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
+const strs = (v: unknown): v is string[] => Array.isArray(v) && v.length > 0 && v.every(str)
+
+/** Throws DataError unless the export has the shape and fixed texts this build expects; returns the labelled sections. Nothing without a source is accepted. */
+export function labelGeology(d: unknown): LabelledGeology {
+  const g = d as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (!g || typeof g !== 'object') gfail('not an object')
+  if (g.id !== 'geology_context') gfail('id')
+  if (g.class !== 'interpreted') gfail('class')
+  const a = g.ages
+  if (!a || !strs(a.source) || !str(a.display) || !Array.isArray(a.units) || a.units.length === 0) gfail('ages')
+  for (const u of a.units) {
+    if (!str(u.unit) || !str(u.published_age) || !fin(u.approx_base_ma) || !fin(u.approx_top_ma) || u.approx_base_ma <= u.approx_top_ma || u.approx_top_ma < 0) gfail(`age row ${String(u?.unit)}`)
+  }
+  if (!Array.isArray(a.left_out) || a.left_out.length === 0 || !a.left_out.every((l: any) => str(l.unit) && str(l.reason))) gfail('left-out units') // eslint-disable-line @typescript-eslint/no-explicit-any
+  const p = g.plate_position
+  if (!p || !str(p.source) || !str(p.point) || !str(p.display) || !p.paleolatitude_deg_n) gfail('plate position')
+  const lat = PLATE_AGES.map((age) => {
+    const v = p.paleolatitude_deg_n[String(age)]
+    if (!fin(v) || v < -90 || v > 90) gfail(`paleolatitude at ${age} Ma`)
+    return { age_ma: age, lat_deg_n: v as number }
+  })
+  const r = g.source_rock
+  if (!r || r.scope !== SOURCE_ROCK_SCOPE || !str(r.source) || !Array.isArray(r.units) || r.units.length === 0) gfail('source rock')
+  for (const u of r.units) if (!str(u.unit) || !fin(u.avg_restored_toc_wt_pct) || !fin(u.hi_mg_hc_per_g_toc) || typeof u.summary !== 'string') gfail(`source-rock row ${String(u?.unit)}`)
+  if (!Array.isArray(g.left_out) || g.left_out.length === 0 || !g.left_out.every((l: any) => str(l.item) && str(l.reason))) gfail('left-out list') // eslint-disable-line @typescript-eslint/no-explicit-any
+  return {
+    ages: labelled('geology_ages', { source: a.source, display: a.display, units: a.units as AgeUnit[], left_out: a.left_out }),
+    plate: labelled('plate_position', { source: p.source, point: p.point, display: p.display, paleolatitude: lat }),
+    sourceRock: labelled('source_rock_regional', {
+      scope: r.scope, source: r.source,
+      units: r.units.map((u: any) => ({ unit: u.unit, toc_wt_pct: u.avg_restored_toc_wt_pct, hi: u.hi_mg_hc_per_g_toc, summary: u.summary })), // eslint-disable-line @typescript-eslint/no-explicit-any
+    }),
+    leftOut: g.left_out,
+  }
+}
+
+/** Throws DataError unless the export is the F-12 burial scenario this build expects (banner, ordered steps, contiguous columns). */
+export function labelBurial(d: unknown): Labelled<Burial> {
+  const b = d as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (!b || typeof b !== 'object') bfail('not an object')
+  if (b.id !== 'burial_f12') bfail('id')
+  if (b.class !== 'computed' || b.kind !== 'scenario') bfail('class or kind: a burial history must be a computed scenario')
+  if (b.banner !== SCENARIO_BANNER) bfail('banner')
+  if (!str(b.well) || !str(b.method) || !strs(b.assumptions) || !strs(b.sources)) bfail('well, method, assumptions or sources')
+  if (!Array.isArray(b.steps) || b.steps.length < 2) bfail('steps')
+  let last = -Infinity, hugin = 0
+  for (const s of b.steps) {
+    if (!fin(s?.age_ma) || s.age_ma <= last || s.age_ma < 0) bfail('step ages must increase from 0')
+    last = s.age_ma
+    if (!Array.isArray(s.column)) bfail(`column at ${s.age_ma} Ma`)
+    let edge = 0
+    for (const c of s.column) {
+      if (!str(c.name) || !fin(c.top_m) || !fin(c.base_m) || c.base_m < c.top_m) bfail(`layer at ${s.age_ma} Ma`)
+      if (Math.abs(c.top_m - edge) > 0.25) bfail(`column at ${s.age_ma} Ma is not contiguous at ${c.name}`)
+      edge = c.base_m
+      if (c.name === TOP_HUGIN_UNIT) hugin++
+    }
+  }
+  if (b.steps[0].age_ma !== 0) bfail('first step must be the present (0 Ma)')
+  if (hugin < 2) bfail('no Top Hugin curve in the steps')
+  return labelled('burial_f12', { banner: b.banner, well: b.well, method: b.method, assumptions: b.assumptions, sources: b.sources, steps: b.steps as BurialStep[] })
+}
+
+export interface GeologyBundle { geology: LabelledGeology; burial: Labelled<Burial> }
+export async function loadGeology(opts: LoadOpts = {}): Promise<GeologyBundle> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const man = await readManifest(ms, opts.signal)
+  const [g, b] = await Promise.all([fetchExport(man, 'geology_context', ms, opts.signal), fetchExport(man, 'burial_f12', ms, opts.signal)])
+  checkVersion(g.file, GEOLOGY_VERSION, 'geology context')
+  checkVersion(b.file, BURIAL_VERSION, 'burial history')
+  return { geology: labelGeology(parseJson(g.buf, 'geology context')), burial: labelBurial(parseJson(b.buf, 'burial history')) }
 }

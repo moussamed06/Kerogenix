@@ -44,6 +44,13 @@ export const SCENE_VERSION = 'sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45
 /** SHA-256 of the thickness binary (Top, Base, TVT) and of the fault-trace export: kept equal to data/manifest.json by tests/registry.test.ts. */
 export const THICKNESS_VERSION = 'sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32'
 export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e'
+/** SHA-256 of the geology-context and F-12 burial exports (G4.5b): checked against data/manifest.json by the loaders and tests. */
+export const GEOLOGY_VERSION = 'sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4'
+export const BURIAL_VERSION = 'sha256:cc5ae47e8499485f4e412c421c69911ab94a5799a577a2f39798a759fde82cff'
+/** Fixed banner of the burial scenario (same wording as the Arps forecast scenario). */
+export const SCENARIO_BANNER = 'Scenario: not Volve data'
+/** Fixed label of the regional source-rock facts. */
+export const SOURCE_ROCK_SCOPE = 'South Viking Graben (regional), not Volve measurements'
 /** Fixed texts of the G4.5b display layers (VB-5, VB-10): checked against the exports by the loaders in access.ts. */
 export const FAULT_LABEL = 'Not all faults are mapped'
 export const NEGATIVE_BAND_NOTE = 'horizons cross near fault F3 (Equinor interpretation)'
@@ -115,6 +122,20 @@ export const REGISTRY = {
   arps_forecast: meta({ class: 'computed', kind: 'scenario', legacyClass: 'synthetic', name: 'Decline forecast (Arps)',
     method: 'Arps decline fitted to production history; shown with the label "Scenario: not Volve data" and its assumptions block', units: 'Sm3/d', unitStatus: 'documented',
     source: [{ dataset: 'production_daily' }], processing: [], datasetVersion: NX, assumptions: ['Assumptions are listed beside the forecast wherever it is shown.'], attribution: EQ }),
+  geology_ages: meta({ class: 'interpreted', interpreter: 'published literature (NW European Stratigraphic Lexicon, NPD bulletins; ICS chart v2024-12)', name: 'Formation ages (published, stage level)', units: 'Ma', unitStatus: 'documented',
+    source: [{ dataset: 'geology_context.json', path: 'ages' }], processing: [], datasetVersion: GEOLOGY_VERSION,
+    assumptions: ['Stage-level ranges, not dated formation boundaries.', 'Skagerrak Fm left out: no cited age.'], attribution: 'Cited from the NW European Stratigraphic Lexicon and the ICS International Chronostratigraphic Chart; not Volve measurements.' }),
+  plate_position: meta({ class: 'interpreted', interpreter: 'Merdith et al. 2021 plate reconstruction', name: 'Paleolatitude of the F-12 area (published reconstruction, latitude only)', units: 'degrees north', unitStatus: 'documented',
+    source: [{ dataset: 'geology_context.json', path: 'plate_position' }], processing: [{ step: 'computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table' }], datasetVersion: GEOLOGY_VERSION,
+    assumptions: ['Latitude only: longitude is not constrained in a paleomagnetic frame.', 'Uncertainty several degrees.'], attribution: 'Merdith et al. 2021, Earth-Science Reviews; model data CC BY 4.0 (Zenodo 10.5281/zenodo.13635864).' }),
+  source_rock_regional: meta({ class: 'interpreted', interpreter: 'Justwan 2006 (published thesis)', name: 'Source-rock facts, South Viking Graben (regional)', units: 'wt %, mg HC/g TOC', unitStatus: 'documented',
+    source: [{ dataset: 'geology_context.json', path: 'source_rock' }], processing: [], datasetVersion: GEOLOGY_VERSION,
+    assumptions: ['Regional averages, not Volve measurements.'], attribution: 'Justwan H. (2006), University of Bergen; facts paraphrased and cited.' }),
+  burial_f12: meta({ class: 'computed', kind: 'scenario', name: 'Burial history at F-12 (scenario)',
+    method: 'decompaction (backstripping without isostasy), Sclater & Christie 1980 constants; shown with the label "Scenario: not Volve data" and its assumptions block', units: 'm below the sea floor of the time, Ma', unitStatus: 'documented',
+    source: [{ dataset: 'well_picks.json', sha256: '86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e' }, { dataset: 'geology_ages' }],
+    processing: [{ step: 'computed by Kerogenix: decompaction of the present-day column step by step', script: 'field-lab-source/pipeline/build_burial.py' }], datasetVersion: BURIAL_VERSION,
+    assumptions: ['Assumptions are listed beside the chart wherever it is shown.'], attribution: EQ }),
   rig_maersk_inspirer: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Mærsk Inspirer (jack-up rig)',
     method: 'Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Volve production file (facility name)' }, { dataset: 'Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)' }], processing: [],
