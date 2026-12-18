@@ -19,6 +19,7 @@
     3519.9828
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "CARB_FLAG",
    "interpreter": "Equinor",
    "n": 25899,
@@ -48,6 +49,7 @@
     3505.3524
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "COAL_FLAG",
    "interpreter": "Equinor",
    "n": 25899,
@@ -77,6 +79,7 @@
     3442.5636
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "DT",
    "interpreter": null,
    "n": 25899,
@@ -94,28 +97,35 @@
    "data": {
     "dtype": "float32-le",
     "encoding": "gzip",
-    "file": "logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz",
-    "gz_bytes": 58997,
-    "gz_sha256": "1c9ca5658df25feb65bfe83db4397ec033a097e8dca6f6e394cb6845dc42845a",
+    "file": "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+    "gz_bytes": 58998,
+    "gz_sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02",
     "n": 25899,
     "raw_bytes": 103596,
-    "raw_sha256": "0e4c5b7062b22fe31cbfc229b9ff14cd4fcb75d5791362305c59c843b4bde9cf"
+    "raw_sha256": "51b5f57aa26d916d71b1122ca0c526589be5b1fee99b09b1f59a8bdcd85939b0"
    },
    "depth_range_m": [
     240.3348,
-    4186.7328
+    3508.8576
    ],
    "file": "input",
+   "fill_nulled": {
+    "from_md_m": 3509.01,
+    "n_samples": 4448,
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4186.7328,
+    "value": 100.668998
+   },
    "id": "GR",
    "interpreter": null,
    "n": 25899,
-   "null_count": 4,
+   "null_count": 4452,
    "source_description": "v1",
    "source_mnemonic": "GR",
    "step_header_m": 0.1524,
    "step_irregular": false,
    "unit": "API",
-   "valid_count": 25895
+   "valid_count": 21447
   },
   {
    "alias": "NPHI",
@@ -135,6 +145,7 @@
     3505.3524
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "NPHI",
    "interpreter": null,
    "n": 25899,
@@ -164,6 +175,7 @@
     3505.962
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "RD",
    "interpreter": null,
    "n": 25899,
@@ -193,6 +205,7 @@
     3507.486
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "RHOB",
    "interpreter": null,
    "n": 25899,
@@ -222,6 +235,7 @@
     3519.3732
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "ROP5_RM",
    "interpreter": null,
    "n": 25899,
@@ -251,6 +265,7 @@
     3505.962
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "RS",
    "interpreter": null,
    "n": 25899,
@@ -280,6 +295,7 @@
     3505.962
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "RT",
    "interpreter": null,
    "n": 25899,
@@ -309,6 +325,7 @@
     3505.962
    ],
    "file": "input",
+   "fill_nulled": null,
    "id": "SAND_FLAG",
    "interpreter": "Equinor",
    "n": 25899,
@@ -338,6 +355,7 @@
     3505.8096
    ],
    "file": "output",
+   "fill_nulled": null,
    "id": "BVW",
    "interpreter": "Equinor",
    "n": 2650,
@@ -367,6 +385,7 @@
     3505.3524
    ],
    "file": "output",
+   "fill_nulled": null,
    "id": "KLOGH",
    "interpreter": "Equinor",
    "n": 2650,
@@ -396,6 +415,7 @@
     3505.3524
    ],
    "file": "output",
+   "fill_nulled": null,
    "id": "PHIF",
    "interpreter": "Equinor",
    "n": 2650,
@@ -425,6 +445,7 @@
     3505.8096
    ],
    "file": "output",
+   "fill_nulled": null,
    "id": "SW",
    "interpreter": "Equinor",
    "n": 2650,
@@ -454,6 +475,7 @@
     3505.3524
    ],
    "file": "output",
+   "fill_nulled": null,
    "id": "VSH",
    "interpreter": "Equinor",
    "n": 2650,
@@ -483,6 +505,7 @@
     3280.2158
    ],
    "file": "klogh",
+   "fill_nulled": null,
    "id": "KLOGH_NEW",
    "interpreter": "Equinor",
    "n": 1013,
@@ -496,22 +519,10 @@
   }
  ],
  "default_layer": {
-  "budget_bytes": 409600,
   "curves": [
    "GR",
    "PHIF"
-  ],
-  "files": [
-   "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
-   "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
-   "logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz",
-   "logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz"
-  ],
-  "gz_bytes": 161487,
-  "gz_bytes_with_trajectory": 409437,
-  "pass": true,
-  "pass_with_trajectory": true,
-  "trajectory_gz_bytes_on_top": 247950
+  ]
  },
  "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
  "excluded_files": [],
@@ -541,7 +552,7 @@
    "kind": "input",
    "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS",
    "las_well": "15/9-F-12",
-   "last_nonnull_depth_m": 4186.7328,
+   "last_nonnull_depth_m": 3519.9828,
    "sha256": "c38ffd606d7065e5c8904e126fd36ef736a4ce1149918ea88216bb3fe73db84e",
    "step_header_m": 0.1524,
    "step_irregular": false,
@@ -555,13 +566,15 @@
     "applies": false,
     "first": {
      "delta_md_m": 93.878,
+     "delta_tvdss_m": 93.877,
      "depth_m": 239.8776,
      "pick": "NORDLAND GP. Top",
      "pick_md_rkb_m": 146.0
     },
     "last": {
-     "delta_md_m": 849.173,
-     "depth_m": 4186.7328,
+     "delta_md_m": 182.423,
+     "delta_tvdss_m": 109.771,
+     "depth_m": 3519.9828,
      "pick": "Skagerrak Fm. Top",
      "pick_md_rkb_m": 3337.56
     },
@@ -573,38 +586,170 @@
     "within_tol_at_one_end": false
    },
    "trajectory": {
-    "note": "TVDSS in metres below MSL, positive down; scene_x = east and scene_z = south in metres from the scene origin; NaN outside the surveyed MD range",
-    "scene_x": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_X-input.b67d32135a5eb091.bin.gz",
-     "gz_bytes": 75366,
-     "gz_sha256": "b67d32135a5eb0918d970ee8f232b94bc40207ab1a67e2a8b900af5f5aeb3ab3",
-     "n": 25899,
-     "raw_bytes": 103596,
-     "raw_sha256": "ac5aa9753b1aaa7be15828336ca5c8f5a108e31764ecfb6fbc44109af393cf91"
-    },
-    "scene_z": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_Z-input.1fd73cba44fc4976.bin.gz",
-     "gz_bytes": 74232,
-     "gz_sha256": "1fd73cba44fc4976d69d8177b47592985df0d8a89c1d4614bc69679848830e39",
-     "n": 25899,
-     "raw_bytes": 103596,
-     "raw_sha256": "544c35a24bcaab311d752840681ccc8f9f712bbc8ebef500aace27a7fb9a230c"
-    },
-    "status": "minimum curvature (wellpath.py) from the G1-sample survey",
-    "tvdss": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.TVDSS-input.7acefe1e3a88a7fc.bin.gz",
-     "gz_bytes": 71700,
-     "gz_sha256": "7acefe1e3a88a7fc580a4b9b2b5be1318bc18f27245ee4b45a5d99d4fab6a959",
-     "n": 25899,
-     "raw_bytes": 103596,
-     "raw_sha256": "a7db0eee571d024002035497b69259641f2aa6a9c9f3f259ad9d38c516b605f9"
-    }
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      239.8776,
+      184.977,
+      0.315,
+      -2.581
+     ],
+     [
+      376.5804,
+      321.677,
+      1.157,
+      -2.697
+     ],
+     [
+      513.2832,
+      458.068,
+      4.916,
+      -9.354
+     ],
+     [
+      649.8336,
+      593.816,
+      11.293,
+      -22.312
+     ],
+     [
+      786.5364,
+      729.556,
+      0.772,
+      -32.496
+     ],
+     [
+      923.2392,
+      862.529,
+      -30.472,
+      -31.99
+     ],
+     [
+      1059.942,
+      994.873,
+      -64.515,
+      -29.083
+     ],
+     [
+      1196.6448,
+      1125.81,
+      -102.086,
+      -20.502
+     ],
+     [
+      1333.1952,
+      1255.101,
+      -143.409,
+      -6.177
+     ],
+     [
+      1469.898,
+      1384.989,
+      -181.213,
+      12.02
+     ],
+     [
+      1606.6008,
+      1512.16,
+      -226.627,
+      32.705
+     ],
+     [
+      1743.3036,
+      1637.624,
+      -278.537,
+      48.538
+     ],
+     [
+      1880.0064,
+      1763.011,
+      -330.55,
+      64.678
+     ],
+     [
+      2016.5568,
+      1888.978,
+      -380.893,
+      79.996
+     ],
+     [
+      2153.2596,
+      2020.938,
+      -413.035,
+      93.836
+     ],
+     [
+      2289.9624,
+      2155.833,
+      -423.628,
+      111.816
+     ],
+     [
+      2426.6652,
+      2289.267,
+      -411.288,
+      138.02
+     ],
+     [
+      2563.2156,
+      2418.456,
+      -377.993,
+      166.634
+     ],
+     [
+      2699.9184,
+      2539.524,
+      -325.108,
+      200.385
+     ],
+     [
+      2836.6212,
+      2644.269,
+      -245.584,
+      235.923
+     ],
+     [
+      2973.324,
+      2729.503,
+      -142.786,
+      264.112
+     ],
+     [
+      3110.0268,
+      2808.988,
+      -33.545,
+      284.356
+     ],
+     [
+      3246.5772,
+      2889.588,
+      75.253,
+      301.445
+     ],
+     [
+      3383.28,
+      2971.155,
+      180.835,
+      331.096
+     ],
+     [
+      3519.9828,
+      3053.448,
+      285.533,
+      361.961
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
    }
   },
   {
@@ -646,12 +791,14 @@
     "applies": true,
     "first": {
      "delta_md_m": 0.102,
+     "delta_tvdss_m": 0.06,
      "depth_m": 3102.102,
      "pick": "Heather Fm. Top",
      "pick_md_rkb_m": 3102.0
     },
     "last": {
      "delta_md_m": 168.25,
+     "delta_tvdss_m": 101.215,
      "depth_m": 3505.8096,
      "pick": "Skagerrak Fm. Top",
      "pick_md_rkb_m": 3337.56
@@ -664,45 +811,177 @@
     "within_tol_at_one_end": true
    },
    "trajectory": {
-    "note": "TVDSS in metres below MSL, positive down; scene_x = east and scene_z = south in metres from the scene origin; NaN outside the surveyed MD range",
-    "scene_x": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_X-output.82db2176774cb61d.bin.gz",
-     "gz_bytes": 9668,
-     "gz_sha256": "82db2176774cb61d55e0b14d2eb155a112888a77ddf5c05726fa47b9dbfdb46b",
-     "n": 2650,
-     "raw_bytes": 10600,
-     "raw_sha256": "34ce11698f003e4421e783b5329f42fa3bda5261a41a6569f2e7157840b0495b"
-    },
-    "scene_z": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_Z-output.faefbe7874b99b91.bin.gz",
-     "gz_bytes": 8610,
-     "gz_sha256": "faefbe7874b99b91000c966a1c279a4eb6368ecbf96e071d389bd3885c8e1eb3",
-     "n": 2650,
-     "raw_bytes": 10600,
-     "raw_sha256": "530da38b2388e274fb4537af9155c88a3e75363aade519a2904ef83b77e1d2d3"
-    },
-    "status": "minimum curvature (wellpath.py) from the G1-sample survey",
-    "tvdss": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.TVDSS-output.3630b958852969c7.bin.gz",
-     "gz_bytes": 8374,
-     "gz_sha256": "3630b958852969c79ead86b1795cc2eed195b060c1a9f2e74bd60fed16b336cc",
-     "n": 2650,
-     "raw_bytes": 10600,
-     "raw_sha256": "f51345e680f7b119a5fe7fb3e85e4b0f49a3b1c16175c763ccbd7a62293f9518"
-    }
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3102.102,
+      2804.324,
+      -39.911,
+      283.635
+     ],
+     [
+      3118.866,
+      2814.19,
+      -26.444,
+      285.16
+     ],
+     [
+      3135.7824,
+      2824.146,
+      -12.855,
+      286.699
+     ],
+     [
+      3152.5464,
+      2834.03,
+      0.586,
+      288.326
+     ],
+     [
+      3169.4628,
+      2844.005,
+      14.147,
+      289.973
+     ],
+     [
+      3186.2268,
+      2853.889,
+      27.509,
+      292.14
+     ],
+     [
+      3202.9908,
+      2863.773,
+      40.854,
+      294.426
+     ],
+     [
+      3219.9072,
+      2873.76,
+      54.285,
+      296.858
+     ],
+     [
+      3236.6712,
+      2883.709,
+      67.465,
+      299.741
+     ],
+     [
+      3253.4352,
+      2893.658,
+      80.645,
+      302.625
+     ],
+     [
+      3270.3516,
+      2903.702,
+      93.844,
+      305.942
+     ],
+     [
+      3287.1156,
+      2913.656,
+      106.897,
+      309.338
+     ],
+     [
+      3303.8796,
+      2923.622,
+      119.898,
+      312.891
+     ],
+     [
+      3320.796,
+      2933.695,
+      132.935,
+      316.727
+     ],
+     [
+      3337.56,
+      2943.677,
+      145.855,
+      320.529
+     ],
+     [
+      3354.4764,
+      2953.845,
+      158.797,
+      324.439
+     ],
+     [
+      3371.2404,
+      2963.921,
+      171.622,
+      328.313
+     ],
+     [
+      3388.0044,
+      2973.993,
+      184.451,
+      332.188
+     ],
+     [
+      3404.9208,
+      2984.156,
+      197.396,
+      336.098
+     ],
+     [
+      3421.6848,
+      2994.229,
+      210.223,
+      339.977
+     ],
+     [
+      3438.6012,
+      3004.396,
+      223.16,
+      343.903
+     ],
+     [
+      3455.3652,
+      3014.472,
+      235.981,
+      347.793
+     ],
+     [
+      3472.1292,
+      3024.579,
+      248.825,
+      351.525
+     ],
+     [
+      3489.0456,
+      3034.778,
+      261.787,
+      355.282
+     ],
+     [
+      3505.8096,
+      3044.893,
+      274.649,
+      358.925
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
    }
   },
   {
    "bytes": 31711,
    "datum": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.013 m from Hugin Fm. VOLVE Top (3126.0 m MD RKB, G1 sample well_picks.json); last sample -0.124 m from Hugin Fm. VOLVE Base (3280.34 m MD RKB, G1 sample well_picks.json)",
     "header_key": null,
     "status": "inferred",
     "value_m": 54.9
@@ -737,12 +1016,14 @@
     "applies": true,
     "first": {
      "delta_md_m": -0.013,
+     "delta_tvdss_m": -0.008,
      "depth_m": 3125.9871,
      "pick": "Hugin Fm. VOLVE Top",
      "pick_md_rkb_m": 3126.0
     },
     "last": {
      "delta_md_m": -0.124,
+     "delta_tvdss_m": -0.074,
      "depth_m": 3280.2158,
      "pick": "Hugin Fm. VOLVE Base",
      "pick_md_rkb_m": 3280.34
@@ -755,38 +1036,170 @@
     "within_tol_at_one_end": true
    },
    "trajectory": {
-    "note": "TVDSS in metres below MSL, positive down; scene_x = east and scene_z = south in metres from the scene origin; NaN outside the surveyed MD range",
-    "scene_x": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_X-klogh.ee4b673f1bb53660.bin.gz",
-     "gz_bytes": 3725,
-     "gz_sha256": "ee4b673f1bb53660983c2f8df59dad8922ce974b6e9df4321c08a34d9ecdb4b4",
-     "n": 1013,
-     "raw_bytes": 4052,
-     "raw_sha256": "5cf6a2b366d6af66ab76552168440c21e1b63db7f4f7283f0cde2bd18ca27fe4"
-    },
-    "scene_z": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.SCENE_Z-klogh.169ebd397e304dab.bin.gz",
-     "gz_bytes": 3243,
-     "gz_sha256": "169ebd397e304dabe4dd885c0c6e9b02ae8da8ead7f34f12fcce5fecbad7a072",
-     "n": 1013,
-     "raw_bytes": 4052,
-     "raw_sha256": "3eef50d284d8afbd24de8baef360d5e5826d8380f04b2b51358b23fb004920a0"
-    },
-    "status": "minimum curvature (wellpath.py) from the G1-sample survey",
-    "tvdss": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-12.TVDSS-klogh.eccd658ce87b4060.bin.gz",
-     "gz_bytes": 3070,
-     "gz_sha256": "eccd658ce87b4060fe7b26b4cfe52c04a8b670d5114b7f202e2599f972dc7fe2",
-     "n": 1013,
-     "raw_bytes": 4052,
-     "raw_sha256": "468c063878f7fec150fcd0d7a674df7e104761ca6679e205e487cdc33f85ba43"
-    }
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3125.9871,
+      2818.381,
+      -20.724,
+      285.808
+     ],
+     [
+      3132.3879,
+      2822.148,
+      -15.582,
+      286.39
+     ],
+     [
+      3138.7887,
+      2825.917,
+      -10.444,
+      286.986
+     ],
+     [
+      3145.1895,
+      2829.692,
+      -5.312,
+      287.609
+     ],
+     [
+      3151.7427,
+      2833.556,
+      -0.059,
+      288.248
+     ],
+     [
+      3158.1435,
+      2837.33,
+      5.073,
+      288.871
+     ],
+     [
+      3164.5443,
+      2841.105,
+      10.204,
+      289.494
+     ],
+     [
+      3170.9451,
+      2844.879,
+      15.336,
+      290.117
+     ],
+     [
+      3177.3459,
+      2848.653,
+      20.44,
+      290.929
+     ],
+     [
+      3183.8991,
+      2852.517,
+      25.656,
+      291.823
+     ],
+     [
+      3190.2999,
+      2856.291,
+      30.751,
+      292.695
+     ],
+     [
+      3196.7007,
+      2860.064,
+      35.847,
+      293.568
+     ],
+     [
+      3203.1015,
+      2863.838,
+      40.942,
+      294.441
+     ],
+     [
+      3209.5023,
+      2867.612,
+      46.037,
+      295.314
+     ],
+     [
+      3215.903,
+      2871.386,
+      51.132,
+      296.186
+     ],
+     [
+      3222.3038,
+      2875.182,
+      56.169,
+      297.27
+     ],
+     [
+      3228.857,
+      2879.071,
+      61.321,
+      298.397
+     ],
+     [
+      3235.2578,
+      2882.87,
+      66.354,
+      299.498
+     ],
+     [
+      3241.6586,
+      2886.669,
+      71.386,
+      300.599
+     ],
+     [
+      3248.0594,
+      2890.467,
+      76.419,
+      301.7
+     ],
+     [
+      3254.4602,
+      2894.266,
+      81.451,
+      302.802
+     ],
+     [
+      3261.0134,
+      2898.156,
+      86.573,
+      304.05
+     ],
+     [
+      3267.4142,
+      2901.957,
+      91.557,
+      305.347
+     ],
+     [
+      3273.815,
+      2905.758,
+      96.541,
+      306.643
+     ],
+     [
+      3280.2158,
+      2909.559,
+      101.524,
+      307.94
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
    }
   }
  ],

@@ -1,5 +1,5 @@
 // Well-log display helpers (G4.5c): pure functions, no DOM. Null samples (NaN) are gaps: a line is split there, never drawn to zero.
-import type { LogCurveMeta, LogSeries, LogWell, WellLogMeta } from './access'
+import type { LogCurveMeta, LogFill, LogSeries, LogWell, WellLogMeta } from './access'
 import type { Pick } from './scene'
 
 /** A run of consecutive plottable samples, as inclusive indices into the depth and value arrays. */
@@ -124,6 +124,12 @@ export function reservoirWindow(picks: LogPick[], extent: [number, number]): { w
   if (h !== undefined && s !== undefined) return { window: [h - 50, s + 20], basis: 'Heather top minus 50 m to Skagerrak top plus 20 m' }
   if (t !== undefined && b !== undefined) return { window: [t - 50, b + 20], basis: 'Hugin top minus 50 m to Hugin base plus 20 m (no Heather or Skagerrak pick for this wellbore)' }
   return { window: extent, basis: 'the whole well (no formation picks for this wellbore)' }
+}
+
+/** The disclosure of a constant fill that the pipeline removed from a curve (meta fill_nulled): padding in the source file, not a measurement, shown as a gap. */
+export function fillText(f: LogFill): string {
+  const n = (v: number, d: number) => v.toLocaleString('en-US', { maximumFractionDigits: d })
+  return `Source fill of ${n(f.n_samples, 0)} samples (value ${n(f.value, 3)}) from ${n(f.from_md_m, 2)} to ${n(f.to_md_m, 2)} m MD removed: padding, not a measurement.`
 }
 
 export type { LogSeries }

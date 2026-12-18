@@ -2,7 +2,7 @@
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
 import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
-import { BLOCK, FRAME, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
+import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
 export interface Manifest { version: number; files: Record<string, ManifestFile> }
@@ -371,7 +371,8 @@ export async function loadGeology(opts: LoadOpts = {}): Promise<GeologyBundle> {
 }
 
 // ---- well logs (G4.5c) ---------------------------------------------------------------------------------------------------
-// data/logs/<well>.meta.<hash16>.json names every array of a wellbore (curves, depth per source file, trajectory) with its served-.gz and raw hashes.
+// data/logs/<well>.meta.<hash16>.json names every array of a wellbore (curves, and the depth of each source file) with its served-.gz and raw hashes.
+// There are no trajectory arrays: the position of a sample is interpolated from the scene's F-12 well points (interpolatePath); the meta carries check points to test that against.
 // Nothing loads until a panel or layer asks: the meta first, then each curve on demand. The manifest hash of an array is the SHA-256 of the .gz (the
 // thickness convention); the raw Float32 bytes are checked against the meta's raw_sha256 after gunzip. NaN is a null sample.
 export type LogWell = 'F-12' | 'F-4'
@@ -381,21 +382,47 @@ const LOG_KEY: Record<LogWell, { key: string; version: string; id: string; wellb
   'F-4': { key: 'logs_f4', version: LOGS_F4_VERSION, id: 'logs_15_9-F-4', wellbore: '15/9-F-4', wellId: '15_9-F-4' },
 }
 export interface LogArrayRef { file: string; n: number; gz_bytes: number; gz_sha256: string; raw_bytes: number; raw_sha256: string; dtype: string; encoding: string }
+/** A trailing run of identical values in a measured curve that the pipeline took for padding and set to null (it is not in the exported array). */
+export interface LogFill { value: number; n_samples: number; from_md_m: number; to_md_m: number; rule: string }
 export interface LogCurveMeta {
   id: string; alias: string; source_mnemonic: string; unit: string; class: 'measured' | 'interpreted'; interpreter?: string; file: string
   n: number; null_count: number; valid_count: number; depth_range_m: [number, number]; source_description: string; step_header_m?: number; data: LogArrayRef
+  fill_nulled: LogFill | null
 }
+/** Where the pipeline's path is checked, not the path itself: rows of [md_rkb_m, tvdss_m, scene_x_m, scene_z_m] (check_columns) inside the surveyed MD range. */
+export interface LogTrajectoryMeta { status: string; surveyed_md_range_m?: [number, number]; check_points?: [number, number, number, number][]; check_columns?: string[]; note?: string }
 export interface LogFileMeta {
   tag: string; kind: string; depth: LogArrayRef; first_nonnull_depth_m: number; last_nonnull_depth_m: number
-  trajectory?: { tvdss: LogArrayRef; scene_x: LogArrayRef; scene_z: LogArrayRef; status: string }
+  trajectory: LogTrajectoryMeta
   datum?: { status?: string; value_m?: number }
   tie?: { status?: string; first?: { pick: string; pick_md_rkb_m: number }; last?: { pick: string; pick_md_rkb_m: number } }
 }
 export interface WellLogMeta {
   well: LogWell; id: string; wellbore: string; depth: string; attribution: string; licence: string
-  curves: LogCurveMeta[]; files: LogFileMeta[]; default_layer: { curves: string[] }
+  curves: LogCurveMeta[]; files: LogFileMeta[]; /** The curves that load first. The size budget of the default load states (VC-11) is not in the meta (it counts the meta's own gzip size): it is in data/logs-checks.json, wellbores[].default_layer.budget. */
+  default_layer: { curves: string[]; note?: string }
 }
 function lfail(what: string): never { throw new DataError(`well log data: ${what}`) }
+const CHECK_COLUMNS = ['md_rkb_m', 'tvdss_m', 'scene_x_m', 'scene_z_m']
+/** The trajectory block: a status, and where a survey exists the surveyed MD range and check rows of four finite numbers inside it. No array references. */
+function trajectoryMeta(t: unknown, tag: string): asserts t is LogTrajectoryMeta {
+  const x = t as Record<string, unknown>
+  if (!x || typeof x !== 'object' || !str(x.status)) lfail(`trajectory of ${tag}`)
+  if (x.check_points === undefined) { if (x.surveyed_md_range_m !== undefined) lfail(`trajectory of ${tag} has a range but no check points`); return } // no survey in the G1 sample
+  const r = x.surveyed_md_range_m as number[]
+  if (!Array.isArray(r) || r.length !== 2 || !r.every(fin) || !(r[1] > r[0])) lfail(`surveyed range of ${tag}`)
+  if (!Array.isArray(x.check_columns) || x.check_columns.join() !== CHECK_COLUMNS.join()) lfail(`check columns of ${tag}`)
+  const pts = x.check_points
+  if (!Array.isArray(pts) || pts.length === 0) lfail(`check points of ${tag}`)
+  for (const row of pts) if (!Array.isArray(row) || row.length !== 4 || !row.every(fin) || row[0] < r[0] || row[0] > r[1]) lfail(`a check point of ${tag}`)
+}
+function fillMeta(c: Record<string, any>) { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const f = c.fill_nulled
+  if (f === null) return
+  if (!f || typeof f !== 'object' || !fin(f.value) || !Number.isInteger(f.n_samples) || f.n_samples < 1 || !fin(f.from_md_m) || !fin(f.to_md_m) || f.to_md_m < f.from_md_m || !str(f.rule)) lfail(`fill of ${c.id}`)
+  if (f.n_samples > c.null_count) lfail(`fill of ${c.id} is larger than its null count`) // the fill is nulled, so it is counted among the nulls
+  if (c.class !== 'measured') lfail(`fill of ${c.id}: only measured curves are checked for fill`)
+}
 const HEX64 = /^[0-9a-f]{64}$/
 function arrayRef(a: unknown, what: string): asserts a is LogArrayRef {
   const r = a as LogArrayRef
@@ -421,7 +448,7 @@ export function validateLogMeta(d: unknown, well: LogWell): WellLogMeta {
     tags.add(f.tag)
     arrayRef(f.depth, `depth of ${f.tag}`)
     if (!fin(f.first_nonnull_depth_m) || !fin(f.last_nonnull_depth_m) || f.last_nonnull_depth_m < f.first_nonnull_depth_m) lfail(`depth range of ${f.tag}`)
-    if (f.trajectory) for (const t of ['tvdss', 'scene_x', 'scene_z'] as const) { arrayRef(f.trajectory[t], `${t} of ${f.tag}`); if (f.trajectory[t].n !== f.depth.n) lfail(`${t} of ${f.tag} is not as long as its depth`) }
+    trajectoryMeta(f.trajectory, f.tag)
   }
   if (!Array.isArray(m.curves) || m.curves.length === 0) lfail('meta curves')
   const ids = new Set<string>()
@@ -438,10 +465,11 @@ export function validateLogMeta(d: unknown, well: LogWell): WellLogMeta {
     if (c.data.n !== f.depth.n || c.n !== c.data.n) lfail(`${c.id} is not as long as its depth`)
     if (!Number.isInteger(c.null_count) || !Number.isInteger(c.valid_count) || c.null_count < 0 || c.null_count + c.valid_count !== c.n) lfail(`null count of ${c.id}`)
     if (!Array.isArray(c.depth_range_m) || c.depth_range_m.length !== 2 || !c.depth_range_m.every(fin) || c.depth_range_m[1] < c.depth_range_m[0]) lfail(`depth range of ${c.id}`)
+    fillMeta(c)
   }
   const dl = m.default_layer
   if (!dl || !Array.isArray(dl.curves) || dl.curves.length === 0 || !dl.curves.every((i: string) => ids.has(i))) lfail('default layer')
-  return { well, id: m.id, wellbore: m.wellbore, depth: m.depth, attribution: m.attribution, licence: m.licence, curves: m.curves, files: m.files, default_layer: { curves: dl.curves } }
+  return { well, id: m.id, wellbore: m.wellbore, depth: m.depth, attribution: m.attribution, licence: m.licence, curves: m.curves, files: m.files, default_layer: { curves: dl.curves, ...(dl.note ? { note: dl.note } : {}) } }
 }
 
 const manifests = new WeakMap<WellLogMeta, Manifest>()
@@ -495,22 +523,25 @@ export async function loadCurve(meta: WellLogMeta, curveId: string, opts: LoadOp
   return labelled(logRegId(meta.well, curve.class), { well: meta.well, curve, depth, values })
 }
 
-/** Path of the wellbore at each sample of one source file: TVDSS (m below MSL, positive down), scene x (east) and z (south). NaN outside the surveyed range. */
-export interface LogTrajectory { depth: Float32Array; tvdss: Float32Array; x: Float32Array; z: Float32Array }
-export async function loadTrajectory(meta: WellLogMeta, tag: string, opts: LoadOpts = {}): Promise<LogTrajectory> {
-  const f = meta.files.find((x) => x.tag === tag)
-  if (!f?.trajectory) throw new DataError(`well log data: ${meta.wellbore} has no trajectory for ${tag}`)
-  const t = f.trajectory
-  const [depth, tvdss, x, z] = await Promise.all([loadArray(meta, f.depth, opts), loadArray(meta, t.tvdss, opts), loadArray(meta, t.scene_x, opts), loadArray(meta, t.scene_z, opts)])
-  return { depth, tvdss, x, z }
+/** Everything the 3D GR layer draws: the F-12 GR curve and the path under each of its samples. The path is interpolated from the scene's well points (the same survey
+ *  stations as the pipeline, linear in MD), so no trajectory arrays are fetched. NaN is no position (outside the surveyed range) or no value. */
+export interface GrPathData { series: Labelled<LogSeries>; input: { depth: Float32Array; gr: Float32Array; tvdss: Float64Array; x: Float64Array; z: Float64Array } }
+/** Largest difference (m) allowed between the browser's interpolation and the pipeline's check points: the two differ by 6.3 mm at most. */
+export const PATH_CHECK_TOL_M = 0.02
+/** Throws unless the well points of the scene reproduce the pipeline's check points of one log file (the scene and the logs must come from the same survey). */
+export function checkPathAgainstMeta(points: SceneData['well']['points'], file: LogFileMeta): void {
+  const cp = file.trajectory.check_points
+  if (!cp?.length) lfail(`${file.tag} has no check points: the path cannot be verified`)
+  const p = interpolatePath(points, cp.map((r) => r[0]))
+  cp.forEach((r, i) => { if (!(Math.abs(p.tvdss[i] - r[1]) <= PATH_CHECK_TOL_M && Math.abs(p.x[i] - r[2]) <= PATH_CHECK_TOL_M && Math.abs(p.z[i] - r[3]) <= PATH_CHECK_TOL_M)) lfail(`the scene well path does not match the log path check point at ${r[0]} m MD`) })
 }
-
-/** Everything the 3D GR layer draws: the F-12 GR curve and the path under each of its samples (same source file, so the arrays line up). */
-export interface GrPathData { series: Labelled<LogSeries>; input: { depth: Float32Array; gr: Float32Array; tvdss: Float32Array; x: Float32Array; z: Float32Array } }
-export async function loadGrPath(opts: LoadOpts = {}): Promise<GrPathData> {
+/** `scene`: the scene data the app already holds (its F-12 well points); without it the scene export is loaded here. */
+export async function loadGrPath(opts: LoadOpts & { scene?: SceneData } = {}): Promise<GrPathData> {
   const meta = await loadWellLogMeta('F-12', opts)
-  const series = await loadCurve(meta, 'GR', opts)
-  const t = await loadTrajectory(meta, series.value.curve.file, opts)
-  if (t.depth.length !== series.value.values.length) lfail('the GR path does not line up with the GR samples')
-  return { series, input: { depth: t.depth, gr: series.value.values, tvdss: t.tvdss, x: t.x, z: t.z } }
+  const [series, scene] = await Promise.all([loadCurve(meta, 'GR', opts), opts.scene ? Promise.resolve(opts.scene) : loadScene(opts).then((l) => l.data)])
+  const file = meta.files.find((f) => f.tag === series.value.curve.file)
+  if (!file) lfail('the GR curve names a source file the meta does not list')
+  checkPathAgainstMeta(scene.well.points, file)
+  const pos = interpolatePath(scene.well.points, series.value.depth)
+  return { series, input: { depth: series.value.depth, gr: series.value.values, tvdss: pos.tvdss, x: pos.x, z: pos.z } }
 }

@@ -1,5 +1,5 @@
 {
- "datum_rule": "header KB/DF elevation must be 54.9 +/- 0.05 m; otherwise recorded as inferred (Equinor 54.9 m, G2), with the interval ties and the seabed MD as evidence; 15/9-19 exploration wells: unknown, not exported",
+ "datum_rule": "header KB/DF elevation must be 54.9 +/- 0.05 m; with none stated, inferred (Equinor 54.9 m, G2) only if no ELZ/APD/EPD states another value and the file's own data support it (an end within 0.45 m of a pick of the same wellbore, or a first sample at the seabed MD 145.9 m); otherwise unknown, not exported; 15/9-19 exploration wells: unknown, not exported",
  "export_rule": "only wellbores with a survey in the G1 sample (F-12, F-4) are exported; the rest are audited only",
  "files": [
   {
@@ -18,6 +18,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3666.5916,
    "kind": "cpi",
    "las_version": "2.0",
@@ -105,6 +106,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3768.09,
    "kind": "cpi",
    "las_version": "2.0",
@@ -182,6 +184,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 4035.7622,
    "kind": "klogh",
    "las_version": "2.0",
@@ -247,6 +250,15 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {
+    "CALI": {
+     "from_md_m": 4596.5852,
+     "n_samples": 141,
+     "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+     "to_md_m": 4617.9212,
+     "value": 6.0
+    }
+   },
    "first_nonnull_depth_m": 102.1568,
    "kind": "composite",
    "las_version": "2.0",
@@ -258,7 +270,7 @@
    "n_samples": 29754,
    "null_counts": {
     "AC": 22747,
-    "CALI": 22747,
+    "CALI": 22888,
     "DEN": 22670,
     "GR": 1637,
     "NEU": 22658,
@@ -318,6 +330,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3549.7008,
    "kind": "cpi",
    "las_version": "2.0",
@@ -377,22 +390,23 @@
   {
    "bytes": 11752331,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties; first sample at 145.90 m MD, the seabed for a 54.9 m datum (91.0 m water + 54.9 m)",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 145.9,
    "kind": "input",
    "las_version": "2.0",
@@ -449,22 +463,23 @@
   {
    "bytes": 526414,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3271.0,
    "kind": "output",
    "las_version": "2.0",
@@ -509,22 +524,23 @@
   {
    "bytes": 11354958,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties; first sample at 145.90 m MD, the seabed for a 54.9 m datum (91.0 m water + 54.9 m)",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 145.9,
    "kind": "input",
    "las_version": "2.0",
@@ -595,22 +611,23 @@
   {
    "bytes": 472730,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3358.0,
    "kind": "output",
    "las_version": "2.0",
@@ -670,22 +687,23 @@
   {
    "bytes": 12251855,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties; first sample at 145.90 m MD, the seabed for a 54.9 m datum (91.0 m water + 54.9 m)",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 145.9,
    "kind": "input",
    "las_version": "2.0",
@@ -759,22 +777,23 @@
   {
    "bytes": 423193,
    "datum_gate": {
-    "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
     "header_key": null,
     "other_header": {
      "ELZ": 0.0,
      "PD": "MSL"
     },
-    "pass": true,
-    "reason": null,
-    "status": "inferred",
-    "value_m": 54.9
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
    },
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
-   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3204.0,
    "kind": "output",
    "las_version": "2.0",
@@ -851,6 +870,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 145.9,
    "kind": "input",
    "las_version": "2.0",
@@ -923,6 +943,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3205.0,
    "kind": "output",
    "las_version": "2.0",
@@ -984,6 +1005,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 188.5,
    "kind": "input",
    "las_version": "2.0",
@@ -1046,6 +1068,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 188.5,
    "kind": "input",
    "las_version": "2.0",
@@ -1134,6 +1157,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3575.0,
    "kind": "output",
    "las_version": "2.0",
@@ -1209,6 +1233,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 188.5,
    "kind": "input",
    "las_version": "2.0",
@@ -1295,6 +1320,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3351.6,
    "kind": "output",
    "las_version": "2.0",
@@ -1370,6 +1396,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 188.5,
    "kind": "input",
    "las_version": "2.0",
@@ -1458,6 +1485,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 4334.7,
    "kind": "output",
    "las_version": "2.0",
@@ -1520,7 +1548,7 @@
     "CARB_FLAG": 217,
     "COAL_FLAG": 152,
     "DT": 40856,
-    "GR": 58997,
+    "GR": 58998,
     "NPHI": 38406,
     "RD": 59600,
     "RHOB": 37570,
@@ -1546,20 +1574,29 @@
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
+   "fill_nulled": {
+    "GR": {
+     "from_md_m": 3509.01,
+     "n_samples": 4448,
+     "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+     "to_md_m": 4186.7328,
+     "value": 100.668998
+    }
+   },
    "first_nonnull_depth_m": 239.8776,
    "kind": "input",
    "las_version": "2.0",
    "las_well": "15/9-F-12",
    "las_well_matches_folder": true,
    "las_well_normalised": "15/9-F-12",
-   "last_nonnull_depth_m": 4186.7328,
+   "last_nonnull_depth_m": 3519.9828,
    "n_curves": 11,
    "n_samples": 25899,
    "null_counts": {
     "CARB_FLAG": 23156,
     "COAL_FLAG": 23252,
     "DT": 12822,
-    "GR": 4,
+    "GR": 4452,
     "NPHI": 7836,
     "RD": 4634,
     "RHOB": 11948,
@@ -1585,13 +1622,15 @@
     "applies": false,
     "first": {
      "delta_md_m": 93.878,
+     "delta_tvdss_m": 93.877,
      "depth_m": 239.8776,
      "pick": "NORDLAND GP. Top",
      "pick_md_rkb_m": 146.0
     },
     "last": {
-     "delta_md_m": 849.173,
-     "depth_m": 4186.7328,
+     "delta_md_m": 182.423,
+     "delta_tvdss_m": 109.771,
+     "depth_m": 3519.9828,
      "pick": "Skagerrak Fm. Top",
      "pick_md_rkb_m": 3337.56
     },
@@ -1632,6 +1671,7 @@
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3102.102,
    "kind": "output",
    "las_version": "2.0",
@@ -1665,12 +1705,14 @@
     "applies": true,
     "first": {
      "delta_md_m": 0.102,
+     "delta_tvdss_m": 0.06,
      "depth_m": 3102.102,
      "pick": "Heather Fm. Top",
      "pick_md_rkb_m": 3102.0
     },
     "last": {
      "delta_md_m": 168.25,
+     "delta_tvdss_m": 101.215,
      "depth_m": 3505.8096,
      "pick": "Skagerrak Fm. Top",
      "pick_md_rkb_m": 3337.56
@@ -1693,7 +1735,7 @@
    },
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.013 m from Hugin Fm. VOLVE Top (3126.0 m MD RKB, G1 sample well_picks.json); last sample -0.124 m from Hugin Fm. VOLVE Base (3280.34 m MD RKB, G1 sample well_picks.json)",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -1708,6 +1750,7 @@
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3125.9871,
    "kind": "klogh",
    "las_version": "2.0",
@@ -1737,12 +1780,14 @@
     "applies": true,
     "first": {
      "delta_md_m": -0.013,
+     "delta_tvdss_m": -0.008,
      "depth_m": 3125.9871,
      "pick": "Hugin Fm. VOLVE Top",
      "pick_md_rkb_m": 3126.0
     },
     "last": {
      "delta_md_m": -0.124,
+     "delta_tvdss_m": -0.074,
      "depth_m": 3280.2158,
      "pick": "Hugin Fm. VOLVE Base",
      "pick_md_rkb_m": 3280.34
@@ -1762,7 +1807,7 @@
    "bytes": 42241,
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.119 m from Hugin Fm. VOLVE Top (3000.6 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -1774,6 +1819,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3000.4814,
    "kind": "klogh",
    "las_version": "2.0",
@@ -1827,7 +1873,7 @@
    "bytes": 20491,
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample +0.147 m from Hugin Fm. VOLVE Top (3799.43 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -1839,6 +1885,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3799.5774,
    "kind": "klogh",
    "las_version": "2.0",
@@ -1892,7 +1939,7 @@
    "bytes": 2941,
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.124 m from Hugin Fm. VOLVE Top (3370.7 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -1904,6 +1951,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3370.5759,
    "kind": "klogh",
    "las_version": "2.0",
@@ -1957,7 +2005,7 @@
    "bytes": 8431,
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample +0.106 m from Hugin Fm. VOLVE Top (3125.24 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -1969,6 +2017,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3125.3457,
    "kind": "klogh",
    "las_version": "2.0",
@@ -2037,6 +2086,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 145.9,
    "kind": "input",
    "las_version": "2.0",
@@ -2124,6 +2174,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3465.0,
    "kind": "output",
    "las_version": "2.0",
@@ -2187,7 +2238,7 @@
    },
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.074 m from Hugin Fm. VOLVE Top (3249.31 m MD RKB, G1 sample well_picks.json); last sample +0.356 m from Hugin Fm. VOLVE Base (3423.53 m MD RKB, G1 sample well_picks.json)",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -2202,6 +2253,7 @@
    "depth_converted_from_feet": false,
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3249.2358,
    "kind": "klogh",
    "las_version": "2.0",
@@ -2231,12 +2283,14 @@
     "applies": true,
     "first": {
      "delta_md_m": -0.074,
+     "delta_tvdss_m": -0.046,
      "depth_m": 3249.2358,
      "pick": "Hugin Fm. VOLVE Top",
      "pick_md_rkb_m": 3249.31
     },
     "last": {
      "delta_md_m": 0.356,
+     "delta_tvdss_m": 0.204,
      "depth_m": 3423.8862,
      "pick": "Hugin Fm. VOLVE Base",
      "pick_md_rkb_m": 3423.53
@@ -2256,7 +2310,7 @@
    "bytes": 48631,
    "datum_gate": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.039 m from Hugin Fm. VOLVE Top (3473.11 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
     "header_key": null,
     "other_header": {},
     "pass": true,
@@ -2268,6 +2322,7 @@
    "depth_monotonic_increasing": true,
    "depth_unit_header": "M",
    "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
    "first_nonnull_depth_m": 3473.0713,
    "kind": "klogh",
    "las_version": "2.0",
@@ -2357,9 +2412,9 @@
    "sha256": "a4c394bfcfe4dbe5e9acc90a4ccc6f8bb6b8e701982d9a746d17a8ba2f344eb5"
   },
   {
-   "bytes": 58997,
-   "file": "logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz",
-   "sha256": "1c9ca5658df25feb65bfe83db4397ec033a097e8dca6f6e394cb6845dc42845a"
+   "bytes": 58998,
+   "file": "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+   "sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02"
   },
   {
    "bytes": 8553,
@@ -2412,54 +2467,9 @@
    "sha256": "6255f931d6cca113c57e51a61e7b02be79319cdb3d271f122b23cd8d47041f96"
   },
   {
-   "bytes": 75366,
-   "file": "logs/15_9-F-12.SCENE_X-input.b67d32135a5eb091.bin.gz",
-   "sha256": "b67d32135a5eb0918d970ee8f232b94bc40207ab1a67e2a8b900af5f5aeb3ab3"
-  },
-  {
-   "bytes": 3725,
-   "file": "logs/15_9-F-12.SCENE_X-klogh.ee4b673f1bb53660.bin.gz",
-   "sha256": "ee4b673f1bb53660983c2f8df59dad8922ce974b6e9df4321c08a34d9ecdb4b4"
-  },
-  {
-   "bytes": 9668,
-   "file": "logs/15_9-F-12.SCENE_X-output.82db2176774cb61d.bin.gz",
-   "sha256": "82db2176774cb61d55e0b14d2eb155a112888a77ddf5c05726fa47b9dbfdb46b"
-  },
-  {
-   "bytes": 74232,
-   "file": "logs/15_9-F-12.SCENE_Z-input.1fd73cba44fc4976.bin.gz",
-   "sha256": "1fd73cba44fc4976d69d8177b47592985df0d8a89c1d4614bc69679848830e39"
-  },
-  {
-   "bytes": 3243,
-   "file": "logs/15_9-F-12.SCENE_Z-klogh.169ebd397e304dab.bin.gz",
-   "sha256": "169ebd397e304dabe4dd885c0c6e9b02ae8da8ead7f34f12fcce5fecbad7a072"
-  },
-  {
-   "bytes": 8610,
-   "file": "logs/15_9-F-12.SCENE_Z-output.faefbe7874b99b91.bin.gz",
-   "sha256": "faefbe7874b99b91000c966a1c279a4eb6368ecbf96e071d389bd3885c8e1eb3"
-  },
-  {
    "bytes": 6383,
    "file": "logs/15_9-F-12.SW.e2c2f48f7b61efe6.bin.gz",
    "sha256": "e2c2f48f7b61efe6236707b9ca02d7d84f37a24f6b0a04c94c619d3675f1333b"
-  },
-  {
-   "bytes": 71700,
-   "file": "logs/15_9-F-12.TVDSS-input.7acefe1e3a88a7fc.bin.gz",
-   "sha256": "7acefe1e3a88a7fc580a4b9b2b5be1318bc18f27245ee4b45a5d99d4fab6a959"
-  },
-  {
-   "bytes": 3070,
-   "file": "logs/15_9-F-12.TVDSS-klogh.eccd658ce87b4060.bin.gz",
-   "sha256": "eccd658ce87b4060fe7b26b4cfe52c04a8b670d5114b7f202e2599f972dc7fe2"
-  },
-  {
-   "bytes": 8374,
-   "file": "logs/15_9-F-12.TVDSS-output.3630b958852969c7.bin.gz",
-   "sha256": "3630b958852969c79ead86b1795cc2eed195b060c1a9f2e74bd60fed16b336cc"
   },
   {
    "bytes": 8477,
@@ -2467,9 +2477,9 @@
    "sha256": "ec339409d40d92224ebfe071f102ecb39293c7bacdfbe25a8357ae3319ad8750"
   },
   {
-   "bytes": 22653,
-   "file": "logs/15_9-F-12.meta.d9e5a684ffc2c6f8.json",
-   "sha256": "d9e5a684ffc2c6f84efaec2531c9b38edde0d72df4ddbe48d50ba33d785ccefc"
+   "bytes": 26141,
+   "file": "logs/15_9-F-12.meta.44bd8835e30ac0d8.json",
+   "sha256": "44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e"
   },
   {
    "bytes": 3637,
@@ -2482,24 +2492,9 @@
    "sha256": "cfe3a280f14a8e8256acfd2af9e57e2866d40658b10f30843638dec6e81da512"
   },
   {
-   "bytes": 3652,
-   "file": "logs/15_9-F-4.SCENE_X-klogh.0da4b3e42b39a2bb.bin.gz",
-   "sha256": "0da4b3e42b39a2bb9cd6a83af41cdce6f56c9ec4867f93bb14b9adb9d44d7d1d"
-  },
-  {
-   "bytes": 3803,
-   "file": "logs/15_9-F-4.SCENE_Z-klogh.d7a4d4a1ecc8887b.bin.gz",
-   "sha256": "d7a4d4a1ecc8887b3deba078b7e602263b9e273648d544d0de7fff453a22fbeb"
-  },
-  {
-   "bytes": 3526,
-   "file": "logs/15_9-F-4.TVDSS-klogh.32b40c0038886646.bin.gz",
-   "sha256": "32b40c0038886646f060f31a04254f65c774928e5051e939567486c4cebe3f0d"
-  },
-  {
-   "bytes": 4742,
-   "file": "logs/15_9-F-4.meta.0e9c0714baa14abd.json",
-   "sha256": "0e9c0714baa14abd82b67077af7dc1beb596a21b2ae3fe3788528c5d64fee08c"
+   "bytes": 5694,
+   "file": "logs/15_9-F-4.meta.60279fcc161cad24.json",
+   "sha256": "60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679"
   }
  ],
  "reader": "lasio 0.34 (MIT), engine='normal'",
@@ -2511,27 +2506,46 @@
   "all_sha256_match_g4_5a": true,
   "datum_gate_failed": 0,
   "datum_header": 13,
-  "datum_inferred": 13,
-  "datum_unknown": 5,
+  "datum_inferred": 7,
+  "datum_unknown": 11,
   "exported_wellbores": [
    "15/9-F-12",
    "15/9-F-4"
   ],
   "files": 31,
-  "files_written": 36,
+  "files_written": 24,
+  "fills_nulled": [
+   {
+    "curve": "CALI",
+    "from_md_m": 4596.5852,
+    "n_samples": 141,
+    "path": "Well_logs/04.COMPOSITE/15_9-19 SR/STAT1990__30-1__15-9-19_SR__COMPOSITE__1.LAS",
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4617.9212,
+    "value": 6.0
+   },
+   {
+    "curve": "GR",
+    "from_md_m": 3509.01,
+    "n_samples": 4448,
+    "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4186.7328,
+    "value": 100.668998
+   }
+  ],
   "mnemonics_missing_from_table": [],
   "tie_pass_applicable": 3,
   "tie_pass_ok": 3,
-  "total_bytes": 867085,
+  "total_bytes": 602557,
   "unmapped_mnemonics": [
    "ROP5_RM",
    "RS"
   ],
   "wellbores": 19,
-  "wells_over_budget": [],
-  "wells_over_budget_with_trajectory": []
+  "wells_over_budget": []
  },
- "tie_rule": "first and last non-null depth of each file against the nearest unflagged pick of the same wellbore (MD RKB); pass when |delta| <= 1.5 m at one end at least, applied to CPI/OUTPUT/KLOGH_NEW files with G1-sample picks (F-12, F-4)",
+ "tie_rule": "first and last non-null depth of each file against the nearest unflagged pick of the same wellbore (MD RKB); pass when |delta MD| <= 1.5 m at one end at least, applied to CPI/OUTPUT/KLOGH_NEW files with G1-sample picks (F-12, F-4); delta TVDSS reported where a survey exists",
  "wellbores": [
   {
    "default_layer": null,
@@ -2591,11 +2605,11 @@
    "excluded_files": [
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_INPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     },
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     }
    ],
    "meta": null,
@@ -2610,11 +2624,11 @@
    "excluded_files": [
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_INPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     },
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     }
    ],
    "meta": null,
@@ -2629,11 +2643,11 @@
    "excluded_files": [
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_INPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     },
     {
      "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
-     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
     }
    ],
    "meta": null,
@@ -2736,19 +2750,46 @@
   },
   {
    "default_layer": {
-    "budget_bytes": 409600,
+    "budget": {
+     "budget_bytes": 400000,
+     "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
+     "meta_gz_bytes": 6258,
+     "pass": true,
+     "states": {
+      "all_curves_opt_in": {
+       "budgeted": false,
+       "bytes": 569164,
+       "files": 21,
+       "pass": null
+      },
+      "layer_3d_gr": {
+       "budgeted": true,
+       "bytes": 151720,
+       "files": 3,
+       "pass": true
+      },
+      "panel_default": {
+       "budgeted": true,
+       "bytes": 167746,
+       "files": 5,
+       "pass": true
+      },
+      "panel_default_plus_3d": {
+       "budgeted": true,
+       "bytes": 167746,
+       "files": 5,
+       "pass": true
+      }
+     },
+     "unit": "bytes, decimal (400 KB)"
+    },
     "curves": [
      "GR",
      "PHIF"
-    ],
-    "gz_bytes": 161487,
-    "gz_bytes_with_trajectory": 409437,
-    "pass": true,
-    "pass_with_trajectory": true,
-    "trajectory_gz_bytes_on_top": 247950
+    ]
    },
    "excluded_files": [],
-   "meta": "logs/15_9-F-12.meta.d9e5a684ffc2c6f8.json",
+   "meta": "logs/15_9-F-12.meta.44bd8835e30ac0d8.json",
    "n_curves": 17,
    "n_files": 3,
    "survey": true,
@@ -2836,19 +2877,34 @@
   },
   {
    "default_layer": {
-    "budget_bytes": 409600,
+    "budget": {
+     "budget_bytes": 400000,
+     "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
+     "meta_gz_bytes": 2235,
+     "pass": true,
+     "states": {
+      "all_curves_opt_in": {
+       "budgeted": false,
+       "bytes": 10051,
+       "files": 3,
+       "pass": null
+      },
+      "panel_default": {
+       "budgeted": true,
+       "bytes": 10051,
+       "files": 3,
+       "pass": true
+      }
+     },
+     "unit": "bytes, decimal (400 KB)"
+    },
     "curves": [
      "KLOGH_NEW"
     ],
-    "gz_bytes": 7816,
-    "gz_bytes_with_trajectory": 18797,
-    "note": "no GR in this wellbore's files; default layer is the interpreted curve only",
-    "pass": true,
-    "pass_with_trajectory": true,
-    "trajectory_gz_bytes_on_top": 10981
+    "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
    },
    "excluded_files": [],
-   "meta": "logs/15_9-F-4.meta.0e9c0714baa14abd.json",
+   "meta": "logs/15_9-F-4.meta.60279fcc161cad24.json",
    "n_curves": 1,
    "n_files": 1,
    "survey": true,

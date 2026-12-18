@@ -28,7 +28,7 @@ for (const [key, re] of Object.entries(VERSIONED)) {
   files[key] = { path: name, sha256, bytes: buf.length }
 }
 // Well logs (G4.5c): data/logs/<well>.meta.<hash16>.json is the wellbore's meta (manifest keys logs_f12, logs_f4); every array it names
-// (curves, depth, trajectory) is a gzip of Float32 LE named by the hash of the .gz, served flat and registered under the key the meta uses
+// (curves and one depth array per source file; no trajectory arrays) is a gzip of Float32 LE named by the hash of the .gz, served flat and registered under the key the meta uses
 // ("logs/<name>"). Every file in data/logs/ must be named by its content hash, listed by a meta, and every file a meta names must exist.
 const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12': 'logs_f12', '15_9-F-4': 'logs_f4' }
 {
@@ -42,7 +42,7 @@ const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12
     const found = names.filter((n) => n.startsWith(well + '.meta.') && n.endsWith('.json'))
     if (found.length !== 1) throw new Error(`manifest: expected one ${key} meta in data/logs/, found ${found.length}`)
     const meta = JSON.parse(put(found[0], key).toString('utf8')), refs = new Set()
-    for (const f of meta.files) { refs.add(f.depth.file); for (const t of ['tvdss', 'scene_x', 'scene_z']) if (f.trajectory?.[t]) refs.add(f.trajectory[t].file) }
+    for (const f of meta.files) refs.add(f.depth.file)
     for (const c of meta.curves) refs.add(c.data.file)
     for (const r of refs) {
       const name = r.replace(/^logs\//, ''); if (!names.includes(name)) throw new Error(`manifest: ${key} names ${r}, which is not in data/logs/`)

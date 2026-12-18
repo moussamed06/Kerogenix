@@ -1,9 +1,12 @@
-// Gamma ray along the F-12 well path (G4.5c): a vertex-coloured sleeve around the well tube, one mesh, one draw call. The path is the log file's own
-// trajectory arrays (TVDSS, scene x, scene z per sample, from the G1-sample survey), placed with the same frame and vertical exaggeration as the well tube:
-// x = scene_x, y = exaggerate(-TVDSS), z = scene_z. A null GR sample, or a sample outside the surveyed range, ends a run: the sleeve has a gap, nothing is
-// bridged. Samples are drawn about GR_STEP_M apart (a display choice, disclosed in the legend), but the first and last sample of every run is always kept.
+// Gamma ray along the F-12 well path (G4.5c): a vertex-coloured sleeve around the well tube, one mesh, one draw call. The position under each GR sample is
+// interpolated in the browser from the scene's F-12 well points (data/scene.json, columns x, y = -TVDSS, z, md_rkb_m), linear in MD between the stations: the same
+// stations and the same rule as the log pipeline, which exports no per-sample trajectory (only check points that the tests compare with this interpolation, within 0.02 m).
+// It is placed with the same frame and vertical exaggeration as the well tube: x = scene x, y = exaggerate(-TVDSS), z = scene z. A null GR sample (the source
+// file's constant padding below 3,509 m is nulled by the pipeline), or a sample outside the surveyed MD range (no position, NaN), ends a run: the sleeve has a gap,
+// nothing is bridged. Samples are drawn about GR_STEP_M apart (a display choice, disclosed in the legend), but the first and last sample of every run is always kept.
 import * as THREE from 'three'
 import { exaggerate } from '../data/scene'
+export { interpolatePath, type PathPositions } from '../data/scene'
 
 export const GR_SCALE = { min: 0, max: 150 } as const
 /** Sleeve radius (m): wider than the 4 m well tube so the colour is seen around it. Not to scale. */

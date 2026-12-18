@@ -37,69 +37,24 @@
    "bytes": 74464
   },
   "logs_f12": {
-   "path": "15_9-F-12.meta.d9e5a684ffc2c6f8.json",
-   "sha256": "d9e5a684ffc2c6f84efaec2531c9b38edde0d72df4ddbe48d50ba33d785ccefc",
-   "bytes": 22653
+   "path": "15_9-F-12.meta.44bd8835e30ac0d8.json",
+   "sha256": "44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e",
+   "bytes": 26141
   },
   "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz": {
    "path": "15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
    "sha256": "298b05e8b6af6753d95d19153d80f6fe24984c7d6a8cc71134ca22946f92c44c",
    "bytes": 86464
   },
-  "logs/15_9-F-12.TVDSS-input.7acefe1e3a88a7fc.bin.gz": {
-   "path": "15_9-F-12.TVDSS-input.7acefe1e3a88a7fc.bin.gz",
-   "sha256": "7acefe1e3a88a7fc580a4b9b2b5be1318bc18f27245ee4b45a5d99d4fab6a959",
-   "bytes": 71700
-  },
-  "logs/15_9-F-12.SCENE_X-input.b67d32135a5eb091.bin.gz": {
-   "path": "15_9-F-12.SCENE_X-input.b67d32135a5eb091.bin.gz",
-   "sha256": "b67d32135a5eb0918d970ee8f232b94bc40207ab1a67e2a8b900af5f5aeb3ab3",
-   "bytes": 75366
-  },
-  "logs/15_9-F-12.SCENE_Z-input.1fd73cba44fc4976.bin.gz": {
-   "path": "15_9-F-12.SCENE_Z-input.1fd73cba44fc4976.bin.gz",
-   "sha256": "1fd73cba44fc4976d69d8177b47592985df0d8a89c1d4614bc69679848830e39",
-   "bytes": 74232
-  },
   "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz": {
    "path": "15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
    "sha256": "22d387f43c12eca30b65b027ce141fc40f3e480b1ca5d258d503284698bdb315",
    "bytes": 8516
   },
-  "logs/15_9-F-12.TVDSS-output.3630b958852969c7.bin.gz": {
-   "path": "15_9-F-12.TVDSS-output.3630b958852969c7.bin.gz",
-   "sha256": "3630b958852969c79ead86b1795cc2eed195b060c1a9f2e74bd60fed16b336cc",
-   "bytes": 8374
-  },
-  "logs/15_9-F-12.SCENE_X-output.82db2176774cb61d.bin.gz": {
-   "path": "15_9-F-12.SCENE_X-output.82db2176774cb61d.bin.gz",
-   "sha256": "82db2176774cb61d55e0b14d2eb155a112888a77ddf5c05726fa47b9dbfdb46b",
-   "bytes": 9668
-  },
-  "logs/15_9-F-12.SCENE_Z-output.faefbe7874b99b91.bin.gz": {
-   "path": "15_9-F-12.SCENE_Z-output.faefbe7874b99b91.bin.gz",
-   "sha256": "faefbe7874b99b91000c966a1c279a4eb6368ecbf96e071d389bd3885c8e1eb3",
-   "bytes": 8610
-  },
   "logs/15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz": {
    "path": "15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz",
    "sha256": "9864903a0e137b8ba13f3d9920e3d30a1fd91324209ae32d4368263cea0524d4",
    "bytes": 3142
-  },
-  "logs/15_9-F-12.TVDSS-klogh.eccd658ce87b4060.bin.gz": {
-   "path": "15_9-F-12.TVDSS-klogh.eccd658ce87b4060.bin.gz",
-   "sha256": "eccd658ce87b4060fe7b26b4cfe52c04a8b670d5114b7f202e2599f972dc7fe2",
-   "bytes": 3070
-  },
-  "logs/15_9-F-12.SCENE_X-klogh.ee4b673f1bb53660.bin.gz": {
-   "path": "15_9-F-12.SCENE_X-klogh.ee4b673f1bb53660.bin.gz",
-   "sha256": "ee4b673f1bb53660983c2f8df59dad8922ce974b6e9df4321c08a34d9ecdb4b4",
-   "bytes": 3725
-  },
-  "logs/15_9-F-12.SCENE_Z-klogh.169ebd397e304dab.bin.gz": {
-   "path": "15_9-F-12.SCENE_Z-klogh.169ebd397e304dab.bin.gz",
-   "sha256": "169ebd397e304dabe4dd885c0c6e9b02ae8da8ead7f34f12fcce5fecbad7a072",
-   "bytes": 3243
   },
   "logs/15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz": {
    "path": "15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz",
@@ -116,10 +71,10 @@
    "sha256": "a4c394bfcfe4dbe5e9acc90a4ccc6f8bb6b8e701982d9a746d17a8ba2f344eb5",
    "bytes": 40856
   },
-  "logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz": {
-   "path": "15_9-F-12.GR.1c9ca5658df25feb.bin.gz",
-   "sha256": "1c9ca5658df25feb65bfe83db4397ec033a097e8dca6f6e394cb6845dc42845a",
-   "bytes": 58997
+  "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz": {
+   "path": "15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+   "sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02",
+   "bytes": 58998
   },
   "logs/15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz": {
    "path": "15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz",
@@ -187,29 +142,14 @@
    "bytes": 3723
   },
   "logs_f4": {
-   "path": "15_9-F-4.meta.0e9c0714baa14abd.json",
-   "sha256": "0e9c0714baa14abd82b67077af7dc1beb596a21b2ae3fe3788528c5d64fee08c",
-   "bytes": 4742
+   "path": "15_9-F-4.meta.60279fcc161cad24.json",
+   "sha256": "60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679",
+   "bytes": 5694
   },
   "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz": {
    "path": "15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
    "sha256": "746133da706f9e885e7dd887463bfc6355a39446da14ad88cba1e03f7aa05847",
    "bytes": 3637
-  },
-  "logs/15_9-F-4.TVDSS-klogh.32b40c0038886646.bin.gz": {
-   "path": "15_9-F-4.TVDSS-klogh.32b40c0038886646.bin.gz",
-   "sha256": "32b40c0038886646f060f31a04254f65c774928e5051e939567486c4cebe3f0d",
-   "bytes": 3526
-  },
-  "logs/15_9-F-4.SCENE_X-klogh.0da4b3e42b39a2bb.bin.gz": {
-   "path": "15_9-F-4.SCENE_X-klogh.0da4b3e42b39a2bb.bin.gz",
-   "sha256": "0da4b3e42b39a2bb9cd6a83af41cdce6f56c9ec4867f93bb14b9adb9d44d7d1d",
-   "bytes": 3652
-  },
-  "logs/15_9-F-4.SCENE_Z-klogh.d7a4d4a1ecc8887b.bin.gz": {
-   "path": "15_9-F-4.SCENE_Z-klogh.d7a4d4a1ecc8887b.bin.gz",
-   "sha256": "d7a4d4a1ecc8887b3deba078b7e602263b9e273648d544d0de7fff453a22fbeb",
-   "bytes": 3803
   },
   "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz": {
    "path": "15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz",

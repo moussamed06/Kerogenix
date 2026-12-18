@@ -151,7 +151,7 @@ export function App() {
   const [geoOpen, setGeoOpen] = useState(() => params.get('geology') === '1')
   const geo = useGeologyData(geoOpen)
   const [logsOpen, setLogsOpen] = useState(() => params.get('logs') === '1')
-  const grData = useGrData(layers.gr)
+  const grData = useGrData(layers.gr, data)
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const palette = PALETTE
   const explode = useRef(0)

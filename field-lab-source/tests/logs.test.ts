@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { DataError, gunzip, loadCurve, loadGrPath, loadTrajectory, loadWellLogMeta, validateLogMeta, type LogWell, type WellLogMeta } from '../src/data/access'
-import { curvePath, curveStats, defaultCurves, fraction, logPicks, niceTicks, reservoirWindow, splitRuns, tracksFor, wellExtent } from '../src/data/logs'
-import { LOGS_F12_VERSION, LOGS_F4_VERSION, LOGS_INTERPRETED_NOTE, LOGS_PROCESSING, REGISTRY, swatchFor } from '../src/data/meta'
-import { pointAtMd, type SceneData } from '../src/data/scene'
+import { checkPathAgainstMeta, DataError, gunzip, loadCurve, loadGrPath, loadWellLogMeta, PATH_CHECK_TOL_M, validateLogMeta, type LogWell, type WellLogMeta } from '../src/data/access'
+import { curvePath, curveStats, defaultCurves, fillText, fraction, logPicks, niceTicks, reservoirWindow, splitRuns, tracksFor, wellExtent } from '../src/data/logs'
+import { LOGS_F12_VERSION, LOGS_F4_VERSION, LOGS_FILL_STEP, LOGS_INTERPRETED_NOTE, LOGS_PROCESSING, REGISTRY, swatchFor } from '../src/data/meta'
+import { interpolatePath, pointAtMd, type SceneData } from '../src/data/scene'
 import { GrLegend, initialLayers, LAYERS } from '../src/app/layers'
 import { classText, DEPTH_AXIS_TEXT, LogsPanel, LogsView, unitText, type Series } from '../src/app/logs'
-import { buildGrLayer, GR_STEP_M, grColour, grRuns } from '../src/scene/grpath'
+import { buildGrLayer, GR_STEP_M, grColour, grRuns, interpolatePath as grInterpolate } from '../src/scene/grpath'
 import { CATALOG } from '../src/catalog'
 
 const PUB = new URL('../public/data/', import.meta.url), SRC = new URL('../data/', import.meta.url)
@@ -42,8 +42,10 @@ describe('registration', () => {
   it('registers both metas and every array they name, with the hashes the metas state', () => {
     expect('sha256:' + man.logs_f12.sha256).toBe(LOGS_F12_VERSION); expect('sha256:' + man.logs_f4.sha256).toBe(LOGS_F4_VERSION)
     for (const w of ['F-12', 'F-4'] as const) {
-      const m = rawMeta(w), refs = [...m.curves.map((c: any) => c.data), ...m.files.map((f: any) => f.depth), ...m.files.flatMap((f: any) => (f.trajectory ? [f.trajectory.tvdss, f.trajectory.scene_x, f.trajectory.scene_z] : []))] // eslint-disable-line @typescript-eslint/no-explicit-any
-      expect(refs.length).toBeGreaterThanOrEqual(5)
+      const m = rawMeta(w), refs = [...m.curves.map((c: any) => c.data), ...m.files.map((f: any) => f.depth), ] // eslint-disable-line @typescript-eslint/no-explicit-any
+      expect(refs.length).toBeGreaterThanOrEqual(2)
+      for (const f of m.files) expect(Object.keys(f.trajectory).sort()).toEqual(['check_columns', 'check_points', 'note', 'status', 'surveyed_md_range_m']) // no array references
+      expect(Object.keys(man).filter((k) => /TVDSS|SCENE_[XZ]/.test(k))).toEqual([])
       for (const r of refs) {
         const e = man[r.file]; expect(e, r.file).toBeTruthy()
         expect(e.sha256).toBe(r.gz_sha256); expect(e.bytes).toBe(r.gz_bytes); expect(e.path).toBe(r.file.replace('logs/', '')); expect(e.path).toContain(e.sha256.slice(0, 16))
@@ -89,7 +91,7 @@ describe('loaders', () => {
     const meta = await loadWellLogMeta('F-12')
     expect(defaultCurves(meta)).toEqual(['GR', 'PHIF'])
     await Promise.all(defaultCurves(meta).map((id) => loadCurve(meta, id)))
-    expect(calls.slice(2).sort()).toEqual(['15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz', '15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz', man['logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz'].path, man['logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz'].path].sort())
+    expect(calls.slice(2).sort()).toEqual(['15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz', '15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz', man['logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz'].path, man['logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz'].path].sort())
     expect(calls.some((c) => /RHOB|NPHI|\.RT\.|\.RD\.|\.SW\.|\.VSH\.|KLOGH|TVDSS/.test(c))).toBe(false)
     serve(); const m4 = await loadWellLogMeta('F-4'); expect(defaultCurves(m4)).toEqual(['KLOGH_NEW'])
   })
@@ -100,14 +102,14 @@ describe('loaders', () => {
     expect(calls.length).toBe(0)
   })
   it('stop on a changed or truncated file (served checksum or size)', async () => {
-    const name = man['logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz'].path, good = readFileSync(new URL(name, PUB))
+    const name = man['logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz'].path, good = readFileSync(new URL(name, PUB))
     const flipped = Buffer.from(good); flipped[40] ^= 1
     serve({ [name]: flipped }); const m = await loadWellLogMeta('F-12')
     await expect(loadCurve(m, 'GR')).rejects.toThrow(/checksum/)
     serve({ [name]: good.subarray(0, good.length - 5) }); await expect(loadCurve(await loadWellLogMeta('F-12'), 'GR')).rejects.toThrow(/bytes/)
   })
   it('stop when the manifest describes a different file than the meta', async () => {
-    const key = 'logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz', other = f32gz([1, 2, 3])
+    const key = 'logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz', other = f32gz([1, 2, 3])
     serve({ [man[key].path]: other }, await remanifest(key, other))
     await expect(loadCurve(await loadWellLogMeta('F-12'), 'GR')).rejects.toThrow(/different file than the meta/)
   })
@@ -127,7 +129,7 @@ describe('loaders', () => {
     await expect(loadWellLogMeta('F-12')).rejects.toThrow(/not the version/)
     const m = JSON.parse(manifest); m.files.logs_f12.path = '15_9-F-12.meta.json'; serve({ '15_9-F-12.meta.json': readFileSync(new URL(man.logs_f12.path, PUB)) }, JSON.stringify(m))
     await expect(loadWellLogMeta('F-12')).rejects.toThrow(/content hash/)
-    const none = JSON.parse(manifest); delete none.files['logs/15_9-F-12.GR.1c9ca5658df25feb.bin.gz']; serve({}, JSON.stringify(none))
+    const none = JSON.parse(manifest); delete none.files['logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz']; serve({}, JSON.stringify(none))
     await expect(loadCurve(await loadWellLogMeta('F-12'), 'GR')).rejects.toThrow(/manifest has no valid/)
   })
   it('an unknown curve is refused', async () => { serve(); await expect(loadCurve(await loadWellLogMeta('F-12'), 'NOPE')).rejects.toThrow(/no curve/) })
@@ -146,11 +148,31 @@ describe('meta validation', () => {
       ['hash format', (d) => { d.curves[3].data.gz_sha256 = 'abc' }], ['file name hash', (d) => { d.curves[3].data.file = 'logs/15_9-F-12.GR.0000000000000000.bin.gz' }],
       ['dtype', (d) => { d.curves[3].data.dtype = 'float64-le' }], ['null count', (d) => { d.curves[3].null_count += 1 }],
       ['default layer', (d) => { d.default_layer.curves = ['NOPE'] }], ['no curves', (d) => { d.curves = [] }],
-      ['trajectory length', (d) => { d.files[0].trajectory.tvdss.n = 7 }], ['depth range', (d) => { d.files[0].last_nonnull_depth_m = 1 }],
+      ['trajectory missing', (d) => { delete d.files[0].trajectory }], ['trajectory status', (d) => { d.files[0].trajectory.status = '' }],
+      ['check point row', (d) => { d.files[0].trajectory.check_points[3] = [1, 2, 3] }], ['check point not a number', (d) => { d.files[0].trajectory.check_points[3][2] = 'x' }],
+      ['check point outside the surveyed range', (d) => { d.files[0].trajectory.check_points[3][0] = 1 }], ['check points empty', (d) => { d.files[0].trajectory.check_points = [] }],
+      ['surveyed range', (d) => { d.files[0].trajectory.surveyed_md_range_m = [5, 1] }], ['check columns', (d) => { d.files[0].trajectory.check_columns = ['md', 'tvdss'] }],
+      ['range without check points', (d) => { delete d.files[0].trajectory.check_points }],
+      ['fill not an object', (d) => { d.curves.find((c: any) => c.id === 'GR').fill_nulled = 5 }], ['fill missing', (d) => { delete d.curves.find((c: any) => c.id === 'GR').fill_nulled }], // eslint-disable-line @typescript-eslint/no-explicit-any
+      ['fill count', (d) => { d.curves.find((c: any) => c.id === 'GR').fill_nulled.n_samples = 10 ** 6 }], ['fill range', (d) => { d.curves.find((c: any) => c.id === 'GR').fill_nulled.to_md_m = 1 }], // eslint-disable-line @typescript-eslint/no-explicit-any
+      ['fill on an interpreted curve', (d) => { const c = d.curves.find((x: any) => x.id === 'PHIF'); c.fill_nulled = { ...d.curves.find((x: any) => x.id === 'GR').fill_nulled, n_samples: 1 } }], // eslint-disable-line @typescript-eslint/no-explicit-any
+      ['depth range', (d) => { d.files[0].last_nonnull_depth_m = 1 }],
     ]
     for (const [what, f] of bad) { const d = clone(rawMeta('F-12')); f(d); expect(() => validateLogMeta(d, 'F-12'), what).toThrow(DataError) }
     expect(() => validateLogMeta(rawMeta('F-4'), 'F-12')).toThrow(DataError)
     expect(() => validateLogMeta(null, 'F-12')).toThrow(DataError)
+  })
+  it('the shipped metas: no array references in the trajectory, 25 check points per file, GR fill recorded, F-4 without a fill', () => {
+    for (const w of ['F-12', 'F-4'] as const) {
+      const m = validateLogMeta(rawMeta(w), w)
+      for (const f of m.files) { expect(f.trajectory.check_points!.length).toBe(25); expect(f.trajectory.check_points!.every((r) => r.length === 4)).toBe(true); expect(f.trajectory.check_columns).toEqual(['md_rkb_m', 'tvdss_m', 'scene_x_m', 'scene_z_m']) }
+      expect(m.default_layer).toEqual(w === 'F-12' ? { curves: ['GR', 'PHIF'] } : { curves: ['KLOGH_NEW'], note: expect.stringContaining('no GR') })
+    }
+    const gr = validateLogMeta(rawMeta('F-12'), 'F-12').curves.find((c) => c.id === 'GR')!
+    expect(gr.fill_nulled).toMatchObject({ n_samples: 4448, from_md_m: 3509.01, to_md_m: 4186.7328 }); expect(gr.fill_nulled!.value).toBeCloseTo(100.669, 3)
+    expect(gr.depth_range_m[1]).toBeLessThanOrEqual(3509)
+    expect(validateLogMeta(rawMeta('F-12'), 'F-12').curves.filter((c) => c.fill_nulled).map((c) => c.id)).toEqual(['GR'])
+    expect(validateLogMeta(rawMeta('F-4'), 'F-4').curves.every((c) => c.fill_nulled === null)).toBe(true)
   })
   it('every curve states a unit (UNKNOWN is shown as "unit not stated") and one of the two classes', () => {
     for (const w of ['F-12', 'F-4'] as const) for (const c of rawMeta(w).curves) { expect(c.unit.length).toBeGreaterThan(0); expect(['measured', 'interpreted']).toContain(c.class) }
@@ -263,11 +285,31 @@ describe('GR along the F-12 well path', () => {
     expect(initialLayers('?layers=gr').gr).toBe(true); expect(initialLayers('').gr).toBe(false); expect(initialLayers('?layers=thickness').gr).toBe(false)
     expect(CATALOG.grpath.reg).toBe('gr_well_path_f12')
   })
-  it('loads the GR curve and the path of its own file; the arrays line up', async () => {
+  it('loads the GR curve and interpolates the path from the scene well points: no trajectory arrays are fetched; the scene is fetched once, or not at all if the app passes it', async () => {
     serve(); const g = await loadGrPath()
     expect(g.series.meta.class).toBe('measured'); expect(g.input.depth.length).toBe(g.input.gr.length); expect(g.input.tvdss.length).toBe(g.input.gr.length)
-    expect(calls.filter((c) => /TVDSS|SCENE_X|SCENE_Z/.test(c)).length).toBe(3)
-    serve(); const meta = await loadWellLogMeta('F-12'); await expect(loadTrajectory(meta, 'klogh')).resolves.toBeTruthy()
+    expect(calls.filter((c) => /TVDSS|SCENE_X|SCENE_Z/.test(c)).length).toBe(0)
+    expect(calls.filter((c) => c === man.scene.path).length).toBe(1); expect(calls.filter((c) => c.includes('.GR.')).length).toBe(1); expect(calls.filter((c) => c.includes('DEPTH-input')).length).toBe(1)
+    serve(); await loadGrPath({ scene }); expect(calls.includes(man.scene.path)).toBe(false) // the scene the app holds is reused
+  })
+  it('refuses a scene whose well path does not match the check points of the log meta', async () => {
+    serve(); const bad = clone(scene); bad.well.points = bad.well.points.map((p) => [p[0] + 1, p[1], p[2], p[3]] as [number, number, number, number])
+    await expect(loadGrPath({ scene: bad })).rejects.toThrow(/does not match the log path check point/)
+    const meta = validateLogMeta(rawMeta('F-12'), 'F-12'); expect(() => checkPathAgainstMeta(scene.well.points, meta.files[0])).not.toThrow()
+    const none = clone(meta.files[0]); delete none.trajectory.check_points; expect(() => checkPathAgainstMeta(scene.well.points, none)).toThrow(/no check points/)
+  })
+  it('the legend and the panel say that the constant fill below 3,509 m was removed, generically from the curve meta', async () => {
+    serve(); const meta = await loadWellLogMeta('F-12'), f = meta.curves.find((c) => c.id === 'GR')!.fill_nulled!
+    expect(fillText(f)).toBe('Source fill of 4,448 samples (value 100.669) from 3,509.01 to 4,186.73 m MD removed: padding, not a measurement.')
+    const html = renderToStaticMarkup(createElement(GrLegend, { data: await loadGrPath() })); expect(html).toContain(fillText(f)); expect(html).toContain('data-fill="GR"')
+    const series = await seriesFor(meta, ['GR', 'PHIF']), panel = renderToStaticMarkup(createElement(LogsView, { meta, series, picks: [], full: false, shown: {}, onToggle: () => {} }))
+    expect(panel.match(/data-fill="GR"/g)?.length).toBe(2); expect(panel).toContain(fillText(f)) // the visible note and the track's text alternative
+    expect(panel).not.toContain('data-fill="PHIF"')
+    const m4 = await loadWellLogMeta('F-4'), p4 = renderToStaticMarkup(createElement(LogsView, { meta: m4, series: await seriesFor(m4, ['KLOGH_NEW']), picks: [], full: false, shown: {}, onToggle: () => {} }))
+    expect(p4).not.toContain('Source fill'); expect(html).not.toContain('per-sample')
+    const gr = (await loadCurve(meta, 'GR')).value; let last = -1
+    for (let i = 0; i < gr.values.length; i++) if (!Number.isNaN(gr.values[i])) last = i
+    expect(gr.depth[last]).toBeLessThanOrEqual(3509) // no value of the fill is in the loaded curve
   })
   it('builds one mesh with colour per vertex, uses the well-tube frame, and nulls leave gaps', async () => {
     serve(); const g = await loadGrPath(), L = buildGrLayer(g.input, 1)
@@ -310,6 +352,77 @@ describe('GR along the F-12 well path', () => {
   it('legend: GR scale, class Measured, the source, and the path labelled as computed', async () => {
     serve(); const html = renderToStaticMarkup(createElement(GrLegend, { data: await loadGrPath() }))
     expect(html).toContain('0 API'); expect(html).toContain('150 API'); expect(html).toContain('Measured'); expect(html).toContain('Equinor wireline log'); expect(html).toContain('computed by kerogenix'.slice(0, 0) + 'path under it is')
-    expect(html).toContain('Gamma ray (GR, API)'); expect(html).toContain('25,895 of 25,899')
+    const gr = validateLogMeta(rawMeta('F-12'), 'F-12').curves.find((c) => c.id === 'GR')!
+    expect(html).toContain('Gamma ray (GR, API)'); expect(html).toContain(`${gr.valid_count.toLocaleString('en-US')} of 25,899`); expect(html).toContain('interpolated in the browser from the well points of the scene')
+  })
+})
+
+describe('path interpolation from the scene well points', () => {
+  // columns x, y (= -TVDSS), z, md_rkb_m, as in data/scene.json
+  const pts: [number, number, number, number][] = [[0, -100, 0, 100], [10, -200, -4, 200], [30, -300, 8, 400]]
+  it('is NaN outside the first to last station, and for a NaN depth: no position, so a gap', () => {
+    const p = interpolatePath(pts, [99.999, 400.001, NaN, -5, 1e9, Infinity])
+    for (const a of [p.tvdss, p.x, p.z]) expect(Array.from(a).every(Number.isNaN)).toBe(true)
+    expect(interpolatePath(pts, []).x.length).toBe(0); expect(Array.from(interpolatePath([pts[0]], [100]).x)).toEqual([NaN])
+  })
+  it('is exact at the stations, including the first and the last', () => {
+    const p = interpolatePath(pts, [100, 200, 400])
+    expect(Array.from(p.x)).toEqual([0, 10, 30]); expect(Array.from(p.tvdss)).toEqual([100, 200, 300]); expect(Array.from(p.z)).toEqual([0, -4, 8])
+  })
+  it('is linear in MD between stations (TVDSS is -y; x and z follow), whatever the order of the depths', () => {
+    const md = [150, 300, 120, 399, 250, 150]
+    const p = interpolatePath(pts, md)
+    const want = (d: number) => { const [a, b] = d <= 200 ? [pts[0], pts[1]] : [pts[1], pts[2]], t = (d - a[3]) / (b[3] - a[3]); return [a[0] + t * (b[0] - a[0]), -(a[1] + t * (b[1] - a[1])), a[2] + t * (b[2] - a[2])] }
+    md.forEach((d, i) => { const w = want(d); expect(p.x[i]).toBeCloseTo(w[0], 9); expect(p.tvdss[i]).toBeCloseTo(w[1], 9); expect(p.z[i]).toBeCloseTo(w[2], 9) })
+    expect(p.tvdss[0]).toBeCloseTo(150, 9); expect(p.x[1]).toBeCloseTo(20, 9) // midway between the last two stations
+  })
+  it('agrees with pointAtMd of the scene module inside the range, and is re-exported by the GR layer module', () => {
+    const w = scene.well.points, md = [w[0][3], (w[10][3] + w[11][3]) / 2, w[100][3] + 0.01, w[w.length - 1][3]]
+    const p = interpolatePath(w, md)
+    md.forEach((d, i) => { const q = pointAtMd(w, d); expect(p.x[i]).toBeCloseTo(q[0], 6); expect(-p.tvdss[i]).toBeCloseTo(q[1], 6); expect(p.z[i]).toBeCloseTo(q[2], 6) })
+    expect(grInterpolate).toBe(interpolatePath)
+  })
+  it('the real GR samples: positions where the well is surveyed, NaN where it is not, and the arrays are as long as the curve', async () => {
+    serve(); const g = await loadGrPath(), lo = scene.well.points[0][3], hi = scene.well.points.at(-1)![3]
+    for (let i = 0; i < g.input.depth.length; i += 97) {
+      const inside = g.input.depth[i] >= lo && g.input.depth[i] <= hi
+      expect(Number.isFinite(g.input.tvdss[i]) && Number.isFinite(g.input.x[i]) && Number.isFinite(g.input.z[i])).toBe(inside)
+    }
+    expect(g.input.depth[0]).toBeGreaterThanOrEqual(lo); expect(g.input.depth.at(-1)!).toBeGreaterThan(hi) // the log runs deeper than the surveyed path: those samples have no position
+    expect(Number.isNaN(g.input.tvdss.at(-1)!)).toBe(true)
+  })
+  it('parity: interpolating the scene well points at the check points of every F-12 file gives the pipeline TVDSS, x and z within 0.02 m', () => {
+    expect(PATH_CHECK_TOL_M).toBe(0.02)
+    const m = validateLogMeta(rawMeta('F-12'), 'F-12'); let n = 0, worst = 0
+    expect(m.files.length).toBe(3)
+    for (const f of m.files) {
+      const cp = f.trajectory.check_points!, p = interpolatePath(scene.well.points, cp.map((r) => r[0]))
+      expect(f.trajectory.surveyed_md_range_m).toEqual([scene.well.points[0][3], scene.well.points.at(-1)![3]])
+      cp.forEach((r, i) => {
+        const d = [Math.abs(p.tvdss[i] - r[1]), Math.abs(p.x[i] - r[2]), Math.abs(p.z[i] - r[3])]
+        for (const v of d) { expect(v, `${f.tag} at ${r[0]}`).toBeLessThanOrEqual(0.02); worst = Math.max(worst, v) }
+        n++
+      })
+    }
+    expect(n).toBe(75); expect(worst).toBeLessThan(0.01) // the pipeline states 6.3 mm at most
+  })
+  it('F-4 has no scene well points to interpolate: its check points are in the meta only, and the scene holds the F-12 well', () => {
+    expect(scene.well.name).toBe('15/9-F-12')
+    const m = validateLogMeta(rawMeta('F-4'), 'F-4')
+    expect(m.files.length).toBe(1); expect(m.files[0].trajectory.check_points!.length).toBe(25)
+  })
+})
+
+describe('registry entries of the logs', () => {
+  it('the interpreted F-12 curves list all three source files; the GR path says it is interpolated in the browser; the meta hashes are the shipped ones', () => {
+    const src = REGISTRY.logs_interpreted_f12.source.map((x) => x.dataset), files = new Set(JSON.parse(readFileSync(new URL('logs-checks.json', SRC), 'utf8')).files.map((f: { path: string }) => f.path))
+    expect(src.length).toBe(3); for (const s of src) expect(files.has(s), s).toBe(true)
+    expect(src.some((s) => s.endsWith('WLC_PETRO_COMPUTED_OUTPUT_1.LAS'))).toBe(true); expect(src.some((s) => s.endsWith('NO_15_9-F-12_KLOGH_NEW.las'))).toBe(true); expect(src.some((s) => s.endsWith('WLC_PETRO_COMPUTED_INPUT_1.LAS'))).toBe(true)
+    expect(REGISTRY.logs_interpreted_f12.assumptions.join(' ')).toContain('CARB_FLAG')
+    const gp = REGISTRY.gr_well_path_f12; expect(gp.method).toContain('interpolated in the browser'); expect(gp.method).toContain('scene well points')
+    expect(gp.processing.map((p) => p.step).join(' ')).toContain('interpolated in the browser'); expect(JSON.stringify(gp)).not.toMatch(/trajectory arrays/)
+    for (const id of ['logs_measured_f12', 'gr_well_path_f12'] as const) expect(REGISTRY[id].processing.map((p) => p.step)).toContain(LOGS_FILL_STEP)
+    expect(JSON.parse(readFileSync(new URL('logs-checks.json', SRC), 'utf8')).outputs.some((o: { file: string }) => o.file === man.logs_f12.path.replace(/^/, 'logs/'))).toBe(true)
+    expect('sha256:' + man.logs_f12.sha256).toBe(REGISTRY.logs_interpreted_f12.datasetVersion); expect('sha256:' + man.logs_f4.sha256).toBe(REGISTRY.logs_interpreted_f4.datasetVersion)
   })
 })

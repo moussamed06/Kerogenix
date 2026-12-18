@@ -3,7 +3,7 @@
 // unit and class; every track has a table as a text alternative.
 import { useEffect, useRef, useState } from 'react'
 import { loadCurve, loadWellLogMeta, LOG_WELLS, type LogSeries, type LogWell, type WellLogMeta } from '../data/access'
-import { curvePath, curveStats, defaultCurves, logPicks, niceTicks, reservoirWindow, tracksFor, wellExtent, type LogPick, type Scale } from '../data/logs'
+import { curvePath, curveStats, defaultCurves, fillText, logPicks, niceTicks, reservoirWindow, tracksFor, wellExtent, type LogPick, type Scale } from '../data/logs'
 import { CLASS_TEXT, SWATCH, type Labelled } from '../data/meta'
 import type { Pick } from '../data/scene'
 import { minus, type Lazy } from './layers'
@@ -113,7 +113,9 @@ function TrackHeader({ def, curves, series, shown, onToggle }: {
 
 /** The table that is the text alternative to a track: depth range, sample count, null count, min, median and max of every curve. */
 function TrackTable({ def, curves, series }: { def: ReturnType<typeof tracksFor>[number]['def']; curves: ReturnType<typeof tracksFor>[number]['curves']; series: Series }) {
+  const fills = curves.filter((c) => c.meta.fill_nulled)
   return (
+    <>
     <table className="fl-geo-t mono fl-log-tab" data-track={def.id}>
       <caption>{def.title}: statistics over the whole curve (not only the view)</caption>
       <thead><tr><th scope="col">Curve</th><th scope="col">Depth range, MD (m)</th><th scope="col">Samples</th><th scope="col">Null</th><th scope="col">Min</th><th scope="col">Median</th><th scope="col">Max</th></tr></thead>
@@ -130,6 +132,8 @@ function TrackTable({ def, curves, series }: { def: ReturnType<typeof tracksFor>
           </tr>)
       })}</tbody>
     </table>
+    {fills.map((c) => <p key={c.id} className="mono fl-note" data-fill={c.id}>{c.meta.source_mnemonic}: {fillText(c.meta.fill_nulled!)}</p>)}
+    </>
   )
 }
 
@@ -158,6 +162,7 @@ export function LogsView({ meta, series, picks, full, shown, onToggle }: LogsVie
         </div>
       </div>
       <p className="mono fl-note">Gaps are null samples: the line stops and starts again, and is never drawn to zero. A value outside a track’s scale is drawn at its edge. Hugin Top and Hugin Base are formation picks from Equinor (Interpreted).</p>
+      {meta.curves.filter((c) => c.fill_nulled && series[c.id]?.status === 'ready').map((c) => <p key={c.id} className="mono fl-note" data-fill={c.id}>{c.source_mnemonic}: {fillText(c.fill_nulled!)} It is shown as a gap.</p>)}
       <ul className="fl-geo-l mono fl-log-picks">{picks.filter((p) => p.key.startsWith('hugin')).map((p) => <li key={p.key}>{p.label}: {num(p.md, 1)} m MD RKB</li>)}</ul>
       <details className="fl-log-text">
         <summary className="mono">Text version of the tracks (tables)</summary>

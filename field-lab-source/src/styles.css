@@ -162,6 +162,8 @@
 .crv-key { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--ink); flex: none }
 .fl-log-svg { display: block; background: var(--chalk) }
 .fl-log-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px }
+/* halo in the track background: labels stay legible where a curve or pick line passes under them */
+.fl-log-svg text { paint-order: stroke; stroke: var(--chalk); stroke-width: 4px; stroke-linejoin: round }
 .fl-log-svg .grid { stroke: var(--edge); stroke-width: .7 }
 .fl-log-svg .frame { fill: none; stroke: var(--ink); stroke-width: 1 }
 .fl-log-svg line.tick { stroke: var(--ink); stroke-width: .8 }

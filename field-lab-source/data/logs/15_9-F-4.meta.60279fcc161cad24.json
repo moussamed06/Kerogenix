@@ -19,6 +19,7 @@
     3423.8862
    ],
    "file": "klogh",
+   "fill_nulled": null,
    "id": "KLOGH_NEW",
    "interpreter": "Equinor",
    "n": 1147,
@@ -32,20 +33,10 @@
   }
  ],
  "default_layer": {
-  "budget_bytes": 409600,
   "curves": [
    "KLOGH_NEW"
   ],
-  "files": [
-   "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
-   "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz"
-  ],
-  "gz_bytes": 7816,
-  "gz_bytes_with_trajectory": 18797,
-  "note": "no GR in this wellbore's files; default layer is the interpreted curve only",
-  "pass": true,
-  "pass_with_trajectory": true,
-  "trajectory_gz_bytes_on_top": 10981
+  "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
  },
  "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
  "excluded_files": [],
@@ -54,7 +45,7 @@
    "bytes": 35731,
    "datum": {
     "datum": "inferred: Equinor 54.9 m (G2)",
-    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.074 m from Hugin Fm. VOLVE Top (3249.31 m MD RKB, G1 sample well_picks.json); last sample +0.356 m from Hugin Fm. VOLVE Base (3423.53 m MD RKB, G1 sample well_picks.json)",
     "header_key": null,
     "status": "inferred",
     "value_m": 54.9
@@ -89,12 +80,14 @@
     "applies": true,
     "first": {
      "delta_md_m": -0.074,
+     "delta_tvdss_m": -0.046,
      "depth_m": 3249.2358,
      "pick": "Hugin Fm. VOLVE Top",
      "pick_md_rkb_m": 3249.31
     },
     "last": {
      "delta_md_m": 0.356,
+     "delta_tvdss_m": 0.204,
      "depth_m": 3423.8862,
      "pick": "Hugin Fm. VOLVE Base",
      "pick_md_rkb_m": 3423.53
@@ -107,38 +100,170 @@
     "within_tol_at_one_end": true
    },
    "trajectory": {
-    "note": "TVDSS in metres below MSL, positive down; scene_x = east and scene_z = south in metres from the scene origin; NaN outside the surveyed MD range",
-    "scene_x": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-4.SCENE_X-klogh.0da4b3e42b39a2bb.bin.gz",
-     "gz_bytes": 3652,
-     "gz_sha256": "0da4b3e42b39a2bb9cd6a83af41cdce6f56c9ec4867f93bb14b9adb9d44d7d1d",
-     "n": 1147,
-     "raw_bytes": 4588,
-     "raw_sha256": "6c45a52063398ff6e3bfcafaa7ca68323399da5df58fe849dd154eaddd49a9c7"
-    },
-    "scene_z": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-4.SCENE_Z-klogh.d7a4d4a1ecc8887b.bin.gz",
-     "gz_bytes": 3803,
-     "gz_sha256": "d7a4d4a1ecc8887b3deba078b7e602263b9e273648d544d0de7fff453a22fbeb",
-     "n": 1147,
-     "raw_bytes": 4588,
-     "raw_sha256": "00dc5c9a3a914a2f4d3aabc02ed3ede047d6b006b9ab3d15760619d022afb4a7"
-    },
-    "status": "minimum curvature (wellpath.py) from the G1-sample survey",
-    "tvdss": {
-     "dtype": "float32-le",
-     "encoding": "gzip",
-     "file": "logs/15_9-F-4.TVDSS-klogh.32b40c0038886646.bin.gz",
-     "gz_bytes": 3526,
-     "gz_sha256": "32b40c0038886646f060f31a04254f65c774928e5051e939567486c4cebe3f0d",
-     "n": 1147,
-     "raw_bytes": 4588,
-     "raw_sha256": "3a3e9719d53d77f61e18e7f9a9bfd9b60a64911738683673fa1339f656f68b05"
-    }
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3249.2358,
+      2930.995,
+      665.976,
+      684.259
+     ],
+     [
+      3256.551,
+      2935.55,
+      664.819,
+      689.864
+     ],
+     [
+      3263.8662,
+      2940.105,
+      663.662,
+      695.468
+     ],
+     [
+      3271.029,
+      2944.566,
+      662.528,
+      700.956
+     ],
+     [
+      3278.3442,
+      2949.121,
+      661.371,
+      706.56
+     ],
+     [
+      3285.6594,
+      2953.648,
+      660.179,
+      712.179
+     ],
+     [
+      3292.8222,
+      2957.888,
+      658.769,
+      717.776
+     ],
+     [
+      3300.1374,
+      2962.218,
+      657.33,
+      723.493
+     ],
+     [
+      3307.4526,
+      2966.548,
+      655.89,
+      729.209
+     ],
+     [
+      3314.7678,
+      2970.878,
+      654.451,
+      734.926
+     ],
+     [
+      3322.083,
+      2975.209,
+      653.011,
+      740.642
+     ],
+     [
+      3329.2458,
+      2979.37,
+      651.501,
+      746.272
+     ],
+     [
+      3336.561,
+      2983.562,
+      649.885,
+      752.045
+     ],
+     [
+      3343.8762,
+      2987.753,
+      648.27,
+      757.818
+     ],
+     [
+      3351.039,
+      2991.858,
+      646.687,
+      763.471
+     ],
+     [
+      3358.3542,
+      2996.049,
+      645.072,
+      769.244
+     ],
+     [
+      3365.6694,
+      3000.24,
+      643.448,
+      775.016
+     ],
+     [
+      3372.9846,
+      3004.416,
+      641.733,
+      780.772
+     ],
+     [
+      3380.2998,
+      3008.592,
+      640.017,
+      786.528
+     ],
+     [
+      3387.4626,
+      3012.681,
+      638.338,
+      792.164
+     ],
+     [
+      3394.7778,
+      3016.857,
+      636.623,
+      797.92
+     ],
+     [
+      3402.093,
+      3021.033,
+      634.907,
+      803.676
+     ],
+     [
+      3409.2558,
+      3025.133,
+      633.115,
+      809.267
+     ],
+     [
+      3416.571,
+      3029.328,
+      631.215,
+      814.95
+     ],
+     [
+      3423.8862,
+      3033.523,
+      629.314,
+      820.633
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3510.0
+    ]
    }
   }
  ],

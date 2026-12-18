@@ -2,8 +2,9 @@
 // through the data-access module, and are off by default (registry flag: defaultOn).
 import { useEffect, useState } from 'react'
 import { loadFaults, loadGrPath, loadThickness, type GrPathData, type LabelledFaults } from '../data/access'
+import { fillText } from '../data/logs'
 import { CLASS_TEXT, FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, swatchFor, type PropertyId } from '../data/meta'
-import type { ThicknessGrid } from '../data/scene'
+import type { SceneData, ThicknessGrid } from '../data/scene'
 import type { Labelled } from '../data/meta'
 import { NEGATIVE_COLOUR, scaleGradientCss } from '../scene/thickness'
 import { BASE_FAULT_COLOUR, TOP_FAULT_COLOUR } from '../scene/Layers'
@@ -38,7 +39,8 @@ export function useLazy<T>(on: boolean, load: (o: { signal: AbortSignal }) => Pr
 }
 export const useThicknessData = (on: boolean) => useLazy<Labelled<ThicknessGrid>>(on, loadThickness)
 export const useFaultData = (on: boolean) => useLazy<LabelledFaults>(on, loadFaults)
-export const useGrData = (on: boolean) => useLazy<GrPathData>(on, loadGrPath)
+/** `scene`: the scene data the app already holds, so the F-12 well points are not fetched a second time (read when the layer is first switched on; without it the loader fetches the scene). */
+export const useGrData = (on: boolean, scene?: SceneData | null) => useLazy<GrPathData>(on, (o) => loadGrPath({ ...o, scene: scene ?? undefined }))
 
 /** Negative numbers are written with the true minus sign (U+2212), not a hyphen-minus. */
 export const minus = (t: string) => t.replace(/^-/, '\u2212')
@@ -103,7 +105,8 @@ export function GrLegend({ data }: { data: GrPathData }) {
       <div className="fl-ramp" style={{ background: grGradientCss() }} aria-hidden="true" />
       <p className="fl-ramp-l mono"><span>{GR_SCALE.min} API</span><span>{GR_SCALE.max} API</span></p>
       <p className="mono fl-note">Values above {GR_SCALE.max} API take the top colour. Gaps in the sleeve are null samples or depths outside the surveyed path; nothing is drawn across them.</p>
-      <p className="mono fl-note">Source: Equinor wireline log (the {c.file} LAS file), {c.valid_count.toLocaleString('en-US')} of {c.n.toLocaleString('en-US')} samples non-null. GR is Measured; the path under it is computed by Kerogenix ({path.kind}).</p>
+      {c.fill_nulled && <p className="mono fl-note" data-fill={c.id}>{fillText(c.fill_nulled)} The sleeve ends there.</p>}
+      <p className="mono fl-note">Source: Equinor wireline log (the {c.file} LAS file), {c.valid_count.toLocaleString('en-US')} of {c.n.toLocaleString('en-US')} samples non-null. GR is Measured; the path under it is computed by Kerogenix ({path.kind}), interpolated in the browser from the well points of the scene (linear in MD).</p>
       <p className="mono fl-note">Drawn about {GR_STEP_M} m apart ({drawn.toLocaleString('en-US')} samples shown, run ends always kept; the log is sampled every {c.step_header_m ?? 0.1524} m), as a sleeve {GR_RADIUS_M * 2} m wide around the 8 m well tube. Not to scale.</p>
     </section>
   )

@@ -59,6 +59,30 @@ export function pointAtMd(points: [number, number, number, number][], md: number
   return [l[0], l[1], l[2]]
 }
 
+/** Positions under a list of measured depths, from the well points of the scene (x, y = -TVDSS, z, md_rkb_m): linear in MD between the stations, the same
+ *  stations and the same rule as the log pipeline (pipeline/build_logs.py path_at). NaN where the MD is NaN or outside the first to last station: no position, so nothing is drawn.
+ *  tvdss is metres below MSL, positive down (-y). Exact at a station. Stations must be in strictly increasing MD. */
+export interface PathPositions { tvdss: Float64Array; x: Float64Array; z: Float64Array }
+export function interpolatePath(points: ArrayLike<ArrayLike<number>>, md: ArrayLike<number>): PathPositions {
+  const n = md.length, out: PathPositions = { tvdss: new Float64Array(n).fill(NaN), x: new Float64Array(n).fill(NaN), z: new Float64Array(n).fill(NaN) }
+  const m = points.length
+  if (m < 2) return out
+  const first = points[0][3], last = points[m - 1][3]
+  let k = 1 // index of the station at or above md; depths are usually sorted, so keep it between calls and search again only when they go backwards
+  for (let i = 0; i < n; i++) {
+    const d = md[i]
+    if (!(d >= first && d <= last)) continue // NaN fails both comparisons
+    if (points[k][3] < d || points[k - 1][3] > d) { // binary search for the first station with md >= d (at least index 1)
+      let lo = 1, hi = m - 1
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (points[mid][3] >= d) hi = mid; else lo = mid + 1 }
+      k = lo
+    }
+    const a = points[k - 1], b = points[k], span = b[3] - a[3], t = span > 0 ? (d - a[3]) / span : 0
+    out.x[i] = a[0] + t * (b[0] - a[0]); out.tvdss[i] = -(a[1] + t * (b[1] - a[1])); out.z[i] = a[2] + t * (b[2] - a[2])
+  }
+  return out
+}
+
 /** Triangle mesh arrays for a regular grid with holes: only quads with four nodes are drawn. */
 export function gridMesh(g: Grid, ve: number): { positions: Float32Array; indices: Uint32Array; ys: Float32Array } {
   const n = g.rows * g.cols
