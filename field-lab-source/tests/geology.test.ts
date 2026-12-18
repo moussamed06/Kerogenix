@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DataError, labelBurial, labelGeology, loadGeology } from '../src/data/access'
-import { BURIAL_VERSION, GEOLOGY_VERSION, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, swatchFor } from '../src/data/meta'
+import { BURIAL_F4_VERSION, BURIAL_VERSION, GEOLOGY_VERSION, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, swatchFor } from '../src/data/meta'
 import { GeologyPanel, GeologySections, LEFT_OUT_SOURCE, STAGE_NOTE } from '../src/app/geology'
 import { SimBanner } from '../src/app/SimBanner'
 
@@ -14,6 +14,7 @@ const manifest = readFileSync(new URL('manifest.json', PUB), 'utf8')
 const man = JSON.parse(manifest).files
 const geo = () => JSON.parse(readFileSync(new URL('geology_context.json', SRC), 'utf8'))
 const bur = () => JSON.parse(readFileSync(new URL('burial_f12.json', SRC), 'utf8'))
+const bur4 = () => JSON.parse(readFileSync(new URL('burial_f4.json', SRC), 'utf8'))
 const clone = <T,>(o: T): T => JSON.parse(JSON.stringify(o))
 
 afterEach(() => vi.unstubAllGlobals())
@@ -33,16 +34,19 @@ describe('geology and burial exports', () => {
   it('are registered in the manifest and carry the versions in the registry', () => {
     expect('sha256:' + man.geology_context.sha256).toBe(GEOLOGY_VERSION)
     expect('sha256:' + man.burial_f12.sha256).toBe(BURIAL_VERSION)
+    expect('sha256:' + man.burial_f4.sha256).toBe(BURIAL_F4_VERSION)
+    expect(REGISTRY.burial_f4.class).toBe('computed'); expect(REGISTRY.burial_f4.kind).toBe('scenario'); expect(REGISTRY.burial_f4.datasetVersion).toBe(BURIAL_F4_VERSION)
     for (const id of ['geology_ages', 'plate_position', 'source_rock_regional'] as const) { expect(REGISTRY[id].class).toBe('interpreted'); expect(REGISTRY[id].datasetVersion).toBe(GEOLOGY_VERSION) }
     expect(REGISTRY.burial_f12.class).toBe('computed'); expect(REGISTRY.burial_f12.kind).toBe('scenario')
     expect(swatchFor(REGISTRY.burial_f12)).toBe('cls scenario')
   })
   it('load through the manifest and are labelled with the registry classes', async () => {
     serve()
-    const { geology, burial } = await loadGeology()
+    const { geology, burial, burialF4 } = await loadGeology()
+    expect(burialF4.id).toBe('burial_f4'); expect(burialF4.value.well).toBe('NO 15/9-F-4'); expect(burial.value.path_kind).toBe('minimum burial (no erosion)')
     expect(geology.ages.meta.class).toBe('interpreted'); expect(geology.plate.meta.class).toBe('interpreted'); expect(geology.sourceRock.meta.class).toBe('interpreted')
     expect(burial.meta.class).toBe('computed'); expect(burial.value.banner).toBe(SCENARIO_BANNER)
-    expect(geology.ages.value.units.length).toBe(11)
+    expect(geology.ages.value.units.length).toBe(14)
     expect(geology.plate.value.paleolatitude.map((p) => p.age_ma)).toEqual([0, 66, 100, 150, 165])
   })
   it('stop on a changed file (checksum) and on a version this build does not know', async () => {
@@ -55,7 +59,11 @@ describe('geology and burial exports', () => {
 })
 
 describe('validation', () => {
-  it('accepts the shipped files', () => { expect(() => labelGeology(geo())).not.toThrow(); expect(() => labelBurial(bur())).not.toThrow() })
+  it('accepts the shipped files', () => { expect(() => labelGeology(geo())).not.toThrow(); expect(() => labelBurial(bur())).not.toThrow(); expect(() => labelBurial(bur4(), 'burial_f4')).not.toThrow() })
+  it('burial: a file for the other well, or without path_kind, is refused', () => {
+    expect(() => labelBurial(bur4())).toThrow(DataError); expect(() => labelBurial(bur(), 'burial_f4')).toThrow(DataError)
+    const d = clone(bur()); delete d.path_kind; expect(() => labelBurial(d)).toThrow(DataError)
+  })
   it('burial: wrong banner, class, kind, step order or a broken column is refused', () => {
     const bad: ((d: any) => void)[] = [ // eslint-disable-line @typescript-eslint/no-explicit-any
       (d) => { d.banner = 'Volve data' }, (d) => { d.class = 'measured' }, (d) => { d.kind = 'derived' },
@@ -85,6 +93,22 @@ describe('panel', () => {
     for (const s of bur().sources) expect(h).toContain(s.replace(/&/g, '&amp;'))
     expect(h).toContain('cls scenario')
   })
+  it('shows both wells, each with its path kind in the caption and table heading, banner, assumptions and sources', async () => {
+    const h = await html()
+    expect(h).toContain('Burial history, wells NO 15/9-F-12 and F-4')
+    expect((h.match(/<svg/g) ?? []).length).toBe(2)
+    for (const [d, id] of [[bur(), 'burial_f12'], [bur4(), 'burial_f4']] as const) {
+      const part = h.slice(h.indexOf(`data-well="${id}"`), h.indexOf('</figure>', h.indexOf(`data-well="${id}"`)))
+      expect(part).toContain(d.well)
+      expect(part).toContain(`Top Hugin depth by age, ${d.path_kind}`)
+      expect(part).toMatch(new RegExp(`<caption>Top Hugin depth by age, ${d.path_kind.replace(/[()]/g, '\\$&')}`))
+      expect(part).toContain(SCENARIO_BANNER)
+      for (const a of d.assumptions) expect(h).toContain(a.replace(/&/g, '&amp;'))
+      for (const s of d.sources) expect(h).toContain(s.replace(/&/g, '&amp;'))
+    }
+    expect(h).toContain('minimum burial (no erosion)')
+    const ids = [...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); expect(new Set(ids).size).toBe(ids.length)
+  })
   it('the burial banner cannot be rendered for a non-scenario value', () => {
     expect(renderToStaticMarkup(createElement(SimBanner, { meta: REGISTRY.burial_f12 }))).toContain(SCENARIO_BANNER)
     expect(() => renderToStaticMarkup(createElement(SimBanner, { meta: REGISTRY.seabed }))).toThrow()
@@ -104,9 +128,13 @@ describe('panel', () => {
     for (const u of g.ages.units) { expect(h).toContain(u.unit); expect(h).toContain(u.published_age) }
     expect(h).toContain('Skagerrak Fm'); expect(h).toContain(g.ages.left_out[0].reason)
     for (const [age, lat] of Object.entries(g.plate_position.paleolatitude_deg_n)) expect(h).toContain(`<th scope="row">${age}</th><td>${(lat as number).toFixed(1)}</td>`)
-    expect(h).toContain('Uncertainty')
+    expect(h).toContain(g.plate_position.display.replace(/&/g, '&amp;')); expect(h).toContain('palaeomagnetic')
+    expect(h).toContain(g.plate_position.source.replace(/&/g, '&amp;'))
     expect(h).toContain(SOURCE_ROCK_SCOPE)
     for (const u of g.source_rock.units) { expect(h).toContain(u.unit); expect(h).toContain(`<td>${u.avg_restored_toc_wt_pct}</td>`) }
+    expect(h).toContain('Restored TOC (wt %)'); expect(h).toContain(g.source_rock.measure_note); expect(h).toContain(g.source_rock.well_note)
+    for (const u of g.ages.units) if (u.note) expect(h).toContain(u.note)
+    expect((h.match(/fl-unit-note/g) ?? []).length).toBe(g.ages.units.filter((u: any) => u.note).length) // eslint-disable-line @typescript-eslint/no-explicit-any
     expect(h).toContain('Left out, and why')
     for (const l of g.left_out) { expect(h).toContain(l.item); expect(h).toContain(l.reason) }
     expect(h).toContain(LEFT_OUT_SOURCE)
@@ -114,7 +142,7 @@ describe('panel', () => {
   })
   it('the chart draws Top Hugin and the other tops as dashed lines, old on the left', async () => {
     const h = await html()
-    expect(h).toContain('class="hugin"'); expect((h.match(/class="other"/g) ?? []).length).toBe(8)
+    expect(h).toContain('class="hugin"'); expect((h.match(/class="other"/g) ?? []).length).toBe(17) // other unit tops in the two charts: 8 at F-12 (Draupne is absent there) and 9 at F-4
     expect(h).toContain('Age (Ma, old on the left)')
   })
   it('shows loading and error states without a chart', () => {

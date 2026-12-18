@@ -262,7 +262,7 @@ export function App() {
           <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
-        <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12)' : 'Geology context (F-12)'}</button>
+        <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
 
         <h2 className="mono fl-h">Objects</h2>

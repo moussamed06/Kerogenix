@@ -5,6 +5,7 @@ Tests marked "raw" need the Volve horizon and fault files; set VOLVE_RAW to the 
 Without it they skip (CI has no raw data). The rest check the committed exports in data/.
 """
 import glob
+import gzip
 import hashlib
 import json
 import os
@@ -118,9 +119,17 @@ def test_vb11_quantisation_error_from_raw(raw):
 def test_vb11_committed_export_decodes_within_5mm_and_keeps_negatives():
     meta = json.loads(committed("thickness-meta.*.json").read_text())
     L = meta["layout"]
-    blob = committed("thickness.*.bin").read_bytes()
+    gzfile = committed("thickness.*.bin.gz")
+    gz = gzfile.read_bytes()
+    # served file: named by its own SHA-256, deterministic (mtime 0, level 9, no file name), described in the meta
+    assert gzfile.name == f"thickness.{hashlib.sha256(gz).hexdigest()[:16]}.bin.gz"
+    assert L["served"]["file"] == gzfile.name and L["served"]["sha256"] == hashlib.sha256(gz).hexdigest() and L["served"]["bytes"] == len(gz)
+    assert gz[4:8] == b"\0\0\0\0" and gz == bt.gzip_bytes(gzip.decompress(gz))
+    assert not glob.glob(str(DATA / "thickness.*.bin"))
+    assert len(gz) < 300 * 1024
+    blob = gzip.decompress(gz)
     assert hashlib.sha256(blob).hexdigest() == L["sha256"] and len(blob) == L["bytes"] == 3 * L["rows"] * L["cols"] * 2
-    assert Path(committed("thickness.*.bin")).name == f"thickness.{L['sha256'][:16]}.bin"
+    assert L["sha256"].startswith("f540a14bf0793da2") and L["file"] == f"thickness.{L['sha256'][:16]}.bin"
     n = L["rows"] * L["cols"]
     dec = {}
     for i, name in enumerate(("top", "base", "tvt")):
@@ -142,7 +151,9 @@ def test_vb11_committed_export_decodes_within_5mm_and_keeps_negatives():
 @needs_raw
 def test_committed_export_equals_a_rebuild_from_raw(raw, tmp_path):
     bt.main(Path(RAW), tmp_path)
-    assert (tmp_path / committed("thickness.*.bin").name).read_bytes() == committed("thickness.*.bin").read_bytes()
+    mine = glob.glob(str(tmp_path / "thickness.*.bin.gz"))
+    assert len(mine) == 1 and Path(mine[0]).name == committed("thickness.*.bin.gz").name
+    assert Path(mine[0]).read_bytes() == committed("thickness.*.bin.gz").read_bytes()
 
 
 # ---- VB-10 and provenance -------------------------------------------------------------------------------------

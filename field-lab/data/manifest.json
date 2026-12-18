@@ -7,24 +7,29 @@
    "bytes": 742563
   },
   "geology_context": {
-   "path": "geology_context.97aa0a67c071872d.json",
-   "sha256": "97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
-   "bytes": 3676
+   "path": "geology_context.e2d98abfb3f93f5a.json",
+   "sha256": "e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb",
+   "bytes": 5481
   },
   "burial_f12": {
-   "path": "burial_f12.75329904c792009f.json",
-   "sha256": "75329904c792009f184465737672a791aecacce72b86ad06fa20708817c81eb1",
-   "bytes": 8012
+   "path": "burial_f12.2e79b1206b7fe6b3.json",
+   "sha256": "2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912",
+   "bytes": 9448
+  },
+  "burial_f4": {
+   "path": "burial_f4.7183d54c82cb70d6.json",
+   "sha256": "7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77",
+   "bytes": 10243
   },
   "thickness": {
-   "path": "thickness.f540a14bf0793da2.bin",
-   "sha256": "f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
-   "bytes": 325734
+   "path": "thickness.0406c411bb301172.bin.gz",
+   "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
+   "bytes": 218836
   },
   "thickness_meta": {
-   "path": "thickness-meta.c36106edd7d34bcc.json",
-   "sha256": "c36106edd7d34bcc2c51dc07ef6a2a6b4a16fb108db36d31820a49d8cc5d3da4",
-   "bytes": 3783
+   "path": "thickness-meta.2eddee2ef396b951.json",
+   "sha256": "2eddee2ef396b951cda52d02e83646318e46e648134496fccfabe098383b7069",
+   "bytes": 4152
   },
   "faults": {
    "path": "faults.656293ebfa7aeba5.json",

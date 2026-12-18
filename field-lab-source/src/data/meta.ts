@@ -41,12 +41,13 @@ const EMOD = 'CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymet
 const NONE = 'None (not data).'
 /** SHA-256 of the scene export: kept equal to data/manifest.json by tests/registry.test.ts. */
 export const SCENE_VERSION = 'sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69'
-/** SHA-256 of the thickness binary (Top, Base, TVT) and of the fault-trace export: kept equal to data/manifest.json by tests/registry.test.ts. */
-export const THICKNESS_VERSION = 'sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32'
+/** SHA-256 of the served thickness file (thickness.<hash16>.bin.gz, the gzip of the Top/Base/TVT binary; the raw-bytes SHA-256 is in the meta JSON) and of the fault-trace export: kept equal to data/manifest.json by tests/registry.test.ts. */
+export const THICKNESS_VERSION = 'sha256:0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23'
 export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e'
-/** SHA-256 of the geology-context and F-12 burial exports (G4.5b): checked against data/manifest.json by the loaders and tests. */
-export const GEOLOGY_VERSION = 'sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4'
-export const BURIAL_VERSION = 'sha256:75329904c792009f184465737672a791aecacce72b86ad06fa20708817c81eb1'
+/** SHA-256 of the geology-context and F-12 / F-4 burial exports (G4.5b): checked against data/manifest.json by the loaders and tests. */
+export const GEOLOGY_VERSION = 'sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb'
+export const BURIAL_VERSION = 'sha256:2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912'
+export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77'
 /** Fixed banner of the burial scenario (same wording as the Arps forecast scenario). */
 export const SCENARIO_BANNER = 'Scenario: not Volve data'
 /** Fixed label of the regional source-rock facts. */
@@ -126,7 +127,7 @@ export const REGISTRY = {
     source: [{ dataset: 'geology_context.json', path: 'ages' }], processing: [], datasetVersion: GEOLOGY_VERSION,
     assumptions: ['Stage-level ranges, not dated formation boundaries.', 'Skagerrak Fm left out: no cited age.'], attribution: 'Cited from the NW European Stratigraphic Lexicon and the ICS International Chronostratigraphic Chart; not Volve measurements.' }),
   plate_position: meta({ class: 'interpreted', interpreter: 'Merdith et al. 2021 plate reconstruction', name: 'Paleolatitude of the F-12 area (published reconstruction, latitude only)', units: 'degrees north', unitStatus: 'documented',
-    source: [{ dataset: 'geology_context.json', path: 'plate_position' }], processing: [{ step: 'computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table' }], datasetVersion: GEOLOGY_VERSION,
+    source: [{ dataset: 'geology_context.json', path: 'plate_position' }], processing: [{ step: 'computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table', script: 'field-lab-source/pipeline/offline/paleolat.py' }], datasetVersion: GEOLOGY_VERSION,
     assumptions: ['Latitude only: longitude is not constrained in a paleomagnetic frame.', 'Uncertainty several degrees.'], attribution: 'Merdith et al. 2021, Earth-Science Reviews; model data CC BY 4.0 (Zenodo 10.5281/zenodo.13635864).' }),
   source_rock_regional: meta({ class: 'interpreted', interpreter: 'Justwan 2006 (published thesis)', name: 'Source-rock facts, South Viking Graben (regional)', units: 'wt %, mg HC/g TOC', unitStatus: 'documented',
     source: [{ dataset: 'geology_context.json', path: 'source_rock' }], processing: [], datasetVersion: GEOLOGY_VERSION,
@@ -135,6 +136,11 @@ export const REGISTRY = {
     method: 'decompaction (backstripping without isostasy), Sclater & Christie 1980 constants; shown with the label "Scenario: not Volve data" and its assumptions block', units: 'm below the sea floor of the time, Ma', unitStatus: 'documented',
     source: [{ dataset: 'well_picks.json', sha256: '86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e' }, { dataset: 'geology_ages' }],
     processing: [{ step: 'computed by Kerogenix: decompaction of the present-day column step by step', script: 'field-lab-source/pipeline/build_burial.py' }], datasetVersion: BURIAL_VERSION,
+    assumptions: ['Assumptions are listed beside the chart wherever it is shown.'], attribution: EQ }),
+  burial_f4: meta({ class: 'computed', kind: 'scenario', name: 'Burial history at F-4 (scenario)',
+    method: 'decompaction (backstripping without isostasy), Sclater & Christie 1980 constants; shown with the label "Scenario: not Volve data" and its assumptions block', units: 'm below the sea floor of the time, Ma', unitStatus: 'documented',
+    source: [{ dataset: 'well_picks.json', sha256: '86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e' }, { dataset: 'geology_ages' }],
+    processing: [{ step: 'computed by Kerogenix: decompaction of the present-day column step by step', script: 'field-lab-source/pipeline/build_burial.py' }], datasetVersion: BURIAL_F4_VERSION,
     assumptions: ['Assumptions are listed beside the chart wherever it is shown.'], attribution: EQ }),
   rig_maersk_inspirer: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Mærsk Inspirer (jack-up rig)',
     method: 'Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement', units: 'm', unitStatus: 'documented',

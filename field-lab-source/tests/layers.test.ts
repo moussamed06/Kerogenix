@@ -1,6 +1,8 @@
 // G4.5b display layers: loaders, decode, legend text, negative colour, disposal, no clipping (VB-5, VB-10, VB-12).
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DataError, decodeThickness, loadFaults, loadThickness, labelFaults, validateThicknessMeta } from '../src/data/access'
@@ -30,6 +32,8 @@ const sha = async (b: Uint8Array) => Buffer.from(await crypto.subtle.digest('SHA
 async function remanifest(key: string, bytes: Uint8Array) {
   const m = JSON.parse(manifest); m.files[key] = { ...m.files[key], sha256: await sha(bytes), bytes: bytes.length }; return JSON.stringify(m)
 }
+/** The decompressed thickness bytes (the manifest names the .gz). */
+const rawBin = () => gunzipSync(read(man.thickness.path))
 const metaJson = () => JSON.parse(read(man.thickness_meta.path).toString('utf8'))
 const faultsJson = () => JSON.parse(read(man.faults.path).toString('utf8'))
 const te = (o: unknown) => new TextEncoder().encode(JSON.stringify(o))
@@ -53,7 +57,7 @@ describe('loadThickness', () => {
   })
   it('decodes individual nodes with the documented formula, from an independent read of the bytes', async () => {
     serve()
-    const g = (await loadThickness()).value, m = metaJson(), raw = read(man.thickness.path)
+    const g = (await loadThickness()).value, m = metaJson(), raw = rawBin()
     const u16 = (off: number, i: number) => raw.readUInt16LE(off + i * 2)
     let checked = 0
     for (const i of [0, 233 * 100 + 90, 233 * 116 + 116, 233 * 140 + 30, 233 * 232 + 232, 233 * 60 + 200]) {
@@ -81,8 +85,41 @@ describe('loadThickness', () => {
     serve({ [man.thickness.path]: b })
     await expect(loadThickness()).rejects.toThrow(/checksum/)
   })
+  it('ships only the deterministic gzip, hashed as served, with the raw SHA-256 and length in the meta', () => {
+    const m = metaJson(), gz = read(man.thickness.path), raw = rawBin()
+    expect(man.thickness.path).toBe(`thickness.${man.thickness.sha256.slice(0, 16)}.bin.gz`)
+    expect(createHash('sha256').update(gz).digest('hex')).toBe(man.thickness.sha256)
+    expect(m.layout.served).toMatchObject({ file: man.thickness.path, encoding: 'gzip', bytes: gz.length, sha256: man.thickness.sha256 })
+    expect(createHash('sha256').update(raw).digest('hex')).toBe(m.layout.sha256)
+    expect(m.layout.sha256.startsWith('f540a14bf0793da2')).toBe(true)
+    expect(raw.length).toBe(m.layout.bytes); expect(raw.length).toBe(325734)
+    expect(gz.length).toBeLessThan(300 * 1024)
+    expect(gz.readUInt32LE(4)).toBe(0) // gzip header mtime is 0
+    expect(readdirSync(PUB).filter((f) => /^thickness\..*\.bin$/.test(f))).toEqual([])
+  })
+  it('refuses a wrong raw checksum or length in the meta, and a meta naming a different served file', async () => {
+    for (const [patch, re] of [
+      [(m: any) => { m.layout.sha256 = '0'.repeat(64) }, /does not match the checksum in the meta/],
+      [(m: any) => { m.layout.served.sha256 = '0'.repeat(64) }, /different file/],
+      [(m: any) => { m.layout.served.file = 'thickness.0000000000000000.bin.gz' }, /different file/],
+      [(m: any) => { delete m.layout.served }, /served file/],
+    ] as [(m: any) => void, RegExp][]) {
+      const m = metaJson(); patch(m); const b = te(m)
+      serve({ [man.thickness_meta.path]: b }, await remanifest('thickness_meta', b))
+      await expect(loadThickness()).rejects.toThrow(re)
+    }
+  })
+  it('gunzip rejects non-gzip data and output longer than the meta states', async () => {
+    const { gunzip } = await import('../src/data/access')
+    const ab = (u: Uint8Array) => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer
+    await expect(gunzip(ab(new Uint8Array(100).fill(7)), 1000)).rejects.toThrow(/could not be decompressed/)
+    await expect(gunzip(ab(new Uint8Array(gzipSync(new Uint8Array(5000)))), 1000)).rejects.toThrow(/longer than/)
+    await expect(gunzip(ab(new Uint8Array(gzipSync(new Uint8Array(500)))), 1000)).resolves.toHaveProperty('byteLength', 500)
+    const ok = await gunzip(ab(new Uint8Array(read(man.thickness.path))), 325734)
+    expect(ok.byteLength).toBe(325734)
+  })
   it('refuses a manifest hash that is not the version built into the app', async () => {
-    const b = new Uint8Array(read(man.thickness.path)); b[1000] ^= 1
+    const b = new Uint8Array(read(man.thickness.path)); b[10] ^= 1
     serve({ [man.thickness.path]: b }, await remanifest('thickness', b))
     await expect(loadThickness()).rejects.toThrow(/version this app was built for/)
   })
@@ -96,20 +133,14 @@ describe('loadThickness', () => {
     ]
     for (const [what, f] of bad) { const m = metaJson(); f(m); expect(() => validateThicknessMeta(m), what).toThrow(DataError) }
   })
-  it('refuses a meta that describes a different binary', async () => {
-    const m = metaJson(); m.layout.sha256 = '0'.repeat(64)
-    const b = te(m)
-    serve({ [man.thickness_meta.path]: b }, await remanifest('thickness_meta', b))
-    await expect(loadThickness()).rejects.toThrow(/different binary/)
-  })
   it('refuses data where TVT is not Base minus Top, or a node is missing from one array', async () => {
-    const m = metaJson(), raw = new Uint8Array(read(man.thickness.path)), n = 233 * 233
+    const m = metaJson(), raw = new Uint8Array(rawBin()), n = 233 * 233
     const v = new DataView(raw.buffer, raw.byteOffset, raw.byteLength)
     const i = 233 * 116 + 116
     const off = m.layout.arrays.tvt.byte_offset + i * 2
     v.setUint16(off, v.getUint16(off, true) + 500, true)
     expect(() => decodeThickness(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer, m)).toThrow(/not Base minus Top/)
-    const raw2 = new Uint8Array(read(man.thickness.path)), v2 = new DataView(raw2.buffer, raw2.byteOffset, raw2.byteLength)
+    const raw2 = new Uint8Array(rawBin()), v2 = new DataView(raw2.buffer, raw2.byteOffset, raw2.byteLength)
     v2.setUint16(m.layout.arrays.base.byte_offset + i * 2, 0, true)
     expect(() => decodeThickness(raw2.buffer.slice(raw2.byteOffset, raw2.byteOffset + raw2.byteLength) as ArrayBuffer, m)).toThrow(/some arrays and not in others/)
     expect(n * 6).toBe(raw.length)
@@ -156,6 +187,8 @@ describe('legend and layer controls', () => {
     expect(html).toContain('1,301 of 36,875 nodes')
     expect(html).toContain('horizons cross near fault F3 (Equinor interpretation)'); expect(NEGATIVE_BAND_NOTE).toBe('horizons cross near fault F3 (Equinor interpretation)')
     expect(html).toContain(NEGATIVE_COLOUR)
+    expect(html).toContain('Smallest value \u221268.5 m')   // U+2212, not a hyphen-minus
+    expect(html).not.toMatch(/-\d/)
   })
   it('fault legend states the label and the class from the registry', async () => {
     serve()

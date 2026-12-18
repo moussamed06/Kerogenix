@@ -18,7 +18,7 @@
 #bench button { min-height: 44px; padding: 0 14px; font: inherit; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer }
 .fl-side { border-left: 1px solid var(--ink); padding: 14px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
 .fl-ctl { display: flex; gap: 8px; margin-bottom: 12px }
-.fl-ctl .btn { flex: 1; cursor: pointer }
+.fl-ctl .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; white-space: nowrap; cursor: pointer }
 .fl-ve-ctl, .fl-chk { display: block; font-size: 12px; margin: 8px 0 }
 .fl-ve-ctl input { width: 100%; accent-color: var(--blue) }
 .fl-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); margin: 16px 0 6px; font-weight: 500 }
@@ -124,6 +124,9 @@
 .fl-geo .fl-note, .fl-geo .fl-cls { text-transform: none; letter-spacing: 0 }
 .fl-geo .fl-src { overflow-wrap: anywhere }
 .fl-geo-t thead th { color: var(--sec); border-bottom-color: var(--ink) }
+.fl-geo-w { margin-top: 10px }
+.fl-geo-w + .fl-geo-w { border-top: 1px dashed var(--edge); padding-top: 8px }
+.fl-unit-note { color: var(--sec) }
 .fl-bur { margin: 8px 0 0 }
 .fl-bur-svg { display: block; width: 100%; height: auto; background: var(--chalk) }
 .fl-bur-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px }

@@ -237,28 +237,72 @@
   "field_wide": {
    "depth_negative": 6303,
    "with_twt_node": 5872,
+   "without_twt_node": 431,
    "also_negative_in_twt": 5832,
    "share_of_those_with_twt_node": 0.9932,
-   "share_of_all_depth_negative": 0.9253
+   "share_of_all_depth_negative": 0.9253,
+   "not_negative_in_twt": {
+    "nodes": 40,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.79,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.58,
+     -0.07
+    ]
+   }
   },
   "reference_window_A": {
    "depth_negative": 1297,
    "with_twt_node": 1297,
+   "without_twt_node": 0,
    "also_negative_in_twt": 1260,
    "share_of_those_with_twt_node": 0.9715,
-   "share_of_all_depth_negative": 0.9715
+   "share_of_all_depth_negative": 0.9715,
+   "not_negative_in_twt": {
+    "nodes": 37,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.76,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.65,
+     -0.07
+    ]
+   }
   },
   "scene_block": {
    "depth_negative": 1301,
    "with_twt_node": 1301,
+   "without_twt_node": 0,
    "also_negative_in_twt": 1264,
    "share_of_those_with_twt_node": 0.9716,
-   "share_of_all_depth_negative": 0.9716
+   "share_of_all_depth_negative": 0.9716,
+   "not_negative_in_twt": {
+    "nodes": 37,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.76,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.65,
+     -0.07
+    ]
+   }
   }
  },
  "export": {
   "file": "thickness.f540a14bf0793da2.bin",
   "bytes": 325734,
+  "served_file": "thickness.0406c411bb301172.bin.gz",
+  "served_bytes": 218836,
   "rows": 233,
   "cols": 233,
   "il0": 10012,

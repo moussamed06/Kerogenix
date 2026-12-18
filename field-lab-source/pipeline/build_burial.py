@@ -1,4 +1,4 @@
-"""G4.5b burial history at F-12: a SCENARIO, not Volve data.
+"""G4.5b burial history at F-12 and F-4: a SCENARIO, not Volve data.
 
 Decompaction (backstripping without isostasy) of the F-12 column, using:
 - present-day tops (TVDSS) from the G1 picks (docs/field-lab/g1/sample/well_picks.json);
@@ -6,21 +6,25 @@ Decompaction (backstripping without isostasy) of the F-12 column, using:
 - Sclater & Christie (1980) porosity-depth constants, phi = phi0 * exp(-c z).
 Assumptions (all shown on screen): no erosion (although the Draupne pick is flagged ER), hiatuses where units are absent,
 paleo-water depth and sea level ignored, no isostatic correction (this is burial below the sea floor, not tectonic subsidence).
-Usage (from field-lab-source/): python3 -I pipeline/build_burial.py ../docs/field-lab/g1/sample/well_picks.json data/burial_f12.json
+Usage (from field-lab-source/): python3 -I pipeline/build_burial.py ../docs/field-lab/g1/sample/well_picks.json data
+Writes data/burial_f12.json and data/burial_f4.json.
 """
 import sys, json, math, hashlib
 from pathlib import Path
 
 LITH = {  # phi0, c (1/km): Sclater & Christie 1980, JGR 85(B7), 3711-3739
     "shale": (0.63, 0.51), "sandstone": (0.49, 0.27), "shaly sand": (0.56, 0.39), "chalk": (0.70, 0.71)}
-# unit: (top pick, base pick, lithology, deposition start Ma, end Ma). Ages: inside published stage ranges; boundaries are assumptions.
+# unit: (top pick, base pick, lithology, deposition start Ma, end Ma). Every start and end lies inside the cited stage range of its unit
+# (geology_context.json; Lista and Sele for the Hordaland row, Tor for the chalk row); the exact boundaries are assumptions.
+# Draupne has zero thickness at F-12 (its top equals the Heather top) and 37 m at F-4.
 UNITS = [
     ("Nordland Gp (above Utsira)", "NORDLAND GP. Top", "Utsira Fm. Top", "shale", 3.0, 0.0),
     ("Utsira Fm", "Utsira Fm. Top", "HORDALAND GP. Top", "sandstone", 11.63, 3.0),
-    ("Hordaland Gp (incl. unpicked Paleocene shales)", "HORDALAND GP. Top", "Ty Fm. Top", "shale", 59.0, 15.98),
-    ("Ty Fm", "Ty Fm. Top", "SHETLAND GP. Top", "sandstone", 63.0, 59.0),
+    ("Hordaland Gp with unpicked Lista and Sele Fms", "HORDALAND GP. Top", "Ty Fm. Top", "shale", 60.0, 15.98),
+    ("Ty Fm", "Ty Fm. Top", "SHETLAND GP. Top", "sandstone", 63.0, 61.0),
     ("Ekofisk and Tor (chalk)", "Ekofisk Fm. Top", "Hod Fm. Top", "chalk", 72.2, 63.0),
-    ("Hod Fm", "Hod Fm. Top", "Heather Fm. Top", "chalk", 93.9, 72.2),
+    ("Hod Fm", "Hod Fm. Top", "Draupne Fm. Top", "chalk", 93.9, 72.2),
+    ("Draupne Fm", "Draupne Fm. Top", "Heather Fm. Top", "shale", 149.2, 140.0),
     ("Heather Fm", "Heather Fm. Top", "Hugin Fm. VOLVE Top", "shale", 158.0, 149.2),
     ("Hugin Fm", "Hugin Fm. VOLVE Top", "Hugin Fm. VOLVE Base", "sandstone", 168.2, 158.0),
     ("Sleipner Fm", "Sleipner Fm. Top", "Skagerrak Fm. Top", "shaly sand", 170.9, 168.2),
@@ -61,22 +65,37 @@ def build(picks):
         out.append(dict(age_ma=T, column=col))
     return layers, out
 
-if __name__ == "__main__":
-    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
-    recs = json.loads(src.read_text())["records"]
-    picks = {p["surface"]: p["tvdss_m"] for p in recs if p["well"] == "NO 15/9-F-12"}
+SOURCES = [
+    "Sclater J.G., Christie P.A.F. (1980) J. Geophys. Res. 85(B7) 3711-3739, doi:10.1029/JB085iB07p03711. The paper itself was not read; "
+    "the constants were checked against: pyBacktrack lithology table (shale, sand, shaly sand, chalk); "
+    "TNO 2017, Salt Tectonics Early Movement, table 3.5.1 (shale, sand, chalk); "
+    "Alwyn Field thesis, core.ac.uk 9641023, section 2.4.1.1 (shale, sand, chalk, shaly sand); "
+    "Rupke et al. 2008, AAPG Bulletin (sand only)",
+    "Ages: NW European Stratigraphic Lexicon (NPD bulletins) and Sodir factpages; ICS chart v2024-12 (Cohen et al. 2013, updated)"]
+
+def document(src, well, recs):
+    picks = {p["surface"]: p["tvdss_m"] for p in recs if p["well"] == well}
     layers, steps = build(picks)
-    doc = {"id": "burial_f12", "class": "computed", "kind": "scenario", "banner": "Scenario: not Volve data",
-           "well": "NO 15/9-F-12", "method": "decompaction (backstripping without isostasy), Sclater & Christie 1980 constants",
-           "assumptions": ["no erosion modelled (the Draupne pick at F-12 is flagged ER: some erosion is likely)",
-                           "unit boundary ages are chosen inside the published stage ranges",
-                           "hiatus where units are absent (e.g. Cromer Knoll Gp)",
-                           "paleo-water depth, sea level and isostasy ignored: depths are below the sea floor of the time",
-                           "partly deposited units grow linearly in solid thickness"],
-           "inputs": [{"dataset": src.name, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()}],
-           "sources": ["Sclater J.G., Christie P.A.F. (1980) J. Geophys. Res. 85(B7) 3711-3739, doi:10.1029/JB085iB07p03711 (constants checked against secondary reproductions: pyBacktrack lithology table, TNO 2017 salt-tectonics report; the original paper was not read)",
-                       "NW European Stratigraphic Lexicon (NPD bulletins); ICS chart v2024-12 (Cohen et al. 2013, updated)"],
-           "layers": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in u.items()} for u in layers], "steps": steps}
-    dst.write_text(json.dumps(doc, indent=1))
-    hugin = [(s["age_ma"], next((c["top_m"] for c in s["column"] if c["name"] == "Hugin Fm"), None)) for s in steps]
-    print("Top Hugin depth below sea floor by age:", hugin)
+    short = well.replace("NO 15/9-", "")
+    eroded = "the Draupne pick at F-12 is flagged ER and Draupne is absent there" if short == "F-12" else "Draupne is 37 m thick at F-4"
+    return {"id": "burial_" + short.lower().replace("-", ""), "class": "computed", "kind": "scenario", "banner": "Scenario: not Volve data",
+            "well": well, "path_kind": "minimum burial (no erosion)",
+            "method": "decompaction (backstripping without isostasy), Sclater & Christie 1980 constants",
+            "assumptions": [f"no erosion modelled, so the path is a minimum burial ({eroded}; Cromer Knoll Gp is absent)",
+                            "unit start and end ages are chosen inside the cited stage ranges; the exact boundaries are assumptions",
+                            "hiatus where units are absent (e.g. Cromer Knoll Gp)",
+                            "paleo-water depth, sea level and isostasy ignored: depths are below the sea floor of the time",
+                            "partly deposited units grow linearly in solid thickness",
+                            "pick depths are TVDSS along a deviated well, used as vertical thickness"],
+            "inputs": [{"dataset": src.name, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()}],
+            "sources": SOURCES,
+            "layers": [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in u.items()} for u in layers], "steps": steps}
+
+if __name__ == "__main__":
+    src, outdir = Path(sys.argv[1]), Path(sys.argv[2])
+    recs = json.loads(src.read_text())["records"]
+    for well in ("NO 15/9-F-12", "NO 15/9-F-4"):
+        doc = document(src, well, recs)
+        (outdir / (doc["id"] + ".json")).write_text(json.dumps(doc, indent=1))
+        hugin = [(s["age_ma"], next((c["top_m"] for c in s["column"] if c["name"] == "Hugin Fm"), None)) for s in doc["steps"]]
+        print(well, "Top Hugin below sea floor by age:", hugin)

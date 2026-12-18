@@ -37,8 +37,10 @@ export function useLazy<T>(on: boolean, load: (o: { signal: AbortSignal }) => Pr
 export const useThicknessData = (on: boolean) => useLazy<Labelled<ThicknessGrid>>(on, loadThickness)
 export const useFaultData = (on: boolean) => useLazy<LabelledFaults>(on, loadFaults)
 
-const n = (v: number) => v.toLocaleString('en-US')
-const m1 = (v: number) => v.toFixed(1)
+/** Negative numbers are written with the true minus sign (U+2212), not a hyphen-minus. */
+export const minus = (t: string) => t.replace(/^-/, '\u2212')
+const n = (v: number) => minus(v.toLocaleString('en-US'))
+const m1 = (v: number) => minus(v.toFixed(1))
 
 export function LayerControls({ on, set, status }: { on: Record<LayerId, boolean>; set: (id: LayerId, v: boolean) => void; status: Record<LayerId, Lazy<unknown>> }) {
   return (

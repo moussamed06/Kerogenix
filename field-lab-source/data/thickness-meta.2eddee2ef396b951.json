@@ -63,6 +63,17 @@
   "file": "thickness.f540a14bf0793da2.bin",
   "bytes": 325734,
   "sha256": "f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+  "served": {
+   "file": "thickness.0406c411bb301172.bin.gz",
+   "encoding": "gzip",
+   "bytes": 218836,
+   "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
+   "gzip": {
+    "level": 9,
+    "mtime": 0
+   },
+   "note": "the manifest hash is the SHA-256 of this gzip file; layout.sha256 and layout.bytes describe the decompressed bytes"
+  },
   "endian": "little",
   "dtype": "uint16",
   "rows": 233,

@@ -1,7 +1,7 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
+import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
 import { BLOCK, FRAME, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -125,7 +125,9 @@ interface ThicknessMeta {
   version: number; id: string; label: string; class: string
   frame: { E0: number; N0: number }; block: { x0: number; x1: number; z0: number; z1: number }
   layout: {
-    file: string; bytes: number; sha256: string; endian: string; dtype: string; rows: number; cols: number; il0: number; xl0: number; order: string[]; nodata_code: number
+    file: string; bytes: number; sha256: string
+    served: { file: string; encoding: string; bytes: number; sha256: string }
+    endian: string; dtype: string; rows: number; cols: number; il0: number; xl0: number; order: string[]; nodata_code: number
     arrays: Record<'top' | 'base' | 'tvt', { byte_offset: number; offset: number; scale: number; max_error_m: number }>
     node_position: { x: number[]; z: number[] }
   }
@@ -146,6 +148,8 @@ export function validateThicknessMeta(d: unknown): asserts d is ThicknessMeta {
   const l = m.layout
   if (!l || l.endian !== 'little' || l.dtype !== 'uint16' || l.nodata_code !== 0) tfail('layout encoding')
   if (!Number.isInteger(l.rows) || !Number.isInteger(l.cols) || l.rows < 2 || l.cols < 2 || l.rows * l.cols > 4_000_000) tfail('layout size')
+  const sv = l.served
+  if (!sv || sv.encoding !== 'gzip' || typeof sv.file !== 'string' || typeof sv.sha256 !== 'string' || !Number.isInteger(sv.bytes) || typeof l.sha256 !== 'string') tfail('layout served file')
   if (!Number.isInteger(l.il0) || !Number.isInteger(l.xl0)) tfail('layout origin')
   if (!Array.isArray(l.order) || l.order.join() !== ARRAYS.join()) tfail('layout order')
   if (l.bytes !== 3 * l.rows * l.cols * 2) tfail('layout bytes')
@@ -182,15 +186,42 @@ export function decodeThickness(buf: ArrayBuffer, m: ThicknessMeta): ThicknessGr
   return { rows, cols, il0, xl0, x, z, top: out.top, base: out.base, tvt: out.tvt, nodes, negative, min, max }
 }
 
+/** Gunzips with DecompressionStream (not HTTP Content-Encoding, which a static host may or may not apply). */
+export async function gunzip(buf: ArrayBuffer, maxBytes: number): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream === 'undefined') tfail('this browser cannot decompress gzip (DecompressionStream is missing)')
+  let out: ArrayBuffer
+  try {
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))
+    const reader = stream.getReader(), parts: Uint8Array[] = []
+    let n = 0
+    for (;;) {
+      const r = await reader.read()
+      if (r.done) break
+      n += r.value.byteLength
+      if (n > maxBytes) { await reader.cancel(); tfail(`decompressed data is longer than the ${maxBytes} bytes the meta states`) }
+      parts.push(r.value)
+    }
+    const u = new Uint8Array(n); let o = 0
+    for (const p of parts) { u.set(p, o); o += p.byteLength }
+    out = u.buffer
+  } catch (e) { if (e instanceof DataError) throw e; tfail('the gzip file could not be decompressed') }
+  return out
+}
+
 export async function loadThickness(opts: LoadOpts = {}): Promise<Labelled<ThicknessGrid>> {
   const ms = opts.timeoutMs ?? TIMEOUT_MS
   const man = await readManifest(ms, opts.signal)
   const [bin, meta] = await Promise.all([fetchExport(man, 'thickness', ms, opts.signal), fetchExport(man, 'thickness_meta', ms, opts.signal)])
+  // the manifest hash is the hash of the served .gz (checked by fetchExport); the raw-bytes hash is in the meta
   checkVersion(bin.file, THICKNESS_VERSION, 'thickness')
   const m = parseJson(meta.buf, 'thickness meta')
   validateThicknessMeta(m)
-  if (m.layout.sha256 !== bin.file.sha256 || m.layout.file !== bin.file.path) tfail('meta describes a different binary than the manifest names')
-  return labelled('hugin_thickness_gross', decodeThickness(bin.buf, m))
+  const sv = m.layout.served
+  if (sv.sha256 !== bin.file.sha256 || sv.file !== bin.file.path || sv.bytes !== bin.file.bytes) tfail('meta describes a different file than the manifest names')
+  const raw = await gunzip(bin.buf, m.layout.bytes)
+  if (raw.byteLength !== m.layout.bytes) tfail(`decompressed to ${raw.byteLength} bytes, meta says ${m.layout.bytes}`)
+  if (await sha256Hex(raw) !== m.layout.sha256) tfail('decompressed data does not match the checksum in the meta')
+  return labelled('hugin_thickness_gross', decodeThickness(raw, m))
 }
 
 // ---- fault traces (G4.5b) ----------------------------------------------------------------------------------------
@@ -242,16 +273,17 @@ export async function loadFaults(opts: LoadOpts = {}): Promise<LabelledFaults> {
 }
 
 // ---- geology context and F-12 burial scenario (G4.5b) ------------------------------------------------------------------
-export interface AgeUnit { unit: string; published_age: string; approx_base_ma: number; approx_top_ma: number }
+export interface AgeUnit { unit: string; published_age: string; approx_base_ma: number; approx_top_ma: number; note?: string }
 export interface Geology {
   ages: { source: string[]; display: string; units: AgeUnit[]; left_out: { unit: string; reason: string }[] }
   plate: { source: string; point: string; display: string; paleolatitude: { age_ma: number; lat_deg_n: number }[] }
-  sourceRock: { scope: string; source: string; units: { unit: string; toc_wt_pct: number; hi: number; summary: string }[] }
+  sourceRock: { scope: string; source: string; measure_note: string; well_note: string; units: { unit: string; toc_wt_pct: number; hi: number; summary: string }[] }
   leftOut: { item: string; reason: string }[]
 }
 export interface LabelledGeology { ages: Labelled<Geology['ages']>; plate: Labelled<Geology['plate']>; sourceRock: Labelled<Geology['sourceRock']>; leftOut: Geology['leftOut'] }
 export interface BurialStep { age_ma: number; column: { name: string; top_m: number; base_m: number }[] }
-export interface Burial { banner: string; well: string; method: string; assumptions: string[]; sources: string[]; steps: BurialStep[] }
+export interface Burial { banner: string; well: string; path_kind: string; method: string; assumptions: string[]; sources: string[]; steps: BurialStep[] }
+export type BurialId = 'burial_f12' | 'burial_f4'
 export const PLATE_AGES = [0, 66, 100, 150, 165] as const
 export const TOP_HUGIN_UNIT = 'Hugin Fm'
 
@@ -269,6 +301,7 @@ export function labelGeology(d: unknown): LabelledGeology {
   const a = g.ages
   if (!a || !strs(a.source) || !str(a.display) || !Array.isArray(a.units) || a.units.length === 0) gfail('ages')
   for (const u of a.units) {
+    if (u.note !== undefined && !str(u.note)) gfail(`age note ${String(u?.unit)}`)
     if (!str(u.unit) || !str(u.published_age) || !fin(u.approx_base_ma) || !fin(u.approx_top_ma) || u.approx_base_ma <= u.approx_top_ma || u.approx_top_ma < 0) gfail(`age row ${String(u?.unit)}`)
   }
   if (!Array.isArray(a.left_out) || a.left_out.length === 0 || !a.left_out.every((l: any) => str(l.unit) && str(l.reason))) gfail('left-out units') // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -280,28 +313,28 @@ export function labelGeology(d: unknown): LabelledGeology {
     return { age_ma: age, lat_deg_n: v as number }
   })
   const r = g.source_rock
-  if (!r || r.scope !== SOURCE_ROCK_SCOPE || !str(r.source) || !Array.isArray(r.units) || r.units.length === 0) gfail('source rock')
+  if (!r || r.scope !== SOURCE_ROCK_SCOPE || !str(r.source) || !str(r.measure_note) || !str(r.well_note) || !Array.isArray(r.units) || r.units.length === 0) gfail('source rock')
   for (const u of r.units) if (!str(u.unit) || !fin(u.avg_restored_toc_wt_pct) || !fin(u.hi_mg_hc_per_g_toc) || typeof u.summary !== 'string') gfail(`source-rock row ${String(u?.unit)}`)
   if (!Array.isArray(g.left_out) || g.left_out.length === 0 || !g.left_out.every((l: any) => str(l.item) && str(l.reason))) gfail('left-out list') // eslint-disable-line @typescript-eslint/no-explicit-any
   return {
     ages: labelled('geology_ages', { source: a.source, display: a.display, units: a.units as AgeUnit[], left_out: a.left_out }),
     plate: labelled('plate_position', { source: p.source, point: p.point, display: p.display, paleolatitude: lat }),
     sourceRock: labelled('source_rock_regional', {
-      scope: r.scope, source: r.source,
+      scope: r.scope, source: r.source, measure_note: r.measure_note, well_note: r.well_note,
       units: r.units.map((u: any) => ({ unit: u.unit, toc_wt_pct: u.avg_restored_toc_wt_pct, hi: u.hi_mg_hc_per_g_toc, summary: u.summary })), // eslint-disable-line @typescript-eslint/no-explicit-any
     }),
     leftOut: g.left_out,
   }
 }
 
-/** Throws DataError unless the export is the F-12 burial scenario this build expects (banner, ordered steps, contiguous columns). */
-export function labelBurial(d: unknown): Labelled<Burial> {
+/** Throws DataError unless the export is the burial scenario for the named well this build expects (banner, path kind, ordered steps, contiguous columns). */
+export function labelBurial(d: unknown, id: BurialId = 'burial_f12'): Labelled<Burial> {
   const b = d as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
   if (!b || typeof b !== 'object') bfail('not an object')
-  if (b.id !== 'burial_f12') bfail('id')
+  if (b.id !== id) bfail('id')
   if (b.class !== 'computed' || b.kind !== 'scenario') bfail('class or kind: a burial history must be a computed scenario')
   if (b.banner !== SCENARIO_BANNER) bfail('banner')
-  if (!str(b.well) || !str(b.method) || !strs(b.assumptions) || !strs(b.sources)) bfail('well, method, assumptions or sources')
+  if (!str(b.well) || !str(b.path_kind) || !str(b.method) || !strs(b.assumptions) || !strs(b.sources)) bfail('well, method, assumptions or sources')
   if (!Array.isArray(b.steps) || b.steps.length < 2) bfail('steps')
   let last = -Infinity, hugin = 0
   for (const s of b.steps) {
@@ -318,15 +351,21 @@ export function labelBurial(d: unknown): Labelled<Burial> {
   }
   if (b.steps[0].age_ma !== 0) bfail('first step must be the present (0 Ma)')
   if (hugin < 2) bfail('no Top Hugin curve in the steps')
-  return labelled('burial_f12', { banner: b.banner, well: b.well, method: b.method, assumptions: b.assumptions, sources: b.sources, steps: b.steps as BurialStep[] })
+  return labelled(id, { banner: b.banner, well: b.well, path_kind: b.path_kind, method: b.method, assumptions: b.assumptions, sources: b.sources, steps: b.steps as BurialStep[] })
 }
 
-export interface GeologyBundle { geology: LabelledGeology; burial: Labelled<Burial> }
+/** burial is the F-12 scenario, burialF4 the F-4 scenario (same schema). */
+export interface GeologyBundle { geology: LabelledGeology; burial: Labelled<Burial>; burialF4: Labelled<Burial> }
 export async function loadGeology(opts: LoadOpts = {}): Promise<GeologyBundle> {
   const ms = opts.timeoutMs ?? TIMEOUT_MS
   const man = await readManifest(ms, opts.signal)
-  const [g, b] = await Promise.all([fetchExport(man, 'geology_context', ms, opts.signal), fetchExport(man, 'burial_f12', ms, opts.signal)])
+  const [g, b, b4] = await Promise.all([fetchExport(man, 'geology_context', ms, opts.signal), fetchExport(man, 'burial_f12', ms, opts.signal), fetchExport(man, 'burial_f4', ms, opts.signal)])
   checkVersion(g.file, GEOLOGY_VERSION, 'geology context')
-  checkVersion(b.file, BURIAL_VERSION, 'burial history')
-  return { geology: labelGeology(parseJson(g.buf, 'geology context')), burial: labelBurial(parseJson(b.buf, 'burial history')) }
+  checkVersion(b.file, BURIAL_VERSION, 'burial history (F-12)')
+  checkVersion(b4.file, BURIAL_F4_VERSION, 'burial history (F-4)')
+  return {
+    geology: labelGeology(parseJson(g.buf, 'geology context')),
+    burial: labelBurial(parseJson(b.buf, 'burial history (F-12)'), 'burial_f12'),
+    burialF4: labelBurial(parseJson(b4.buf, 'burial history (F-4)'), 'burial_f4'),
+  }
 }

@@ -223,7 +223,7 @@
      "script": "field-lab-source/pipeline/build_thickness.py"
     }
    ],
-   "datasetVersion": "sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+   "datasetVersion": "sha256:0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -249,7 +249,7 @@
      "script": "field-lab-source/pipeline/build_thickness.py"
     }
    ],
-   "datasetVersion": "sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+   "datasetVersion": "sha256:0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
    "assumptions": [
     "Gross vertical thickness between two surfaces, not stratigraphic thickness.",
     "Where Base lies above Top the value is negative and shown as such."
@@ -475,7 +475,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "datasetVersion": "sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb",
    "assumptions": [
     "Stage-level ranges, not dated formation boundaries.",
     "Skagerrak Fm left out: no cited age."
@@ -497,10 +497,11 @@
    ],
    "processing": [
     {
-     "step": "computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table"
+     "step": "computed offline with pyGPlates for 58.44 N, 1.89 E on plate 302 (Baltica); shipped as a static table",
+     "script": "field-lab-source/pipeline/offline/paleolat.py"
     }
    ],
-   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "datasetVersion": "sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb",
    "assumptions": [
     "Latitude only: longitude is not constrained in a paleomagnetic frame.",
     "Uncertainty several degrees."
@@ -521,7 +522,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:97aa0a67c071872d1afea4d3740092073acfbf1d7a9d8a65185bf4ab48b785c4",
+   "datasetVersion": "sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb",
    "assumptions": [
     "Regional averages, not Volve measurements."
    ],
@@ -550,7 +551,36 @@
      "script": "field-lab-source/pipeline/build_burial.py"
     }
    ],
-   "datasetVersion": "sha256:75329904c792009f184465737672a791aecacce72b86ad06fa20708817c81eb1",
+   "datasetVersion": "sha256:2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912",
+   "assumptions": [
+    "Assumptions are listed beside the chart wherever it is shown."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "burial_f4",
+   "class": "computed",
+   "kind": "scenario",
+   "name": "Burial history at F-4 (scenario)",
+   "method": "decompaction (backstripping without isostasy), Sclater & Christie 1980 constants; shown with the label \"Scenario: not Volve data\" and its assumptions block",
+   "units": "m below the sea floor of the time, Ma",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "well_picks.json",
+     "sha256": "86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e"
+    },
+    {
+     "dataset": "geology_ages"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: decompaction of the present-day column step by step",
+     "script": "field-lab-source/pipeline/build_burial.py"
+    }
+   ],
+   "datasetVersion": "sha256:7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77",
    "assumptions": [
     "Assumptions are listed beside the chart wherever it is shown."
    ],

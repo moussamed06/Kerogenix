@@ -1,132 +1,156 @@
 {
- "id": "geology_context",
- "class": "interpreted",
- "note": "Published ages and reconstructions; not Volve measurements.",
- "ages": {
-  "source": [
-   "NW European Stratigraphic Lexicon, timescalefoundation.org/resources/NW_Europe_Lex/ (reproduces NPD lithostratigraphy bulletins)",
-   "ICS International Chronostratigraphic Chart v2024-12 (Cohen, Finney, Gibbard & Fan 2013, updated; Episodes 36: 199-204), cited as numbers"
-  ],
-  "display": "stage-level range; formation boundaries are not dated to stage boundaries",
-  "units": [
-   {
-    "unit": "Nordland Gp",
-    "published_age": "Middle Miocene to Recent",
-    "approx_base_ma": 15.98,
-    "approx_top_ma": 0.0
-   },
-   {
-    "unit": "Utsira Fm",
-    "published_age": "Late Miocene to early Late Pliocene",
-    "approx_base_ma": 11.63,
-    "approx_top_ma": 3.0
-   },
-   {
-    "unit": "Hordaland Gp",
-    "published_age": "Eocene to Early Miocene",
-    "approx_base_ma": 56.0,
-    "approx_top_ma": 15.98
-   },
-   {
-    "unit": "Ty Fm",
-    "published_age": "Danian to Early Selandian",
-    "approx_base_ma": 66.0,
-    "approx_top_ma": 61.0
-   },
-   {
-    "unit": "Shetland Gp",
-    "published_age": "Cenomanian to Danian",
-    "approx_base_ma": 100.5,
-    "approx_top_ma": 61.66
-   },
-   {
-    "unit": "Ekofisk Fm",
-    "published_age": "Danian",
-    "approx_base_ma": 66.0,
-    "approx_top_ma": 61.66
-   },
-   {
-    "unit": "Hod Fm",
-    "published_age": "Turonian to Campanian",
-    "approx_base_ma": 93.9,
-    "approx_top_ma": 72.2
-   },
-   {
-    "unit": "Draupne Fm",
-    "published_age": "Oxfordian to Ryazanian",
-    "approx_base_ma": 161.5,
-    "approx_top_ma": 137.0
-   },
-   {
-    "unit": "Heather Fm",
-    "published_age": "Bathonian to Kimmeridgian",
-    "approx_base_ma": 168.2,
-    "approx_top_ma": 149.2
-   },
-   {
-    "unit": "Hugin Fm",
-    "published_age": "Early Bathonian to Early Oxfordian",
-    "approx_base_ma": 168.2,
-    "approx_top_ma": 158.0
-   },
-   {
-    "unit": "Sleipner Fm",
-    "published_age": "Bajocian to Bathonian, locally Callovian",
-    "approx_base_ma": 170.9,
-    "approx_top_ma": 165.3
-   }
-  ],
-  "left_out": [
-   {
-    "unit": "Skagerrak Fm",
-    "reason": "lexicon page not found; no cited age"
-   }
-  ]
- },
- "plate_position": {
-  "source": "Merdith et al. 2021, Earth-Science Reviews, doi:10.1016/j.earscirev.2020.103477; data Zenodo doi:10.5281/zenodo.13635864 v1.2.4 (CC BY 4.0); computed offline with pyGPlates, plate 302 (Baltica)",
-  "point": "58.44 N, 1.89 E (present)",
-  "display": "paleolatitude only; longitude not constrained in a paleomagnetic frame; uncertainty several degrees",
-  "paleolatitude_deg_n": {
-   "0": 58.44,
-   "66": 47.7,
-   "100": 50.4,
-   "150": 39.6,
-   "165": 42.7
-  }
- },
- "source_rock": {
-  "scope": "South Viking Graben (regional), not Volve measurements",
-  "source": "Justwan H. (2006) The Petroleum Systems of the South Viking Graben, Norway. PhD thesis, University of Bergen",
-  "units": [
-   {
-    "unit": "Heather Fm",
-    "avg_restored_toc_wt_pct": 3.6,
-    "hi_mg_hc_per_g_toc": 184,
-    "summary": "relatively lean, mostly gas-prone"
-   },
-   {
-    "unit": "Upper Draupne Fm",
-    "avg_restored_toc_wt_pct": 5.3,
-    "hi_mg_hc_per_g_toc": 340,
-    "summary": "most oil-prone unit"
-   },
-   {
-    "unit": "Lower Draupne Fm",
-    "avg_restored_toc_wt_pct": 4.1,
-    "hi_mg_hc_per_g_toc": 234,
-    "summary": ""
-   }
-  ]
- },
- "left_out": [
-  {
-   "item": "thermal and maturity history",
-   "reason": "no primary source for Volve temperature or South Viking Graben heat flow found"
+  "id": "geology_context",
+  "class": "interpreted",
+  "note": "Published ages and reconstructions; not Volve measurements.",
+  "ages": {
+    "source": [
+      "NW European Stratigraphic Lexicon, timescalefoundation.org/resources/NW_Europe_Lex/ (reproduces NPD lithostratigraphy bulletins)",
+      "ICS International Chronostratigraphic Chart v2024-12 (Cohen, Finney, Gibbard & Fan 2013, updated; Episodes 36: 199-204), cited as numbers",
+      "Sodir factpages, lithostratigraphy (Tor Fm, NPDID 171); NW European Stratigraphic Lexicon pages lista.php and sele.php (Brunstad et al. 2013, Rogaland Group guide)"
+    ],
+    "display": "stage-level range; formation boundaries are not dated to stage boundaries",
+    "units": [
+      {
+        "unit": "Nordland Gp",
+        "published_age": "Middle Miocene to Recent",
+        "approx_base_ma": 15.98,
+        "approx_top_ma": 0.0
+      },
+      {
+        "unit": "Utsira Fm",
+        "published_age": "Late Miocene to early Late Pliocene",
+        "approx_base_ma": 11.63,
+        "approx_top_ma": 3.0
+      },
+      {
+        "unit": "Hordaland Gp",
+        "published_age": "Eocene to Early Miocene",
+        "approx_base_ma": 56.0,
+        "approx_top_ma": 15.98
+      },
+      {
+        "unit": "Sele Fm",
+        "published_age": "Late Thanetian to earliest Ypresian",
+        "approx_base_ma": 57.5,
+        "approx_top_ma": 55.5,
+        "note": "not picked at F-12 or F-4; inside the Hordaland row of the burial scenario"
+      },
+      {
+        "unit": "Lista Fm",
+        "published_age": "Late Selandian to Early Thanetian",
+        "approx_base_ma": 60.5,
+        "approx_top_ma": 57.5,
+        "note": "not picked at F-12 or F-4; inside the Hordaland row of the burial scenario"
+      },
+      {
+        "unit": "Ty Fm",
+        "published_age": "Danian to Early Selandian",
+        "approx_base_ma": 66.0,
+        "approx_top_ma": 61.0
+      },
+      {
+        "unit": "Shetland Gp",
+        "published_age": "Cenomanian to Danian",
+        "approx_base_ma": 100.5,
+        "approx_top_ma": 61.66
+      },
+      {
+        "unit": "Ekofisk Fm",
+        "published_age": "Danian",
+        "approx_base_ma": 66.0,
+        "approx_top_ma": 61.66
+      },
+      {
+        "unit": "Tor Fm",
+        "published_age": "Late Campanian to Maastrichtian",
+        "approx_base_ma": 74.0,
+        "approx_top_ma": 66.0,
+        "note": "not picked separately; the chalk row of the burial scenario runs from the Ekofisk top to the Hod top"
+      },
+      {
+        "unit": "Hod Fm",
+        "published_age": "Turonian to Campanian",
+        "approx_base_ma": 93.9,
+        "approx_top_ma": 72.2
+      },
+      {
+        "unit": "Draupne Fm",
+        "published_age": "Oxfordian to Ryazanian",
+        "approx_base_ma": 161.5,
+        "approx_top_ma": 137.0
+      },
+      {
+        "unit": "Heather Fm",
+        "published_age": "Bathonian to Kimmeridgian",
+        "approx_base_ma": 168.2,
+        "approx_top_ma": 149.2
+      },
+      {
+        "unit": "Hugin Fm",
+        "published_age": "Early Bathonian to Early Oxfordian",
+        "approx_base_ma": 168.2,
+        "approx_top_ma": 158.0
+      },
+      {
+        "unit": "Sleipner Fm",
+        "published_age": "Bajocian to Bathonian, locally Callovian",
+        "approx_base_ma": 170.9,
+        "approx_top_ma": 165.3
+      }
+    ],
+    "left_out": [
+      {
+        "unit": "Skagerrak Fm",
+        "reason": "lexicon page not found; no cited age"
+      }
+    ]
   },
-  {
-   "item": "migration",
-   "reason": "no primary source that Volve oil migrated from a named kitchen; not shown even as a schematic"
-  }
- ]
+  "plate_position": {
+    "source": "Merdith et al. 2021, Earth-Science Reviews, doi:10.1016/j.earscirev.2020.103477; data Zenodo doi:10.5281/zenodo.13635864 v1.2.4 (CC BY 4.0); computed offline with pyGPlates 1.1.0, plate 302 (Baltica); script pipeline/offline/paleolat.py, log docs/field-lab/g4.5b/paleolat-run.txt",
+    "point": "58.44 N, 1.89 E (present)",
+    "display": "paleolatitude only; the model uses a purely palaeomagnetic reference frame (Tetley 2018), which does not constrain longitude; uncertainty several degrees",
+    "paleolatitude_deg_n": {
+      "0": 58.44,
+      "66": 47.7,
+      "100": 50.4,
+      "150": 39.6,
+      "165": 42.7
+    }
+  },
+  "source_rock": {
+    "scope": "South Viking Graben (regional), not Volve measurements",
+    "source": "Justwan H. (2006) The Petroleum Systems of the South Viking Graben, Norway. PhD thesis, University of Bergen",
+    "units": [
+      {
+        "unit": "Heather Fm",
+        "avg_restored_toc_wt_pct": 3.6,
+        "hi_mg_hc_per_g_toc": 184,
+        "summary": "relatively lean, mostly gas-prone"
+      },
+      {
+        "unit": "Upper Draupne Fm",
+        "avg_restored_toc_wt_pct": 5.3,
+        "hi_mg_hc_per_g_toc": 340,
+        "summary": "most oil-prone unit"
+      },
+      {
+        "unit": "Lower Draupne Fm",
+        "avg_restored_toc_wt_pct": 4.1,
+        "hi_mg_hc_per_g_toc": 234,
+        "summary": ""
+      }
+    ],
+    "well_note": "At F-12 the Draupne pick is flagged eroded (ER) and Draupne has no thickness; at F-4 it is 37 m thick.",
+    "measure_note": "Values are restored TOC (an estimate of the original organic carbon before maturation), averaged per unit, and hydrogen index."
+  },
+  "left_out": [
+    {
+      "item": "thermal and maturity history",
+      "reason": "no primary source for Volve temperature or South Viking Graben heat flow found"
+    },
+    {
+      "item": "migration",
+      "reason": "no primary source that Volve oil migrated from a named kitchen; not shown even as a schematic"
+    }
+  ]
 }
