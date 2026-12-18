@@ -1,0 +1,4 @@
+folder_path,file_count,total_bytes,published_folder_number,reason
+/Volumes/equinor_asa_volve_data_village/public/volve/Reservoir_Model-Eclipse_model,64,1703984648,5,"Name matches 'Reservoir_Model-Eclipse_model'; zip Volve_Reservoir_Model-Eclipse_model.zip is 409380233 bytes"
+/Volumes/equinor_asa_volve_data_village/public/volve/Well_logs,2670,16223216630,8,"Name 'Well_logs'; subfolders by log type (01.MUD_LOG to 14.DIV. REPORTS); zip 7449415582 bytes"
+/Volumes/equinor_asa_volve_data_village/public/volve/Well_logs_pr_WELL,2671,16262627189,9,"Name 'Well_logs_pr_WELL'; subfolders by wellbore; zip 7496450438 bytes. 2653 files match Well_logs by name and size"
