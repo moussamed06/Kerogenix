@@ -12,12 +12,11 @@
 | G4.5 roadmap | **Approved**, including the G4.5b scope amendment (ages, burial history as a scenario, source rock, maturity and migration, plate position) |
 | G4.5-0 foundations | **Approved** (18 Dec), after CI passed on `23b8ffb` (bench +0.8%). G45-0-CI2 approved and built on branch `claude/zealous-cannon-gpvczi` (bench job now about 80 min) |
 | G4.5a inventory | **Owner runs it in Databricks** (not started). Outputs go to volume `workspace.default.kerogenix_g45a` |
-| G4.5b, c, d, e | Not started. G4.5b starts after G4.5a |
+| G4.5b, c, d, e | Not started. G4.5b starts after G4.5a; faults moved into G4.5b (owner, 18 Dec; traces per ADR-001) |
 
 ## Open owner decisions
 
 - **G45-0-BP:** turn on "Require review from Code Owners" for `main` (GitHub setting, owner only).
-- **Faults:** move into G4.5b, or stay in G5? (Asked, unanswered.)
 - **Burial history, source rock, migration, plate position:** approved as G4.5b additions. The gate report must say which were left out and why.
 
 ## Rules that must not be broken
