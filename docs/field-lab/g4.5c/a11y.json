@@ -1,0 +1,1909 @@
+{
+ "date": "2026-12-18T22:51:33.944Z",
+ "axe_core": "4.14.1",
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "best-practice"
+ ],
+ "states": {
+  "desktop-light-3d": {
+   "passes": 51,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-3d": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-reduced": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-drawing": {
+   "passes": 47,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 31,
+     "in_field_lab": 30,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-drawing": {
+   "passes": 47,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 31,
+     "in_field_lab": 30,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-3d-thickness-faults": {
+   "passes": 51,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-geology": {
+   "passes": 56,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 52,
+     "in_field_lab": 51,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-geology": {
+   "passes": 56,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 52,
+     "in_field_lab": 51,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-3d-gr": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-3d-gr": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 22,
+     "in_field_lab": 21,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 51,
+     "in_field_lab": 50,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-logs": {
+   "passes": 53,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 51,
+     "in_field_lab": 50,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-logs-all-tracks": {
+   "passes": 53,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 62,
+     "in_field_lab": 61,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-logs-all-tracks": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 62,
+     "in_field_lab": 61,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 38,
+     "in_field_lab": 37,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-dark-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 38,
+     "in_field_lab": 37,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-3d-gr": {
+   "passes": 50,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 9,
+     "in_field_lab": 8,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-3d": {
+   "passes": 50,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 9,
+     "in_field_lab": 8,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-drawing-geology": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 49,
+     "in_field_lab": 48,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-dark-drawing": {
+   "passes": 46,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 19,
+     "in_field_lab": 18,
+     "outside_field_lab": 1
+    }
+   ]
+  }
+ },
+ "labels": {
+  "desktop-light-drawing": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   }
+  ],
+  "desktop-dark-drawing": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   }
+  ],
+  "phone-light-drawing-geology": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   }
+  ],
+  "phone-dark-drawing": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   }
+  ]
+ },
+ "burial_labels": {
+  "desktop-light-geology": [
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 6.15
+   }
+  ],
+  "desktop-dark-geology": [
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 8.04
+   }
+  ]
+ },
+ "log_labels": {
+  "desktop-light-logs": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 6.15
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.61
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "resistivity",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.61
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.61
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   }
+  ],
+  "desktop-dark-logs": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 8.04
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.45
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "resistivity",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.45
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.45
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   }
+  ],
+  "desktop-light-logs-all-tracks": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 6.15
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 15.13
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.74
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   }
+  ],
+  "desktop-dark-logs-all-tracks": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 8.04
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 13.73
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 13.35
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   }
+  ]
+ },
+ "keyboard": {
+  "reached_by_tab": true,
+  "focus_outline": "solid",
+  "arrows_change_view": true,
+  "home_restores_view": true
+ },
+ "keyboard_geology": {
+  "reached_by_tab": true,
+  "tab_presses": 18,
+  "button_text_when_focused": "Geology context (F-12 and F-4)",
+  "focus_visible": true,
+  "focus_outline": {
+   "style": "solid",
+   "width": "2px",
+   "colour": "rgb(0, 7, 203)"
+  },
+  "aria_expanded_before": "false",
+  "panel_in_dom_before": false,
+  "aria_expanded_after_enter": "true",
+  "panel_visible_after_enter": true,
+  "enter_opens_panel": true
+ },
+ "keyboard_logs": {
+  "reached_by_tab": true,
+  "tab_presses": 19,
+  "button_text_when_focused": "Well logs (F-12, F-4)",
+  "focus_visible": true,
+  "focus_outline": {
+   "style": "solid",
+   "width": "2px",
+   "colour": "rgb(0, 7, 203)"
+  },
+  "aria_expanded_before": "false",
+  "panel_in_dom_before": false,
+  "aria_expanded_after_enter": "true",
+  "panel_visible_after_enter": true,
+  "enter_opens_panel": true,
+  "load_box_reached_by_tab": true,
+  "rhob_drawn_before_load": false,
+  "rhob_drawn_after_space": true
+ },
+ "persistence": {
+  "initial": false,
+  "after_reload": true
+ }
+}

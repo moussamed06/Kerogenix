@@ -1,19 +1,21 @@
 // Layer controls and legends for the G4.5b display layers (thickness map, fault traces). Layers load their data on first use
 // through the data-access module, and are off by default (registry flag: defaultOn).
 import { useEffect, useState } from 'react'
-import { loadFaults, loadThickness, type LabelledFaults } from '../data/access'
+import { loadFaults, loadGrPath, loadThickness, type GrPathData, type LabelledFaults } from '../data/access'
 import { CLASS_TEXT, FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, swatchFor, type PropertyId } from '../data/meta'
 import type { ThicknessGrid } from '../data/scene'
 import type { Labelled } from '../data/meta'
 import { NEGATIVE_COLOUR, scaleGradientCss } from '../scene/thickness'
 import { BASE_FAULT_COLOUR, TOP_FAULT_COLOUR } from '../scene/Layers'
+import { GR_RADIUS_M, GR_SCALE, GR_STEP_M, grGradientCss, grRuns } from '../scene/grpath'
 
-export type LayerId = 'thickness' | 'faults'
+export type LayerId = 'thickness' | 'faults' | 'gr'
 export interface LayerDef { id: LayerId; reg: PropertyId; text: string; defaultOn: boolean }
 /** The layer registry: what each layer is called in the controls, which registry entry gives its class, and whether it starts on. */
 export const LAYERS: readonly LayerDef[] = [
   { id: 'thickness', reg: 'hugin_thickness_gross', text: 'Thickness map on Top Hugin (TVT)', defaultOn: false },
   { id: 'faults', reg: 'fault_traces_top_hugin', text: 'Fault traces (Top and Base Hugin)', defaultOn: false },
+  { id: 'gr', reg: 'gr_well_path_f12', text: 'GR along the F-12 well path', defaultOn: false },
 ]
 
 /** Initial layer state: each layer's registry default, plus ?layers=thickness,faults (also used by screenshots and tests). */
@@ -36,6 +38,7 @@ export function useLazy<T>(on: boolean, load: (o: { signal: AbortSignal }) => Pr
 }
 export const useThicknessData = (on: boolean) => useLazy<Labelled<ThicknessGrid>>(on, loadThickness)
 export const useFaultData = (on: boolean) => useLazy<LabelledFaults>(on, loadFaults)
+export const useGrData = (on: boolean) => useLazy<GrPathData>(on, loadGrPath)
 
 /** Negative numbers are written with the true minus sign (U+2212), not a hyphen-minus. */
 export const minus = (t: string) => t.replace(/^-/, '\u2212')
@@ -52,7 +55,7 @@ export function LayerControls({ on, set, status }: { on: Record<LayerId, boolean
           <div key={l.id}>
             <label className="fl-chk mono"><input type="checkbox" checked={on[l.id]} onChange={(ev) => set(l.id, ev.target.checked)} />
               <i className={swatchFor(REGISTRY[l.reg])} aria-hidden="true" />{l.text}</label>
-            {on[l.id] && s.status === 'loading' && <p className="mono fl-note" role="status">Loading {l.id === 'faults' ? 'fault traces' : 'thickness'}…</p>}
+            {on[l.id] && s.status === 'loading' && <p className="mono fl-note" role="status">Loading {l.id === 'faults' ? 'fault traces' : l.id === 'gr' ? 'gamma ray' : 'thickness'}…</p>}
             {on[l.id] && s.status === 'error' && <p className="mono fl-note fl-err" role="alert">This layer did not load ({s.message}).</p>}
           </div>)
       })}
@@ -85,6 +88,23 @@ export function FaultLegend({ faults }: { faults: LabelledFaults }) {
       <p className="fl-lg-t">{FAULT_LABEL}</p>
       <p className="fl-lg-neg mono"><i className="fl-line" style={{ background: TOP_FAULT_COLOUR }} aria-hidden="true" />Top Hugin: {faults.top.value.length} faults in the block</p>
       <p className="fl-lg-neg mono"><i className="fl-line" style={{ background: BASE_FAULT_COLOUR }} aria-hidden="true" />Base Hugin: {faults.base.value.length} faults in the block</p>
+    </section>
+  )
+}
+
+/** Legend of the GR layer: scale, class of the values (Measured) and of the path (computed), source, gaps and the drawing choices. */
+export function GrLegend({ data }: { data: GrPathData }) {
+  const s = data.series, c = s.value.curve, m = s.meta, path = REGISTRY.gr_well_path_f12
+  const drawn = grRuns(data.input).reduce((k, r) => k + r.length, 0)
+  return (
+    <section className="fl-lg" aria-label="Gamma ray legend">
+      <p className="mono fl-cls"><i className={swatchFor(m)} aria-hidden="true" />{CLASS_TEXT[m.class]}</p>
+      <p className="fl-lg-t">Gamma ray ({c.source_mnemonic}, {c.unit}) along 15/9-F-12</p>
+      <div className="fl-ramp" style={{ background: grGradientCss() }} aria-hidden="true" />
+      <p className="fl-ramp-l mono"><span>{GR_SCALE.min} API</span><span>{GR_SCALE.max} API</span></p>
+      <p className="mono fl-note">Values above {GR_SCALE.max} API take the top colour. Gaps in the sleeve are null samples or depths outside the surveyed path; nothing is drawn across them.</p>
+      <p className="mono fl-note">Source: Equinor wireline log (the {c.file} LAS file), {c.valid_count.toLocaleString('en-US')} of {c.n.toLocaleString('en-US')} samples non-null. GR is Measured; the path under it is computed by Kerogenix ({path.kind}).</p>
+      <p className="mono fl-note">Drawn about {GR_STEP_M} m apart ({drawn.toLocaleString('en-US')} samples shown, run ends always kept; the log is sampled every {c.step_header_m ?? 0.1524} m), as a sleeve {GR_RADIUS_M * 2} m wide around the 8 m well tube. Not to scale.</p>
     </section>
   )
 }

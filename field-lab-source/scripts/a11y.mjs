@@ -34,6 +34,11 @@ async function open(opts, theme, query) {
   else await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
   if (query.includes('geology=1')) await page.waitForSelector('#geo-panel [data-section="left-out"]', { timeout: 30000 })
   if (query.includes('layers=')) await page.waitForSelector('.fl-lg', { timeout: 30000 }) // the layers have loaded and their legend is drawn
+  if (query.includes('logs=1')) await page.waitForSelector('#logs-panel path[data-curve="PHIF"]', { timeout: 30000 }) // well logs panel: default layer (GR, PHIF) drawn
+  if (query.includes('logsall=1')) { // every track loaded
+    for (const l of ['Load RHOB, NPHI', 'Load RT, RD', 'Load SW, VSH', 'Load KLOGH, KLOGH_NEW']) await page.getByLabel(l).check()
+    for (const c of ['NPHI', 'RD', 'VSH', 'KLOGH_NEW']) await page.waitForSelector(`#logs-panel path[data-curve="${c}"]`, { timeout: 30000 })
+  }
   await page.waitForTimeout(1500)
   return { ctx, page }
 }
@@ -90,7 +95,34 @@ async function burialContrast(page) {
   return res
 }
 
-const results = { date: new Date().toISOString(), axe_core: axeVersion, tags: TAGS, states: {}, labels: {}, burial_labels: {}, keyboard: null, keyboard_geology: null, persistence: null }
+/** Contrast of the well-log tracks' SVG text (depth ticks, axis title, Hugin pick labels, 'Not loaded'), measured from pixels like the burial chart: glyph fill hidden, what lies behind it (halo, grid, curves) kept. */
+async function logsContrast(page) {
+  await page.addStyleTag({ content: '.fl-side{max-height:none!important;overflow:visible!important}' })
+  const items = await page.evaluate(() => [...document.querySelectorAll('.fl-log-svg text')].map((t) => {
+    const r = t.getBoundingClientRect(), track = t.closest('svg')?.getAttribute('data-track') ?? 'depth'
+    return { track, cls: t.getAttribute('class'), txt: t.textContent, fill: getComputedStyle(t).fill, px: r.height, r: [r.x + scrollX, r.y + scrollY, r.width, r.height] }
+  }))
+  const style = await page.addStyleTag({ content: '.fl-log-svg text{fill:transparent!important}' })
+  const res = []
+  for (const it of items) {
+    const [x, y, w, h] = it.r
+    const png = await page.screenshot({ fullPage: true, clip: { x, y, width: Math.max(1, w), height: Math.max(1, h) } })
+    const colours = await page.evaluate(async (b64) => {
+      const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode()
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; const m = new Map()
+      for (let k = 0; k < d.length; k += 4) { const key = `${d[k]},${d[k + 1]},${d[k + 2]}`; m.set(key, (m.get(key) || 0) + 1) }
+      return [...m.entries()].map(([k, n]) => [k.split(',').map(Number), n / (d.length / 4)])
+    }, png.toString('base64'))
+    const fg = it.fill.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number)
+    const worst = Math.min(...colours.filter((p) => p[1] > 0.05).map((p) => ratio(fg, p[0])))
+    res.push({ track: it.track, kind: it.cls, text: it.txt, rendered_px: +it.px.toFixed(1), worst_ratio: +worst.toFixed(2) })
+  }
+  await style.evaluate((s) => s.remove())
+  return res
+}
+
+const results = { date: new Date().toISOString(), axe_core: axeVersion, tags: TAGS, states: {}, labels: {}, burial_labels: {}, log_labels: {}, keyboard: null, keyboard_geology: null, keyboard_logs: null, persistence: null }
 try {
   const states = [
     ['desktop-light-3d', DESK, 'light', '?shot=1'], ['desktop-dark-3d', DESK, 'dark', '?shot=1'],
@@ -98,6 +130,10 @@ try {
     ['desktop-light-drawing', DESK, 'light', '?mode=drawing'], ['desktop-dark-drawing', DESK, 'dark', '?mode=drawing'],
     ['desktop-light-3d-thickness-faults', DESK, 'light', '?shot=1&layers=thickness,faults'],
     ['desktop-light-geology', DESK, 'light', '?shot=1&geology=1'], ['desktop-dark-geology', DESK, 'dark', '?shot=1&geology=1'],
+    ['desktop-light-3d-gr', DESK, 'light', '?shot=1&layers=gr'], ['desktop-dark-3d-gr', DESK, 'dark', '?shot=1&layers=gr'],
+    ['desktop-light-logs', DESK, 'light', '?shot=1&logs=1'], ['desktop-dark-logs', DESK, 'dark', '?shot=1&logs=1'],
+    ['desktop-light-logs-all-tracks', DESK, 'light', '?shot=1&logs=1&logsall=1'], ['desktop-dark-logs-all-tracks', DESK, 'dark', '?shot=1&logs=1&logsall=1'],
+    ['phone-light-logs', PHONE, 'light', '?shot=1&logs=1'], ['phone-dark-logs', PHONE, 'dark', '?shot=1&logs=1'], ['phone-light-3d-gr', PHONE, 'light', '?shot=1&layers=gr'],
     ['phone-light-3d', PHONE, 'light', '?shot=1'], ['phone-light-drawing-geology', PHONE, 'light', '?mode=drawing&geology=1'], ['phone-dark-drawing', PHONE, 'dark', '?mode=drawing'],
   ]
   for (const [name, opts, theme, q] of states) {
@@ -113,6 +149,7 @@ try {
     }
     if (q.includes('drawing')) results.labels[name] = await labelContrast(page)
     if (q.includes('geology=1') && opts === DESK) results.burial_labels[name] = await burialContrast(page)
+    if (q.includes('logs=1') && opts === DESK) results.log_labels[name] = await logsContrast(page)
     await ctx.close()
   }
 
@@ -154,6 +191,35 @@ try {
     await ctx.close()
   }
 
+  // Keyboard: the "Well logs" button is reached by Tab, shows a focus outline, and Enter opens the panel (aria-expanded false to true); the panel's Load box is
+  // a real checkbox that Space ticks, which fetches and draws its curves.
+  {
+    const { ctx, page } = await open(DESK, 'light', '?shot=1&motion=reduce')
+    const isBtn = () => page.evaluate(() => document.activeElement?.getAttribute('aria-controls') === 'logs-panel')
+    let reached = false, tabs = 0
+    for (; tabs < 200 && !reached; tabs++) { await page.keyboard.press('Tab'); reached = await isBtn() }
+    const focus = await page.evaluate(() => { const e = document.activeElement, c = getComputedStyle(e); return { name: e.textContent, outline_style: c.outlineStyle, outline_width: c.outlineWidth, outline_colour: c.outlineColor, focus_visible: e.matches(':focus-visible') } })
+    const before = await page.evaluate(() => document.activeElement.getAttribute('aria-expanded'))
+    const panelBefore = await page.locator('#logs-panel').count()
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#logs-panel path[data-curve="PHIF"]', { timeout: 30000 }).catch(() => {})
+    const after = await page.evaluate(() => document.querySelector('[aria-controls="logs-panel"]').getAttribute('aria-expanded'))
+    const visible = await page.locator('#logs-panel').isVisible()
+    const rhobBefore = await page.locator('#logs-panel path[data-curve="RHOB"]').count()
+    let loadReached = false
+    for (let i = 0; i < 40 && !loadReached; i++) { await page.keyboard.press('Tab'); loadReached = await page.evaluate(() => /^Load RHOB/.test(document.activeElement?.closest('label')?.textContent ?? '')) }
+    if (loadReached) { await page.keyboard.press('Space'); await page.waitForSelector('#logs-panel path[data-curve="RHOB"]', { timeout: 30000 }).catch(() => {}) }
+    const rhobAfter = await page.locator('#logs-panel path[data-curve="RHOB"]').count()
+    results.keyboard_logs = {
+      reached_by_tab: reached, tab_presses: tabs, button_text_when_focused: focus.name, focus_visible: focus.focus_visible,
+      focus_outline: { style: focus.outline_style, width: focus.outline_width, colour: focus.outline_colour },
+      aria_expanded_before: before, panel_in_dom_before: panelBefore > 0, aria_expanded_after_enter: after, panel_visible_after_enter: visible,
+      enter_opens_panel: before === 'false' && after === 'true' && visible,
+      load_box_reached_by_tab: loadReached, rhob_drawn_before_load: rhobBefore > 0, rhob_drawn_after_space: rhobAfter > 0,
+    }
+    await ctx.close()
+  }
+
   // Persistence: the Reduced motion choice survives a reload.
   {
     const ctx = await browser.newContext(DESK)
@@ -170,6 +236,7 @@ writeFileSync(out, JSON.stringify(results, null, 1) + '\n')
 const lab = Object.entries(results.states).flatMap(([s, v]) => v.violations.flatMap((x) => x.nodes.filter((n) => n.in_field_lab).map((n) => `${s}: ${x.id} ${n.target}`)))
 const incomplete = Object.fromEntries(Object.entries(results.states).map(([s, v]) => [s, v.incomplete.map((i) => `${i.id}: ${i.in_field_lab} in lab, ${i.outside_field_lab} outside`)]))
 const burialRatios = Object.fromEntries(Object.entries(results.burial_labels).map(([s, v]) => [s, Math.min(...v.map((l) => l.worst_ratio))]))
+const logRatios = Object.fromEntries(Object.entries(results.log_labels).map(([s, v]) => [s, Math.min(...v.map((l) => l.worst_ratio))]))
 const minLabel = Math.min(...Object.values(results.labels).flat().map((l) => l.worst_ratio))
-console.log(JSON.stringify({ field_lab_violations: lab, incomplete, min_label_ratio: minLabel, min_burial_text_ratio: burialRatios, keyboard: results.keyboard, keyboard_geology: results.keyboard_geology, persistence: results.persistence }))
-if (lab.length || minLabel < 4.5 || Math.min(...Object.values(burialRatios)) < 4.5 || !results.keyboard_geology.enter_opens_panel || !results.keyboard_geology.reached_by_tab || !results.keyboard.reached_by_tab || !results.keyboard.arrows_change_view || results.persistence.after_reload === results.persistence.initial) process.exitCode = 1
+console.log(JSON.stringify({ field_lab_violations: lab, incomplete, min_label_ratio: minLabel, min_burial_text_ratio: burialRatios, min_log_text_ratio: logRatios, keyboard: results.keyboard, keyboard_geology: results.keyboard_geology, keyboard_logs: results.keyboard_logs, persistence: results.persistence }))
+if (lab.length || minLabel < 4.5 || Math.min(...Object.values(burialRatios)) < 4.5 || Math.min(...Object.values(logRatios)) < 4.5 || !results.keyboard_logs.enter_opens_panel || !results.keyboard_logs.reached_by_tab || !results.keyboard_logs.rhob_drawn_after_space || !results.keyboard_geology.enter_opens_panel || !results.keyboard_geology.reached_by_tab || !results.keyboard.reached_by_tab || !results.keyboard.arrows_change_view || results.persistence.after_reload === results.persistence.initial) process.exitCode = 1

@@ -6,6 +6,7 @@ import type { Labelled } from '../data/meta'
 import type { FaultTrace, ThicknessGrid } from '../data/scene'
 import { CLIP_PLANES } from './Block'
 import { buildFaultLayer, buildThicknessLayer, TRACE_LIFT_M, type Layer } from './thickness'
+import { buildGrLayer, type GrInput } from './grpath'
 
 /** A memoised layer that is disposed when replaced or unmounted. */
 export function useLayer<T extends Layer>(make: () => T, deps: unknown[]): T {
@@ -36,4 +37,10 @@ export function FaultLines({ traces, ve, horizon, onSelect, onHover }: {
       onClick={(e) => { e.stopPropagation(); const n = name(e); if (n) onSelect(n) }}
       onPointerOver={(e) => { e.stopPropagation(); onHover(name(e)) }} onPointerMove={(e) => onHover(name(e))} onPointerOut={() => onHover(null)} />
   )
+}
+
+/** Gamma ray sleeve along the F-12 well path (G4.5c). Rebuilt, and the old geometry freed, when the data or the vertical exaggeration changes. */
+export function GrPathLayer({ input, ve, onSelect }: { input: GrInput; ve: number; onSelect: (id: string) => void }) {
+  const layer = useLayer(() => buildGrLayer(input, ve), [input, ve])
+  return <mesh geometry={layer.geometry} material={layer.material} renderOrder={2} onClick={(e) => { e.stopPropagation(); onSelect('grpath') }} />
 }

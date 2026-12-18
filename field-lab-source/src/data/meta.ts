@@ -48,6 +48,13 @@ export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87
 export const GEOLOGY_VERSION = 'sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb'
 export const BURIAL_VERSION = 'sha256:2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912'
 export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77'
+/** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve, depth and trajectory array with its own hashes. Checked against data/manifest.json by the loader and tests. */
+export const LOGS_F12_VERSION = 'sha256:d9e5a684ffc2c6f84efaec2531c9b38edde0d72df4ddbe48d50ba33d785ccefc'
+export const LOGS_F4_VERSION = 'sha256:0e9c0714baa14abd82b67077af7dc1beb596a21b2ae3fe3788528c5d64fee08c'
+/** Fixed note on every interpreted log curve (G4.5c). */
+export const LOGS_INTERPRETED_NOTE = 'Equinor’s petrophysical interpretation; not computed by Kerogenix'
+/** Fixed processing step of every log export (pipeline/build_logs.py). */
+export const LOGS_PROCESSING = 'values as in the LAS file; nulls kept; no resampling'
 /** Fixed banner of the burial scenario (same wording as the Arps forecast scenario). */
 export const SCENARIO_BANNER = 'Scenario: not Volve data'
 /** Fixed label of the regional source-rock facts. */
@@ -142,6 +149,26 @@ export const REGISTRY = {
     source: [{ dataset: 'well_picks.json', sha256: '86602ffff97c70873b86e0e954b7964c7ab56e4bba8449f35bae6f03c3935d5e' }, { dataset: 'geology_ages' }],
     processing: [{ step: 'computed by Kerogenix: decompaction of the present-day column step by step', script: 'field-lab-source/pipeline/build_burial.py' }], datasetVersion: BURIAL_F4_VERSION,
     assumptions: ['Assumptions are listed beside the chart wherever it is shown.'], attribution: EQ }),
+  logs_measured_f12: meta({ class: 'measured', name: 'Wireline and LWD curves, 15/9-F-12 (GR, RHOB, NPHI, RT, RD, DT and others)', units: 'API, g/cm3, v/v, ohm.m, us/ft', unitStatus: 'inferred',
+    unitEvidence: 'Units are those the LAS headers state; RD, RS and ROP5_RM state none (UNKNOWN) and are shown as such, not converted. RD is plotted on the RT ohm.m scale by mnemonic convention.',
+    source: [{ dataset: 'Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS' }],
+    processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }], datasetVersion: LOGS_F12_VERSION,
+    assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).', 'Null (-999.25) is shown as a gap, never as zero.'], attribution: EQ,
+    note: 'Equinor wireline and LWD data as delivered in the input LAS file.' }),
+  logs_interpreted_f12: meta({ class: 'interpreted', interpreter: 'Equinor', name: 'Petrophysical interpretation curves, 15/9-F-12 (PHIF, SW, VSH, BVW, KLOGH, flags)', units: 'v/v, mD, flags', unitStatus: 'inferred',
+    unitEvidence: 'Units are those the LAS headers state; the flags and KLOGH_NEW state none (UNKNOWN) and are shown as such. KLOGH_NEW is plotted on the KLOGH mD scale.',
+    source: [{ dataset: 'Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_OUTPUT_1.LAS' }],
+    processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }], datasetVersion: LOGS_F12_VERSION,
+    assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL.', 'Null (-999.25) is shown as a gap, never as zero.'], attribution: EQ, note: LOGS_INTERPRETED_NOTE }),
+  logs_interpreted_f4: meta({ class: 'interpreted', interpreter: 'Equinor', name: 'Permeability curve KLOGH_NEW, 15/9-F-4', units: 'mD (not stated in the file)', unitStatus: 'inferred',
+    unitEvidence: 'The LAS file states no unit for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale as a permeability curve, which is an assumption about its unit, not a stated fact.',
+    source: [{ dataset: 'Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las' }],
+    processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }], datasetVersion: LOGS_F4_VERSION,
+    assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL, inferred (the file states none) and tied to the Hugin picks within 0.4 m.', 'Null (-999.25) is shown as a gap, never as zero.'], attribution: EQ, note: LOGS_INTERPRETED_NOTE }),
+  gr_well_path_f12: meta({ class: 'computed', kind: 'geometry', name: 'Gamma ray along the 15/9-F-12 well path', method: 'GR samples (Equinor, measured) coloured along the minimum-curvature path from the G1-sample survey; the path is computed by Kerogenix',
+    units: 'API', unitStatus: 'documented', source: [{ dataset: 'logs_measured_f12' }, { dataset: 'trajectory_xyz' }],
+    processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }, { step: 'drawn as a line along the path; null samples break the line', script: 'field-lab-source/src/scene/grpath.ts' }], datasetVersion: LOGS_F12_VERSION,
+    assumptions: ['The GR values are Measured (Equinor); the path they are drawn on is computed.', 'Vertical exaggeration applies below the seabed, as for the well tube.', 'Samples are drawn about 1 m apart (the run ends are always kept); the sleeve is 12 m wide around the 8 m well tube, not to scale.'], attribution: EQ }),
   rig_maersk_inspirer: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Mærsk Inspirer (jack-up rig)',
     method: 'Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Volve production file (facility name)' }, { dataset: 'Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)' }], processing: [],

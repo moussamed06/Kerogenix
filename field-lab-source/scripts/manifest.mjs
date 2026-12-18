@@ -27,5 +27,29 @@ for (const [key, re] of Object.entries(VERSIONED)) {
   writeFileSync(new URL(name, OUT), buf)
   files[key] = { path: name, sha256, bytes: buf.length }
 }
+// Well logs (G4.5c): data/logs/<well>.meta.<hash16>.json is the wellbore's meta (manifest keys logs_f12, logs_f4); every array it names
+// (curves, depth, trajectory) is a gzip of Float32 LE named by the hash of the .gz, served flat and registered under the key the meta uses
+// ("logs/<name>"). Every file in data/logs/ must be named by its content hash, listed by a meta, and every file a meta names must exist.
+const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12': 'logs_f12', '15_9-F-4': 'logs_f4' }
+{
+  const names = readdirSync(LOGS).filter((n) => /\.(json|bin\.gz)$/.test(n)), named = new Set()
+  const put = (name, key) => {
+    const buf = readFileSync(new URL(name, LOGS)), sha256 = createHash('sha256').update(buf).digest('hex')
+    if (!name.includes(sha256.slice(0, 16))) throw new Error(`manifest: ${name} does not carry its content hash ${sha256.slice(0, 16)}`)
+    writeFileSync(new URL(name, OUT), buf); files[key] = { path: name, sha256, bytes: buf.length }; return buf
+  }
+  for (const [well, key] of Object.entries(LOG_WELLS)) {
+    const found = names.filter((n) => n.startsWith(well + '.meta.') && n.endsWith('.json'))
+    if (found.length !== 1) throw new Error(`manifest: expected one ${key} meta in data/logs/, found ${found.length}`)
+    const meta = JSON.parse(put(found[0], key).toString('utf8')), refs = new Set()
+    for (const f of meta.files) { refs.add(f.depth.file); for (const t of ['tvdss', 'scene_x', 'scene_z']) if (f.trajectory?.[t]) refs.add(f.trajectory[t].file) }
+    for (const c of meta.curves) refs.add(c.data.file)
+    for (const r of refs) {
+      const name = r.replace(/^logs\//, ''); if (!names.includes(name)) throw new Error(`manifest: ${key} names ${r}, which is not in data/logs/`)
+      put(name, r); named.add(name)
+    }
+  }
+  const stray = names.filter((n) => n.endsWith('.bin.gz') && !named.has(n)); if (stray.length) throw new Error(`manifest: data/logs/ has files no meta names: ${stray.join(', ')}`)
+}
 writeFileSync(new URL('manifest.json', OUT), JSON.stringify({ version: 1, files }, null, 1) + '\n')
 console.log('manifest:', readdirSync(OUT).join(', '))

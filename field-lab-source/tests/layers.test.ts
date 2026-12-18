@@ -197,14 +197,14 @@ describe('legend and layer controls', () => {
   })
   it('layers are off by default and switch on from ?layers=', () => {
     expect(LAYERS.every((l) => !l.defaultOn)).toBe(true)
-    expect(initialLayers('')).toEqual({ thickness: false, faults: false })
-    expect(initialLayers('?layers=thickness')).toEqual({ thickness: true, faults: false })
-    expect(initialLayers('?layers=faults,thickness')).toEqual({ thickness: true, faults: true })
+    expect(initialLayers('')).toEqual({ thickness: false, faults: false, gr: false })
+    expect(initialLayers('?layers=thickness')).toEqual({ thickness: true, faults: false, gr: false })
+    expect(initialLayers('?layers=faults,thickness')).toEqual({ thickness: true, faults: true, gr: false })
   })
   it('controls are real checkboxes with labels (keyboard reachable)', () => {
     const idle = { status: 'idle' } as const
-    const html = renderToStaticMarkup(createElement(LayerControls, { on: { thickness: false, faults: false }, set: () => {}, status: { thickness: idle, faults: idle } }))
-    expect(html.match(/<input type="checkbox"/g)?.length).toBe(2)
+    const html = renderToStaticMarkup(createElement(LayerControls, { on: { thickness: false, faults: false, gr: false }, set: () => {}, status: { thickness: idle, faults: idle, gr: idle } }))
+    expect(html.match(/<input type="checkbox"/g)?.length).toBe(3)
     expect(html).toContain('Thickness map on Top Hugin (TVT)'); expect(html).toContain('Fault traces')
   })
   it('both layers have inspector entries whose class comes from the registry', () => {

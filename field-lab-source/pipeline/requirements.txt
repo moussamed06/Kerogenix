@@ -9,3 +9,5 @@ pillow==13.0.0
 pytest==9.1.1
 # Transitive dependency pinned so the owner's licence approval (certifi, MPL-2.0, G45-0-L1) matches what is installed.
 certifi==2026.11.20
+# G4.5c well-log reader (MIT licence, VC-1). dlisio (LGPL-3.0) is not used in this repository.
+lasio==0.34

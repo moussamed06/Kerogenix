@@ -1,0 +1,152 @@
+{
+ "attribution": "Contains data from the Volve field data set, made available by Equinor and the former Volve licence partners",
+ "curves": [
+  {
+   "alias": "KLOGH_NEW",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz",
+    "gz_bytes": 4179,
+    "gz_sha256": "cfe3a280f14a8e8256acfd2af9e57e2866d40658b10f30843638dec6e81da512",
+    "n": 1147,
+    "raw_bytes": 4588,
+    "raw_sha256": "088a497c664ff29e69a950d00188de05d5b1fee3e8d269c0336dd6c58c3f518c"
+   },
+   "depth_range_m": [
+    3249.2358,
+    3423.8862
+   ],
+   "file": "klogh",
+   "id": "KLOGH_NEW",
+   "interpreter": "Equinor",
+   "n": 1147,
+   "null_count": 0,
+   "source_description": "v1",
+   "source_mnemonic": "KLOGH_NEW",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 1147
+  }
+ ],
+ "default_layer": {
+  "budget_bytes": 409600,
+  "curves": [
+   "KLOGH_NEW"
+  ],
+  "files": [
+   "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
+   "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz"
+  ],
+  "gz_bytes": 7816,
+  "gz_bytes_with_trajectory": 18797,
+  "note": "no GR in this wellbore's files; default layer is the interpreted curve only",
+  "pass": true,
+  "pass_with_trajectory": true,
+  "trajectory_gz_bytes_on_top": 10981
+ },
+ "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
+ "excluded_files": [],
+ "files": [
+  {
+   "bytes": 35731,
+   "datum": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; see the interval ties",
+    "header_key": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
+    "gz_bytes": 3637,
+    "gz_sha256": "746133da706f9e885e7dd887463bfc6355a39446da14ad88cba1e03f7aa05847",
+    "n": 1147,
+    "raw_bytes": 4588,
+    "raw_sha256": "6a93f0cc44a5d85d128e16a11226a0fcb64d6053f54f81eebfe93ae38b4ad157",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "M",
+   "first_nonnull_depth_m": 3249.2358,
+   "kind": "klogh",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las",
+   "las_well": "NO_15/9-F-4",
+   "last_nonnull_depth_m": 3423.8862,
+   "sha256": "157e25fb42b1dfe74841e703081b7ecd4376501120814529127cfb65b2196641",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "klogh",
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": -0.074,
+     "depth_m": 3249.2358,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3249.31
+    },
+    "last": {
+     "delta_md_m": 0.356,
+     "depth_m": 3423.8862,
+     "pick": "Hugin Fm. VOLVE Base",
+     "pick_md_rkb_m": 3423.53
+    },
+    "n_unflagged_picks": 15,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory": {
+    "note": "TVDSS in metres below MSL, positive down; scene_x = east and scene_z = south in metres from the scene origin; NaN outside the surveyed MD range",
+    "scene_x": {
+     "dtype": "float32-le",
+     "encoding": "gzip",
+     "file": "logs/15_9-F-4.SCENE_X-klogh.0da4b3e42b39a2bb.bin.gz",
+     "gz_bytes": 3652,
+     "gz_sha256": "0da4b3e42b39a2bb9cd6a83af41cdce6f56c9ec4867f93bb14b9adb9d44d7d1d",
+     "n": 1147,
+     "raw_bytes": 4588,
+     "raw_sha256": "6c45a52063398ff6e3bfcafaa7ca68323399da5df58fe849dd154eaddd49a9c7"
+    },
+    "scene_z": {
+     "dtype": "float32-le",
+     "encoding": "gzip",
+     "file": "logs/15_9-F-4.SCENE_Z-klogh.d7a4d4a1ecc8887b.bin.gz",
+     "gz_bytes": 3803,
+     "gz_sha256": "d7a4d4a1ecc8887b3deba078b7e602263b9e273648d544d0de7fff453a22fbeb",
+     "n": 1147,
+     "raw_bytes": 4588,
+     "raw_sha256": "00dc5c9a3a914a2f4d3aabc02ed3ede047d6b006b9ab3d15760619d022afb4a7"
+    },
+    "status": "minimum curvature (wellpath.py) from the G1-sample survey",
+    "tvdss": {
+     "dtype": "float32-le",
+     "encoding": "gzip",
+     "file": "logs/15_9-F-4.TVDSS-klogh.32b40c0038886646.bin.gz",
+     "gz_bytes": 3526,
+     "gz_sha256": "32b40c0038886646f060f31a04254f65c774928e5051e939567486c4cebe3f0d",
+     "n": 1147,
+     "raw_bytes": 4588,
+     "raw_sha256": "3a3e9719d53d77f61e18e7f9a9bfd9b60a64911738683673fa1339f656f68b05"
+    }
+   }
+  }
+ ],
+ "id": "logs_15_9-F-4",
+ "licence": "Equinor Open Data Licence (Volve)",
+ "schema": 1,
+ "survey": null,
+ "url": "https://www.equinor.com/energy/volve-data-sharing",
+ "well_id": "15_9-F-4",
+ "wellbore": "15/9-F-4"
+}

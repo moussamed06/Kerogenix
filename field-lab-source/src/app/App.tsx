@@ -16,9 +16,10 @@ import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
-import { FaultLegend, initialLayers, LayerControls, ThicknessLegend, useFaultData, useThicknessData, type LayerId } from './layers'
-import { FaultLines, ThicknessLayer } from '../scene/Layers'
+import { FaultLegend, GrLegend, initialLayers, LayerControls, ThicknessLegend, useFaultData, useGrData, useThicknessData, type LayerId } from './layers'
+import { FaultLines, GrPathLayer, ThicknessLayer } from '../scene/Layers'
 import { GeologyPanel, useGeologyData } from './geology'
+import { LogsPanel } from './logs'
 
 type View = 'overview' | 'surface' | 'subsurface' | 'apart'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
@@ -149,6 +150,8 @@ export function App() {
   const [hoverFault, setHoverFault] = useState<string | null>(null)
   const [geoOpen, setGeoOpen] = useState(() => params.get('geology') === '1')
   const geo = useGeologyData(geoOpen)
+  const [logsOpen, setLogsOpen] = useState(() => params.get('logs') === '1')
+  const grData = useGrData(layers.gr)
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const palette = PALETTE
   const explode = useRef(0)
@@ -196,7 +199,7 @@ export function App() {
   const detail = tier === 0
 
   return (
-    <div className="fl-grid">
+    <div className={'fl-grid' + (logsOpen ? ' logs-open' : '')}>
       {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
@@ -224,6 +227,7 @@ export function App() {
                 <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
                 <FaultLines traces={faultData.data.base} ve={ve} horizon="base" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
               </>}
+              {layers.gr && grData.status === 'ready' && <GrPathLayer input={grData.data.input} ve={ve} onSelect={setSel} />}
               <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />
               {LOAD_M1 && <PlaceholderLoad data={scene.data} ve={ve} palette={palette} wire={detail} />}
             </>}
@@ -259,11 +263,13 @@ export function App() {
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
           <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: lighter detail, no shadows; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
-          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData }} />
+          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData, gr: grData }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
         <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (F-12, F-4)' : 'Well logs (F-12, F-4)'}</button>
+        {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} />}
 
         <h2 className="mono fl-h">Objects</h2>
         <ul className="fl-objs">
@@ -302,6 +308,7 @@ export function App() {
         </ul>
         {!draw && layers.thickness && thick.status === 'ready' && <ThicknessLegend grid={thick.data} />}
         {!draw && layers.faults && faultData.status === 'ready' && <FaultLegend faults={faultData.data} />}
+        {!draw && layers.gr && grData.status === 'ready' && <GrLegend data={grData.data} />}
         <p className="mono fl-note">Scene date {data?.scene_date ?? '2014-06-30'} · ED50 / UTM 31N · metres · tube widths not to scale</p>
       </aside>
     </div>

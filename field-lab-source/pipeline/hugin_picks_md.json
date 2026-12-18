@@ -1,0 +1,455 @@
+{
+ "source": "Geophysical_Interpretations/Wells/Well_picks_Volve_v1.dat",
+ "sha256": "1c132bba09555915b62e23dc4475f790a304856d369d9d26cc76466cf7b77d3a",
+ "note": "Hugin Fm. VOLVE Top/Base only; MD in metres RKB (Equinor datum 54.9 m above MSL). qlf: FP faulted pick, NR not reached, ER eroded; empty = unflagged.",
+ "records": [
+  {
+   "well": "NO 15/9-17",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 2715.25,
+   "tvdss_m": 2693.03
+  },
+  {
+   "well": "NO 15/9-17",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 2717.5,
+   "tvdss_m": 2695.28
+  },
+  {
+   "well": "NO 15/9-19 A",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3821.5,
+   "tvdss_m": 3012.99
+  },
+  {
+   "well": "NO 15/9-19 A",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3919.59,
+   "tvdss_m": 3101.4
+  },
+  {
+   "well": "NO 15/9-19 BT2",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4035.8,
+   "tvdss_m": 3148.92
+  },
+  {
+   "well": "NO 15/9-19 BT2",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4178.59,
+   "tvdss_m": 3274.68
+  },
+  {
+   "well": "NO 15/9-19 SR",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4316.25,
+   "tvdss_m": 2861.41
+  },
+  {
+   "well": "NO 15/9-19 SR",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4340.0,
+   "tvdss_m": 2879.66
+  },
+  {
+   "well": "NO 15/9-F-1 A",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3435.0,
+   "tvdss_m": 3007.24
+  },
+  {
+   "well": "NO 15/9-F-1 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3245.4,
+   "tvdss_m": 2986.94
+  },
+  {
+   "well": "NO 15/9-F-1 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": "FP",
+   "md_rkb_m": 3304.2,
+   "tvdss_m": 3044.75
+  },
+  {
+   "well": "NO 15/9-F-1 C",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": "FP",
+   "md_rkb_m": 3229.5,
+   "tvdss_m": 2884.52
+  },
+  {
+   "well": "NO 15/9-F-1 C",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": "FP",
+   "md_rkb_m": 3504.0,
+   "tvdss_m": 2927.64
+  },
+  {
+   "well": "NO 15/9-F-1 C",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 2,
+   "qlf": "FP",
+   "md_rkb_m": 3853.7,
+   "tvdss_m": 3040.23
+  },
+  {
+   "well": "NO 15/9-F-1 C",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 3,
+   "qlf": "FP",
+   "md_rkb_m": 3853.7,
+   "tvdss_m": 3040.23
+  },
+  {
+   "well": "NO 15/9-F-1 C",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 3,
+   "qlf": "FP",
+   "md_rkb_m": 4003.9,
+   "tvdss_m": 3093.45
+  },
+  {
+   "well": "NO 15/9-F-11 A",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3594.6,
+   "tvdss_m": 2943.29
+  },
+  {
+   "well": "NO 15/9-F-11 A",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3702.0,
+   "tvdss_m": 3025.59
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3467.47,
+   "tvdss_m": 2829.09
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": "NR",
+   "md_rkb_m": 3539.0,
+   "tvdss_m": 2849.5
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 2,
+   "qlf": "NR",
+   "md_rkb_m": 3539.0,
+   "tvdss_m": 2849.5
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 2,
+   "qlf": "FP",
+   "md_rkb_m": 3809.5,
+   "tvdss_m": 2870.6
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 3,
+   "qlf": null,
+   "md_rkb_m": 3894.0,
+   "tvdss_m": 2875.2
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 3,
+   "qlf": "NR",
+   "md_rkb_m": 3900.0,
+   "tvdss_m": 2875.9
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 4,
+   "qlf": "NR",
+   "md_rkb_m": 3900.0,
+   "tvdss_m": 2875.9
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 4,
+   "qlf": "FP",
+   "md_rkb_m": 3934.0,
+   "tvdss_m": 2880.21
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 5,
+   "qlf": "FP",
+   "md_rkb_m": 3952.0,
+   "tvdss_m": 2882.92
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 5,
+   "qlf": "NR",
+   "md_rkb_m": 4108.0,
+   "tvdss_m": 2917.31
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 6,
+   "qlf": "NR",
+   "md_rkb_m": 4108.0,
+   "tvdss_m": 2917.31
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 6,
+   "qlf": "FP",
+   "md_rkb_m": 4374.0,
+   "tvdss_m": 2970.87
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 7,
+   "qlf": null,
+   "md_rkb_m": 4483.5,
+   "tvdss_m": 3010.74
+  },
+  {
+   "well": "NO 15/9-F-11 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 7,
+   "qlf": null,
+   "md_rkb_m": 4732.0,
+   "tvdss_m": 3172.06
+  },
+  {
+   "well": "NO 15/9-F-11 T2",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4393.0,
+   "tvdss_m": 3181.5
+  },
+  {
+   "well": "NO 15/9-F-11 T2",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4497.4,
+   "tvdss_m": 3282.84
+  },
+  {
+   "well": "NO 15/9-F-12",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3126.0,
+   "tvdss_m": 2818.39
+  },
+  {
+   "well": "NO 15/9-F-12",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3280.34,
+   "tvdss_m": 2909.63
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3000.6,
+   "tvdss_m": 2805.46
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3208.3,
+   "tvdss_m": 2870.69
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 2,
+   "qlf": "FP",
+   "md_rkb_m": 3286.78,
+   "tvdss_m": 2884.24
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 2,
+   "qlf": "NR",
+   "md_rkb_m": 3375.0,
+   "tvdss_m": 2906.64
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 3,
+   "qlf": "NR",
+   "md_rkb_m": 3375.0,
+   "tvdss_m": 2906.64
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 3,
+   "qlf": "FP",
+   "md_rkb_m": 3480.0,
+   "tvdss_m": 2944.79
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 4,
+   "qlf": "FP",
+   "md_rkb_m": 3480.0,
+   "tvdss_m": 2944.79
+  },
+  {
+   "well": "NO 15/9-F-14",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 4,
+   "qlf": null,
+   "md_rkb_m": 3680.2,
+   "tvdss_m": 3058.95
+  },
+  {
+   "well": "NO 15/9-F-15",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 4062.72,
+   "tvdss_m": 3095.5
+  },
+  {
+   "well": "NO 15/9-F-15 A",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3799.43,
+   "tvdss_m": 2945.79
+  },
+  {
+   "well": "NO 15/9-F-15 A",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3897.01,
+   "tvdss_m": 3010.0
+  },
+  {
+   "well": "NO 15/9-F-15 B",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3370.7,
+   "tvdss_m": 2874.9
+  },
+  {
+   "well": "NO 15/9-F-15 B",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3378.59,
+   "tvdss_m": 2880.04
+  },
+  {
+   "well": "NO 15/9-F-15 C",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3125.24,
+   "tvdss_m": 2889.95
+  },
+  {
+   "well": "NO 15/9-F-15 C",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3161.67,
+   "tvdss_m": 2923.7
+  },
+  {
+   "well": "NO 15/9-F-15 D",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3483.2,
+   "tvdss_m": 2858.43
+  },
+  {
+   "well": "NO 15/9-F-4",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3249.31,
+   "tvdss_m": 2931.04
+  },
+  {
+   "well": "NO 15/9-F-4",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3423.53,
+   "tvdss_m": 3033.32
+  },
+  {
+   "well": "NO 15/9-F-5",
+   "surface": "Hugin Fm. VOLVE Top",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3473.11,
+   "tvdss_m": 3000.2
+  },
+  {
+   "well": "NO 15/9-F-5",
+   "surface": "Hugin Fm. VOLVE Base",
+   "obs": 1,
+   "qlf": null,
+   "md_rkb_m": 3712.93,
+   "tvdss_m": 3144.03
+  }
+ ]
+}

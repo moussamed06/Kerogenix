@@ -59,6 +59,12 @@ const TEXT: Record<string, Text> = {
     method: 'Kerogenix intersected the fault sticks with each horizon in the time domain and read the depth from the depth horizon at the crossing. No velocity model is used (ADR-001). Points outside the block are dropped. Top Hugin traces are drawn 3 m above the surface so they are not hidden in it.',
     note: `${FAULT_LABEL}. Pick a fault in the list or click a line to read its name.`,
   },
+  grpath: {
+    id: 'grpath', reg: 'gr_well_path_f12', name: 'Gamma ray along the F-12 well path',
+    what: 'The gamma-ray log of F-12 as colour on a sleeve around the well tube: low values (clean sand) dark blue, high values (shale) yellow. Gaps are null samples.',
+    source: `Equinor wireline log, input LAS file for 15/9-F-12, ${EQ}. Path: the G1-sample survey, minimum curvature.`,
+    method: 'GR values as in the LAS file; nulls kept; no resampling. Samples are drawn about 1 m apart and the sleeve is 12 m wide, not to scale. The log is Measured; the path it is drawn on is computed by Kerogenix.',
+  },
   ocean: {
     id: 'ocean', reg: 'ocean_waves_lighting', name: 'Sea surface',
     what: 'Atmosphere only. Waves, colour and light carry no data.',

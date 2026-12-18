@@ -1,7 +1,7 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
+import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
 import { BLOCK, FRAME, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -187,8 +187,8 @@ export function decodeThickness(buf: ArrayBuffer, m: ThicknessMeta): ThicknessGr
 }
 
 /** Gunzips with DecompressionStream (not HTTP Content-Encoding, which a static host may or may not apply). */
-export async function gunzip(buf: ArrayBuffer, maxBytes: number): Promise<ArrayBuffer> {
-  if (typeof DecompressionStream === 'undefined') tfail('this browser cannot decompress gzip (DecompressionStream is missing)')
+export async function gunzip(buf: ArrayBuffer, maxBytes: number, fail: (what: string) => never = tfail): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream === 'undefined') fail('this browser cannot decompress gzip (DecompressionStream is missing)')
   let out: ArrayBuffer
   try {
     const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -198,13 +198,13 @@ export async function gunzip(buf: ArrayBuffer, maxBytes: number): Promise<ArrayB
       const r = await reader.read()
       if (r.done) break
       n += r.value.byteLength
-      if (n > maxBytes) { await reader.cancel(); tfail(`decompressed data is longer than the ${maxBytes} bytes the meta states`) }
+      if (n > maxBytes) { await reader.cancel().catch(() => {}); fail(`decompressed data is longer than the ${maxBytes} bytes the meta states`) }
       parts.push(r.value)
     }
     const u = new Uint8Array(n); let o = 0
     for (const p of parts) { u.set(p, o); o += p.byteLength }
     out = u.buffer
-  } catch (e) { if (e instanceof DataError) throw e; tfail('the gzip file could not be decompressed') }
+  } catch (e) { if (e instanceof DataError) throw e; fail('the gzip file could not be decompressed') }
   return out
 }
 
@@ -368,4 +368,149 @@ export async function loadGeology(opts: LoadOpts = {}): Promise<GeologyBundle> {
     burial: labelBurial(parseJson(b.buf, 'burial history (F-12)'), 'burial_f12'),
     burialF4: labelBurial(parseJson(b4.buf, 'burial history (F-4)'), 'burial_f4'),
   }
+}
+
+// ---- well logs (G4.5c) ---------------------------------------------------------------------------------------------------
+// data/logs/<well>.meta.<hash16>.json names every array of a wellbore (curves, depth per source file, trajectory) with its served-.gz and raw hashes.
+// Nothing loads until a panel or layer asks: the meta first, then each curve on demand. The manifest hash of an array is the SHA-256 of the .gz (the
+// thickness convention); the raw Float32 bytes are checked against the meta's raw_sha256 after gunzip. NaN is a null sample.
+export type LogWell = 'F-12' | 'F-4'
+export const LOG_WELLS: readonly LogWell[] = ['F-12', 'F-4']
+const LOG_KEY: Record<LogWell, { key: string; version: string; id: string; wellbore: string; wellId: string }> = {
+  'F-12': { key: 'logs_f12', version: LOGS_F12_VERSION, id: 'logs_15_9-F-12', wellbore: '15/9-F-12', wellId: '15_9-F-12' },
+  'F-4': { key: 'logs_f4', version: LOGS_F4_VERSION, id: 'logs_15_9-F-4', wellbore: '15/9-F-4', wellId: '15_9-F-4' },
+}
+export interface LogArrayRef { file: string; n: number; gz_bytes: number; gz_sha256: string; raw_bytes: number; raw_sha256: string; dtype: string; encoding: string }
+export interface LogCurveMeta {
+  id: string; alias: string; source_mnemonic: string; unit: string; class: 'measured' | 'interpreted'; interpreter?: string; file: string
+  n: number; null_count: number; valid_count: number; depth_range_m: [number, number]; source_description: string; step_header_m?: number; data: LogArrayRef
+}
+export interface LogFileMeta {
+  tag: string; kind: string; depth: LogArrayRef; first_nonnull_depth_m: number; last_nonnull_depth_m: number
+  trajectory?: { tvdss: LogArrayRef; scene_x: LogArrayRef; scene_z: LogArrayRef; status: string }
+  datum?: { status?: string; value_m?: number }
+  tie?: { status?: string; first?: { pick: string; pick_md_rkb_m: number }; last?: { pick: string; pick_md_rkb_m: number } }
+}
+export interface WellLogMeta {
+  well: LogWell; id: string; wellbore: string; depth: string; attribution: string; licence: string
+  curves: LogCurveMeta[]; files: LogFileMeta[]; default_layer: { curves: string[] }
+}
+function lfail(what: string): never { throw new DataError(`well log data: ${what}`) }
+const HEX64 = /^[0-9a-f]{64}$/
+function arrayRef(a: unknown, what: string): asserts a is LogArrayRef {
+  const r = a as LogArrayRef
+  if (!r || typeof r !== 'object') lfail(`${what} array reference`)
+  if (r.dtype !== 'float32-le' || r.encoding !== 'gzip') lfail(`${what} encoding`)
+  if (typeof r.file !== 'string' || !/^logs\/[\w.-]+\.bin\.gz$/.test(r.file)) lfail(`${what} file name`)
+  if (typeof r.gz_sha256 !== 'string' || !HEX64.test(r.gz_sha256) || typeof r.raw_sha256 !== 'string' || !HEX64.test(r.raw_sha256)) lfail(`${what} checksums`)
+  if (!r.file.includes(r.gz_sha256.slice(0, 16))) lfail(`${what} file name does not carry its content hash`)
+  if (!Number.isInteger(r.n) || r.n < 1 || !Number.isInteger(r.raw_bytes) || r.raw_bytes !== 4 * r.n || !Number.isInteger(r.gz_bytes) || r.gz_bytes < 1) lfail(`${what} sizes`)
+}
+/** Throws DataError unless the meta has the shape this build relies on: class values, a unit on every curve, hashes, sizes, file references. Returns the typed meta. */
+export function validateLogMeta(d: unknown, well: LogWell): WellLogMeta {
+  const m = d as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+  const k = LOG_KEY[well]
+  if (!m || typeof m !== 'object') lfail('meta is not an object')
+  if (m.schema !== 1) lfail(`meta schema ${String(m.schema)}`)
+  if (m.id !== k.id || m.well_id !== k.wellId || m.wellbore !== k.wellbore) lfail('meta is not the one for this well')
+  if (!str(m.depth) || !str(m.attribution) || !str(m.licence)) lfail('meta depth, attribution or licence text')
+  if (!Array.isArray(m.files) || m.files.length === 0) lfail('meta files')
+  const tags = new Set<string>()
+  for (const f of m.files) {
+    if (!f || !str(f.tag) || tags.has(f.tag)) lfail('meta file tag')
+    tags.add(f.tag)
+    arrayRef(f.depth, `depth of ${f.tag}`)
+    if (!fin(f.first_nonnull_depth_m) || !fin(f.last_nonnull_depth_m) || f.last_nonnull_depth_m < f.first_nonnull_depth_m) lfail(`depth range of ${f.tag}`)
+    if (f.trajectory) for (const t of ['tvdss', 'scene_x', 'scene_z'] as const) { arrayRef(f.trajectory[t], `${t} of ${f.tag}`); if (f.trajectory[t].n !== f.depth.n) lfail(`${t} of ${f.tag} is not as long as its depth`) }
+  }
+  if (!Array.isArray(m.curves) || m.curves.length === 0) lfail('meta curves')
+  const ids = new Set<string>()
+  for (const c of m.curves) {
+    if (!c || !str(c.id) || ids.has(c.id)) lfail('curve id')
+    ids.add(c.id)
+    if (c.class !== 'measured' && c.class !== 'interpreted') lfail(`class of ${c.id}`)
+    if (c.class === 'interpreted' && c.interpreter !== 'Equinor') lfail(`interpreter of ${c.id}`)
+    if (!str(c.unit)) lfail(`unit of ${c.id}`) // UNKNOWN is a stated absence, an empty unit is not
+    if (!str(c.source_mnemonic) || !str(c.alias)) lfail(`mnemonic of ${c.id}`)
+    const f = m.files.find((x: LogFileMeta) => x.tag === c.file)
+    if (!f) lfail(`${c.id} names a source file the meta does not list`)
+    arrayRef(c.data, c.id)
+    if (c.data.n !== f.depth.n || c.n !== c.data.n) lfail(`${c.id} is not as long as its depth`)
+    if (!Number.isInteger(c.null_count) || !Number.isInteger(c.valid_count) || c.null_count < 0 || c.null_count + c.valid_count !== c.n) lfail(`null count of ${c.id}`)
+    if (!Array.isArray(c.depth_range_m) || c.depth_range_m.length !== 2 || !c.depth_range_m.every(fin) || c.depth_range_m[1] < c.depth_range_m[0]) lfail(`depth range of ${c.id}`)
+  }
+  const dl = m.default_layer
+  if (!dl || !Array.isArray(dl.curves) || dl.curves.length === 0 || !dl.curves.every((i: string) => ids.has(i))) lfail('default layer')
+  return { well, id: m.id, wellbore: m.wellbore, depth: m.depth, attribution: m.attribution, licence: m.licence, curves: m.curves, files: m.files, default_layer: { curves: dl.curves } }
+}
+
+const manifests = new WeakMap<WellLogMeta, Manifest>()
+type Cache = { arrays: Map<string, Promise<Float32Array>> }
+const caches = new WeakMap<WellLogMeta, Cache>()
+
+export async function loadWellLogMeta(well: LogWell, opts: LoadOpts = {}): Promise<WellLogMeta> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS, k = LOG_KEY[well]
+  if (!k) throw new DataError(`well log data: no logs for ${String(well)}`)
+  const man = await readManifest(ms, opts.signal)
+  const { buf, file } = await fetchExport(man, k.key, ms, opts.signal)
+  checkVersion(file, k.version, `well logs ${k.wellbore}`)
+  const meta = validateLogMeta(parseJson(buf, `well log meta ${k.wellbore}`), well)
+  manifests.set(meta, man); caches.set(meta, { arrays: new Map() })
+  return meta
+}
+
+/** Fetches, checks (served hash against the manifest and the meta; raw hash after gunzip) and decodes one Float32 LE array. NaN is null. Shared reads are fetched once. */
+function loadArray(meta: WellLogMeta, ref: LogArrayRef, opts: LoadOpts): Promise<Float32Array> {
+  const cache = caches.get(meta) ?? { arrays: new Map() }; caches.set(meta, cache)
+  const hit = cache.arrays.get(ref.file); if (hit) return hit
+  const p = (async () => {
+    const ms = opts.timeoutMs ?? TIMEOUT_MS
+    const man = manifests.get(meta) ?? await readManifest(ms, opts.signal); manifests.set(meta, man)
+    const { buf, file } = await fetchExport(man, ref.file, ms, opts.signal)
+    if (file.sha256 !== ref.gz_sha256 || file.bytes !== ref.gz_bytes) lfail(`${ref.file}: the manifest describes a different file than the meta`)
+    const raw = await gunzip(buf, ref.raw_bytes, lfail)
+    if (raw.byteLength !== ref.raw_bytes) lfail(`${ref.file}: decompressed to ${raw.byteLength} bytes, meta says ${ref.raw_bytes}`)
+    if (await sha256Hex(raw) !== ref.raw_sha256) lfail(`${ref.file}: decompressed data does not match the checksum in the meta`)
+    const dv = new DataView(raw), out = new Float32Array(ref.n)
+    for (let i = 0; i < ref.n; i++) out[i] = dv.getFloat32(i * 4, true)
+    return out
+  })()
+  cache.arrays.set(ref.file, p)
+  p.catch(() => { if (cache.arrays.get(ref.file) === p) cache.arrays.delete(ref.file) }) // a failed read is tried again next time
+  return p
+}
+
+/** One curve with its depth: depth (MD RKB, m) and values have the same length; NaN is a null sample. */
+export interface LogSeries { well: LogWell; curve: LogCurveMeta; depth: Float32Array; values: Float32Array }
+/** The registry entry that gives a curve's class: measured curves and interpreted curves are filed separately, per well. */
+export function logRegId(well: LogWell, cls: LogCurveMeta['class']): 'logs_measured_f12' | 'logs_interpreted_f12' | 'logs_interpreted_f4' {
+  if (cls === 'measured') { if (well !== 'F-12') lfail('F-4 has no measured curves'); return 'logs_measured_f12' }
+  return well === 'F-12' ? 'logs_interpreted_f12' : 'logs_interpreted_f4'
+}
+export async function loadCurve(meta: WellLogMeta, curveId: string, opts: LoadOpts = {}): Promise<Labelled<LogSeries>> {
+  const curve = meta.curves.find((c) => c.id === curveId)
+  if (!curve) throw new DataError(`well log data: ${meta.wellbore} has no curve ${curveId}`)
+  const file = meta.files.find((f) => f.tag === curve.file)!
+  const [values, depth] = await Promise.all([loadArray(meta, curve.data, opts), loadArray(meta, file.depth, opts)])
+  return labelled(logRegId(meta.well, curve.class), { well: meta.well, curve, depth, values })
+}
+
+/** Path of the wellbore at each sample of one source file: TVDSS (m below MSL, positive down), scene x (east) and z (south). NaN outside the surveyed range. */
+export interface LogTrajectory { depth: Float32Array; tvdss: Float32Array; x: Float32Array; z: Float32Array }
+export async function loadTrajectory(meta: WellLogMeta, tag: string, opts: LoadOpts = {}): Promise<LogTrajectory> {
+  const f = meta.files.find((x) => x.tag === tag)
+  if (!f?.trajectory) throw new DataError(`well log data: ${meta.wellbore} has no trajectory for ${tag}`)
+  const t = f.trajectory
+  const [depth, tvdss, x, z] = await Promise.all([loadArray(meta, f.depth, opts), loadArray(meta, t.tvdss, opts), loadArray(meta, t.scene_x, opts), loadArray(meta, t.scene_z, opts)])
+  return { depth, tvdss, x, z }
+}
+
+/** Everything the 3D GR layer draws: the F-12 GR curve and the path under each of its samples (same source file, so the arrays line up). */
+export interface GrPathData { series: Labelled<LogSeries>; input: { depth: Float32Array; gr: Float32Array; tvdss: Float32Array; x: Float32Array; z: Float32Array } }
+export async function loadGrPath(opts: LoadOpts = {}): Promise<GrPathData> {
+  const meta = await loadWellLogMeta('F-12', opts)
+  const series = await loadCurve(meta, 'GR', opts)
+  const t = await loadTrajectory(meta, series.value.curve.file, opts)
+  if (t.depth.length !== series.value.values.length) lfail('the GR path does not line up with the GR samples')
+  return { series, input: { depth: t.depth, gr: series.value.values, tvdss: t.tvdss, x: t.x, z: t.z } }
 }
