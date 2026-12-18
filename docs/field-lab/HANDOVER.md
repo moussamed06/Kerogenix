@@ -10,14 +10,12 @@
 | G1 data, G2 petroleum checks, G3 prototype, physics architecture | Approved (16 Dec) |
 | G4 performance, accessibility, security | **Approved** with conditions G4-C1 to G4-C7 (18 Dec) |
 | G4.5 roadmap | **Approved**, including the G4.5b scope amendment (ages, burial history as a scenario, source rock, maturity and migration, plate position) |
-| G4.5-0 foundations | **Built and reviewed, awaiting owner approval.** Waiting on: CI on `23b8ffb` (the bench job takes about 55 min), then owner approval |
+| G4.5-0 foundations | **Approved** (18 Dec), after CI passed on `23b8ffb` (bench +0.8%). G45-0-CI2 approved and built on branch `claude/zealous-cannon-gpvczi` (bench job now about 80 min) |
 | G4.5a inventory | **Owner runs it in Databricks** (not started). Outputs go to volume `workspace.default.kerogenix_g45a` |
 | G4.5b, c, d, e | Not started. G4.5b starts after G4.5a |
 
 ## Open owner decisions
 
-- **Approve G4.5-0** (after CI passes).
-- **G45-0-CI2:** three interleaved bench runs per build (about 25 min more). Recommended.
 - **G45-0-BP:** turn on "Require review from Code Owners" for `main` (GitHub setting, owner only).
 - **Faults:** move into G4.5b, or stay in G5? (Asked, unanswered.)
 - **Burial history, source rock, migration, plate position:** approved as G4.5b additions. The gate report must say which were left out and why.
@@ -41,7 +39,7 @@
 ## Next steps, in order
 
 1. Confirm CI on `23b8ffb` is green (or only the bench result is pending).
-2. Ask the owner to approve G4.5-0 (and decide G45-0-CI2 and G45-0-BP).
+2. Done 18 Dec: G4.5-0 and G45-0-CI2 approved. Confirm the first CI run with the new 3×3 bench passes; G45-0-BP still open.
 3. Owner runs the G4.5a prompt in Databricks (`docs/field-lab/g4.5-databricks-inventory-prompt.md`) and uploads the small outputs.
 4. Check the outputs for consistency, write the G4.5a report, get a subagent review, ask for approval of the download list.
 5. Only after G4.5a approval: start G4.5b.
