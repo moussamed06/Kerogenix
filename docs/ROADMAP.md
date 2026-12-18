@@ -49,7 +49,7 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 | G4 | Performance, accessibility, security | Approved 18 Dec, conditions G4-C1 to C7 |
 | G4.5-0 | Foundations: data classes, safe loading, CI hardening, 3×3 bench | Approved 18 Dec |
 | G4.5a | Inventory of Eclipse and log folders; 74 files copied and hashed inside Databricks | Approved 18 Dec |
-| **G4.5b** | **Next.** Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history (scenario), source rock, maturity and migration (scenario or illustrative), plate position. Every value is cited or not shown | Not started |
+| **G4.5b** | Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history at F-12 and F-4 (scenario, minimum burial), regional source rock, plate position. Maturity and migration were left out: no primary source | **Approved** 18 Dec |
 | G4.5c | Well logs: log tracks and one curve along the well in 3D (pulled forward from M2). Datum gate first | Ready to start |
 | G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Ready to start |
 | G4.5e | Location map inset | Any time; owner decision on Google tiles |
@@ -109,7 +109,7 @@ What I will do in M4:
 
 | Decision | Milestone |
 |---|---|
-| Colour of negative thickness; tolerance VB-7 | M1 (G4.5b) |
+| Colour of negative thickness; tolerance VB-7 | Decided 18 Dec (G4.5b: pink #ff2d8a; ±7.5 m) |
 | Log thresholds VC-2 and VC-8 | M1 (G4.5c) |
 | Simulation budgets after the pilot | M1 (G4.5d) |
 | Location map: default only, or with Google tiles (D-M1) | M1 (G4.5e) |
