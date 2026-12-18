@@ -1,0 +1,39 @@
+// React wrappers for the G4.5b display layers. Each layer builds its geometry, material and texture once per (data, exaggeration)
+// and frees them when exaggeration changes or the layer is switched off (unmount), as the G4.5-0 lifecycle requires.
+import { useEffect, useMemo } from 'react'
+import { useThree, type ThreeEvent } from '@react-three/fiber'
+import type { Labelled } from '../data/meta'
+import type { FaultTrace, ThicknessGrid } from '../data/scene'
+import { CLIP_PLANES } from './Block'
+import { buildFaultLayer, buildThicknessLayer, TRACE_LIFT_M, type Layer } from './thickness'
+
+/** A memoised layer that is disposed when replaced or unmounted. */
+export function useLayer<T extends Layer>(make: () => T, deps: unknown[]): T {
+  const layer = useMemo(make, deps) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => layer.dispose(), [layer])
+  return layer
+}
+
+export function ThicknessLayer({ grid, ve, onSelect }: { grid: Labelled<ThicknessGrid>; ve: number; onSelect: (id: string) => void }) {
+  const layer = useLayer(() => buildThicknessLayer(grid.value, ve), [grid, ve])
+  useEffect(() => { layer.material.clippingPlanes = CLIP_PLANES; layer.material.needsUpdate = true }, [layer])
+  return <mesh geometry={layer.geometry} material={layer.material} renderOrder={2} onClick={(e) => { e.stopPropagation(); onSelect('thickness') }} />
+}
+
+export const TOP_FAULT_COLOUR = '#ffffff'
+export const BASE_FAULT_COLOUR = '#ff9d7a'
+
+export function FaultLines({ traces, ve, horizon, onSelect, onHover }: {
+  traces: Labelled<FaultTrace[]>; ve: number; horizon: 'top' | 'base'; onSelect: (name: string) => void; onHover: (name: string | null) => void
+}) {
+  const { raycaster } = useThree()
+  useEffect(() => { const old = raycaster.params.Line?.threshold; raycaster.params.Line = { threshold: 8 }; return () => { raycaster.params.Line = { threshold: old ?? 1 } } }, [raycaster])
+  const layer = useLayer(() => buildFaultLayer(traces.value, ve, horizon === 'top' ? TOP_FAULT_COLOUR : BASE_FAULT_COLOUR, horizon === 'top' ? TRACE_LIFT_M : 0), [traces, ve, horizon])
+  useEffect(() => { layer.material.clippingPlanes = CLIP_PLANES; layer.material.needsUpdate = true }, [layer])
+  const name = (e: ThreeEvent<unknown>) => (e.index === undefined ? null : layer.traces[layer.owner[Math.floor(e.index / 2)]]?.fault ?? null)
+  return (
+    <lineSegments geometry={layer.geometry} material={layer.material} renderOrder={3}
+      onClick={(e) => { e.stopPropagation(); const n = name(e); if (n) onSelect(n) }}
+      onPointerOver={(e) => { e.stopPropagation(); onHover(name(e)) }} onPointerMove={(e) => onHover(name(e))} onPointerOut={() => onHover(null)} />
+  )
+}

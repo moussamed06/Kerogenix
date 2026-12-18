@@ -1,6 +1,6 @@
 // Inspector entries: every visible object states its data class, source and method (G3 criterion).
 // The class is never written here: it is read from the registry (src/data/meta.ts), the single source.
-import { REGISTRY, type DataClass, type PropertyId } from './data/meta'
+import { FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, type DataClass, type PropertyId } from './data/meta'
 
 interface Text { id: string; reg: PropertyId; name: string; what: string; source: string; method?: string; note?: string }
 export interface Entry extends Text { cls: DataClass }
@@ -44,6 +44,20 @@ const TEXT: Record<string, Text> = {
     what: 'The top of the reservoir sandstone that held Volve’s oil, mapped from seismic data and converted to depth.',
     source: `Hugin_Fm_Top depth horizon, ${EQ}.`,
     method: 'Cropped to 900 m around wells F-12 and F-4, and every second inline and crossline kept. The F-12 pick sits 0.39 m from it (gate G2).',
+  },
+  thickness: {
+    id: 'thickness', reg: 'hugin_thickness_gross', name: REGISTRY.hugin_thickness_gross.name,
+    what: 'The vertical distance from the top to the base of the Hugin Formation, drawn as colour on the Top Hugin surface. It is the gross vertical distance between two mapped surfaces, not the thickness of the layer measured across its bedding.',
+    source: `Hugin_Fm_Top and Hugin_Fm_Base depth horizons, ${EQ}. Both grids share the same nodes, 12.5 m apart.`,
+    method: REGISTRY.hugin_thickness_gross.processing[0].step + '. Colours are drawn from the exact values: nothing is clipped, filled or smoothed. The two depth grids do not state their unit; metres is inferred from the well picks (G4.5 review).',
+    note: `Negative values (Base above Top) are shown in pink, outside the colour scale, and counted in the legend. ${NEGATIVE_BAND_NOTE[0].toUpperCase()}${NEGATIVE_BAND_NOTE.slice(1)}.`,
+  },
+  faults: {
+    id: 'faults', reg: 'fault_traces_top_hugin', name: 'Fault traces on Top and Base Hugin',
+    what: `Lines where mapped faults meet the Top Hugin (white) and the Base Hugin (salmon). ${FAULT_LABEL}.`,
+    source: `Volve_Official_Faults.dat (fault sticks in two-way time) and the Top and Base Hugin horizons, ${EQ}.`,
+    method: 'Kerogenix intersected the fault sticks with each horizon in the time domain and read the depth from the depth horizon at the crossing. No velocity model is used (ADR-001). Points outside the block are dropped. Top Hugin traces are drawn 3 m above the surface so they are not hidden in it.',
+    note: `${FAULT_LABEL}. Pick a fault in the list or click a line to read its name.`,
   },
   ocean: {
     id: 'ocean', reg: 'ocean_waves_lighting', name: 'Sea surface',

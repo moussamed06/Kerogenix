@@ -5,6 +5,21 @@
    "path": "scene.2a936b54e1d0f898.json",
    "sha256": "2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
    "bytes": 742563
+  },
+  "thickness": {
+   "path": "thickness.f540a14bf0793da2.bin",
+   "sha256": "f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+   "bytes": 325734
+  },
+  "thickness_meta": {
+   "path": "thickness-meta.c36106edd7d34bcc.json",
+   "sha256": "c36106edd7d34bcc2c51dc07ef6a2a6b4a16fb108db36d31820a49d8cc5d3da4",
+   "bytes": 3783
+  },
+  "faults": {
+   "path": "faults.656293ebfa7aeba5.json",
+   "sha256": "656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e",
+   "bytes": 74464
   }
  }
 }

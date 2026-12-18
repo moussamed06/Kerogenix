@@ -40,8 +40,8 @@ export function Ocean({ palette, still, onSelect, segments = 160 }: { palette: P
   )
 }
 
-export function GridSurface({ grid: lg, ve, colorA, colorB, colorM, id, onSelect, wire }: {
-  grid: Labelled<Grid>; ve: number; colorA: string; colorB: string; colorM?: string; id: string; onSelect: Sel; wire?: boolean
+export function GridSurface({ grid: lg, ve, colorA, colorB, colorM, id, onSelect, wire, hidden = false }: {
+  grid: Labelled<Grid>; ve: number; colorA: string; colorB: string; colorM?: string; id: string; onSelect: Sel; wire?: boolean; hidden?: boolean
 }) {
   const grid = lg.value
   const geom = useDisposable(useMemo(() => {
@@ -65,11 +65,11 @@ export function GridSurface({ grid: lg, ve, colorA, colorB, colorM, id, onSelect
   const wireGeom = useDisposable(useMemo(() => new THREE.WireframeGeometry(geom), [geom]))
   return (
     <group>
-      <mesh geometry={geom} onClick={pick(id, onSelect)}>
+      <mesh geometry={geom} visible={!hidden} onClick={pick(id, onSelect)}>
         <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.8} metalness={0} clippingPlanes={CLIP_PLANES} envMapIntensity={0.3} />
       </mesh>
       {wire && (
-        <lineSegments geometry={wireGeom} onClick={pick(id, onSelect)}>
+        <lineSegments geometry={wireGeom} visible={!hidden} onClick={pick(id, onSelect)}>
           <lineBasicMaterial color={'#000000'} transparent opacity={0.14} clippingPlanes={CLIP_PLANES} />
         </lineSegments>
       )}
@@ -82,8 +82,9 @@ export function Seabed({ grid, palette, onSelect, wire = true }: { grid: Labelle
   return <GridSurface grid={grid} ve={1} colorA={palette.sand} colorB={palette.sand} id="seabed" onSelect={onSelect} wire={wire} />
 }
 
-export function TopHugin({ grid, ve, palette, onSelect, wire = true }: { grid: Labelled<Grid>; ve: number; palette: Palette; onSelect: Sel; wire?: boolean }) {
-  return <GridSurface grid={grid} ve={ve} colorA={'#1b2a7a'} colorM={'#2b8f8c'} colorB={'#e2892c'} id="surface" onSelect={onSelect} wire={wire} />
+/** `covered`: a layer is drawn on the surface (thickness map), so the depth-coloured surface is hidden to avoid two surfaces fighting for the same pixels. */
+export function TopHugin({ grid, ve, palette, onSelect, wire = true, covered = false }: { grid: Labelled<Grid>; ve: number; palette: Palette; onSelect: Sel; wire?: boolean; covered?: boolean }) {
+  return <GridSurface grid={grid} ve={ve} colorA={'#1b2a7a'} colorM={'#2b8f8c'} colorB={'#e2892c'} id="surface" onSelect={onSelect} wire={wire} hidden={covered} />
 }
 
 export function Well({ well, ve, palette, onSelect }: { well: Labelled<SceneData['well']>; ve: number; palette: Palette; onSelect: Sel }) {

@@ -35,6 +35,18 @@
 .fl-cls { font-size: 11px; margin: 0; display: flex; align-items: center; gap: 6px; color: var(--sec) }
 .fl-legend li { display: flex; align-items: center; gap: 8px; font-size: 11.5px; padding: 2px 0 }
 .fl-note { font-size: 10.5px; color: var(--pale); margin-top: 12px }
+.fl-layers { border: 0; padding: 0; margin: 8px 0 }
+.fl-layers legend { padding: 0 }
+.fl-layers .fl-chk i { flex: none }
+.fl-err { color: var(--ink) }
+.fl-lg { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
+.fl-lg-t { margin: 4px 0 8px; font-size: 13px; font-weight: 600 }
+.fl-ramp { height: 14px; border: 1px solid var(--ink) }
+.fl-ramp-l { display: flex; justify-content: space-between; font-size: 11px; margin: 2px 0 0 }
+.fl-lg-neg { display: flex; align-items: center; gap: 8px; font-size: 11.5px; margin: 8px 0 0 }
+.fl-neg { flex: none; width: 14px; height: 14px; border: 1px solid var(--ink) }
+.fl-line { flex: none; width: 22px; height: 4px; border: 1px solid var(--ink) }
+.fl-fault select { display: block; width: 100%; min-height: 44px; margin-top: 4px; font: inherit; font-size: 12px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink) }
 .fl-msg { padding: 24px }
 /* Data-class markers (phase 1 plan, section 4) */
 .cls { flex: none; width: 10px; height: 10px; display: inline-block; box-sizing: border-box }
@@ -96,3 +108,4 @@
 .fl-parts button:hover, .fl-parts button.on { background: var(--warm); border-left-color: var(--orange) }
 .fl-parts button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
 .fl-partinfo { font-size: 13.5px; margin: 8px 0 0 }
+.fl-lg .mono { text-transform: none; letter-spacing: 0 }

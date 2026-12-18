@@ -5,7 +5,7 @@ import { OrbitControls } from '@react-three/drei'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
 import { BLOCK, exaggerate } from '../data/scene'
-import { loadScene, type LabelledScene } from '../data/access'
+import { loadScene, type LabelledFaults, type LabelledScene } from '../data/access'
 import { CLASSES, SWATCH } from '../data/meta'
 import { CATALOG, CLASS_TEXT } from '../catalog'
 import { Ocean, Picks, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
@@ -16,6 +16,8 @@ import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
+import { FaultLegend, initialLayers, LayerControls, ThicknessLegend, useFaultData, useThicknessData, type LayerId } from './layers'
+import { FaultLines, ThicknessLayer } from '../scene/Layers'
 
 type View = 'overview' | 'surface' | 'subsurface' | 'apart'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
@@ -108,6 +110,21 @@ function CameraRig({ view, reduced, controls }: { view: View; reduced: boolean; 
   return null
 }
 
+/** Fault name and method on hover or select; a list makes every fault reachable from the keyboard. */
+function FaultInspector({ faults, fault, hover, setFault }: { faults: LabelledFaults | null; fault: string | null; hover: string | null; setFault: (n: string | null) => void }) {
+  if (!faults) return <p className="mono fl-note">Switch on the fault trace layer to read fault names.</p>
+  const names = [...new Set([...faults.top.value, ...faults.base.value].map((t) => t.fault))].sort()
+  const shown = hover ?? fault
+  const on = (h: 'Top Hugin' | 'Base Hugin', t: { fault: string; method: string }[]) => t.filter((x) => x.fault === shown).map((x) => <p key={h} className="serif fl-partinfo"><b>{h}.</b> {x.method}</p>)
+  return (
+    <div className="fl-fault">
+      <label className="mono fl-note">Inspect a fault <select value={fault ?? ''} onChange={(ev) => setFault(ev.target.value || null)}>
+        <option value="">None</option>{names.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
+      {shown && <><p className="serif"><b>{shown}</b></p>{on('Top Hugin', faults.top.value)}{on('Base Hugin', faults.base.value)}</>}
+    </div>
+  )
+}
+
 export function App() {
   const [scene, setScene] = useState<LabelledScene | null>(null)
   const data = scene?.data ?? null
@@ -126,6 +143,10 @@ export function App() {
   const [canvasKey, setCanvasKey] = useState(0)
   const [probing, setProbing] = useState(true)
   const [visible, setVisible] = useState(true)
+  const [layers, setLayers] = useState(() => initialLayers(location.search))
+  const [fault, setFault] = useState<string | null>(null)
+  const [hoverFault, setHoverFault] = useState<string | null>(null)
+  const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const palette = PALETTE
   const explode = useRef(0)
   const labelEls = useRef(new Map<string, HTMLElement>())
@@ -193,8 +214,13 @@ export function App() {
             {scene && <>
               <Block seabed={scene.seabed} surface={scene.surface} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
               <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
-              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} />
+              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={layers.thickness && thick.status === 'ready'} />
               <Well well={scene.well} ve={ve} palette={palette} onSelect={setSel} />
+              {layers.thickness && thick.status === 'ready' && <ThicknessLayer grid={thick.data} ve={ve} onSelect={setSel} />}
+              {layers.faults && faultData.status === 'ready' && <>
+                <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
+                <FaultLines traces={faultData.data.base} ve={ve} horizon="base" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
+              </>}
               <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />
               {LOAD_M1 && <PlaceholderLoad data={scene.data} ve={ve} palette={palette} wire={detail} />}
             </>}
@@ -230,6 +256,7 @@ export function App() {
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
           <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: lighter detail, no shadows; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
+          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
 
@@ -254,6 +281,7 @@ export function App() {
             </ol>}
             {apart && part && (() => { const p = RIG_PARTS.find((q) => q.id === part)!; return <p className="serif fl-partinfo"><b>{p.name}.</b> {p.what}</p> })()}
           </div>}
+          {e.id === 'faults' && <FaultInspector faults={layers.faults && faultData.status === 'ready' ? faultData.data : null} fault={fault} hover={hoverFault} setFault={setFault} />}
           <dl>
             <dt className="mono">Source</dt><dd>{e.source}</dd>
             {e.method && <><dt className="mono">Method</dt><dd>{e.method}</dd></>}
@@ -267,6 +295,8 @@ export function App() {
             <li key={k}><i className={SWATCH[k]} aria-hidden="true" />{CLASS_TEXT[k]}</li>
           ))}
         </ul>
+        {!draw && layers.thickness && thick.status === 'ready' && <ThicknessLegend grid={thick.data} />}
+        {!draw && layers.faults && faultData.status === 'ready' && <FaultLegend faults={faultData.data} />}
         <p className="mono fl-note">Scene date {data?.scene_date ?? '2014-06-30'} · ED50 / UTM 31N · metres · tube widths not to scale</p>
       </aside>
     </div>

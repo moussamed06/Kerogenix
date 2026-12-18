@@ -23,6 +23,19 @@ export interface SceneData {
   seabed: Grid & { name: string; check: Record<string, number> }
 }
 
+/** Decoded thickness export (G4.5b). Arrays are row-major rows x cols; NaN marks a cell with no node. Values are never clipped. */
+export interface ThicknessGrid {
+  rows: number; cols: number; il0: number; xl0: number
+  /** Scene x and z of each node (affine fit in the export meta); y is -top (TVDSS positive down). */
+  x: Float32Array; z: Float32Array
+  /** Top and Base Hugin depth (m, TVDSS positive down) and TVT = Base - Top (m, negative where Base lies above Top). */
+  top: Float32Array; base: Float32Array; tvt: Float32Array
+  nodes: number; negative: number; min: number; max: number
+}
+
+/** One fault trace on a horizon: scene points [x, y = -TVDSS, z], one or more polylines. */
+export interface FaultTrace { fault: string; method: string; segments: XYZ[][] }
+
 /** ED50 / UTM 31N easting, northing and TVDSS (m, positive down) to scene x, y, z. */
 export function toScene(easting: number, northing: number, tvdss: number): XYZ {
   return [easting - FRAME.originE, -tvdss, -(northing - FRAME.originN)]

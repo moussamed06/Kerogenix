@@ -1,0 +1,88 @@
+// Layer controls and legends for the G4.5b display layers (thickness map, fault traces). Layers load their data on first use
+// through the data-access module, and are off by default (registry flag: defaultOn).
+import { useEffect, useState } from 'react'
+import { loadFaults, loadThickness, type LabelledFaults } from '../data/access'
+import { CLASS_TEXT, FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, swatchFor, type PropertyId } from '../data/meta'
+import type { ThicknessGrid } from '../data/scene'
+import type { Labelled } from '../data/meta'
+import { NEGATIVE_COLOUR, scaleGradientCss } from '../scene/thickness'
+import { BASE_FAULT_COLOUR, TOP_FAULT_COLOUR } from '../scene/Layers'
+
+export type LayerId = 'thickness' | 'faults'
+export interface LayerDef { id: LayerId; reg: PropertyId; text: string; defaultOn: boolean }
+/** The layer registry: what each layer is called in the controls, which registry entry gives its class, and whether it starts on. */
+export const LAYERS: readonly LayerDef[] = [
+  { id: 'thickness', reg: 'hugin_thickness_gross', text: 'Thickness map on Top Hugin (TVT)', defaultOn: false },
+  { id: 'faults', reg: 'fault_traces_top_hugin', text: 'Fault traces (Top and Base Hugin)', defaultOn: false },
+]
+
+/** Initial layer state: each layer's registry default, plus ?layers=thickness,faults (also used by screenshots and tests). */
+export function initialLayers(search: string): Record<LayerId, boolean> {
+  const asked = new Set((new URLSearchParams(search).get('layers') ?? '').split(',').map((s) => s.trim()))
+  return Object.fromEntries(LAYERS.map((l) => [l.id, l.defaultOn || asked.has(l.id)])) as Record<LayerId, boolean>
+}
+
+export type Lazy<T> = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: T }
+/** Loads on first switch-on and keeps the result; switching off frees nothing here (the scene layer disposes its GPU resources). */
+export function useLazy<T>(on: boolean, load: (o: { signal: AbortSignal }) => Promise<T>): Lazy<T> {
+  const [st, setSt] = useState<Lazy<T>>({ status: 'idle' })
+  useEffect(() => {
+    if (!on || st.status !== 'idle') return
+    const ac = new AbortController(); setSt({ status: 'loading' })
+    load({ signal: ac.signal }).then((data) => setSt({ status: 'ready', data }), (e) => { if (!ac.signal.aborted) setSt({ status: 'error', message: e instanceof Error ? e.message : String(e) }) })
+    return () => ac.abort()
+  }, [on]) // eslint-disable-line react-hooks/exhaustive-deps
+  return st
+}
+export const useThicknessData = (on: boolean) => useLazy<Labelled<ThicknessGrid>>(on, loadThickness)
+export const useFaultData = (on: boolean) => useLazy<LabelledFaults>(on, loadFaults)
+
+const n = (v: number) => v.toLocaleString('en-US')
+const m1 = (v: number) => v.toFixed(1)
+
+export function LayerControls({ on, set, status }: { on: Record<LayerId, boolean>; set: (id: LayerId, v: boolean) => void; status: Record<LayerId, Lazy<unknown>> }) {
+  return (
+    <fieldset className="fl-layers">
+      <legend className="mono fl-h">Layers</legend>
+      {LAYERS.map((l) => {
+        const s = status[l.id]
+        return (
+          <div key={l.id}>
+            <label className="fl-chk mono"><input type="checkbox" checked={on[l.id]} onChange={(ev) => set(l.id, ev.target.checked)} />
+              <i className={swatchFor(REGISTRY[l.reg])} aria-hidden="true" />{l.text}</label>
+            {on[l.id] && s.status === 'loading' && <p className="mono fl-note" role="status">Loading {l.id === 'faults' ? 'fault traces' : 'thickness'}…</p>}
+            {on[l.id] && s.status === 'error' && <p className="mono fl-note fl-err" role="alert">This layer did not load ({s.message}).</p>}
+          </div>)
+      })}
+    </fieldset>
+  )
+}
+
+/** Legend of the thickness layer: scale, negative colour with its count read from the data, label, class, processing note. */
+export function ThicknessLegend({ grid }: { grid: Labelled<ThicknessGrid> }) {
+  const g = grid.value, m = REGISTRY.hugin_thickness_gross
+  return (
+    <section className="fl-lg" aria-label="Thickness legend">
+      <p className="mono fl-cls"><i className={swatchFor(m)} aria-hidden="true" />{CLASS_TEXT[m.class]}</p>
+      <p className="fl-lg-t">{m.name}</p>
+      <div className="fl-ramp" style={{ background: scaleGradientCss() }} aria-hidden="true" />
+      <p className="fl-ramp-l mono"><span>0 m</span><span>{m1(g.max)} m</span></p>
+      <p className="mono fl-note">Positive values, 0 to the largest value in the block ({m1(g.max)} m). Smallest value {m1(g.min)} m.</p>
+      <p className="fl-lg-neg mono"><i className="fl-neg" style={{ background: NEGATIVE_COLOUR }} aria-hidden="true" />Negative (Base above Top): {n(g.negative)} of {n(g.nodes)} nodes</p>
+      <p className="mono fl-note">Negative band: {NEGATIVE_BAND_NOTE}.</p>
+      <p className="mono fl-note">{m.processing[0].step}.</p>
+    </section>
+  )
+}
+
+export function FaultLegend({ faults }: { faults: LabelledFaults }) {
+  const m = REGISTRY.fault_traces_top_hugin
+  return (
+    <section className="fl-lg" aria-label="Fault trace legend">
+      <p className="mono fl-cls"><i className={swatchFor(m)} aria-hidden="true" />{CLASS_TEXT[m.class]}</p>
+      <p className="fl-lg-t">{FAULT_LABEL}</p>
+      <p className="fl-lg-neg mono"><i className="fl-line" style={{ background: TOP_FAULT_COLOUR }} aria-hidden="true" />Top Hugin: {faults.top.value.length} faults in the block</p>
+      <p className="fl-lg-neg mono"><i className="fl-line" style={{ background: BASE_FAULT_COLOUR }} aria-hidden="true" />Base Hugin: {faults.base.value.length} faults in the block</p>
+    </section>
+  )
+}

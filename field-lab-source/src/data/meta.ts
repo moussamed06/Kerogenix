@@ -44,6 +44,9 @@ export const SCENE_VERSION = 'sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45
 /** SHA-256 of the thickness binary (Top, Base, TVT) and of the fault-trace export: kept equal to data/manifest.json by tests/registry.test.ts. */
 export const THICKNESS_VERSION = 'sha256:f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32'
 export const FAULTS_VERSION = 'sha256:656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e'
+/** Fixed texts of the G4.5b display layers (VB-5, VB-10): checked against the exports by the loaders in access.ts. */
+export const FAULT_LABEL = 'Not all faults are mapped'
+export const NEGATIVE_BAND_NOTE = 'horizons cross near fault F3 (Equinor interpretation)'
 const NX = 'not-exported'
 const meta = <M extends Meta>(m: M): M => m
 
