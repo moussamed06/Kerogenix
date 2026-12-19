@@ -744,7 +744,7 @@
      "script": "field-lab-source/src/scene/simpressure.ts"
     }
    ],
-   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "datasetVersion": "sha256:1f733cc2c6a8f2dedaf2e59c67c857211e62be0c9df5256afa0520447971bc52",
    "assumptions": [
     "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
     "Cells not in the pilot file are not drawn; gaps between cells (pinch-outs) are left empty.",
@@ -776,7 +776,7 @@
      "script": "field-lab-source/pipeline/build_sim_pilot.py"
     }
    ],
-   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "datasetVersion": "sha256:1f733cc2c6a8f2dedaf2e59c67c857211e62be0c9df5256afa0520447971bc52",
    "assumptions": [
     "The oil rate is imposed by the history controls (WCONHIST), so it is not compared.",
     "A month with no model value is a gap, never zero."
@@ -804,7 +804,7 @@
      "script": "field-lab-source/pipeline/build_sim_pilot.py"
     }
    ],
-   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "datasetVersion": "sha256:1f733cc2c6a8f2dedaf2e59c67c857211e62be0c9df5256afa0520447971bc52",
    "assumptions": [
     "Per-well volumes are allocated, not metered per well.",
     "A month with no measured value is a gap, never zero."

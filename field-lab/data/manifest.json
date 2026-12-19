@@ -157,9 +157,9 @@
    "bytes": 4179
   },
   "sim_pilot_meta": {
-   "path": "sim-pilot-meta.10c42a223cb6d030.json",
-   "sha256": "10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
-   "bytes": 53738
+   "path": "sim-pilot-meta.1f733cc2c6a8f2de.json",
+   "sha256": "1f733cc2c6a8f2dedaf2e59c67c857211e62be0c9df5256afa0520447971bc52",
+   "bytes": 51252
   },
   "sim/pilot-geometry": {
    "path": "pilot-geometry.4ce72925ec967faa.bin.gz",

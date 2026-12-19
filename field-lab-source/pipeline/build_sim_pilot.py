@@ -429,7 +429,7 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
     checks["VD-7"] = {"model_minus_top_hugin_m": {"grid_top": geo, "uppermost_active_cell": actv},
                       "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
                       "rule": f"median |grid top - Top Hugin| <= {VD7_TOL_M} m in the scene block (P)", "tol_median_abs_m": VD7_TOL_M,
-                      "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the unflagged well picks the model top is within about 3 m at most wells, while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
+                      "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the 18 unflagged well picks the model top is within 4 m at 13 (median 2.6 m), while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
                       "pass": float(np.median(np.abs(dg))) <= VD7_TOL_M}
 
     # Summary vectors
@@ -593,7 +593,7 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
                  "origin": origin.tolist(), "crs": "EPSG:23031, from MAPAXES (see checks VD-5)"},
         "property": {"name": "PRESSURE", "label": "Oil-phase pressure", "unit": "bar"},
         "steps": [{"seq": s["seq"], "date": s["date"].isoformat()} for s in pick],
-        "wells": {w: {"wellbore": wb, "completion_cells": comp_json[w] + (comp_json["I-F4G"] if w == "I-F-4" else [])} for w, wb in PILOT_WELLS.items()},
+        "wells": {w: {"wellbore": wb, "completion_cells": sorted({tuple(c) for c in comp_json[w] + (comp_json["I-F4G"] if w == "I-F-4" else [])})} for w, wb in PILOT_WELLS.items()},
         "files": files_out,
         "series": {"note": "monthly. Model: the rate vectors WOPR, WWPR, WGPR integrated over the month's time steps, and WBHP time-weighted over steps with oil flowing (simulated). "
                            "Measured: Volve production data.xlsx, daily allocated volumes and mean downhole pressure on producing days (measured).",

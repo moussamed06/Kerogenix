@@ -622,7 +622,7 @@
   },
   "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
   "pass": false,
-  "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the unflagged well picks the model top is within about 3 m at most wells, while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
+  "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the 18 unflagged well picks the model top is within 4 m at 13 (median 2.6 m), while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
   "rule": "median |grid top - Top Hugin| <= 10.0 m in the scene block (P)",
   "tol_median_abs_m": 10.0
  },
@@ -789,7 +789,7 @@
   "note": "RMS over months where both exist. Model BHP is time-weighted over steps with oil flowing; measured BHP is the mean daily downhole gauge pressure on days with on-stream hours. Not a pass/fail check: shown for the owner and the G5 chart."
  },
  "exports": {
-  "meta": "sim-pilot-meta.10c42a223cb6d030.json",
+  "meta": "sim-pilot-meta.1f733cc2c6a8f2de.json",
   "pilot-geometry": "pilot-geometry.4ce72925ec967faa.bin.gz",
   "pilot-pressure-000": "pilot-pressure-000.245fc5af0115a92f.bin.gz",
   "pilot-pressure-177": "pilot-pressure-177.e5f8165fef61f4f8.bin.gz",
