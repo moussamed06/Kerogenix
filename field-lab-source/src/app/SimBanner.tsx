@@ -14,3 +14,12 @@ export function SimBanner({ meta }: { meta: SimMeta | ScenarioMeta }) {
   const who = meta.model === 'operator' ? 'Equinor’s reservoir model' : 'Kerogenix re-run of Equinor’s reservoir model'
   return <p className="fl-sim mono" role="note"><b>{SIMULATED_BANNER}</b> · {who} · {meta.reportStep}</p>
 }
+
+/**
+ * The banner of the simulation pilot (G4.5d, VD-13). It takes the pilot meta and renders meta.banner verbatim; it has no other prop, so nothing can hide it or change its text.
+ * (Extra props passed from untyped code are ignored.) The loader refuses a meta whose banner is not the fixed text.
+ */
+export function PilotBanner({ meta }: { meta: { banner: string; model: 'operator' | 'kerogenix-rerun' } }) {
+  const who = meta.model === 'operator' ? 'Equinor’s reservoir model, as delivered' : 'Kerogenix re-run of Equinor’s reservoir model'
+  return <p className="fl-sim mono" role="note" data-sim-banner="true"><b>{meta.banner}</b> · {who}</p>
+}

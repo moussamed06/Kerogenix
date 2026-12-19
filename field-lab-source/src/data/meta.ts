@@ -51,6 +51,14 @@ export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec
 /** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve and depth array with its own hashes (no trajectory arrays: positions are interpolated from the scene's well points). Checked against data/manifest.json by the loader and tests. */
 export const LOGS_F12_VERSION = 'sha256:44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e'
 export const LOGS_F4_VERSION = 'sha256:60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679'
+/** SHA-256 of the G4.5d simulation pilot exports (data/sim/): the meta JSON (named by the hash of its text), the geometry .gz and the three pressure .gz files (each named by the hash of its .gz). Checked against data/manifest.json by the loaders and tests/registry.test.ts. */
+export const SIM_PILOT_VERSION = 'sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f'
+export const SIM_GEOMETRY_VERSION = 'sha256:4ce72925ec967faabeee2303162934f63860954c212b6b59b154679c042a23ba'
+export const SIM_PRESSURE_VERSIONS: Record<number, string> = {
+  0: 'sha256:245fc5af0115a92f36202ccf15133d36b428fb9ea72f7fe3cc7ca48e88c92f86',
+  177: 'sha256:e5f8165fef61f4f816d15340eb9b28680916d843c1af91b2f1d31b193cdcae78',
+  333: 'sha256:628206bec4b9e00eb352677f65007a6f53de9f64af1d9d0370e060a94803d1e4',
+}
 /** Fixed note on every interpreted log curve (G4.5c). */
 export const LOGS_INTERPRETED_NOTE = 'Equinor’s petrophysical interpretation; not computed by Kerogenix'
 /** Fixed processing step of every log export (pipeline/build_logs.py). */
@@ -177,6 +185,27 @@ export const REGISTRY = {
       { step: 'drawn as a line along the path; null samples break the line', script: 'field-lab-source/src/scene/grpath.ts' }], datasetVersion: LOGS_F12_VERSION,
     assumptions: ['The GR values are Measured (Equinor); the path they are drawn on is computed.', 'Vertical exaggeration applies below the seabed, as for the well tube.', 'Samples are drawn about 1 m apart (the run ends are always kept); the sleeve is 12 m wide around the 8 m well tube, not to scale.',
       'The constant padding below 3,509 m in the source file is not drawn: the sleeve ends there.'], attribution: EQ }),
+  sim_pressure_pilot: meta({ class: 'simulated', model: 'operator', reportStep: 'report steps 0, 177, 333 (2007-12-31, 2012-08-07, 2016-08-06)', name: 'Oil-phase pressure in the pilot cells (Equinor reservoir model)',
+    units: 'bar', unitStatus: 'documented',
+    source: [{ dataset: 'Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)' }],
+    processing: [{ step: 'Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted', script: 'field-lab-source/pipeline/build_sim_pilot.py' },
+      { step: '15,258 active cells around P-F-12, P-F-14 and I-F-4, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are', script: 'field-lab-source/src/scene/simpressure.ts' }],
+    datasetVersion: SIM_PILOT_VERSION,
+    assumptions: ['Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.', 'Cells not in the pilot file are not drawn; gaps between cells (pinch-outs) are left empty.', 'One fixed colour scale for the three report steps, so the steps can be compared.'],
+    attribution: EQ, note: 'Shown at three report steps; the model’s dates are those of the report steps.' }),
+  sim_series_model: meta({ class: 'simulated', model: 'operator', reportStep: 'monthly, report steps 0 to 333 (2007-12 to 2016-10)', name: 'Model water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14',
+    units: 'fraction, Sm3/Sm3, bar', unitStatus: 'documented',
+    source: [{ dataset: 'Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.UNSMRY, .SMSPEC)' }],
+    processing: [{ step: 'Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted', script: 'field-lab-source/pipeline/build_sim_pilot.py' },
+      { step: 'monthly: the rate vectors WOPR, WWPR, WGPR integrated over the month’s time steps; WBHP time-weighted over steps with oil flowing', script: 'field-lab-source/pipeline/build_sim_pilot.py' }],
+    datasetVersion: SIM_PILOT_VERSION,
+    assumptions: ['The oil rate is imposed by the history controls (WCONHIST), so it is not compared.', 'A month with no model value is a gap, never zero.'],
+    attribution: EQ, note: 'Always shown with the measured series beside it.' }),
+  sim_series_measured: meta({ class: 'measured', allocated: true, name: 'Measured monthly water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14 (comparison with the model)',
+    units: 'fraction, Sm3/Sm3, bar', unitStatus: 'inferred', unitEvidence: 'Fraction and Sm3/Sm3 follow from the documented volume units; bar for the downhole pressure is inferred from values consistent with the PDO (G1 report), as for the daily production file.',
+    source: [{ dataset: 'Volve production data.xlsx', path: 'Daily' }],
+    processing: [{ step: 'monthly from daily allocated volumes and the mean downhole pressure on producing days (pipeline/build_sim_pilot.py)', script: 'field-lab-source/pipeline/build_sim_pilot.py' }],
+    datasetVersion: SIM_PILOT_VERSION, assumptions: ['Per-well volumes are allocated, not metered per well.', 'A month with no measured value is a gap, never zero.'], attribution: EQ }),
   rig_maersk_inspirer: meta({ class: 'computed', kind: 'geometry', legacyClass: 'reconstructed', name: 'Mærsk Inspirer (jack-up rig)',
     method: 'Named parts; leg spacing, leg length, hull plan and drill-floor height from cited figures, other parts a generic jack-up arrangement', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Volve production file (facility name)' }, { dataset: 'Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)' }], processing: [],
@@ -248,6 +277,14 @@ export const SWATCH: Record<DataClass | 'scenario', string> = {
 export const swatchFor = (m: Meta): string => (m.class === 'computed' && m.kind === 'scenario' ? SWATCH.scenario : SWATCH[m.class])
 /** Fixed text of the banner every simulated value carries (rule 3). */
 export const SIMULATED_BANNER = 'Simulation model output — not measurement'
+
+/**
+ * Sequential colour scale of simulated pressure (G4.5d): reserved for the simulated class. No measured or interpreted scale (thickness, gamma ray) uses any of these
+ * colours (tests/simpressure.test.ts), so a simulated colour is never read as a measurement. Dark (low) to light (high), magma-like.
+ */
+export const SIM_SCALE_STOPS = ['#4a0f1d', '#9c2f3a', '#d6572a', '#f3a431', '#fdf3b5'] as const
+/** Colour of the model lines in the model-versus-measurement charts: dashed, never the measured look. */
+export const SIM_LINE_STYLE = { dash: '7 3 1.5 3', colourVar: '--sim' } as const
 
 /** registry.json v2, generated from REGISTRY. */
 export function registryJson(asOf: string) {

@@ -1,7 +1,7 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
+import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_GEOMETRY_VERSION, SIM_PILOT_VERSION, SIM_PRESSURE_VERSIONS, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -544,4 +544,126 @@ export async function loadGrPath(opts: LoadOpts & { scene?: SceneData } = {}): P
   checkPathAgainstMeta(scene.well.points, file)
   const pos = interpolatePath(scene.well.points, series.value.depth)
   return { series, input: { depth: series.value.depth, gr: series.value.values, tvdss: pos.tvdss, x: pos.x, z: pos.z } }
+}
+
+// ---- simulation pilot (G4.5d) --------------------------------------------------------------------------------------
+// Equinor's Eclipse model output for 15,258 active cells around P-F-12, P-F-14 and I-F-4 (class simulated). The meta names the geometry file and one pressure file per
+// report step; every file is checked against the manifest (served .gz hash) and against the meta (length, raw SHA-256). Any mismatch throws: nothing is drawn from a file that failed.
+export interface SimStep { seq: number; date: string }
+export interface SimSeriesRow { month: string; model_wct?: number | null; model_gor?: number | null; model_bhp_bar?: number | null; meas_wct?: number | null; meas_gor?: number | null; meas_bhp_bar?: number | null }
+export interface SimWell { wellbore: string; completion_cells: [number, number, number][] }
+export interface SimFileMeta { file: string; raw_bytes: number; raw_sha256: string; gz_bytes: number; cells?: number; layout?: string; report_step?: number; date?: string; unit?: string; min?: number; max?: number }
+export interface SimPilotMeta {
+  id: 'sim_pilot'; class: 'simulated'; model: 'operator'; banner: string
+  grid: { origin: [number, number, number]; dims: [number, number, number]; frame: string; crs: string; active_cells: number }
+  property: { name: string; label: string; unit: string }
+  steps: SimStep[]
+  wells: Record<string, SimWell>
+  files: Record<string, SimFileMeta>
+  series: { note: string; wells: Record<string, SimSeriesRow[]> }
+  source: { case: string; licence: string; producer: string }
+}
+/** Decoded geometry: corners in scene metres (the grid origin added back; y = -depth, unexaggerated), 8 per cell, Eclipse corner order; ijk are the 1-based indices. */
+export interface SimGeometry { cells: number; corners: Float32Array; ijk: Uint8Array }
+function sfail(what: string): never { throw new DataError(`simulation data: ${what}`) }
+const SIM_KEY = (k: string) => 'sim/' + k
+const SIM_FILE_RE = /^[\w.-]+\.bin\.gz$/
+
+/** Throws DataError unless the pilot meta has the shape and the identity this build expects (class simulated, the fixed banner, three report steps with their files). */
+export function validateSimMeta(d: unknown): SimPilotMeta {
+  const m = d as SimPilotMeta
+  if (!m || typeof m !== 'object') sfail('meta is not an object')
+  if (m.class !== 'simulated') sfail(`meta class is "${String(m.class)}", not simulated`)
+  if (m.model !== 'operator') sfail('meta model is not the operator’s')
+  if (m.id !== 'sim_pilot') sfail('meta id')
+  if (m.banner !== SIMULATED_BANNER) sfail('meta banner is not the fixed simulation banner')
+  const g = m.grid
+  if (!g || !Array.isArray(g.origin) || g.origin.length !== 3 || !g.origin.every(fin)) sfail('grid origin')
+  if (!Array.isArray(g.dims) || g.dims.length !== 3 || !g.dims.every((v) => Number.isInteger(v) && v > 0 && v < 256)) sfail('grid dims')
+  if (!m.property || m.property.unit !== 'bar' || typeof m.property.label !== 'string' || !m.property.label) sfail('property')
+  if (!Array.isArray(m.steps) || m.steps.length === 0 || !m.steps.every((x) => Number.isInteger(x.seq) && /^\d{4}-\d{2}-\d{2}$/.test(x.date))) sfail('steps')
+  const geo = m.files?.['pilot-geometry']
+  if (!geo || !Number.isInteger(geo.cells) || geo.cells! <= 0 || !SIM_FILE_RE.test(geo.file) || !Number.isInteger(geo.raw_bytes) || !/^[0-9a-f]{64}$/.test(geo.raw_sha256)) sfail('geometry file entry')
+  if (geo.raw_bytes !== geo.cells! * 99) sfail(`geometry raw size ${geo.raw_bytes} is not 99 bytes for each of ${geo.cells} cells`)
+  for (const st of m.steps) {
+    const f = m.files[`pilot-pressure-${String(st.seq).padStart(3, '0')}`]
+    if (!f || !SIM_FILE_RE.test(f.file) || f.report_step !== st.seq || f.date !== st.date || !fin(f.min) || !fin(f.max) || f.min! > f.max!) sfail(`pressure file entry for report step ${st.seq}`)
+    if (f.raw_bytes !== geo.cells! * 4 || !/^[0-9a-f]{64}$/.test(f.raw_sha256)) sfail(`pressure file entry for report step ${st.seq}: size or checksum`)
+  }
+  const w = m.wells
+  if (!w || !Object.keys(w).length || !Object.values(w).every((x) => typeof x.wellbore === 'string' && Array.isArray(x.completion_cells) && x.completion_cells.every((c) => Array.isArray(c) && c.length === 3 && c.every(Number.isInteger)))) sfail('wells')
+  if (!m.series || typeof m.series.note !== 'string' || !m.series.wells || !Object.values(m.series.wells).every((r) => Array.isArray(r) && r.every((x) => /^\d{4}-\d{2}$/.test(x.month)))) sfail('series')
+  for (const r of Object.values(m.series.wells)) for (const x of r) for (const [k, v] of Object.entries(x)) if (k !== 'month' && v != null && !fin(v)) sfail(`series value ${k} is not a number`)
+  if (REGISTRY.sim_pressure_pilot.class !== 'simulated') sfail('registry entry is not simulated')
+  return m
+}
+
+const simManifests = new WeakMap<SimPilotMeta, Manifest>()
+type SimCache = { geometry?: Promise<Labelled<SimGeometry>>; pressure: Map<number, Promise<Labelled<Float32Array>>> }
+const simCaches = new WeakMap<SimPilotMeta, SimCache>()
+const simCache = (m: SimPilotMeta): SimCache => { let c = simCaches.get(m); if (!c) { c = { pressure: new Map() }; simCaches.set(m, c) } return c }
+
+export async function loadSimPilotMeta(opts: LoadOpts = {}): Promise<SimPilotMeta> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const man = await readManifest(ms, opts.signal)
+  const { buf, file } = await fetchExport(man, 'sim_pilot_meta', ms, opts.signal)
+  checkVersion(file, SIM_PILOT_VERSION, 'simulation pilot meta')
+  const meta = validateSimMeta(parseJson(buf, 'simulation pilot meta'))
+  simManifests.set(meta, man); simCaches.set(meta, { pressure: new Map() })
+  return meta
+}
+
+/** Fetches one data file named by the meta: served bytes against the manifest and the meta, then gunzip, length and raw SHA-256. */
+async function simRaw(meta: SimPilotMeta, key: string, version: string, opts: LoadOpts): Promise<ArrayBuffer> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS, ref = meta.files[key]
+  if (!ref) sfail(`the meta has no file entry ${key}`)
+  const man = simManifests.get(meta) ?? await readManifest(ms, opts.signal); simManifests.set(meta, man)
+  const { buf, file } = await fetchExport(man, SIM_KEY(key), ms, opts.signal)
+  checkVersion(file, version, key)
+  if (file.path !== ref.file || file.bytes !== ref.gz_bytes) sfail(`${key}: the manifest describes a different file than the meta`)
+  const raw = await gunzip(buf, ref.raw_bytes, sfail)
+  if (raw.byteLength !== ref.raw_bytes) sfail(`${key}: decompressed to ${raw.byteLength} bytes, meta says ${ref.raw_bytes}`)
+  if (await sha256Hex(raw) !== ref.raw_sha256) sfail(`${key}: decompressed data does not match the checksum in the meta`)
+  return raw
+}
+
+/** Decodes the geometry bytes: Float32 LE corners[m][8][3] minus the grid origin, then Uint8 ijk[m][3]. Exported for tests. */
+export function decodeSimGeometry(raw: ArrayBuffer, meta: SimPilotMeta): SimGeometry {
+  const n = meta.files['pilot-geometry'].cells!
+  if (raw.byteLength !== n * 99) sfail(`geometry has ${raw.byteLength} bytes, ${n} cells need ${n * 99}`)
+  const dv = new DataView(raw), corners = new Float32Array(n * 24), o = meta.grid.origin
+  for (let i = 0; i < n * 24; i++) {
+    const v = dv.getFloat32(i * 4, true)
+    if (!Number.isFinite(v)) sfail('a corner is not a finite number')
+    corners[i] = v + o[i % 3]
+  }
+  const ijk = new Uint8Array(raw.slice(n * 96, n * 99)), d = meta.grid.dims
+  for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) if (ijk[i * 3 + a] < 1 || ijk[i * 3 + a] > d[a]) sfail(`cell ${i} has an index outside the grid`)
+  return { cells: n, corners, ijk }
+}
+export async function loadSimGeometry(meta: SimPilotMeta, opts: LoadOpts = {}): Promise<Labelled<SimGeometry>> {
+  const c = simCache(meta); if (c.geometry) return c.geometry
+  const p = simRaw(meta, 'pilot-geometry', SIM_GEOMETRY_VERSION, opts).then((raw) => labelled('sim_pressure_pilot', decodeSimGeometry(raw, meta)))
+  c.geometry = p; p.catch(() => { if (c.geometry === p) c.geometry = undefined })
+  return p
+}
+
+/** Decodes one pressure file (Float32 LE, one value per geometry cell, bar) and checks it against the range the meta states. Exported for tests. */
+export function decodeSimPressure(raw: ArrayBuffer, meta: SimPilotMeta, seq: number): Float32Array {
+  const ref = meta.files[`pilot-pressure-${String(seq).padStart(3, '0')}`], n = meta.files['pilot-geometry'].cells!
+  if (!ref) sfail(`the meta has no pressure file for report step ${seq}`)
+  if (raw.byteLength !== n * 4) sfail(`pressure has ${raw.byteLength} bytes, ${n} cells need ${n * 4}`)
+  const dv = new DataView(raw), out = new Float32Array(n)
+  let lo = Infinity, hi = -Infinity
+  for (let i = 0; i < n; i++) { const v = dv.getFloat32(i * 4, true); if (!Number.isFinite(v)) sfail(`pressure of cell ${i} is not a finite number`); out[i] = v; if (v < lo) lo = v; if (v > hi) hi = v }
+  if (Math.abs(lo - ref.min!) > 0.001 || Math.abs(hi - ref.max!) > 0.001) sfail(`report step ${seq}: the values run ${lo} to ${hi} bar, the meta says ${ref.min} to ${ref.max}`)
+  return out
+}
+export async function loadSimPressure(meta: SimPilotMeta, seq: number, opts: LoadOpts = {}): Promise<Labelled<Float32Array>> {
+  const version = SIM_PRESSURE_VERSIONS[seq]
+  if (!version || !meta.steps.some((s) => s.seq === seq)) sfail(`no pressure file for report step ${seq}`)
+  const c = simCache(meta), hit = c.pressure.get(seq); if (hit) return hit
+  const p = simRaw(meta, `pilot-pressure-${String(seq).padStart(3, '0')}`, version, opts).then((raw) => labelled('sim_pressure_pilot', decodeSimPressure(raw, meta, seq)))
+  c.pressure.set(seq, p); p.catch(() => { if (c.pressure.get(seq) === p) c.pressure.delete(seq) })
+  return p
 }

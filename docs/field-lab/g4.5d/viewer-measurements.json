@@ -1,0 +1,172 @@
+{
+ "date": "2026-12-19T08:41:32.323Z",
+ "renderer": "SwiftShader (software GL)",
+ "tier": 0,
+ "cost": {
+  "desktop_all_layers": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 38,
+    "triangles": 114029,
+    "lines": 2904,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": 14728,
+    "lines": -28298
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.10c42a223cb6d030.json",
+     "bytes": 53738
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 476295
+  },
+  "desktop_k21_slice": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 38,
+    "triangles": 83589,
+    "lines": 2904,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": -15712,
+    "lines": -28298
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.10c42a223cb6d030.json",
+     "bytes": 53738
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 476295
+  },
+  "phone_slice": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 21,
+    "triangles": 72093,
+    "lines": 215,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 1,
+    "triangles": -15712,
+    "lines": 215
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.10c42a223cb6d030.json",
+     "bytes": 53738
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 476295
+  }
+ },
+ "meta_json_bytes": {
+  "raw": 53738,
+  "gzip_as_served_by_a_host_that_compresses_text": 7952
+ },
+ "lab_js": {
+  "file": "index-BYYX3Cnc.js",
+  "raw_bytes": 1310624,
+  "gzip_bytes": 362118,
+  "budget_gzip_bytes": 460800
+ },
+ "layer_own_cost": {
+  "note": "The layer hides the depth-coloured Top Hugin surface while on, so the on/off difference in \"cost\" is a net figure. The layer itself (measured in an earlier run before the surface was hidden, and equal to 2 triangles per kept face from tests/simpilot.test.ts):",
+  "draw_calls": 2,
+  "triangles_all_layers": 33596,
+  "faces_all_layers": 16798,
+  "triangles_k21_slice": 3156,
+  "lines_well_segments": 215
+ },
+ "bench": {
+  "desktop_tier0": {
+   "protocol": "plan section 7, v1; sim=1 step 333",
+   "draw_calls_max": 40,
+   "triangles_max": 114029,
+   "budget": 150,
+   "tri_budget": 600000,
+   "lab_js_gzip_kb": 355,
+   "ok": true
+  },
+  "phone_tier1": {
+   "protocol": "plan section 7, v1; sim=1 step 333; device=phone",
+   "draw_calls_max": 23,
+   "triangles_max": 77081,
+   "budget": 100,
+   "tri_budget": 300000,
+   "lab_js_gzip_kb": 355,
+   "ok": true
+  },
+  "baseline_off_tier0": {
+   "protocol": "plan section 7, v1",
+   "draw_calls_max": 41,
+   "triangles_max": 107445,
+   "budget": 150,
+   "tri_budget": 600000,
+   "lab_js_gzip_kb": 355,
+   "ok": true
+  }
+ },
+ "js_bundle_gzip_before_bytes": 354010
+}

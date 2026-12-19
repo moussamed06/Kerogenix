@@ -51,5 +51,24 @@ const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12
   }
   const stray = names.filter((n) => n.endsWith('.bin.gz') && !named.has(n)); if (stray.length) throw new Error(`manifest: data/logs/ has files no meta names: ${stray.join(', ')}`)
 }
+// Simulation pilot (G4.5d): data/sim/sim-pilot-meta.<hash16>.json (key sim_pilot_meta; named by the hash of its text) names the geometry and one pressure file per report step
+// (each named by the hash of its .gz). They are served flat and registered under "sim/<meta key>" (sim/pilot-geometry, sim/pilot-pressure-000, ...). Every file in data/sim/ must be
+// named by its content hash, named by the meta, and every file the meta names must exist.
+{
+  const SIM = new URL('../data/sim/', import.meta.url), names = readdirSync(SIM), named = new Set()
+  const put = (name, key) => {
+    const buf = readFileSync(new URL(name, SIM)), sha256 = createHash('sha256').update(buf).digest('hex')
+    if (!name.includes(sha256.slice(0, 16))) throw new Error(`manifest: ${name} does not carry its content hash ${sha256.slice(0, 16)}`)
+    writeFileSync(new URL(name, OUT), buf); files[key] = { path: name, sha256, bytes: buf.length }; named.add(name); return buf
+  }
+  const found = names.filter((n) => /^sim-pilot-meta\.[0-9a-f]{16}\.json$/.test(n))
+  if (found.length !== 1) throw new Error(`manifest: expected one sim pilot meta in data/sim/, found ${found.length}`)
+  const meta = JSON.parse(put(found[0], 'sim_pilot_meta').toString('utf8'))
+  for (const [k, f] of Object.entries(meta.files)) {
+    if (!names.includes(f.file)) throw new Error(`manifest: the sim meta names ${f.file}, which is not in data/sim/`)
+    put(f.file, 'sim/' + k)
+  }
+  const stray = names.filter((n) => !named.has(n)); if (stray.length) throw new Error(`manifest: data/sim/ has files the meta does not name: ${stray.join(', ')}`)
+}
 writeFileSync(new URL('manifest.json', OUT), JSON.stringify({ version: 1, files }, null, 1) + '\n')
 console.log('manifest:', readdirSync(OUT).join(', '))

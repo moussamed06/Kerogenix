@@ -16,8 +16,11 @@ import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
-import { FaultLegend, GrLegend, initialLayers, LayerControls, ThicknessLegend, useFaultData, useGrData, useThicknessData, type LayerId } from './layers'
-import { FaultLines, GrPathLayer, ThicknessLayer } from '../scene/Layers'
+import { FaultLegend, GrLegend, initialLayers, initialSim, LayerControls, SimControls, SimLegend, ThicknessLegend, useFaultData, useGrData, useSimData, useSimMeta, useThicknessData, type LayerId } from './layers'
+import { FaultLines, GrPathLayer, SimPressureLayer, SimWellLines, ThicknessLayer } from '../scene/Layers'
+import { kLayers, kWithMostCells, simRange, wellAnchor, wellCentres, wellLabel } from '../scene/simpressure'
+import { PilotBanner } from './SimBanner'
+import { SimChartsPanel } from './simcharts'
 import { GeologyPanel, useGeologyData } from './geology'
 import { LogsPanel } from './logs'
 
@@ -152,6 +155,17 @@ export function App() {
   const geo = useGeologyData(geoOpen)
   const [logsOpen, setLogsOpen] = useState(() => params.get('logs') === '1')
   const grData = useGrData(layers.gr, data)
+  const [simChartOpen, setSimChartOpen] = useState(() => params.get('simchart') === '1')
+  const [sim0] = useState(() => initialSim(location.search))
+  const [simStep, setSimStep] = useState(sim0.step)
+  const [simK, setSimK] = useState<number | null>(sim0.k)
+  const simMeta = useSimMeta(layers.sim || simChartOpen)
+  const simData = useSimData(layers.sim, simMeta, simStep)
+  const simM = simMeta.status === 'ready' ? simMeta.data : null, simGeo = simData.geometry.status === 'ready' ? simData.geometry.data : null
+  const simLayers = useMemo(() => (simGeo ? kLayers(simGeo.value) : null), [simGeo])
+  const simKEff = PHONE ? (simK ?? (simGeo ? kWithMostCells(simGeo.value) : null)) : simK // phone preset: a slice, never all layers
+  const simRng = useMemo(() => (simM ? simRange(simM) : null), [simM])
+  const simWells = useMemo(() => (simM && simGeo ? wellCentres(simM, simGeo.value) : null), [simM, simGeo])
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const palette = PALETTE
   const explode = useRef(0)
@@ -165,7 +179,8 @@ export function App() {
       { key: 'seabed', text: 'Seabed −91 m', sel: 'seabed', at: () => [BLOCK.x1, -91, BLOCK.z0] },
       { key: 'hugin', text: 'Top Hugin (reservoir)', sel: 'surface', at: () => [BLOCK.x1, exaggerate(-2818, ve), BLOCK.z1] },
       { key: 'well', text: 'Well F-12', sel: 'well', at: () => [-420, exaggerate(-3053, ve) - 40, 360] },
-    ], [apart, ve])
+      ...(layers.sim && simWells ? simWells.flatMap((w) => { const a = wellAnchor(w); return a ? [{ key: 'sim-' + w.name, text: wellLabel(w), sel: 'simpilot', at: () => [a[0], exaggerate(a[1], ve) + 25, a[2]] as V3 }] : [] }) : []),
+    ], [apart, ve, layers.sim, simWells])
   const controls = useRef<OrbitImpl | null>(null)
   const box = useRef<HTMLDivElement | null>(null)
   const lost = useRef({ retried: false, timer: 0 })
@@ -173,7 +188,7 @@ export function App() {
   const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
   useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setScene(d) }).catch((e) => setErr(e instanceof Error ? e.message : String(e))) }, [])
-  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
+  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', sim_layer: layers.sim && !!simData.shown && !!simGeo, load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
   useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
   useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
     const el = box.current; if (!el || !('IntersectionObserver' in window)) return
@@ -199,7 +214,7 @@ export function App() {
   const detail = tier === 0
 
   return (
-    <div className={'fl-grid' + (logsOpen ? ' logs-open' : '')}>
+    <div className={'fl-grid' + (logsOpen || simChartOpen ? ' logs-open' : '')}>
       {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
@@ -220,7 +235,7 @@ export function App() {
             {scene && <>
               <Block seabed={scene.seabed} surface={scene.surface} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
               <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
-              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={layers.thickness && thick.status === 'ready'} />
+              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={(layers.thickness && thick.status === 'ready') || (layers.sim && !!simGeo && !!simData.shown)} />
               <Well well={scene.well} ve={ve} palette={palette} onSelect={setSel} />
               {layers.thickness && thick.status === 'ready' && <ThicknessLayer grid={thick.data} ve={ve} onSelect={setSel} />}
               {layers.faults && faultData.status === 'ready' && <>
@@ -228,6 +243,10 @@ export function App() {
                 <FaultLines traces={faultData.data.base} ve={ve} horizon="base" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
               </>}
               {layers.gr && grData.status === 'ready' && <GrPathLayer input={grData.data.input} ve={ve} onSelect={setSel} />}
+              {layers.sim && simGeo && simData.shown && simRng && (!PHONE || simKEff !== null) && <>
+                <SimPressureLayer geometry={simGeo} pressure={simData.shown.values.value} range={simRng} k={simKEff} ve={ve} onSelect={setSel} />
+                {simWells && <SimWellLines wells={simWells} ve={ve} />}
+              </>}
               <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />
               {LOAD_M1 && <PlaceholderLoad data={scene.data} ve={ve} palette={palette} wire={detail} />}
             </>}
@@ -243,6 +262,7 @@ export function App() {
         </div>}
         <p id="fl-keys" className="fl-keys mono">Drag or use arrow keys to turn · Shift + arrows to move · + and − to zoom · Home to reset</p>
         {LOAD_M1 && <p className="fl-load mono" role="note">Load test: grey and orange shapes are placeholders at Milestone 1 scale, not Volve data.</p>}
+        {layers.sim && simM && <div className={'fl-simov' + (ve !== 1 ? ' with-ve' : '')}><PilotBanner meta={simM} /></div>}
         {ve !== 1 && <p className="fl-ve mono" role="status">Vertical exaggeration {ve}× below the seabed</p>}
         {BENCH && !bench && <p id="bench" className="mono" role="status">Benchmark running. Keep this tab open and in front.</p>}
         {bench && <div id="bench" className="mono" role="status">
@@ -263,13 +283,16 @@ export function App() {
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
           <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: lighter detail, no shadows; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
-          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData, gr: grData }} />
+          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData, gr: grData, sim: simMeta.status === 'ready' && simData.geometry.status !== 'idle' ? simData.geometry : simMeta }}
+            extra={{ sim: simM && <SimControls meta={simM} step={simStep} onStep={setSimStep} layers={simLayers} k={simKEff} onK={setSimK} phone={PHONE} loading={simData.pressure.status === 'loading'} /> }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
         <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (F-12, F-4)' : 'Well logs (F-12, F-4)'}</button>
         {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} />}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (P-F-12, P-F-14)' : 'Model vs measured (P-F-12, P-F-14)'}</button>
+        {simChartOpen && <SimChartsPanel state={simMeta} />}
 
         <h2 className="mono fl-h">Objects</h2>
         <ul className="fl-objs">
@@ -309,6 +332,7 @@ export function App() {
         {!draw && layers.thickness && thick.status === 'ready' && <ThicknessLegend grid={thick.data} />}
         {!draw && layers.faults && faultData.status === 'ready' && <FaultLegend faults={faultData.data} />}
         {!draw && layers.gr && grData.status === 'ready' && <GrLegend data={grData.data} />}
+        {!draw && layers.sim && simM && simData.shown && <SimLegend meta={simM} seq={simData.shown.seq} k={simKEff} faces={null} />}
         <p className="mono fl-note">Scene date {data?.scene_date ?? '2014-06-30'} · ED50 / UTM 31N · metres · tube widths not to scale</p>
       </aside>
     </div>

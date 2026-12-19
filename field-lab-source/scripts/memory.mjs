@@ -1,5 +1,6 @@
 // G4.5-0 / check VX-3: GPU geometry and texture counts return to their start value after vertical
 // exaggeration is changed 10 times and set back (the old buffers were never freed before G4.5-0).
+// G4.5d: the same for the model pressure layer: toggled on and off 10 times (and its report step and layer changed while on), geometries and textures return to the start value.
 // Usage: npm run build && node scripts/memory.mjs <out.json>
 import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
@@ -28,6 +29,24 @@ try {
     const end = await mem()
     const peak = Math.max(...seen.map((m) => m.geometries))
     results[load ? 'm1' : 'g3'] = { start, end, peak_geometries: peak, pass: end.geometries === start.geometries && end.textures === start.textures }
+    await ctx.close()
+  }
+  { // G4.5d model pressure layer: on and off 10 times, with a report step and a layer change while it is on
+    const ctx = await browser.newContext({ viewport: { width: 1100, height: 760 } }), p = await ctx.newPage()
+    await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce`)
+    await p.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 90000 })
+    const mem = async () => { await p.waitForTimeout(700); return p.evaluate(() => ({ ...window.__FL_GL__.info.memory })) }
+    const box = p.getByLabel('Model pressure (pilot)')
+    const start = await mem(), on = []
+    for (let i = 0; i < 10; i++) {
+      await box.check(); await p.waitForSelector('[aria-label="Model pressure legend"]', { timeout: 60000 })
+      if (i % 2) { await p.getByLabel('2012-08-07 (report 177)').check(); await p.waitForSelector('[data-sim-step="177"]', { timeout: 30000 }) } else { await p.getByLabel('2016-08-06 (report 333)').check(); await p.waitForSelector('[data-sim-step="333"]', { timeout: 30000 }) }
+      await p.getByLabel('Layer').selectOption(i % 3 === 0 ? 'all' : String(10 + i))
+      on.push(await mem())
+      await box.uncheck(); await p.waitForFunction(() => !document.querySelector('[aria-label="Model pressure legend"]'))
+    }
+    const end = await mem()
+    results.sim = { start, end, while_on: on, geometries_added_while_on: Math.max(...on.map((m) => m.geometries)) - start.geometries, pass: end.geometries === start.geometries && end.textures === start.textures && on.every((m) => m.geometries > start.geometries) }
     await ctx.close()
   }
 } finally { await browser.close(); srv.kill() }

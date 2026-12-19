@@ -65,6 +65,13 @@ const TEXT: Record<string, Text> = {
     source: `Equinor wireline log, input LAS file for 15/9-F-12, ${EQ}. Path: the G1-sample survey, minimum curvature.`,
     method: 'GR values as in the LAS file; nulls kept; no resampling. Samples are drawn about 1 m apart and the sleeve is 12 m wide, not to scale. The log is Measured; the path it is drawn on is computed by Kerogenix.',
   },
+  simpilot: {
+    id: 'simpilot', reg: 'sim_pressure_pilot', name: REGISTRY.sim_pressure_pilot.name,
+    what: 'The oil-phase pressure that Equinor’s reservoir model calculated in 15,258 grid cells around P-F-12, P-F-14 and I-F-4, at three report steps. It is model output, not a measurement: it shows what the model says, which may differ from what the reservoir did.',
+    source: `Equinor Volve Eclipse model VOLVE_2016 (${EQ}). The delivered run, not re-run or adjusted.`,
+    method: REGISTRY.sim_pressure_pilot.processing[0].step + '. The cells are drawn as the faces of the model’s corner-point grid; faces between matching cells are left out, faces across a fault are kept, and nothing fills the gaps between cells.',
+    note: 'Simulation model output — not measurement. The same colour scale is used for all three report steps.',
+  },
   ocean: {
     id: 'ocean', reg: 'ocean_waves_lighting', name: 'Sea surface',
     what: 'Atmosphere only. Waves, colour and light carry no data.',

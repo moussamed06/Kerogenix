@@ -7,6 +7,8 @@ import type { FaultTrace, ThicknessGrid } from '../data/scene'
 import { CLIP_PLANES } from './Block'
 import { buildFaultLayer, buildThicknessLayer, TRACE_LIFT_M, type Layer } from './thickness'
 import { buildGrLayer, type GrInput } from './grpath'
+import { buildSimLayer, buildWellLayer, type WellCentres } from './simpressure'
+import type { SimGeometry } from '../data/access'
 
 /** A memoised layer that is disposed when replaced or unmounted. */
 export function useLayer<T extends Layer>(make: () => T, deps: unknown[]): T {
@@ -43,4 +45,22 @@ export function FaultLines({ traces, ve, horizon, onSelect, onHover }: {
 export function GrPathLayer({ input, ve, onSelect }: { input: GrInput; ve: number; onSelect: (id: string) => void }) {
   const layer = useLayer(() => buildGrLayer(input, ve), [input, ve])
   return <mesh geometry={layer.geometry} material={layer.material} renderOrder={2} onClick={(e) => { e.stopPropagation(); onSelect('grpath') }} />
+}
+
+/**
+ * Model pressure layer (G4.5d): the faces of the pilot cells (all layers, or one K), coloured by the pressure of one report step. The geometry is rebuilt, and the old one freed,
+ * when the data, the vertical exaggeration or the layer changes; a new report step only rewrites the colour attribute in place (nothing to free, nothing leaked).
+ */
+export function SimPressureLayer({ geometry, pressure, range, k, ve, onSelect }: {
+  geometry: Labelled<SimGeometry>; pressure: Float32Array; range: { min: number; max: number }; k: number | null; ve: number; onSelect: (id: string) => void
+}) {
+  const layer = useLayer(() => { const l = buildSimLayer(geometry.value, ve, k); l.setPressure(pressure, range); return l }, [geometry, ve, k]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { layer.setPressure(pressure, range) }, [layer, pressure, range])
+  return <mesh geometry={layer.geometry} material={layer.material} renderOrder={2} onClick={(e) => { e.stopPropagation(); onSelect('simpilot') }} />
+}
+
+/** Thin lines through the completion cell centres of the three pilot wells. */
+export function SimWellLines({ wells, ve }: { wells: WellCentres[]; ve: number }) {
+  const layer = useLayer(() => buildWellLayer(wells, ve), [wells, ve])
+  return <lineSegments geometry={layer.geometry} material={layer.material} renderOrder={5} />
 }

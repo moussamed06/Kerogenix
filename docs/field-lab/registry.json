@@ -1,6 +1,6 @@
 {
  "version": 2,
- "as_of": "2026-12-18",
+ "as_of": "2026-12-19",
  "generated_from": "field-lab-source/src/data/meta.ts (do not edit by hand)",
  "classes": [
   "measured",
@@ -718,6 +718,96 @@
     "Vertical exaggeration applies below the seabed, as for the well tube.",
     "Samples are drawn about 1 m apart (the run ends are always kept); the sleeve is 12 m wide around the 8 m well tube, not to scale.",
     "The constant padding below 3,509 m in the source file is not drawn: the sleeve ends there."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_pressure_pilot",
+   "class": "simulated",
+   "model": "operator",
+   "reportStep": "report steps 0, 177, 333 (2007-12-31, 2012-08-07, 2016-08-06)",
+   "name": "Oil-phase pressure in the pilot cells (Equinor reservoir model)",
+   "units": "bar",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
+     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+    },
+    {
+     "step": "15,258 active cells around P-F-12, P-F-14 and I-F-4, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
+     "script": "field-lab-source/src/scene/simpressure.ts"
+    }
+   ],
+   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "assumptions": [
+    "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
+    "Cells not in the pilot file are not drawn; gaps between cells (pinch-outs) are left empty.",
+    "One fixed colour scale for the three report steps, so the steps can be compared."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Shown at three report steps; the model’s dates are those of the report steps."
+  },
+  {
+   "id": "sim_series_model",
+   "class": "simulated",
+   "model": "operator",
+   "reportStep": "monthly, report steps 0 to 333 (2007-12 to 2016-10)",
+   "name": "Model water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14",
+   "units": "fraction, Sm3/Sm3, bar",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.UNSMRY, .SMSPEC)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
+     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+    },
+    {
+     "step": "monthly: the rate vectors WOPR, WWPR, WGPR integrated over the month’s time steps; WBHP time-weighted over steps with oil flowing",
+     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+    }
+   ],
+   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "assumptions": [
+    "The oil rate is imposed by the history controls (WCONHIST), so it is not compared.",
+    "A month with no model value is a gap, never zero."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Always shown with the measured series beside it."
+  },
+  {
+   "id": "sim_series_measured",
+   "class": "measured",
+   "allocated": true,
+   "name": "Measured monthly water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14 (comparison with the model)",
+   "units": "fraction, Sm3/Sm3, bar",
+   "unitStatus": "inferred",
+   "unitEvidence": "Fraction and Sm3/Sm3 follow from the documented volume units; bar for the downhole pressure is inferred from values consistent with the PDO (G1 report), as for the daily production file.",
+   "source": [
+    {
+     "dataset": "Volve production data.xlsx",
+     "path": "Daily"
+    }
+   ],
+   "processing": [
+    {
+     "step": "monthly from daily allocated volumes and the mean downhole pressure on producing days (pipeline/build_sim_pilot.py)",
+     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+    }
+   ],
+   "datasetVersion": "sha256:10c42a223cb6d0306ed4c31e94d78fae8f2233b0ff863a2d20aa1d8a6acd3b3f",
+   "assumptions": [
+    "Per-well volumes are allocated, not metered per well.",
+    "A month with no measured value is a gap, never zero."
    ],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
