@@ -82,7 +82,7 @@ function Track({ def, curves, series, picks, win, uid }: {
       </g>
       {loaded.length === 0 && <text className="msg" x={TW / 2} y={TH / 2} textAnchor="middle">{curves.some((c) => series[c.id]?.status === 'loading') ? 'Loading…' : 'Not loaded'}</text>}
       {picks.filter((p) => p.md >= win[0] && p.md <= win[1] && (p.key === 'hugin_top' || p.key === 'hugin_base')).map((p) => (
-        <g key={p.key}><line className="pick" data-pick={p.key} x1={0} x2={TW} y1={y(p.md)} y2={y(p.md)} /><text className="pick-l" x={TW - 3} y={y(p.md) - 3} textAnchor="end">{p.label} {num(p.md, 1)}</text></g>))}
+        <g key={p.key}><line className="pick" data-pick={p.key} x1={0} x2={TW} y1={y(p.md)} y2={y(p.md)} /><text className="pick-l" x={TW - 3} y={y(p.md) - 5} textAnchor="end">{p.label} {num(p.md, 1)}</text></g>))}
     </svg>
   )
 }
