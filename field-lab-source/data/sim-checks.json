@@ -134,10 +134,9 @@
   "deck_ACTNUM_include_active": 386892,
   "deck_active_not_run_active": {
    "cells": 203347,
-   "either": 203347,
-   "init_porv_below_minpv_50": 203347,
    "mean_thickness_below_pinch_0_3m": 160333,
-   "neither": 0
+   "not_attributed": 43014,
+   "why_not_minpv": "INIT PORV is zero for every inactive cell, whatever deactivated it, so MINPV cannot be tested from it; that needs pore volume from the deck's own property files"
   },
   "grid_active": 183545,
   "init_intehead_nactive": 183545,
@@ -151,7 +150,7 @@
    "TAB": 266909,
    "TRANNNC": 29301
   },
-  "note": "Reinterpretation for the owner to confirm: the plan's rule compares with the deck's ACTNUM, which marks more cells active than the run kept. The active count is taken from the run's own GRID, INIT and restarts, which agree. deck_active_not_run_active shows how many of the dropped cells MINPV (INIT pore volume below 50 rm3) or PINCH (mean thickness below 0.3 m) can account for; the rest are cells the run deactivated for another reason (for example zero porosity or net-to-gross in the deck's property files), which is not checked here.",
+  "note": "Reinterpretation for the owner to confirm: the plan's rule compares with the deck's ACTNUM, which marks more cells active than the run kept. The active count is taken from the run's own GRID, INIT and restarts, which agree. Of the dropped cells, those thinner than PINCH 0.3 m are counted; the rest are not attributed here (MINPV, zero porosity or net-to-gross are the likely causes, not checked).",
   "pass": true,
   "porv_length": 680400,
   "restart_pressure_lengths": [

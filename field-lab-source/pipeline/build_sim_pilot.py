@@ -267,17 +267,15 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
         if len(vals) == g.n:
             dropped = (np.array(vals) == 1) & ~g.active
             th = (g.corners[:, 4:, 2] - g.corners[:, :4, 2]).mean(axis=1)
-            pv = porv.astype(float)
+            thin = dropped & (th < 0.3)
             checks["VD-3"]["deck_active_not_run_active"] = {
                 "cells": int(dropped.sum()),
-                "init_porv_below_minpv_50": int((dropped & (pv < 50)).sum()),
-                "mean_thickness_below_pinch_0_3m": int((dropped & (th < 0.3)).sum()),
-                "either": int((dropped & ((pv < 50) | (th < 0.3))).sum()),
-                "neither": int((dropped & ~((pv < 50) | (th < 0.3))).sum())}
+                "mean_thickness_below_pinch_0_3m": int(thin.sum()),
+                "not_attributed": int((dropped & ~thin).sum()),
+                "why_not_minpv": "INIT PORV is zero for every inactive cell, whatever deactivated it, so MINPV cannot be tested from it; that needs pore volume from the deck's own property files"}
         checks["VD-3"]["note"] = ("Reinterpretation for the owner to confirm: the plan's rule compares with the deck's ACTNUM, which marks more cells active than the run kept. "
-                                  "The active count is taken from the run's own GRID, INIT and restarts, which agree. deck_active_not_run_active shows how many of the "
-                                  "dropped cells MINPV (INIT pore volume below 50 rm3) or PINCH (mean thickness below 0.3 m) can account for; the rest are cells the run "
-                                  "deactivated for another reason (for example zero porosity or net-to-gross in the deck's property files), which is not checked here.")
+                                  "The active count is taken from the run's own GRID, INIT and restarts, which agree. Of the dropped cells, those thinner than PINCH 0.3 m are counted; "
+                                  "the rest are not attributed here (MINPV, zero porosity or net-to-gross are the likely causes, not checked).")
 
     # VD-4 report dates
     start = ecldeck._date(deck.runspec["START"])
