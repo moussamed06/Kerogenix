@@ -11,3 +11,7 @@ pytest==9.1.1
 certifi==2026.11.20
 # G4.5c well-log reader (MIT licence, VC-1). dlisio (LGPL-3.0) is not used in this repository.
 lasio==0.34
+# G4.5d simulation pilot: the production workbook reader (MIT) and its dependency (MIT). The Eclipse readers are this
+# repository's own (eclbin.py, simgrid.py, ecldeck.py); resdata, OPM and resfo (GPL/LGPL) are not used (VD-11).
+openpyxl==3.1.5
+et-xmlfile==2.0.0
