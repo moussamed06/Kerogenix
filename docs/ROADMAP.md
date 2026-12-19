@@ -51,7 +51,7 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 | G4.5a | Inventory of Eclipse and log folders; 74 files copied and hashed inside Databricks | Approved 18 Dec |
 | **G4.5b** | Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history at F-12 and F-4 (scenario, minimum burial), regional source rock, plate position. Maturity and migration were left out: no primary source | **Approved** 18 Dec |
 | G4.5c | Well logs: log tracks and one curve along the well in 3D (pulled forward from M2). Datum gate first | Approved 19 Dec (D1–D6) |
-| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Ready to start |
+| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Pilot awaiting approval (D1–D6) |
 | G4.5e | Location map inset | Any time; owner decision on Google tiles |
 | **G5** | **Integration**: tour, inspector, dashboard, well and property selection, time playback, Sources panel and `sources.html`, accessibility (VoiceOver and NVDA), phone timing; then merge to `main` | After G4.5b–d |
 

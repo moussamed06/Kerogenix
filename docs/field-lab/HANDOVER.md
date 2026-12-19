@@ -14,7 +14,8 @@
 | G4.5a inventory | **Approved** (18 Dec): D1–D4 and the 74-file download list. Copy done: 74/74 files hashed in the owner's volume `kerogenix_g45a` |
 | G4.5b thickness, faults, geology context | **Approved** (18 Dec), with D1–D4 as proposed. Report: `g4.5b/G4.5b-gate-report.md` |
 | G4.5c well logs | **Approved** (19 Dec) with D1–D6 as proposed; CI green on 9fa6c59 (bench −0.9%). Report: `g4.5c/G4.5c-gate-report.md` |
-| G4.5d, e | Not started |
+| G4.5d pilot | **Awaiting owner approval** of G45d-D1 to D6. Pilot built and independently reviewed; CI green on 89e1301 (bench −0.4%). VD-7 (model top vs Top Hugin) is not met; D2 proposes accepting it with conditions. Report: `g4.5d/G4.5d-pilot-report.md` |
+| G4.5e | Not started |
 
 ## Open owner decisions
 
