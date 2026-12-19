@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19T08:54:41.069Z",
+ "date": "2026-12-19T09:09:00.988Z",
  "renderer": "SwiftShader (software GL)",
  "tier": 0,
  "cost": {
@@ -28,8 +28,8 @@
      "bytes": 7130
     },
     {
-     "file": "sim-pilot-meta.1f733cc2c6a8f2de.json",
-     "bytes": 51252
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
     },
     {
      "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
@@ -40,7 +40,7 @@
      "bytes": 48354
     }
    ],
-   "fetched_total_bytes": 473809
+   "fetched_total_bytes": 474042
   },
   "desktop_k21_slice": {
    "layer_off": {
@@ -67,8 +67,8 @@
      "bytes": 7130
     },
     {
-     "file": "sim-pilot-meta.1f733cc2c6a8f2de.json",
-     "bytes": 51252
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
     },
     {
      "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
@@ -79,7 +79,7 @@
      "bytes": 48354
     }
    ],
-   "fetched_total_bytes": 473809
+   "fetched_total_bytes": 474042
   },
   "phone_slice": {
    "layer_off": {
@@ -106,8 +106,8 @@
      "bytes": 7130
     },
     {
-     "file": "sim-pilot-meta.1f733cc2c6a8f2de.json",
-     "bytes": 51252
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
     },
     {
      "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
@@ -118,17 +118,17 @@
      "bytes": 48354
     }
    ],
-   "fetched_total_bytes": 473809
+   "fetched_total_bytes": 474042
   }
  },
  "meta_json_bytes": {
-  "raw": 51252,
-  "gzip_as_served_by_a_host_that_compresses_text": 7908
+  "raw": 51485,
+  "gzip_as_served_by_a_host_that_compresses_text": 8052
  },
  "lab_js": {
-  "file": "index-Dua3iTmd.js",
-  "raw_bytes": 1310666,
-  "gzip_bytes": 362152,
+  "file": "index-BWUx9ZtI.js",
+  "raw_bytes": 1310962,
+  "gzip_bytes": 362293,
   "budget_gzip_bytes": 460800
  }
 }

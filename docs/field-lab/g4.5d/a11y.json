@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19T08:20:25.191Z",
+ "date": "2026-12-19T09:04:19.137Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -18,7 +18,7 @@
      "impact": "serious",
      "nodes": [
       {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
       }
      ]
@@ -35,18 +35,7 @@
   },
   "desktop-dark-3d": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -58,22 +47,7 @@
   },
   "desktop-dark-reduced": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -93,10 +67,6 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
       }
      ]
     }
@@ -112,7 +82,18 @@
   },
   "desktop-dark-drawing": {
    "passes": 47,
-   "violations": [],
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -132,6 +113,10 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
       }
      ]
     }
@@ -147,22 +132,7 @@
   },
   "desktop-light-geology": {
    "passes": 56,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -229,6 +199,10 @@
      "id": "color-contrast",
      "impact": "serious",
      "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
       {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
@@ -303,6 +277,10 @@
      "impact": "serious",
      "nodes": [
       {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
@@ -327,6 +305,10 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -385,6 +367,10 @@
      "impact": "serious",
      "nodes": [
       {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
@@ -409,10 +395,6 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -460,8 +442,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 118,
-     "in_field_lab": 117,
+     "nodes": 122,
+     "in_field_lab": 121,
      "outside_field_lab": 1
     }
    ]
@@ -487,8 +469,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 118,
-     "in_field_lab": 117,
+     "nodes": 122,
+     "in_field_lab": 121,
      "outside_field_lab": 1
     }
    ]
@@ -499,8 +481,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 105,
-     "in_field_lab": 104,
+     "nodes": 109,
+     "in_field_lab": 108,
      "outside_field_lab": 1
     }
    ]
@@ -2307,8 +2289,8 @@
    {
     "chart": "P-F-12/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 221,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
     "worst_ratio": 6.15
    },
    {
@@ -2426,8 +2408,8 @@
    {
     "chart": "P-F-12/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 249.8,
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
     "worst_ratio": 6.15
    },
    {
@@ -2657,8 +2639,8 @@
    {
     "chart": "P-F-14/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 221,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
     "worst_ratio": 6.15
    },
    {
@@ -2776,8 +2758,8 @@
    {
     "chart": "P-F-14/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 249.8,
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
     "worst_ratio": 6.15
    }
   ],
@@ -3009,8 +2991,8 @@
    {
     "chart": "P-F-12/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 221,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
     "worst_ratio": 8.04
    },
    {
@@ -3128,8 +3110,8 @@
    {
     "chart": "P-F-12/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 249.8,
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
     "worst_ratio": 8.04
    },
    {
@@ -3359,8 +3341,8 @@
    {
     "chart": "P-F-14/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 221,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
     "worst_ratio": 8.04
    },
    {
@@ -3478,8 +3460,8 @@
    {
     "chart": "P-F-14/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 249.8,
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
     "worst_ratio": 8.04
    }
   ],
@@ -3711,8 +3693,8 @@
    {
     "chart": "P-F-12/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 109.1,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
     "worst_ratio": 6.15
    },
    {
@@ -3830,8 +3812,8 @@
    {
     "chart": "P-F-12/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 123.4,
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
     "worst_ratio": 6.15
    },
    {
@@ -4061,8 +4043,8 @@
    {
     "chart": "P-F-14/gor",
     "kind": "axis",
-    "text": "Gas-oil ratio (Sm3/Sm3)",
-    "rendered_px": 109.1,
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
     "worst_ratio": 6.15
    },
    {
@@ -4180,9 +4162,59 @@
    {
     "chart": "P-F-14/bhp",
     "kind": "axis",
-    "text": "Bottom-hole pressure (bar)",
-    "rendered_px": 123.4,
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
     "worst_ratio": 6.15
+   }
+  ]
+ },
+ "sim_banner": {
+  "desktop-light-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-dark-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "phone-light-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-light-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-dark-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "phone-light-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
    }
   ]
  },

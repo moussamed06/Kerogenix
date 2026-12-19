@@ -151,7 +151,7 @@ async function simChartContrast(page) {
   return res
 }
 
-const results = { date: new Date().toISOString(), axe_core: axeVersion, tags: TAGS, states: {}, labels: {}, burial_labels: {}, log_labels: {}, sim_chart_labels: {}, keyboard: null, keyboard_geology: null, keyboard_logs: null, keyboard_sim: null, keyboard_simchart: null, persistence: null }
+const results = { date: new Date().toISOString(), axe_core: axeVersion, tags: TAGS, states: {}, labels: {}, burial_labels: {}, log_labels: {}, sim_chart_labels: {}, sim_banner: {}, keyboard: null, keyboard_geology: null, keyboard_logs: null, keyboard_sim: null, keyboard_simchart: null, persistence: null }
 try {
   const states = [
     ['desktop-light-3d', DESK, 'light', '?shot=1'], ['desktop-dark-3d', DESK, 'dark', '?shot=1'],
@@ -184,6 +184,8 @@ try {
     if (q.includes('geology=1') && opts === DESK) results.burial_labels[name] = await burialContrast(page)
     if (q.includes('logs=1') && opts === DESK) results.log_labels[name] = await logsContrast(page)
     if (q.includes('simchart=1')) results.sim_chart_labels[name] = await simChartContrast(page)
+    // VD-13: every state that draws a model value shows the fixed banner, visible on screen, with its exact text
+    if (q.includes('sim=1') || q.includes('simchart=1')) results.sim_banner[name] = await page.evaluate(() => [...document.querySelectorAll('[data-sim-banner]')].map((el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { text: el.querySelector('b')?.textContent ?? '', visible: r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0 } }))
     await ctx.close()
   }
 
@@ -317,8 +319,10 @@ const logRatios = Object.fromEntries(Object.entries(results.log_labels).map(([s,
 for (const [s, v] of Object.entries(results.log_labels)) { const w = [...v].sort((a, b) => a.worst_ratio - b.worst_ratio)[0]; if (w && w.worst_ratio < 4.5) console.error(`log label below 4.5:1 in ${s}: ${w.track} "${w.text}" ${w.worst_ratio}`) }
 const simRatios = Object.fromEntries(Object.entries(results.sim_chart_labels).map(([s, v]) => [s, Math.min(...v.map((l) => l.worst_ratio))]))
 for (const [s, v] of Object.entries(results.sim_chart_labels)) { const w = [...v].sort((a, b) => a.worst_ratio - b.worst_ratio)[0]; if (w && w.worst_ratio < 4.5) console.error(`model-versus-measured label below 4.5:1 in ${s}: ${w.chart} "${w.text}" ${w.worst_ratio}`) }
+const BANNER = 'Simulation model output — not measurement'
+const bannerOk = Object.keys(results.sim_banner).length === 6 && Object.entries(results.sim_banner).every(([s, v]) => { const ok = v.some((b) => b.visible && b.text === BANNER); if (!ok) console.error(`simulation banner missing or hidden in ${s}`); return ok })
 const ks = results.keyboard_sim, kc = results.keyboard_simchart
 const simKeyboardOk = ks.checkbox_reached_by_tab && ks.layer_on_after_space && ks.step_radio_reached_by_tab && ks.step_changed_by_arrow && ks.layer_select_reached_by_tab && kc.reached_by_tab && kc.enter_opens_panel
 const minLabel = Math.min(...Object.values(results.labels).flat().map((l) => l.worst_ratio))
-console.log(JSON.stringify({ field_lab_violations: lab, incomplete, min_label_ratio: minLabel, min_burial_text_ratio: burialRatios, min_log_text_ratio: logRatios, min_sim_chart_text_ratio: simRatios, keyboard_sim: results.keyboard_sim, keyboard_simchart: results.keyboard_simchart, keyboard: results.keyboard, keyboard_geology: results.keyboard_geology, keyboard_logs: results.keyboard_logs, persistence: results.persistence }))
-if (lab.length || minLabel < 4.5 || Math.min(...Object.values(burialRatios)) < 4.5 || Math.min(...Object.values(logRatios)) < 4.5 || Math.min(...Object.values(simRatios)) < 4.5 || !simKeyboardOk || !results.keyboard_logs.enter_opens_panel || !results.keyboard_logs.reached_by_tab || !results.keyboard_logs.rhob_drawn_after_space || !results.keyboard_geology.enter_opens_panel || !results.keyboard_geology.reached_by_tab || !results.keyboard.reached_by_tab || !results.keyboard.arrows_change_view || results.persistence.after_reload === results.persistence.initial) process.exitCode = 1
+console.log(JSON.stringify({ field_lab_violations: lab, incomplete, min_label_ratio: minLabel, min_burial_text_ratio: burialRatios, min_log_text_ratio: logRatios, min_sim_chart_text_ratio: simRatios, sim_banner_ok: bannerOk, keyboard_sim: results.keyboard_sim, keyboard_simchart: results.keyboard_simchart, keyboard: results.keyboard, keyboard_geology: results.keyboard_geology, keyboard_logs: results.keyboard_logs, persistence: results.persistence }))
+if (lab.length || !bannerOk || minLabel < 4.5 || Math.min(...Object.values(burialRatios)) < 4.5 || Math.min(...Object.values(logRatios)) < 4.5 || Math.min(...Object.values(simRatios)) < 4.5 || !simKeyboardOk || !results.keyboard_logs.enter_opens_panel || !results.keyboard_logs.reached_by_tab || !results.keyboard_logs.rhob_drawn_after_space || !results.keyboard_geology.enter_opens_panel || !results.keyboard_geology.reached_by_tab || !results.keyboard.reached_by_tab || !results.keyboard.arrows_change_view || results.persistence.after_reload === results.persistence.initial) process.exitCode = 1

@@ -67,7 +67,7 @@
   "unit": "bar"
  },
  "series": {
-  "note": "monthly. Model: the rate vectors WOPR, WWPR, WGPR integrated over the month's time steps, and WBHP time-weighted over steps with oil flowing (simulated). Measured: Volve production data.xlsx, daily allocated volumes and mean downhole pressure on producing days (measured).",
+  "note": "Monthly values. Model: the rate vectors WOPR, WWPR, WGPR integrated over the month's time steps, and WBHP time-weighted over steps with oil flowing (simulated). Measured: Volve production data.xlsx, daily allocated volumes and mean downhole pressure on producing days (measured). The model BHP is at the well's reference depth in the model (P-F-12 2705.0 m, P-F-14 2476.1 m); the gauge depth is not stated in the production file, so part of a steady offset between the two lines can be a depth difference.",
   "wells": {
    "P-F-12": [
     {

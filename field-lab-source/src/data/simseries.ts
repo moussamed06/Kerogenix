@@ -8,7 +8,7 @@ export const SERIES: readonly SeriesDef[] = [
   { id: 'gor', title: 'Gas-oil ratio', unit: 'Sm3/Sm3', model: 'model_gor', meas: 'meas_gor' },
   { id: 'bhp', title: 'Bottom-hole pressure', unit: 'bar', model: 'model_bhp_bar', meas: 'meas_bhp_bar' },
 ]
-export const NOT_COMPARED_NOTE = 'Oil rate is imposed by the history controls (WCONHIST), so it is not compared.'
+export const NOT_COMPARED_NOTE = 'Oil rate is close to the history by construction (the producers are given the measured reservoir-voidage rate, WHISTCTL RESV), so it is not compared.'
 export const SIM_WELLS = ['P-F-12', 'P-F-14'] as const
 
 /** 'YYYY-MM' to a month number (year * 12 + month - 1). */

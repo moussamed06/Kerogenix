@@ -189,7 +189,7 @@ export function SimLegend({ meta, seq, k, faces }: { meta: SimPilotMeta; seq: nu
       <p className="mono fl-note" data-sim-step={seq}>Report step {seq}, {st?.date}. Values at this step run {m1(f.min!)} to {m1(f.max!)} {meta.property.unit}. The same scale is used for all three steps, so they can be compared.</p>
       <p className="mono fl-note">{k === null ? `All layers: the outside faces of ${n(meta.files['pilot-geometry'].cells!)} cells${faces !== null ? ` (${n(faces)} faces)` : ''}; faces shared by two matching cells are not drawn, faces across a fault are.` : `Layer K ${k}: every face of that layer’s cells.`}</p>
       <p className="mono fl-note">Only the cells in the file are drawn; gaps between cells (pinch-outs) are left empty. Faces are shaded for shape (side faces up to 11% and bottom faces up to 22% darker than top faces), so read colour from top faces.</p>
-      <p className="mono fl-note">The model cells lie at and below Top Hugin, so the depth-coloured Top Hugin surface is hidden while this layer is on.</p>
+      <p className="mono fl-note">The top of the operator’s model grid is not Top Hugin: in this block it differs from the official Top Hugin surface by a median of 15 m, and by up to 84 m shallower and 146 m deeper. The two are not drawn together, so the Top Hugin surface is hidden while this layer is on.</p>
       <p className="mono fl-note">Lines through the completion cell centres mark P-F-12, P-F-14 and I-F-4 (deck names; wellbores 15/9-F-12, 15/9-F-14 and 15/9-F-4).</p>
       <p className="mono fl-note">{m.processing[0].step}. Source: Equinor Volve Eclipse model {meta.source.case}; {m.attribution}</p>
     </section>

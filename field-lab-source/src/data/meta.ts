@@ -52,7 +52,7 @@ export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec
 export const LOGS_F12_VERSION = 'sha256:44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e'
 export const LOGS_F4_VERSION = 'sha256:60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679'
 /** SHA-256 of the G4.5d simulation pilot exports (data/sim/): the meta JSON (named by the hash of its text), the geometry .gz and the three pressure .gz files (each named by the hash of its .gz). Checked against data/manifest.json by the loaders and tests/registry.test.ts. */
-export const SIM_PILOT_VERSION = 'sha256:1f733cc2c6a8f2dedaf2e59c67c857211e62be0c9df5256afa0520447971bc52'
+export const SIM_PILOT_VERSION = 'sha256:50b1dd5e90e7233657cf881e59c7c8764912e83ff4648f00b1877b31ebde84f3'
 export const SIM_GEOMETRY_VERSION = 'sha256:4ce72925ec967faabeee2303162934f63860954c212b6b59b154679c042a23ba'
 export const SIM_PRESSURE_VERSIONS: Record<number, string> = {
   0: 'sha256:245fc5af0115a92f36202ccf15133d36b428fb9ea72f7fe3cc7ca48e88c92f86',
@@ -199,7 +199,7 @@ export const REGISTRY = {
     processing: [{ step: 'Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted', script: 'field-lab-source/pipeline/build_sim_pilot.py' },
       { step: 'monthly: the rate vectors WOPR, WWPR, WGPR integrated over the month’s time steps; WBHP time-weighted over steps with oil flowing', script: 'field-lab-source/pipeline/build_sim_pilot.py' }],
     datasetVersion: SIM_PILOT_VERSION,
-    assumptions: ['The oil rate is imposed by the history controls (WCONHIST), so it is not compared.', 'A month with no model value is a gap, never zero.'],
+    assumptions: ['Oil rate is close to the history by construction (the producers are given the measured reservoir-voidage rate, WHISTCTL RESV), so it is not compared.', 'A month with no model value is a gap, never zero.'],
     attribution: EQ, note: 'Always shown with the measured series beside it.' }),
   sim_series_measured: meta({ class: 'measured', allocated: true, name: 'Measured monthly water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14 (comparison with the model)',
     units: 'fraction, Sm3/Sm3, bar', unitStatus: 'inferred', unitEvidence: 'Fraction and Sm3/Sm3 follow from the documented volume units; bar for the downhole pressure is inferred from values consistent with the PDO (G1 report), as for the daily production file.',

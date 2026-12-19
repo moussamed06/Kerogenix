@@ -264,8 +264,20 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
             elif tok.lstrip("-").isdigit():
                 vals.append(int(tok))
         checks["VD-3"]["deck_ACTNUM_include_active"] = int(sum(vals)) if len(vals) == g.n else None
-        checks["VD-3"]["note"] = ("The deck's ACTNUM include marks more cells active than the run kept: MINPV 50 rm3 and PINCH 0.3 m remove "
-                                  "cells before the run, so the active count is taken from the run's own GRID and INIT.")
+        if len(vals) == g.n:
+            dropped = (np.array(vals) == 1) & ~g.active
+            th = (g.corners[:, 4:, 2] - g.corners[:, :4, 2]).mean(axis=1)
+            pv = porv.astype(float)
+            checks["VD-3"]["deck_active_not_run_active"] = {
+                "cells": int(dropped.sum()),
+                "init_porv_below_minpv_50": int((dropped & (pv < 50)).sum()),
+                "mean_thickness_below_pinch_0_3m": int((dropped & (th < 0.3)).sum()),
+                "either": int((dropped & ((pv < 50) | (th < 0.3))).sum()),
+                "neither": int((dropped & ~((pv < 50) | (th < 0.3))).sum())}
+        checks["VD-3"]["note"] = ("Reinterpretation for the owner to confirm: the plan's rule compares with the deck's ACTNUM, which marks more cells active than the run kept. "
+                                  "The active count is taken from the run's own GRID, INIT and restarts, which agree. deck_active_not_run_active shows how many of the "
+                                  "dropped cells MINPV (INIT pore volume below 50 rm3) or PINCH (mean thickness below 0.3 m) can account for; the rest are cells the run "
+                                  "deactivated for another reason (for example zero porosity or net-to-gross in the deck's property files), which is not checked here.")
 
     # VD-4 report dates
     start = ecldeck._date(deck.runspec["START"])
@@ -338,12 +350,20 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
                 ijk = tuple(int(v) for v in g.ijk[n])
                 d = int(np.abs(arr - np.array(ijk)).max(axis=1).min()) if len(arr) else None
                 where = "" if off == 0 else f"; the point is {abs(off):.2f} m {'above' if off < 0 else 'below'} that cell (outside the grid)"
-                res.update({"cell": ijk, "active": bool(g.active[n]), "outside_grid_m": round(off, 3), "cells_to_nearest_completion": d,
+                h = float((loc.cm[n, 4:, 2] - loc.cm[n, :4, 2]).mean())
+                res.update({"cell": ijk, "active": bool(g.active[n]), "outside_grid_m": round(off, 3), "cell_height_m": round(h, 2),
+                            "outside_less_than_cell_height": abs(off) < h, "cells_to_nearest_completion": d,
                             "status": ("in a completion cell" if d == 0 else ("within 1 cell" if d == 1 else f"{d} cells away")) + where})
             vd6.append(res)
     checks["VD-6"] = {"rule": "each perforation top (Well_perforations_Volve.dat: top easting, northing and TVDSS) lies in one of the well's COMPDAT cells, or within 1 cell (Chebyshev distance in I, J, K)",
                       "completion_cells": {w: len(comp_cells.get(w, ())) for w in list(PILOT_WELLS) + ["I-F4G"]},
-                      "perforations": vd6, "pass": bool(vd6) and all(v["cell"] is not None and v["cells_to_nearest_completion"] <= 1 for v in vd6)}
+                      "perforations": vd6,
+                      "substitution": "The plan asked for the G2 trajectory at the perforation depths; the perforation file's own top easting, northing and TVDSS (from the same survey) are used instead.",
+                      "outside_grid_rule": "pending owner decision G45d-D4: a top outside the grid by less than the height of the nearest cell of its column counts on that cell",
+                      "pass_subject_to_D4": bool(vd6) and all(v["cell"] is not None and v["cells_to_nearest_completion"] <= 1
+                                                              and (v["outside_grid_m"] == 0 or v["outside_less_than_cell_height"]) for v in vd6),
+                      "pass_without_outside_points": bool(vd6) and all(v["cell"] is not None and v["cells_to_nearest_completion"] <= 1 and v["outside_grid_m"] == 0 for v in vd6)}
+    checks["VD-6"]["pass"] = checks["VD-6"]["pass_subject_to_D4"]
 
     # VD-7 model top against the official Top Hugin, in the scene block
     hz = find_inputs(geo_dir)
@@ -427,9 +447,10 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
     geo["at_unflagged_well_picks"] = {"n": len(at_picks), "model_median_abs_m": q(np.median(np.abs(mp))), "surface_median_abs_m": q(np.median(np.abs(sp))) if len(sp) else None,
                                       "picks": at_picks}
     checks["VD-7"] = {"model_minus_top_hugin_m": {"grid_top": geo, "uppermost_active_cell": actv},
+                      "sign": "depth difference: positive means the model top is deeper than Top Hugin (or the pick), negative shallower",
                       "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
                       "rule": f"median |grid top - Top Hugin| <= {VD7_TOL_M} m in the scene block (P)", "tol_median_abs_m": VD7_TOL_M,
-                      "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the 18 unflagged well picks the model top is within 4 m at 13 (median 2.6 m), while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
+                      "reading": "Not met. The model's top differs from the official Top Hugin surface (median 15 m in the block, tails to tens of metres). No lateral shift fits materially better (search grid 25 m), so the cause is not a misplaced grid. At the unflagged well picks the model top is close at most picks but misses some by 10 m or more, while the official surface fits all of them within a few metres; the model was likely tied to these picks, so they are not an independent test.",
                       "pass": float(np.median(np.abs(dg))) <= VD7_TOL_M}
 
     # Summary vectors
@@ -568,6 +589,13 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
         files_out[stem] = {"file": name, "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_bytes": len(raw), "gz_bytes": len(gz), **extra}
 
     put("pilot-geometry", geo_raw, {"layout": "Float32LE corners[m][8][3] (scene x, y, z minus origin, metres; Eclipse corner order), then Uint8 ijk[m][3] (1-based I, J, K)", "cells": int(len(cell_ids))})
+    all_ids = np.nonzero(g.active)[0]
+    xyz_all = to_scene(loc.cm[all_ids, :, 0], loc.cm[all_ids, :, 1], loc.cm[all_ids, :, 2])
+    o_all = np.round(xyz_all.reshape(-1, 3).min(axis=0), 0)
+    raw_all = (xyz_all - o_all).astype("<f4").tobytes() + g.ijk[all_ids].astype("<u1").tobytes()
+    full_geo = {"cells": int(len(all_ids)), "raw": len(raw_all), "gz": len(gzip_bytes(raw_all)),
+                "layout": "the pilot geometry layout, measured on every active cell (not written out)"}
+    del xyz_all, raw_all
     full_sizes = []
     with open(files["UNRST"], "rb") as f:
         for s in pick:
@@ -579,7 +607,7 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
     sizes = {"chunk_cells": int(len(cell_ids)), "chunk_columns": len(cols_ij), "geometry_gz": files_out["pilot-geometry"]["gz_bytes"],
              "pressure_gz_per_step": [files_out[f"pilot-pressure-{s['seq']:03d}"]["gz_bytes"] for s in pick],
              "full_grid_pressure_per_step": full_sizes, "full_grid_active_cells": nact,
-             "full_grid_geometry_raw_estimate": int(nact * 96)}
+             "full_grid_geometry": full_geo}
     checks["VD-14"] = {"sizes_bytes": sizes, "budgets": {"geometry_per_chunk_gz": 3_000_000, "property_per_step_per_chunk_gz": 1_000_000},
                        "pass": None, "note": "owner decision: confirm or revise the revised-architecture section 5 budgets"}
 
@@ -595,8 +623,8 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
         "steps": [{"seq": s["seq"], "date": s["date"].isoformat()} for s in pick],
         "wells": {w: {"wellbore": wb, "completion_cells": sorted({tuple(c) for c in comp_json[w] + (comp_json["I-F4G"] if w == "I-F-4" else [])})} for w, wb in PILOT_WELLS.items()},
         "files": files_out,
-        "series": {"note": "monthly. Model: the rate vectors WOPR, WWPR, WGPR integrated over the month's time steps, and WBHP time-weighted over steps with oil flowing (simulated). "
-                           "Measured: Volve production data.xlsx, daily allocated volumes and mean downhole pressure on producing days (measured).",
+        "series": {"note": "Monthly values. Model: the rate vectors WOPR, WWPR, WGPR integrated over the month's time steps, and WBHP time-weighted over steps with oil flowing (simulated). "
+                           "Measured: Volve production data.xlsx, daily allocated volumes and mean downhole pressure on producing days (measured). The model BHP is at the well's reference depth in the model (P-F-12 2705.0 m, P-F-14 2476.1 m); the gauge depth is not stated in the production file, so part of a steady offset between the two lines can be a depth difference.",
                    "wells": series},
     }
     mraw = json.dumps(meta, indent=1, sort_keys=True, default=str).encode()
