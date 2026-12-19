@@ -8,7 +8,13 @@
   "pass": true
  },
  "VD-10": {
-  "WHISTCTL": "RESV (from the deck, after the 2010 schedule)",
+  "WHISTCTL": [
+   {
+    "after_dates": 0,
+    "control": "RESV",
+    "date": "2007-12-31"
+   }
+  ],
   "compared": [
    "water cut (WWCT)",
    "gas-oil ratio (WGOR)",
@@ -58,7 +64,7 @@
     "WCONHIST:ORAT": 3
    }
   },
-  "imposed": "Producers are on history control (WCONHIST: ORAT, later RESV by WHISTCTL): the oil rate, or the reservoir volume rate, is given to the model, so oil rate and cumulative oil are not tests of the model.",
+  "imposed": "Every producer is on history control. WCONHIST names ORAT, but WHISTCTL RESV, set before the first of the 339 history dates, switches all of them to the observed reservoir-volume rate: the model is given the measured oil, water and gas rates as one voidage rate, and injectors are on water-rate control. Oil rate is therefore close to the history by construction (VD-9: FOPT against FOPTH) and is not a test of the model; water cut, gas-oil ratio and bottom-hole pressure are.",
   "pass": true
  },
  "VD-14": {
@@ -170,7 +176,7 @@
   ],
   "MAPUNITS": "METRES",
   "crs": "EPSG:23031 (ED50 / UTM 31N)",
-  "crs_basis": "MAPAXES carries no CRS name. It is taken as the CRS of every other Volve file (G1) and is tested by VD-6 and VD-7: perforations land in their completion cells and the model top follows the official Top Hugin.",
+  "crs_basis": "MAPAXES carries no CRS name. It is taken as the CRS of every other Volve file (G1) and is tested by VD-6 (perforation tops land in or next to their own completion cells) and by the shift search in VD-7 (no lateral offset of the grid fits Top Hugin materially better).",
   "handedness": "left",
   "j_axis": "local y points south (MAPAXES); J increases to the north, as GDORIENT INC INC with LEFT handedness says",
   "origin": [
@@ -570,6 +576,15 @@
      "surface_median_abs_m": 0.25
     },
     "columns_in_block": 2333,
+    "lateral_shift_search": {
+     "at_zero_median_abs_m": 17.31,
+     "best": {
+      "dE": 50,
+      "dN": -25,
+      "median_abs_m": 16.04
+     },
+     "grid_m": "dE, dN from -150 to 150 m in 25 m steps; every 7th Top Hugin node in the block"
+    },
     "max": 146.22,
     "median": 3.99,
     "median_abs": 15.18,
@@ -607,7 +622,8 @@
   },
   "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
   "pass": false,
-  "rule": "median |grid top - Top Hugin| <= 10.0 m in the scene block",
+  "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the unflagged well picks the model top is within about 3 m at most wells, while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
+  "rule": "median |grid top - Top Hugin| <= 10.0 m in the scene block (P)",
   "tol_median_abs_m": 10.0
  },
  "VD-8": {

@@ -286,7 +286,7 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
     checks["VD-5"] = {"MAPAXES": [round(float(v), 3) for v in g.mapaxes], "MAPUNITS": g.mapunits, "origin": [round(float(v), 3) for v in o],
                       "x_axis": [round(float(v), 6) for v in ex], "y_axis": [round(float(v), 6) for v in ey], "GDORIENT": g.gdorient,
                       "handedness": g.handedness(), "crs": "EPSG:23031 (ED50 / UTM 31N)",
-                      "crs_basis": "MAPAXES carries no CRS name. It is taken as the CRS of every other Volve file (G1) and is tested by VD-6 and VD-7: perforations land in their completion cells and the model top follows the official Top Hugin.",
+                      "crs_basis": "MAPAXES carries no CRS name. It is taken as the CRS of every other Volve file (G1) and is tested by VD-6 (perforation tops land in or next to their own completion cells) and by the shift search in VD-7 (no lateral offset of the grid fits Top Hugin materially better).",
                       "j_axis": "local y points south (MAPAXES); J increases to the north, as GDORIENT INC INC with LEFT handedness says",
                       "pass": g.mapunits == "METRES" and g.handedness() == "left" == g.gdorient[-1].lower()}
 
@@ -413,11 +413,23 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
                              "top_hugin_surface_minus_pick_m": round(st - z_, 2) if np.isfinite(st) else None})
     mp = np.array([x["model_top_minus_pick_m"] for x in at_picks])
     sp = np.array([x["top_hugin_surface_minus_pick_m"] for x in at_picks if x["top_hugin_surface_minus_pick_m"] is not None])
+    shifts = []
+    tsel = top[(tx > BLOCK["x0"]) & (tx < BLOCK["x1"]) & (tz > BLOCK["z0"]) & (tz < BLOCK["z1"])][::7]
+    for dx in range(-150, 151, 25):
+        for dy in range(-150, 151, 25):
+            dd = model_top(tsel[:, 2] + dx, tsel[:, 3] + dy) - tsel[:, 4]
+            dd = dd[np.isfinite(dd)]
+            shifts.append((float(np.median(np.abs(dd))), dx, dy))
+    shifts.sort()
+    zero = next(x for x in shifts if x[1] == 0 and x[2] == 0)
+    geo["lateral_shift_search"] = {"grid_m": "dE, dN from -150 to 150 m in 25 m steps; every 7th Top Hugin node in the block",
+                                   "best": {"median_abs_m": q(shifts[0][0]), "dE": shifts[0][1], "dN": shifts[0][2]}, "at_zero_median_abs_m": q(zero[0])}
     geo["at_unflagged_well_picks"] = {"n": len(at_picks), "model_median_abs_m": q(np.median(np.abs(mp))), "surface_median_abs_m": q(np.median(np.abs(sp))) if len(sp) else None,
                                       "picks": at_picks}
     checks["VD-7"] = {"model_minus_top_hugin_m": {"grid_top": geo, "uppermost_active_cell": actv},
                       "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
-                      "rule": f"median |grid top - Top Hugin| <= {VD7_TOL_M} m in the scene block", "tol_median_abs_m": VD7_TOL_M,
+                      "rule": f"median |grid top - Top Hugin| <= {VD7_TOL_M} m in the scene block (P)", "tol_median_abs_m": VD7_TOL_M,
+                      "reading": "The model's top layer follows an older interpretation than the official Top Hugin surface: at the unflagged well picks the model top is within about 3 m at most wells, while the official surface fits the picks to a fraction of a metre; no lateral shift fits better, so this is not a placement error.",
                       "pass": float(np.median(np.abs(dg))) <= VD7_TOL_M}
 
     # Summary vectors
@@ -446,8 +458,13 @@ def main(ecl_dir: str, geo_dir: str, xlsx: str, out_dir: str):
     for e in deck.events:
         if e.kind in ("WCONHIST", "WCONINJE"):
             ctl[e.data["well"]][f"{e.kind}:{e.data['control']}"] += 1
-    checks["VD-10"] = {"controls": {w: dict(c) for w, c in sorted(ctl.items())}, "WHISTCTL": "RESV (from the deck, after the 2010 schedule)",
-                       "imposed": "Producers are on history control (WCONHIST: ORAT, later RESV by WHISTCTL): the oil rate, or the reservoir volume rate, is given to the model, so oil rate and cumulative oil are not tests of the model.",
+    whist = [{"date": e.date.isoformat(), **e.data} for e in deck.events if e.kind == "WHISTCTL"]
+    checks["VD-10"] = {"controls": {w: dict(c) for w, c in sorted(ctl.items())}, "WHISTCTL": whist,
+                       "imposed": ("Every producer is on history control. WCONHIST names ORAT, but WHISTCTL "
+                                   + (whist[0]["control"] if whist else "?") + f", set before the first of the {len(deck.dates)} history dates, "
+                                   "switches all of them to the observed reservoir-volume rate: the model is given the measured oil, water and gas rates "
+                                   "as one voidage rate, and injectors are on water-rate control. Oil rate is therefore close to the history by construction "
+                                   "(VD-9: FOPT against FOPTH) and is not a test of the model; water cut, gas-oil ratio and bottom-hole pressure are."),
                        "compared": ["water cut (WWCT)", "gas-oil ratio (WGOR)", "bottom-hole pressure (WBHP)"],
                        "pass": True}
 

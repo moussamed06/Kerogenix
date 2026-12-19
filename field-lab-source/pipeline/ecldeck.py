@@ -25,7 +25,7 @@ NO_DATA = {"RUNSPEC", "GRID", "EDIT", "PROPS", "REGIONS", "SOLUTION", "SUMMARY",
 ONE_RECORD = {"DIMENS", "START", "PARALLEL", "WSEGDIMS", "EQLDIMS", "EQLOPTS", "ENDSCALE", "FAULTDIM",
               "TABDIMS", "REGDIMS", "TRACERS", "WELLDIMS", "NUPCOL", "VFPPDIMS", "VFPIDIMS", "NSTACK", "SMRYDIMS",
               "GRIDOPTS", "GRIDFILE", "MESSAGES", "MINPV", "PINCH", "RPTGRID", "RPTSCHED", "RPTRST", "RPTSOL",
-              "WHISTCTL", "LIFTOPT", "COMPORD_", "PRIORITY", "INCLUDE", "ROCK_", "SCALECRS"}
+              "LIFTOPT", "COMPORD_", "PRIORITY", "INCLUDE", "ROCK_", "SCALECRS"}
 
 
 def _strip(line: str) -> str:
@@ -229,6 +229,10 @@ def read(path: str | Path) -> Deck:
                         j_ = int(r[2]) if r[2] not in (None, "0") else ws.get("j")
                         deck.events.append(Event(state["now"], "COMPDAT", {"well": w, "i": i_, "j": j_, "k1": int(r[3]), "k2": int(r[4]),
                                                                            "status": (r[5] or "OPEN").upper(), "dir": r[12]}))
+                    continue
+                if kw == "WHISTCTL":
+                    r = expand(one_record()) + [None]
+                    deck.events.append(Event(state["now"], "WHISTCTL", {"control": (r[0] or "").upper(), "after_dates": len(deck.dates)}))
                     continue
                 if kw in ("WCONHIST", "WCONINJE", "WCONINJH", "WCONPROD"):
                     for rec in records_until_blank_slash():
