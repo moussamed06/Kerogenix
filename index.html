@@ -67,40 +67,51 @@
    </div>
    <div class="sc" id="floor0"><img class="sp" data-s="deck" alt=""><i id="pit"></i></div>
    <div class="sc" id="s2">
-    <img class="fr" data-l="s2-soil" alt="">
-    <img class="sp" data-s="hole26" alt=""><img class="sp" data-s="cas30" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt="">
-    <img class="fr" data-l="s2-near" alt="">
-   </div>
-   <div class="sc" id="s7">
-    <i id="shale"></i>
-    <img class="fr" data-l="s7-rock" alt="">
-    <div id="shots"></div>
-    <img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt="">
-    <div id="jets"></div>
-    <img class="fr" data-l="s7-near" alt="">
+    <div class="col" id="rock"><img class="fr" data-l="s2-soil" alt=""><img class="fr" data-l="s3-water" alt=""><img class="fr" data-l="s4-shale" alt=""><img class="fr" data-l="s5-deep" alt=""><img class="fr" data-l="s7-rock" alt=""></div>
+    <img class="fr" data-l="s2-near" alt=""><img class="fr" data-l="s4-near" alt=""><img class="fr" data-l="s7-near" alt="">
+    <img class="sp" data-s="fossil" alt="">
+    <div class="col" id="well"></div>
+    <div class="col" id="tool"><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt=""></div>
+    <div class="col" id="shots"></div><div class="col" id="lin"></div><div class="col" id="jets"></div>
    </div>
    <div class="sc" id="floor">
     <img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><img class="sp" data-s="rig-mast" alt="">
    </div>
    <img class="fr" id="near1" data-l="s1-near" alt="">
   </div>
-  <article class="say" id="t1" data-at="0">
+  <article class="say" id="t1">
    <h1><span class="vh">Kerogenix. </span>Scrolling drills the well.</h1>
    <div class="go"><button class="act" type="button" id="start">Start drilling</button><a href="quiz.html">Take the career quiz</a></div>
   </article>
-  <article class="say" id="t2" data-at=".385">
-   <h2>What is petroleum engineering?</h2>
-   <p>The 30&Prime; conductor goes in first, to 80 metres, so soft ground cannot cave in. The job starts as simply: getting energy out of rock, safely.</p>
-   <a class="more" href="what-is.html">Start with the basics</a>
-  </article>
-  <p class="say wait" id="tw">Scenes 3 to 6 are drilled here in the next stage.</p>
-  <article class="say" id="t7" data-at=".66">
-   <h2>The reservoir</h2>
-   <p>This is why the well exists. Between 3100 and 3260 metres, the sand holds oil.</p>
-  </article>
+  <div class="col" id="words">
+   <article class="say" id="t2">
+    <h2>What is petroleum engineering?</h2>
+    <p>The 30&Prime; conductor goes in first, to 80 metres, so soft ground cannot cave in. The job starts as simply: getting energy out of rock, safely.</p>
+    <a class="more" href="what-is.html">Start with the basics</a>
+   </article>
+   <article class="say" id="t3">
+    <h2>Seven specialties, one well.</h2>
+    <p>The 20&Prime; surface casing seals off the groundwater, down to 600 metres. Seven kinds of engineer share the work below it.</p>
+    <a class="more" href="specialties/index.html">See the specialties</a>
+   </article>
+   <article class="say" id="t4">
+    <h2>The software behind every line.</h2>
+    <p>Weak shale caves in, so 13&#8540;&Prime; casing holds it back to 1800 metres. Engineers lean on software the same way, one program for each job.</p>
+    <a class="more" href="tools.html">Browse the tools</a>
+   </article>
+   <article class="say" id="t5">
+    <h2>There is a place for you in this.</h2>
+    <p>The 9&#8541;&Prime; production casing lands at 2900 metres, just above the target. Internships, graduate programmes and scholarships are the way in.</p>
+    <a class="more" href="opportunities.html">Find opportunities</a>
+   </article>
+   <article class="say" id="t7">
+    <h2>The reservoir</h2>
+    <p>This is why the well exists. Between 3100 and 3260 metres, the sand holds oil.</p>
+   </article>
+  </div>
   <div class="sc" id="s8">
    <img class="fr" data-l="pore-oil" alt="">
-   <article class="say" id="t8" data-at="1">
+   <article class="say" id="t8">
     <div class="mid"><h2>Seven specialties got the well here.</h2>
     <p>Choose one.</p></div>
     <ol class="grains">
@@ -118,10 +129,13 @@
   <img class="sp" id="throat" data-s="throat" alt="" aria-hidden="true">
   <nav class="gauge" id="gauge" aria-label="Depth">
    <ol>
-    <li><a href="#trip" data-go="0"><span>Surface</span></a></li>
-    <li><a href="#t2" data-go=".385"><span>30&Prime; 80 m</span></a></li>
-    <li><a href="#t7" data-go=".66"><span>Reservoir 3100 m</span></a></li>
-    <li><a href="#t8" data-go="1"><span>Inside a pore</span></a></li>
+    <li><a href="#trip" data-go="t1"><span>Surface</span></a></li>
+    <li><a href="#t2" data-go="t2"><span>30&Prime; 80 m</span></a></li>
+    <li><a href="#t3" data-go="t3"><span>20&Prime; 600 m</span></a></li>
+    <li><a href="#t4" data-go="t4"><span>13&#8540;&Prime; 1800 m</span></a></li>
+    <li><a href="#t5" data-go="t5"><span>9&#8541;&Prime; 2900 m</span></a></li>
+    <li><a href="#t7" data-go="t7"><span>Reservoir 3100 m</span></a></li>
+    <li><a href="#t8" data-go="t8"><span>Inside a pore</span></a></li>
    </ol><i id="mark"></i>
   </nav>
   <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Stop" data-off="Auto-drill">Auto-drill</button></div>

@@ -1,21 +1,27 @@
 /* The journey down the well. One pinned stage over a tall scroll track; trip.js places everything. */
 .home{--paper:#f6efe2;--ink-t:#111;--say:#111;--oil:#ff5600}
-.trip{position:relative;height:1250vh;background:#2b2529}
+.trip{position:relative;height:900vh;background:#2b2529}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#d8b99b;contain:paint}
 .art,.sc{position:absolute;inset:0}
 .sc{visibility:hidden}
 .stage img{user-select:none;-webkit-user-drag:none;pointer-events:none}
 .fr,.sp{position:absolute;left:0;top:0;display:block;max-width:none;transform-origin:0 0}
 .stage img:not([src]){visibility:hidden!important}
-#pit,#shale{position:absolute;left:0;top:0;display:block}
+#pit{position:absolute;left:0;top:0;display:block}
+.col{position:absolute;left:0;top:0;width:100%;height:0;transform-origin:0 0}
+.sec,.sec div{position:absolute;overflow:hidden}
+.sec div{inset:0}
+.sec .run{overflow:visible}
+.sec img{position:absolute;left:0;max-width:none}
+#tool i{position:absolute;left:0;top:0;width:9px;height:7px;border-radius:45% 55% 50% 40%;background:#d9b78f}
+#tool i:nth-of-type(3n){background:#a87f63}#tool i:nth-of-type(4n){background:#8f9ab0}
 #pit{width:200px;height:200px;border-radius:50%;background:#171316;transform-origin:0 0}
-#shale{width:100%;background:#2b2529}
 #shots img,#jets img{position:absolute;left:0;top:0;transform-origin:0 50%}
 .word{position:absolute;margin:0;left:50%;top:0;font:800 100px/1 Inter,system-ui,sans-serif;letter-spacing:-.065em;color:#0007cb;white-space:nowrap;transform-origin:50% 50%;user-select:none}
 
 /* words sit straight on the picture */
 .say{position:absolute;margin:0;color:var(--say);opacity:0;pointer-events:none}
-.say.on{pointer-events:auto}
+.say.on,#words .say.on{pointer-events:auto}
 .say h1,.say h2{font-weight:700;font-size:clamp(34px,min(5vw,8.6vh),84px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .say p{font:500 clamp(16px,min(1.35vw,2.4vh),22px)/1.45 Inter,system-ui,sans-serif;margin-top:.9em;max-width:31em;text-wrap:pretty}
 .say a{color:inherit}
@@ -27,10 +33,9 @@
 .go a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:17px;text-underline-offset:.28em;text-decoration-thickness:2px}
 #t1{left:max(20px,4vw);bottom:4.6vh;color:var(--paper)}
 #t1 h1{font-size:clamp(28px,min(3.4vw,5.6vh),56px)}
-#t2{left:max(20px,6vw);top:33vh;width:min(43vw,760px)}
-#t7{left:43vw;top:max(72px,7.8vh);width:min(50vw,820px);color:var(--paper)}
+#words .say{pointer-events:none;left:max(20px,6vw);width:min(44vw,760px);opacity:1}
+#t4,#t5,#t7{color:var(--paper)}
 #t7 p{margin-top:.6em}
-#tw{left:43vw;top:46vh;color:var(--paper);font:500 clamp(16px,1.35vw,22px)/1.45 Inter,system-ui,sans-serif}
 #t8{inset:0;color:#111;visibility:visible}
 .mid{position:absolute;left:50%;top:50%;width:min(34vw,62vh);translate:-50% -50%;text-align:center}
 #t8 h2{font-size:clamp(30px,min(3.9vw,6.6vh),66px)}
@@ -53,7 +58,7 @@
 .gauge span{font:600 14px/1 Inter,sans-serif;padding:0 10px;opacity:0;transition:opacity .15s}
 .gauge a:hover span,.gauge a:focus-visible span{opacity:1}
 #mark{position:absolute;right:0;top:-6px;width:12px;height:12px;background:var(--oil);clip-path:polygon(0 0,100% 0,50% 100%);will-change:transform}
-.ctl{position:absolute;z-index:3;right:max(14px,1.6vw);bottom:4.6vh;display:flex;align-items:center;background:#111;color:#f6efe2;border-radius:3px;padding-left:16px;transition:opacity .15s}
+.ctl{position:absolute;z-index:3;right:max(14px,1.6vw);bottom:4.6vh;display:flex;align-items:center;background:#111;color:#f6efe2;border-radius:3px;padding-left:16px;transition:opacity .15s,visibility .15s}
 .m{font:500 clamp(20px,1.7vw,28px)/1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .ctl button{background:transparent;color:inherit;min-width:112px;border-radius:0 3px 3px 0}
 .ctl button:hover{background:#3a3236}
@@ -76,7 +81,6 @@
 :root[data-night] .trip{background:#0b0c1d}
 :root[data-night] .stage{background:#171d50}
 :root[data-night] .word{color:#f2eee4}
-:root[data-night] #shale{background:#0b0c1d}
 :root[data-night] #pit{background:#05060f}
 :root[data-night] .ctl{background:#f2eee4;color:#111}
 :root[data-night] .ctl button:hover{background:#d5d1c8}
@@ -87,18 +91,20 @@
  #t1{left:20px;right:20px;bottom:calc(100vh - 100svh + 20px)}
  #t1 h1{font-size:clamp(25px,6.9vw,52px)}
  .go{margin-top:12px;gap:4px 20px}
- #t2{left:20px;right:44px;width:auto;top:58vh}
- #t7,#tw{left:33vw;right:40px;width:auto;top:74px}
- #t7 h2{font-size:clamp(28px,8.2vw,64px)}
- #tw{top:46vh}
+ #words .say{pointer-events:none;left:36vw;right:34px;width:auto}
+ #words h2{font-size:clamp(27px,min(8vw,4.4vh),64px)}
  #t7 p{margin-top:.5em;line-height:1.35}
  .mid{top:max(74px,9vh);width:auto;left:28px;right:28px;translate:none}
  #t8 h2{font-size:clamp(28px,min(8.6vw,4.6vh),64px)}
  .mid p{font-size:clamp(17px,4.6vw,28px)}
  .gauge{right:6px;top:24vh;height:46vh;width:32px}
  .gauge a{min-width:32px;min-height:44px}
- .ctl{right:16px;bottom:calc(100vh - 100svh + 16px)}
- .ctl button{min-height:44px;min-width:104px;padding:0 14px;font-size:16px}
+ /* under the bit, clear of the words */
+ .ctl{left:10px;right:auto;padding-left:10px;bottom:calc(100vh - 100svh + 14px)}
+ .m{font-size:17px;min-width:4.3em}
+ .ctl button{min-height:44px;min-width:40px;width:40px;padding:0;font-size:0}
+ .ctl button:before{content:"";display:block;width:12px;height:14px;margin:auto;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+ .ctl button[aria-pressed=true]:before{clip-path:none;height:12px}
 }
 /* a phone on its side */
 @media (min-aspect-ratio:1/1) and (max-height:520px){
@@ -109,6 +115,7 @@
 /* no script: the first scene and all the words, in order */
 html:not(.js) .trip{height:auto}
 html:not(.js) .stage{position:static;height:auto;background:var(--bg);padding:90px 20px 40px}
-html:not(.js) .art,html:not(.js) .ctl,html:not(.js) .gauge,html:not(.js) .wait,html:not(.js) .stage img{display:none}
+html:not(.js) .art,html:not(.js) .ctl,html:not(.js) .gauge,html:not(.js) .stage img{display:none}
+html:not(.js) .col{position:static;height:auto}
 html:not(.js) .sc{position:static;visibility:visible}
 html:not(.js) .say,html:not(.js) .say *{position:static!important;translate:none!important;width:auto!important;opacity:1;color:var(--ink)!important;text-align:start!important}
