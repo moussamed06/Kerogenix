@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded',function(){
 function link(u,t){u=PP.url(u);return u?'<a href="'+PP.esc(u)+'" rel="noopener">'+PP.esc(t)+'</a>':PP.esc(t)}
 function fill(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;PP.stackLabels(e||document)}
 function fail(e){console.warn(e.message);var s=document.getElementById('sources-list');if(s)s.innerHTML='<li><span>Sources could not be loaded. See the data folder.</span></li>'}
-var FILES=['outlook','companies','tools','countries','specialties','logos'];
+var FILES=['outlook','environment','companies','tools','countries','specialties','logos'];
 function walk(o,out,ctx){
  if(Array.isArray(o)){o.forEach(function(x){walk(x,out,ctx)});return}
  if(!o||typeof o!=='object')return;
