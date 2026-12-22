@@ -16,8 +16,9 @@
 | G4.5c well logs | **Approved** (19 Dec) with D1–D6 as proposed; CI green on 9fa6c59 (bench −0.9%). Report: `g4.5c/G4.5c-gate-report.md` |
 | G4.5d pilot | **Approved** (21 Dec): D1 to D6 as proposed. Report: `g4.5d/G4.5d-pilot-report.md` |
 | G4.5d conversion | **Built**, approved in advance (21 Dec). Whole model, 3 properties, 29 dates. Report: `g4.5d/G4.5d-conversion-report.md` |
-| G4.5e, G5 | **Built and reviewed**; approved in advance (21 Dec). Reports: `g4.5e/G4.5e-gate-report.md`, `g5/G5-gate-report.md`. Merging to `main` still needs the owner's explicit ask |
-| Journey "From the drill to the car" | All nine stops built in `journey-source/`; waiting for the owner's look. Brief: `../journey-brief.md` |
+| G4.5e, G5 | **Built and reviewed**; approved in advance (21 Dec). Reports: `g4.5e/G4.5e-gate-report.md`, `g5/G5-gate-report.md`. **Merged to `main` and live** (22 Dec, 498e777) |
+| Journey "From the drill to the car" | All nine stops built in `journey-source/`; page live (22 Dec). Brief: `../journey-brief.md` |
+| Milestone 2, M2a inventory | Report `m2/M2a-inventory-report.md`: waits for the owner's decision on the download list. Formation tops are built |
 
 ## Open owner decisions
 
@@ -27,7 +28,7 @@
 
 - G45-0-BP was declined: `main` has no branch protection. Before trusting a bench result, run `git log -- docs/bench/ci-baseline.json .github/workflows/field-lab.yml field-lab-source/scripts/bench-compare.mjs` and account for every change.
 
-- No Volve file is downloaded until the owner approves the G4.5a download list.
+- No Volve file is downloaded until the owner approves its download list (G4.5a: approved; M2a: open).
 - Never ask for or store a token in chat. Credentials go in the environment settings. The owner's Databricks token was pasted in chat on 18 Dec; it must be **revoked** (Settings → Developer → Access tokens).
 - Gate reports get an independent subagent review before any approval request.
 - Burial history, source rock, maturity and migration are labelled as scenarios or illustrative, with sources. Nothing is shown as a Volve measurement without its source.
