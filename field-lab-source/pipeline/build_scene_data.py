@@ -6,7 +6,7 @@ E 435049.98, N 6478563.52 (ED50 / UTM 31N, EPSG:23031), y = 0 at MSL; x = east, 
 import sys, json, hashlib
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from tiff import read_float_tiff
 import pyproj
 
 SAMPLE, TIF, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
@@ -46,8 +46,8 @@ surface = {"id": "top_hugin", "name": "Top Hugin Fm (depth)", "class": "interpre
            "rows": len(il), "cols": len(xl), "nodes": grid}
 
 # EMODnet bathymetry: WGS84 cell centres -> ED50 / UTM 31N via EPSG:1133 (as named T1133 in the horizon header)
-im = Image.open(TIF); z = np.array(im, dtype=float)
-mt = im.tag_v2[34264]; dx, x0, dy, y0 = mt[0], mt[3], mt[5], mt[7]
+z, tags = read_float_tiff(TIF.read_bytes())
+mt = tags[34264]; dx, x0, dy, y0 = mt[0], mt[3], mt[5], mt[7]
 h, w = z.shape
 lon = x0 + (np.arange(w) + 0.5) * dx; lat = y0 + (np.arange(h) + 0.5) * dy
 LON, LAT = np.meshgrid(lon, lat)

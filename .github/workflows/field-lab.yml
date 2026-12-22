@@ -128,8 +128,9 @@ jobs:
             files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             echo "$files"
             # Fail safe: an empty list or any non-documentation file means the bench runs.
-            if [ -n "$files" ] && ! echo "$files" | grep -qvE '^(docs/|[^/]+\.md$|.*\.md$)' \
-               && ! echo "$files" | grep -qE '^docs/bench/'; then
+            # No pipes: with pipefail, grep -q closing a long list early broke the pipe and read as "documentation only".
+            if [ -n "$files" ] && ! grep -qvE '^(docs/|[^/]+\.md$|.*\.md$)' <<< "$files" \
+               && ! grep -qE '^docs/bench/' <<< "$files"; then
               docs_only=true
             fi
           fi

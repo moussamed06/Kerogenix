@@ -21,7 +21,7 @@ try {
     await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce${load}`)
     await p.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 90000 })
     const mem = async () => { await p.waitForTimeout(700); return p.evaluate(() => ({ ...window.__FL_GL__.info.memory })) }
-    const slider = p.locator('.fl-ve-ctl input')
+    const slider = p.getByRole('slider', { name: 'Vertical exaggeration' })
     const start = await mem()
     const seen = []
     for (let i = 0; i < 10; i++) { await slider.fill(String(2 + (i % 4))); seen.push(await mem()) }
