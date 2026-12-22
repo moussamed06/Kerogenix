@@ -8,7 +8,7 @@ function blob(x,y,rx,ry,seed,rough=.12,n=9){const r=rng(seed),ph=r()*6.28,pts=[]
 function stone(P,x,y,rx,ry,seed,c,cs,cl,rough){const p=poly(blob(x,y,rx,ry,seed,rough));P.fill(p,c);const bb=[x-rx*1.2,y-ry*1.2,rx*2.4,ry*2.4];P.shade(p,cs,{l:[x-rx*.3,y-ry*.4,x+rx*.5,y+ry]},[[0,0],[.45,.3],[1,1]],{bb});P.shade(p,cl,{l:[x-rx*.4,y-ry,x,y]},[[0,.85],[1,0]],{bb});return p}
 ART['s2-soil']={sizes:LU,q:.76,paint(P,C,{w,h,port,night}){
   const s=C.soil;P.fill(rect(0,0,w,h),s[0]);
-  const Y=port?[0,.2,.33,.53,.9]:[0,.17,.31,.74,.9];
+  const Y=port?[0,.15,.27,.8,.92]:[0,.17,.31,.74,.9];
   /* loose dune sand, then gravel, clay, a deep calm bed for the words, weathered limestone */
   P.shade(rect(0,0,w,h*Y[1]+60),s[1],{l:[0,0,0,h*Y[1]+40]},[[0,.1],[1,.8]]);
   const g=band(P,h*Y[1],16,3);const G=under(P,g);P.fill(G,s[3]);P.shade(G,s[4],{l:[0,h*Y[1],0,h*Y[2]]},[[0,.1],[1,.8]]);
@@ -19,9 +19,9 @@ ART['s2-soil']={sizes:LU,q:.76,paint(P,C,{w,h,port,night}){
   P.clip(K,q=>{for(let i=1;i<7;i++){const y=lerp(h*Y[2],h*Y[3],i/7),b=band(P,y,13,30+i);q.setLineDash([w*(.1+i%3*.09),w*.05,w*.02,w*.07]);P.line(poly(b,false),hex(s[1],.55),2.2);q.setLineDash([])}});
   const l=band(P,h*Y[3],22,14),M=under(P,l);P.fill(M,s[5]);P.shade(M,s[3],{l:[0,h*Y[3],0,h]},[[0,.05],[1,.7]]);P.line(poly(l,false),hex(s[4],.8),3);
   /* limestone: massive beds cut by a few joints, each block weathered on one side */
-  { let y=h*Y[3]-10,j=0;const end=h*Y[4]+40;P.clip(M,g=>{while(y<end){const H=46+r()*44,lo=band(P,y+H,7,140+j,300);let x=-r()*260;while(x<w+40){const W=150+r()*330,sl=(r()-.5)*26,q=poly([[x,y-12],[x+W,y-12],[x+W+sl,y+H+12],[x,y+H+12]]);P.fill(q,mix(s[5],r()>.5?s[2]:s[3],r()*.42));P.shade(q,s[4],{l:[x+W*.35,y,x+W+10,y+H*.7]},[[0,0],[1,.62]],{bb:[x-30,y-14,W+60,H+30]});P.line(poly([[x+W,y-12],[x+W+sl,y+H+12]],false),hex(s[4],.75),2.4);x+=W}
+  { let y=h*Y[3]-10,j=0;const end=h*Y[4]+40;P.clip(M,g=>{while(y<end){const H=46+r()*44,lo=band(P,y+H,7,140+j,300);let x=-r()*260;while(x<w+40){const W=420+r()*900,sl=(r()-.5)*60,q=poly([[x,y-12],[x+W,y-12],[x+W+sl,y+H+12],[x,y+H+12]]);P.fill(q,mix(s[5],r()>.5?s[2]:s[3],r()*.2));P.shade(q,s[4],{l:[x+W*.35,y,x+W+10,y+H*.7]},[[0,0],[1,.4]],{bb:[x-30,y-14,W+60,H+30]});P.line(poly([[x+W,y-12],[x+W+sl,y+H+12]],false),hex(s[4],.75),2.4);x+=W}
     P.line(poly(lo,false),hex(s[4],.85),3);y+=H;j++}})}
-  const z=band(P,h*Y[4],26,19),Z=under(P,z);P.fill(Z,s[4]);P.shade(Z,C.shale[0],{l:[0,h*Y[4],0,h]},[[0,.1],[1,.95]]);
+  const z=band(P,h*Y[4],26,19),Z=under(P,z);P.fill(Z,s[4]);P.shade(Z,C.shale[0],{l:[0,h*Y[4],0,h*.985]},[[0,.1],[1,1]]);
   /* roots of a desert shrub reaching down from the surface */
   const root=(x,y,a,L,t)=>{if(L<16)return;const p=new Path2D(),x2=x+Math.cos(a)*L,y2=y+Math.sin(a)*L,q=(r()-.5)*L*.5;p.moveTo(x,y);p.quadraticCurveTo((x+x2)/2+q,(y+y2)/2,x2,y2);P.line(p,s[4],t);root(x2,y2,a+(r()-.3)*.6,L*.74,t*.7);if(r()>.35)root(x2,y2,a-(r()-.1)*.9,L*.6,t*.55)};
   if(port){root(150,-20,1.45,90,9);root(960,-20,1.7,70,7)}else{root(230,-20,1.45,96,10);root(860,-20,1.6,76,7);root(1790,-20,1.75,90,9)}
@@ -49,17 +49,28 @@ ART['hole26']={sizes:{1:560},box:[280,1500],q:.8,paint(P,C){const W=wave(5),L=[]
   const p=poly([...L,...R.reverse()]);P.fill(p,C.mud);P.shade(p,C.hole,{l:[20,0,260,0]},[[0,1],[.3,.25],[.62,.05],[1,.95]]);P.line(poly(L,false),C.hole,4);P.line(poly(R,false),C.hole,4)}};
 ART['pipe']={sizes:{1:240},box:[120,1500],q:.84,paint(P,C){const c=60;V(P,c-22,44,0,1500,C.steel);P.shade(rect(c-22,0,44,1500),C.iron,{l:[c-22,0,c+22,0]},[[0,.95],[.3,.1],[.55,.2],[1,1]]);V(P,c-9,6,0,1500,C.steelL);
   for(const y of [40,420,800,1180]){const p=poly([[c-22,y-26],[c-31,y],[c-31,y+92],[c-22,y+118],[c+22,y+118],[c+31,y+92],[c+31,y],[c+22,y-26]]);P.fill(p,C.steelD);P.shade(p,C.steel,{l:[c-31,0,c+31,0]},[[0,0],[.35,1],[.7,.1],[1,0]]);V(P,c-13,7,y,92,C.steelL);V(P,c-31,62,y+44,2.6,C.iron)}}};
-/* a 26-inch milled-tooth tricone bit. Orange, because it is the thing you are driving */
-ART['bit26']={sizes:{1:760},box:[270,340],q:.86,paint(P,C){const c=135,O=C.orange,D=C.oil[3],K=C.oil[4],L=C.oil[0];
-  V(P,c-34,68,0,46,C.steelD);V(P,c-14,10,0,46,C.steelL);
-  const b=poly([[c-34,40],[c+34,40],[c+40,66],[c+96,116],[c+113,140],[c+113,214],[c+66,226],[c,196],[c-66,226],[c-113,214],[c-113,140],[c-96,116],[c-40,66]]);P.fill(b,O);P.shade(b,D,{l:[c-60,0,c+116,0]},[[0,0],[.4,.12],[1,1]]);P.shade(b,L,{l:[c-116,0,c-50,0]},[[0,0],[.35,.95],[1,0]]);
-  for(const s of [-1,1]){P.fill(poly([[c+s*113,142],[c+s*113,212],[c+s*92,216],[c+s*90,132]]),s<0?D:K);for(let i=0;i<4;i++)P.fill(disc(c+s*102,154+i*15,3.4),C.steelL)}
-  P.fill(poly([[c-60,215],[c,190],[c+60,215],[c,262]]),K);P.fill(poly([[c-18,118],[c+18,118],[c+13,164],[c-13,164]]),K);P.fill(disc(c,142,8),C.hole); /* jet nozzle */
-  const cone=(x,y,rot,k,sh)=>{const g=P.g,q=P.og;for(const G of [g,q]){G.save();G.translate(x,y);G.rotate(rot);G.scale(k,k)}
-    const T=(yy,ww,n,l)=>{for(let i=0;i<n;i++){const X=lerp(-ww,ww,(i+.5)/n),e=1-Math.abs(X/ww)*.25;P.fill(poly([[X-ww/n*.72,yy],[X-ww/n*.24,yy+l*e],[X+ww/n*.24,yy+l*e],[X+ww/n*.72,yy]]),i>n*.6?K:D)}};
-    const p=poly([[-66,-26],[66,-26],[58,6],[36,34],[12,52],[-12,52],[-36,34],[-58,6]]);T(4,60,8,20);T(30,40,6,19);T(48,17,3,17);P.fill(p,sh?D:O);P.fill(poly([[-66,-26],[-20,-26],[-16,50],[-36,34],[-58,6]]),sh?O:L);P.fill(poly([[30,-26],[66,-26],[58,6],[36,34],[20,46]]),sh?K:D);
-    for(const [yy,ww] of [[-8,62],[16,50],[36,33]])P.line(poly([[-ww,yy],[ww,yy]],false),K,3);for(const G of [g,q])G.restore()};
-  cone(c,246,0,.9,true);cone(c-56,232,.36,1,false);cone(c+56,232,-.36,1,false);
+/* a 26-inch tricone insert bit. Orange, because it is the thing you are driving */
+ART['bit26']={sizes:{1:900},box:[270,340],q:.88,paint(P,C){const c=135,O=C.orange,D=C.oil[3],K=C.oil[4],L=C.oil[0],pt=(a)=>a.map(([x,y])=>[c+x,y]);
+  /* pin and shank */
+  P.fill(rect(c-33,0,66,52),C.steelD);P.shade(rect(c-33,0,66,52),C.steel,{l:[c-33,0,c+33,0]},[[0,0],[.3,1],[.65,.1],[1,0]]);P.fill(rect(c-13,0,7,52),C.steelL);P.fill(rect(c-37,30,74,7),C.iron);
+  /* a stud: domed carbide insert */
+  const stud=(x,y,r)=>{P.fill(disc(x+r*.18,y+r*.24,r*1.12),K);P.fill(disc(x,y,r),C.steel);P.fill(disc(x-r*.2,y-r*.22,r*.62),C.steelL)};
+  /* third cone, behind */
+  const back=poly(curve(pt([[-60,196],[-56,262],[-22,300],[22,300],[56,262],[60,196]]),8));for(const x of [-26,0,26])stud(c+x,300-Math.abs(x)*.16,7);P.fill(back,K);
+  /* body: shoulders running into two legs */
+  const body=poly(curve(pt([[-34,48],[-38,70],[-70,96],[-104,126],[-114,160],[-115,214],[-100,238],[-70,232],[-44,206],[0,196],[44,206],[70,232],[100,238],[115,214],[114,160],[104,126],[70,96],[38,70],[34,48]]),8));
+  P.fill(body,O);P.shade(body,D,{l:[c-40,0,c+116,0]},[[0,0],[.45,.2],[1,1]]);P.shade(body,L,{l:[c-116,60,c-30,110]},[[0,.1],[.4,.95],[1,0]]);P.shade(body,K,{l:[0,170,0,240]},[[0,0],[1,.55]]);
+  /* junk slots between the legs, nozzle in the middle */
+  for(const s of [-1,1]){const j=poly(curve(pt([[s*30,92],[s*42,128],[s*40,176],[s*32,204]]),8),false);P.line(j,K,7);P.line(j,D,2.4)}
+  P.fill(poly(pt([[-19,120],[19,120],[15,166],[-15,166]])),K);P.fill(disc(c,142,11),C.steel);P.fill(disc(c,142,7),C.hole);
+  for(const s of [-1,1])for(let i=0;i<4;i++)stud(c+s*104,150+i*17,4);
+  /* the two front cones: heel row at the wall, nose toward the middle, studs in rows round each */
+  for(const s of [-1,1]){const rim=pt([[s*114,214],[s*117,252],[s*98,296],[s*58,322],[s*16,320]]);curve(rim,3).forEach(([x,y],i)=>stud(x+s*(i<7?2.5:0),y+(i>5?3:0),7.4));
+    const cone=poly(curve(pt([[s*62,206],[s*106,204],[s*115,236],[s*98,290],[s*58,316],[s*14,316],[s*3,292],[s*20,246],[s*62,206]]),10));
+    P.fill(cone,O);P.shade(cone,L,{l:s<0?[c-116,210,c-40,290]:[c+4,250,c+60,300]},[[0,1],[1,0]]);P.shade(cone,D,{l:s<0?[c-70,240,c,320]:[c+40,220,c+118,300]},[[0,0],[1,1]]);
+    /* grooves between the rows */
+    for(const [a,b,d] of [[[94,206],[88,262],[62,312]],[[66,212],[58,262],[36,314]],[[40,232],[34,272],[18,312]]])P.line(poly(curve(pt([[s*a[0],a[1]],[s*b[0],b[1]],[s*d[0],d[1]]]),8),false),K,3.4);
+    for(const [x,y,r] of [[103,222,6.4],[102,246,6.8],[93,270,6.8],[80,292,6.2],[79,222,6.6],[76,246,7],[67,271,7],[52,296,6.4],[53,230,6.4],[48,254,6.8],[40,278,6.6],[28,300,5.6],[24,262,5.4],[19,284,5.2]])stud(c+s*x,y,r)}
 }};
 /* ---- the reservoir, 3030 to 3290 m down the frame ---- */
 window.ZR=d=>(d-3030)/260; /* depth to fraction of frame height, shared with the page */
@@ -87,9 +98,11 @@ ART['cas7']={sizes:{1:620},box:[270,1300],q:.8,paint(P,C){const c=135;string(P,C
   V(P,c-40,80,0,1300,C.steelD);P.shade(rect(c-40,0,80,1300),C.steel,{l:[c-40,0,c+40,0]},[[0,0],[.3,.95],[.6,.15],[1,0]]);V(P,c-22,6,0,1300,C.steelL);
   for(let i=0;i<22;i++){const y=30+i*60,x=c+[-24,0,24,0][i%4];P.fill(disc(x,y,13),C.iron);P.fill(disc(x,y,9.5),C.steel);P.fill(disc(x,y,5),C.hole)}
 }};
+/* the foot of the liner */
+ART['shoe7']={sizes:{1:620},box:[270,420],q:.8,paint(P,C){string(P,C,{cx:135,hole:221,od:182,wall:15,shoe:380,seed:9})}};
 /* one perforation: through steel and cement, tapering into the sand, filling with oil */
-ART['shot']={sizes:{1:1100},box:[620,150],q:.84,paint(P,C){const y=75,W=wave(12),a=[],b=[];for(let i=0;i<=40;i++){const t=i/40,k=lerp(25,3,t**.8)+W(i*.7)*2.6*(1-t);a.push([t*590,y-k]);b.push([t*590,y+k+W(i*.6+50)*2])}
-  const halo=(k)=>poly([...a.map(([x,Y])=>[x,y-(y-Y)*k-6]),[612,y],...b.slice().reverse().map(([x,Y])=>[x,y+(Y-y)*k+6])]);P.shade(halo(2.3),C.oil[2],{l:[0,0,620,0]},[[0,.25],[.5,.6],[1,.8]]);P.fill(halo(1.3),C.oil[4]);
-  const t=poly([...a,...b.slice().reverse()]);P.fill(t,C.oil[2]);P.shade(t,C.oil[0],{l:[0,y-24,0,y+16]},[[0,.95],[1,0]]);P.shade(t,C.oil[3],{l:[0,y,0,y+26]},[[0,0],[1,1]])}};
+ART['shot']={sizes:{1:1100},box:[620,150],q:.84,paint(P,C){const y=75,W=wave(12),a=[],b=[];for(let i=0;i<=40;i++){const t=i/40,k=lerp(14,2.2,t**.7)+W(i*.7)*1.7*(1-t);a.push([t*590,y-k]);b.push([t*590,y+k+W(i*.6+50)*1.3])}
+  const halo=(k)=>poly([...a.map(([x,Y])=>[x,y-(y-Y)*k-6]),[612,y],...b.slice().reverse().map(([x,Y])=>[x,y+(Y-y)*k+6])]);P.shade(halo(3),C.oil[1],{l:[0,0,620,0]},[[0,.75],[.6,.6],[1,.35]]);P.shade(halo(2),C.oil[2],{l:[0,0,620,0]},[[0,.8],[1,.6]]);P.fill(halo(1.22),C.oil[4]);
+  const t=poly([...a,...b.slice().reverse()]);P.fill(t,C.oil[2]);P.shade(t,C.oil[0],{l:[0,y-14,0,y+9]},[[0,.95],[1,0]]);P.shade(t,C.oil[3],{l:[0,y,0,y+15]},[[0,0],[1,1]])}};
 /* the jet, a flat star of light at the pipe wall */
 ART['jet']={sizes:{1:500},box:[260,200],q:.86,paint(P,C){const r=rng(3),p=[];for(let i=0;i<22;i++){const a=i/22*6.283,k=i%2?.32:.7+r()*.3;p.push([110+Math.cos(a)*k*(Math.cos(a)>0?145:90),100+Math.sin(a)*k*78])}P.fill(poly(p),C.oil[0]);P.fill(poly(p.map(([x,y])=>[110+(x-110)*.62,100+(y-100)*.62])),C.sun)}};

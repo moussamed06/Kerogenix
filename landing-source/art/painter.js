@@ -17,7 +17,7 @@ window.disc=(x,y,r)=>{const p=new Path2D();p.arc(x,y,r,0,2*Math.PI);return p};
 
 const NZ=1024;let noise=null;
 function mkNoise(){const r=rng(7),w=new Float32Array(NZ*NZ);for(let i=0;i<w.length;i++)w[i]=r();
-  const b=new Float32Array(w.length);for(let y=0;y<NZ;y++)for(let x=0;x<NZ;x++){const X=(x+1)%NZ,Y=(y+1)%NZ;b[y*NZ+x]=(w[y*NZ+x]+w[y*NZ+X]*.8+w[Y*NZ+x]*.8+w[Y*NZ+X]*.6)/3.2}
+  const b=new Float32Array(w.length);for(let y=0;y<NZ;y++)for(let x=0;x<NZ;x++){const X=(x+1)%NZ,Y=(y+1)%NZ;b[y*NZ+x]=(w[y*NZ+x]+w[y*NZ+X]*.45+w[Y*NZ+x]*.45+w[Y*NZ+X]*.2)/2.1}
   const s=Float32Array.from(b).sort(),N=s.length;noise=new Float32Array(N);for(let i=0;i<N;i++){let lo=0,hi=N;const v=b[i];while(lo<hi){const m=lo+hi>>1;s[m]<v?lo=m+1:hi=m}noise[i]=lo/N}}
 
 window.Painter=class{
@@ -26,13 +26,13 @@ window.Painter=class{
   fill(path,color){this.g.fillStyle=color;this.g.fill(path);return this}
   line(path,color,w,cap='round'){const g=this.g;g.strokeStyle=color;g.lineWidth=w;g.lineCap=cap;g.lineJoin='round';g.stroke(path);return this}
   /* stipple shading: grad {l:[x0,y0,x1,y1]} or {r:[x,y,r0,r1]}, stops [[t,alpha]..]; bb limits the work */
-  shade(path,color,grad,stops,{amt=.72,soft=2.6,bb,op='source-over'}={}){
+  shade(path,color,grad,stops,{amt=.5,soft=1.7,bb,op='source-over'}={}){
     const G=this.og,s=this.s,W=this.c.width,H=this.c.height;G.save();G.setTransform(1,0,0,1,0,0);G.clearRect(0,0,W,H);G.restore();
     const g=grad.l?G.createLinearGradient(...grad.l):G.createRadialGradient(grad.r[0],grad.r[1],grad.r[2],grad.r[0],grad.r[1],grad.r[3]);
     for(const [t,a] of stops)g.addColorStop(t,hex(color,a));G.fillStyle=g;G.fill(path);
     const [x,y,w,h]=bb?[Math.max(0,Math.floor(bb[0]*s)),Math.max(0,Math.floor(bb[1]*s)),Math.ceil(bb[2]*s),Math.ceil(bb[3]*s)]:[0,0,W,H];
     const ww=Math.min(w,W-x),hh=Math.min(h,H-y);if(ww<1||hh<1)return this;
-    const im=G.getImageData(x,y,ww,hh),d=im.data,q=s>1.5?.62:1; /* finer sampling at high resolution keeps the dot the same size on screen */
+    const im=G.getImageData(x,y,ww,hh),d=im.data,q=1;
     for(let j=0;j<hh;j++){const ny=((((j+y)*q)|0)&1023)*NZ;for(let i=0;i<ww;i++){const k=(j*ww+i)*4+3,a=d[k];if(!a||a===255)continue;
       const v=a/255,vv=v*(1+1/soft)-.5/soft,n=noise[ny+(((i+x)*q|0)&1023)];let t=(vv-n)*soft+.5;t=t<0?0:t>1?1:t;d[k]=255*(v+(t-v)*amt)}}
     G.putImageData(im,x,y);const M=this.g;M.save();M.setTransform(1,0,0,1,0,0);M.globalCompositeOperation=op;M.drawImage(this.o,x,y,ww,hh,x,y,ww,hh);M.restore();return this}
