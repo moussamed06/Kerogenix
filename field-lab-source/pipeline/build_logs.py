@@ -219,7 +219,10 @@ def dlis_datum(rec, output, klogh_new):
         return no("no accepted KLOGH_NEW file to compare with")
     if not np.array_equal(rec["depth"], output["depth"]):
         return no("the two DLIS files of the well do not share their depths")
-    lg = lambda r, m: np.log10(np.clip(next(c["values"] for c in r["curves"] if c["mnemonic"] == m), 1e-3, None))   # noqa: E731
+
+    def lg(r, m):   # permeability only, for the comparison: below 0.001 mD counts as 0.001, so that zeros have a logarithm; gaps stay NaN
+        v = np.asarray(next(c["values"] for c in r["curves"] if c["mnemonic"] == m), dtype=float)
+        return np.log10(np.where(v < 1e-3, 1e-3, v))
     a, b = lg(output, "KLOGH"), lg(klogh_new, "KLOGH_NEW")
 
     def corr(shift):

@@ -70,6 +70,9 @@ jobs:
       - run: python -m pip install -r pipeline/requirements.txt
       - name: Every Python licence on the allow-list (GPL, LGPL, AGPL and unknown fail)
         run: python scripts/py-licenses.py pipeline/requirements.txt ${{ runner.temp }}/py-licenses.json
+      # Tests that need the raw Volve files skip themselves here.
+      - name: Data pipeline tests
+        run: python -m pytest -q pipeline
 
   accessibility:
     runs-on: ubuntu-latest

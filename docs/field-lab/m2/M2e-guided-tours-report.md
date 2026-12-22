@@ -31,6 +31,8 @@ No new file was downloaded and no new data was added.
 
 - **Site-wide:** the sidebar's coloured tiles, shown when a partner's logo does not load, had too little contrast for white letters (2.9:1 for yellow). They are darker now, at least 4.9:1 for every colour. This closes the site item open since G4.
 
+- **A failing pipeline test, from M2d:** one line of the log pipeline broke the rule against clipping values, which exists for the thickness data. The line only prepared permeability for a comparison and changed no result, but the test failed, and GitHub's checks never ran that test suite. The line is rewritten with identical output, and the pipeline tests are now part of the checks.
+
 **Independent review.** It checked every value of both tours against the data and found them right. It found 13 points, all corrected before this version: the logs tour could show another well's logs after the F-14 tour; one sentence on the oil's path was wrong; the test compared less than it claimed; the reading line did not always move; a button did nothing during the logs tour; a link with `step=1.5` crashed the page; and wording here and in the tours.
 
 ## 4. Checks
@@ -40,6 +42,7 @@ No new file was downloaded and no new data was added.
 | `tests/tours.test.ts` (new): every number and month in the first tour's texts, every log value, depth and date in the second's, and the depths marked in blue, compared step by step with the data | pass |
 | Page tests | 260 of 260 |
 | Data registry | 16 of 16 |
+| Data pipeline tests | 95 pass, 19 skipped (they need the raw Volve files, which are not in the repository) |
 | Type check and build | pass |
 | Accessibility run (`docs/field-lab/g4/a11y.json`), with four new states for the new tours | no violations, in the Field Lab or outside it. axe could not decide the contrast of 40 to 67 Field Lab elements in the new states (text over drawings or pictures) |
 | Keyboard: every step reached, each with its own heading, and focus returns to the start button at the end | 8 of 8 and 7 of 7 steps. The logs tour shows F-12 in all seven, also when started after the F-14 tour |
