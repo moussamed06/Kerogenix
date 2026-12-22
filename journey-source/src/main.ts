@@ -9,6 +9,10 @@ import { World } from './world'
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = $<HTMLCanvasElement>('c'), cap = $('cap'), stops = $('stops'), scrub = $<HTMLInputElement>('scrub'), playBtn = $<HTMLButtonElement>('play'), autoBtn = $<HTMLButtonElement>('auto'), tagBox = $('tags')
 const q = new URLSearchParams(location.search), reduce = matchMedia('(prefers-reduced-motion: reduce)')
+// on the website the journey sits in a frame of the page (?embed=1), or fills the window with a way back
+const onSite = import.meta.env.MODE === 'site', embed = onSite && q.has('embed')
+if (onSite) document.body.classList.add(embed ? 'embed' : 'alone')
+if (onSite && !embed) { const a = document.createElement('a'); a.href = './index.html'; a.id = 'home'; a.textContent = 'Back to the page'; document.querySelector('header')!.append(a) }
 let still = reduce.matches || q.get('motion') === 'reduce'
 type View = 'journey' | 'follow' | 'xray'
 const VIEWS: [View, string][] = [['journey', 'Journey'], ['follow', 'Follow the oil'], ['xray', 'X-ray']]
@@ -44,7 +48,7 @@ function openNote(id: string, from: HTMLElement) {
   const n = NOTES[id]; if (!n) return; if ($('card').hidden) resume = playing; setPlay(false); back = from
   $('cardname').textContent = n.name; $('what').textContent = n.what; $('value').hidden = !n.value; $('value').firstElementChild!.textContent = n.value?.[0] ?? ''; $('value').lastElementChild!.textContent = n.value?.[1] ?? ''
   const src = $('source'); src.hidden = !n.source; src.textContent = ''; if (n.source) { const a = document.createElement('a'); a.href = n.source[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.source[0]; src.append('Source: ', a) }
-  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = `Lesson: ${n.lesson[0]}`; l.href = SITE + n.lesson[1] }
+  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = `Lesson: ${n.lesson[0]}`; l.href = (onSite ? '../' : SITE) + n.lesson[1] }
   $('card').hidden = false; $('cardname').focus()
 }
 function closeNote() { if ($('card').hidden) return; $('card').hidden = true; (back?.isConnected && back.style.display !== 'none' ? back : canvas).focus(); if (resume) setPlay(true); resume = false }
@@ -67,6 +71,9 @@ if (renderer) {
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.62
   const pm = new THREE.PMREMGenerator(r); world.scene.environment = pm.fromScene(new RoomEnvironment(), 0.05).texture; world.scene.environmentIntensity = 0.28; pm.dispose()
   ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1; ctl.maxDistance = 400; ctl.enabled = true
+  // in the page, the wheel scrolls the page until the reader has clicked the model
+  if (embed) { ctl.enableZoom = false; canvas.addEventListener('pointerdown', () => { ctl.enableZoom = true }, { capture: true }); addEventListener('blur', () => { ctl.enableZoom = false }) }
+  let seen = true; if (embed) new IntersectionObserver((v) => { seen = v[v.length - 1].isIntersecting }).observe(canvas)
   let grab = false; ctl.addEventListener('start', () => { grab = true }); ctl.addEventListener('end', () => { grab = false }); ctl.addEventListener('change', () => { if (grab && auto) { auto = false; autoBtn.hidden = false } })
   let ratio = Math.min(devicePixelRatio, 2), slow = 0, fast = 0, x = view === 'xray' ? 1 : 0, f = view === 'follow' ? 1 : 0, last = performance.now(), first = true
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; r.setPixelRatio(ratio); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(h * 0.1), w, h) }
@@ -88,6 +95,7 @@ if (renderer) {
     rects.push([X, Y, bw, bh]); b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`
   }
   r.setAnimationLoop((now) => {
+    if (!seen && !first) { last = now; return } // scrolled away: the story waits
     const dt = Math.min(0.1, (now - last) / 1000), raw = now - last; last = now
     const rate = playing ? speed : 1 // the scene and the camera keep up with the story
     if (playing) { s += dt * rate; if (s >= TOTAL) { s = TOTAL; setPlay(false) } }
@@ -116,4 +124,5 @@ if (renderer) {
   let warm = false; void r.compileAsync(world.scene, cam).then(() => { warm = true })
   if (q.has('stats')) Object.assign(window, { __r: r })
 } else { let l = performance.now(); setInterval(() => { const n = performance.now(); if (playing) s = Math.min(TOTAL, s + ((n - l) / 1000) * speed); l = n; words(uAt(s)) }, 200) }
+if (embed) addEventListener('message', (e) => { const n = e.origin === location.origin ? Number(e.data?.journeyStop) : 0; if (n >= 1 && n <= 9) { goStop(n - 1); setPlay(true) } })
 setView(view); setPlay(playing); playBtn.hidden = $('speed').hidden = still; void clamp01

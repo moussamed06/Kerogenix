@@ -41,3 +41,5 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; padding: 6px 10px; background
 #fail { position: absolute; left: 16px; right: 16px; top: 90px; max-width: 560px; background: var(--panel); padding: 12px 14px; border-radius: 8px }
 @media (max-width: 640px) { #bar { flex-wrap: wrap; padding: 0 10px } #speed { margin-left: auto; margin-right: 0 } #scrub { flex: 1 0 100% } h1 { display: none } #views button { padding: 0 11px } #stops { width: 100%; justify-content: space-between } #stops button { min-width: 0; padding: 0 5px; flex: 1 } #stops .now span { display: none } #note { font-size: 13px } #auto { top: 72px } #tags b, #tags button { font-size: 13px } }
 @media (max-height: 460px) { #bar { flex-wrap: nowrap } #scrub { flex: 1 } #note { display: none } #cap { font-size: 16px; margin-bottom: 6px } }
+.embed h1 { display: none }
+#home { pointer-events: auto; order: 3; color: #fff; background: var(--panel); border-radius: 6px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; font-size: 14px; text-underline-offset: 3px }

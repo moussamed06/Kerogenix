@@ -1,0 +1,37 @@
+name: Journey
+
+# Tests the 3D journey and checks that the committed journey/ page matches its source.
+on:
+  pull_request:
+    paths: &paths ['journey-source/**', 'journey/**', '_template.html', 'assets/js/petropath.js', '.github/workflows/journey.yml']
+  push:
+    branches: [main, 'claude/**']
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: journey-source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: journey-source/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run site
+      - name: Committed page is up to date
+        run: test -z "$(git status --porcelain -- ../journey)" || (git status --short -- ../journey; echo "journey/ is stale; run npm run site in journey-source and commit" && exit 1)

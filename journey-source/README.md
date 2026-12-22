@@ -12,4 +12,5 @@ Vessels, pumps and the engine are cut through their axis; liquids, vapour and ca
 - `src/late.ts`, `src/car.ts`: stops 4–9 in detail
 - `src/world.ts`: light, sky, the parcel and the X-ray view
 - `src/main.ts`: player and controls
-- `npm run build` writes `dist/journey.html`, one self-contained page. It is not part of the live site.
+- `npm run build` writes `dist/journey.html`, one self-contained page for the private preview.
+- `npm run site` writes the website page `../journey/` (commit the result): `index.html` is made from `page.html`, the menu in `../_template.html`, the captions and the notes; `stage.html` holds the 3D journey, shown in a frame. Style and script of the page are in `site/`. The workflow `journey.yml` checks that the committed page is current.

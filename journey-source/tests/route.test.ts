@@ -40,4 +40,8 @@ describe('route', () => {
     let y0 = 0; for (let u = 5.5; u < 5.75; u += 0.005) { const [x, y] = parcelAt(u); expect(Math.abs(x - COLUMN[0])).toBeLessThan(1.48); expect(y).toBeGreaterThanOrEqual(y0); y0 = y }
     for (let u = 7.7; u < 7.8; u += 0.01) { const [x, y] = parcelAt(u); expect(Math.abs(y + 2.1)).toBeLessThan(0.89); expect(Math.abs(x - 226)).toBeLessThan(2.4) }
   })
+  it('every equipment note can be opened from a label or from the model', () => {
+    const open = new Set([...TAGS.map((t) => t.note), ...PARTS.map((q) => q[0])])
+    expect(Object.keys(NOTES).filter((k) => !open.has(k))).toEqual([])
+  })
 })
