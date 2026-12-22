@@ -1,6 +1,6 @@
 # M2a report: inventory for Milestone 2, "Wells in depth" (no download)
 
-**Status (2026-12-22):** reviewed and corrected; waits for the owner's decision on the download list (section 6).
+**Status (2026-12-22):** approved by the owner on 22 Dec 2026 ("Approve all files"). All 1,027 files are copied and hash-checked (`inventory/hashes.csv`). Next step: [`M2b-casing-report.md`](M2b-casing-report.md).
 **Scope:** the first step of Milestone 2 in [`ROADMAP.md`](../../ROADMAP.md): what the Volve share holds for well drawings (casing, cement, completion), more log tracks and formation tops.
 **Wells:** the seven of the Field Lab: 15/9-F-1 C, F-4, F-5, F-11 B, F-12, F-14 and F-15 D.
 **Evidence:** `inventory/` and `scripts/`.

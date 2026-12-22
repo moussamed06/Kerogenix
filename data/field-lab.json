@@ -88,6 +88,25 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "casing_strings",
+   "name": "Casing strings (pipe sizes, tops and shoes)",
+   "class": "measured",
+   "source": [
+    "Daily drilling reports, WITSML (996 files)",
+    "Volve F.edm.xml"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "cement_tops",
+   "name": "Cement tops behind casing",
+   "class": "interpreted",
+   "source": [
+    "Final well reports (PDF)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
    "id": "perforations",
    "name": "Perforation intervals",
    "class": "interpreted",

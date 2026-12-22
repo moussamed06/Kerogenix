@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 const SRC = new URL('../data/', import.meta.url), OUT = new URL('../public/data/', import.meta.url)
-const FILES = { scene: 'scene.json', geology_context: 'geology_context.json', burial_f12: 'burial_f12.json', burial_f4: 'burial_f4.json', location: 'location.json', field: 'field.json' } // dataset key -> export in data/
+const FILES = { scene: 'scene.json', geology_context: 'geology_context.json', burial_f12: 'burial_f12.json', burial_f4: 'burial_f4.json', location: 'location.json', field: 'field.json', casing: 'casing.json' } // dataset key -> export in data/
 // Versioned exports (G4.5b): the pipeline names them <stem>.<first 16 hex of SHA-256>.<ext>. Exactly one per key; the name is checked
 // against the content hash, so a stale or hand-edited file stops the build. The browser still loads them only through the manifest.
 const VERSIONED = { thickness: /^thickness\.[0-9a-f]{16}\.bin\.gz$/, thickness_meta: /^thickness-meta\.[0-9a-f]{16}\.json$/, faults: /^faults\.[0-9a-f]{16}\.json$/ }

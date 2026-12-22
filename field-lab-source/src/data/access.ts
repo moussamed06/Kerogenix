@@ -1,7 +1,8 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { CASING_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { shoe, topOf, type CasingDoc } from './casing'
 import { QUALIFIERS, WELL_IDS, type FieldDoc } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
@@ -404,6 +405,32 @@ export async function loadField(opts: LoadOpts = {}): Promise<Labelled<FieldDoc>
   const l = await fetchExport(await readManifest(ms, opts.signal), 'field', ms, opts.signal)
   checkVersion(l.file, FIELD_VERSION, 'wells and history')
   return labelField(parseJson(l.buf, 'wells and history'))
+}
+
+// ---- casing (M2b) --------------------------------------------------------------------------------------------------------
+/** Throws DataError unless the export holds the seven wells, each with strings that get narrower and deeper as this build expects. */
+export function validateCasing(d: unknown): asserts d is CasingDoc {
+  const c = d as CasingDoc, bad = (t: string): never => { throw new DataError(`casing data: ${t}`) }, basis = ['logged', 'reported', 'calculated']
+  if (!c || c.version !== 1 || !basis.every((b) => typeof c.basis?.[b as keyof CasingDoc['basis']] === 'string')) bad('header')
+  if (!Array.isArray(c.wells) || c.wells.map((w) => w.id).join() !== WELL_IDS.join()) bad('wells')
+  for (const w of c.wells) {
+    if (!Array.isArray(w.strings) || w.strings.length < 4) bad(`${w.id} strings`)
+    for (const s of w.strings) {
+      const g = s.segments, at = `${w.id} ${s.name}`
+      if (!['conductor', 'casing', 'liner', 'tie-back'].includes(s.kind) || typeof s.name !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || !['pipe list', 'report text'].includes(s.source)) bad(at)
+      if (!Array.isArray(g) || !g.length || !g.every((x, i) => [x.od_in, x.top, x.base].every(fin) && x.base > x.top && (!i || (x.od_in < g[i - 1].od_in && x.top >= g[i - 1].base)))) bad(`${at} segments`)
+      if (s.kind !== 'tie-back' && (!fin(s.hole_in) || s.hole_in <= g[g.length - 1].od_in || !fin(s.hole_base) || s.hole_base < shoe(s))) bad(`${at} hole`)
+      if (s.cement && (!fin(s.cement.top) || s.cement.top >= shoe(s) || !basis.includes(s.cement.basis) || !s.cement.document)) bad(`${at} cement`)
+      if (topOf(s) < 100) bad(`${at} top`)
+    }
+  }
+}
+export async function loadCasing(opts: LoadOpts = {}): Promise<Labelled<CasingDoc>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'casing', ms, opts.signal)
+  checkVersion(l.file, CASING_VERSION, 'casing data')
+  const d = parseJson(l.buf, 'casing data'); validateCasing(d)
+  return labelled('casing_strings', d)
 }
 
 // ---- location map (G4.5e) ------------------------------------------------------------------------------------------------

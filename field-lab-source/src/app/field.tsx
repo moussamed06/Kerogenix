@@ -6,6 +6,7 @@ import { cumulativeOil, fieldValues, monthText, monthValues, QUALIFIERS, runs, t
 import { niceTicks } from '../data/logs'
 import { CLASS_TEXT, REGISTRY, swatchFor, type Labelled, type PropertyId } from '../data/meta'
 import { COLOURS } from '../scene/Wells'
+import { CasingPanel } from './casing'
 import { minus, useLazy, type Lazy } from './layers'
 
 export const useField = (): Lazy<Labelled<FieldDoc>> => useLazy<Labelled<FieldDoc>>(true, loadField)
@@ -79,6 +80,7 @@ export function WellFacts({ w, f, month }: { w: FieldWell; f: FieldDoc; month: n
         </tbody>
       </table>
       <p className="mono fl-note">Rates are the month’s allocated volume divided by its days.</p>
+      <CasingPanel w={w} />
       <WellTops w={w} />
     </div>
   )

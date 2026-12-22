@@ -31,6 +31,11 @@
    "sha256": "34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "bytes": 81913
   },
+  "casing": {
+   "path": "casing.43eb702e4fabb49a.json",
+   "sha256": "43eb702e4fabb49abb8ef07af6254ee14f5e3cf3a18d3bcb56bd2596bf34a5dc",
+   "bytes": 25903
+  },
   "thickness": {
    "path": "thickness.0406c411bb301172.bin.gz",
    "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",

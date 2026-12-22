@@ -166,6 +166,58 @@
    "note": "Qualifiers FP, NR, ER, NL and FO are shown as reported."
   },
   {
+   "id": "casing_strings",
+   "class": "measured",
+   "name": "Casing strings (pipe sizes, tops and shoes)",
+   "units": "m, inch, lb/ft",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    },
+    {
+     "dataset": "Volve F.edm.xml",
+     "path": "CD_ASSEMBLY of the ACTUAL scenario"
+    }
+   ],
+   "processing": [
+    {
+     "step": "joints of one size joined into one string; shoe depths compared between the pipe lists, the daily “last casing” depth and the well database (within 1 m)",
+     "script": "field-lab-source/pipeline/build_casing.py"
+    }
+   ],
+   "datasetVersion": "sha256:43eb702e4fabb49abb8ef07af6254ee14f5e3cf3a18d3bcb56bd2596bf34a5dc",
+   "assumptions": [
+    "Two strings (F-12 tie-back, F-11 B 10 3/4 x 9 5/8 inch) have no pipe list: their depths come from the text of the daily reports, and the depth of the size change is worked out from the length run."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Lengths tallied on the rig, as reported."
+  },
+  {
+   "id": "cement_tops",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Cement tops behind casing",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Final well reports (PDF)",
+     "path": "Casing/Liner cementing"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read by hand; document and page kept for each value",
+     "script": "field-lab-source/pipeline/casing_reports.json"
+    }
+   ],
+   "datasetVersion": "sha256:43eb702e4fabb49abb8ef07af6254ee14f5e3cf3a18d3bcb56bd2596bf34a5dc",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "One top was seen on a cement log (F-11 B, 9 5/8 inch). The others are reported or calculated by the operator, and say so."
+  },
+  {
    "id": "perforations",
    "class": "interpreted",
    "interpreter": "Equinor",

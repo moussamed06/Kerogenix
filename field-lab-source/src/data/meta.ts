@@ -50,6 +50,8 @@ export const BURIAL_VERSION = 'sha256:2e79b1206b7fe6b361d930dcb672e1e51117077c00
 export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77'
 /** SHA-256 of the seven-well export (G5, data/field.json): checked against data/manifest.json by the loader and tests. */
 export const FIELD_VERSION = 'sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0'
+/** SHA-256 of the casing export (M2b, data/casing.json): checked against data/manifest.json by the loader and tests. */
+export const CASING_VERSION = 'sha256:43eb702e4fabb49abb8ef07af6254ee14f5e3cf3a18d3bcb56bd2596bf34a5dc'
 /** SHA-256 of the location map export (G4.5e, data/location.json): checked against data/manifest.json by the loader and tests. */
 export const LOCATION_VERSION = 'sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6'
 /** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve and depth array with its own hashes (no trajectory arrays: positions are interpolated from the scene's well points). Checked against data/manifest.json by the loader and tests. */
@@ -109,6 +111,12 @@ export const REGISTRY = {
   well_picks: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Formation tops (well picks)', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Well_picks_Volve_v1.dat' }], processing: [{ step: 'ED50 / UTM 31N to scene frame', script: 'field-lab-source/pipeline/build_scene_data.py' }],
     datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ, note: 'Qualifiers FP, NR, ER, NL and FO are shown as reported.' }),
+  casing_strings: meta({ class: 'measured', name: 'Casing strings (pipe sizes, tops and shoes)', units: 'm, inch, lb/ft', unitStatus: 'documented',
+    source: [{ dataset: 'Daily drilling reports, WITSML (996 files)' }, { dataset: 'Volve F.edm.xml', path: 'CD_ASSEMBLY of the ACTUAL scenario' }], processing: [{ step: 'joints of one size joined into one string; shoe depths compared between the pipe lists, the daily “last casing” depth and the well database (within 1 m)', script: 'field-lab-source/pipeline/build_casing.py' }],
+    datasetVersion: CASING_VERSION, assumptions: ['Two strings (F-12 tie-back, F-11 B 10 3/4 x 9 5/8 inch) have no pipe list: their depths come from the text of the daily reports, and the depth of the size change is worked out from the length run.'], attribution: EQ, note: 'Lengths tallied on the rig, as reported.' }),
+  cement_tops: meta({ class: 'interpreted', interpreter: 'Equinor', name: 'Cement tops behind casing', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Final well reports (PDF)', path: 'Casing/Liner cementing' }], processing: [{ step: 'read by hand; document and page kept for each value', script: 'field-lab-source/pipeline/casing_reports.json' }], datasetVersion: CASING_VERSION, assumptions: [], attribution: EQ,
+    note: 'One top was seen on a cement log (F-11 B, 9 5/8 inch). The others are reported or calculated by the operator, and say so.' }),
   perforations: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Perforation intervals', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [{ step: 'placed on the well path by measured depth', script: 'field-lab-source/pipeline/build_field.py' }], datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ, note: 'As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C.' }),
   top_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Top of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',

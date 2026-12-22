@@ -246,6 +246,20 @@
 .fl-sc-svg .crv.scen { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 6 4 }
 .fl-sc-svg .now { stroke: var(--blue); stroke-width: 1.2 }
 .fl-sc-svg .now-d { fill: var(--blue); stroke: var(--chalk); stroke-width: 1.5 }
+.fl-cas .hole { fill: var(--paper, var(--chalk)); stroke: var(--sec); stroke-width: .8; stroke-dasharray: 3 2 }
+.fl-cas .cem { stroke: var(--sec); stroke-width: 1.2 }
+.fl-cas .cem-b { fill: var(--chalk) }
+.fl-cas .pipe line, .fl-cas .key-pipe { stroke: var(--ink); stroke-width: 2 }
+.fl-cas .pipe.tie line { stroke-width: 1.2 }
+.fl-cas .shoe { fill: var(--ink) }
+.fl-cas .lead { fill: none; stroke: var(--sec); stroke-width: .7 }
+.fl-cas .sea { stroke: var(--blue); stroke-width: 1.2 }
+.fl-cas .hug { stroke: var(--orange); stroke-width: 1.6 }
+.fl-cas-t { overflow-x: auto }
+.fl-cas-t:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-cas-t table { min-width: 560px }
+.fl-cas-n { padding-left: 16px; text-transform: none; letter-spacing: 0 }
+.fl-sc-key svg { flex: none }
 .fl-sc-fig figcaption b { color: var(--ink); font-weight: 500 }
 .fl-scen { border: 1px dashed var(--orange); padding: 8px 10px; margin: 8px 0 }
 .fl-scen p { margin: 0 0 4px; font-size: 13px }

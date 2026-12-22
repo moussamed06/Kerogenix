@@ -69,9 +69,10 @@ A technical, high-end document for engineers and professors: what Kerogenix has 
 
 ### Milestone 2: wells in depth (started 22 Dec 2026)
 
-First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2/M2a-inventory-report.md). It waits for the owner's decision on the download list.
+First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2/M2a-inventory-report.md). The owner approved its list on 22 Dec; all 1,027 files are copied and hash-checked.
 
-- **Well schematics:** casing first, from the EDM's one actual string set per well, confirmed against the daily reports; then completions from the well reports.
+- **Casing drawings:** built, 22 Dec, for all seven wells: [`field-lab/m2/M2b-casing-report.md`](field-lab/m2/M2b-casing-report.md). Waits for the owner's approval.
+- **Completion drawings** (tubing, packers, valves, screens): next, from the well reports already copied.
 - **More log tracks** beyond G4.5c's first set, for example the LWD curves that are DLIS-only. This needs the DLIS reader decision (dlisio, LGPL, external).
 - **Formation tops per well** in the well panel: built, 22 Dec. More guided tours: open.
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
