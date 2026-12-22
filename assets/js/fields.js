@@ -20,9 +20,9 @@ function boot(){
   PP.logos(document.getElementById('co-field'),items,lg.companies||{});
   PP.logos(document.getElementById('tl-field'),spread(tl).map(function(t){return {name:t.name,key:t.id,url:t.url,kind:'tool'}}),lg.tools||{});
   document.querySelectorAll('.ff .lg').forEach(function(a){a.setAttribute('role','listitem')});
-  if(PP.escalator){PP.escalator(document.getElementById('co-field'),4,40);PP.escalator(document.getElementById('tl-field'),6,40)}
+  if(PP.escalator){PP.escalator(document.getElementById('co-field'),2,40);PP.escalator(document.getElementById('tl-field'),3,40)}
   var tc=document.querySelector('#toolcount');if(tc&&r[1].tools){tc.setAttribute('data-count',r[1].tools.length);tc.textContent=r[1].tools.length}
-  if(r[3]&&r[3].oil_production_top10){var cc=document.querySelector('#ctrycount');cc.setAttribute('data-count',r[3].oil_production_top10.length);cc.textContent=cc.getAttribute('data-count')}
+  var cc=document.querySelector('#ctrycount');if(cc&&r[3]&&r[3].oil_production_top10){cc.setAttribute('data-count',r[3].oil_production_top10.length);cc.textContent=cc.getAttribute('data-count')}
  }).catch(function(){});
 }
 boot();
