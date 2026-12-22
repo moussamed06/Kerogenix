@@ -24,7 +24,7 @@ t('no definition names its own term, in any language, and the four options diffe
  LANGS.forEach(function(l){var g=load(dir(l)+'glossary.json'),by={};g.terms.forEach(function(x){by[core.slug(x.term)]=x});
   Object.keys(exam.defs).forEach(function(k){
    if(!core.clue(by[k].def,core.names(by[k],l)))bad.push(l+' '+k+': '+by[k].def.slice(0,90));
-   var o=[k].concat(exam.defs[k]).map(function(x){return core.norm(l==='en'?by[x].term:by[x][l])});
+   var o=[k].concat(exam.defs[k]).map(function(x){return core.norm(core.optName(by[x],l))});
    if(new Set(o).size<4)bad.push(l+' '+k+': two options read the same');
   })});
  assert(!bad.length,bad.join('\n'));
@@ -48,14 +48,18 @@ t('spelling slips pass, other terms do not',function(){
  assert.strictEqual(core.textOk('kerogen',['Kerogen']),2);assert.strictEqual(core.textOk('',['Kerogen']),0);
  assert.strictEqual(core.textOk('H₂S',['Hydrogen sulfide','H2S']),2);assert.strictEqual(core.textOk('lock out tag out',['Lockout/tagout']),2);
 });
+t('another substance or process is not a spelling slip; the English term is right in every language',function(){
+ assert.deepStrictEqual(exam.strict,['hse-01','mid-07']);
+ assert.strictEqual(core.textOk('hydrogen sulfate',['Hydrogen sulfide','H2S'],true),0);assert.strictEqual(core.textOk('hydrogen sulfide',['Hydrogen sulfide'],true),2);
+});
 t('numbers are read in every notation',function(){
- [['5460',5460],['5,460',5460],['5.460',5460],['5 460',5460],['5,460.5 psi',5460.5],['5.460,5',5460.5],['0,85',0.85],['٥٤٦٠',5460],['٠٫٨٥',0.85],['5.46e3',5460],['-3',-3],['1,234,567',1234567],["5'460",5460]].forEach(function(x){assert(core.readNums(x[0]).some(function(y){return Math.abs(y-x[1])<1e-9}),x[0]+' -> '+core.readNums(x[0]))});
+ [['5460',5460],['5,460',5460],['5.460',5460],['5 460',5460],['5,460.5 psi',5460.5],['5.460,5',5460.5],['0,85',0.85],['٥٤٦٠',5460],['٠٫٨٥',0.85],['5.46e3',5460],['-3',-3],['1,234,567',1234567],["5'460",5460],['12،5',12.5],['1.2x10^3',1200],['1.2 × 10³',1200],['approx. 5000',5000],['q = 5,460',5460],['.85',0.85]].forEach(function(x){assert(core.readNums(x[0]).some(function(y){return Math.abs(y-x[1])<1e-9}),x[0]+' -> '+core.readNums(x[0]))});
  assert.deepStrictEqual(core.readNums('abc'),[]);assert.deepStrictEqual(core.readNums(''),[]);
  assert(core.numOk('5500',5460));assert(!core.numOk('5600',5460));
 });
 t('codes survive a round trip, and bad codes are refused',function(){
  var s={seed:'7KQ2M',n:20,u:'F',topics:core.TOPICS.slice()},c=core.code(s);
- assert.strictEqual(c,'7KQ2M-20F-GRDCPMHX');assert.deepStrictEqual(core.parseCode(c),s);assert.deepStrictEqual(core.parseCode(' 7kq2m 20f grdcpmhx'),s);
+ assert.strictEqual(c,'7KQ2M-20F-GRDCPMHX');assert.deepStrictEqual(core.parseCode(c),s);assert.deepStrictEqual(core.parseCode('https://example.org/fr/exam.html#exam='+c),s);assert.deepStrictEqual(core.parseCode(' 7kq2m 20f grdcpmhx'),s);
  ['','7KQ2M','7KQ2M-30F-G','7KQ2M-20Z-G','1KQ2M-20F-G','7KQ2M-20F-'].forEach(function(x){assert.strictEqual(core.parseCode(x),null,x)});
  for(var i=0;i<50;i++)assert(core.parseCode(core.newSeed()+'-10S-GX'));
 });

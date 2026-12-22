@@ -2,15 +2,15 @@
 
 `exam.html` in five languages. It writes no new questions: it draws on content that is already on the site.
 
-| Part | Share | Source | Marking |
+| Part | Share (all topics) | Source | Marking |
 |---|---|---|---|
-| A · Definitions | about half | `data/glossary.json` | one of four terms |
-| B · Short answers | about a third | toss-ups in `data/petrobowl.json` | typed; small spelling slips pass; the student can change the mark |
-| C · Calculations | about a fifth | formulas in `assets/js/calc.js` | typed number, within 1% (0.5% for specific gravity) |
+| A · Definitions | about 50% | `data/glossary.json` | one of four terms |
+| B · Short answers | about 30% | toss-ups in `data/petrobowl.json` | typed; small spelling slips pass; the student can change the mark |
+| C · Calculations | about 20% | formulas in `assets/js/calc.js` | typed number, within 1% (0.5% for specific gravity) |
 
 ## Files
 
-- `data/exam.json`: `defs` (glossary term → three wrong options), `clash` (toss-ups and terms that ask the same thing, never on one paper), `book` (question → chapter to read again). Run `python3 tools/build-data.py` after a change.
+- `data/exam.json`: `defs` (glossary term → three wrong options), `clash` (toss-ups and terms that ask the same thing, never on one paper), `book` (question → chapter to read again), `one` (show only the first sentence, a later one gives the term away), `strict` (no spelling slips: another word is another substance). Run `python3 tools/build-data.py` after a change.
 - `assets/js/exam.js`: rules first (no page needed), then the page. `assets/css/pages/exam.css` sits on top of `petrobowl.css`.
 - `tools/test-exam.js`: checks the bank and the rules. Runs on every pull request.
 

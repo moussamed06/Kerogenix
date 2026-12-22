@@ -1585,7 +1585,7 @@
   {
    "term": "Reservoir",
    "abbr": "",
-   "def": "A rock body that is porous and permeable enough to hold and release oil, gas or water, and that is covered by a seal.",
+   "def": "A rock body that is porous and permeable enough to hold and release oil, gas or water.",
    "specialty": "geoscience",
    "see": [
     "Porosity",
@@ -1825,7 +1825,7 @@
   {
    "term": "Skin",
    "abbr": "",
-   "def": "A number describing extra flow resistance near the wellbore. A positive skin means damage that reduces flow, and a negative skin means stimulation that improves it.",
+   "def": "A number describing how much the zone near the wellbore adds to, or takes from, the resistance to flow. A positive skin means damage that reduces flow, and a negative skin means stimulation that improves it.",
    "specialty": "reservoir",
    "see": [
     "Formation damage",
@@ -2146,7 +2146,7 @@
   {
    "term": "Wellhead",
    "abbr": "",
-   "def": "The equipment at the surface of a well that supports the casing and tubing and contains the valves that control flow and pressure.",
+   "def": "The equipment at the surface of a well that supports the casing and tubing and seals the spaces between them. The Xmas tree sits on top of it.",
    "specialty": "production",
    "see": [
     "Xmas tree",

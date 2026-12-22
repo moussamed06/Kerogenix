@@ -33,7 +33,7 @@ function rng(seed){ /* FNV-1a hash of the code, then mulberry32 */
 function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function code(s){return s.seed+'-'+s.n+s.u+'-'+TOPICS.map(function(t,i){return s.topics.indexOf(t)>-1?LET[i]:''}).join('')}
 function parseCode(c){
- var m=/^([2-9A-HJ-NP-Z]{5})-?(10|20|40)([FS])-?([GRDCPMHX]{1,8})$/.exec(String(c||'').toUpperCase().replace(/[\s\u2010-\u2015]+/g,function(x){return /\s/.test(x)?'':'-'}));
+ var m=/^([2-9A-HJ-NP-Z]{5})-?(10|20|40)([FS])-?([GRDCPMHX]{1,8})$/.exec(String(c||'').replace(/^.*#exam=/i,'').toUpperCase().replace(/[\s\u2010-\u2015]+/g,function(x){return /\s/.test(x)?'':'-'}));
  if(!m)return null;
  var t=TOPICS.filter(function(x,i){return m[4].indexOf(LET[i])>-1});
  return {seed:m[1],n:+m[2],u:m[3],topics:t};
@@ -93,8 +93,8 @@ function solve(q,calcs,units){
 /* every number a typed answer can mean: 1,234.5 · 1 234,5 · 1.234 (thousand or decimal) · ١٢٣٫٤ · 1.2e3 */
 function readNums(s){
  s=String(s==null?'':s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-0x6F0})
-  .replace(/٫/g,'.').replace(/٬/g,',').replace(/[−–]/g,'-').replace(/[\s\u00a0\u202f\u200e\u200f'’]+/g,'');
- var m=/^[^\d.,+-]*([+-]?[\d.,]+(?:e[+-]?\d+)?)/i.exec(s);if(!m)return [];
+  .replace(/٫/g,'.').replace(/[٬،]/g,',').replace(/[⁰¹²³⁴-⁹]/g,function(d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d)}).replace(/⁻/g,'-').replace(/[−–]/g,'-').replace(/[\s\u00a0\u202f\u200e\u200f'’]+/g,'').replace(/[x×*·]10\^?([+-]?\d+)/i,'e$1').replace(/[a-zà-ÿ]\./gi,'');
+ var m=/^\D*?([+-]?[.,]?\d[\d.,]*(?:e[+-]?\d+)?)/i.exec(s);if(!m)return [];
  var ex=/e([+-]?\d+)$/i.exec(m[1]),e=ex?Math.pow(10,+ex[1]):1,t=m[1].replace(/e.*$/i,''),out=[];
  function add(x){if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(x))out.push(parseFloat(x)*e)}
  [[',','.'],['.',',']].forEach(function(p){ /* p[0] groups thousands, p[1] is the decimal mark */
@@ -120,12 +120,12 @@ function dist(a,b){ /* edit distance; a swap of two neighbours counts as one */
  return d[a.length][b.length];
 }
 /* 2 exact, 1 right apart from the spelling, 0 no match */
-function textOk(s,list){
+function textOk(s,list,strict){
  var a=norm(s),best=0;if(!a)return 0;var j=a.replace(/ /g,'');
  list.forEach(function(x){
   String(x).replace(/\(([^)]*)\)/g,'').split('/').concat([x]).forEach(function(y){var b=norm(y).replace(/ /g,'');if(!b)return;
    if(j===b||j===b+'s'||b===j+'s'){best=2;return}
-   if(/\d/.test(b+j)||b.length<6)return;
+   if(strict||/\d/.test(b+j)||b.length<6)return;
    if(dist(j,b)<=(b.length>10?2:1))best=Math.max(best,1)});
  });
  return best;
@@ -133,24 +133,29 @@ function textOk(s,list){
 /* A definition without the sentences that name the term. Returns '' when the first sentence itself names it. */
 function sentences(s){
  var out=[],cur='';String(s).split(/(\s+)/).forEach(function(w){cur+=w;
-  if(/[.!?؟]["»”)]?$/.test(w)&&w.replace(/[^0-9A-Za-z\u00c0-\u024f\u0621-\u064a]/g,'').length>3){out.push(cur.trim());cur=''}});
+  if(/[.!?؟]["»”)]?$/.test(w)&&w.replace(/[^0-9A-Za-z\u00c0-\u024f\u0621-\u064a]/g,'').length>2){out.push(cur.trim());cur=''}});
  if(cur.trim())out.push(cur.trim());return out;
 }
 function stemRe(name){
  var w=norm(name).split(' ').filter(Boolean);if(!w.length||(w.length===1&&w[0].length<3&&!/^[a-z]+$/.test(w[0])))return null;
  return new RegExp('(^| )'+w.map(function(x){return (/[\u0621-\u064a]/.test(x)?'[وفبلك]{0,2}(?:ال)?':'')+(x.length>6?x.slice(0,-2):x.length>4?x.slice(0,-1):x)+(x.length>4?'\\S*':'s?')}).join(' ')+'(?= |$)');
 }
-function clue(def,names){
+function clue(def,names,one){
  var re=names.map(stemRe).filter(Boolean);
  var ss=sentences(def).map(function(s){return {s:s,bad:re.some(function(x){return x.test(norm(s))})}});
  if(!ss.length||ss[0].bad)return '';
- return ss.filter(function(x){return !x.bad}).map(function(x){return x.s}).join(' ');
+ return (one?ss.slice(0,1):ss).filter(function(x){return !x.bad}).map(function(x){return x.s}).join(' ');
 }
 /* the names of a term in one language: with and without its brackets, the short form and the English term */
 function names(t,lang){
  var n=[t.term,t.abbr,t[lang]].filter(Boolean),out=[];
  n.forEach(function(x){out.push(x.replace(/\([^)]*\)/g,''));(x.match(/\(([^)]*)\)/g)||[]).forEach(function(b){b.slice(1,-1).split(/[,،;؛]/).forEach(function(y){out.push(y)})})});
  return out.map(function(x){return x.trim()}).filter(Boolean);
+}
+function optName(t,lang){
+ if(lang==='en')return t.term+(t.abbr?' ('+t.abbr+')':'');
+ var n=t[lang]||t.term,e=norm(t.term);
+ return n.replace(/\s*\(([^)]*)\)/g,function(m,b){var x=norm(b);return x===e||(t.abbr&&x===norm(t.abbr))?m:''}).trim();
 }
 function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 /* one bank for every language, from the English files */
@@ -160,11 +165,11 @@ function bank(exam,gloss,pb){
   short:pb.questions.filter(function(q){return q.round==='tossup'&&q.verified===true}).map(function(q){return {id:q.id,t:q.specialty}})};
 }
 var core={TOPICS:TOPICS,LENS:LENS,CALC:CALC,code:code,parseCode:parseCode,newSeed:newSeed,pool:pool,capacity:capacity,build:build,minutes:minutes,problem:problem,solve:solve,rng:rng,
- readNums:readNums,numOk:numOk,norm:norm,textOk:textOk,sentences:sentences,clue:clue,names:names,slug:slug,bank:bank};
+ readNums:readNums,numOk:numOk,norm:norm,textOk:textOk,sentences:sentences,clue:clue,names:names,slug:slug,optName:optName,bank:bank};
 if(typeof module!=='undefined'&&module.exports){module.exports=core;return}
 /* ---------- words ---------- */
 var T=PP.pick({
- en:{setupH:'Set up your exam',topics:'Topics',all:'All',none:'None',len:'Questions',lenO:'{n} questions · {m} min',units:'Units in the calculations',field:'Oilfield (psi, ft, STB)',si:'Metric (bar, m, m³)',time:'Clock',timed:'With a time limit',untimed:'No time limit',
+ en:{pend:"You have an unfinished exam. If you start this one, the other is deleted.",cont:"Continue my unfinished exam",quitQ:"Stop now? Your answers will be deleted.",quitY:"Yes, stop",oil:"In oilfield units, as in the formula",setupH:'Set up your exam',topics:'Topics',all:'All',none:'None',len:'Questions',lenO:'{n} questions · {m} min',units:'Units in the calculations',field:'Oilfield (psi, ft, STB)',si:'Metric (bar, m, m³)',time:'Clock',timed:'With a time limit',untimed:'No time limit',
   start:'Start the exam',few:'These topics hold {n} questions. Choose more topics for a longer exam.',pick:'Choose at least one topic.',codeL:'Exam code',codeH:'Have a code? Type it here to sit the same exam as someone else.',useCode:'Use this code',badCode:'This code is not complete. It looks like 7KQ2M-20F-GRDCPMHX.',codeSet:'Exam {c} is ready: {n} questions on {t} topics.',newOne:'Make a new exam instead',
   part:{d:'Part A · Definitions',s:'Part B · Short answers',c:'Part C · Calculations'},q:'Question {i} of {n}',left:'Time left',noLimit:'No time limit',map:'All questions',mapN:'Question {i}',ansd:'answered',flagd:'marked to check',open:'not answered',
   askD:'Which term fits this definition?',askS:'Type a short answer: one term or name.',given:'Given',find:'Work out',ans:'Your answer',round:'Give at least three significant figures. An answer within {p}% counts as right.',
@@ -176,7 +181,7 @@ var T=PP.pick({
   review:'Check your answers',missOnly:'Only the ones I missed',you:'You',no:'no answer',correct:'Right answer',also:'Also right',why:'Why',src:'Source',formula:'Formula',spell:'Marked right in spite of the spelling.',
   makeR:'Count as right',makeW:'Count as wrong',typed:'The page compares your typed answer with a list. If it judged you unfairly, change the mark yourself.',ok:'Right',ko:'Wrong',defOf:'Definition',
   again:'New exam',same:'Same exam again',copy:'Copy the link to this exam',copied:'Link copied',hist:'Your last exams',date:'Date',score:'Result',clear:'Clear this list',load:'The exam could not load. Please refresh the page.',min:'{m} min'},
- fr:{setupH:'Préparez votre examen',topics:'Thèmes',all:'Tous',none:'Aucun',len:'Questions',lenO:'{n} questions · {m} min',units:'Unités des calculs',field:'Pétrolières (psi, ft, STB)',si:'Métriques (bar, m, m³)',time:'Chronomètre',timed:'Avec limite de temps',untimed:'Sans limite de temps',
+ fr:{pend:"Vous avez un examen en cours. Si vous commencez celui-ci, l’autre sera supprimé.",cont:"Continuer mon examen en cours",quitQ:"Arrêter maintenant ? Vos réponses seront supprimées.",quitY:"Oui, arrêter",oil:"En unités pétrolières, comme dans la formule",setupH:'Préparez votre examen',topics:'Thèmes',all:'Tous',none:'Aucun',len:'Questions',lenO:'{n} questions · {m} min',units:'Unités des calculs',field:'Pétrolières (psi, ft, STB)',si:'Métriques (bar, m, m³)',time:'Chronomètre',timed:'Avec limite de temps',untimed:'Sans limite de temps',
   start:'Commencer l’examen',few:'Ces thèmes contiennent {n} questions. Choisissez plus de thèmes pour un examen plus long.',pick:'Choisissez au moins un thème.',codeL:'Code d’examen',codeH:'Vous avez un code ? Saisissez-le pour passer le même examen qu’une autre personne.',useCode:'Utiliser ce code',badCode:'Ce code est incomplet. Il ressemble à 7KQ2M-20F-GRDCPMHX.',codeSet:'L’examen {c} est prêt : {n} questions, thèmes : {t}.',newOne:'Créer plutôt un nouvel examen',
   part:{d:'Partie A · Définitions',s:'Partie B · Réponses courtes',c:'Partie C · Calculs'},q:'Question {i} sur {n}',left:'Temps restant',noLimit:'Sans limite de temps',map:'Toutes les questions',mapN:'Question {i}',ansd:'répondue',flagd:'à revoir',open:'sans réponse',
   askD:'Quel terme correspond à cette définition ?',askS:'Saisissez une réponse courte : un terme ou un nom.',given:'Données',find:'Calculez',ans:'Votre réponse',round:'Donnez au moins trois chiffres significatifs. Une réponse à {p} % près compte comme juste.',
@@ -188,19 +193,19 @@ var T=PP.pick({
   review:'Vérifiez vos réponses',missOnly:'Seulement celles que j’ai manquées',you:'Vous',no:'pas de réponse',correct:'Bonne réponse',also:'Aussi juste',why:'Pourquoi',src:'Source',formula:'Formule',spell:'Comptée juste malgré l’orthographe.',
   makeR:'Compter comme juste',makeW:'Compter comme fausse',typed:'La page compare votre réponse à une liste. Si elle vous a mal jugé, changez vous-même la note.',ok:'Juste',ko:'Faux',defOf:'Définition',
   again:'Nouvel examen',same:'Refaire le même examen',copy:'Copier le lien vers cet examen',copied:'Lien copié',hist:'Vos derniers examens',date:'Date',score:'Résultat',clear:'Effacer cette liste',load:'L’examen n’a pas pu se charger. Veuillez actualiser la page.',min:'{m} min'},
- de:{setupH:'Stell deine Prüfung zusammen',topics:'Themen',all:'Alle',none:'Keine',len:'Fragen',lenO:'{n} Fragen · {m} min',units:'Einheiten in den Rechenaufgaben',field:'Ölfeld (psi, ft, STB)',si:'Metrisch (bar, m, m³)',time:'Uhr',timed:'Mit Zeitlimit',untimed:'Ohne Zeitlimit',
+ de:{pend:"Du hast eine angefangene Prüfung. Wenn du diese hier startest, wird die andere gelöscht.",cont:"Angefangene Prüfung fortsetzen",quitQ:"Jetzt beenden? Deine Antworten werden gelöscht.",quitY:"Ja, beenden",oil:"In Ölfeldeinheiten, wie in der Formel",setupH:'Stell deine Prüfung zusammen',topics:'Themen',all:'Alle',none:'Keine',len:'Fragen',lenO:'{n} Fragen · {m} min',units:'Einheiten in den Rechenaufgaben',field:'Ölfeld (psi, ft, STB)',si:'Metrisch (bar, m, m³)',time:'Uhr',timed:'Mit Zeitlimit',untimed:'Ohne Zeitlimit',
   start:'Prüfung starten',few:'Diese Themen enthalten {n} Fragen. Wähle mehr Themen für eine längere Prüfung.',pick:'Wähle mindestens ein Thema.',codeL:'Prüfungscode',codeH:'Hast du einen Code? Gib ihn hier ein, um dieselbe Prüfung wie jemand anderes zu machen.',useCode:'Diesen Code verwenden',badCode:'Dieser Code ist unvollständig. Er sieht so aus: 7KQ2M-20F-GRDCPMHX.',codeSet:'Prüfung {c} ist bereit: {n} Fragen, Themen: {t}.',newOne:'Lieber eine neue Prüfung erstellen',
   part:{d:'Teil A · Definitionen',s:'Teil B · Kurzantworten',c:'Teil C · Rechenaufgaben'},q:'Frage {i} von {n}',left:'Restzeit',noLimit:'Ohne Zeitlimit',map:'Alle Fragen',mapN:'Frage {i}',ansd:'beantwortet',flagd:'zum Prüfen markiert',open:'nicht beantwortet',
   askD:'Welcher Begriff passt zu dieser Definition?',askS:'Tippe eine kurze Antwort: ein Begriff oder ein Name.',given:'Gegeben',find:'Berechne',ans:'Deine Antwort',round:'Gib mindestens drei signifikante Stellen an. Eine Antwort mit höchstens {p} % Abweichung zählt als richtig.',
   arpsNote:'Die Förderabnahme ist die nominale Rate.',darcyNote:'Stationäre Strömung. Rechne mit dem natürlichen Logarithmus.',apiNote:'Bezogen auf Wasser bei 60 °F.',
   prev:'Zurück',next:'Weiter',flag:'Zum Prüfen markieren',unflag:'Markierung entfernen',hand:'Abgeben',sure:'Jetzt abgeben? Nicht beantwortet: {k} von {n} Fragen.',sureAll:'Jetzt abgeben? Du hast alle Fragen beantwortet.',yes:'Ja, abgeben',back:'Weiter bearbeiten',quit:'Ohne Ergebnis beenden',
   five:'Noch fünf Minuten.',one:'Noch eine Minute.',timeUp:'Die Zeit ist um. Deine Prüfung wurde abgegeben.',away:'Die Zeit ist abgelaufen, während die Seite geschlossen war. Deine Antworten sind erhalten.',
-  resK:'Dein Ergebnis',resH:'{p} %',resN:'{k} von {n} Fragen richtig',used:'Benötigte Zeit: {m} min',byPart:'Nach Teil',byTopic:'Nach Thema',right:'Richtig',weak:'Zum Nachlesen',weakN:'Nach den Fragen, die du nicht wusstest.',none2:'Nichts nachzulesen: Alle Antworten waren richtig.',
+  resK:'Dein Ergebnis',resH:'{p} %',resN:'{k} von {n} Fragen richtig',used:'Benötigte Zeit: {m} min',byPart:'Nach Teil',byTopic:'Nach Thema',right:'Richtig',weak:'Zum Nachlesen',weakN:'Nach den falsch beantworteten Fragen.',none2:'Nichts nachzulesen: Alle Antworten waren richtig.',
   sheet:'Blatt zum Fachgebiet',cards:'Lernkarten zum Glossar',calc:'Rechner',chap:'Buch, Kapitel {n}',inEn:'auf Englisch',what:'Was ist Erdöltechnik',
   review:'Prüfe deine Antworten',missOnly:'Nur die falschen',you:'Du',no:'keine Antwort',correct:'Richtige Antwort',also:'Auch richtig',why:'Warum',src:'Quelle',formula:'Formel',spell:'Trotz der Schreibweise als richtig gewertet.',
   makeR:'Als richtig zählen',makeW:'Als falsch zählen',typed:'Die Seite vergleicht deine Antwort mit einer Liste. Wenn sie dich falsch bewertet hat, ändere die Wertung selbst.',ok:'Richtig',ko:'Falsch',defOf:'Definition',
   again:'Neue Prüfung',same:'Dieselbe Prüfung noch einmal',copy:'Link zu dieser Prüfung kopieren',copied:'Link kopiert',hist:'Deine letzten Prüfungen',date:'Datum',score:'Ergebnis',clear:'Diese Liste löschen',load:'Die Prüfung konnte nicht geladen werden. Bitte lade die Seite neu.',min:'{m} min'},
- es:{setupH:'Prepara tu examen',topics:'Temas',all:'Todos',none:'Ninguno',len:'Preguntas',lenO:'{n} preguntas · {m} min',units:'Unidades de los cálculos',field:'Petroleras (psi, ft, STB)',si:'Métricas (bar, m, m³)',time:'Reloj',timed:'Con límite de tiempo',untimed:'Sin límite de tiempo',
+ es:{pend:"Tienes un examen sin terminar. Si empiezas este, el otro se borra.",cont:"Continuar mi examen",quitQ:"¿Terminar ahora? Tus respuestas se borrarán.",quitY:"Sí, terminar",oil:"En unidades petroleras, como en la fórmula",setupH:'Prepara tu examen',topics:'Temas',all:'Todos',none:'Ninguno',len:'Preguntas',lenO:'{n} preguntas · {m} min',units:'Unidades de los cálculos',field:'Petroleras (psi, ft, STB)',si:'Métricas (bar, m, m³)',time:'Reloj',timed:'Con límite de tiempo',untimed:'Sin límite de tiempo',
   start:'Empezar el examen',few:'Estos temas tienen {n} preguntas. Elige más temas para un examen más largo.',pick:'Elige al menos un tema.',codeL:'Código del examen',codeH:'¿Tienes un código? Escríbelo aquí para hacer el mismo examen que otra persona.',useCode:'Usar este código',badCode:'Este código no está completo. Se parece a 7KQ2M-20F-GRDCPMHX.',codeSet:'El examen {c} está listo: {n} preguntas, temas: {t}.',newOne:'Crear mejor un examen nuevo',
   part:{d:'Parte A · Definiciones',s:'Parte B · Respuestas cortas',c:'Parte C · Cálculos'},q:'Pregunta {i} de {n}',left:'Tiempo restante',noLimit:'Sin límite de tiempo',map:'Todas las preguntas',mapN:'Pregunta {i}',ansd:'respondida',flagd:'marcada para revisar',open:'sin responder',
   askD:'¿Qué término corresponde a esta definición?',askS:'Escribe una respuesta corta: un término o un nombre.',given:'Datos',find:'Calcula',ans:'Tu respuesta',round:'Da al menos tres cifras significativas. Una respuesta con un margen del {p} % cuenta como correcta.',
@@ -212,7 +217,7 @@ var T=PP.pick({
   review:'Revisa tus respuestas',missOnly:'Solo las que fallé',you:'Tú',no:'sin respuesta',correct:'Respuesta correcta',also:'También correcta',why:'Por qué',src:'Fuente',formula:'Fórmula',spell:'Cuenta como correcta a pesar de la ortografía.',
   makeR:'Contar como correcta',makeW:'Contar como incorrecta',typed:'La página compara tu respuesta con una lista. Si te evaluó mal, cambia tú la nota.',ok:'Correcta',ko:'Incorrecta',defOf:'Definición',
   again:'Examen nuevo',same:'Repetir el mismo examen',copy:'Copiar el enlace a este examen',copied:'Enlace copiado',hist:'Tus últimos exámenes',date:'Fecha',score:'Resultado',clear:'Borrar esta lista',load:'El examen no se pudo cargar. Actualiza la página.',min:'{m} min'},
- ar:{setupH:'جهّز امتحانك',topics:'المواضيع',all:'الكل',none:'لا شيء',len:'عدد الأسئلة',lenO:'{n} سؤالًا · {m} دقيقة',units:'وحدات المسائل الحسابية',field:'وحدات حقول النفط (psi, ft, STB)',si:'الوحدات المترية (bar, m, m³)',time:'المؤقت',timed:'بوقت محدد',untimed:'من دون وقت محدد',
+ ar:{pend:"لديك امتحان لم يكتمل. إذا بدأت هذا الامتحان، فسيُحذف الآخر.",cont:"أكمل امتحاني",quitQ:"هل تنهي الآن؟ ستُحذف إجاباتك.",quitY:"نعم، أنهِ",oil:"بوحدات حقول النفط كما في المعادلة",setupH:'جهّز امتحانك',topics:'المواضيع',all:'الكل',none:'لا شيء',len:'عدد الأسئلة',lenO:'{n} سؤالًا · {m} دقيقة',units:'وحدات المسائل الحسابية',field:'وحدات حقول النفط (psi, ft, STB)',si:'الوحدات المترية (bar, m, m³)',time:'المؤقت',timed:'بوقت محدد',untimed:'من دون وقت محدد',
   start:'ابدأ الامتحان',few:'عدد أسئلة هذه المواضيع: {n}. اختر مواضيع أكثر لامتحان أطول.',pick:'اختر موضوعًا واحدًا على الأقل.',codeL:'رمز الامتحان',codeH:'لديك رمز؟ اكتبه هنا لتؤدي الامتحان نفسه الذي يؤديه غيرك.',useCode:'استخدم هذا الرمز',badCode:'هذا الرمز غير مكتمل. مثال على الشكل الصحيح: ‎7KQ2M-20F-GRDCPMHX.',codeSet:'الامتحان {c} جاهز. عدد الأسئلة: {n}، وعدد المواضيع: {t}.',newOne:'أنشئ امتحانًا جديدًا بدلًا منه',
   part:{d:'الجزء أ · التعريفات',s:'الجزء ب · الإجابات القصيرة',c:'الجزء ج · المسائل الحسابية'},q:'السؤال {i} من {n}',left:'الوقت المتبقي',noLimit:'من دون وقت محدد',map:'كل الأسئلة',mapN:'السؤال {i}',ansd:'مُجاب عنه',flagd:'مُعلَّم للمراجعة',open:'من دون إجابة',
   askD:'أي مصطلح يطابق هذا التعريف؟',askS:'اكتب إجابة قصيرة: مصطلحًا أو اسمًا.',given:'المعطيات',find:'احسب',ans:'إجابتك',round:'اكتب ثلاثة أرقام معنوية على الأقل. تُعدّ الإجابة صحيحة إذا كان الفرق في حدود {p}%.',
@@ -240,6 +245,8 @@ function topic(t){return t==='general'?PP.pick({en:'General PE knowledge',fr:'Cu
 function term(id){var t=TERM[id];return L==='en'?t.term+(t.abbr?' ('+t.abbr+')':''):(t[L]||t.term)}
 function tol(q){return core.CALC[q.id].tol||0.01}
 function U(k,u){return PP.UNITS[k][u]}
+/* option label: a gloss in brackets that is not the English name can give the answer away */
+function opt(id){return core.optName(TERM[id],L)}
 /* a number with its unit always reads left to right, also on the Arabic page */
 function val(x,unit){return '<bdi dir="ltr">'+E(x)+(unit?' '+E(unit):'')+'</bdi>'}
 function bigWord(b){return b===1e9?CAL.ui.bn:b===1e6?CAL.ui.mn:''}
@@ -249,7 +256,7 @@ function mark(q,i){ /* {ok, soft} for answer i */
  var a=cur.ans[i],m={ok:false};
  if(a==null||a==='')return m;
  if(q.k==='d')m.ok=a===q.id;
- else if(q.k==='s'){var p=PBQ[q.id],r=core.textOk(a,[p.answer].concat(p.accept||[]));m.ok=r>0;m.soft=r===1}
+ else if(q.k==='s'){var p=PBQ[q.id],r=core.textOk(a,[p.answer].concat(p.accept||[],p.en),bankD.strict.indexOf(q.id)>-1);m.ok=r>0;m.soft=r===1}
  else m.ok=core.numOk(a,solved(q).y,tol(q));
  if(q.k!=='d'&&cur.fix&&cur.fix[i]!=null&&cur.fix[i]!==m.ok){m.ok=cur.fix[i];m.soft=false;m.fixed=true}
  return m;
@@ -260,24 +267,24 @@ function load(code){cur.code=code;paper=core.build(bankD,core.parseCode(code))}
 /* setup */
 var form={topics:core.TOPICS.slice(),n:20,u:'F',timed:true,seed:null};
 function chip(type,name,v,label,on,extra){return '<label class="'+(type==='checkbox'?'pb-chip':'pb-len')+'"><input type="'+type+'" name="'+name+'" value="'+v+'"'+(on?' checked':'')+'><span>'+E(label)+'</span>'+(extra||'')+'</label>'}
-function mins(n){return core.minutes(core.build(bankD,{seed:'AAAAA',n:n,u:'F',topics:core.TOPICS}))}
+function lenO(n,ts){var s=fmt(T.lenO,{n:n,m:core.minutes(core.build(bankD,{seed:'AAAAA',n:n,u:'F',topics:ts}))});return L==='ar'&&n===10?s.replace('سؤالًا','أسئلة'):s}
 function setup(msg){
  cur=null;clearInterval(tick);
  var h='<div class="pb-setup"><h3 class="pb-h" tabindex="-1">'+E(T.setupH)+'</h3>'+(msg?'<p class="pb-ph">'+E(msg)+'</p>':'')+'<form novalidate>'+
   '<fieldset><legend class="mono">'+E(T.topics)+'</legend><div class="pb-quick"><button type="button" class="btn s pb-sm" data-a="all">'+E(T.all)+'</button><button type="button" class="btn s pb-sm" data-a="none">'+E(T.none)+'</button></div><div class="pb-chips">'+
   core.TOPICS.map(function(t){return chip('checkbox','t',t,topic(t),form.topics.indexOf(t)>-1)}).join('')+'</div></fieldset>'+
-  '<fieldset><legend class="mono">'+E(T.len)+'</legend><div class="pb-lens">'+core.LENS.map(function(n){return chip('radio','n',n,fmt(T.lenO,{n:n,m:mins(n)}),form.n===n)}).join('')+'</div><p class="ex-few" data-few hidden></p></fieldset>'+
+  '<fieldset><legend class="mono">'+E(T.len)+'</legend><div class="pb-lens">'+core.LENS.map(function(n){return chip('radio','n',n,lenO(n,core.TOPICS),form.n===n)}).join('')+'</div><p class="ex-few" data-few hidden></p></fieldset>'+
   '<fieldset><legend class="mono">'+E(T.units)+'</legend><div class="pb-lens">'+chip('radio','u','F',T.field,form.u==='F')+chip('radio','u','S',T.si,form.u==='S')+'</div></fieldset>'+
   '<fieldset><legend class="mono">'+E(T.time)+'</legend><div class="pb-lens">'+chip('radio','c','1',T.timed,form.timed)+chip('radio','c','0',T.untimed,!form.timed)+'</div></fieldset>'+
   '<p class="pb-hint" role="status"></p><div class="acts"><button type="submit" class="btn p">'+E(T.start)+'</button></div></form>'+
-  '<form class="ex-code" novalidate><label for="ex-code" class="mono">'+E(T.codeL)+'</label><p id="ex-code-h">'+E(T.codeH)+'</p><div class="ex-row"><input id="ex-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="ex-code-h ex-code-e"><button type="submit" class="btn s">'+E(T.useCode)+'</button></div><p class="pb-hint" id="ex-code-e" role="status"></p></form>'+history_()+'</div>';
+  '<form class="ex-code" novalidate><label for="ex-code" class="mono">'+E(T.codeL)+'</label><p id="ex-code-h">'+E(T.codeH)+'</p><div class="ex-row"><input id="ex-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200" aria-describedby="ex-code-h ex-code-e"><button type="submit" class="btn s">'+E(T.useCode)+'</button></div><p class="pb-hint" id="ex-code-e" role="status"></p></form>'+history_()+'</div>';
  app.innerHTML=h;
  var f=$('form'),hint=f.querySelector('.pb-hint');
  function sync(){
   form.topics=all('input[name=t]:checked').map(function(i){return i.value});
   form.u=$('input[name=u]:checked').value;form.timed=$('input[name=c]:checked').value==='1';
   var cap=core.capacity(bankD,form.topics),few=$('[data-few]'),best=0;
-  all('input[name=n]').forEach(function(i){var off=+i.value>cap;i.disabled=off;i.parentNode.classList.toggle('ex-off',off);if(!off)best=+i.value;if(off)i.checked=false});
+  all('input[name=n]').forEach(function(i){var off=+i.value>cap;i.disabled=off;i.parentNode.classList.toggle('ex-off',off);if(!off)best=+i.value;if(off)i.checked=false;i.nextElementSibling.textContent=lenO(+i.value,off||!form.topics.length?core.TOPICS:form.topics)});
   var c=$('input[name=n]:checked');if(!c&&best){$('input[name=n][value="'+best+'"]').checked=true;c=$('input[name=n]:checked')}
   form.n=c?+c.value:0;few.hidden=!form.topics.length||cap>=40;few.textContent=fmt(T.few,{n:cap});if(form.topics.length)hint.textContent='';
  }
@@ -291,11 +298,11 @@ function setup(msg){
 }
 /* an exam that came by code or link: nothing to choose but the clock */
 function ready(code){
- var s=core.parseCode(code);
- app.innerHTML='<div class="pb-setup"><h3 class="pb-h" tabindex="-1">'+fmt(E(T.codeSet),{c:val(code),n:s.n,t:s.topics.length})+'</h3><p class="ex-tl">'+s.topics.map(topic).map(E).join(' · ')+'</p><form novalidate><fieldset><legend class="mono">'+E(T.time)+'</legend><div class="pb-lens">'+
-  chip('radio','c','1',T.timed+' · '+fmt(T.min,{m:core.minutes(core.build(bankD,s))}),true)+chip('radio','c','0',T.untimed,false)+'</div></fieldset><div class="acts"><button type="submit" class="btn p">'+E(T.start)+'</button><button type="button" class="btn s" data-a="new">'+E(T.newOne)+'</button></div></form></div>';
+ var s=core.parseCode(code),old=S.cur&&!S.cur.done&&core.parseCode(S.cur.code)&&S.cur.code!==code;clearInterval(tick);
+ app.innerHTML='<div class="pb-setup"><h3 class="pb-h" tabindex="-1">'+fmt(E(T.codeSet),{c:val(code),n:s.n,t:s.topics.length})+'</h3><p class="ex-tl">'+s.topics.map(topic).map(E).join(' · ')+'</p>'+(old?'<p class="pb-ph">'+E(T.pend)+'</p>':'')+'<form novalidate><fieldset><legend class="mono">'+E(T.time)+'</legend><div class="pb-lens">'+
+  chip('radio','c','1',T.timed+' · '+fmt(T.min,{m:core.minutes(core.build(bankD,s))}),true)+chip('radio','c','0',T.untimed,false)+'</div></fieldset><div class="acts"><button type="submit" class="btn p">'+E(T.start)+'</button><button type="button" class="btn s" data-a="new">'+E(old?T.cont:T.newOne)+'</button></div></form></div>';
  $('form').addEventListener('submit',function(e){e.preventDefault();begin(code,$('input[name=c]:checked').value==='1')});
- $('[data-a=new]').addEventListener('click',function(){dropHash();setup();focus('.pb-h')});
+ $('[data-a=new]').addEventListener('click',function(){dropHash();if(old)resume();else{setup();focus('.pb-h')}});
  focus('.pb-h');
 }
 function dropHash(){if(/^#exam=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
@@ -306,6 +313,24 @@ function history_(){
   return '<tr><td>'+E(new Intl.DateTimeFormat(LOC,{day:'numeric',month:'short'}).format(new Date(x.d)))+'</td><td>'+val(x.c)+'</td><td class="n">'+E(fmt(T.resH,{p:Math.round(x.k/x.n*100)}))+'</td></tr>'}).join('')+'</tbody></table><button type="button" class="btn s pb-sm" data-a="clear">'+E(T.clear)+'</button></div>';
 }
 function bindHistory(){var b=$('[data-a=clear]');if(b)b.addEventListener('click',function(){S.hist=[];write();$('.ex-hist').remove();focus('.pb-h')})}
+
+/* What the browser kept may be old or damaged: keep only what still fits the bank. */
+function clean(o){
+ var c=o.cur;
+ o.hist=(Array.isArray(o.hist)?o.hist:[]).filter(function(x){return x&&!isNaN(new Date(x.d))&&typeof x.d==='string'&&core.parseCode(x.c)&&x.n>0&&x.k>=0});
+ if(!c||typeof c!=='object'||!core.parseCode(c.code)||!c.ans||typeof c.ans!=='object'||!(c.t0>0)){delete o.cur;return o}
+ var n=core.parseCode(c.code).n;c.i=c.i>=0&&c.i<n?Math.floor(c.i):0;c.end=+c.end||0;
+ ['flag','fix'].forEach(function(k){if(!c[k]||typeof c[k]!=='object')c[k]={}});
+ Object.keys(c.ans).forEach(function(k){if(typeof c.ans[k]!=='string')delete c.ans[k]});
+ return o;
+}
+function resume(){
+ cur=S.cur;load(cur.code);
+ paper.forEach(function(q,i){if(q.k==='d'&&q.opts.indexOf(cur.ans[i])<0)delete cur.ans[i]});
+ if(cur.done){result();window.scrollTo(0,0)}
+ else if(cur.end&&Date.now()>=cur.end)hand(T.away);
+ else run();
+}
 
 /* the exam */
 function begin(code,timed){
@@ -322,7 +347,7 @@ function run(){
  $('.ex-map').open=innerWidth>700;
  all('.ex-map button').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
  $('[data-a=hand]').addEventListener('click',askHand);
- $('[data-a=quit]').addEventListener('click',function(){var k=S.cur;delete S.cur;write();if(k)setup();focus('.pb-h')});
+ $('[data-a=quit]').addEventListener('click',function(){ask(T.quitQ,T.quitY,function(){delete S.cur;write();setup();focus('.pb-h')})});
  clearInterval(tick);if(cur.end){clock();tick=setInterval(clock,500)}
  show(true);
 }
@@ -339,14 +364,22 @@ function paint(){
 function set(v){cur.ans[cur.i]=v;write();paint()}
 function given(q){var c=PP.CALC[q.id],t=CAL.calcs[q.id];
  return '<dl class="ex-given">'+c.in.filter(function(p){return q.need.indexOf(p[0])>-1}).map(function(p){return '<div><dt>'+E(t.in[p[0]])+'</dt><dd>'+val(N(q.v[p[0]]),U(p[1],q.u))+'</dd></div>'}).join('')+'</dl>'}
+/* the formulas are written for oilfield units: a metric problem is shown converted as well */
+function oil(q){
+ if(!q.u)return '';
+ var v={},c=PP.CALC[q.id],t=CAL.calcs[q.id];c.in.forEach(function(p){if(q.v[p[0]]!=null)v[p[0]]=q.v[p[0]]*U(p[1],2)});
+ var s=solved({id:q.id,o:q.o,u:0,v:v});
+ return row(T.oil,c.in.filter(function(p){return q.need.indexOf(p[0])>-1}).map(function(p){return E(t.in[p[0]])+' '+val(N(v[p[0]],4),U(p[1],0))}).join(' · ')+' → <b>'+val(N(s.y,4))+(s.big?' '+E(bigWord(s.big)):'')+(s.unit?' '+val(s.unit):'')+'</b>');
+}
+function row(l,v){return '<p class="ex-l"><span class="mono">'+E(l)+'</span> '+v+'</p>'}
 function noteOf(q){return q.id==='arps'?T.arpsNote:q.id==='darcy'?T.darcyNote:q.id==='api'?T.apiNote:''}
 function outName(q){return CAL.calcs[q.id].out[q.o]}
-function defText(id){return core.clue(TERM[id].def,core.names(TERM[id],L))}
+function defText(id){return core.clue(TERM[id].def,core.names(TERM[id],L),bankD.one.indexOf(id)>-1)}
 function show(first){
  var i=cur.i,q=paper[i],a=cur.ans[i],st=$('[data-stage]'),h='<p class="mono pb-tag"><span class="pb-sq"></span>'+E(T.part[q.k])+' · '+E(topic(q.t))+'</p>';
  $('[data-q]').textContent=fmt(T.q,{i:i+1,n:paper.length});
  h+='<form novalidate>';
- if(q.k==='d')h+='<fieldset class="ex-opts"><legend tabindex="-1" class="pb-q" data-h>'+E(defText(q.id))+'</legend><p class="ex-ask">'+E(T.askD)+'</p>'+q.opts.map(function(o,j){return '<label class="ex-opt"><input type="radio" name="a" value="'+o+'"'+(a===o?' checked':'')+'><span class="k" aria-hidden="true">'+String.fromCharCode(65+j)+'</span><span>'+E(term(o))+'</span></label>'}).join('')+'</fieldset>';
+ if(q.k==='d')h+='<fieldset class="ex-opts"><legend tabindex="-1" class="pb-q" data-h>'+E(defText(q.id))+'</legend><p class="ex-ask">'+E(T.askD)+'</p>'+q.opts.map(function(o,j){return '<label class="ex-opt"><input type="radio" name="a" value="'+o+'"'+(a===o?' checked':'')+'><span class="k" aria-hidden="true">'+String.fromCharCode(65+j)+'</span><span>'+E(opt(o))+'</span></label>'}).join('')+'</fieldset>';
  else if(q.k==='s')h+='<h3 class="pb-q" tabindex="-1" data-h>'+E(PBQ[q.id].q)+'</h3><label class="ex-ask" for="ex-a">'+E(T.askS)+'</label><input class="ex-in" id="ex-a" type="text" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" value="'+E(a||'')+'">';
  else{var s=solved(q);h+='<h3 class="pb-q" tabindex="-1" data-h>'+E(T.find)+' · '+E(outName(q))+'</h3><p class="ex-ask">'+E(CAL.calcs[q.id].name)+'</p><p class="mono">'+E(T.given)+'</p>'+given(q)+(noteOf(q)?'<p class="ex-n">'+E(noteOf(q))+'</p>':'')+
   '<label class="mono" for="ex-a">'+E(T.ans)+'</label><div class="ex-row"><input class="ex-in" id="ex-a" type="text" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="30" aria-describedby="ex-r" value="'+E(a||'')+'"><span class="ex-u" id="ex-u">'+(s.big?E(bigWord(s.big))+' ':'')+val(s.unit)+'</span></div><p class="ex-n" id="ex-r">'+E(fmt(T.round,{p:N(tol(q)*100)}))+'</p>'}
@@ -364,10 +397,14 @@ function show(first){
 }
 function go(i){if(i<0||i>=paper.length)return;cur.i=i;write();show()}
 function askHand(){
- var n=paper.length,k=paper.filter(function(q,i){return !isAns(i)}).length,s=$('.ex-sure');
- s.innerHTML='<p tabindex="-1">'+E(k?fmt(T.sure,{k:k,n:n}):T.sureAll)+'</p><div class="acts"><button type="button" class="btn p" data-a="yes">'+E(T.yes)+'</button><button type="button" class="btn s" data-a="no">'+E(T.back)+'</button></div>';
+ var n=paper.length,k=paper.filter(function(q,i){return !isAns(i)}).length;
+ ask(k?fmt(T.sure,{k:k,n:n}):T.sureAll,T.yes,function(){hand()});
+}
+function ask(q,yes,fn){
+ var s=$('.ex-sure');
+ s.innerHTML='<p tabindex="-1">'+E(q)+'</p><div class="acts"><button type="button" class="btn p" data-a="yes">'+E(yes)+'</button><button type="button" class="btn s" data-a="no">'+E(T.back)+'</button></div>';
  s.hidden=false;s.querySelector('p').focus({preventScroll:true});s.scrollIntoView({block:'nearest'});
- $('[data-a=yes]').addEventListener('click',function(){hand()});
+ $('[data-a=yes]').addEventListener('click',fn);
  $('[data-a=no]').addEventListener('click',function(){s.hidden=true;focus('[data-h]')});
 }
 function hand(msg){
@@ -396,12 +433,11 @@ function reread(){
 }
 function item(q,i){
  var m=mark(q,i),a=cur.ans[i],has=isAns(i),h='<li class="'+(m.ok?'ok':'ko')+'" data-r="'+i+'"><p class="ex-rh"><span class="mono">'+(i+1)+' · '+E(T.part[q.k].split(' · ')[1])+'</span> <b class="ex-m">'+E(m.ok?T.ok:T.ko)+'</b></p>';
- function row(l,v){return '<p class="ex-l"><span class="mono">'+E(l)+'</span> '+v+'</p>'}
  if(q.k==='d')h+='<p class="ex-rq">'+E(defText(q.id))+'</p>'+row(T.you,has?'<span>'+E(term(a))+'</span>':'<i>'+E(T.no)+'</i>')+(m.ok?'':row(T.correct,'<a href="glossary.html#'+q.id+'"><b>'+E(term(q.id))+'</b></a>')+(has?row(T.defOf+' · '+term(a),E(TERM[a].def)):''));
  else if(q.k==='s'){var p=PBQ[q.id];h+='<p class="ex-rq">'+E(p.q)+'</p>'+row(T.you,has?'<bdi>'+E(a)+'</bdi>':'<i>'+E(T.no)+'</i>')+(m.soft?'<p class="ex-n">'+E(T.spell)+'</p>':'')+row(T.correct,'<b>'+E(p.answer)+'</b>')+(p.accept&&p.accept.length?row(T.also,E(p.accept.join(L==='ar'?'، ':', '))):'')+row(T.why,E(p.explain))+
   (p.source||[]).map(function(s){var u=PP.url(s.url);return row(T.src,u?'<a href="'+E(u)+'" target="_blank" rel="noopener"><bdi>'+E(s.ref)+'</bdi></a>':'<bdi>'+E(s.ref)+'</bdi>')}).join('')}
  else{var s=solved(q),t=CAL.calcs[q.id];h+='<p class="ex-rq">'+E(T.find)+' · '+E(outName(q))+'</p>'+given(q)+row(T.you,has?val(a):'<i>'+E(T.no)+'</i>')+row(T.correct,'<b>'+val(N(s.y,4))+(s.big?' '+E(bigWord(s.big)):'')+(s.unit?' '+val(s.unit):'')+'</b>')+
-  '<pre class="ex-f" dir="ltr">'+E(t.formula)+'</pre><p class="ex-n">'+E(t.where)+'</p>'+row(T.calc,'<a href="calculators.html#'+q.id+'">'+E(t.name)+'</a>')}
+  oil(q)+'<pre class="ex-f" dir="ltr">'+E(t.formula)+'</pre><p class="ex-n">'+E(t.where)+'</p>'+row(T.calc,'<a href="calculators.html#'+q.id+'">'+E(t.name)+'</a>')}
  if(q.k!=='d'&&has)h+='<button type="button" class="btn s pb-sm" data-fix="'+i+'">'+E(m.ok?T.makeW:T.makeR)+'</button>';
  return h+'</li>';
 }
@@ -439,19 +475,16 @@ function init(){
  app=document.getElementById('ex-app');if(!app)return;
  live=document.createElement('p');live.className='vh';live.setAttribute('role','status');app.parentNode.appendChild(live);
  Promise.all([en('data/exam.json'),en('data/glossary.json'),en('data/petrobowl.json'),PP.load('data/glossary.json'),PP.load('data/petrobowl.json'),PP.load('data/calculators.json'),PP.load('data/specialties.json'),PP.load('data/book.json')]).then(function(v){
-  bankD=core.bank(v[0],v[1],v[2]);
+  bankD=core.bank(v[0],v[1],v[2]);bankD.one=v[0].one;bankD.strict=v[0].strict;
   v[3].terms.forEach(function(t){TERM[core.slug(t.term)]=t});
-  v[2].questions.forEach(function(q){PBQ[q.id]=Object.assign({},q)});
+  v[2].questions.forEach(function(q){PBQ[q.id]=Object.assign({},q,{en:[q.answer].concat(q.accept||[])})}); /* the English term is right on every page */
   if(v[4]!==v[2])v[4].questions.forEach(function(q){if(PBQ[q.id])Object.assign(PBQ[q.id],q,{source:PBQ[q.id].source})});
   CAL=v[5];v[6].specialties.forEach(function(s){SP[s.id]=s.name});v[7].chapters.forEach(function(c){CH[c.num]=c.title});
-  S=read();var link=fromHash(),c=S.cur;
-  if(c&&core.parseCode(c.code)&&c.ans&&!(link&&c.done)){ /* an exam in progress, or the last result, survives a reload */
-   cur=c;cur.flag=cur.flag||{};load(cur.code);
-   if(cur.done){cur.fix=cur.fix||{};result();window.scrollTo(0,0)}
-   else if(cur.end&&Date.now()>=cur.end)hand(T.away);
-   else run();
-  }else if(link)ready(link);else setup(link===''?T.badCode:'');
-  window.addEventListener('hashchange',function(){var l=fromHash();if(l&&(!cur||cur.done)){clearInterval(tick);ready(l)}});
+  S=clean(read());var link=fromHash(),c=S.cur;
+  if(link&&!(c&&c.code===link&&!c.done))ready(link); /* the code someone shared comes first */
+  else if(c)resume();
+  else setup(link===''?T.badCode:'');
+  window.addEventListener('hashchange',function(){var l=fromHash();if(l&&!(cur&&!cur.done&&cur.code===l))ready(l)});
  }).catch(function(e){console.warn(e&&e.message);app.innerHTML='<p class="noscript-note">'+E(T.load)+'</p>'});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
