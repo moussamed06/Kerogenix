@@ -2,7 +2,7 @@
 # G1/G2 verification scripts (docs/field-lab/g1/scripts, g2/scripts). Exact versions used for G1–G4.
 # Checked with pip-audit in G4 (plan section 8).
 numpy==2.5.3
-pandas==3.0.5
+pandas==3.1.2
 pyproj==3.8.0
 scipy==1.18.1
 pytest==9.1.1
