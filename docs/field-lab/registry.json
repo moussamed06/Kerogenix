@@ -519,6 +519,31 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "interval_averages",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Averages of the F-12 logs over chosen intervals",
+   "units": "API, ohm.m, fraction, mD",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "F-12 well logs: GR and RT (measured), PHIF, SW and KLOGH (interpreted)"
+    },
+    {
+     "dataset": "perforation_shots"
+    }
+   ],
+   "processing": [
+    {
+     "step": "computed by Kerogenix: plain mean of the samples inside the intervals; share = permeability times length, divided by the same for the whole Hugin layer"
+    }
+   ],
+   "datasetVersion": "sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Used in the exercise “You make the call”. Lengths are along the well."
+  },
+  {
    "id": "gor",
    "class": "measured",
    "legacyClass": "measured",

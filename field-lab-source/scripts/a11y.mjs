@@ -35,6 +35,7 @@ async function open(opts, theme, query, b = browser) {
   if (query.includes('drawing')) await page.waitForSelector('.fl-draw svg', { timeout: 30000 })
   else await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
   if (query.includes('location=1')) await page.waitForSelector('#loc-panel .fl-loc-src', { timeout: 30000 })
+  if (query.includes('call=')) await page.waitForSelector('[data-call-equinor]', { timeout: 30000 })
   if (query.includes('casing=1')) { // M2b: no address parameter opens it, so the audit opens the well panel, its casing drawing and the steel table by their buttons (F-11 B has the longest notes)
     await page.getByRole('button', { name: 'The seven wells' }).evaluate((e) => e.click()); await page.waitForSelector('[data-well-casing]', { timeout: 30000 })
     await page.locator('.fl-simk select').first().selectOption('F-11 B'); await page.locator('[data-well-casing="F-11 B"] > summary').evaluate((e) => e.click())
@@ -149,6 +150,8 @@ try {
     ['desktop-light-tour-build', DESK, 'light', '?mode=drawing&tour=build&step=3'], ['phone-dark-tour-build', PHONE, 'dark', '?mode=drawing&tour=build&step=8'], ['desktop-dark-tour-logs', DESK, 'dark', '?mode=drawing&tour=logs&step=5'], ['phone-light-tour-logs', PHONE, 'light', '?mode=drawing&tour=logs&step=7'],
     ['desktop-light-production', DESK, 'light', '?mode=drawing&production=1'], ['desktop-dark-production', DESK, 'dark', '?mode=drawing&production=1'], ['phone-dark-production', PHONE, 'dark', '?mode=drawing&production=1'],
     ['desktop-light-learn', DESK, 'light', '?mode=drawing&cards=1&check=1&sources=1'], ['desktop-dark-learn', DESK, 'dark', '?mode=drawing&cards=1&check=1&sources=1'], ['phone-light-learn', PHONE, 'light', '?mode=drawing&cards=1&check=1&sources=1'],
+    // "You make the call": before and after the choice is shown
+    ['desktop-light-call', DESK, 'light', '?mode=drawing&call=1&picks=1,12-18'], ['desktop-dark-call-shown', DESK, 'dark', '?mode=drawing&call=2&picks=1,12-18'], ['phone-light-call-shown', PHONE, 'light', '?mode=drawing&call=2&picks=20-31'], ['phone-dark-call', PHONE, 'dark', '?mode=drawing&call=1&picks=1'],
     ['desktop-light-casing', DESK, 'light', '?shot=1&casing=1&motion=reduce'], ['desktop-dark-casing', DESK, 'dark', '?shot=1&casing=1&motion=reduce'], ['phone-light-casing', PHONE, 'light', '?shot=1&casing=1&motion=reduce'],
     ['desktop-light-completion', DESK, 'light', '?shot=1&completion=1&motion=reduce'], ['desktop-dark-completion', DESK, 'dark', '?shot=1&completion=1&motion=reduce'], ['phone-light-completion', PHONE, 'light', '?shot=1&completion=1&motion=reduce'],
   ]
@@ -317,6 +320,22 @@ try {
     await ctx.close()
   }
 
+  { // "You make the call" by keyboard: open, tick, try to go past the limit, show, go back, close. The answer must stay hidden until it is asked for.
+    const { ctx, page } = await open(DESK, 'light', '?mode=drawing'), focus = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent), r = {}
+    const count = () => page.locator('[data-call-count]').textContent(), equinor = () => page.locator('[data-call-equinor]').getAttribute('data-call-equinor')
+    await page.locator('#call-start').focus(); await page.keyboard.press('Enter'); await page.waitForSelector('[data-call-equinor]'); r.opens_on_heading = await focus() === 'call-h'
+    const to = async (name) => { for (let k = 0; k < 60; k++) { await page.keyboard.press('Tab'); if (await focus() === name) return true } return false }
+    await to('Shoot, and show me'); await page.keyboard.press('Enter'); r.asks_for_a_block = /Choose at least one block/.test(await count()) && await equinor() === 'hidden'
+    await page.locator('.fl-call-pick input').first().focus()
+    for (let k = 0; k < 18; k++) { await page.keyboard.press('Space'); if (k < 17) await page.keyboard.press('Tab') }
+    r.stops_at_the_limit = /^18 of 18/.test(await count()) && await page.locator('.fl-call-pick input:not(:checked):not(:disabled)').count() === 0
+    r.hidden_until_asked = await equinor() === 'hidden' && !/3,130\.7|five intervals|perforation file;/.test(await page.locator('#call-panel').textContent())
+    r.reaches_shoot = await to('Shoot, and show me'); await page.keyboard.press('Enter'); await page.waitForTimeout(200); r.shows_and_moves_focus = await equinor() === 'shown' && await focus() === 'What happened'
+    await to('Change my choice'); await page.keyboard.press('Enter'); await page.waitForTimeout(200); r.goes_back = await equinor() === 'hidden' && await focus() === 'Your turn' && /^18 of 18/.test(await count())
+    await page.locator('.fl-call-top .btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200); r.close_returns_focus = await focus() === 'call-start' && await page.locator('#call-panel').count() === 0
+    results.keyboard_call = r; await ctx.close()
+  }
+
   results.keyboard_tours = {} // M2e: the two well tours by keyboard, in the same way
   for (const id of ['build', 'logs']) {
     const { ctx, page } = await open(DESK, 'light', '?mode=drawing')
@@ -385,7 +404,7 @@ const BANNER = 'Simulation model output — not measurement'
 const bannerOk = Object.keys(results.sim_banner).length === 6 && Object.entries(results.sim_banner).every(([s, v]) => { const ok = v.some((b) => b.visible && b.text === BANNER); if (!ok) console.error(`simulation banner missing or hidden in ${s}`); return ok })
 const g5 = results.keyboard_g5 ?? {}, prodRatios = Object.fromEntries(Object.entries(results.production_labels).map(([s, v]) => [s, Math.min(...v.map((l) => l.worst_ratio))]))
 const toursOk = results.keyboard_tours.build.steps === 8 && results.keyboard_tours.logs.steps === 7 && Object.values(results.keyboard_tours).every((t) => t.steps === t.different && t.finish_returns_focus && t.always_f12 !== false)
-const g5Ok = toursOk && g5.tour_steps_with_focus_on_heading >= 8 && g5.tour_steps_with_focus_on_heading === g5.tour_different_headings && Object.values(g5).every(Boolean) && Math.min(...Object.values(prodRatios)) >= 4.5
+const g5Ok = toursOk && Object.values(results.keyboard_call).every(Boolean) && g5.tour_steps_with_focus_on_heading >= 8 && g5.tour_steps_with_focus_on_heading === g5.tour_different_headings && Object.values(g5).every(Boolean) && Math.min(...Object.values(prodRatios)) >= 4.5
 const operated = g5Ok && Object.values(results.keyboard_sim_operated ?? { missing: false }).every(Boolean) && results.reopen_while_loading?.maps_drawn === true
 const ks = results.keyboard_sim, kc = results.keyboard_simchart
 const simKeyboardOk = ks.checkbox_reached_by_tab && ks.layer_on_after_space && ks.property_select_reached_by_tab && ks.date_slider_reached_by_tab && ks.step_changed_by_arrow && ks.play_button_reached_by_tab && ks.slice_select_reached_by_tab && kc.reached_by_tab && kc.enter_opens_panel
