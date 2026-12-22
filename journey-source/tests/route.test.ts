@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { grain, GAP } from '../src/pore'
 import { NOTES } from '../src/notes'
 import { COLUMN, CONTACT, crankAt, bitAt, holeAt, PARTS, PORE_WAY, WELL, cameraAt, CAPTIONS, captionAt, PARCEL, parcelAt, secondsAt, SHOTS, STILLS, STOPS, TAGS, TOTAL, uAt } from '../src/route'
-import { GAS, OIL, ROUTES, WATER } from '../src/routes'
+import { GAS, OIL, READ, ROUTES, WATER } from '../src/routes'
 import { AMINE, BURNER, DEMETH, GLYCOL, LINE, MAIN } from '../src/gas'
 import { CYCLONE, floorAt, INJECTOR } from '../src/water'
 
@@ -20,7 +20,7 @@ describe('every route', () => {
     it('says enough, briefly, and shows no figure without a source', () => {
       r.stops.forEach((n, i) => expect(r.captions.filter((c) => Math.floor(c.u + 0.15) === i).length, n).toBeGreaterThanOrEqual(2))
       for (const c of r.captions) expect(c.text.length, c.text).toBeLessThan(100); for (const t of [...r.captions, ...r.tags]) expect(t.text).not.toMatch(/\d/)
-      if (r !== OIL) r.captions.forEach((c, i) => { const next = r.captions[i + 1]?.u ?? r.n; expect((r.secondsAt(next) - r.secondsAt(c.u)) / c.text.split(' ').length, c.text).toBeGreaterThan(0.24) }) // time to read
+      r.captions.forEach((c, i) => { const next = r.captions[i + 1]?.u ?? r.n; expect((r.secondsAt(next) - r.secondsAt(c.u)) / c.text.split(' ').length, c.text).toBeGreaterThan(READ - 1e-6) }) // time to read
       for (const t of r.tags) { expect(t.to).toBeGreaterThan(t.from); if (t.note) expect(NOTES[t.note], t.text).toBeTruthy() } for (const p of r.parts) expect(NOTES[p[0]], p[0]).toBeTruthy()
     })
   })
