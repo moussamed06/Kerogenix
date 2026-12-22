@@ -15,3 +15,5 @@
 .jr-stops dd a{text-underline-offset:3px}
 @media (max-width:700px){.jr-stops>li{grid-template-columns:minmax(0,1fr)}.jr-stage{height:clamp(520px,82svh,760px);width:calc(100% + 16px);margin-inline:-8px}}
 @media (min-width:1000px){.jr-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);max-width:none;gap:14px 48px;align-items:end;padding:36px 0 28px}.jr-head .mono{grid-column:1/-1}}
+
+.jr-next { margin-top: 72px }

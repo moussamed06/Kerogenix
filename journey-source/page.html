@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>From the drill to the car: a 3D journey of oil | Kerogenix</title>
-<meta name="description" content="Follow one parcel of oil in 3D, from the reservoir rock through drilling, the separator, the tanker and the refinery to a car engine. Nine stops, with sources.">
+<meta name="description" content="Follow one parcel of oil in 3D, from the reservoir rock through drilling, the separator, the tanker and the refinery to a car engine. Side routes follow the gas and the water. With sources.">
 <link rel="canonical" href="https://www.kerogenix.site/journey/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kerogenix">
 <meta property="og:title" content="From the drill to the car: a 3D journey of oil | Kerogenix">
-<meta property="og:description" content="Follow one parcel of oil in 3D, from the reservoir rock to a car engine. Nine stops.">
+<meta property="og:description" content="Follow one parcel of oil in 3D, from the reservoir rock to a car engine, or the gas to a kitchen flame.">
 <meta property="og:url" content="https://www.kerogenix.site/journey/index.html">
 <meta property="og:image" content="https://www.kerogenix.site/journey/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,19 +34,29 @@
 <main id="main">
 <div class="wrap">
  <header class="jr-head">
-  <p class="mono">The journey · Nine stops</p>
+  <p class="mono">The journey · Oil, gas and water</p>
   <h1>From the drill to the car, <span class="pale">with one parcel of oil.</span></h1>
-  <p class="serif">Follow the orange light from the rock to the engine. Press pause at any time, turn the model, or select the equipment for a short note.</p>
+  <p class="serif">Follow the orange light from the rock to the engine. Press pause at any time, turn the model, or select the equipment for a short note. At the separator you can also follow the gas to a kitchen flame, or the water back underground.</p>
  </header>
- <iframe id="stage" class="jr-stage" src="stage.html?embed=1" title="3D journey from the reservoir to a car engine, with its own controls" allow="fullscreen"></iframe>
+ <iframe id="stage" class="jr-stage" src="stage.html?embed=1" title="3D journey of oil, gas and water, with its own controls" allow="fullscreen"></iframe>
  <p class="jr-help"><span>Drag to turn. Click the model once, then scroll to zoom. A simplified model, not to scale, and not a real field.</span> <a class="btn" href="stage.html">Open full window</a></p>
 </div>
 <section class="band" id="stops">
  <div class="wrap">
-  <h2 class="head2">The nine stops, <span class="pale">in words.</span></h2>
+  <h2 class="head2">The oil, <span class="pale">in words.</span></h2>
   <p class="serif">The same story without the 3D model, with every equipment note.</p>
   <ol class="jr-stops">
-<!--STOPS-->
+<!--OIL-->
+  </ol>
+  <h2 class="head2 jr-next" id="gas">The gas, <span class="pale">to a kitchen flame.</span></h2>
+  <p class="serif">It leaves the oil at stop 4, the separator, and goes its own way.</p>
+  <ol class="jr-stops">
+<!--GAS-->
+  </ol>
+  <h2 class="head2 jr-next" id="water">The water, <span class="pale">back underground.</span></h2>
+  <p class="serif">It also leaves the oil at stop 4.</p>
+  <ol class="jr-stops">
+<!--WATER-->
   </ol>
  </div>
 </section>
