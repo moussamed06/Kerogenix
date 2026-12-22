@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T00:16:51.878Z",
+ "date": "2026-12-22T00:35:56.287Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -19,10 +19,6 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -74,10 +70,6 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
       }
      ]
     }
@@ -101,6 +93,10 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
       }
      ]
     }
@@ -123,6 +119,10 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -149,7 +149,7 @@
        "in_field_lab": false
       },
       {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -174,10 +174,6 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
       }
      ]
     }
@@ -193,7 +189,18 @@
   },
   "desktop-dark-location": {
    "passes": 56,
-   "violations": [],
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -224,10 +231,6 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
        "in_field_lab": false
       },
       {
@@ -281,7 +284,7 @@
        "in_field_lab": false
       },
       {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -348,22 +351,7 @@
   },
   "desktop-dark-logs": {
    "passes": 53,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -381,11 +369,7 @@
      "impact": "serious",
      "nodes": [
       {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -394,8 +378,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 66,
-     "in_field_lab": 65,
+     "nodes": 75,
+     "in_field_lab": 74,
      "outside_field_lab": 1
     }
    ]
@@ -410,14 +394,6 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
       }
      ]
     }
@@ -425,8 +401,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 70,
-     "in_field_lab": 69,
+     "nodes": 75,
+     "in_field_lab": 74,
      "outside_field_lab": 1
     }
    ]
@@ -475,10 +451,6 @@
      "impact": "serious",
      "nodes": [
       {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
@@ -496,18 +468,7 @@
   },
   "desktop-dark-3d-sim": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -558,18 +519,7 @@
   },
   "desktop-dark-simchart": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -629,7 +579,22 @@
   },
   "desktop-light-tour": {
    "passes": 58,
-   "violations": [],
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -648,6 +613,10 @@
      "nodes": [
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -699,7 +668,22 @@
   },
   "desktop-dark-production": {
    "passes": 52,
-   "violations": [],
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -731,10 +715,6 @@
       {
        "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
        "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
       }
      ]
     }
@@ -755,6 +735,10 @@
      "id": "color-contrast",
      "impact": "serious",
      "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
       {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
@@ -9740,6 +9724,142 @@
   ]
  },
  "location_labels": {
+  "desktop-light-location": [
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 11,
+    "worst_ratio": 7.11
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-dark-location": [
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 11,
+    "worst_ratio": 9.18
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   }
+  ],
   "phone-light-location": [
    {
     "map": "pl-t pl-d",
@@ -9860,250 +9980,6 @@
     "text": "N",
     "rendered_px": 13,
     "worst_ratio": 18.88
-   }
-  ],
-  "desktop-light-location": [
-   {
-    "map": "pl-t pl-d",
-    "text": "F-12",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-14",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-11 B",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-15 D",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-1 C",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-4",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-5",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "500 m",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "N",
-    "rendered_px": 18,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Norway",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Scotland",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Denmark",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "North Sea",
-    "rendered_px": 11,
-    "worst_ratio": 7.11
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Volve",
-    "rendered_px": 11,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "200 km",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "N",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Platform",
-    "rendered_px": 11,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Block",
-    "rendered_px": 11,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "1 km",
-    "rendered_px": 11,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "N",
-    "rendered_px": 11,
-    "worst_ratio": 18.88
-   }
-  ],
-  "desktop-dark-location": [
-   {
-    "map": "pl-t pl-d",
-    "text": "F-12",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-14",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-11 B",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-15 D",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-1 C",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-4",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-5",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "500 m",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "N",
-    "rendered_px": 18,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Norway",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Scotland",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Denmark",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "North Sea",
-    "rendered_px": 11,
-    "worst_ratio": 9.18
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Volve",
-    "rendered_px": 11,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "200 km",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "N",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Platform",
-    "rendered_px": 11,
-    "worst_ratio": 13.75
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Block",
-    "rendered_px": 11,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "1 km",
-    "rendered_px": 11,
-    "worst_ratio": 16.85
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "N",
-    "rendered_px": 11,
-    "worst_ratio": 16.85
    }
   ]
  },

@@ -250,7 +250,7 @@ export function App() {
   return (
     <div className={'fl-grid' + (logsOpen || simChartOpen || open.production ? ' logs-open' : '')}>
       {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} plan={field && <PlanSheet f={field.value} month={mi} well={well} />} /> : (
-      <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
+      <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-probing={probing} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
         onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
         <Canvas key={canvasKey} frameloop={frameloop} camera={{ fov: 40, near: 2, far: 60000, position: VIEWS.overview.pos.toArray() }} dpr={dprFor(tier, PHONE)} shadows={detail ? 'percentage' : false}

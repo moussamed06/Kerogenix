@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { availableParallelism } from 'node:os'
 
 const req = createRequire(import.meta.url)
 const { chromium } = req('playwright') // preinstalled globally in the dev container; CI installs it
@@ -57,7 +58,9 @@ async function textContrast(page, sel, describe) {
     const r = t.getBoundingClientRect()
     return { who: new Function('t', `return ${d}`)(t), txt: t.textContent, fill: getComputedStyle(t).fill, px: r.height, r: [r.x + scrollX, r.y + scrollY, r.width, r.height] }
   }), [sel, describe])
-  const shoot = async () => (await page.screenshot({ fullPage: true, timeout: 120000 })).toString('base64') // CI draws the 3D view in software, three pages at once: a full page can take over 30 s there
+  const shoot = async () => (await page.screenshot({ fullPage: true, timeout: 60000 })).toString('base64')
+  // For its first 9 s the 3D view draws without pause to test the device's speed. In software rendering that starves the screenshot (up to 21 s on one core, against 0.5 s after), so wait until it ends.
+  await page.waitForFunction(() => { const c = document.querySelector('.fl-canvas'); return !c || c.dataset.probing === 'false' }, null, { timeout: 90000 })
   for (let attempt = 1; ; attempt++) {
     const items = await measure(), shown = await shoot()
     const style = await page.addStyleTag({ content: `${sel}{fill:transparent!important}` })
@@ -114,7 +117,7 @@ try {
     ['desktop-dark-reduced', DESK, 'dark', '?shot=1&motion=reduce'],
     ['desktop-light-drawing', DESK, 'light', '?mode=drawing'], ['desktop-dark-drawing', DESK, 'dark', '?mode=drawing'],
     ['desktop-light-3d-thickness-faults', DESK, 'light', '?shot=1&layers=thickness,faults'],
-    ['desktop-light-location', DESK, 'light', '?shot=1&location=1'], ['desktop-dark-location', DESK, 'dark', '?shot=1&location=1'], ['phone-light-location', PHONE, 'light', '?mode=drawing&location=1'],
+    ['desktop-light-location', DESK, 'light', '?shot=1&location=1&motion=reduce'], ['desktop-dark-location', DESK, 'dark', '?shot=1&location=1&motion=reduce'], ['phone-light-location', PHONE, 'light', '?mode=drawing&location=1'],
     ['desktop-light-geology', DESK, 'light', '?shot=1&geology=1'], ['desktop-dark-geology', DESK, 'dark', '?shot=1&geology=1'],
     ['desktop-light-3d-gr', DESK, 'light', '?shot=1&layers=gr'], ['desktop-dark-3d-gr', DESK, 'dark', '?shot=1&layers=gr'],
     ['desktop-light-logs', DESK, 'light', '?shot=1&logs=1'], ['desktop-dark-logs', DESK, 'dark', '?shot=1&logs=1'],
@@ -130,9 +133,9 @@ try {
     ['desktop-light-production', DESK, 'light', '?mode=drawing&production=1'], ['desktop-dark-production', DESK, 'dark', '?mode=drawing&production=1'], ['phone-dark-production', PHONE, 'dark', '?mode=drawing&production=1'],
     ['desktop-light-learn', DESK, 'light', '?mode=drawing&cards=1&check=1&sources=1'], ['desktop-dark-learn', DESK, 'dark', '?mode=drawing&cards=1&check=1&sources=1'], ['phone-light-learn', PHONE, 'light', '?mode=drawing&cards=1&check=1&sources=1'],
   ]
-  // Three states at a time, each lane in its own browser process: pages that share one browser disturb each other's full-page screenshots.
+  // Up to three states at a time (one on a two-core CI machine, which three software-rendered pages overload), each lane in its own browser process: pages that share one browser disturb each other's full-page screenshots.
   const queue = [...states]
-  await Promise.all([0, 1, 2].map(async () => { const lane = await launch(); try { for (let next = queue.shift(); next; next = queue.shift()) {
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(3, availableParallelism() - 1)) }, async () => { const lane = await launch(); try { for (let next = queue.shift(); next; next = queue.shift()) {
     const [name, opts, theme, q] = next
     const { ctx, page } = await open(opts, theme, q, lane)
     await page.addScriptTag({ content: axeSrc })
@@ -154,6 +157,7 @@ try {
     if (q.includes('sim=1') || q.includes('simchart=1')) results.sim_banner[name] = await page.evaluate(() => [...document.querySelectorAll('[data-sim-banner]')].map((el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { text: el.querySelector('b')?.textContent ?? '', visible: r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0 } }))
     await ctx.close()
   } } finally { await lane.close() } }))
+  console.log(`${states.length} states audited in ${Math.round(performance.now() / 1000)} s`)
   for (const k of ['states', 'labels', 'burial_labels', 'log_labels', 'sim_chart_labels', 'sim_banner']) results[k] = Object.fromEntries(states.filter(([n]) => n in results[k]).map(([n]) => [n, results[k][n]])) // file order, not finish order
 
   // Keyboard: Tab reaches the 3D view; arrows change the picture; Home restores it. Reduced motion keeps the scene still.
