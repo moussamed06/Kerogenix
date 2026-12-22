@@ -1,6 +1,7 @@
 // G4.5-0 governance (D-G3a/b/c): the registry is the single source of classes; registry.json is generated from it.
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import * as META from '../src/data/meta'
 import { CLASSES, derive, FAULTS_VERSION, THICKNESS_VERSION, labelled, lowest, REGISTRY, registryJson, siteSourcesJson, SCENE_VERSION, SWATCH, type Meta } from '../src/data/meta'
 import { CATALOG } from '../src/catalog'
 
@@ -17,6 +18,10 @@ describe('registry', () => {
     const site = JSON.stringify(siteSourcesJson(asOf), null, 1) + '\n'
     if (process.env.UPDATE_REGISTRY) writeFileSync(SITE_PATH, site)
     expect(readFileSync(SITE_PATH, 'utf8')).toBe(site)
+  })
+  it('the pinned data versions are the files that are served', () => {
+    const served = readFileSync(new URL('../public/data/manifest.json', import.meta.url), 'utf8')
+    for (const [k, v] of Object.entries(META)) if (k.endsWith('_VERSION')) expect(served.includes(String(v).replace('sha256:', '')), k).toBe(true)
   })
   it('every inspector object has a registry entry and takes its class from it', () => {
     for (const e of Object.values(CATALOG)) {

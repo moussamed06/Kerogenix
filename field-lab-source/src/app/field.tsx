@@ -2,7 +2,7 @@
 // Measured volumes are monthly sums of the operator's daily allocated volumes. The forecast is a scenario and never shares a line style with data.
 import { useEffect, useState } from 'react'
 import { loadField } from '../data/access'
-import { cumulativeOil, fieldValues, monthText, monthValues, runs, WELL_IDS, wellState, type FieldDoc, type FieldWell, type WellId } from '../data/field'
+import { cumulativeOil, fieldValues, monthText, monthValues, QUALIFIERS, runs, topName, topRows, WELL_IDS, wellState, type FieldDoc, type FieldWell, type WellId } from '../data/field'
 import { niceTicks } from '../data/logs'
 import { CLASS_TEXT, REGISTRY, swatchFor, type Labelled, type PropertyId } from '../data/meta'
 import { COLOURS } from '../scene/Wells'
@@ -79,8 +79,24 @@ export function WellFacts({ w, f, month }: { w: FieldWell; f: FieldDoc; month: n
         </tbody>
       </table>
       <p className="mono fl-note">Rates are the month’s allocated volume divided by its days.</p>
+      <WellTops w={w} />
     </div>
   )
+}
+
+/** Every formation top of one well, with the marks of the file in plain words. */
+export function WellTops({ w }: { w: FieldWell }) {
+  const rows = topRows(w), marks = [...new Set(rows.flatMap((t) => (t.qlf ? [t.qlf] : [])))]
+  return (
+    <details className="fl-log-text" data-well-tops={w.id}><summary className="mono">Formation tops of {w.id}</summary>
+      <p className="mono fl-note"><i className={swatchFor(REGISTRY.well_picks)} aria-hidden="true" /> {CLASS_TEXT.interpreted}. Read by Equinor’s geologists; shown as reported.</p>
+      <table className="fl-geo-t mono"><caption>{w.name}: where the well meets each rock layer, in metres</caption>
+        <thead><tr><th scope="col">Rock layer</th><th scope="col">Along the well</th><th scope="col">Below sea level</th><th scope="col">Mark</th></tr></thead>
+        <tbody>{rows.map((t, i) => <tr key={i}><td>{topName(t.name)}</td><td>{num(t.md_rkb_m, 1)}</td><td>{num(t.tvdss_m, 1)}</td><td>{t.qlf ? QUALIFIERS[t.qlf] : '–'}</td></tr>)}</tbody></table>
+      {marks.length > 0 && <p className="mono fl-note">The marks are the file’s own, and it does not explain them further. Read a marked depth with care.</p>}
+      <p className="mono fl-note">Length along the well is measured from the drill floor, 54.9 m above sea level. A layer can appear more than once where the well or a fault crosses it again.</p>
+      <p className="mono fl-note">Source: Well_picks_Volve_v1.dat, Equinor, Volve data.</p>
+    </details>)
 }
 
 export function AliasTable({ f }: { f: FieldDoc }) {

@@ -5,7 +5,7 @@ import { CATALOG } from '../src/catalog'
 import { ALIASES } from '../src/app/field'
 import { QUESTIONS, TOUR } from '../src/app/learn'
 import { CARDS } from '../src/data/cards'
-import { cumulativeOil, DEFAULT_MONTH, fieldValues, monthValues, runs, WELL_IDS, wellInterval, wellPoint, wellState, type FieldDoc } from '../src/data/field'
+import { cumulativeOil, DEFAULT_MONTH, fieldValues, monthValues, runs, topName, topRows, WELL_IDS, wellInterval, wellPoint, wellState, type FieldDoc } from '../src/data/field'
 import { REGISTRY } from '../src/data/meta'
 
 const f = JSON.parse(readFileSync(new URL('../data/field.json', import.meta.url), 'utf8')) as FieldDoc
@@ -22,6 +22,21 @@ describe('field.json', () => {
     for (const y of f.regulator_by_year) expect(Math.abs(y.oil_file_sm3 / y.oil_regulator_sm3 - 1), String(y.year)).toBeLessThan(0.012)
     const total = f.regulator_by_year.reduce((s, y) => s + y.oil_file_sm3, 0)
     expect(cumulativeOil(f, f.months.length - 1) / total).toBeCloseTo(1, 3)
+  })
+})
+describe('formation tops', () => {
+  it('lists every well’s tops, and the Hugin ones match the drawn picks', () => {
+    expect(f.wells.map((w) => w.tops.length)).toEqual([14, 21, 32, 13, 15, 14, 13])
+    for (const w of f.wells) {
+      for (const p of w.picks) expect(w.tops.some((t) => t.name === `Hugin Fm. VOLVE ${p.surface === 'top' ? 'Top' : 'Base'}` && t.md_rkb_m === p.md_rkb_m && t.tvdss_m === -p.y && t.qlf === p.qlf), `${w.id} ${p.md_rkb_m}`).toBe(true)
+      const r = topRows(w); r.forEach((t, i) => { if (i) expect(t.md_rkb_m).toBeGreaterThanOrEqual(r[i - 1].md_rkb_m) })
+      expect(r.every((t) => /^[A-Z][a-z]+( Bank)?( Group| sand)?, (top|base)$/.test(topName(t.name)))).toBe(true)
+    }
+  })
+  it('drops only word-for-word repeats', () => {
+    expect(topRows(well('F-12'))).toHaveLength(14)
+    expect(topRows(well('F-11 B')).length).toBeLessThan(32)
+    expect(topName('NORDLAND GP. Top')).toBe('Nordland Group, top'); expect(topName('Heather Fm. Sand VOLVE Top')).toBe('Heather sand, top')
   })
 })
 describe('months', () => {

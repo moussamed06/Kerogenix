@@ -49,7 +49,7 @@ export const GEOLOGY_VERSION = 'sha256:e2d98abfb3f93f5a94c5337b0ebd4b401078706f8
 export const BURIAL_VERSION = 'sha256:2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912'
 export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77'
 /** SHA-256 of the seven-well export (G5, data/field.json): checked against data/manifest.json by the loader and tests. */
-export const FIELD_VERSION = 'sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa'
+export const FIELD_VERSION = 'sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0'
 /** SHA-256 of the location map export (G4.5e, data/location.json): checked against data/manifest.json by the loader and tests. */
 export const LOCATION_VERSION = 'sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6'
 /** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve and depth array with its own hashes (no trajectory arrays: positions are interpolated from the scene's well points). Checked against data/manifest.json by the loader and tests. */
@@ -108,7 +108,7 @@ export const REGISTRY = {
     datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ }),
   well_picks: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Formation tops (well picks)', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Well_picks_Volve_v1.dat' }], processing: [{ step: 'ED50 / UTM 31N to scene frame', script: 'field-lab-source/pipeline/build_scene_data.py' }],
-    datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ, note: 'Qualifiers FP, NR and ER are shown as reported.' }),
+    datasetVersion: SCENE_VERSION, assumptions: [], attribution: EQ, note: 'Qualifiers FP, NR, ER, NL and FO are shown as reported.' }),
   perforations: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Perforation intervals', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [{ step: 'placed on the well path by measured depth', script: 'field-lab-source/pipeline/build_field.py' }], datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ, note: 'As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C.' }),
   top_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Top of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',

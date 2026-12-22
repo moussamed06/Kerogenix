@@ -6,11 +6,14 @@ export const WELL_IDS = ['F-12', 'F-14', 'F-11 B', 'F-15 D', 'F-1 C', 'F-4', 'F-
 export type WellId = (typeof WELL_IDS)[number]
 type Series = (number | null)[]
 export interface FieldPick { surface: 'top' | 'base'; obs: number; qlf: string | null; md_rkb_m: number; x: number; y: number; z: number }
+/** A formation top or base exactly as the picks file reports it; qlf is the file's own qualifier. */
+export interface FieldTop { name: string; obs: number; qlf: string | null; md_rkb_m: number; tvdss_m: number }
 export interface FieldWell {
   id: WellId; name: string; npdid: number; production_file: string; role: 'producer' | 'injector'
   entry: string; completed: string; plugged: string; td_md_rkb_m: number
   points: [number, number, number, number][]
   picks: FieldPick[]
+  tops: FieldTop[]
   perforations: { top_md_rkb_m: number; base_md_rkb_m: number | null }[]
 }
 export interface History { on_h?: Series; oil?: Series; gas?: Series; water?: Series; wi?: Series; bhp?: Series; whp?: Series; choke?: Series }
@@ -22,6 +25,21 @@ export interface FieldDoc {
   wells: FieldWell[]; months: string[]; days: number[]; history: Record<WellId, History>
   regulator_by_year: { year: number; oil_file_sm3: number; oil_regulator_sm3: number; gas_file_sm3: number; gas_regulator_sm3: number }[]
   scenario: Scenario
+}
+
+/** The qualifiers of Well_picks_Volve_v1.dat, in its own words. */
+export const QUALIFIERS: Record<string, string> = { ER: 'eroded', FP: 'faulted pick', FO: 'faulted out', NL: 'not logged', NR: 'not reached' }
+/** "NORDLAND GP. Top" as "Nordland Group, top"; "Hugin Fm. VOLVE Top" as "Hugin, top". */
+export function topName(raw: string): string {
+  const m = /^(.+?) (GP|Fm)\. ?(Sand)? ?(VOLVE)? (Top|Base)$/.exec(raw)
+  if (!m) return raw
+  const n = m[2] === 'GP' ? m[1].charAt(0) + m[1].slice(1).toLowerCase() : m[1]
+  return `${n}${m[2] === 'GP' ? ' Group' : m[3] ? ' sand' : ''}, ${m[5].toLowerCase()}`
+}
+/** The tops in order along the well. A line that repeats another one word for word is shown once. */
+export function topRows(w: FieldWell): FieldTop[] {
+  const seen = new Set<string>()
+  return w.tops.filter((t) => { const k = `${t.name}|${t.md_rkb_m}|${t.qlf}`; if (seen.has(k)) return false; seen.add(k); return true }).sort((a, b) => a.md_rkb_m - b.md_rkb_m)
 }
 
 const at = (s: Series | undefined, i: number): number | null => s?.[i] ?? null

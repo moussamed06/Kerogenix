@@ -2,7 +2,7 @@
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
 import { FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
-import { WELL_IDS, type FieldDoc } from './field'
+import { QUALIFIERS, WELL_IDS, type FieldDoc } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -388,6 +388,7 @@ export function labelField(d: unknown): Labelled<FieldDoc> {
     if ((w.role !== 'producer' && w.role !== 'injector') || ![w.entry, w.completed, w.plugged].every(date)) bad(`${w.id} role or dates`)
     if (!Array.isArray(w.points) || w.points.length < 2 || !w.points.every((p: unknown, i: number) => Array.isArray(p) && p.length === 4 && p.every(fin) && (i === 0 || p[3] > w.points[i - 1][3]))) bad(`${w.id} path`)
     if (!Array.isArray(w.picks) || !w.picks.every((p: any) => (p.surface === 'top' || p.surface === 'base') && [p.md_rkb_m, p.x, p.y, p.z].every(fin))) bad(`${w.id} picks`)
+    if (!Array.isArray(w.tops) || !w.tops.length || !w.tops.every((t: any) => typeof t.name === 'string' && [t.md_rkb_m, t.tvdss_m].every(fin) && (t.qlf === null || t.qlf in QUALIFIERS))) bad(`${w.id} formation tops`)
     if (!Array.isArray(w.perforations) || !w.perforations.every((p: any) => fin(p.top_md_rkb_m) && (p.base_md_rkb_m === null || p.base_md_rkb_m > p.top_md_rkb_m))) bad(`${w.id} perforations`)
     const h = f.history?.[w.id]
     if (!h || !Object.values(h).every((s) => Array.isArray(s) && s.length === n && s.every((v) => v === null || fin(v)))) bad(`${w.id} history`)

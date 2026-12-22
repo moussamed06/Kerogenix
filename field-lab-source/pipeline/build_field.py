@@ -83,6 +83,20 @@ def read_picks(path: Path):
     return out
 
 
+def read_tops(path: Path):
+    """Every formation top and base of the seven wells, in file order, as reported. Seabed is left out: it is not a formation."""
+    want, out, hdr = {w[2]: w[0] for w in WELLS}, defaultdict(list), None
+    for line in path.read_text(errors="replace").splitlines():
+        if line.strip().startswith("Well name"):
+            hdr = line
+        elif hdr and line.startswith("  NO ") and line[2:27].strip() in want and (name := line[27:68].strip()) != "Seabed":
+            num = lambda a, b: float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s := line[hdr.index(a):hdr.index(b)].strip()) else None
+            md, ss = num("MD", "TVD"), num("TVDSS", "TWT")
+            assert md is not None and ss is not None, line
+            out[want[line[2:27].strip()]].append({"name": name, "obs": int(line[68:74].strip() or 1), "qlf": line[74:78].strip() or None, "md_rkb_m": md, "tvdss_m": round(-ss, 2)})
+    return out
+
+
 def read_perforations(path: Path):
     want, out = {w[2]: w[0] for w in WELLS}, defaultdict(list)
     lines = path.read_text(errors="replace").splitlines(); h = lines[0]
@@ -139,6 +153,7 @@ def decline(months, rate):
 
 def main(edm, geo, xlsx, out):
     geo = Path(geo) / "Geophysical_Interpretations/Wells"
+    tops = read_tops(geo / "Well_picks_Volve_v1.dat")
     paths, picks, perfs, prod = read_paths(Path(edm)), read_picks(geo / "Well_picks_Volve_v1.dat"), read_perforations(geo / "Well_perforations_Volve.dat"), read_production(Path(xlsx))
     reg = {w["well"]: w for w in json.loads(G2.read_text())}
     months = [f"{y}-{m:02d}" for y in range(2007, 2017) for m in range(1, 13) if (y, m) >= (2007, 9)]
@@ -147,7 +162,7 @@ def main(edm, geo, xlsx, out):
     for wid, _, _, pf, role in WELLS:
         r = reg[wid]
         wells.append({"id": wid, "name": f"15/9-{wid}", "npdid": r["npdid"], "production_file": pf, "role": role, "entry": r["entry"], "completed": r["completed"], "plugged": r["plugged"],
-                      "td_md_rkb_m": r["td_md_rkb"], **paths[wid], "picks": picks[wid], "perforations": perfs[wid]})
+                      "td_md_rkb_m": r["td_md_rkb"], **paths[wid], "picks": picks[wid], "tops": tops[wid], "perforations": perfs[wid]})
         h = {}
         for k, nd in (("on_h", 1), ("oil", 1), ("gas", 0), ("water", 1), ("wi", 1)):
             h[k] = [round(sum(v), nd) if (v := prod[wid].get(m, {}).get(k)) else None for m in months]

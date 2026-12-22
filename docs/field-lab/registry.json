@@ -56,7 +56,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -73,7 +73,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
   },
@@ -137,7 +137,7 @@
      "script": "docs/field-lab/g2/scripts/g2_verify.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -163,7 +163,7 @@
    "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
-   "note": "Qualifiers FP, NR and ER are shown as reported."
+   "note": "Qualifiers FP, NR, ER, NL and FO are shown as reported."
   },
   {
    "id": "perforations",
@@ -184,7 +184,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C."
@@ -403,7 +403,7 @@
      "step": "computed by Kerogenix: Qw / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -424,7 +424,7 @@
      "step": "computed by Kerogenix: Qg / Qo"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -445,7 +445,7 @@
      "step": "computed by Kerogenix: Qwi / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "A surface-volume ratio, not reservoir voidage."
@@ -465,7 +465,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [
     "Assumptions are listed beside the forecast wherever it is shown."
    ],
@@ -1113,7 +1113,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [
     "The tube width is not to scale.",
     "A well is drawn from its completion, or its first hours on stream if earlier, until it was plugged."
@@ -1138,7 +1138,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "Qualifiers FP and NR are shown as reported."
