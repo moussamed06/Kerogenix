@@ -31,7 +31,7 @@ A free website for every petroleum engineering student. It has two parts:
 | PetroBowl questions | Solved 22 Dec: 30 real questions with sources, in five languages, replaced the test ones. The format is in `docs/petrobowl-questions.md` | a petroleum engineer and native speakers still have to check them |
 | Sidebar tile contrast (site-wide) | Solved 22 Dec: the tiles are darker, at least 4.9:1 | done |
 | `sources.html` entries for the Field Lab | Built in five languages, on the branch | live after the merge |
-| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions merged the same day (PR 57); the F-12 exercise follows in the next pull request |
+| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions merged the same day (PR 57); then the F-12 exercise (PR 59); the lesson sheets follow in the next pull request |
 | Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
 | Field Lab link in the site navigation, five languages | Built on 131 pages, on the branch; translations need a native check | live after the merge |
 
@@ -77,6 +77,7 @@ First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2
 - **Formation tops per well** in the well panel: built, 22 Dec.
 - **Guided tours:** two more built, 22 Dec, "How a well is built (F-14)" and "Reading the logs (F-12)": [`field-lab/m2/M2e-guided-tours-report.md`](field-lab/m2/M2e-guided-tours-report.md). With them everything planned for Milestone 2 is built; it waits for the owner's approval.
 - **Exercise "You make the call"** (an idea chosen by the owner after the plan): built, 22 Dec. The visitor chooses where to perforate F-12 from its real logs, then sees what Equinor did and what the well produced: [`field-lab/m2/M2f-you-make-the-call-report.md`](field-lab/m2/M2f-you-make-the-call-report.md).
+- **Lesson sheets for teachers** (also chosen by the owner): built, 22 Dec. Four printable sheets with answer keys in `lessons/`, written from the data by `field-lab-source/scripts/lessons.py`: [`field-lab/m2/M2g-lesson-sheets-report.md`](field-lab/m2/M2g-lesson-sheets-report.md).
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 
 ### Milestone 3: engineering sandbox
