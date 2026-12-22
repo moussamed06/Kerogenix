@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { grain, GAP } from '../src/pore'
 import { NOTES } from '../src/notes'
-import { bitAt, holeAt, PARTS, PORE_WAY, WELL, cameraAt, CAPTIONS, captionAt, PARCEL, parcelAt, secondsAt, SHOTS, STILLS, STOPS, TAGS, TOTAL, uAt } from '../src/route'
+import { COLUMN, crankAt, bitAt, holeAt, PARTS, PORE_WAY, WELL, cameraAt, CAPTIONS, captionAt, PARCEL, parcelAt, secondsAt, SHOTS, STILLS, STOPS, TAGS, TOTAL, uAt } from '../src/route'
 
 describe('route', () => {
   it('has nine stops, and time and place convert both ways', () => {
@@ -30,4 +30,14 @@ describe('route', () => {
     for (const [k, n] of Object.entries(NOTES)) { expect(n.what.length, k).toBeGreaterThan(40); expect(n.what, k).not.toMatch(/\d/); expect(Boolean(n.value), k).toBe(Boolean(n.source)); if (n.source) expect(n.source[1]).toMatch(/^https:/); if (n.lesson) { const [file, id] = n.lesson[1].split('#'), html = readFileSync('../' + file, 'utf8'); if (id) expect(html, k).toContain(`id="${id}"`) } }
   })
   it('shows no figure: numbers wait until they have a source', () => { for (const t of [...CAPTIONS, ...TAGS]) expect(t.text).not.toMatch(/\d/) })
+  it('runs the four strokes in order: the crank only turns forward, sprays going down, lights the mix at the top', () => {
+    for (let u = 8.44; u < 9; u += 0.002) expect(crankAt(u + 0.002)).toBeGreaterThanOrEqual(crankAt(u) - 1e-9)
+    const turn = (u: number) => crankAt(u) / Math.PI; expect(turn(8.45) % 4).toBeLessThan(1); expect(turn(8.48) % 4).toBeLessThan(1) // intake
+    expect(Math.abs(turn(8.6) - 2)).toBeLessThan(0.05); expect(turn(8.68)).toBeGreaterThan(2); expect(turn(8.68)).toBeLessThan(3) // spark at the top, then power
+  })
+  it('keeps the oil inside the vessels: over the weir, below the liquid, up the column', () => {
+    for (let u = 3.32; u < 3.7; u += 0.005) { const [x, y] = parcelAt(u); expect(Math.abs(y - 2.1)).toBeLessThan(1.18); if (Math.abs(x - 19.45) < 0.08) expect(y).toBeGreaterThan(2.37) }
+    let y0 = 0; for (let u = 5.5; u < 5.75; u += 0.005) { const [x, y] = parcelAt(u); expect(Math.abs(x - COLUMN[0])).toBeLessThan(1.48); expect(y).toBeGreaterThanOrEqual(y0); y0 = y }
+    for (let u = 7.7; u < 7.8; u += 0.01) { const [x, y] = parcelAt(u); expect(Math.abs(y + 2.1)).toBeLessThan(0.89); expect(Math.abs(x - 226)).toBeLessThan(2.4) }
+  })
 })

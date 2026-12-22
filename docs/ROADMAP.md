@@ -59,11 +59,11 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 
 ### Journey: "From the drill to the car" (requested 21 Dec 2026)
 
-An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **Stage 1, the blockout, and stage 2, stops 1 to 3 finished, are built** (`journey-source/`; review: [`journey-stage2-review.md`](journey-stage2-review.md)). Stage 3, stops 4 to 9, waits for the owner's look at stops 1 to 3. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
+An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **All three stages are built** (`journey-source/`; reviews: [stops 1 to 3](journey-stage2-review.md), [stops 4 to 9](journey-stage3-review.md)): nine stops in detail, the X-ray view, and shapes prepared in the background so that nothing stutters. Open: the owner's look, timing on real devices, a check by a petroleum engineer, and the decision to put it on the site. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
 
 ### University PDF (requested 21 Dec 2026)
 
-A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. **Built on 22 Dec 2026**, 24 pages: [`portfolio/kerogenix-portfolio.pdf`](portfolio/kerogenix-portfolio.pdf), printed from `docs/portfolio/build.py` and `make.mjs`. It covers the guide, the study tools, the textbook, the Field Lab and stops 1 to 3 of the journey. Two independent reviews found errors in the drafts; all were corrected. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
+A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. **Built on 22 Dec 2026**, 25 pages: [`portfolio/kerogenix-portfolio.pdf`](portfolio/kerogenix-portfolio.pdf), printed from `docs/portfolio/build.py` and `make.mjs`. It covers the guide, the study tools, the textbook, the Field Lab and stops 1 to 3 of the journey. Two independent reviews found errors in the drafts; all were corrected. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
 
 ### Milestone 2: wells in depth
 

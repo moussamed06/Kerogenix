@@ -39,7 +39,7 @@ export class Early {
     const far = new THREE.PlaneGeometry(900, 420, 450, 84).rotateX(-Math.PI / 2).translate(115, 0, -D - 210), p = far.attributes.position
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = clamp01((-z - D) / 60), sea = smooth(77, 88 + 3 * Math.sin(z * 0.05), x) * (1 - smooth(126 + 3 * Math.sin(z * 0.07), 136, x)), dune = Math.max(0, Math.sin(x * 0.045 + Math.sin(z * 0.03) * 1.6) * Math.sin(z * 0.05 + x * 0.012)) * 7 + Math.max(0, Math.sin(x * 0.017 + 1) * Math.cos(z * 0.021)) * 13; p.setY(i, d * dune * (1 - sea) - 0.02 - sea * (z > -D - 8 ? 6 : 7)) }
     far.computeVertexNormals(); this.mesh(far, this.shell(shade(new THREE.MeshStandardMaterial({ color: 0xdcc9a3, roughness: 1 }), {}, '', ' float n=fbm(P*.35); diffuseColor.rgb*=.86+.25*n; hgt=.25*n*(1.-smoothstep(.05,.4,length(fwidth(P))));'))).castShadow = false
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(75, 420).rotateX(-Math.PI / 2).translate(107, -0.32, -D - 210), new THREE.MeshStandardMaterial({ color: 0x5b949a, roughness: 0.35 })); this.root.add(sea)
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(75, 420).rotateX(-Math.PI / 2).translate(107, -0.32, -D - 210), this.shell(new THREE.MeshStandardMaterial({ color: 0x5b949a, roughness: 0.35 }))); this.root.add(sea)
   }
 
   // ---- the well in section -------------------------------------------------------------------------------------

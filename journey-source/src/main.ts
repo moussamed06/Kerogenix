@@ -62,6 +62,8 @@ const words = (u: number) => {
 
 if (renderer) {
   const r = renderer, world = new World(), cam = new THREE.PerspectiveCamera(38, 1, 0.05, 1400), ctl = new OrbitControls(cam, canvas)
+  // Three.js fixes a material as opaque when it first compiles; without this line the X-ray view could not fade materials later
+  THREE.ShaderChunk.opaque_fragment = THREE.ShaderChunk.opaque_fragment.replace(/#ifdef OPAQUE[\s\S]*?#endif/, '')
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.62
   const pm = new THREE.PMREMGenerator(r); world.scene.environment = pm.fromScene(new RoomEnvironment(), 0.05).texture; world.scene.environmentIntensity = 0.28; pm.dispose()
   ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1; ctl.maxDistance = 400; ctl.enabled = true
@@ -99,8 +101,10 @@ if (renderer) {
       const portrait = Math.max(1, Math.min(1.9, 1.25 / cam.aspect)); pos.multiplyScalar(portrait).applyAxisAngle(THREE.Object3D.DEFAULT_UP, sway).add(look)
       const k = first || still ? 1 : 1 - Math.exp((-dt * rate) / 0.16); cam.position.lerp(pos, k); ctl.target.lerp(look, k); cam.lookAt(ctl.target)
     } else ctl.update()
-    first = false; world.xray(x); world.update(u, clock, cam, p, ctl.target); r.render(world.scene, cam)
-    words(u); rects.length = 0; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; if (u < 8.6) place(mine, p, 16, -34); else mine.style.display = 'none'
+    first = false; world.xray(x); world.update(u, clock, cam, p, ctl.target)
+    const all: THREE.Object3D[] = []; if (warm) { warm = false; world.scene.traverse((o) => { if (o.frustumCulled) { all.push(o); o.frustumCulled = false } }) } // one full frame sends every shape to the graphics card
+    r.render(world.scene, cam); for (const o of all) o.frustumCulled = true
+    words(u); rects.length = 0; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; if (u < 8.6) place(mine, p, u > 8.42 ? -150 : 16, u > 8.42 ? 6 : -34); else mine.style.display = 'none'
     TAGS.forEach((t, i) => { if (u >= t.from && u <= t.to) place(pool[i], t.bit === undefined ? t.at : [t.at[0], t.bit - bitAt(u), t.at[2]], 14, -12); else pool[i].style.display = 'none' })
     // resolution follows the frame time: down when it drops, back up slowly
     if (raw < 400) { slow = raw > 24 ? slow + 1 : Math.max(0, slow - 1); fast = raw < 14 ? fast + 1 : 0 }
@@ -108,6 +112,8 @@ if (renderer) {
     canvas.dataset.ready = 'true'
   })
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); $('fail').hidden = false; $('fail').textContent = 'The browser stopped the 3D picture. Reload the page to bring it back.' })
+  // Prepare the parts that are still out of sight now, in the background, so that nothing stutters when they come into view
+  let warm = false; void r.compileAsync(world.scene, cam).then(() => { warm = true })
   if (q.has('stats')) Object.assign(window, { __r: r })
 } else { let l = performance.now(); setInterval(() => { const n = performance.now(); if (playing) s = Math.min(TOTAL, s + ((n - l) / 1000) * speed); l = n; words(uAt(s)) }, 200) }
 setView(view); setPlay(playing); playBtn.hidden = $('speed').hidden = still; void clamp01

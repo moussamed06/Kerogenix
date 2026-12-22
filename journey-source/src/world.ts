@@ -25,7 +25,7 @@ export class World {
     const sun = new THREE.DirectionalLight(0xffe9cc, 3.4); sun.position.set(-40, 60, 50); this.scene.add(sun, sun.target); this.sun = sun
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const s = sun.shadow.camera; s.left = -45; s.right = 45; s.top = 45; s.bottom = -45; s.far = 260; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03
     const shell = (m: THREE.MeshStandardMaterial) => { this.shells.push(m); return m }; this.early = new Early(shell); this.late = new Late(shell, this.early); this.scene.add(this.early.root, this.late.root); this.oil()
-    const pts = PARCEL.filter((k) => k.u > 2.3 && k.u < 8.53).map((k) => new THREE.Vector3(...k.v)), path = new THREE.CurvePath<THREE.Vector3>(); for (let i = 1; i < pts.length; i++) if (pts[i].distanceTo(pts[i - 1]) > 0.001) path.add(new THREE.LineCurve3(pts[i - 1], pts[i])); const parts = path.curves.map((c) => new THREE.TubeGeometry(c as THREE.LineCurve3, 1, c.getPoint(0).x > 231.6 ? 0.008 : c.getPoint(0).y < -10 ? 0.02 : 0.035, 6)); this.late.line.geometry = mergeGeometries(parts)
+    const pts = PARCEL.filter((k) => k.u > 2.3 && k.u < 8.456).map((k) => new THREE.Vector3(...k.v)), path = new THREE.CurvePath<THREE.Vector3>(); for (let i = 1; i < pts.length; i++) if (pts[i].distanceTo(pts[i - 1]) > 0.001) path.add(new THREE.LineCurve3(pts[i - 1], pts[i])); const parts = path.curves.map((c) => new THREE.TubeGeometry(c as THREE.LineCurve3, 1, c.getPoint(0).x > 231.2 ? 0.008 : c.getPoint(0).y < -10 ? 0.02 : 0.035, 6)); this.late.line.geometry = mergeGeometries(parts)
   }
   sun: THREE.DirectionalLight
 
