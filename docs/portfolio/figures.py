@@ -222,7 +222,7 @@ def budgets():
 
 def flow():
     cols = [('Source files', ['Survey database', 'Horizon grids', 'Fault sticks', 'Well logs (LAS)', 'Production workbook', 'Eclipse grid, restarts, summary']),
-            ('Python pipeline', ['Check SHA-256 of every input', 'Read with our own parsers', 'Settle datum, unit, projection', 'Compute paths, thickness, traces', 'Test against the source', 'Stop on any mismatch']),
+            ('Python pipeline', ['Record SHA-256 of every input', 'Read files; own Eclipse readers', 'Settle datum, unit, projection', 'Compute paths, thickness, traces', 'Test against the source', 'Stop on any mismatch']),
             ('Published data', ['Small typed binaries, gzip', 'File name holds its own hash', 'Metadata: class, source, licence', 'Registry of 51 entries', 'Manifest']),
             ('Browser', ['Check the hash on arrival', 'One data-access module', 'React and three.js view', 'Legend, class mark, source', 'Flat drawing and text version'])]
     b, w, g = '', 38.4, 6.8

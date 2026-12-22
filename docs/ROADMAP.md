@@ -59,11 +59,11 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 
 ### Journey: "From the drill to the car" (requested 21 Dec 2026)
 
-An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **Stage 1, the grey blockout, is built** (`journey-source/`) and waits for the owner's look. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
+An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **Stage 1, the blockout, is built** (`journey-source/`), now with colours and 1×, 2× and 3× speed, and waits for the owner's go-ahead for stops 1 to 3. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
 
 ### University PDF (requested 21 Dec 2026)
 
-A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. Made last, once G5 and the journey are done. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
+A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. **Built on 22 Dec 2026**, 18 pages: [`portfolio/kerogenix-portfolio.pdf`](portfolio/kerogenix-portfolio.pdf), printed from `docs/portfolio/build.py` and `make.mjs`. An independent review found seven blocking errors in the draft; all were corrected. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
 
 ### Milestone 2: wells in depth
 
