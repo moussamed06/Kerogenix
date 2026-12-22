@@ -1744,7 +1744,7 @@
   {
    "term": "Reservoir",
    "abbr": "",
-   "def": "Ein Gesteinskörper, der porös und durchlässig genug ist, um Öl, Gas oder Wasser zu speichern und abzugeben, und der von einer Abdichtung überdeckt ist.",
+   "def": "Ein Gesteinskörper, der porös und durchlässig genug ist, um Öl, Gas oder Wasser zu speichern und abzugeben.",
    "specialty": "geoscience",
    "see": [
     "Porosity",
@@ -2009,7 +2009,7 @@
   {
    "term": "Skin",
    "abbr": "",
-   "def": "Eine Zahl, die den zusätzlichen Fließwiderstand in Bohrlochnähe beschreibt. Ein positiver Skin bedeutet einen Schaden, der den Zufluss verringert, ein negativer Skin eine Stimulation, die ihn verbessert.",
+   "def": "Eine Zahl, die beschreibt, wie stark die Zone nahe am Bohrloch den Fließwiderstand erhöht oder senkt. Ein positiver Skin bedeutet einen Schaden, der den Zufluss verringert, ein negativer Skin eine Stimulation, die ihn verbessert.",
    "specialty": "reservoir",
    "see": [
     "Formation damage",
@@ -2362,7 +2362,7 @@
   {
    "term": "Wellhead",
    "abbr": "",
-   "def": "Die Ausrüstung an der Oberfläche einer Bohrung, die Verrohrung und Steigrohr trägt und die Ventile enthält, die Fluss und Druck steuern.",
+   "def": "Die Ausrüstung an der Oberfläche einer Bohrung, die Verrohrung und Steigrohr trägt und die Räume dazwischen abdichtet. Darauf sitzt das Eruptionskreuz.",
    "specialty": "production",
    "see": [
     "Xmas tree",

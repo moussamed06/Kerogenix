@@ -1745,7 +1745,7 @@
    "term": "Reservoir",
    "es": "Yacimiento",
    "abbr": "",
-   "def": "Cuerpo de roca lo bastante poroso y permeable para contener y liberar petróleo, gas o agua, y que está cubierto por un sello.",
+   "def": "Cuerpo de roca lo bastante poroso y permeable para contener y liberar petróleo, gas o agua.",
    "specialty": "geoscience",
    "see": [
     "Porosity",
@@ -2010,7 +2010,7 @@
    "term": "Skin",
    "es": "Factor de daño (skin)",
    "abbr": "",
-   "def": "Número que describe la resistencia adicional al flujo cerca del pozo. Un skin positivo significa daño que reduce el flujo, y un skin negativo significa estimulación que lo mejora.",
+   "def": "Número que describe cuánto aumenta o reduce la zona cercana al pozo la resistencia al flujo. Un skin positivo significa daño que reduce el flujo, y un skin negativo significa estimulación que lo mejora.",
    "specialty": "reservoir",
    "see": [
     "Formation damage",
@@ -2363,7 +2363,7 @@
    "term": "Wellhead",
    "es": "Cabezal del pozo",
    "abbr": "",
-   "def": "Equipo en la superficie de un pozo que sostiene el revestimiento y la tubería de producción y contiene las válvulas que controlan el flujo y la presión.",
+   "def": "Equipo en la superficie de un pozo que sostiene el revestimiento y la tubería de producción y sella los espacios entre ambos. Sobre él se instala el árbol de Navidad.",
    "specialty": "production",
    "see": [
     "Xmas tree",

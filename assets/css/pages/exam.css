@@ -1,0 +1,93 @@
+/* Sheet 13C · Mock exam. Built on petrobowl.css (chips, bars, results). Ink and paper; blue for answers and the clock; orange only for what was missed. */
+.pb-setup .pb-h:focus,.ex-sure p:focus,.ex-play [data-h]:focus,.pb-big:focus{outline:none}
+.pb-len{padding:8px 14px}
+.pb-len.ex-off{opacity:.45;cursor:not-allowed}
+.pb-len.ex-off input{cursor:not-allowed}
+.ex-few{margin:10px 0 0;font:400 13px/1.5 var(--mono);color:var(--sec)}
+.ex-code,.ex-hist{margin-top:26px;padding-top:20px;border-top:1px dashed var(--edge)}
+.ex-code p{margin:6px 0 10px;font-size:15px;color:var(--sec)}
+.ex-code .pb-hint{color:var(--orange-t)}
+.ex-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ex-code input,.ex-in{min-height:48px;padding:8px 12px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:400 17px Inter,sans-serif}
+.ex-code input{flex:1 1 220px;min-width:0;max-width:320px;font-family:var(--mono);font-size:16px;text-transform:uppercase}
+.ex-in{width:100%;max-width:420px}
+.ex-row .ex-in{width:auto;flex:0 1 220px;min-width:0}
+.ex-code input:focus-visible,.ex-in:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ex-u{font:400 15px var(--mono)}
+.ex-hist table{margin:10px 0 14px}
+.ex-tl{margin:0 0 20px;color:var(--sec)}
+
+.ex-play .pb-tag{flex-wrap:nowrap}
+.ex-play .pb-tag .pb-sq{flex:none}
+.pb-setup>form legend{margin-bottom:10px;padding:0}
+.ex-code label{display:block}
+.ex-row{margin-top:8px}
+.ex-weak{margin-top:14px}
+.ex-clock{display:flex;align-items:baseline;gap:8px}
+.ex-clock b{font:500 20px var(--mono);letter-spacing:0;color:var(--blue)}
+.ex-clock.low b{color:var(--orange-t)}
+.ex-play .pb-q{min-height:0;margin:14px 0 14px;padding:0;font-size:clamp(19px,2.6vw,25px);line-height:1.38;overflow-wrap:break-word}
+.ex-ask{display:block;margin:0 0 14px;font-size:15px;color:var(--sec)}
+.ex-opts{margin:0!important}
+.ex-opt{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;margin-bottom:8px;padding:9px 14px;border:1px solid var(--ink);border-radius:4px;cursor:pointer;font-size:17px;line-height:1.35}
+.ex-opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ex-opt .k{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--ink);font:500 12px var(--mono)}
+.ex-opt:hover{background:var(--warm)}
+.ex-opt:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.ex-opt:has(input:checked) .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.ex-opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.ex-given{margin:10px 0 18px;border-top:1.5px solid var(--ink)}
+.ex-given div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:16px}
+.ex-given dt{min-width:0}
+.ex-given dd{margin:0;white-space:nowrap;font:500 15px var(--mono)}
+.ex-n{margin:10px 0;font-size:14px;line-height:1.5;color:var(--sec)}
+.ex-nav{margin-top:22px}
+.ex-nav .btn.p{margin-inline-start:auto}
+.pb .btn[disabled]{opacity:.4;cursor:not-allowed}
+.ex-map{margin-top:22px;padding-top:14px;border-top:1px dashed var(--edge)}
+.ex-map summary{cursor:pointer;min-height:28px}
+.ex-map ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.ex-map button{position:relative;width:100%;min-height:44px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);color:var(--ink);font:500 14px var(--mono);cursor:pointer}
+.ex-map button.on{border-color:var(--ink);background:var(--chalk)}
+.ex-map button.fl:after{content:"";position:absolute;top:0;inset-inline-end:0;border-style:solid;border-width:0 0 12px 12px;border-color:transparent;border-top:12px solid var(--orange);border-bottom:0;border-inline-end:0}
+.ex-map button[aria-current]{outline:2px solid var(--blue);outline-offset:1px}
+.ex-end{margin-top:20px;justify-content:space-between;align-items:center}
+.ex-sure{margin-top:14px;padding:16px;border:1.5px solid var(--ink)}
+.ex-sure p{margin:0 0 12px;font-size:17px}
+
+.ex-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
+.ex-bars{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.ex-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:9px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.ex-bars b{font:500 14px var(--mono)}
+.ex-trk{grid-column:1/-1;height:6px;background:var(--chalk);border:1px solid var(--edge)}
+.ex-trk i{display:block;height:100%;background:var(--blue)}
+.ex-h{margin-top:34px}
+.ex-weak{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 36px}
+.ex-weak h4{margin:0 0 6px;padding-top:10px;border-top:1.5px solid var(--ink);font:500 16px Inter,sans-serif}
+.ex-weak ul{margin:0;padding:0;list-style:none}
+.ex-weak li{padding:5px 0;font-size:15px;line-height:1.4}
+.ex-weak a,.ex-rev a{text-underline-offset:3px}
+.ex-miss{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.ex-miss input{width:18px;height:18px;accent-color:var(--blue)}
+.ex-rev{margin:6px 0 24px;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.ex-rev>li{padding:16px 0 18px;border-bottom:1px solid var(--edge)}
+.ex-rev>li[hidden]{display:none}
+.ex-rh{display:flex;justify-content:space-between;gap:12px;margin:0}
+.ex-m{font:500 14px var(--mono);color:var(--blue)}
+.ko .ex-m{color:var(--orange-t)}
+.ex-rq{margin:6px 0 10px;font-size:17px;line-height:1.45}
+.ex-l{margin:0 0 6px;font-size:15px;line-height:1.5}
+.ex-l .mono{margin-inline-end:8px}
+.ex-l b{font-weight:500}
+.ex-f{margin:12px 0 0;padding:12px;background:var(--chalk);font:400 13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.ex-rev .btn{margin-top:8px}
+.ex-out [data-link]{overflow-wrap:anywhere;color:var(--blue)}
+@media(max-width:600px){
+ .ex-clock.on span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .ex-two{grid-template-columns:minmax(0,1fr)}
+ .pb .ex-nav .btn{flex:1 1 40%}
+ .pb .ex-nav .btn.p{flex:1 1 100%;margin:0}
+ .pb .ex-end .btn{flex:1 1 40%}
+ .ex-given dd{white-space:normal;text-align:end}
+}
+html[dir=rtl] .pb :is(.ex-opt,.ex-l,.ex-rq,.ex-sure p,.ex-weak h4,.ex-n,.ex-ask,.ex-in){font-family:var(--ar-sans);letter-spacing:0}

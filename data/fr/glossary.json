@@ -1745,7 +1745,7 @@
    "term": "Reservoir",
    "fr": "Réservoir",
    "abbr": "",
-   "def": "Corps rocheux assez poreux et perméable pour contenir et libérer du pétrole, du gaz ou de l’eau, et recouvert par une couverture étanche.",
+   "def": "Corps rocheux assez poreux et perméable pour contenir et libérer du pétrole, du gaz ou de l’eau.",
    "specialty": "geoscience",
    "see": [
     "Porosity",
@@ -2010,7 +2010,7 @@
    "term": "Skin",
    "fr": "Skin (facteur pelliculaire)",
    "abbr": "",
-   "def": "Nombre décrivant la résistance supplémentaire à l’écoulement près du trou de forage. Un skin positif signifie un endommagement qui réduit l’écoulement, et un skin négatif signifie une stimulation qui l’améliore.",
+   "def": "Nombre décrivant dans quelle mesure la zone proche du puits augmente ou réduit la résistance à l’écoulement. Un skin positif signifie un endommagement qui réduit l’écoulement, et un skin négatif signifie une stimulation qui l’améliore.",
    "specialty": "reservoir",
    "see": [
     "Formation damage",
@@ -2363,7 +2363,7 @@
    "term": "Wellhead",
    "fr": "Tête de puits (wellhead)",
    "abbr": "",
-   "def": "Équipement situé à la surface d’un puits qui supporte le tubage et le tubing et contient les vannes qui contrôlent l’écoulement et la pression.",
+   "def": "Équipement situé à la surface d’un puits qui supporte le tubage et le tubing et assure l’étanchéité entre eux. L’arbre de Noël est posé dessus.",
    "specialty": "production",
    "see": [
     "Xmas tree",

@@ -19,3 +19,5 @@ jobs:
         run: python3 tools/check-petrobowl.py
       - name: Scoring of the two-team match
         run: node tools/test-petrobowl.js
+      - name: Question bank and marking of the mock exam
+        run: node tools/test-exam.js

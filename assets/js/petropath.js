@@ -317,6 +317,9 @@ PP.searchIndex=function(){
  /* PetroBowl practice (Sheet 13B): not in the nav, so it is listed here; its title comes from data/<lang>/petrobowl.json */
  var pb=D('data/petrobowl.json');
  if(pb&&pb.page)add('page',pb.page.title,pb.page.summary,'PetroBowl SPE quiz buzzer toss-up',pre+'petrobowl.html');
+ /* Mock exam (Sheet 13C): not in the nav either */
+ add('page',PP.pick({en:'Mock exam',fr:'Examen blanc',de:'Probeklausur',es:'Examen de práctica',ar:'امتحان تجريبي'}),
+  PP.pick({en:'Definitions, short answers and calculations with a clock',fr:'Définitions, réponses courtes et calculs chronométrés',de:'Definitionen, Kurzantworten und Rechenaufgaben mit Uhr',es:'Definiciones, respuestas cortas y cálculos con reloj',ar:'تعريفات وإجابات قصيرة ومسائل حسابية مع مؤقت'}),'exam test quiz practice',pre+'exam.html');
  return PP._six=out;
 };
 PP.searchRun=function(q){
