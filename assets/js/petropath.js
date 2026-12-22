@@ -12,11 +12,11 @@ PP.lang_=LANG;
 PP.pick=function(o){return o[LANG]!=null?o[LANG]:o.en};
 /* Shared UI strings, one set per language */
 PP.t=PP.pick({
- en:{confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of Kerogenix',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)',lang:'Language',soon:'soon',sources:'Sources we use',join:'Join UGEM'},
- ar:{confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس Kerogenix',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)',lang:'اللغة',soon:'قريبًا',sources:'مصادرنا',join:'الانضمام إلى UGEM'},
- fr:{confirm:'à confirmer',confirmTitle:'Pas encore vérifié auprès d’une source primaire',asOf:'À jour au ',loadFail:'Cette partie n’a pas pu se charger. Veuillez actualiser la page.',srcFail:'Les sources n’ont pas pu se charger. Veuillez actualiser la page.',createdBy:'Créé par',thanks:'Remerciements',founder:'Fondateur de Kerogenix',mode:'Mode de couleur',gas:'Gaz : mode clair',oil:'Pétrole : mode sombre',gasVh:'Gaz (mode clair)',oilVh:'Pétrole (mode sombre)',lang:'Langue',soon:'bientôt',sources:'Nos sources',join:'Rejoindre l’UGEM'},
- de:{confirm:'zu bestätigen',confirmTitle:'Noch nicht anhand einer Primärquelle geprüft',asOf:'Stand: ',loadFail:'Dieser Teil konnte nicht geladen werden. Bitte lade die Seite neu.',srcFail:'Die Quellen konnten nicht geladen werden. Bitte lade die Seite neu.',createdBy:'Erstellt von',thanks:'Besonderer Dank',founder:'Gründer von Kerogenix',mode:'Farbmodus',gas:'Gas: heller Modus',oil:'Öl: dunkler Modus',gasVh:'Gas (heller Modus)',oilVh:'Öl (dunkler Modus)',lang:'Sprache',soon:'bald',sources:'Unsere Quellen',join:'UGEM beitreten'},
- es:{confirm:'por confirmar',confirmTitle:'Aún no verificado con una fuente primaria',asOf:'Actualizado a ',loadFail:'Esta parte no se pudo cargar. Actualiza la página.',srcFail:'No se pudieron cargar las fuentes. Actualiza la página.',createdBy:'Creado por',thanks:'Agradecimientos especiales',founder:'Fundador de Kerogenix',mode:'Modo de color',gas:'Gas: modo claro',oil:'Petróleo: modo oscuro',gasVh:'Gas (modo claro)',oilVh:'Petróleo (modo oscuro)',lang:'Idioma',soon:'pronto',sources:'Nuestras fuentes',join:'Únete a UGEM'}
+ en:{visits:'Visits are counted without cookies.',confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of Kerogenix',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)',lang:'Language',soon:'soon',sources:'Sources we use',join:'Join UGEM'},
+ ar:{visits:'نحصي الزيارات دون ملفات تعريف الارتباط.',confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس Kerogenix',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)',lang:'اللغة',soon:'قريبًا',sources:'مصادرنا',join:'الانضمام إلى UGEM'},
+ fr:{visits:'Les visites sont comptées sans cookies.',confirm:'à confirmer',confirmTitle:'Pas encore vérifié auprès d’une source primaire',asOf:'À jour au ',loadFail:'Cette partie n’a pas pu se charger. Veuillez actualiser la page.',srcFail:'Les sources n’ont pas pu se charger. Veuillez actualiser la page.',createdBy:'Créé par',thanks:'Remerciements',founder:'Fondateur de Kerogenix',mode:'Mode de couleur',gas:'Gaz : mode clair',oil:'Pétrole : mode sombre',gasVh:'Gaz (mode clair)',oilVh:'Pétrole (mode sombre)',lang:'Langue',soon:'bientôt',sources:'Nos sources',join:'Rejoindre l’UGEM'},
+ de:{visits:'Besuche werden ohne Cookies gezählt.',confirm:'zu bestätigen',confirmTitle:'Noch nicht anhand einer Primärquelle geprüft',asOf:'Stand: ',loadFail:'Dieser Teil konnte nicht geladen werden. Bitte lade die Seite neu.',srcFail:'Die Quellen konnten nicht geladen werden. Bitte lade die Seite neu.',createdBy:'Erstellt von',thanks:'Besonderer Dank',founder:'Gründer von Kerogenix',mode:'Farbmodus',gas:'Gas: heller Modus',oil:'Öl: dunkler Modus',gasVh:'Gas (heller Modus)',oilVh:'Öl (dunkler Modus)',lang:'Sprache',soon:'bald',sources:'Unsere Quellen',join:'UGEM beitreten'},
+ es:{visits:'Las visitas se cuentan sin cookies.',confirm:'por confirmar',confirmTitle:'Aún no verificado con una fuente primaria',asOf:'Actualizado a ',loadFail:'Esta parte no se pudo cargar. Actualiza la página.',srcFail:'No se pudieron cargar las fuentes. Actualiza la página.',createdBy:'Creado por',thanks:'Agradecimientos especiales',founder:'Fundador de Kerogenix',mode:'Modo de color',gas:'Gas: modo claro',oil:'Petróleo: modo oscuro',gasVh:'Gas (modo claro)',oilVh:'Petróleo (modo oscuro)',lang:'Idioma',soon:'pronto',sources:'Nuestras fuentes',join:'Únete a UGEM'}
 });
 
 PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -129,7 +129,7 @@ PP.board=function(){
 PP.credit=function(){
  var f=document.querySelector('footer.site');if(!f||f.querySelector('.credit'))return;
  var root=document.documentElement.getAttribute('data-root')||'';
- f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">'+PP.t.createdBy+'</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">'+PP.t.founder+'</span></div></div>');
+ f.insertAdjacentHTML('beforeend','<div class="credit"><img src="'+root+'assets/img/moussa.jpg" alt="Moussa Mohamed Sid\u2019Ahmed" width="56" height="56"><div><span class="credit-k">'+PP.t.createdBy+'</span><b>Moussa Mohamed Sid\u2019Ahmed</b><span class="credit-s">'+PP.t.founder+'</span><span class="credit-s">'+PP.t.visits+'</span></div></div>');
 };
 
 /* Special thanks, the last strip at the very bottom of every page */
@@ -245,7 +245,7 @@ PP.lang=function(){
  rel=rel.replace(new RegExp('^('+codes.join('|')+')/'),'');
  var cur=PP.LANGS.filter(function(x){return x.l===LANG})[0]||PP.LANGS[1],id='lang-col';
  var w=document.createElement('div');w.className='lang-sw';w.setAttribute('dir','ltr');
- var only=r.getAttribute('data-langs');only=only&&only.split(' '); /* data-langs="en" on <html>: a page not translated yet */
+ var only=r.getAttribute('data-langs')||(/^(lessons|journey|field-lab)\//.test(rel)?'en':'');only=only&&only.split(' '); /* data-langs="en" on <html>, or a section in English only: not translated yet */
  var items=PP.LANGS.map(function(x){
   var me=x.l===LANG,href=me?'#':base+(x.l==='en'?'':x.l+'/')+rel+location.hash;
   var inner=PP.rockIcon(x.l)+'<b class="lc-code">'+x.code+'</b><span class="lc-txt"><span class="lc-name">'+x.name+'</span><span class="lc-rock">'+x.rock+'</span></span>';
@@ -425,7 +425,12 @@ PP.sheetTotal=function(){
   if(m&&lbl.test(b.previousElementSibling.textContent.trim())&&t!==m[1]+n)b.textContent=m[1]+n;
  });
 };
-function init(){PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek();PP.sheetTotal()}
+/* Visitor counts: Vercel Web Analytics, no cookies, and only on the live addresses (not previews or local copies) */
+PP.count=function(){
+ if(!/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname))return;
+ var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);
+};
+function init(){PP.count();PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek();PP.sheetTotal()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 

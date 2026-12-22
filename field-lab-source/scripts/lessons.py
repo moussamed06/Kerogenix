@@ -5,7 +5,7 @@ Run `python3 scripts/lessons.py` to write, or `--check` to fail when lessons/ is
 import array, datetime, glob, gzip, html, json, math, pathlib, re, sys
 
 SRC = pathlib.Path(__file__).resolve().parent.parent
-ROOT, OUT, SITE = SRC.parent, SRC.parent / 'lessons', 'https://kerogenix.vercel.app'
+ROOT, OUT, SITE = SRC.parent, SRC.parent / 'lessons', 'https://www.kerogenix.site'
 LAB = '../field-lab/index.html'
 load = lambda f: json.loads((SRC / 'data' / f).read_text(encoding='utf-8'))
 F, CAS, COM = load('field.json'), load('casing.json'), load('completion.json')
@@ -323,7 +323,7 @@ def lesson(l, key):
     head = f'<header class="lh"><p class="mono">{"Answer key" if key else "Exercise sheet"} {l["no"]} of 4 · Digital Field Lab, Volve</p><h1>{l["title"]}</h1>' + \
         ('' if key else '<p class="who"><span>Name</span><span>Date</span></p>') + f'<p class="lead">{l["aim"]}</p>' + \
         f'<p class="cap"><b>You need:</b> {l["need"]} <br><b>Address:</b> <span class="url">{url}</span></p>' + (f'<p class="cap"><b>Note:</b> {l["note"]}</p>' if l.get('note') else '') + '</header>'
-    foot = f'<p class="cap end">Data: {l["cls"]}. Source: Equinor, Volve data, under the Equinor Open Data Licence; adapted by Kerogenix. ' + (f'Read more: {", ".join(books)}. ' if books else '') + 'kerogenix.vercel.app/lessons</p>'
+    foot = f'<p class="cap end">Data: {l["cls"]}. Source: Equinor, Volve data, under the Equinor Open Data Licence; adapted by Kerogenix. ' + (f'Read more: {", ".join(books)}. ' if books else '') + 'kerogenix.site/lessons</p>'
     other = f'<a class="btn" href="{l["id"]}.html">Exercise sheet</a>' if key else f'<a class="btn" href="{l["id"]}-key.html">Answer key</a>'
     lab = f'<a class="btn" href="{LAB}?{"tour=" + l["tour"] + "&amp;step=1" if l["tour"] else "call=1"}">Open in the Field Lab</a>'
     return f'<div class="wrap"><p class="bar"><button type="button" class="btn p" data-print>Print or save as PDF</button>{other}{lab}<a class="btn" href="index.html">All sheets</a></p>\n<article class="paper{" key" if key else ""}" data-lesson="{l["id"]}">{head}\n' + '\n'.join(o) + f'\n{foot}</article></div>'

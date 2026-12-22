@@ -11,7 +11,7 @@ const once = (s, a, b) => { if (s.split(a).length !== 2) throw new Error(`expect
 await build({ mode: 'site', logLevel: 'warn', build: { outDir: out, emptyOutDir: true } })
 renameSync(out + 'index.html', out + 'stage.html')
 let st = read(out + 'stage.html').replace(/<meta name="claude:search"[^>]*>\n?/, '')
-st = once(st, '<head>', `<head>\n${policy([], "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:")}\n<meta name="robots" content="noindex">\n<link rel="canonical" href="https://kerogenix.vercel.app/journey/index.html">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">`)
+st = once(st, '<head>', `<head>\n${policy([], "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:")}\n<meta name="robots" content="noindex">\n<link rel="canonical" href="https://www.kerogenix.site/journey/index.html">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">`)
 writeFileSync(out + 'stage.html', st)
 
 const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null }, appType: 'custom', logLevel: 'error' })
