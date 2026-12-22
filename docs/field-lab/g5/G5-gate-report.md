@@ -35,7 +35,7 @@
 | Hugin picks | Unflagged picks only. All five of F-1 C are flagged as fault-cut, so it shows none |
 | Names in the model deck | Each is found in the G4.5d results |
 
-Tests: `tests/field.test.ts`, 12 new; 225 viewer tests pass. Pipeline: 100 pass with all raw files present; CI has no raw files and skips the tests that need them.
+Tests: `tests/field.test.ts`, 12 new; 225 viewer tests pass. Pipeline: 103 pass with all raw files present; CI has no raw files and skips the tests that need them.
 
 ## 3. Viewer cost
 
@@ -91,4 +91,11 @@ Fixes 2 to 5 were then checked in a browser. Smaller points were corrected too: 
 
 ## 8. CI
 
-CI_G5
+All six jobs passed on GitHub: [run 50945571305](https://github.com/moussamed06/kerogenix/actions/runs/50945571305), commit 4e50896, 22 December 2026. Speed test, on the approved baseline and this build in turn, three runs each on the same machine: median GPU frame time 716.2 ms before, 755.9 ms now, **5.6% slower** (limit 15%). The baseline's own runs differed by 6.5%. GitHub draws in software, so only the comparison counts, not the milliseconds.
+
+The first runs failed. What was wrong, and what changed:
+
+- **Accessibility job:** full-page screenshots hung on GitHub's machine when the page held the 3D view. The script now waits for the 3D view's speed test to end, uses fewer pages at once on small machines, and reads the text contrast of the panels beside the flat drawing. The readings did not change. The exact trigger on GitHub was not proven. The two desktop location pages are now audited with motion reduced.
+- **Speed test skipped:** the "documents only" rule misread long file lists. Fixed; before that, G5 had no speed test.
+- **Memory check:** it found two sliders after G5 added one. It now names the right one.
+- **Security:** Pillow 13.0.0 got a moderate advisory (CVE-2026-137940) with no fixed version. It read one depth map only, so a small strict reader replaced it. The rebuilt scene file is identical.
