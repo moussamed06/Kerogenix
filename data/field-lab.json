@@ -223,6 +223,16 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "interval_averages",
+   "name": "Averages of the F-12 logs over chosen intervals",
+   "class": "interpreted",
+   "source": [
+    "F-12 well logs: GR and RT (measured), PHIF, SW and KLOGH (interpreted)",
+    "perforation_shots"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
    "id": "gor",
    "name": "Gas-oil ratio",
    "class": "measured",
