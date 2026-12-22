@@ -35,6 +35,8 @@ def committed_checks():
 
 
 SCENE_JSON = DATA / "scene.json"
+SEVEN = {"15/9-F-12", "15/9-F-14", "15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C", "15/9-F-4", "15/9-F-5"}   # the lab's wells, all exported since M2d
+FULL = {"15/9-F-12", "15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C"}   # with measured curves; the other three have KLOGH_NEW only
 LAS_DIR = "05.PETROPHYSICAL INTERPRETATION"
 
 
@@ -211,7 +213,7 @@ def test_vc2_committed_datum_counts_and_reasons():
     assert len([f for f in by["unknown"] if f["wellbore"].startswith("15/9-19")]) == 5
     assert all(f["datum_gate"]["status"] == "header" and f["datum_gate"]["pass"] for f in c["files"] if f["wellbore"] in ("15/9-F-1 C", "15/9-F-12") and f["kind"] != "klogh")
     for f in c["files"]:   # nothing unknown or failed is exported
-        assert ("excluded" in f) == (not f["datum_gate"]["pass"] or f["wellbore"] not in ("15/9-F-12", "15/9-F-4")), f["path"]
+        assert ("excluded" in f) == (not f["datum_gate"]["pass"] or f["wellbore"] not in SEVEN), f["path"]
     assert "ELZ" in c["datum_rule"] and "0.45" in c["datum_rule"] and "145.9" in c["datum_rule"]
 
 
@@ -248,10 +250,10 @@ def test_vc2_seabed_constant_and_committed_inferred_evidence():
 
 def test_not_exported_wellbores_are_audited_with_a_reason():
     c = committed_checks()
-    assert c["summary"]["exported_wellbores"] == ["15/9-F-12", "15/9-F-4"]
+    assert set(c["summary"]["exported_wellbores"]) == SEVEN
     assert len(c["files"]) == 31
     for f in c["files"]:
-        if f["wellbore"] in ("15/9-F-12", "15/9-F-4"):
+        if f["wellbore"] in SEVEN:
             assert "excluded" not in f
         else:
             assert f["excluded"], f["path"]
@@ -307,19 +309,23 @@ def test_vc8_delta_tvdss_on_tie_ends_where_a_survey_exists():
         if t["status"] == "no pick to tie":
             continue
         for end in ("first", "last"):
-            if f["wellbore"] in ("15/9-F-12", "15/9-F-4"):
+            if f["wellbore"] in SEVEN:
                 d = t[end]["delta_tvdss_m"]
                 a, b = bl.path_at(sv[bl.g2_label(f["wellbore"])], t[end]["depth_m"])[0], bl.path_at(sv[bl.g2_label(f["wellbore"])], t[end]["pick_md_rkb_m"])[0]
+                if t[end]["depth_m"] > sv[bl.g2_label(f["wellbore"])]["md"][-1]:   # the log runs past the last survey point: no true depth there
+                    assert d is None and t[end]["depth_m"] - sv[bl.g2_label(f["wellbore"])]["md"][-1] < 700, f["path"]
+                    n += 1
+                    continue
                 assert d is not None and abs(d - round(a - b, 3)) < 1e-9, (f["path"], end)
                 assert abs(d) <= abs(t[end]["delta_md_m"]) + 0.002   # the path never gains more TVDSS than MD
                 n += 1
             else:
-                assert "delta_tvdss_m" not in t[end], (f["path"], end)   # no survey in the G1 sample for the other wellbores
-    assert n == 2 * sum(1 for f in c["files"] if f["wellbore"] in ("15/9-F-12", "15/9-F-4"))
+                assert "delta_tvdss_m" not in t[end], (f["path"], end)   # no path here for the other wellbores
+    assert n == 2 * sum(1 for f in c["files"] if f["wellbore"] in SEVEN and f["tie"]["status"] != "no pick to tie")
     for w in c["wellbores"]:   # the same numbers sit in the exported meta
         if w["meta"]:
             for mf in json.loads((DATA / w["meta"]).read_text())["files"]:
-                assert all(isinstance(mf["tie"][e]["delta_tvdss_m"], float) for e in ("first", "last")), mf["las_path"]
+                assert mf["tie"]["status"] == "no pick to tie" or all(isinstance(mf["tie"][e]["delta_tvdss_m"], float) or mf["tie"][e]["depth_m"] > mf["trajectory"]["surveyed_md_range_m"][1] for e in ("first", "last")), mf["las_path"]
     assert "delta TVDSS" in c["tie_rule"]
 
 
@@ -365,7 +371,7 @@ def test_vc4_nulls_stay_nan_zero_stays_zero_no_interpolation():
 def test_vc4_exports_match_source_values_and_have_no_sentinels(las_files):
     c = committed_checks()
     metas = {w["wellbore"]: json.loads((DATA / w["meta"]).read_text()) for w in c["wellbores"] if w["meta"]}
-    assert set(metas) == {"15/9-F-12", "15/9-F-4"}
+    assert set(metas) == SEVEN
     checked = 0
     for wb, m in metas.items():
         recs = {f["las_path"]: las_files[f["las_path"]] for f in m["files"]}
@@ -576,7 +582,7 @@ def test_vc7_tvdss_matches_g2_wells_pick_tvdss_for_hugin():
     picks = {(bl.g2_label(bl.normalise_wellbore(r["well"])), r["surface"]): r for r in json.loads(bl.SAMPLE_PICKS.read_text())["records"]}
     g2 = {x["well"]: x for x in json.loads(G2_WELLS.read_text())}
     n = 0
-    for label in sv:
+    for label in ("F-12", "F-4"):
         for key, surf in (("hugin_top", "Hugin Fm. VOLVE Top"), ("hugin_base", "Hugin Fm. VOLVE Base")):
             md = picks[(label, surf)]["md_rkb_m"]
             tv = bl.path_at(sv[label], md)[0]
@@ -604,7 +610,7 @@ def test_vc7_path_is_continuous_and_uses_the_station_values():
 def test_vc7_only_wells_with_a_survey_are_exported_with_a_trajectory():
     c = committed_checks()
     with_traj = {w["wellbore"] for w in c["wellbores"] if w["survey"]}
-    assert with_traj == {"15/9-F-12", "15/9-F-4"}
+    assert with_traj == SEVEN
     for w in c["wellbores"]:
         if w["wellbore"] in with_traj:
             m = json.loads((DATA / w["meta"]).read_text())
@@ -633,7 +639,7 @@ def test_vc7_trajectory_is_check_points_only_no_per_sample_arrays():
             pts = np.array(t["check_points"])
             assert pts.shape == (bl.N_CHECK_POINTS, 4) == (25, 4), (w["wellbore"], f["tag"])
             assert np.all(np.diff(pts[:, 0]) > 0) and pts[0, 0] >= rng[0] and pts[-1, 0] <= rng[1]
-            assert "browser interpolates" in t["status"] and "scene.json" in t["status"]
+            assert "browser interpolates" in t["status"] and ("scene.json" if w["wellbore"] in ("15/9-F-12", "15/9-F-4") else "field.json") in t["status"]
     assert "no per-sample" in bl.__doc__ or "No per-sample" in bl.__doc__
 
 
@@ -774,9 +780,9 @@ def test_vc11_budget_is_400_000_bytes_decimal_and_every_budgeted_state_passes():
             else:
                 assert st["budgeted"] is True and st["pass"] is True and st["bytes"] <= 400_000, (w["wellbore"], k, st["bytes"])
             seen += 1
-        assert dl["curves"] == (["GR", "PHIF"] if w["wellbore"] == "15/9-F-12" else ["KLOGH_NEW"])
-        assert ("note" in dl) == (w["wellbore"] == "15/9-F-4")
-    assert seen == 4 + 2   # F-12: panel, 3D, both, all; F-4: panel, all
+        assert dl["curves"] == (["GR", "PHIF"] if w["wellbore"] in FULL else ["KLOGH_NEW"])
+        assert ("note" in dl) == (w["wellbore"] not in FULL)
+    assert seen == 4 * 4 + 3 * 2   # with GR: panel, 3D, both, all; without: panel, all
     f12 = next(w for w in c["wellbores"] if w["wellbore"] == "15/9-F-12")["default_layer"]["budget"]["states"]
     assert f12["all_curves_opt_in"]["bytes"] > 400_000 and f12["layer_3d_gr"]["bytes"] < f12["panel_default"]["bytes"]
 
@@ -840,7 +846,7 @@ def test_build_is_deterministic(tmp_path):
     bl.build(LAS, a)
     bl.build(LAS, b)
     fa = sorted(p.name for p in a.iterdir())
-    assert fa == sorted(p.name for p in b.iterdir()) and len(fa) == 24
+    assert fa == sorted(p.name for p in b.iterdir()) and len(fa) == 75
     for n in fa:
         assert (a / n).read_bytes() == (b / n).read_bytes(), n
     assert (a.parent / "logs-checks.json").read_bytes() == (b.parent / "logs-checks.json").read_bytes()
@@ -855,3 +861,50 @@ def test_las_files_match_the_g4_5a_hashes(las_files):
     c = committed_checks()
     assert c["summary"]["all_sha256_match_g4_5a"] is True
     assert all(f["sha256_matches_g4_5a"] for f in c["files"])
+# ---- M2d: the five wells added in Milestone 2 ----------------------------------------------------------------------
+def _curve(w, cid):
+    """(depth, values) of one committed curve."""
+    c = next(x for x in w["curves"] if x["id"] == cid); f = next(x for x in w["files"] if x["tag"] == c["file"])
+    rd = lambda r: np.frombuffer(gzip.decompress((DATA / r["file"]).read_bytes()), "<f4")
+    return rd(f["depth"]), rd(c["data"])
+
+
+def _meta(wb):
+    return json.loads((DATA / next(w for w in committed_checks()["wellbores"] if w["wellbore"] == wb)["meta"]).read_text())
+
+
+def test_m2d_paths_give_the_true_depth_that_equinor_lists_for_every_top():
+    sv, n = bl.load_surveys(), 0
+    for w in json.loads((DATA / "field.json").read_text())["wells"]:
+        for t in w["tops"]:
+            if t["md_rkb_m"] is None or t["tvdss_m"] is None or t["md_rkb_m"] > sv[w["id"]]["md"][-1]:
+                continue
+            assert abs(bl.path_at(sv[w["id"]], t["md_rkb_m"])[0] - t["tvdss_m"]) <= 1.0, (w["id"], t["name"], t["md_rkb_m"])
+            n += 1
+    assert n > 90
+
+
+def test_m2d_bit_size_changes_match_the_hole_depths_of_the_daily_reports():
+    """The hole depths of casing.json come from the daily drilling reports, not from the log files."""
+    cas = {w["id"]: w for w in json.loads((DATA / "casing.json").read_text())["wells"]}
+    n = 0
+    for wb in ("15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C"):
+        d, bs = _curve(_meta(wb), "BS")
+        change = [float(d[i]) for i in np.flatnonzero(np.diff(bs) != 0)]
+        change = [c for k, c in enumerate(change) if not k or c - change[k - 1] > 0.15]   # one in-between sample at each change
+        holes = [s["hole_base"] for s in cas[bl.g2_label(wb)]["strings"]]
+        for c in change:
+            if wb == "15/9-F-11 B" and 2573 < c < 2586:   # the log has an 8.5 in stretch from 2,573.9 to 2,585.0 m that the casing data does not list
+                continue
+            assert min(abs(c - h) for h in holes) <= 2.0, (wb, c, holes)
+            n += 1
+    assert n == 11
+
+
+def test_m2d_says_which_curves_were_left_out():
+    for wb in SEVEN:
+        m = _meta(wb)
+        assert ("curves_not_exported" in m) == (wb in FULL - {"15/9-F-12"})
+        assert not set(m.get("curves_not_exported", {}).get("curves", [])) & {c["id"] for c in m["curves"]}
+
+

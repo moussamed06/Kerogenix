@@ -38,14 +38,15 @@ export function TimeControl({ f, month, setMonth, flow, setFlow, still }: { f: F
   )
 }
 
-export function FieldLegend({ flow }: { flow: boolean }) {
-  const rows: [string, string][] = [[COLOURS.producer, 'Producing'], [COLOURS.injector, 'Injecting water'], [COLOURS.shut, 'Shut in this month'], [COLOURS.selected, 'Selected well'], [COLOURS.perforation, 'Perforations (F-15 D and F-1 C: none in the file)']]
+export function FieldLegend({ flow, shotsFailed = false }: { flow: boolean; shotsFailed?: boolean }) {
+  const rows: [string, string][] = [[COLOURS.producer, 'Producing'], [COLOURS.injector, 'Injecting water'], [COLOURS.shut, 'Shut in this month'], [COLOURS.selected, 'Selected well'], [COLOURS.perforation, 'Perforations, open'], [COLOURS.closed, 'Perforations shut off by a plug or straddle']]
   return (
     <section className="fl-lg" aria-label="Wells legend">
       <p className="mono fl-cls"><i className={swatchFor(REGISTRY.field_wells)} aria-hidden="true" />{CLASS_TEXT.computed}</p>
       <p className="fl-lg-t">Wells in the chosen month</p>
       {rows.map(([c, t]) => <p key={t} className="fl-lg-neg mono"><i className="fl-line" style={{ background: c, outline: '1px solid var(--ink)' }} aria-hidden="true" />{t}</p>)}
-      <p className="mono fl-note">Orange plates: Top and Base Hugin picks. Picks flagged as fault-cut (FP) or not reached (NR) are left out. Picks and perforations are interpreted.</p>
+      <p className="mono fl-note">Orange plates: Top and Base Hugin picks. Picks flagged as fault-cut (FP) or not reached (NR) are left out. Picks are interpreted; perforation depths are those the reports give.</p>
+      {shotsFailed && <p className="mono fl-note fl-err" role="alert">The perforations did not load, so none are drawn.</p>}
       <p className="mono fl-note">Pipes above the seabed and the line to the ship are schematic.</p>
       {flow && <p className="mono fl-note" data-flow-label>{FLOW_LABEL}</p>}
     </section>
@@ -75,7 +76,7 @@ export function WellFacts({ w, f, month }: { w: FieldWell; f: FieldDoc; month: n
           <tr><th scope="row">Plugged</th><td>{day(w.plugged)}</td></tr>
           <tr><th scope="row">Length along the well</th><td>{num(w.td_md_rkb_m)} m</td></tr>
           <tr><th scope="row">First Top Hugin pick</th><td>{(() => { const p = w.picks.find((q) => q.surface === 'top'); return p ? `${num(p.md_rkb_m, 1)} m along the well${p.qlf ? ` (marked ${p.qlf})` : ''}` : 'none' })()}</td></tr>
-          <tr><th scope="row">Perforated intervals in the perforation file (3D view)</th><td>{w.perforations.length || 'none'}</td></tr>
+          <tr><th scope="row">Intervals in the perforation file (the 3D view uses all records)</th><td>{w.perforations.length || 'none'}</td></tr>
           {w.role === 'producer' || (v.oil ?? 0) > 0 ? <><tr><th scope="row">Oil</th><td>{rate(v.oil)}</td></tr><tr><th scope="row">Water</th><td>{rate(v.water)}</td></tr></> : null}
           {w.role === 'injector' && <tr><th scope="row">Water injected</th><td>{rate(v.wi)}</td></tr>}
         </tbody>

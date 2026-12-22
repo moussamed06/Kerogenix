@@ -59,6 +59,12 @@ export const LOCATION_VERSION = 'sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa
 /** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve and depth array with its own hashes (no trajectory arrays: positions are interpolated from the scene's well points). Checked against data/manifest.json by the loader and tests. */
 export const LOGS_F12_VERSION = 'sha256:44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e'
 export const LOGS_F4_VERSION = 'sha256:60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679'
+/** The five wells added at M2d. */
+export const LOGS_F14_VERSION = 'sha256:c17dab9035687a33ebb5530070f2abdd3e8249b21d8d6e7440d4c5c54f21fbe7'
+export const LOGS_F11B_VERSION = 'sha256:48060fae2f6985b99620588b4d0a93bc623410a7b562edce1bfc41f57be45654'
+export const LOGS_F15D_VERSION = 'sha256:603c2dbf6836630e13f1a6d7beeb545e9f3674e8fba68fdc349f719ba903e754'
+export const LOGS_F1C_VERSION = 'sha256:6f66c01562df9955bd79eaac41e6061d25a39ad12e30806549161972f9cebfc2'
+export const LOGS_F5_VERSION = 'sha256:9b616354869d57970b33607f145a0fb0e7b260440bd485b6cefff0e965560055'
 /** SHA-256 of the G4.5d model exports (data/sim/): the model meta and the monthly series. The meta names every geometry and property file with its own SHA-256, so these two pin all of them. Checked against data/manifest.json by the loaders and tests. */
 export const SIM_MODEL_VERSION = 'sha256:5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973'
 export const SIM_SERIES_VERSION = 'sha256:effe99ed6c494a48d57ae7bc31c6531d05c54bc24a301eddc927894e69eff3c3'
@@ -92,6 +98,19 @@ const SIM_CELLS = { class: 'simulated' as const, model: 'operator' as const, rep
 // Migration from registry v1 (docs/field-lab/g2/registry.json): reconstructed → computed (geometry),
 // synthetic → computed (scenario, D-G3b), visual encoding → illustrative. Seabed corrected from 'measured'
 // (catalog) to computed (geometry): EMODnet depths are cropped and datum-transformed (schema section 5).
+/** M2d: registry entries of the wells whose log files are alike: a measured INPUT file and an interpreted OUTPUT file, or the permeability curve alone. */
+const PETRO = 'Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-', LOGS_NULL = 'Null (-999.25) is shown as a gap, never as zero.'
+const LOGS_STEP = { step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }
+const measuredLogs = (well: string, version: string) => meta({ class: 'measured', name: `Logging-while-drilling curves, 15/9-${well} (GR, CALI, BS, RHOB, NPHI, RT, RD, ROP)`, units: 'API, inches, g/cm3, v/v, ohm.m, m/hr', unitStatus: 'documented',
+  source: [{ dataset: `${PETRO}${well}/WLC_PETRO_COMPUTED_INPUT_1.LAS` }], processing: [LOGS_STEP, { step: LOGS_FILL_STEP, script: 'field-lab-source/pipeline/build_logs.py' }], datasetVersion: version,
+  assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).', LOGS_NULL, 'RT and RD above 2,000 ohm.m are drawn at the edge of the track. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: not to be read as a rock value.', 'BS is the nominal size of the bit used, delivered with the measured curves.'], attribution: EQ, note: 'Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped.' })
+const interpretedLogs = (well: string, version: string) => meta({ class: 'interpreted', interpreter: 'Equinor', name: `Petrophysical interpretation curves, 15/9-${well} (PHIF, SW, VSH, KLOGH)`, units: 'v/v, mD', unitStatus: 'documented',
+  source: [{ dataset: `${PETRO}${well}/WLC_PETRO_COMPUTED_OUTPUT_1.LAS` }], processing: [LOGS_STEP], datasetVersion: version,
+  assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).', LOGS_NULL], attribution: EQ, note: LOGS_INTERPRETED_NOTE })
+const permLogs = (well: string, version: string) => meta({ class: 'interpreted', interpreter: 'Equinor', name: `Permeability curve KLOGH_NEW, 15/9-${well}`, units: 'mD (not stated in the file)', unitStatus: 'inferred',
+  unitEvidence: 'The LAS file states no unit for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale as a permeability curve, which is an assumption about its unit, not a stated fact.',
+  source: [{ dataset: `${PETRO}${well}/geomod09/NO_15_9-${well}_KLOGH_NEW.las` }], processing: [LOGS_STEP], datasetVersion: version,
+  assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL, inferred (the file states none): the curve starts within 0.15 m of the Hugin top.', LOGS_NULL], attribution: EQ, note: LOGS_INTERPRETED_NOTE })
 export const REGISTRY = {
   production_daily: meta({ class: 'measured', allocated: true, legacyClass: 'measured', name: 'Daily production per well',
     units: 'Sm3, h, bar, degC, %', unitStatus: 'inferred', unitEvidence: 'Volume and hour units documented; bar and degC inferred from values consistent with the PDO (G1 report).',
@@ -126,7 +145,7 @@ export const REGISTRY = {
     source: [{ dataset: 'Daily drilling reports, WITSML (996 files)' }, { dataset: 'Well_perforations_Volve.dat' }, { dataset: 'Final well reports (PDF)' }], processing: [{ step: 'each interval found in the daily report of its day (the five F-12 intervals of 2008 only as one span), then compared with the perforation file and the final well report', script: 'field-lab-source/pipeline/build_completion.py' }],
     datasetVersion: COMPLETION_VERSION, assumptions: ['A plug is taken to shut off every interval below it.'], attribution: EQ, note: 'Depths of the guns as placed on the cable, as reported. Where records differ, the table notes say which was used.' }),
   perforations: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Perforation intervals', units: 'm', unitStatus: 'documented',
-    source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [{ step: 'placed on the well path by measured depth', script: 'field-lab-source/pipeline/build_field.py' }], datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ, note: 'As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C.' }),
+    source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [{ step: 'placed on the well path by measured depth', script: 'field-lab-source/pipeline/build_field.py' }], datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ, note: 'The file as delivered; the 3D view and the drawings use the fuller list (perforation_shots). As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C.' }),
   top_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Top of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',
     unitEvidence: 'The grid file does not state its Z unit; values tie the metre well picks within 0.39 m at F-12 (gate G2).',
     source: [{ dataset: 'Hugin_Fm_Top depth horizon' }], processing: [{ step: 'cropped to 900 m around F-12 and F-4; every second inline and crossline', script: 'field-lab-source/pipeline/build_scene_data.py' }],
@@ -213,6 +232,10 @@ export const REGISTRY = {
     source: [{ dataset: 'Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las' }],
     processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }], datasetVersion: LOGS_F4_VERSION,
     assumptions: ['MD is RKB with the Equinor datum of 54.9 m above MSL, inferred (the file states none) and tied to the Hugin picks within 0.4 m.', 'Null (-999.25) is shown as a gap, never as zero.'], attribution: EQ, note: LOGS_INTERPRETED_NOTE }),
+  logs_measured_f11b: measuredLogs('F-11 B', LOGS_F11B_VERSION), logs_interpreted_f11b: interpretedLogs('F-11 B', LOGS_F11B_VERSION),
+  logs_measured_f15d: measuredLogs('F-15 D', LOGS_F15D_VERSION), logs_interpreted_f15d: interpretedLogs('F-15 D', LOGS_F15D_VERSION),
+  logs_measured_f1c: measuredLogs('F-1 C', LOGS_F1C_VERSION), logs_interpreted_f1c: interpretedLogs('F-1 C', LOGS_F1C_VERSION),
+  logs_interpreted_f14: permLogs('F-14', LOGS_F14_VERSION), logs_interpreted_f5: permLogs('F-5', LOGS_F5_VERSION),
   gr_well_path_f12: meta({ class: 'computed', kind: 'geometry', name: 'Gamma ray along the 15/9-F-12 well path', method: 'GR samples (Equinor, measured) coloured along the F-12 well path; the path is computed by Kerogenix: positions are interpolated in the browser, linear in MD, from the scene well points (the minimum-curvature stations of the G1-sample survey)',
     units: 'API', unitStatus: 'documented', source: [{ dataset: 'logs_measured_f12' }, { dataset: 'trajectory_xyz' }],
     processing: [{ step: LOGS_PROCESSING, script: 'field-lab-source/pipeline/build_logs.py' }, { step: LOGS_FILL_STEP, script: 'field-lab-source/pipeline/build_logs.py' },

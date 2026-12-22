@@ -30,7 +30,7 @@ for (const [key, re] of Object.entries(VERSIONED)) {
 // Well logs (G4.5c): data/logs/<well>.meta.<hash16>.json is the wellbore's meta (manifest keys logs_f12, logs_f4); every array it names
 // (curves and one depth array per source file; no trajectory arrays) is a gzip of Float32 LE named by the hash of the .gz, served flat and registered under the key the meta uses
 // ("logs/<name>"). Every file in data/logs/ must be named by its content hash, listed by a meta, and every file a meta names must exist.
-const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12': 'logs_f12', '15_9-F-4': 'logs_f4' }
+const LOGS = new URL('../data/logs/', import.meta.url), LOG_WELLS = { '15_9-F-12': 'logs_f12', '15_9-F-4': 'logs_f4', '15_9-F-14': 'logs_f14', '15_9-F-11_B': 'logs_f11b', '15_9-F-15_D': 'logs_f15d', '15_9-F-1_C': 'logs_f1c', '15_9-F-5': 'logs_f5' }
 {
   const names = readdirSync(LOGS).filter((n) => /\.(json|bin\.gz)$/.test(n)), named = new Set()
   const put = (name, key) => {

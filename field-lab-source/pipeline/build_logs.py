@@ -19,7 +19,7 @@ Rules (decided at G4.5c start; the validation-matrix check each one serves is in
   * Sampling [VC-5]: the export keeps every source depth; the header STEP and the observed steps are both recorded.
   * Mnemonics [VC-6]: pipeline/log_mnemonics.json; the source mnemonic and unit are kept in every export.
   * MD -> TVDSS [VC-7]: wellpath.minimum_curvature at the survey stations (linear in MD between them, as G2 tied the picks), and
-    only for wellbores that have a survey in the G1 sample (F-12, F-4). No per-sample trajectory is exported: the browser
+    only for the seven wells of the lab: F-12 and F-4 from the G1 sample, the other five from data/field.json (M2d). No per-sample trajectory is exported: the browser
     interpolates the scene.json well points (the same stations, linear in MD); each file's meta carries check points
     (MD, TVDSS, scene x, scene z) from this pipeline so the front end can test its interpolation against them.
   * Classes [VC-9]: CPI / OUTPUT / KLOGH_NEW curves, flags and parameter curves are 'interpreted' (Equinor); inputs 'measured'.
@@ -59,11 +59,14 @@ GZIP_LEVEL = 9
 CONV = -0.948                      # grid convergence, ED50 / UTM 31N (G2)
 E0, N0 = 435049.98, 6478563.52     # scene origin (build_scene_data.py)
 MNEMONICS = HERE / "log_mnemonics.json"
+FIELD = HERE.parent / "data" / "field.json"   # M2d: paths of the other five wells (build_field.py, EDM surveys checked at G5)
 SURVEYS = REPO / "docs" / "field-lab" / "g1" / "sample" / "surveys.json"
 SAMPLE_PICKS = REPO / "docs" / "field-lab" / "g1" / "sample" / "well_picks.json"
 EXT_PICKS = HERE / "hugin_picks_md.json"
 HASHES = REPO / "docs" / "field-lab" / "g4.5a" / "hashes.csv"
 NO_SURVEY = "no survey in the G1 sample"
+# M2d: for the wells added in Milestone 2 only the curves that a track draws are exported; the rest stay audited in logs-checks.json.
+M2D_CURVES = ("GR", "CALI", "BS", "RHOB", "NPHI", "RT", "RD", "ROP", "PHIF", "SW", "VSH", "KLOGH", "KLOGH_NEW")
 INTERPRETER = "Equinor"
 INTERPRETED_FILE_KINDS = ("cpi", "output", "klogh")
 PRIORITY_INTERPRETED = ("PHIF", "VSH", "SW", "KLOGH", "KLOGH_NEW", "KLOGV")
@@ -182,7 +185,7 @@ def read_las(path):
 # ---- datum gate (VC-2) -------------------------------------------------------------------------------------------
 EXPLORATION_PREFIX = "15/9-19"   # exploration wells drilled before the F template: the F template 54.9 m datum is not assumed
 SEABED_MD_M = 91.0 + EQUINOR_DATUM_M   # 91.0 m water depth at the F template (G1) + 54.9 m datum = 145.9 m MD RKB
-NOT_EXPORTED = "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+NOT_EXPORTED = "audited only: not one of the seven wells of the lab, so it has no path here"
 
 
 def datum_support(gate, tie, first_depth):
@@ -312,7 +315,7 @@ def tie_for(wellbore, first, last, picks, interval_file):
 
 # ---- MD -> TVDSS (VC-7) ------------------------------------------------------------------------------------------
 def load_surveys():
-    """Survey stations of the G1 sample (F-12 and F-4 only), with the path at the stations from wellpath.minimum_curvature
+    """Survey stations of the G1 sample (F-12 and F-4), and the paths of the other five wells from data/field.json (M2d). For the first two, with the path at the stations from wellpath.minimum_curvature
     (started at the first station, as G2 did) and rotated to grid by the G2 convergence. Returns
     {label: {'md': md_rkb, 'tvdss': ..., 'e': grid easting, 'n': grid northing}}."""
     s = json.loads(SURVEYS.read_text())["records"]
@@ -324,6 +327,10 @@ def load_surveys():
         tvd, n, e = minimum_curvature(st[:, 0], st[:, 1], st[:, 2], tvd0=st[0, 3])
         de, dn = rotate_to_grid(e, n, CONV)
         out[label] = {"md": st[:, 0], "tvdss": tvd, "e": st[0, 4] + de, "n": st[0, 5] + dn}
+    for w in json.loads(FIELD.read_text())["wells"]:   # points: scene x, y (= -TVDSS), scene z, MD RKB
+        if w["id"] not in out:
+            q = np.array(w["points"], dtype=float)
+            out[w["id"]] = {"md": q[:, 3], "tvdss": -q[:, 1], "e": E0 + q[:, 0], "n": N0 - q[:, 2], "m2d": True}
     return out
 
 
@@ -426,6 +433,7 @@ def build(root, out_dir, checks_path=None):
         entries = sorted(per_well[wb], key=lambda e: e[1])
         meta_files, meta_curves, excluded = [], [], []
         st = surveys.get(g2_label(wb))
+        m2d, left_out = bool(st and st.get("m2d")), []
         counts = {}
         for _, _, rec, kind in entries:
             for c in rec["curves"]:
@@ -492,6 +500,9 @@ def build(root, out_dir, checks_path=None):
                                     "check_points": [[round(float(rec["depth"][i]), 4), round(float(tv[i]), 3), round(float(px[i]), 3), round(float(pz[i]), 3)] for i in pick],
                                     "check_columns": ["md_rkb_m", "tvdss_m", "scene_x_m", "scene_z_m"],
                                     "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin"}
+                if m2d:
+                    mf["trajectory"]["status"] = "not exported per sample: the browser interpolates the well points of field.json, linear in MD"
+                    mf["trajectory"]["note"] = "path of data/field.json (EDM definitive survey, checked at G5); TVDSS positive down; scene_x east, scene_z south from the scene origin"
                 fa["trajectory_nonnull_samples"] = int(len(inside))
             else:
                 mf["trajectory"] = {"status": NO_SURVEY if st is None else "no data"}
@@ -500,6 +511,9 @@ def build(root, out_dir, checks_path=None):
             curve_sizes = {}
             for c in rec["curves"]:
                 m = c["mnemonic"]
+                if m2d and (m not in M2D_CURVES or np.isnan(c["values"]).all()):
+                    left_out.append(m)
+                    continue
                 alias = mn["map"].get(m)
                 if alias is None:
                     mnemonic_missing.add(m)
@@ -555,6 +569,8 @@ def build(root, out_dir, checks_path=None):
                 "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
                 "survey": None if st is not None else NO_SURVEY,
                 "files": meta_files, "curves": meta_curves, "excluded_files": excluded, "default_layer": dl}
+        if left_out:
+            meta["curves_not_exported"] = {"curves": sorted(set(left_out)), "reason": "no track draws them; audited in logs-checks.json"}
         mtxt = json.dumps(meta, indent=1, sort_keys=True) + "\n"
         mname = f"{wid}.meta.{sha256_bytes(mtxt.encode())[:16]}.json"
         served[mname] = mtxt.encode()
@@ -582,10 +598,10 @@ def build(root, out_dir, checks_path=None):
     outputs = [{"file": f"logs/{n}", "bytes": len(b), "sha256": sha256_bytes(b)} for n, b in sorted(served.items())]
     over = [w["wellbore"] for w in wells_out if w["default_layer"] and not w["default_layer"]["budget"]["pass"]]
     checks = {
-        "id": "logs_checks", "schema": 1, "stage": "G4.5c",
+        "id": "logs_checks", "schema": 1, "stage": "G4.5c, extended at M2d",
         "reader": "lasio 0.34 (MIT), engine='normal'", "mnemonic_table": "pipeline/log_mnemonics.json",
         "datum_rule": f"header KB/DF elevation must be {EQUINOR_DATUM_M} +/- {DATUM_TOL_M} m; with none stated, inferred (Equinor 54.9 m, G2) only if no ELZ/APD/EPD states another value and the file's own data support it (an end within {DATUM_TIE_M} m of a pick of the same wellbore, or a first sample at the seabed MD {SEABED_MD_M} m); otherwise unknown, not exported; 15/9-19 exploration wells: unknown, not exported",
-        "export_rule": "only wellbores with a survey in the G1 sample (F-12, F-4) are exported; the rest are audited only",
+        "export_rule": "the seven wells of the lab are exported (F-12 and F-4 with every curve; the five added at M2d with the curves a track draws); other wellbores are audited only",
         "tie_rule": f"first and last non-null depth of each file against the nearest unflagged pick of the same wellbore (MD RKB); pass when |delta MD| <= {TIE_TOL_M} m at one end at least, applied to CPI/OUTPUT/KLOGH_NEW files with G1-sample picks (F-12, F-4); delta TVDSS reported where a survey exists",
         "summary": {
             "files": len(files_audit), "wellbores": len(wells_out),

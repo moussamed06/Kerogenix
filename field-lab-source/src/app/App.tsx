@@ -5,7 +5,7 @@ import { OrbitControls } from '@react-three/drei'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
 import { BLOCK, exaggerate } from '../data/scene'
-import { loadScene, type LabelledFaults, type LabelledScene } from '../data/access'
+import { loadCompletion, loadScene, type LabelledFaults, type LabelledScene } from '../data/access'
 import { CLASSES, SWATCH } from '../data/meta'
 import { CATALOG, CLASS_TEXT } from '../catalog'
 import { Ocean, Picks, Seabed, TopHugin, Vessel, Well, type Palette } from '../scene/Objects'
@@ -16,7 +16,7 @@ import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
-import { FaultLegend, GrLegend, initialLayers, initialSim, LayerControls, SimControls, SimLegend, ThicknessLegend, useFaultData, useGrData, useSimData, useSimMeta, useSimSeries, useThicknessData, type LayerId } from './layers'
+import { FaultLegend, GrLegend, initialLayers, initialSim, LayerControls, SimControls, SimLegend, ThicknessLegend, useFaultData, useGrData, useLazy, useSimData, useSimMeta, useSimSeries, useThicknessData, type LayerId } from './layers'
 import { FaultLines, GrPathLayer, SimCellLayer, SimWellDots, ThicknessLayer } from '../scene/Layers'
 import { resolveSlice, SIM_RANGES, wellAnchor, wellCentres, wellLabel } from '../scene/simcells'
 import { PilotBanner } from './SimBanner'
@@ -179,6 +179,7 @@ export function App() {
   const simWells = useMemo(() => (simM && simShown ? wellCentres(simM, simShown.geometry.value) : null), [simM, simShown?.geometry])
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
   const fieldData = useField(), field = fieldData.status === 'ready' ? fieldData.data : null
+  const shotData = useLazy(!!field, loadCompletion) // the perforated intervals of the 3D view and the log tracks
   const [month, setMonth] = useState<number | null>(null)
   const [flow, setFlow] = useState(() => params.get('flow') !== '0')
   const [well, setWell] = useState<WellId>('F-12')
@@ -271,7 +272,7 @@ export function App() {
               <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
               <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={(layers.thickness && thick.status === 'ready') || (layers.sim && !!simShown)} />
               {f12On && <Well well={scene.well} ve={ve} palette={field ? { ...palette, ink: wellColour(wellState(field.value, field.value.wells[0], mi), sel === 'well' || (sel === 'fieldwells' && well === 'F-12')) } : palette} onSelect={(id) => { setWell('F-12'); setSel(id) }} />}
-              {field && <FieldWells field={field} month={mi} ve={ve} selected={sel === 'fieldwells' ? well : null} still={reduced} flow={flow} onSelect={pickWell} />}
+              {field && <FieldWells field={field} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} month={mi} ve={ve} selected={sel === 'fieldwells' ? well : null} still={reduced} flow={flow} onSelect={pickWell} />}
               {layers.thickness && thick.status === 'ready' && <ThicknessLayer grid={thick.data} ve={ve} onSelect={setSel} />}
               {layers.faults && faultData.status === 'ready' && <>
                 <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
@@ -330,8 +331,8 @@ export function App() {
         {locOpen && <LocationPanel state={loc} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
-        <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (F-12, F-4)' : 'Well logs (F-12, F-4)'}</button>
-        {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} />}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (seven wells)' : 'Well logs (seven wells)'}</button>
+        {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} wells={field?.value.wells ?? null} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} start={well} shotsFailed={shotData.status === 'error'} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (five producers)' : 'Model vs measured (five producers)'}</button>
         {simChartOpen && <SimChartsPanel state={simSeries} />}
         <PanelButton id="prod-panel" on={open.production} set={(v) => setOpen((o) => ({ ...o, production: v }))} name="Production history" />
@@ -380,7 +381,7 @@ export function App() {
             <li key={k}><i className={SWATCH[k]} aria-hidden="true" />{CLASS_TEXT[k]}</li>
           ))}
         </ul>
-        {!draw && field && <FieldLegend flow={flow} />}
+        {!draw && field && <FieldLegend flow={flow} shotsFailed={shotData.status === 'error'} />}
         {!draw && layers.thickness && thick.status === 'ready' && <ThicknessLegend grid={thick.data} />}
         {!draw && layers.faults && faultData.status === 'ready' && <FaultLegend faults={faultData.data} />}
         {!draw && layers.gr && grData.status === 'ready' && <GrLegend data={grData.data} />}

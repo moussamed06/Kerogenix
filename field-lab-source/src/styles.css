@@ -167,6 +167,7 @@
 .fl-logs-scroll:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px }
 .fl-logs-row { display: flex; width: max-content; align-items: stretch }
 .fl-log-col { flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--edge) }
+.fl-log-depth { position: sticky; left: 0; z-index: 1 }
 .fl-log-h { flex: 1 0 auto; padding: 6px 6px 4px; box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--ink) }
 .fl-log-svg { flex: none }
 .fl-log-h .fl-cls { font-size: 10px; margin: 0; line-height: 1.25 }
@@ -194,6 +195,15 @@
 .crv-key.c { border-top: 2px dotted var(--orange-t) }
 .fl-log-svg .pick { stroke: var(--orange-t); stroke-width: 1.2; stroke-dasharray: 6 3 }
 .fl-log-svg text.pick-l { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--chalk); stroke-width: 3px; stroke-linejoin: round }
+.fl-log-svg .read { stroke: var(--blue); stroke-width: 1.2 }
+.fl-log-svg .shot { fill: var(--orange-t); stroke: var(--orange-t); stroke-width: 1 }
+.fl-log-svg .shot.off { fill: none }
+.fl-log-read { border: 1px solid var(--edge); padding: 6px 10px 8px; margin: 8px 0 }
+.fl-log-read input[type=range] { display: block; width: 100%; min-height: 32px; accent-color: var(--blue) }
+.fl-log-read dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 12px; margin: 4px 0 0; font-size: 11px; text-transform: none; letter-spacing: 0 }
+.fl-log-read dl div { border-top: 1px solid var(--edge); padding-top: 3px }
+.fl-log-read dt { color: var(--sec) }
+.fl-log-read dd { margin: 0; font-weight: 600 }
 .fl-log-picks { margin-top: 6px }
 .fl-log-text { margin-top: 10px }
 .fl-log-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 11.5px; text-transform: none; letter-spacing: 0 }

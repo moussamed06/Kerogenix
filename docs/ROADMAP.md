@@ -72,9 +72,8 @@ A technical, high-end document for engineers and professors: what Kerogenix has 
 First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2/M2a-inventory-report.md). The owner approved its list on 22 Dec; all 1,027 files are copied and hash-checked.
 
 - **Casing drawings:** built, 22 Dec, for all seven wells: [`field-lab/m2/M2b-casing-report.md`](field-lab/m2/M2b-casing-report.md). Approved 22 Dec.
-- **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Waiting for approval. The 3D view still shows the perforation file only.
-- **Completion drawings** (tubing, packers, valves, screens): in progress, from the well reports already copied.
-- **More log tracks** beyond G4.5c's first set, for example the LWD curves that are DLIS-only. This needs the DLIS reader decision (dlisio, LGPL, external).
+- **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Approved 22 Dec.
+- **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Waiting for approval. F-14, F-4 and F-5 have one curve only; the rest needs six DLIS files (decision M2d-D1).
 - **Formation tops per well** in the well panel: built, 22 Dec. More guided tours: open.
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 

@@ -1,6 +1,6 @@
 # M2c report: completion drawings of the seven wells
 
-**Status (2026-12-22):** built; independent review: see section 7; waiting for the owner's approval.
+**Status (2026-12-22):** approved by the owner on 22 Dec 2026.
 **Scope:** third step of Milestone 2 (owner's order M2a-D2: casing, then completions, then logs).
 **Data:** only files the owner approved on 22 Dec 2026 (M2a-DL1, M2a-DL2) and files already in the project. Nothing new was downloaded.
 

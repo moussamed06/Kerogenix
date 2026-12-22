@@ -20,7 +20,8 @@
 | Journey "From the drill to the car" | All nine stops built in `journey-source/`; page live (22 Dec). Brief: `../journey-brief.md` |
 | Milestone 2, M2a inventory | Report `m2/M2a-inventory-report.md`: list approved 22 Dec, 1,027 files in the Databricks volume `kerogenix_m2`. Formation tops are built |
 | Milestone 2, M2b casing drawings | Built for seven wells. Report `m2/M2b-casing-report.md`: approved 22 Dec |
-| Milestone 2, M2c completion drawings | Built for seven wells. Report `m2/M2c-completion-report.md`: reviewed, waiting for approval. Next: log tracks |
+| Milestone 2, M2c completion drawings | Built for seven wells. Report `m2/M2c-completion-report.md`: approved 22 Dec |
+| Milestone 2, M2d log tracks | Built for seven wells. Report `m2/M2d-log-tracks-report.md`: waiting for approval, with decision M2d-D1 (six DLIS files) |
 
 ## Open owner decisions
 

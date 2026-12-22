@@ -5,20 +5,23 @@ import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { checkPathAgainstMeta, DataError, gunzip, loadCurve, loadGrPath, loadWellLogMeta, PATH_CHECK_TOL_M, validateLogMeta, type LogWell, type WellLogMeta } from '../src/data/access'
-import { curvePath, curveStats, defaultCurves, fillText, fraction, logPicks, niceTicks, reservoirWindow, splitRuns, tracksFor, wellExtent } from '../src/data/logs'
+import { checkPathAgainstMeta, DataError, gunzip, loadCurve, loadGrPath, loadWellLogMeta, PATH_CHECK_TOL_M, validateLogMeta, logRegId, type LogWell, type WellLogMeta } from '../src/data/access'
+import { curvePath, curveStats, defaultCurves, fillText, fraction, logPicks, niceTicks, reservoirWindow, splitRuns, thin, tracksFor, valueAt, wellExtent } from '../src/data/logs'
 import { LOGS_F12_VERSION, LOGS_F4_VERSION, LOGS_FILL_STEP, LOGS_INTERPRETED_NOTE, LOGS_PROCESSING, REGISTRY, swatchFor } from '../src/data/meta'
+import { WELL_IDS, type FieldDoc } from '../src/data/field'
 import { interpolatePath, pointAtMd, type SceneData } from '../src/data/scene'
 import { GrLegend, initialLayers, LAYERS } from '../src/app/layers'
 import { classText, DEPTH_AXIS_TEXT, LogsPanel, LogsView, unitText, type Series } from '../src/app/logs'
 import { buildGrLayer, GR_STEP_M, grColour, grRuns, interpolatePath as grInterpolate } from '../src/scene/grpath'
 import { CATALOG } from '../src/catalog'
+import type { CompletionDoc } from '../src/data/completion'
 
 const PUB = new URL('../public/data/', import.meta.url), SRC = new URL('../data/', import.meta.url)
 const manifest = readFileSync(new URL('manifest.json', PUB), 'utf8')
 const man = JSON.parse(manifest).files
 const scene = JSON.parse(readFileSync(new URL('scene.json', SRC), 'utf8')) as SceneData
-const rawMeta = (w: LogWell) => JSON.parse(readFileSync(new URL(man[w === 'F-12' ? 'logs_f12' : 'logs_f4'].path, PUB), 'utf8'))
+const field = JSON.parse(readFileSync(new URL('field.json', SRC), 'utf8')) as FieldDoc, completion = JSON.parse(readFileSync(new URL('completion.json', SRC), 'utf8')) as CompletionDoc
+const rawMeta = (w: LogWell) => JSON.parse(readFileSync(new URL(man[`logs_${w.replace(/[- ]/g, '').toLowerCase()}`].path, PUB), 'utf8'))
 const clone = <T,>(o: T): T => JSON.parse(JSON.stringify(o))
 
 afterEach(() => vi.unstubAllGlobals())
@@ -41,7 +44,7 @@ const f32gz = (v: number[]) => gzipSync(Buffer.from(new Float32Array(v).buffer))
 describe('registration', () => {
   it('registers both metas and every array they name, with the hashes the metas state', () => {
     expect('sha256:' + man.logs_f12.sha256).toBe(LOGS_F12_VERSION); expect('sha256:' + man.logs_f4.sha256).toBe(LOGS_F4_VERSION)
-    for (const w of ['F-12', 'F-4'] as const) {
+    for (const w of WELL_IDS) {
       const m = rawMeta(w), refs = [...m.curves.map((c: any) => c.data), ...m.files.map((f: any) => f.depth), ] // eslint-disable-line @typescript-eslint/no-explicit-any
       expect(refs.length).toBeGreaterThanOrEqual(2)
       for (const f of m.files) expect(Object.keys(f.trajectory).sort()).toEqual(['check_columns', 'check_points', 'note', 'status', 'surveyed_md_range_m']) // no array references
@@ -98,7 +101,7 @@ describe('loaders', () => {
   it('nothing loads until the panel is opened: the panel renders its shell and fetches nothing without effects, and the module load fetches nothing', () => {
     serve()
     const html = renderToStaticMarkup(createElement(LogsPanel, { scenePicks: null }))
-    expect(html).toContain('Well logs (F-12, F-4)'); expect(html).toContain('Full well'); expect(html).toContain('15/9-F-4'); expect(html).toContain('Loading well logs')
+    expect(html).toContain('Well logs (seven wells)'); expect(html).toContain('Full well'); expect(html).toContain('15/9-F-4'); expect(html).toContain('Loading well logs')
     expect(calls.length).toBe(0)
   })
   it('stop on a changed or truncated file (served checksum or size)', async () => {
@@ -231,8 +234,59 @@ describe('tracks, picks and the depth window', () => {
   it('F-4 has no scene picks: it takes the Hugin picks from its meta ties, and the window is Hugin top - 50 m to base + 20 m', async () => {
     serve(); const meta = await loadWellLogMeta('F-4'), picks = logPicks('F-4', scene.picks.picks, meta)
     expect(picks.map((p) => [p.key, p.md])).toEqual([['hugin_top', 3249.31], ['hugin_base', 3423.53]])
-    expect(reservoirWindow(picks, wellExtent(meta)).window).toEqual([3199.31, 3443.53])
+    expect(reservoirWindow(picks, wellExtent(meta, field.wells.find((w) => w.id === 'F-4')!.points)).window).toEqual([3199.31, 3443.53])
     expect(reservoirWindow([], [10, 20]).window).toEqual([10, 20])
+  })
+})
+
+describe('the wells added at M2d', () => {
+  it('every well loads its default layer, from a registry entry of its own version', async () => {
+    for (const w of WELL_IDS) {
+      serve(); const m = await loadWellLogMeta(w), one = m.curves.length === 1
+      expect(defaultCurves(m), w).toEqual(one ? ['KLOGH_NEW'] : ['GR', 'PHIF']); expect(one, w).toBe(['F-14', 'F-4', 'F-5'].includes(w))
+      for (const id of defaultCurves(m)) { const c = await loadCurve(m, id); expect(c.meta.datasetVersion).toBe('sha256:' + man[`logs_${w.replace(/[- ]/g, '').toLowerCase()}`].sha256); expect(c.meta.name).toContain(`15/9-${w}`) }
+      if (one) expect(() => logRegId(w, 'measured')).toThrow(/no measured curves/)
+    }
+  })
+  it('the path of field.json gives the pipeline’s true depths and positions within 0.02 m', () => {
+    let n = 0
+    for (const w of field.wells) if (w.id !== 'F-12' && w.id !== 'F-4') for (const f of validateLogMeta(rawMeta(w.id), w.id).files) {
+      const cp = f.trajectory.check_points!, p = interpolatePath(w.points, cp.map((r) => r[0]))
+      cp.forEach((r, i) => { for (const d of [p.tvdss[i] - r[1], p.x[i] - r[2], p.z[i] - r[3]]) expect(Math.abs(d), `${w.id} ${r[0]}`).toBeLessThanOrEqual(PATH_CHECK_TOL_M); n++ })
+    }
+    expect(n).toBe(8 * 25)
+  })
+  it('all Hugin crossings are used, faulted ones marked, "not reached" ones left out; the window spans them and stops where the logs stop', () => {
+    const at = (id: LogWell) => { const w = field.wells.find((x) => x.id === id)!, m = validateLogMeta(rawMeta(id), id), p = logPicks(id, null, m, w.tops), ext = wellExtent(m, w.points); return { p, ext, win: reservoirWindow(p, ext).window } }
+    const b = at('F-11 B')
+    expect(b.p.filter((p) => p.key === 'hugin_top').map((p) => `${p.md}${p.faulted ? '*' : ''}`)).toEqual(['3467.47', '3809.5*', '3894', '3934*', '3952*', '4374*', '4483.5'])
+    expect(b.p.filter((p) => p.key === 'hugin_base').map((p) => p.md)).toEqual([4732]); expect(b.win).toEqual([3417.47, 4752])
+    expect(at('F-15 D').p.length).toBe(1); expect(at('F-15 D').win[1]).toBe(at('F-15 D').ext[1])                    // no base pick: to the end of the well
+    expect(at('F-1 C').p.every((p) => p.faulted)).toBe(true); expect(at('F-14').win[1]).toBeCloseTo(3700.2, 3)   // all passes, though the curve covers the first only
+    for (const w of field.wells) { const [a, z] = at(w.id).ext, c = completion.wells.find((x) => x.id === w.id)!; expect(a).toBeLessThan(200); for (const s of c.shots) expect(s.base).toBeLessThan(z) }
+  })
+  it('the perforated metres sit in sand: their median shale content is below 0.3 (two independent sources: daily reports and logs)', async () => {
+    for (const id of ['F-11 B', 'F-15 D', 'F-1 C'] as const) {
+      serve(); const m = await loadWellLogMeta(id), vsh = (await loadCurve(m, 'VSH')).value, inside: number[] = []
+      for (const s of completion.wells.find((w) => w.id === id)!.shots) for (let d = s.top; d <= s.base; d += 0.5) { const v = valueAt(vsh, d); if (v !== null) inside.push(v) }
+      inside.sort((a, b) => a - b); expect(inside[inside.length >> 1], id).toBeLessThan(0.3)                           // median shale content of the perforated metres
+    }
+  })
+  it('thinning for the drawing keeps the first, lowest, highest and last sample of every half pixel, in order', () => {
+    const v = [5, 1, 9, 4, 4, 7], y = [0, 0.1, 0.2, 0.3, 0.6, 3]
+    expect(thin(0, 5, (i) => y[i], v)).toEqual([0, 1, 2, 3, 4, 5]); expect(thin(0, 3, () => 0, [5, 6, 7, 8])).toEqual([0, 3]); expect(thin(2, 2, () => 0, v)).toEqual([2])
+  })
+  it('reads the nearest sample, and nothing in a gap or past the end', () => {
+    const s = { depth: Float32Array.from([10, 10.1, 10.2, 12]), values: Float32Array.from([1, NaN, 3, 4]) } as never
+    expect(valueAt(s, 10.02)).toBe(1); expect(valueAt(s, 10.1)).toBeNull(); expect(valueAt(s, 10.17)).toBe(3); expect(valueAt(s, 11)).toBeNull(); expect(valueAt(s, 12.1)).toBe(4); expect(valueAt(s, 13)).toBeNull(); expect(valueAt(s, 5)).toBeNull()
+  })
+  it('panel: hole size and drilling speed tracks, starred picks, shot intervals (outlined when shut off), and the reading with its true depth', async () => {
+    serve(); const id = 'F-11 B', w = field.wells.find((x) => x.id === id)!, meta = await loadWellLogMeta(id), series = await seriesFor(meta, ['GR', 'PHIF', 'CALI', 'BS', 'ROP'])
+    const html = renderToStaticMarkup(createElement(LogsView, { meta, series, picks: logPicks(id, null, meta, w.tops), full: false, shown: { hole: true, rop: true }, onToggle: () => {}, well: w, completion: completion.wells.find((c) => c.id === id)! }))
+    for (const t of ['CALI', 'BS', 'ROP']) expect(html).toContain(`data-curve="${t}" data-runs`)
+    expect(html).toContain('3,809.5*'); expect(html).toContain('A star marks what the file calls a faulted pick')
+    expect(html.match(/class="shot( off)?"/g)?.length).toBe(12); expect(html.match(/class="shot off"/g)?.length).toBe(2)
+    expect(html).toContain('Read at 3,477.5 m along the well, 2,832.3 m below sea level')                                 // Equinor lists 2,829.09 m for the top, 10 m higher along the well
   })
 })
 
@@ -272,7 +326,7 @@ describe('panel', () => {
     serve(); const meta = await loadWellLogMeta('F-4'), series = await seriesFor(meta, ['KLOGH_NEW'])
     const html = renderToStaticMarkup(createElement(LogsView, { meta, series, picks: logPicks('F-4', null, meta), full: false, shown: {}, onToggle: () => {} }))
     expect(html.match(/data-track="[a-z-]+" data-curve/g)).toBeNull(); expect(html.match(/class="fl-log-h"/g)?.length).toBe(2) // depth + the one track
-    expect(html).toContain('<b>KLOGH_NEW</b> <span>unit not stated</span>'); expect(html).toContain('F-4 has only the KLOGH_NEW curve'); expect(html).toContain('Hugin Top 3,249.3')
+    expect(html).toContain('<b>KLOGH_NEW</b> <span>unit not stated</span>'); expect(html).toContain('For F-4 the files read so far hold one curve only: KLOGH_NEW'); expect(html).toContain('Hugin Top 3,249.3')
     expect(html).toContain('The klogh LAS file states no drill-floor elevation')
   })
   it('class labels', () => { expect(classText('measured')).toBe('Measured'); expect(classText('interpreted')).toBe('Interpreted, Equinor'); expect(swatchFor(REGISTRY.logs_measured_f12)).toBe('cls measured'); expect(swatchFor(REGISTRY.logs_interpreted_f12)).toBe('cls interpreted') })

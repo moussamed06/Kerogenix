@@ -50,6 +50,10 @@ async function open(opts, theme, query, b = browser) {
   if (query.includes('sim=1')) await page.waitForSelector('[aria-label="Reservoir model legend"]', { timeout: 60000 }) // G4.5d: the reservoir model layer has loaded and its legend is drawn
   if (query.includes('simchart=1')) await page.waitForSelector('#simchart-panel [data-chart="bhp"]', { timeout: 30000 }) // G4.5d: the model-versus-measured charts are drawn
   if (query.includes('logs=1')) await page.waitForSelector('#logs-panel path[data-curve="PHIF"]', { timeout: 30000 }) // well logs panel: default layer (GR, PHIF) drawn
+  if (query.includes('logwell=1')) { // M2d: a well that crosses the Hugin several times, with its extra tracks
+    await page.locator('.fl-logs-sel select').selectOption('F-11 B'); await page.waitForSelector('.fl-logs-w[data-well="F-11 B"] path[data-curve="PHIF"]', { timeout: 30000 })
+    await page.getByLabel('Load CALI, BS').check(); await page.getByLabel('Load ROP').check(); await page.waitForSelector('#logs-panel path[data-curve="ROP"]', { timeout: 30000 })
+  }
   if (query.includes('logsall=1')) { // every track loaded
     for (const l of ['Load RHOB, NPHI', 'Load RT, RD', 'Load SW, VSH', 'Load KLOGH, KLOGH_NEW']) await page.getByLabel(l).check()
     for (const c of ['NPHI', 'RD', 'VSH', 'KLOGH_NEW']) await page.waitForSelector(`#logs-panel path[data-curve="${c}"]`, { timeout: 30000 })
@@ -113,7 +117,8 @@ const burialContrast = async (page) => { await wholePanel(page); return textCont
 /** The two location maps' text. */
 const locationContrast = async (page) => { await wholePanel(page); return textContrast(page, '.fl-loc-svg text', "({ map: t.closest('svg')?.getAttribute('aria-labelledby') })") }
 /** The well-log tracks' text: depth ticks, axis title, Hugin pick labels, 'Not loaded'. */
-const logsContrast = async (page) => { await wholePanel(page); return textContrast(page, '.fl-log-svg text', "({ track: t.closest('svg')?.getAttribute('data-track') ?? 'depth', kind: t.getAttribute('class') })") }
+const logsContrast = async (page) => { await wholePanel(page); await page.addStyleTag({ content: '.fl-logs-row{flex-wrap:wrap;width:auto!important}' }); // tracks that need a sideways scroll go on a second line, so that every label is in the picture
+  return textContrast(page, '.fl-log-svg text', "({ track: t.closest('svg')?.getAttribute('data-track') ?? 'depth', kind: t.getAttribute('class') })") }
 /** The model-versus-measured charts' text: ticks, axis titles. */
 const simChartContrast = async (page) => { await wholePanel(page); return textContrast(page, '.fl-sc-svg text', "({ chart: `${t.closest('svg')?.getAttribute('data-well')}/${t.closest('svg')?.getAttribute('data-chart')}`, kind: t.getAttribute('class') })") }
 
@@ -132,6 +137,7 @@ try {
     ['desktop-light-3d-gr', DESK, 'light', '?shot=1&layers=gr'], ['desktop-dark-3d-gr', DESK, 'dark', '?shot=1&layers=gr'],
     ['desktop-light-logs', DESK, 'light', '?shot=1&logs=1'], ['desktop-dark-logs', DESK, 'dark', '?shot=1&logs=1'],
     ['desktop-light-logs-all-tracks', DESK, 'light', '?shot=1&logs=1&logsall=1'], ['desktop-dark-logs-all-tracks', DESK, 'dark', '?shot=1&logs=1&logsall=1'],
+    ['desktop-light-logs-f11b', DESK, 'light', '?shot=1&logs=1&logwell=1'], ['desktop-dark-logs-f11b', DESK, 'dark', '?shot=1&logs=1&logwell=1'], ['phone-light-logs-f11b', PHONE, 'light', '?shot=1&logs=1&logwell=1'],
     ['phone-light-logs', PHONE, 'light', '?shot=1&logs=1'], ['phone-dark-logs', PHONE, 'dark', '?shot=1&logs=1'], ['phone-light-3d-gr', PHONE, 'light', '?shot=1&layers=gr'],
     ['desktop-light-3d-sim', DESK, 'light', '?shot=1&sim=1&tier=1&motion=reduce'], ['desktop-dark-3d-sim', DESK, 'dark', '?shot=1&sim=1&tier=1&motion=reduce'],
     ['phone-light-3d-sim', PHONE, 'light', '?shot=1&sim=1&device=phone&tier=1&motion=reduce'],

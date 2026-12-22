@@ -40,6 +40,10 @@ export function completionMarks(w: CompletionWell): CompletionMark[] {
 export function closedBy(s: Shot, w: CompletionWell): Barrier | null {
   return w.barriers.filter((b) => b.date >= s.date && (b.kind === 'plug' ? s.top >= b.top : b.top <= s.top && b.base >= s.base)).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null
 }
+/** What had been shot by the end of a month, and whether a plug or straddle had shut it off by then (3D view). */
+export function shotsBy(w: CompletionWell, month: string): { top: number; base: number; open: boolean }[] {
+  return w.shots.filter((s) => s.date.slice(0, 7) <= month).map((s) => { const b = closedBy(s, w); return { top: s.top, base: s.base, open: !b || b.date.slice(0, 7) > month } })
+}
 /** Metres of pipe perforated, with metres shot twice counted once; `open` leaves out what a later plug or straddle shut off. */
 export function shotLength(w: CompletionWell, open = false): number {
   let end = -Infinity, sum = 0

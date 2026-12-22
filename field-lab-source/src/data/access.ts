@@ -1,10 +1,10 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { CASING_VERSION, COMPLETION_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { CASING_VERSION, COMPLETION_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F11B_VERSION, LOGS_F12_VERSION, LOGS_F14_VERSION, LOGS_F15D_VERSION, LOGS_F1C_VERSION, LOGS_F4_VERSION, LOGS_F5_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
 import { shoe, topOf, type CasingDoc } from './casing'
 import { COMPLETION_BASIS, PART_TEXT, type CompletionDoc } from './completion'
-import { QUALIFIERS, WELL_IDS, type FieldDoc } from './field'
+import { QUALIFIERS, WELL_IDS, type FieldDoc, type WellId } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -504,11 +504,16 @@ export async function loadLocation(opts: LoadOpts = {}): Promise<Labelled<Locati
 // There are no trajectory arrays: the position of a sample is interpolated from the scene's F-12 well points (interpolatePath); the meta carries check points to test that against.
 // Nothing loads until a panel or layer asks: the meta first, then each curve on demand. The manifest hash of an array is the SHA-256 of the .gz (the
 // thickness convention); the raw Float32 bytes are checked against the meta's raw_sha256 after gunzip. NaN is a null sample.
-export type LogWell = 'F-12' | 'F-4'
-export const LOG_WELLS: readonly LogWell[] = ['F-12', 'F-4']
+export type LogWell = WellId
+export const LOG_WELLS: readonly LogWell[] = WELL_IDS
 const LOG_KEY: Record<LogWell, { key: string; version: string; id: string; wellbore: string; wellId: string }> = {
   'F-12': { key: 'logs_f12', version: LOGS_F12_VERSION, id: 'logs_15_9-F-12', wellbore: '15/9-F-12', wellId: '15_9-F-12' },
   'F-4': { key: 'logs_f4', version: LOGS_F4_VERSION, id: 'logs_15_9-F-4', wellbore: '15/9-F-4', wellId: '15_9-F-4' },
+  'F-14': { key: 'logs_f14', version: LOGS_F14_VERSION, id: 'logs_15_9-F-14', wellbore: '15/9-F-14', wellId: '15_9-F-14' },
+  'F-11 B': { key: 'logs_f11b', version: LOGS_F11B_VERSION, id: 'logs_15_9-F-11_B', wellbore: '15/9-F-11 B', wellId: '15_9-F-11_B' },
+  'F-15 D': { key: 'logs_f15d', version: LOGS_F15D_VERSION, id: 'logs_15_9-F-15_D', wellbore: '15/9-F-15 D', wellId: '15_9-F-15_D' },
+  'F-1 C': { key: 'logs_f1c', version: LOGS_F1C_VERSION, id: 'logs_15_9-F-1_C', wellbore: '15/9-F-1 C', wellId: '15_9-F-1_C' },
+  'F-5': { key: 'logs_f5', version: LOGS_F5_VERSION, id: 'logs_15_9-F-5', wellbore: '15/9-F-5', wellId: '15_9-F-5' },
 }
 export interface LogArrayRef { file: string; n: number; gz_bytes: number; gz_sha256: string; raw_bytes: number; raw_sha256: string; dtype: string; encoding: string }
 /** A trailing run of identical values in a measured curve that the pipeline took for padding and set to null (it is not in the exported array). */
@@ -640,9 +645,10 @@ function loadArray(meta: WellLogMeta, ref: LogArrayRef, opts: LoadOpts): Promise
 /** One curve with its depth: depth (MD RKB, m) and values have the same length; NaN is a null sample. */
 export interface LogSeries { well: LogWell; curve: LogCurveMeta; depth: Float32Array; values: Float32Array }
 /** The registry entry that gives a curve's class: measured curves and interpreted curves are filed separately, per well. */
-export function logRegId(well: LogWell, cls: LogCurveMeta['class']): 'logs_measured_f12' | 'logs_interpreted_f12' | 'logs_interpreted_f4' {
-  if (cls === 'measured') { if (well !== 'F-12') lfail('F-4 has no measured curves'); return 'logs_measured_f12' }
-  return well === 'F-12' ? 'logs_interpreted_f12' : 'logs_interpreted_f4'
+export function logRegId(well: LogWell, cls: LogCurveMeta['class']): PropertyId {
+  const id = `logs_${cls}_${LOG_KEY[well].key.replace('logs_', '')}`
+  if (!(id in REGISTRY)) lfail(`${well} has no ${cls} curves`)
+  return id as PropertyId
 }
 export async function loadCurve(meta: WellLogMeta, curveId: string, opts: LoadOpts = {}): Promise<Labelled<LogSeries>> {
   const curve = meta.curves.find((c) => c.id === curveId)

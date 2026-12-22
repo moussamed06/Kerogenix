@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { validateCompletion } from '../src/data/access'
 import { shoe, topOf, type CasingDoc } from '../src/data/casing'
-import { closedBy, completionMarks, partDepth, shotLength, type CompletionDoc } from '../src/data/completion'
+import { closedBy, completionMarks, partDepth, shotLength, shotsBy, type CompletionDoc } from '../src/data/completion'
 import { WELL_IDS, type FieldDoc, type WellId } from '../src/data/field'
 import { CompletionView } from '../src/app/completion'
 import { labelled } from '../src/data/meta'
@@ -16,6 +16,11 @@ const hashes = readFileSync(new URL('../../docs/field-lab/m2/inventory/hashes.cs
 const well = (id: WellId) => doc.wells.find((w) => w.id === id)!, open = (id: WellId) => well(id).shots.filter((s) => !closedBy(s, well(id))).map((s) => s.top)
 
 describe('completion export', () => {
+  it('3D view: an interval appears in its month and goes dark in the month a plug shut it off', () => {
+    const n = (id: WellId, m: string) => { const s = shotsBy(well(id), m); return [s.length, s.filter((x) => x.open).length] }
+    expect(n('F-14', '2008-06')).toEqual([0, 0]); expect(n('F-14', '2008-07')).toEqual([6, 6]); expect(n('F-14', '2010-09')).toEqual([6, 3]); expect(n('F-14', '2012-01')).toEqual([6, 2])
+    expect(n('F-15 D', '2014-06')).toEqual([7, 7]); expect(n('F-15 D', '2015-08')).toEqual([11, 11]); expect(n('F-11 B', '2016-04')).toEqual([12, 10])
+  })
   it('is valid, and a broken copy is refused', () => {
     expect(() => validateCompletion(doc)).not.toThrow()
     const broken: ((d: CompletionDoc) => void)[] = [(d) => { d.wells.pop() }, (d) => { d.wells[0].parts = [] }, (d) => { d.wells[0].shots[0].base = 1 }, (d) => { d.wells[0].shots[0].date = '2007-01-01' }, (d) => { d.wells[1].barriers[0].top = 100 }, (d) => { delete d.wells[1].tubing.document }]
