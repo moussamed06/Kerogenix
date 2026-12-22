@@ -2,7 +2,7 @@
 // u is the place in the story: stop 1 is 0 to 1, stop 9 is 8 to 9. World units are model units, not metres: the model is not to scale.
 export type V3 = [number, number, number]
 export interface Key<T> { u: number; v: T }
-export interface Tag { text: string; at: V3; from: number; to: number; water?: boolean; note?: string; /** height above the bit: the tag travels with it */ bit?: number }
+export interface Tag { text: string; at: V3; from: number; to: number; water?: boolean; note?: string; /** height above the bit: the tag travels with it */ bit?: number; /** the tag travels with the pig in the gas pipeline */ pig?: boolean }
 
 export const STOPS = ['Reservoir', 'Drilling', 'Production', 'Separation', 'Transport', 'Refinery', 'Conversion and blending', 'Distribution', 'Car'] as const
 /** Seconds each stop takes in the automatic run. */
@@ -17,6 +17,9 @@ export const secondsAt = (u: number): number => { const i = Math.min(8, Math.flo
 export const arch = (x: number, crest: number): number => crest - 5.632 * (1 - Math.exp(-x * x / 256))
 export const CREST = -21.4, RES_THICK = 3.6, PORE: V3 = [-2.216, -23.152, 0]
 export const SHIP_A = 93, SHIP_B = 120, TRUCK_A = 201.5, TRUCK_B = 224, CAR_X = 233
+
+/** The gas pipe leaves the separator on a rack this far behind it. */
+export const RACK_Z = -10.5, rackPosts = [16, 10, 4, -2, -8, -14]
 
 /** The furnace coil: down through the warm gases first, then past the flames. */
 export const COIL: V3[] = [[149.4, 5.9, -3], [153, 5.9, -3], [153, 5.45, -3], [150.9, 5.45, -3], [150.9, 4.4, -3], [153.5, 4.4, -3], [153.5, 3.7, -3], [150.6, 3.7, -3], [150.6, 3, -3], [153.5, 3, -3], [153.5, 2.3, -3], [155.4, 2.3, -3]]
@@ -96,7 +99,7 @@ export const SHOTS: Shot[] = [
   { u: 8.24, pos: [233, 1.45, 1.7], look: [233, 0.55, -2.5] }, { u: 8.4, pos: [234.92, 0.86, -0.75], look: [234.75, 0.52, -2.5] }, { u: 8.76, pos: [234.98, 0.82, -0.95], look: [234.78, 0.52, -2.5] }, { u: 8.88, pos: [239, 3.4, 9], look: [238.4, 0.8, -2.4] }, { u: 9, pos: [250, 7, 22], look: [257, 1, -3] },
 ]
 /** Smooth curve through the shots: monotone in u, no overshoot (Fritsch-Carlson on each coordinate). */
-function curve(get: (s: Shot) => number): (u: number) => number {
+function curve(SHOTS: Shot[], get: (s: Shot) => number): (u: number) => number {
   const x = SHOTS.map((s) => s.u), y = SHOTS.map(get), n = x.length, d = y.slice(1).map((v, i) => (v - y[i]) / (x[i + 1] - x[i])), m = y.map(() => 0)
   for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (3 * (x[i + 1] - x[i - 1])) / ((2 * (x[i + 1] - x[i]) + x[i] - x[i - 1]) / d[i - 1] + (x[i + 1] - x[i] + 2 * (x[i] - x[i - 1])) / d[i])
   return (u) => {
@@ -106,8 +109,9 @@ function curve(get: (s: Shot) => number): (u: number) => number {
     return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * h * m[i + 1]
   }
 }
-const cp = [0, 1, 2].map((k) => curve((s) => s.pos[k])), cl = [0, 1, 2].map((k) => curve((s) => s.look[k]))
-export const cameraAt = (u: number): { pos: V3; look: V3 } => ({ pos: cp.map((f) => f(u)) as V3, look: cl.map((f) => f(u)) as V3 })
+/** The camera through a list of shots. */
+export function camera(shots: Shot[]): (u: number) => { pos: V3; look: V3 } { const p = [0, 1, 2].map((k) => curve(shots, (s) => s.pos[k])), l = [0, 1, 2].map((k) => curve(shots, (s) => s.look[k])); return (u) => ({ pos: p.map((f) => f(u)) as V3, look: l.map((f) => f(u)) as V3 }) }
+export const cameraAt = camera(SHOTS)
 /** Follow the oil: the same story from close to the parcel. */
 export function followAt(u: number): { pos: V3; look: V3 } {
   const p = parcelAt(u), near = u < 0.6 ? 12 : u < 1 ? 12 - 9.6 * smooth(0.6, 0.8, u) : u < 2.5 ? 2.4 : u < 2.9 ? 2.4 + 2.6 * smooth(2.5, 2.6, u) : u < 4.45 ? 5.5 : u < 5.03 ? 5.5 + 5 * smooth(4.45, 4.6, u) : u < 7.95 ? 5.5 + 5 * (1 - smooth(5.03, 5.1, u)) : 5.5 - 3.7 * smooth(7.95, 8.4, u)
@@ -162,7 +166,8 @@ export const CAPTIONS: { u: number; text: string }[] = [
   { u: 8.735, text: 'Then the piston pushes the burnt gas out, and the cycle starts again.' },
   { u: 8.86, text: 'And the car drives away: from the drill to the car.' },
 ]
-export const captionAt = (u: number): string => { let c = CAPTIONS[0].text; for (const k of CAPTIONS) if (u >= k.u) c = k.text; return c }
+export const captionIn = (list: { u: number; text: string }[], u: number): string => { let c = list[0].text; for (const k of list) if (u >= k.u) c = k.text; return c }
+export const captionAt = (u: number): string => captionIn(CAPTIONS, u)
 
 export const TAGS: Tag[] = [
   { text: 'Cap rock', at: [5.5, -20.9, 0], from: 0.3, to: 0.7, note: 'cap' }, { text: 'Reservoir rock', at: [-8.2, -24.6, 0], from: 0.3, to: 0.7, note: 'reservoir' }, { text: 'Source rock', at: [5.5, -31.4, 0], from: 0.24, to: 0.66, note: 'source' }, { text: 'Water below the oil', at: [9.6, -25.6, 0], from: 0.56, to: 0.69, water: true, note: 'contact' },
@@ -184,7 +189,8 @@ export const TAGS: Tag[] = [
 ]
 
 /** Boxes around the equipment, for clicks on the model itself: note, two corners, and when it is there. */
-export const PARTS: [note: string, min: V3, max: V3, from: number, to: number][] = [
+export type Part = [note: string, min: V3, max: V3, from: number, to: number]
+export const PARTS: Part[] = [
   ['cap', [-16, -21.6, -0.1], [16, -19.2, 0], 0.3, 0.72], ['reservoir', [-14, -25, -0.1], [14, -21.6, 0], 0.3, 0.68], ['source', [-14, -34, -0.1], [14, -29.2, 0], 0.24, 0.68], ['pore', [-6, -25, -0.1], [4, -21.4, 0], 0.76, 1.02],
   ['derrick', [-1.2, 2.4, -1.2], [1.2, 13.6, 1.2], 1.03, 2.06], ['mud', [-13, 0, -4.8], [-4, 2, -2.4], 1.03, 2.03], ['bop', [-1.1, 0.4, -0.5], [1.1, 1.7, 0.6], 1.39, 1.97],
   ['mud', [-0.4, -24, -0.3], [0.4, 0, 0.01], 1.16, 1.76], ['pipe', [-0.13, -2, 0], [0.13, 0, 0.05], 1.27, 1.31], ['pipe', [-0.13, -4.5, 0], [0.13, 0, 0.05], 1.5, 1.7], ['casing', [-0.5, -6.8, -0.4], [0.5, 0, 0.02], 1.36, 1.52], ['collar', [-0.2, -23.8, 0], [0.2, -21, 0.05], 1.735, 1.76], ['bit', [-0.45, -24.6, 0], [0.45, -23.7, 0.45], 1.735, 1.76],

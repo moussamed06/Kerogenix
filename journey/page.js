@@ -4,7 +4,7 @@ document.querySelectorAll('.jr-go').forEach(function (a) {
     var f = document.getElementById('stage')
     if (e.metaKey || e.ctrlKey || e.shiftKey || !f || !f.contentWindow) return
     e.preventDefault()
-    f.contentWindow.postMessage({ journeyStop: Number(a.dataset.stop) }, location.origin)
+    f.contentWindow.postMessage({ journeyRoute: a.dataset.route, journeyStop: Number(a.dataset.stop) }, location.origin)
     f.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     f.focus()
   })
