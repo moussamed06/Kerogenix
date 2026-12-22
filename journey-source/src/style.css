@@ -1,4 +1,5 @@
 :root { color-scheme: dark; --oil: #ff7a24; --label: #ff8a3d; --water: #8fd6ff; --panel: rgba(6, 24, 33, .72); --font: Inter, system-ui, sans-serif }
+[hidden] { display: none !important }
 * { box-sizing: border-box; min-width: 0 }
 html, body { margin: 0; height: 100%; background: #0b1a21; color: #fff; font: 16px/1.45 var(--font); overflow: hidden }
 main { position: relative; height: 100dvh; overflow: hidden }
@@ -20,12 +21,15 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; padding: 6px 10px; background
 #stops .past i { background: #fff } #stops .now i { background: var(--oil); border-color: var(--oil) }
 #stops span { display: none } #stops .now span { display: inline; white-space: nowrap }
 #bar { display: flex; align-items: center; gap: 4px; margin-top: 6px; pointer-events: auto; background: var(--panel); border-radius: 8px; padding-right: 14px }
-#bar button { min-width: 44px } #play { width: 74px }
+#bar button { min-width: 44px } #play { width: 78px }
+#speed { display: flex; margin: 0 8px 0 4px }
+#bar #speed button { padding: 0 10px; font-variant-numeric: tabular-nums }
+#bar #speed button[aria-pressed=true] { background: #fff; color: #06181f }
 #scrub { flex: 1; height: 44px; accent-color: var(--oil); margin: 0; cursor: pointer }
 #note { margin: 6px 0 0; font-size: 13px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #06181f }
 #tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
 #tags b { position: absolute; left: 0; top: 0; font-weight: 500; font-size: 13.5px; line-height: 1.2; padding: 4px 8px; border-radius: 5px; background: var(--panel); white-space: nowrap; will-change: transform }
 #tags b.oil { color: var(--label) } #tags b.water { color: var(--water) }
 #fail { position: absolute; left: 16px; right: 16px; top: 90px; max-width: 560px; background: var(--panel); padding: 12px 14px; border-radius: 8px }
-@media (max-width: 640px) { h1 { display: none } #views button { padding: 0 11px } #stops { width: 100%; justify-content: space-between } #stops button { min-width: 0; padding: 0 5px; flex: 1 } #stops .now span { display: none } #note { font-size: 13px } #auto { top: 72px } #tags b { font-size: 13px } }
-@media (max-height: 460px) { #note { display: none } #cap { font-size: 16px; margin-bottom: 6px } }
+@media (max-width: 640px) { #bar { flex-wrap: wrap; padding: 0 10px } #speed { margin-left: auto; margin-right: 0 } #scrub { flex: 1 0 100% } h1 { display: none } #views button { padding: 0 11px } #stops { width: 100%; justify-content: space-between } #stops button { min-width: 0; padding: 0 5px; flex: 1 } #stops .now span { display: none } #note { font-size: 13px } #auto { top: 72px } #tags b { font-size: 13px } }
+@media (max-height: 460px) { #bar { flex-wrap: nowrap } #scrub { flex: 1 } #note { display: none } #cap { font-size: 16px; margin-bottom: 6px } }

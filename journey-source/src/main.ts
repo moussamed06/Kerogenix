@@ -17,6 +17,12 @@ for (const [v, name] of VIEWS) { const b = document.createElement('button'); b.t
 $('views').onkeydown = (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (!d) return; e.preventDefault(); e.stopPropagation(); setView(VIEWS[(VIEWS.findIndex(([v]) => v === view) + d) % 3][0]); $('views').querySelector<HTMLElement>('[aria-checked=true]')!.focus() }
 STOPS.forEach((name, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Stop ${i + 1}: ${name}`); b.innerHTML = '<i></i><span></span>'; b.querySelector('span')!.textContent = name; b.onclick = () => goStop(i); li.append(b); stops.append(li) })
 
+const SPEEDS = [1, 2, 3]
+let speed = SPEEDS.includes(Number(q.get('speed'))) ? Number(q.get('speed')) : 1
+for (const n of SPEEDS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${n}×`; b.setAttribute('aria-label', `Speed ${n} times`); b.onclick = () => setSpeed(n); $('speed').append(b) }
+function setSpeed(n: number) { speed = n; [...$('speed').children].forEach((b, i) => b.setAttribute('aria-pressed', String(SPEEDS[i] === n))) }
+setSpeed(speed)
+
 function setView(v: View) { view = v; backToAuto(); for (const b of $('views').querySelectorAll('button')) { const on = b.dataset.view === v; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1 } }
 function goStop(i: number) { const k = Math.max(0, Math.min(8, i)); s = secondsAt(still ? STILLS[k] : k + 0.001); backToAuto() }
 function setPlay(p: boolean) { playing = p && !still; if (playing && s >= TOTAL) s = 0; playBtn.textContent = playing ? 'Pause' : s >= TOTAL ? 'Replay' : 'Play' }
@@ -26,9 +32,9 @@ $('prev').onclick = () => goStop(Math.floor(uAt(s) - (still ? 0 : 0.12)) - (stil
 scrub.oninput = () => { s = (Number(scrub.value) / 1000) * TOTAL; if (still) s = secondsAt(STILLS[Math.min(8, Math.floor(uAt(s)))]); setPlay(false); backToAuto() }
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('input,button') && (e.key === ' ' || e.key.startsWith('Arrow'))) return
-  if (e.key === ' ') { e.preventDefault(); setPlay(!playing) } else if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click(); else if (/^[1-9]$/.test(e.key)) goStop(Number(e.key) - 1)
+  if (e.key === ' ') { e.preventDefault(); setPlay(!playing) } else if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click(); else if (/^[1-9]$/.test(e.key)) goStop(Number(e.key) - 1); else if (!still && (e.key === '+' || e.key === '=')) setSpeed(Math.min(3, speed + 1)); else if (!still && e.key === '-') setSpeed(Math.max(1, speed - 1))
 })
-const motion = () => { still = reduce.matches || q.get('motion') === 'reduce'; playBtn.hidden = still; if (still) { setPlay(false); goStop(Math.min(8, Math.floor(uAt(s)))) } }
+const motion = () => { still = reduce.matches || q.get('motion') === 'reduce'; playBtn.hidden = $('speed').hidden = still; if (still) { setPlay(false); goStop(Math.min(8, Math.floor(uAt(s)))) } }
 reduce.onchange = motion
 
 let renderer: THREE.WebGLRenderer | null = null
@@ -48,19 +54,21 @@ if (renderer) {
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; r.setPixelRatio(ratio); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(h * 0.1), w, h) }
   const ro = new ResizeObserver(size); ro.observe(canvas)
   const pool = TAGS.map((t) => { const b = document.createElement('b'); b.textContent = t.text; if (t.water) b.className = 'water'; b.style.display = 'none'; tagBox.append(b); return b }), mine = document.createElement('b'); mine.className = 'oil'; mine.textContent = 'Your oil'; tagBox.append(mine)
+  let floor = 0
   const v = new THREE.Vector3(), pos = new THREE.Vector3(), look = new THREE.Vector3(), rects: number[][] = []
   /** Tags stay in the picture, off the controls and off each other. */
   const place = (b: HTMLElement, at: V3, dx: number, dy: number) => {
     v.set(...at).project(cam); const w = canvas.clientWidth, h = canvas.clientHeight, sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h
-    if (v.z > 1 || sx < 4 || sx > w - 20 || sy < 64 || sy > h - 190) { b.style.display = 'none'; return }
+    if (v.z > 1 || sx < 4 || sx > w - 20 || sy < 64 || sy > floor - 8) { b.style.display = 'none'; return }
     b.style.display = ''; const bw = b.offsetWidth, bh = b.offsetHeight; let X = Math.min(sx + dx, w - bw - 8), Y = sy + dy
     for (let i = 0; i < 6 && rects.some(([a, c, d, e]) => X < a + d && X + bw > a && Y < c + e && Y + bh > c); i++) Y += bh + 4
     rects.push([X, Y, bw, bh]); b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`
   }
   r.setAnimationLoop((now) => {
     const dt = Math.min(0.1, (now - last) / 1000), raw = now - last; last = now
-    if (playing) { s += dt; if (s >= TOTAL) { s = TOTAL; setPlay(false) } }
-    if (!still) clock += dt
+    const rate = playing ? speed : 1 // the scene and the camera keep up with the story
+    if (playing) { s += dt * rate; if (s >= TOTAL) { s = TOTAL; setPlay(false) } }
+    if (!still) clock += dt * rate
     const u = uAt(s), p = parcelAt(u), ease = still || first ? 1 : 1 - Math.exp(-dt / 0.17)
     x += ((view === 'xray' ? 1 : 0) - x) * ease; f += ((view === 'follow' ? 1 : 0) - f) * ease; if (x < 0.002) x = 0; if (x > 0.998) x = 1
     if (auto) {
@@ -68,10 +76,10 @@ if (renderer) {
       const mix = (i: number, k: 'pos' | 'look') => a[k][i] + (b[k][i] - a[k][i]) * f
       look.set(mix(0, 'look'), mix(1, 'look'), mix(2, 'look')); pos.set(mix(0, 'pos'), mix(1, 'pos'), mix(2, 'pos')).sub(look)
       const portrait = Math.max(1, Math.min(1.9, 1.25 / cam.aspect)); pos.multiplyScalar(portrait).applyAxisAngle(THREE.Object3D.DEFAULT_UP, sway).add(look)
-      const k = first || still ? 1 : 1 - Math.exp(-dt / 0.16); cam.position.lerp(pos, k); ctl.target.lerp(look, k); cam.lookAt(ctl.target)
+      const k = first || still ? 1 : 1 - Math.exp((-dt * rate) / 0.16); cam.position.lerp(pos, k); ctl.target.lerp(look, k); cam.lookAt(ctl.target)
     } else ctl.update()
     first = false; world.xray(x); world.update(u, clock, cam, p); r.render(world.scene, cam)
-    words(u); rects.length = 0; if (u < 8.6) place(mine, p, 16, -34); else mine.style.display = 'none'
+    words(u); rects.length = 0; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; if (u < 8.6) place(mine, p, 16, -34); else mine.style.display = 'none'
     TAGS.forEach((t, i) => { if (u >= t.from && u <= t.to) place(pool[i], t.at, 14, -12); else pool[i].style.display = 'none' })
     // resolution follows the frame time: down when it drops, back up slowly
     if (raw < 400) { slow = raw > 24 ? slow + 1 : Math.max(0, slow - 1); fast = raw < 14 ? fast + 1 : 0 }
@@ -80,5 +88,5 @@ if (renderer) {
   })
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); $('fail').hidden = false; $('fail').textContent = 'The browser stopped the 3D picture. Reload the page to bring it back.' })
   if (q.has('stats')) Object.assign(window, { __r: r })
-} else { let l = performance.now(); setInterval(() => { const n = performance.now(); if (playing) s = Math.min(TOTAL, s + (n - l) / 1000); l = n; words(uAt(s)) }, 200) }
-setView(view); setPlay(playing); playBtn.hidden = still; void clamp01
+} else { let l = performance.now(); setInterval(() => { const n = performance.now(); if (playing) s = Math.min(TOTAL, s + ((n - l) / 1000) * speed); l = n; words(uAt(s)) }, 200) }
+setView(view); setPlay(playing); playBtn.hidden = $('speed').hidden = still; void clamp01
