@@ -16,14 +16,16 @@
 <link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/petropath.css">
 <link rel="stylesheet" href="assets/css/logos.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/trip.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/petropath.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script src="assets/js/fields.js" defer></script>
+<script src="assets/js/trip.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://kerogenix.vercel.app/">
 <meta property="og:type" content="website">
@@ -54,116 +56,75 @@
 </nav>
 
 <main id="main">
-<section class="drill" id="drill" aria-label="Drilling the well">
- <div class="stick">
-  <div class="stick-in">
-   <div class="readout" aria-hidden="true">
-    <p class="mono">Measured depth</p>
-    <p class="depth"><b id="depth">0</b><span>m</span></p>
-    <p class="stage mono" id="stage">Surface</p>
+<section class="trip" id="trip" aria-label="A journey down the well">
+ <div class="stage" id="stage">
+  <div class="art" aria-hidden="true">
+   <div class="sc" id="s1">
+    <img class="fr" data-l="s1-sky" alt="">
+    <p class="word" id="word">Kerogenix</p>
+    <img class="fr" data-l="s1-mid" alt="">
+    <img class="sp" data-s="rig-base" alt="">
    </div>
-   <div class="well" id="well" role="img" aria-label="To-scale well schematic that draws itself as you scroll: five casing strings from 30 inch conductor to 7 inch liner, a pay zone between 3100 and 3260 metres, and gamma-ray and resistivity log tracks alongside."></div>
-   <div class="tb" aria-hidden="true">
-    <div><span>Project</span><b>Kerogenix</b></div>
-    <div><span>Sheet</span><b>00 Home</b></div>
-    <div><span>Title</span><b>Typical well</b></div>
-    <div><span>Scale</span><b>1 : 3500 m</b></div>
+   <div class="sc" id="floor0"><img class="sp" data-s="deck" alt=""><i id="pit"></i></div>
+   <div class="sc" id="s2">
+    <img class="fr" data-l="s2-soil" alt="">
+    <img class="sp" data-s="hole26" alt=""><img class="sp" data-s="cas30" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt="">
+    <img class="fr" data-l="s2-near" alt="">
    </div>
+   <div class="sc" id="s7">
+    <i id="shale"></i>
+    <img class="fr" data-l="s7-rock" alt="">
+    <div id="shots"></div>
+    <img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt=""><img class="sp" data-s="cas7" alt="">
+    <div id="jets"></div>
+    <img class="fr" data-l="s7-near" alt="">
+   </div>
+   <div class="sc" id="floor">
+    <img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><img class="sp" data-s="rig-mast" alt="">
+   </div>
+   <img class="fr" id="near1" data-l="s1-near" alt="">
   </div>
- </div>
-
- <div class="track">
-  <article class="ch hero" data-dev="kin">
-   <span class="mk" data-d="0"></span>
-   <div class="card">
-    <p class="mono">Sheet 00 · Surface · 0 m</p>
-    <h1><span class="kw">Scrolling drills the well.</span> <span class="pale kw">Every casing string teaches you a part of the job.</span></h1>
-    <p class="serif">Kerogenix is a free guide for petroleum engineering students. Keep scrolling: the bit goes down, the casing goes in, the log draws itself, and each chapter opens at a real casing shoe, the bottom of a pipe string.</p>
-    <p class="mono cue"><i aria-hidden="true"></i>Scroll to drill</p>
-   </div>
+  <article class="say" id="t1" data-at="0">
+   <h1><span class="vh">Kerogenix. </span>Scrolling drills the well.</h1>
+   <div class="go"><button class="act" type="button" id="start">Start drilling</button><a href="quiz.html">Take the career quiz</a></div>
   </article>
-
-  <article class="ch" id="c1" data-dev="wipe">
-   <span class="mk" data-d="80"></span>
-   <div class="card">
-    <p class="mono">Sheet 01 · 30&Prime; conductor · shoe 80 m</p>
-    <h2>What is petroleum engineering? <span class="pale">Getting energy out of rock, safely.</span></h2>
-    <p class="serif">The conductor is the first, widest pipe, pushed into soft ground so the hole cannot cave in. The job starts as simply: find, drill and produce oil and gas from rock thousands of metres down, and now also store carbon and tap underground heat.</p>
-    <a class="btn p" href="what-is.html">Open sheet 01</a>
-   </div>
+  <article class="say" id="t2" data-at=".385">
+   <h2>What is petroleum engineering?</h2>
+   <p>The 30&Prime; conductor goes in first, to 80 metres, so soft ground cannot cave in. The job starts as simply: getting energy out of rock, safely.</p>
+   <a class="more" href="what-is.html">Start with the basics</a>
   </article>
-
-  <article class="ch" id="c2" data-dev="kin">
-   <span class="mk" data-d="600"></span>
-   <div class="card">
-    <p class="mono">Sheet 02 · 20&Prime; surface casing · shoe 600 m</p>
-    <h2><span class="kw">Seven specialties,</span> <span class="pale kw">one well.</span></h2>
-    <p class="serif">Surface casing protects groundwater and carries the blowout preventer, the main safety valve. Geoscience, reservoir, drilling, completions, production, midstream and HSE (health, safety and environment) each own a different part of the job.</p>
-    <a class="btn p" href="specialties/index.html">Open sheet 02</a>
-   </div>
+  <p class="say wait" id="tw">Scenes 3 to 6 are drilled here in the next stage.</p>
+  <article class="say" id="t7" data-at=".66">
+   <h2>The reservoir</h2>
+   <p>This is why the well exists. Between 3100 and 3260 metres, the sand holds oil.</p>
   </article>
-
-  <article class="ch" id="c3" data-dev="count">
-   <span class="mk" data-d="1800"></span>
-   <div class="card">
-    <p class="mono">Sheet 03 · 13&#8539;&Prime; intermediate · shoe 1800 m</p>
-    <h2>Tools. <span class="pale">The software behind every line.</span></h2>
-    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">tools catalogued by specialty</span></p>
-    <p class="serif">The intermediate string seals off weak rock so the well can go deeper. Engineers do the same with software: one program per job, from seismic interpretation to well design to production forecasts.</p>
-    <a class="btn p" href="tools.html">Open sheet 03</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c4" data-dev="par">
-   <span class="mk" data-d="2900"></span>
-   <div class="card">
-    <span class="px" aria-hidden="true">2900</span>
-    <div class="fg">
-     <p class="mono">Sheet 04 · 9&#8541;&Prime; production casing · shoe 2900 m</p>
-     <h2>Opportunities. <span class="pale">A place for you in this.</span></h2>
-     <p class="serif">Production casing is the well's long-term backbone, set just above the target. Careers, internships, graduate programmes, skills to build, SPE (Society of Petroleum Engineers) student chapters and scholarships: where to start.</p>
-     <a class="btn p" href="opportunities.html">Open sheet 04</a>
-    </div>
-   </div>
-  </article>
-
-  <article class="ch peak" id="peak" data-dev="stag">
-   <span class="mk" data-d="3100" style="top:22%"></span>
-   <span class="mk" data-d="3260" style="top:78%"></span>
-   <div class="card">
-    <p class="mono or">Reservoir · pay zone 3100&ndash;3260 m</p>
-    <h2>The reservoir. <span class="pale">This is why the well exists.</span></h2>
-    <p class="serif">The pay zone is the rock that holds the oil or gas. Seven specialties got the well here. Choose one.</p>
-    <ol class="sp">
-     <li style="--i:0"><a href="specialties/geoscience.html"><b>Geoscience</b><span>Finds the target in the rock</span></a></li>
-     <li style="--i:1"><a href="specialties/reservoir.html"><b>Reservoir</b><span>Predicts how much, how fast</span></a></li>
-     <li style="--i:2"><a href="specialties/drilling.html"><b>Drilling</b><span>Builds the hole safely</span></a></li>
-     <li style="--i:3"><a href="specialties/completions.html"><b>Completions</b><span>Connects the rock to the pipe</span></a></li>
-     <li style="--i:4"><a href="specialties/production.html"><b>Production</b><span>Keeps the well flowing</span></a></li>
-     <li style="--i:5"><a href="specialties/midstream.html"><b>Midstream</b><span>Moves and processes the fluids</span></a></li>
-     <li style="--i:6"><a href="specialties/hse.html"><b>HSE</b><span>Keeps people and place safe</span></a></li>
+  <div class="sc" id="s8">
+   <img class="fr" data-l="pore-oil" alt="">
+   <article class="say" id="t8" data-at="1">
+    <div class="mid"><h2>Seven specialties got the well here.</h2>
+    <p>Choose one.</p></div>
+    <ol class="grains">
+     <li><a href="specialties/geoscience.html"><img data-s="g1" alt=""><span><b>Geoscience</b> <small>Finds the target in the rock</small></span></a></li>
+     <li><a href="specialties/reservoir.html"><img data-s="g2" alt=""><span><b>Reservoir</b> <small>Predicts how much, how fast</small></span></a></li>
+     <li><a href="specialties/drilling.html"><img data-s="g3" alt=""><span><b>Drilling</b> <small>Builds the hole safely</small></span></a></li>
+     <li><a href="specialties/completions.html"><img data-s="g4" alt=""><span><b>Completions</b> <small>Connects the rock to the pipe</small></span></a></li>
+     <li><a href="specialties/production.html"><img data-s="g5" alt=""><span><b>Production</b> <small>Keeps the well flowing</small></span></a></li>
+     <li><a href="specialties/midstream.html"><img data-s="g6" alt=""><span><b>Midstream</b> <small>Moves and processes the fluids</small></span></a></li>
+     <li><a href="specialties/hse.html"><img data-s="g7" alt=""><span><b>HSE</b> <small>Keeps people and place safe</small></span></a></li>
     </ol>
-   </div>
-  </article>
-
-  <article class="ch" id="c5" data-dev="pan">
-   <span class="mk" data-d="3400"></span>
-   <div class="card">
-    <p class="mono">Sheet 05 · 7&Prime; liner · shoe 3400 m</p>
-    <h2>Leaders. <span class="pale">Who builds wells at scale.</span></h2>
-    <p class="serif">A liner hangs from the string above and runs through the reservoir. Around the world the work is shared between a few kinds of company.</p>
-    <div class="panbox" aria-hidden="true"><div class="strip"><i>National oil companies</i><i>International majors</i><i>Oilfield services</i><i>Drilling contractors</i><i>Midstream</i><i>Geoscience services</i></div></div>
-    <a class="btn p" href="leaders.html">Open sheet 05</a>
-   </div>
-  </article>
-
-  <article class="ch end">
-   <span class="mk" data-d="3480"></span>
-   <div class="card">
-    <p class="mono">Total depth · 3480 m</p>
-    <h2>The well is drilled. <span class="pale">Now look up from it.</span></h2>
-   </div>
-  </article>
+   </article>
+   <img class="fr" data-l="pore-near" alt="">
+  </div>
+  <img class="sp" id="throat" data-s="throat" alt="" aria-hidden="true">
+  <nav class="gauge" id="gauge" aria-label="Depth">
+   <ol>
+    <li><a href="#trip" data-go="0"><span>Surface</span></a></li>
+    <li><a href="#t2" data-go=".385"><span>30&Prime; 80 m</span></a></li>
+    <li><a href="#t7" data-go=".66"><span>Reservoir 3100 m</span></a></li>
+    <li><a href="#t8" data-go="1"><span>Inside a pore</span></a></li>
+   </ol><i id="mark"></i>
+  </nav>
+  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Stop" data-off="Auto-drill">Auto-drill</button></div>
  </div>
 </section>
 
