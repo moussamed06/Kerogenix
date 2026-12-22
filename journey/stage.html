@@ -9,18 +9,20 @@
 <title>From the drill to the car</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-  <script type="module" crossorigin src="./assets/index-DXiZWe6o.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CL3vS5Pt.css">
+  <script type="module" crossorigin src="./assets/index-BauT3iLh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cv5YM0KZ.css">
 </head>
 <body>
 <main>
  <canvas id="c" tabindex="0" aria-label="3D view of the route. Drag to turn, right-drag to slide, scroll to zoom."></canvas>
  <header>
   <h1>From the drill to the car</h1>
-  <div id="views" role="radiogroup" aria-label="View"></div>
+  <div id="routes" class="pick" role="radiogroup" aria-label="Route: what to follow"></div>
+  <div id="views" class="pick" role="radiogroup" aria-label="View"></div>
  </header>
  <button id="auto" type="button" hidden>Auto camera</button>
  <section id="story" aria-label="Story">
+  <div id="fork" hidden><span>The flow splits here.</span><button id="togas" type="button">Follow the gas</button><button id="towater" type="button">Follow the water</button></div>
   <p id="cap" aria-live="polite"></p>
   <ol id="stops"></ol>
   <div id="bar"><button id="prev" type="button" aria-label="Previous stop">‹</button><button id="play" type="button">Pause</button><button id="next" type="button" aria-label="Next stop">›</button><div id="speed" role="group" aria-label="Speed"></div><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the route"></div>
@@ -28,7 +30,7 @@
  </section>
  <div id="tags"></div>
  <aside id="card" role="dialog" aria-labelledby="cardname" hidden><button id="close" type="button" aria-label="Close note">×</button><h2 id="cardname" tabindex="-1"></h2><p id="what"></p><dl id="value"><dt></dt><dd></dd></dl><p id="source"></p><a id="lesson" target="_blank" rel="noopener"></a></aside>
- <p id="fail" hidden>This page needs WebGL 2 to draw the model, and this browser does not offer it. The nine stops are listed below.</p>
+ <p id="fail" hidden>This page needs WebGL 2 to draw the model, and this browser does not offer it. The stops are still listed below.</p>
 </main>
 </body>
 </html>

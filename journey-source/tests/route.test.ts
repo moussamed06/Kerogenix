@@ -2,7 +2,41 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { grain, GAP } from '../src/pore'
 import { NOTES } from '../src/notes'
-import { COLUMN, crankAt, bitAt, holeAt, PARTS, PORE_WAY, WELL, cameraAt, CAPTIONS, captionAt, PARCEL, parcelAt, secondsAt, SHOTS, STILLS, STOPS, TAGS, TOTAL, uAt } from '../src/route'
+import { COLUMN, CONTACT, crankAt, bitAt, holeAt, PARTS, PORE_WAY, WELL, cameraAt, CAPTIONS, captionAt, PARCEL, parcelAt, secondsAt, SHOTS, STILLS, STOPS, TAGS, TOTAL, uAt } from '../src/route'
+import { GAS, OIL, ROUTES, WATER } from '../src/routes'
+import { AMINE, BURNER, DEMETH, GLYCOL, LINE, MAIN } from '../src/gas'
+import { CYCLONE, floorAt, INJECTOR } from '../src/water'
+
+describe('every route', () => {
+  for (const r of Object.values(ROUTES)) describe(r.id, () => {
+    it('is in order, and time and place convert both ways', () => {
+      for (const l of [r.parcel, r.shots, r.captions]) l.forEach((k, i) => { if (i) expect(k.u, `${i}`).toBeGreaterThan(l[i - 1].u) })
+      for (let u = 0; u <= r.n; u += 0.25) expect(r.uAt(r.secondsAt(u))).toBeCloseTo(u, 6)
+      expect(r.stills).toHaveLength(r.n); r.stills.forEach((u, i) => expect(Math.floor(u)).toBe(i))
+    })
+    it('never jumps', () => {
+      for (let s = 0.02; s <= r.total; s += 0.02) { const d = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i])), u = r.uAt(s - 0.02), v = r.uAt(s); expect(d(r.parcelAt(u), r.parcelAt(v)), `parcel ${v}`).toBeLessThan(1.2); expect(d(r.cameraAt(u).pos, r.cameraAt(v).pos), `camera ${v}`).toBeLessThan(1.6) }
+    })
+    it('says enough, briefly, and shows no figure without a source', () => {
+      r.stops.forEach((n, i) => expect(r.captions.filter((c) => Math.floor(c.u + 0.15) === i).length, n).toBeGreaterThanOrEqual(2))
+      for (const c of r.captions) expect(c.text.length, c.text).toBeLessThan(100); for (const t of [...r.captions, ...r.tags]) expect(t.text).not.toMatch(/\d/)
+      if (r !== OIL) r.captions.forEach((c, i) => { const next = r.captions[i + 1]?.u ?? r.n; expect((r.secondsAt(next) - r.secondsAt(c.u)) / c.text.split(' ').length, c.text).toBeGreaterThan(0.24) }) // time to read
+      for (const t of r.tags) { expect(t.to).toBeGreaterThan(t.from); if (t.note) expect(NOTES[t.note], t.text).toBeTruthy() } for (const p of r.parts) expect(NOTES[p[0]], p[0]).toBeTruthy()
+    })
+  })
+  it('starts gas and water at the separator of the oil route', () => { for (const r of [GAS, WATER]) { expect(OIL.parcel.some((k) => Math.hypot(...k.v.map((v, i) => v - r.parcel[0].v[i])) < 0.6)).toBe(true) } })
+  it('keeps the gas inside its vessels and pipes', () => {
+    const near = (x: number, r: number, a: number, b: number) => { for (let u = a; u < b; u += 0.005) expect(Math.abs(GAS.parcelAt(u)[0] - x), `u ${u}`).toBeLessThan(r) }
+    near(AMINE, 0.86, 1.2, 1.66); near(GLYCOL, 0.72, 2.18, 2.66); near(DEMETH, 0.76, 3.67, 3.76)
+    for (let u = 5.04; u < 5.95; u += 0.01) expect(GAS.parcelAt(u)[1]).toBeCloseTo(LINE.y, 5); for (let u = 6.81; u < 7.03; u += 0.01) expect(GAS.parcelAt(u)[1]).toBeCloseTo(MAIN.y, 5)
+    const [x, y] = GAS.parcelAt(7.6); expect(Math.abs(x - BURNER[0])).toBeLessThan(0.18); expect(y).toBeGreaterThan(BURNER[1])
+  })
+  it('keeps the water under the oil: spinning in the cyclone, then into rock below the contact', () => {
+    for (let u = 0.63; u < 0.92; u += 0.002) expect(Math.abs(WATER.parcelAt(u)[1] - CYCLONE.y)).toBeLessThan(0.34)
+    for (const d of INJECTOR.perfs) { expect(-d).toBeLessThan(CONTACT); expect(-d).toBeGreaterThan(floorAt(INJECTOR.x)) }
+    for (let u = 2.5; u <= 3; u += 0.01) { const [x, y] = WATER.parcelAt(u); expect(y).toBeLessThan(CONTACT); expect(y).toBeGreaterThan(floorAt(x)) }
+  })
+})
 
 describe('route', () => {
   it('has nine stops, and time and place convert both ways', () => {
@@ -41,7 +75,7 @@ describe('route', () => {
     for (let u = 7.7; u < 7.8; u += 0.01) { const [x, y] = parcelAt(u); expect(Math.abs(y + 2.1)).toBeLessThan(0.89); expect(Math.abs(x - 226)).toBeLessThan(2.4) }
   })
   it('every equipment note can be opened from a label or from the model', () => {
-    const open = new Set([...TAGS.map((t) => t.note), ...PARTS.map((q) => q[0])])
+    const open = new Set(Object.values(ROUTES).flatMap((r) => [...r.tags.map((t) => t.note), ...r.parts.map((q) => q[0])]))
     expect(Object.keys(NOTES).filter((k) => !open.has(k))).toEqual([])
   })
 })

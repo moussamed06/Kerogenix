@@ -2,7 +2,7 @@
 // Vessels are cut along the page through their axis. What is inside them is painted on the cut face, so nothing hides it.
 import * as THREE from 'three'
 import type { Early } from './early'
-import { carDx, clamp01, COIL, COLUMN, crankAt, ENGINE, ENGINE_SIZE, REACTORS, SHIP_A, SHIP_B, shipX, smooth, TRUCK_A, TRUCK_B, truckX, CAR_X, type V3 } from './route'
+import { carDx, clamp01, COIL, COLUMN, crankAt, ENGINE, ENGINE_SIZE, REACTORS, SHIP_A, SHIP_B, shipX, smooth, TRUCK_A, TRUCK_B, truckX, CAR_X, RACK_Z, type V3 } from './route'
 import { Batch, halfTube, shade } from './kit'
 import { U } from './ground'
 import { carBody } from './car'
@@ -11,7 +11,7 @@ type M = THREE.MeshStandardMaterial
 const H = Math.PI / 2
 /** Kerosene, diesel, residue, LPG: one amber-to-dark-brown scale (the brief), so height in the column reads as weight. */
 const CUT = { lpg: 0xe8cf9a, kero: 0xb98a4a, diesel: 0x7d5630, residue: 0x35231a, naphtha: 0xd2ab66 }
-const GLSL = `
+export const GLSL = `
 uniform float uT;
 /** Scattered round drops, one to a cell at most. */
 float dots(vec2 p,float r){ vec2 i=floor(p),f=fract(p)-.5; vec2 h=vec2(h31(vec3(i,1.)),h31(vec3(i,7.))); f-=(h-.5)*.5; return (1.-smoothstep(r*.75,r,length(f)))*step(.42,h31(vec3(i,3.))); }
@@ -23,9 +23,9 @@ vec2 pellet(vec2 p){ p.y/=.866; float row=floor(p.y); p.x+=.5*mod(row,2.); vec2 
 
 export class Late {
   root = new THREE.Group()
-  private m: Early['m']; private steel: M; private cut: M; private i: Record<'steel' | 'dark' | 'crude' | 'water' | 'fuel' | 'lpg' | 'kero' | 'diesel' | 'residue' | 'naphtha' | 'brick', M>
+  m: Early['m']; steel: M; cut: M; i: Record<'steel' | 'dark' | 'crude' | 'water' | 'fuel' | 'lpg' | 'kero' | 'diesel' | 'residue' | 'naphtha' | 'brick', M>
   private mv: Record<'white' | 'blue' | 'dark' | 'zinc' | 'red' | 'hull' | 'deck' | 'rubber', M>
-  private U = { uT: U.uT, uFill: { value: 0 }, uX: { value: 0 } }
+  U = { uT: U.uT, uFill: { value: 0 }, uX: { value: 0 } }
   private impeller = new THREE.Group(); private ship = new THREE.Group(); private armsA = new THREE.Group(); private armsB = new THREE.Group(); private wake!: THREE.Mesh; private truck = new THREE.Group(); private car = new THREE.Group(); private near = new THREE.Group(); private works = new THREE.Group(); private nearMats: M[] = []; private wheels: [THREE.Object3D, 'truck' | 'car'][] = []; private hoseA = new THREE.Group(); private hoseB = new THREE.Group(); private nozzle = new THREE.Group(); private fans: THREE.Group[] = []
   private crank = new THREE.Group(); private rod!: THREE.Group; private piston = new THREE.Group(); private gas!: THREE.Mesh; private spray!: THREE.Mesh; private spark!: THREE.Mesh; private inV!: THREE.Group; private exV!: THREE.Group
   private cuts: { m: THREE.Mesh; path: V3[]; from: number; to: number }[] = []
@@ -39,17 +39,17 @@ export class Late {
     this.separator(); this.pipeline(); this.tanks(); this.sea(); this.jetties(); this.tanker(); this.desalter(); this.furnace(); this.column(); this.lightEnds(); this.reforming(); this.blending(); this.depot(); this.roadTanker(); this.station(); this.theCar(); this.engine(); this.follow()
   }
   private zone(b: Batch, to: THREE.Object3D = this.root) { b.flush(to) }
-  private mesh(g: THREE.BufferGeometry, m: THREE.Material, p: V3 = [0, 0, 0], at: THREE.Object3D = this.root) { const o = new THREE.Mesh(g, m); o.position.set(...p); o.castShadow = false; o.receiveShadow = true; at.add(o); return o }
+  mesh(g: THREE.BufferGeometry, m: THREE.Material, p: V3 = [0, 0, 0], at: THREE.Object3D = this.root) { const o = new THREE.Mesh(g, m); o.position.set(...p); o.castShadow = false; o.receiveShadow = true; at.add(o); return o }
   /** A flat picture of a liquid or a bed on the cut face of a vessel. */
-  private face(w: number, h: number, p: V3, body: string, clear = false, local = false, at?: THREE.Object3D) { const m = shade(new THREE.MeshStandardMaterial({ roughness: 0.45, transparent: clear, depthWrite: !clear }), this.U, GLSL + 'uniform float uFill;', body, local); const o = this.mesh(new THREE.PlaneGeometry(w, h), m, p, at); o.receiveShadow = !clear; return o }
+  face(w: number, h: number, p: V3, body: string, clear = false, local = false, at?: THREE.Object3D, more = '') { const m = shade(new THREE.MeshStandardMaterial({ roughness: 0.45, transparent: clear, depthWrite: !clear }), this.U, GLSL + 'uniform float uFill;' + more, body, local); const o = this.mesh(new THREE.PlaneGeometry(w, h), m, p, at); o.receiveShadow = !clear; return o }
   /** Level surface of a liquid behind the cut face. */
-  private level(b: Batch, m: THREE.Material, x0: number, x1: number, y: number, z: number, depth: number) { b.put(new THREE.PlaneGeometry(x1 - x0, depth).rotateX(-H), m, [(x0 + x1) / 2, y, z - depth / 2]) }
-  private wheel(b: Batch, p: V3, axis: 'y' | 'z', r = 0.16) { const m = this.m.red; b.put(new THREE.TorusGeometry(r, 0.018, 6, 20), m, p, axis === 'y' ? [H, 0, 0] : [0, 0, 0]); for (let i = 0; i < 2; i++) { const a = i * H + 0.4, c = Math.cos(a) * r, s = Math.sin(a) * r; b.rod(m, axis === 'z' ? [p[0] - c, p[1] - s, p[2]] : [p[0] - c, p[1], p[2] - s], axis === 'z' ? [p[0] + c, p[1] + s, p[2]] : [p[0] + c, p[1], p[2] + s], 0.011) } }
+  level(b: Batch, m: THREE.Material, x0: number, x1: number, y: number, z: number, depth: number) { b.put(new THREE.PlaneGeometry(x1 - x0, depth).rotateX(-H), m, [(x0 + x1) / 2, y, z - depth / 2]) }
+  wheel(b: Batch, p: V3, axis: 'y' | 'z', r = 0.16) { const m = this.m.red; b.put(new THREE.TorusGeometry(r, 0.018, 6, 20), m, p, axis === 'y' ? [H, 0, 0] : [0, 0, 0]); for (let i = 0; i < 2; i++) { const a = i * H + 0.4, c = Math.cos(a) * r, s = Math.sin(a) * r; b.rod(m, axis === 'z' ? [p[0] - c, p[1] - s, p[2]] : [p[0] - c, p[1], p[2] - s], axis === 'z' ? [p[0] + c, p[1] + s, p[2]] : [p[0] + c, p[1], p[2] + s], 0.011) } }
   /** Gate valve in a level pipe. */
-  private valve(b: Batch, p: V3, r = 0.17) { const { zinc, dark, blue } = this.m; b.box(blue, r * 2.1, r * 2.3, r * 2.2, p); for (const s of [-1, 1]) b.flange(zinc, dark, r * 1.6, 0.05, [p[0] + s * r * 1.25, p[1], p[2]], 'x'); b.cyl(blue, r * 0.7, r * 1.4, [p[0], p[1] + r * 1.6, p[2]], undefined, 16); b.cyl(zinc, 0.025, r * 1.6, [p[0], p[1] + r * 2.7, p[2]], undefined, 8); this.wheel(b, [p[0], p[1] + r * 3.4, p[2]], 'y', r) }
-  private supports(b: Batch, x0: number, x1: number, y: number, z: number, step = 2.6) { for (let x = x0; x <= x1; x += step) { b.box(this.m.concrete, 0.26, y - 0.24, 0.6, [x, (y - 0.24) / 2, z]); b.box(this.m.dark, 0.16, 0.12, 0.4, [x, y - 0.2, z]) } }
-  private rail(b: Batch, a: V3, c: V3, n: number, h = 0.5) { for (const k of [0.55, 1]) b.rod(this.m.sand, [a[0], a[1] + h * k, a[2]], [c[0], c[1] + h * k, c[2]], 0.014); for (let i = 0; i <= n; i++) { const t = i / n, p = a.map((v, j) => v + (c[j] - v) * t) as V3; b.rod(this.m.sand, p, [p[0], p[1] + h, p[2]], 0.014) } }
-  private ladder(b: Batch, x: number, z: number, y0: number, y1: number) { for (const s of [-0.11, 0.11]) b.rod(this.m.sand, [x + s, y0, z], [x + s, y1, z], 0.014); for (let y = y0 + 0.2; y < y1; y += 0.24) b.rod(this.m.sand, [x - 0.11, y, z], [x + 0.11, y, z], 0.01, 5) }
+  valve(b: Batch, p: V3, r = 0.17) { const { zinc, dark, blue } = this.m; b.box(blue, r * 2.1, r * 2.3, r * 2.2, p); for (const s of [-1, 1]) b.flange(zinc, dark, r * 1.6, 0.05, [p[0] + s * r * 1.25, p[1], p[2]], 'x'); b.cyl(blue, r * 0.7, r * 1.4, [p[0], p[1] + r * 1.6, p[2]], undefined, 16); b.cyl(zinc, 0.025, r * 1.6, [p[0], p[1] + r * 2.7, p[2]], undefined, 8); this.wheel(b, [p[0], p[1] + r * 3.4, p[2]], 'y', r) }
+  supports(b: Batch, x0: number, x1: number, y: number, z: number, step = 2.6) { for (let x = x0; x <= x1; x += step) { b.box(this.m.concrete, 0.26, y - 0.24, 0.6, [x, (y - 0.24) / 2, z]); b.box(this.m.dark, 0.16, 0.12, 0.4, [x, y - 0.2, z]) } }
+  rail(b: Batch, a: V3, c: V3, n: number, h = 0.5) { for (const k of [0.55, 1]) b.rod(this.m.sand, [a[0], a[1] + h * k, a[2]], [c[0], c[1] + h * k, c[2]], 0.014); for (let i = 0; i <= n; i++) { const t = i / n, p = a.map((v, j) => v + (c[j] - v) * t) as V3; b.rod(this.m.sand, p, [p[0], p[1] + h, p[2]], 0.014) } }
+  ladder(b: Batch, x: number, z: number, y0: number, y1: number) { for (const s of [-0.11, 0.11]) b.rod(this.m.sand, [x + s, y0, z], [x + s, y1, z], 0.014); for (let y = y0 + 0.2; y < y1; y += 0.24) b.rod(this.m.sand, [x - 0.11, y, z], [x + 0.11, y, z], 0.01, 5) }
 
   // ---- stop 4: the separator -----------------------------------------------------------------------------------
   private separator() {
@@ -68,7 +68,7 @@ export class Late {
  diffuseColor.rgb=c;`)
     const s = new Batch(), half = (h: number) => Math.sqrt(1.18 ** 2 - h * h); this.level(s, crude, 13.95, 19.42, y + 0.26, z, half(0.26)); this.level(s, crude, 19.5, 21.6, y - 0.36, z, half(0.36))
     // ways out: gas at the top behind the mist extractor, water before the weir, oil after it
-    s.cyl(zinc, 0.16, 0.3, [21.15, y + 1.3, z - 0.3]); s.pipe(pipe, [[21.15, y + 1.3, z - 0.3], [21.15, 4.3, z - 0.3], [21.15, 4.3, -6.5], [21.15, 0.5, -7], [21.15, 0.5, -30]], 0.12); s.pipe(pipe, [[18.7, 0.95, z - 0.3], [18.7, 0.4, z - 0.3], [18.7, 0.4, -8]], 0.1); s.pipe(pipe, [[20.6, 0.95, z - 0.1], [20.6, 0.45, z - 0.1], [21.4, 0.45, z]], 0.13, 0.2); this.valve(s, [22.2, 0.45, z], 0.15)
+    s.cyl(zinc, 0.16, 0.3, [21.15, y + 1.3, z - 0.3]); s.pipe(pipe, [[21.15, y + 1.3, z - 0.3], [21.15, 4.3, z - 0.3], [21.15, 4.3, RACK_Z], [18, 4.3, RACK_Z]], 0.12); s.pipe(pipe, [[18.7, 0.95, z - 0.3], [18.7, 0.4, z - 0.3], [18.7, 0.4, -6], [18.7, 0.4, -8]], 0.1); s.pipe(pipe, [[20.6, 0.95, z - 0.1], [20.6, 0.45, z - 0.1], [21.4, 0.45, z]], 0.13, 0.2); this.valve(s, [22.2, 0.45, z], 0.15)
     s.cyl(white, 1.4, 1.9, [18.7, 0.95, -9.6], undefined, 36); s.put(new THREE.ConeGeometry(1.45, 0.3, 36), white, [18.7, 2.05, -9.6])
     s.box(this.m.deck, 3, 0.05, 0.8, [17.4, y + 1.42, z - 0.95]); this.rail(s, [15.9, y + 1.44, z - 1.35], [18.9, y + 1.44, z - 1.35], 5); this.ladder(s, 15.7, z - 1.45, 0, y + 1.9); s.cyl(this.m.red, 0.1, 0.4, [16.6, y + 1.45, z - 0.5]); s.pipe(pipe, [[16.6, y + 1.6, z - 0.5], [16.6, y + 1.8, z - 0.5], [16.6, y + 1.8, z - 1.2]], 0.05) // safety valve
     s.pipe(pipe, [[12.6, 2.88, z], [13.7, 2.88, z], [14.62, 2.88, z - 0.02]], 0.12); s.flange(zinc, dark, 0.22, 0.06, [13.5, 2.88, z], 'x'); this.zone(s)
