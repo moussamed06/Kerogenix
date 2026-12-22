@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Mock exam | Kerogenix</title>
+<meta name="description" content="A free mock exam for petroleum engineering students: definitions, short answers and calculations, with a clock, a score by topic and what to read again.">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/exam.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/exam.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/exam.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/exam.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/exam.html">
+<link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/exam.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/petropath.css">
+<link rel="stylesheet" href="assets/css/pages/petrobowl.css">
+<link rel="stylesheet" href="assets/css/pages/exam.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/petropath.js" defer></script>
+<script src="assets/js/calc.js" defer></script>
+<script src="assets/js/exam.js" defer></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://kerogenix.vercel.app/exam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://kerogenix.vercel.app/exam.html">
+<meta property="og:title" content="Mock exam | Kerogenix">
+<meta property="og:description" content="A free mock exam for petroleum engineering students: definitions, short answers and calculations, with a clock, a score by topic and what to read again.">
+<meta property="og:image" content="https://kerogenix.vercel.app/assets/og/og-default-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Scrolling drills the well. A free guide for petroleum engineering students. Engineering drawing of a well section with its casing strings. Kerogenix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mock exam | Kerogenix">
+<meta name="twitter:description" content="A free mock exam for petroleum engineering students: definitions, short answers and calculations, with a clock, a score by topic and what to read again.">
+<meta name="twitter:image" content="https://kerogenix.vercel.app/assets/og/og-default-en.png">
+<meta name="twitter:image:alt" content="Scrolling drills the well. A free guide for petroleum engineering students. Engineering drawing of a well section with its casing strings. Kerogenix">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kerogenix.vercel.app/exam.html#webpage","url":"https://kerogenix.vercel.app/exam.html","name":"Mock exam | Kerogenix","description":"A free mock exam for petroleum engineering students: definitions, short answers and calculations, with a clock, a score by topic and what to read again.","inLanguage":"en","isPartOf":{"@id":"https://kerogenix.vercel.app/#website"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="index.html" aria-label="Kerogenix home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="field-lab/index.html">Field Lab</a></li><li><a href="journey/index.html">Oil journey</a></li><li><a href="book.html">Book</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Sheet 13C · Mock exam</p>
+    <h1>Sit the exam <span class="pale">before the exam.</span></h1>
+    <p class="serif">Choose your topics and a length. The page builds a paper of definitions, short answers and calculations, marks it when you hand it in, and shows which chapters and calculators to go back to.</p>
+    <div class="acts"><a class="btn p" href="#exam">Set up an exam</a><a class="btn s" href="#marking">How it is marked</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Scroll the drawing sideways</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Drawing of an exam paper and its result, scrollable" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ext exd"><title id="ext">From exam paper to reading list</title><desc id="exd">On the left an exam paper with three parts: definitions, short answers and calculations. An arrow leads to a result by topic, drawn as three bars. The shortest bar is marked in orange as the target, and an arrow leads from it to the chapters to read again.</desc><defs><marker id="exa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker><marker id="exo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--orange)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><text class="sm" x="30" y="48" text-anchor="start">EXAM PAPER</text><rect x="30" y="60" width="190" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="42" y="86" text-anchor="start" style="font-size:13px">A  Definitions</text><rect x="42" y="97" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 102 L166 102" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="110" width="7" height="7" fill="var(--blue)" stroke="var(--ink)"/><path d="M56 115 L186 115" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="123" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 128 L146 128" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 143 L220 143" fill="none" stroke="var(--ink)"/><text x="42" y="169" text-anchor="start" style="font-size:13px">B  Short answers</text><path d="M42 185 L166 185" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 198 L186 198" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 211 L146 211" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 226 L220 226" fill="none" stroke="var(--ink)"/><text x="42" y="252" text-anchor="start" style="font-size:13px">C  Calculations</text><path d="M42 268 L120 268" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 281 L120 281" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="134" y="262" width="74" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"/><path d="M224 185 L284 185" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#exa)"/><text class="sm" x="252" y="176" text-anchor="middle">hand in</text><text class="sm" x="294" y="48" text-anchor="start">RESULT BY TOPIC</text><path d="M294 60 L294 310" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="84" text-anchor="start" style="font-size:13px">Drilling</text><rect x="294" y="92" width="170" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="164" text-anchor="start" style="font-size:13px">Reservoir</text><rect x="294" y="172" width="130" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="244" text-anchor="start" style="font-size:13px">Geoscience</text><rect x="294" y="252" width="62" height="24" fill="var(--pay)" stroke="var(--orange)" stroke-width="1.5"/><text class="or" x="304" y="296" text-anchor="start" style="font-size:12px">weakest topic</text><path d="M360 264 L520 264 L520 185 L548 185" fill="none" stroke="var(--orange)" stroke-width="1.5" marker-end="url(#exo)"/><text class="sm" x="556" y="48" text-anchor="start">READ AGAIN</text><rect x="556" y="60" width="172" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="568" y="107" text-anchor="start" style="font-size:13px">Book chapter</text><path d="M556 143 L728 143" fill="none" stroke="var(--ink)"/><text x="568" y="190" text-anchor="start" style="font-size:13px">Calculator</text><path d="M556 226 L728 226" fill="none" stroke="var(--ink)"/><text x="568" y="273" text-anchor="start" style="font-size:13px">Specialty sheet</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Project</span><b>Kerogenix</b></div>
+     <div><span>Sheet</span><b>13C of 14</b></div>
+     <div><span>Title</span><b>Mock exam</b></div>
+     <div><span>Scale / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Sheet 13C shows the idea; the bars are an example, not a real result.</p>
+</div>
+
+<section class="band warm" id="exam" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Sheet 13C · The exam</p>
+  <h2 class="head2">Your paper, <span class="pale">your clock.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">No marks are shown until you hand in, as in a real exam. Nothing is sent anywhere: your answers and results stay in this browser.</p>
+  <div class="pb" id="ex-app">
+   <p class="noscript-note">Loading the exam. It needs JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="marking">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Sheet 13C · Marking</p>
+   <h2 class="head2">How it <span class="pale">is marked.</span></h2>
+   <p class="serif">Every question counts the same, and a wrong answer costs nothing. With all topics chosen, about 50% of the paper is definitions, 30% short answers and 20% calculations; fewer topics can change this mix. The time limit allows 45 seconds for a definition or a short answer and 3 minutes for a calculation, rounded up to the next 5 minutes. These are settings of this page, not rules of any university.</p>
+  </div>
+  <table class="rev stack">
+   <thead><tr><th>Part</th><th>How it is marked</th></tr></thead>
+   <tbody><tr><td>A · Definitions</td><td>You choose one of four terms. The definitions come from the Kerogenix glossary.</td></tr><tr><td>B · Short answers</td><td>You type a term or a name. Small spelling slips pass. If the page judged you unfairly, you can change the mark.</td></tr><tr><td>C · Calculations</td><td>You type a number. It is right within 1% of the answer from the Kerogenix calculators (0.5% for specific gravity).</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band warm" id="teachers">
+ <div class="wrap">
+  <p class="mono">For teachers</p>
+  <h2 class="head2">One code, <span class="pale">one exam.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">Every exam has a code, such as 7KQ2M-20F-GRDCPMHX. Anyone who types it, or opens the link you copy from the result, gets the same questions with the same numbers, in any of the five languages. The code stays valid until the questions on the site change. The page does not stop anyone from looking things up, so use it for practice, not for grades.</p>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Key takeaways for students</p><h2 class="head2">How to use <span class="pale">your result.</span></h2></div>
+  <ul class="bullets"><li><span>Start without a time limit, then sit a second exam with the clock.</span></li><li><span>Read what you missed the same day, then repeat the exam with the same code a week later.</span></li><li><span>In a calculation, write the units down first, then the formula.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">Where the questions <span class="pale">come from.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">The short answers are the PetroBowl practice questions, each with its source, which you see in the result. The formulas and their sources are on the <a href="calculators.html#sources">calculators sheet</a>, and the definitions and theirs in the <a href="glossary.html#sources">glossary</a>. The exam is written by Kerogenix. No university or exam board has reviewed it.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Previous and next sheet" style="margin-top:56px">
+ <div class="pn">
+  <a href="petrobowl.html" rel="prev"><span class="mono">Previous sheet · 13B</span><span class="nm">PetroBowl practice</span></a>
+  <a href="calculators.html" rel="next"><span class="mono">Next sheet · 14</span><span class="nm">Calculators</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Title block">
+   <div><span>Project</span><b>Kerogenix</b></div>
+   <div><span>Sheet</span><b>13C of 14</b></div>
+   <div><span>Title</span><b>MOCK EXAM</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>As of</span><b>22 Dec 2026</b></div>
+  </div>
+  <p>Kerogenix is free for every petroleum engineering student. Facts come from the sources listed on each sheet.</p>
+ </div>
+</footer>
+</body>
+</html>

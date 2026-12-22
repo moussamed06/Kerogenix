@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="fr" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Examen blanc | Kerogenix</title>
+<meta name="description" content="Un examen blanc gratuit pour les étudiants en ingénierie pétrolière : définitions, réponses courtes et calculs, avec chronomètre, résultat par thème et chapitres à relire.">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/exam.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/exam.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/exam.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/exam.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/exam.html">
+<link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/exam.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/petrobowl.css">
+<link rel="stylesheet" href="../assets/css/pages/exam.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-fr.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+<script src="../assets/js/exam.js" defer></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://kerogenix.vercel.app/fr/exam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://kerogenix.vercel.app/fr/exam.html">
+<meta property="og:title" content="Examen blanc | Kerogenix">
+<meta property="og:description" content="Un examen blanc gratuit pour les étudiants en ingénierie pétrolière : définitions, réponses courtes et calculs, avec chronomètre, résultat par thème et chapitres à relire.">
+<meta property="og:image" content="https://kerogenix.vercel.app/assets/og/og-default-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Faire défiler, c’est forer le puits. Un guide gratuit pour les étudiants en ingénierie pétrolière. Dessin technique : une coupe de puits avec ses tubages. Kerogenix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Examen blanc | Kerogenix">
+<meta name="twitter:description" content="Un examen blanc gratuit pour les étudiants en ingénierie pétrolière : définitions, réponses courtes et calculs, avec chronomètre, résultat par thème et chapitres à relire.">
+<meta name="twitter:image" content="https://kerogenix.vercel.app/assets/og/og-default-fr.png">
+<meta name="twitter:image:alt" content="Faire défiler, c’est forer le puits. Un guide gratuit pour les étudiants en ingénierie pétrolière. Dessin technique : une coupe de puits avec ses tubages. Kerogenix">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kerogenix.vercel.app/fr/exam.html#webpage","url":"https://kerogenix.vercel.app/fr/exam.html","name":"Examen blanc | Kerogenix","description":"Un examen blanc gratuit pour les étudiants en ingénierie pétrolière : définitions, réponses courtes et calculs, avec chronomètre, résultat par thème et chapitres à relire.","inLanguage":"fr","isPartOf":{"@id":"https://kerogenix.vercel.app/fr/#website"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+ <a class="brand" href="index.html" aria-label="Kerogenix, accueil"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="../field-lab/index.html" hreflang="en">Labo 3D</a></li><li><a href="../journey/index.html" hreflang="en">Voyage du pétrole</a></li><li><a href="book.html">Livre</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Planche 13C · Examen blanc</p>
+    <h1>Passez l’examen <span class="pale">avant l’examen.</span></h1>
+    <p class="serif">Choisissez vos thèmes et une longueur. La page compose un sujet avec des définitions, des réponses courtes et des calculs, le corrige quand vous rendez la copie, puis indique les chapitres et les calculateurs à revoir.</p>
+    <div class="acts"><a class="btn p" href="#exam">Préparer un examen</a><a class="btn s" href="#marking">Comment il est noté</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Faites défiler le dessin latéralement</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Dessin d’un sujet d’examen et de son résultat, à faire défiler" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ext exd"><title id="ext">Du sujet d’examen à la liste de lecture</title><desc id="exd">À gauche, un sujet en trois parties : définitions, réponses courtes et calculs. Une flèche mène au résultat par thème, dessiné en trois barres. La barre la plus courte est marquée en orange comme cible, et une flèche en part vers les chapitres à relire.</desc><defs><marker id="exa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker><marker id="exo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--orange)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><text class="sm" x="30" y="48" text-anchor="start">SUJET</text><rect x="30" y="60" width="190" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="42" y="86" text-anchor="start" style="font-size:13px">A  Définitions</text><rect x="42" y="97" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 102 L166 102" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="110" width="7" height="7" fill="var(--blue)" stroke="var(--ink)"/><path d="M56 115 L186 115" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="123" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 128 L146 128" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 143 L220 143" fill="none" stroke="var(--ink)"/><text x="42" y="169" text-anchor="start" style="font-size:13px">B  Réponses courtes</text><path d="M42 185 L166 185" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 198 L186 198" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 211 L146 211" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 226 L220 226" fill="none" stroke="var(--ink)"/><text x="42" y="252" text-anchor="start" style="font-size:13px">C  Calculs</text><path d="M42 268 L120 268" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 281 L120 281" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="134" y="262" width="74" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"/><path d="M224 185 L284 185" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#exa)"/><text class="sm" x="252" y="176" text-anchor="middle">rendre</text><text class="sm" x="294" y="48" text-anchor="start">RÉSULTAT PAR THÈME</text><path d="M294 60 L294 310" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="84" text-anchor="start" style="font-size:13px">Forage</text><rect x="294" y="92" width="170" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="164" text-anchor="start" style="font-size:13px">Réservoir</text><rect x="294" y="172" width="130" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="244" text-anchor="start" style="font-size:13px">Géosciences</text><rect x="294" y="252" width="62" height="24" fill="var(--pay)" stroke="var(--orange)" stroke-width="1.5"/><text class="or" x="304" y="296" text-anchor="start" style="font-size:12px">thème le plus faible</text><path d="M360 264 L520 264 L520 185 L548 185" fill="none" stroke="var(--orange)" stroke-width="1.5" marker-end="url(#exo)"/><text class="sm" x="556" y="48" text-anchor="start">À RELIRE</text><rect x="556" y="60" width="172" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="568" y="107" text-anchor="start" style="font-size:13px">Chapitre du livre</text><path d="M556 143 L728 143" fill="none" stroke="var(--ink)"/><text x="568" y="190" text-anchor="start" style="font-size:13px">Calculateur</text><path d="M556 226 L728 226" fill="none" stroke="var(--ink)"/><text x="568" y="273" text-anchor="start" style="font-size:13px">Fiche spécialité</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Projet</span><b>Kerogenix</b></div>
+     <div><span>Planche</span><b>13C sur 14</b></div>
+     <div><span>Titre</span><b>Examen blanc</b></div>
+     <div><span>Échelle / Rév.</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">La planche 13C montre l’idée ; les barres sont un exemple, pas un vrai résultat.</p>
+</div>
+
+<section class="band warm" id="exam" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Planche 13C · L’examen</p>
+  <h2 class="head2">Votre sujet, <span class="pale">votre chrono.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">Aucune correction ne s’affiche avant que vous rendiez la copie, comme dans un vrai examen. Rien n’est envoyé : vos réponses et vos résultats restent dans ce navigateur.</p>
+  <div class="pb" id="ex-app">
+   <p class="noscript-note">Chargement de l’examen. JavaScript est nécessaire.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="marking">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Planche 13C · Notation</p>
+   <h2 class="head2">Comment il <span class="pale">est noté.</span></h2>
+   <p class="serif">Toutes les questions comptent autant, et une mauvaise réponse ne coûte rien. Avec tous les thèmes, le sujet comprend environ 50 % de définitions, 30 % de réponses courtes et 20 % de calculs ; avec moins de thèmes, cette répartition peut changer. La limite de temps prévoit 45 secondes par définition ou réponse courte et 3 minutes par calcul, arrondies aux 5 minutes supérieures. Ce sont des réglages de cette page, pas les règles d’une université.</p>
+  </div>
+  <table class="rev stack">
+   <thead><tr><th>Partie</th><th>Notation</th></tr></thead>
+   <tbody><tr><td>A · Définitions</td><td>Vous choisissez un terme parmi quatre. Les définitions viennent du glossaire Kerogenix.</td></tr><tr><td>B · Réponses courtes</td><td>Vous saisissez un terme ou un nom. Les petites fautes d’orthographe passent. Si la page vous a mal jugé, vous pouvez changer la note.</td></tr><tr><td>C · Calculs</td><td>Vous saisissez un nombre. Il est juste à 1 % près de la réponse des calculateurs Kerogenix (0,5 % pour la densité relative).</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band warm" id="teachers">
+ <div class="wrap">
+  <p class="mono">Pour les enseignants</p>
+  <h2 class="head2">Un code, <span class="pale">un examen.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">Chaque examen a un code, par exemple 7KQ2M-20F-GRDCPMHX. Toute personne qui le saisit, ou qui ouvre le lien copié depuis le résultat, obtient les mêmes questions avec les mêmes nombres, dans les cinq langues. Le code reste valable tant que les questions du site ne changent pas. La page n’empêche personne de chercher les réponses : utilisez-la pour vous entraîner, pas pour noter.</p>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">L’essentiel pour les étudiants</p><h2 class="head2">Comment utiliser <span class="pale">votre résultat.</span></h2></div>
+  <ul class="bullets"><li><span>Commencez sans limite de temps, puis passez un deuxième examen avec le chronomètre.</span></li><li><span>Relisez le jour même ce que vous avez manqué, puis refaites l’examen avec le même code une semaine plus tard.</span></li><li><span>Dans un calcul, notez d’abord les unités, puis la formule.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Sources</p>
+  <h2 class="head2">D’où viennent <span class="pale">les questions.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">Les réponses courtes sont les questions d’entraînement PetroBowl, chacune avec sa source, que vous voyez dans le résultat. Les formules et leurs sources sont sur la <a href="calculators.html#sources">planche des calculateurs</a>, les définitions et les leurs dans le <a href="glossary.html#sources">glossaire</a>. L’examen est écrit par Kerogenix. Aucune université ni aucun jury ne l’a relu.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Planche précédente et suivante" style="margin-top:56px">
+ <div class="pn">
+  <a href="petrobowl.html" rel="prev"><span class="mono">Planche précédente · 13B</span><span class="nm">Entraînement PetroBowl</span></a>
+  <a href="calculators.html" rel="next"><span class="mono">Planche suivante · 14</span><span class="nm">Calculateurs</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Cartouche">
+   <div><span>Projet</span><b>Kerogenix</b></div>
+   <div><span>Planche</span><b>13C sur 14</b></div>
+   <div><span>Titre</span><b>EXAMEN BLANC</b></div>
+   <div><span>Rév.</span><b>A</b></div>
+   <div><span>À jour au</span><b>22 déc. 2026</b></div>
+  </div>
+  <p>Kerogenix est gratuit pour tout étudiant en ingénierie pétrolière. Les faits proviennent des sources citées sur chaque planche.</p>
+ </div>
+</footer>
+</body>
+</html>
