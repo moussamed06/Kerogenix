@@ -2,7 +2,7 @@
 """Keep the sheet count in step with the sheet list.
 
 The numbered sheets are listed once in assets/js/petropath.js (PP.SHEETS). This script checks that
-  1. the homepage list (<ol class="sheets">) in every language links the same sheets in the same order, and
+  1. the homepage in every language links every sheet (in the journey, the menu or the footer), and
   2. every title block on every page reads "NN of <total>" ("sur", "von", "de", "من" in the other languages)
      with <total> = the number of sheets.
 Run `python3 tools/check-sheets.py` to check (exit code 1 on a mismatch),
@@ -24,11 +24,10 @@ if not total:
 
 for lang in LANGS:
     home = root / lang / "index.html"
-    ol = re.search(r'<ol class="sheets">(.*?)</ol>', home.read_text(encoding="utf-8"), re.S)
-    listed = re.findall(r'href="([^"]+)"', ol.group(1)) if ol else []
-    if listed != sheets:
-        problems.append(f"{home.relative_to(root)}: homepage list has {len(listed)} sheets, PP.SHEETS has {total}"
-                        + ("" if len(listed) != total else " (different links or order)"))
+    listed = re.findall(r'href="([^"#]+)', home.read_text(encoding="utf-8"))
+    missing = [x for x in sheets if x not in listed]
+    if missing:
+        problems.append(f"{home.relative_to(root)}: homepage does not link {', '.join(missing)}")
 
 TB = re.compile(r"(<span>(?:Sheet|Planche|Blatt|Lámina|اللوحة)</span><b>(?:\d\d|NN)(?:\.\d+)?\s+(?:of|sur|von|de|من)\s+)(\d+)(</b>)")
 fix = "--fix" in sys.argv[1:]
@@ -54,4 +53,4 @@ for p in problems:
 if problems:
     sys.exit(1)
 if not fix:
-    print(f"ok: {total} sheets, homepage lists and title blocks agree")
+    print(f"ok: {total} sheets, homepage links and title blocks agree")
