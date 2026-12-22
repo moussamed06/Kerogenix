@@ -121,7 +121,7 @@ nav.top .links .home-l{display:none}
 
 /* timeline: a strip log of dated events */
 .tl-list{list-style:none;margin:32px 0 0;padding:0;border-top:1.5px solid var(--ink)}
-.tl-list li{display:grid;grid-template-columns:84px 18px minmax(0,1fr);align-items:start;border-bottom:1px solid var(--edge);padding:14px 0}
+.tl-list li{display:grid;grid-template-columns:84px 32px minmax(0,1fr);align-items:start;border-bottom:1px solid var(--edge);padding:14px 0}
 .tl-list .yr{font:500 20px var(--mono);letter-spacing:-.02em;color:var(--blue)}
 .tl-list .tk{align-self:stretch;position:relative}
 .tl-list .tk:before{content:"";position:absolute;left:8px;top:0;bottom:-15px;border-left:1px solid var(--ink)}
@@ -169,7 +169,7 @@ footer.site p{max-width:760px}
  .stack td:last-child{border-bottom:0}
  .stack td:before{content:attr(data-l);font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--sec);padding-top:3px}
  .rev.stack td.n{white-space:normal}
- .tl-list li{grid-template-columns:62px 16px minmax(0,1fr)}
+ .tl-list li{grid-template-columns:62px 28px minmax(0,1fr)}
  .tl-list .yr{font-size:16px}
  .pn a{padding:14px 10px}.pn .nm{font-size:18px}
 }

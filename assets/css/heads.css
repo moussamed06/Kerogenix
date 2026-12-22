@@ -1,0 +1,66 @@
+/* Painted page headers: a title in the sky, the ground below, real text for every label.
+   The picture is pinned to the foot of the header and its sky is one flat colour at the top, so a longer title in another
+   language simply gets more sky. Written by landing-source/heads.py. */
+.hd{position:relative;isolation:isolate;overflow:hidden;background:light-dark(#e4ccb0,#10143a);color:light-dark(#111,#f2eee4);--paper:#f6efe2;--sky:38.24%}
+.hd-pic{position:relative;aspect-ratio:1920/1360;margin-top:calc(-1*(100vw*520/1920 - 110px));z-index:-1}
+.hd-art,.hd-route{position:absolute;inset:0;width:100%;height:100%}
+.hd-art{background:center/100% 100% no-repeat}
+[dir=rtl] :is(.hd-art,.hd-route){transform:scaleX(-1)} /* Arabic reads from the right, so the title keeps the open sky */
+.hd-copy{position:relative;padding-top:clamp(28px,3.4vw,60px);padding-bottom:28px;min-height:calc(100vw*520/1920 - 110px)}
+.hd h1{max-width:min(660px,52vw);font-size:clamp(32px,3.9vw,60px);line-height:1.04}
+.hd h1 span{display:block;margin-top:.45em;font-size:.5em;line-height:1.2;letter-spacing:-.02em}
+.hd .serif{max-width:min(600px,50vw);margin:18px 0 22px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;font-weight:400;color:inherit}
+.hd .btn.s{color:inherit;border-color:currentColor}
+.hd+.wrap{padding-bottom:36px}
+
+/* depth, on a surveyor's staff */
+.hd-depth{position:absolute;inset-block:0;inset-inline-start:0;width:64px;background:linear-gradient(transparent var(--sky),#111 0);color:var(--paper);font:500 12px/1 var(--mono)}
+.hd-depth span{position:absolute;direction:ltr;right:10px;top:var(--y);transform:translateY(-50%)}.hd-depth span:first-child{transform:translateY(7px)}
+
+/* numbered labels: the disc sits on the thing itself */
+.hd-labels{list-style:none;margin:0;padding:0}
+.hd-labels li{position:absolute;inset-inline-start:var(--x);top:var(--y)}
+.hd-labels a{position:absolute;inset-inline-start:-14px;top:0;transform:translateY(-50%);display:flex;align-items:center;min-height:44px;color:#111;text-decoration:none;white-space:nowrap}
+.hd-labels i{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111;color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:500 14px/1 Inter,sans-serif}
+.hd-labels span{margin-inline-start:-14px;padding-block:5px 6px;padding-inline:23px 12px;background:var(--paper)}
+.hd-labels b{display:block;font:500 15px/1.2 Inter,sans-serif}
+.hd-labels small{display:block;font:400 13px/1.25 Inter,sans-serif;color:#4a4541}
+.hd-labels .oil i{background:#ff5600;color:#111}
+.hd-labels a:hover b{text-decoration:underline;text-underline-offset:3px}
+.hd-labels a:focus-visible{outline:3px solid var(--paper);outline-offset:0;box-shadow:0 0 0 6px #111}
+.hd-owc{position:absolute;inset-inline-end:16px;top:var(--y);margin:0;padding:3px 8px;transform:translateY(-50%);background:#0007cb;color:#fff;font:500 13px/1.3 Inter,sans-serif;white-space:nowrap}
+
+/* oil on its way up: drops along the route, moving for a few seconds and then at rest */
+.hd-route path{fill:none;stroke:#ff7a2e;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 22}
+.hd-route.p{display:none}
+@media (prefers-reduced-motion:no-preference){.hd-route path{animation:hd-rise 4.5s linear .6s}@keyframes hd-rise{to{stroke-dashoffset:-220}}}
+
+/* the row a label points to */
+tr[id^=p]{scroll-margin-top:24px}
+tr[id^=p]:target>*{background:var(--pay)}
+
+.hd-what-is .hd-art{background-image:url(../heads/what-is-2048.webp)}
+:root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}}
+@media (min-width:1100px) and (min-resolution:1.5dppx),(min-width:2100px){
+ .hd-what-is .hd-art{background-image:url(../heads/what-is-2880.webp)}
+ :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
+}
+@media (min-width:1100px) and (min-resolution:1.5dppx) and (prefers-color-scheme:dark),(min-width:2100px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}}
+
+@media (max-width:1100px){.hd-labels small{display:none}.hd-labels span{padding-block:4px}}
+@media (max-width:800px){
+ .hd{--sky:22.7%}
+ .hd-copy{min-height:0;padding-bottom:12px}
+ .hd h1,.hd .serif{max-width:none}
+ .hd-pic{aspect-ratio:1080/1850;margin-top:0}
+ .hd-depth{width:46px;font-size:11px}.hd-depth span{right:6px;top:var(--py)}
+ .hd-labels li{inset-inline-start:var(--px);top:var(--py)}
+ .hd-labels .back a{inset-inline:auto -14px;flex-direction:row-reverse}.hd-labels .back span{margin-inline:0 -14px;padding-inline:12px 23px}
+ .hd-labels b{font-size:14px}
+ .hd-labels span{white-space:normal;width:max-content;max-width:calc(var(--n) - 6px)}
+ .hd-owc,.hd-route.d{display:none}.hd-route.p{display:block}
+ .hd-what-is .hd-art{background-image:url(../heads/what-is-p.webp)}
+ :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
+}
+@media (max-width:800px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}}
