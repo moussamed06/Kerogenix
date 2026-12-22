@@ -1,13 +1,35 @@
 /* Kerogenix · PetroBowl practice engine (Sheet 13B).
    Reads data/petrobowl.json (English: rules + every question) and data/<lang>/petrobowl.json
    (translated text, matched by id). A question missing from a translation is shown in English.
-   Two games on the page: #pb-app runs the toss-up round, #pb-extra the Extra practice (bonus and calculation).
+   Three games on the page: #pb-app runs the toss-up round, #pb-teams the two-team match, #pb-extra the Extra practice (bonus and calculation).
    Toss-up: the question is "read" word by word -> 5 s buzz window -> buzz -> say the answer aloud (5 s) ->
    the model answer is shown -> the student marks "I got it" (+10) or "I missed it" (-5). No buzz is 0.
    Bonus: whole question at once, timer by format (rules.bonus_s), self-mark, no penalty; a three-part bonus scores 0/3/6/10.
+   Two teams (one device): a team buzzes and answers; the other team then has 5 s to buzz with its own answer, before the
+   model answer is shown. The second answer only counts when the first was wrong. Each right answer +10, each wrong one -5.
+   A tie after the last question goes to sudden death. The scoring is in core, checked by tools/test-petrobowl.js.
    All values go through PP.esc. */
 (function(){
 'use strict';
+/* pure rules of the two-team match. a: the answers given, in buzz order, at most one per team: [{t:0|1, ok:bool}] */
+var core={
+ deltas:function(a,right,wrong){
+  var d=[0,0];
+  for(var i=0;i<a.length&&i<2;i++){
+   if(i&&a[i].t===a[0].t)break;
+   d[a[i].t]+=a[i].ok?right:wrong;
+   if(a[i].ok)break;
+  }
+  return d;
+ },
+ /* after question number `played` of a match of `n`: 'ask', 'tie' (sudden death), 'win' or 'draw' (tied, nothing left to ask) */
+ next:function(played,n,total,scores){
+  if(played<n)return 'ask';
+  if(scores[0]!==scores[1])return 'win';
+  return played<total?'tie':'draw';
+ }
+};
+if(typeof module!=='undefined'&&module.exports){module.exports=core;return}
 var T=PP.pick({
  en:{general:'General PE knowledge',setupH:'Round settings',xSetupH:'Extra practice settings',specsL:'Categories',allB:'All',noneB:'None',lenL:'Questions in the round',allN:'All {n}',start:'Start the round',pickSpec:'Choose at least one category that has questions.',
   rules:'Got it +{c} · Missed {w} · No buzz 0 · {b} s to buzz after the question is read · {a} s to answer',
@@ -85,6 +107,14 @@ var T=PP.pick({
   bySpec:'حسب الفئة',thSpec:'الفئة',thAsked:'الأسئلة',thRight:'عرفتها',thPts:'النقاط',
   review:'المراجعة',you:'أنت',youGot:'عرفتها',youMissed:'لم تعرفها',noAns:'دون جرس',again:'العب مرة أخرى',change:'غيّر الإعدادات',loadErr:'تعذّر تحميل الجولة. يرجى تحديث الصفحة.',empty:'لا توجد أسئلة بعد.'}
 });
+/* words of the two-team match */
+var M=PP.pick({
+ en:{"setupH": "Match settings", "nL": "Left team", "nR": "Right team", "d1": "Team 1", "d2": "Team 2", "go": "Start the match", "rules": "Right {c} · Wrong {w} · No buzz 0 · {b} s to buzz after the question is read · {a} s to answer · Then the other team has {b} s to buzz", "keys": "One screen, two teams. On a phone or tablet, tap your own buzzer. On a keyboard, 1 buzzes for the left team and 0 for the right team. Space moves on after an answer.", "ans": "{t}: say your answer aloud", "given": "Answer given", "alt": "{t}: buzz if you have a different answer", "pas": "No buzz, show the answer", "mark": "{t}: was the answer right?", "yes": "Right", "no": "Wrong", "late": "{t} ran out of time: this counts as wrong", "tie": "Sudden death", "win": "{t} wins", "draw": "It is a draw", "drawN": "No questions are left in these categories for a tie-break.", "early": "Match ended early", "nobody": "Nobody buzzed", "again": "Play again", "firstOk": "The first answer was right, so the second does not count"},
+ fr:{"setupH": "Réglages du match", "nL": "Équipe de gauche", "nR": "Équipe de droite", "d1": "Équipe 1", "d2": "Équipe 2", "go": "Lancer le match", "rules": "Juste {c} · Faux {w} · Pas de buzz 0 · {b} s pour buzzer après la lecture · {a} s pour répondre · Puis l’autre équipe a {b} s pour buzzer", "keys": "Un écran, deux équipes. Sur téléphone ou tablette, touchez votre propre buzzer. Au clavier, 1 buzze pour l’équipe de gauche et 0 pour celle de droite. Espace permet de continuer après une réponse.", "ans": "{t} : dites votre réponse à voix haute", "given": "Réponse donnée", "alt": "{t} : buzzez si vous avez une autre réponse", "pas": "Pas de buzz, voir la réponse", "mark": "{t} : la réponse était-elle juste ?", "yes": "Juste", "no": "Faux", "late": "{t} : temps écoulé, cela compte comme faux", "tie": "Mort subite", "win": "Victoire : {t}", "draw": "Match nul", "drawN": "Il ne reste plus de questions dans ces catégories pour départager les équipes.", "early": "Match arrêté avant la fin", "nobody": "Personne n’a buzzé", "again": "Rejouer", "firstOk": "La première réponse était juste, la seconde ne compte donc pas"},
+ de:{"setupH": "Einstellungen des Spiels", "nL": "Linkes Team", "nR": "Rechtes Team", "d1": "Team 1", "d2": "Team 2", "go": "Spiel starten", "rules": "Richtig {c} · Falsch {w} · Kein Buzz 0 · {b} s zum Buzzern nach dem Vorlesen · {a} s zum Antworten · Danach hat das andere Team {b} s zum Buzzern", "keys": "Ein Bildschirm, zwei Teams. Auf Handy oder Tablet tippt jedes Team auf seinen eigenen Buzzer. Auf der Tastatur buzzert 1 für das linke und 0 für das rechte Team. Nach einer Antwort geht es mit der Leertaste weiter.", "ans": "{t}: Sagt eure Antwort laut", "given": "Antwort gegeben", "alt": "{t}: Buzzert, wenn ihr eine andere Antwort habt", "pas": "Kein Buzz, Antwort zeigen", "mark": "{t}: War die Antwort richtig?", "yes": "Richtig", "no": "Falsch", "late": "{t}: Zeit abgelaufen, das zählt als falsch", "tie": "Sudden Death", "win": "{t} gewinnt", "draw": "Unentschieden", "drawN": "In diesen Kategorien sind keine Fragen mehr für ein Stechen übrig.", "early": "Spiel vorzeitig beendet", "nobody": "Niemand hat gebuzzert", "again": "Noch einmal", "firstOk": "Die erste Antwort war richtig, die zweite zählt daher nicht"},
+ es:{"setupH": "Ajustes del partido", "nL": "Equipo de la izquierda", "nR": "Equipo de la derecha", "d1": "Equipo 1", "d2": "Equipo 2", "go": "Empezar el partido", "rules": "Correcta {c} · Incorrecta {w} · Sin pulsar 0 · {b} s para pulsar tras la lectura · {a} s para responder · Después el otro equipo tiene {b} s para pulsar", "keys": "Una pantalla, dos equipos. En el teléfono o la tableta, cada equipo toca su propio pulsador. En el teclado, 1 pulsa por el equipo de la izquierda y 0 por el de la derecha. Espacio sirve para seguir después de una respuesta.", "ans": "{t}: digan su respuesta en voz alta", "given": "Respuesta dada", "alt": "{t}: pulsen si tienen otra respuesta", "pas": "Sin pulsar, ver la respuesta", "mark": "{t}: ¿era correcta la respuesta?", "yes": "Correcta", "no": "Incorrecta", "late": "{t}: se acabó el tiempo, cuenta como incorrecta", "tie": "Muerte súbita", "win": "Gana {t}", "draw": "Empate", "drawN": "No quedan preguntas en estas categorías para desempatar.", "early": "Partido terminado antes de tiempo", "nobody": "Nadie pulsó", "again": "Jugar otra vez", "firstOk": "La primera respuesta era correcta, así que la segunda no cuenta"},
+ ar:{"setupH": "إعدادات المباراة", "nL": "الفريق الأيسر", "nR": "الفريق الأيمن", "d1": "الفريق 1", "d2": "الفريق 2", "go": "ابدأ المباراة", "rules": "إجابة صحيحة {c} · إجابة خاطئة {w} · دون جرس 0 · {b} ثوانٍ للضغط على الجرس بعد قراءة السؤال · {a} ثوانٍ للإجابة · ثم للفريق الآخر {b} ثوانٍ للضغط على الجرس", "keys": "شاشة واحدة وفريقان. على الهاتف أو الجهاز اللوحي يضغط كل فريق على جرسه. وعلى لوحة المفاتيح: 1 للفريق الأيسر و0 للفريق الأيمن. والمسافة للمتابعة بعد الإجابة.", "ans": "{t}: قولوا إجابتكم بصوت عالٍ", "given": "تمت الإجابة", "alt": "{t}: اضغطوا الجرس إن كانت لديكم إجابة أخرى", "pas": "دون جرس، اعرض الإجابة", "mark": "{t}: هل كانت الإجابة صحيحة؟", "yes": "صحيحة", "no": "خاطئة", "late": "{t}: انتهى الوقت، وتُحسب خاطئة", "tie": "سؤال الحسم", "win": "الفائز: {t}", "draw": "تعادل", "drawN": "لم تبقَ أسئلة في هذه الفئات لكسر التعادل.", "early": "انتهت المباراة مبكرًا", "nobody": "لم يضغط أحد الجرس", "again": "العبوا مرة أخرى", "firstOk": "كانت الإجابة الأولى صحيحة، لذلك لا تُحسب الثانية"}
+});
 var ORDER=['geoscience','reservoir','drilling','completions','production','midstream','hse','general'];
 var TEXT=['q','answer','accept','answers_pool','working','explain'];
 var R,ALL=[],NAMES={},active=null;
@@ -129,6 +159,43 @@ function moreHtml(q){
 }
 function shortAnswer(q){return q.format==='multi'?q.answers_pool.join(', '):q.answer}
 
+/* runs the bar of a clock down; every animation frame id goes to set(), so the caller can stop it */
+function runClock(stage,label,ms,set){
+ var c=stage.querySelector('.pb-clock'),i=c.querySelector('i'),lab=c.querySelector('.pb-s'),t0=performance.now();
+ c.hidden=false;c.setAttribute('aria-label',label);
+ (function tick(){var left=Math.max(0,ms-(performance.now()-t0));i.style.width=(left/ms*100)+'%';lab.textContent=fmt(T.secs,{s:Math.ceil(left/1000)});if(left>0)set(requestAnimationFrame(tick))})();
+}
+/* the settings card shared by the three games: categories, length, rules and keys. o.start gets the choices and the form */
+function setupForm(o){
+ var saved=store(o.set)||{},count={};ORDER.forEach(function(s){count[s]=0});o.pool.forEach(function(q){count[q.specialty]++});
+ var on=Array.isArray(saved.specs)?saved.specs:ORDER;
+ var specs=ORDER.map(function(s){var dis=!count[s];return '<label class="pb-chip'+(dis?' off':'')+'"><input type="checkbox" name="spec" value="'+s+'"'+(on.indexOf(s)>-1&&!dis?' checked':'')+(dis?' disabled':'')+'><span>'+E(nm(s))+'</span><b>'+count[s]+'</b></label>'}).join('');
+ o.el.innerHTML='<form class="pb-setup" novalidate><h3 class="pb-h">'+E(o.title)+'</h3>'+(o.extra||'')+
+  (o.pool.some(function(q){return q.placeholder})?'<p class="pb-ph" role="note">'+E(T.ph)+'</p>':'')+
+  '<fieldset><legend class="mono">'+E(T.specsL)+'</legend><div class="pb-quick"><button type="button" class="btn s pb-sm" data-a="all">'+E(T.allB)+'</button><button type="button" class="btn s pb-sm" data-a="none">'+E(T.noneB)+'</button></div><div class="pb-chips">'+specs+'</div></fieldset>'+
+  '<fieldset><legend class="mono">'+E(T.lenL)+'</legend><div class="pb-lens"></div></fieldset>'+
+  '<p class="pb-rules mono">'+E(o.rules)+'</p>'+
+  '<p class="pb-hint" role="status" aria-live="polite"></p>'+
+  '<div class="acts"><button type="submit" class="btn p">'+E(o.go)+'</button></div>'+
+  '<p class="note pb-keys">'+E(o.keys)+'</p></form>';
+ var f=o.el.querySelector('form'),hint=f.querySelector('.pb-hint');
+ function avail(){var sel=[].map.call(f.querySelectorAll('input[name=spec]:checked'),function(i){return i.value});return {sel:sel,n:o.pool.filter(function(q){return sel.indexOf(q.specialty)>-1}).length}}
+ function lens(){
+  var a=avail(),box=f.querySelector('.pb-lens'),cur=(f.querySelector('input[name=len]:checked')||{}).value||String(saved.len||'');
+  var opts=(o.sizes||[10]).filter(function(n){return n<a.n});opts.push('all');
+  if(!a.n){box.innerHTML='<span class="pb-empty">'+E(T.empty)+'</span>';return}
+  if(opts.map(String).indexOf(cur)<0)cur=String(opts[0]);
+  box.innerHTML=opts.map(function(n){var v=String(n);return '<label class="pb-len"><input type="radio" name="len" value="'+v+'"'+(v===cur?' checked':'')+'><span>'+E(n==='all'?fmt(T.allN,{n:a.n}):n)+'</span></label>'}).join('');
+ }
+ f.addEventListener('change',function(e){if(e.target.name==='spec'){hint.textContent='';lens()}});
+ f.querySelector('[data-a=all]').addEventListener('click',function(){f.querySelectorAll('input[name=spec]:not(:disabled)').forEach(function(i){i.checked=true});hint.textContent='';lens()});
+ f.querySelector('[data-a=none]').addEventListener('click',function(){f.querySelectorAll('input[name=spec]').forEach(function(i){i.checked=false});lens()});
+ f.addEventListener('submit',function(e){e.preventDefault();var a=avail();if(!a.n){hint.textContent=T.pickSpec;return}
+  var lv=(f.querySelector('input[name=len]:checked')||{}).value||'all';
+  o.start({specs:a.sel,len:lv==='all'?'all':+lv},f)});
+ lens();
+}
+
 /* One game per section: kind 'tossup' (buzzer round) or 'bonus' (Extra practice). */
 function Game(el,kind){
  var bonus=kind==='bonus',POOL=ALL.filter(function(q){return (q.round==='bonus')===bonus});
@@ -143,35 +210,11 @@ function Game(el,kind){
  function setup(){
   stop();
   if(!POOL.length){el.innerHTML='<p class="noscript-note">'+E(T.empty)+'</p>';return}
-  var saved=store(SET)||{},count={};ORDER.forEach(function(s){count[s]=0});POOL.forEach(function(q){count[q.specialty]++});
-  var on=Array.isArray(saved.specs)?saved.specs:ORDER;
-  var specs=ORDER.map(function(s){var dis=!count[s];return '<label class="pb-chip'+(dis?' off':'')+'"><input type="checkbox" name="spec" value="'+s+'"'+(on.indexOf(s)>-1&&!dis?' checked':'')+(dis?' disabled':'')+'><span>'+E(nm(s))+'</span><b>'+count[s]+'</b></label>'}).join('');
   var bs=R.bonus_s||{},bp=R.bonus_points||{};
-  var rules=bonus?fmt(T.xRules,{m:bs.multi,v:bs.verbal,k:bs.calculation,c:bp.correct}):fmt(T.rules,{c:R.points_correct,w:signed(R.points_wrong),b:R.buzz_after_read_s,a:R.answer_s});
-  el.innerHTML='<form class="pb-setup" novalidate><h3 class="pb-h">'+E(bonus?T.xSetupH:T.setupH)+'</h3>'+
-   (POOL.some(function(q){return q.placeholder})?'<p class="pb-ph" role="note">'+E(T.ph)+'</p>':'')+
-   '<fieldset><legend class="mono">'+E(T.specsL)+'</legend><div class="pb-quick"><button type="button" class="btn s pb-sm" data-a="all">'+E(T.allB)+'</button><button type="button" class="btn s pb-sm" data-a="none">'+E(T.noneB)+'</button></div><div class="pb-chips">'+specs+'</div></fieldset>'+
-   '<fieldset><legend class="mono">'+E(T.lenL)+'</legend><div class="pb-lens"></div></fieldset>'+
-   '<p class="pb-rules mono">'+E(rules)+'</p>'+
-   '<p class="pb-hint" role="status" aria-live="polite"></p>'+
-   '<div class="acts"><button type="submit" class="btn p">'+E(T.start)+'</button></div>'+
-   '<p class="note pb-keys">'+E(fmt(bonus?T.xKeys:T.keys,{b:R.buzz_after_read_s}))+'</p></form>';
-  var f=el.querySelector('form'),hint=f.querySelector('.pb-hint');
-  function avail(){var sel=[].map.call(f.querySelectorAll('input[name=spec]:checked'),function(i){return i.value});return {sel:sel,n:POOL.filter(function(q){return sel.indexOf(q.specialty)>-1}).length}}
-  function lens(){
-   var a=avail(),box=f.querySelector('.pb-lens'),cur=(f.querySelector('input[name=len]:checked')||{}).value||String(saved.len||'');
-   var opts=((bonus?R.bonus_round_sizes:R.round_sizes)||[10]).filter(function(n){return n<a.n});opts.push('all');
-   if(!a.n){box.innerHTML='<span class="pb-empty">'+E(T.empty)+'</span>';return}
-   if(opts.map(String).indexOf(cur)<0)cur=String(opts[0]);
-   box.innerHTML=opts.map(function(n){var v=String(n);return '<label class="pb-len"><input type="radio" name="len" value="'+v+'"'+(v===cur?' checked':'')+'><span>'+E(n==='all'?fmt(T.allN,{n:a.n}):n)+'</span></label>'}).join('');
-  }
-  f.addEventListener('change',function(e){if(e.target.name==='spec'){hint.textContent='';lens()}});
-  f.querySelector('[data-a=all]').addEventListener('click',function(){f.querySelectorAll('input[name=spec]:not(:disabled)').forEach(function(i){i.checked=true});hint.textContent='';lens()});
-  f.querySelector('[data-a=none]').addEventListener('click',function(){f.querySelectorAll('input[name=spec]').forEach(function(i){i.checked=false});lens()});
-  f.addEventListener('submit',function(e){e.preventDefault();var a=avail();if(!a.n){hint.textContent=T.pickSpec;return}
-   var lv=(f.querySelector('input[name=len]:checked')||{}).value||'all';
-   cfg={specs:a.sel,len:lv==='all'?'all':+lv};store(SET,cfg);start()});
-  lens();
+  setupForm({el:el,pool:POOL,set:SET,title:bonus?T.xSetupH:T.setupH,sizes:bonus?R.bonus_round_sizes:R.round_sizes,go:T.start,
+   rules:bonus?fmt(T.xRules,{m:bs.multi,v:bs.verbal,k:bs.calculation,c:bp.correct}):fmt(T.rules,{c:R.points_correct,w:signed(R.points_wrong),b:R.buzz_after_read_s,a:R.answer_s}),
+   keys:fmt(bonus?T.xKeys:T.keys,{b:R.buzz_after_read_s}),
+   start:function(c){cfg=c;store(SET,cfg);start()}});
  }
 
  function start(){
@@ -185,11 +228,7 @@ function Game(el,kind){
   /* bring the question card into view: the setup card above it is taller */
   el.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
  }
- function clock(label,ms){
-  var c=stage.querySelector('.pb-clock'),i=c.querySelector('i'),lab=c.querySelector('.pb-s'),t0=performance.now();
-  c.hidden=false;c.setAttribute('aria-label',label);
-  (function tick(){var left=Math.max(0,ms-(performance.now()-t0));i.style.width=(left/ms*100)+'%';lab.textContent=fmt(T.secs,{s:Math.ceil(left/1000)});if(left>0)raf=requestAnimationFrame(tick)})();
- }
+ function clock(label,ms){runClock(stage,label,ms,function(id){raf=id})}
  function ask(){
   clearT();
   var q=round.qs[qi],n=round.qs.length,words=String(q.q).split(/\s+/);
@@ -332,6 +371,173 @@ function Game(el,kind){
  return me;
 }
 
+/* The two-team match on one device. Team 0 is on the left (key 1), team 1 on the right (key 0), in every language. */
+function Match(el){
+ var POOL=ALL.filter(function(q){return q.round==='tossup'}),SET='pp-petrobowl-teams-set';
+ var cfg,names,round,st=null,timers=[],raf=0,stage,live,me={};
+ function clearT(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
+ function later(f,ms){timers.push(setTimeout(f,ms))}
+ function stop(){clearT();if(st)st.phase='done'}
+ function say(t){if(!live)return;live.textContent='';requestAnimationFrame(function(){live.textContent=t})}
+ /* a team name keeps its own reading direction inside a sentence */
+ function who(s,t){return fmt(s,{t:'\u2068'+names[t]+'\u2069'})}
+ function $(s){return stage.querySelector(s)}
+ function clock(label,ms){runClock(stage,label,ms,function(id){raf=id})}
+
+ function setup(){
+  stop();
+  if(!POOL.length){el.innerHTML='<p class="noscript-note">'+E(T.empty)+'</p>';return}
+  var sv=store(SET)||{},nn=Array.isArray(sv.names)?sv.names:[];
+  function field(i,l,d){return '<label><span class="mono">'+E(l)+'</span><input type="text" name="t'+i+'" maxlength="24" autocomplete="off" dir="auto" placeholder="'+E(d)+'" value="'+E(typeof nn[i]==='string'?nn[i].slice(0,24):'')+'"></label>'}
+  setupForm({el:el,pool:POOL,set:SET,title:M.setupH,sizes:R.round_sizes,go:M.go,
+   extra:'<div class="pb-names">'+field(0,M.nL,M.d1)+field(1,M.nR,M.d2)+'</div>',
+   rules:fmt(M.rules,{c:signed(R.points_correct),w:signed(R.points_wrong),b:R.buzz_after_read_s,a:R.answer_s}),keys:M.keys,
+   start:function(c,f){var a=f.elements.t0.value.trim(),b=f.elements.t1.value.trim();cfg=c;cfg.names=[a,b];store(SET,cfg);names=[a||M.d1,b||M.d2];start()}});
+ }
+ function start(){
+  if(active&&active!==me)active.end();active=me;
+  var pool=shuffle(POOL.filter(function(q){return cfg.specs.indexOf(q.specialty)>-1}));
+  /* the questions after the first n are kept for sudden death */
+  round={qs:pool,n:cfg.len==='all'?pool.length:Math.min(cfg.len,pool.length),i:0,scores:[0,0],log:[],over:null};
+  el.innerHTML='<div class="pb-play"><div class="pb-stage" tabindex="-1"></div><p class="vh" role="status" aria-live="polite"></p></div>';
+  stage=el.querySelector('.pb-stage');live=el.querySelector('[role=status]');
+  ask();el.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+ }
+ function ask(){
+  clearT();
+  var q=round.qs[round.i],tie=round.i>=round.n,words=q.q.split(/\s+/),shown=0;
+  st={phase:'read',a:[],late:[],at:0};
+  function side(t){return '<div class="pb-side"><p class="pb-tn"><bdi>'+E(names[t])+'</bdi></p><p class="pb-ts" data-s="'+t+'">'+E(num(round.scores[t]))+'</p>'+
+   '<button type="button" class="pb-buzz" data-t="'+t+'" aria-label="'+E(T.buzz+T.sep+names[t])+'"><span class="pb-ring" aria-hidden="true"></span><span>'+E(T.buzz)+'</span><kbd aria-hidden="true">'+(t?0:1)+'</kbd></button></div>'}
+  stage.innerHTML='<p class="mono">'+E(tie?M.tie+' · '+(round.i-round.n+1):fmt(T.qOf,{i:round.i+1,n:round.n}))+'</p>'+
+   '<div class="pb-bar pb-prog" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(round.i/round.n*100))+'%"></i></div>'+
+   '<p class="pb-tag mono"><span class="pb-sq" aria-hidden="true"></span>'+E(nm(q.specialty))+'</p>'+
+   '<p class="pb-q"><span class="vh">'+E(q.q)+'</span><span class="pb-txt" aria-hidden="true"></span></p>'+
+   '<div class="pb-zone pb-hold"><p class="pb-state mono">'+E(T.reading)+'</p><div class="pb-bar pb-clock" role="timer" hidden><i></i><span class="pb-s mono"></span></div>'+
+   '<div class="acts pb-show" hidden><button type="button" class="btn p" data-a="go"></button></div></div>'+
+   '<div class="pb-fb" hidden></div>'+
+   '<div class="pb-two">'+side(0)+side(1)+'</div>'+
+   '<div class="acts pb-foot"><button type="button" class="btn s pb-sm" data-a="quit">'+E(T.quit)+'</button></div>';
+  stage.querySelectorAll('.pb-buzz').forEach(function(b){
+   var t=+b.getAttribute('data-t');
+   /* on press, not on release: the faster team wins, and two fingers at once both count */
+   b.addEventListener('pointerdown',function(e){if(e.button===0){e.preventDefault();buzz(t)}});
+   b.addEventListener('click',function(){buzz(t)});
+  });
+  $('[data-a=go]').addEventListener('click',go);
+  $('[data-a=quit]').addEventListener('click',function(){stop();results()});
+  /* the words still to come already take their place, so the buzzers never move while the teams reach for them */
+  var txt=$('.pb-txt');
+  if(reduce){txt.textContent=q.q;openWindow()}
+  else{var per=1000/(R.read_words_per_s||3);(function step(){if(st.phase!=='read')return;shown++;txt.innerHTML=E(words.slice(0,shown).join(' '))+' <span class="pb-rest">'+E(words.slice(shown).join(' '))+'</span>';if(shown>=words.length)openWindow();else later(step,per)})()}
+  stage.focus({preventScroll:true});
+ }
+ function state(t){$('.pb-state').textContent=t;say(t)}
+ function openWindow(){
+  if(st.phase!=='read')return;st.phase='window';
+  var ms=R.buzz_after_read_s*1000;state(T.win);clock(T.clkBuzz,ms);
+  later(function(){if(st.phase==='window')reveal()},ms);
+ }
+ function can(t){return st&&(st.phase==='read'||st.phase==='window'||(st.phase==='second'&&st.a[0].t!==t))}
+ function buzz(t){
+  if(!stage||!can(t))return;
+  clearT();st.a.push({t:t,ok:null});st.phase='answer';
+  
+  stage.querySelectorAll('.pb-buzz').forEach(function(b){b.disabled=true;b.classList.toggle('hit',+b.getAttribute('data-t')===t)});
+  state(who(M.ans,t));step(M.given);
+  var ms=R.answer_s*1000;clock(T.clkAns,ms);
+  stage.focus({preventScroll:true});
+  later(function(){if(st.phase==='answer'){st.a[st.a.length-1].ok=false;st.late.push(t);answered()}},ms);
+ }
+ function step(l){$('.pb-show').hidden=false;$('[data-a=go]').textContent=l;st.at=performance.now()}
+ /* "Answer given" and "No buzz" are the same button in the same place, so a double tap must not press both */
+ function go(){
+  if(performance.now()-st.at<500)return;
+  if(st.phase==='answer')answered();else if(st.phase==='second')reveal();
+ }
+ function answered(){
+  clearT();
+  if(st.a.length>1){reveal();return}
+  /* the other team's turn: the whole question is shown, the model answer is not */
+  var o=1-st.a[0].t,ms=R.buzz_after_read_s*1000,l=who(M.alt,o);
+  st.phase='second';$('.pb-txt').textContent=round.qs[round.i].q;
+  stage.querySelectorAll('.pb-buzz').forEach(function(b){var me2=+b.getAttribute('data-t')===o;b.disabled=!me2;b.classList.remove('hit')});
+  state((st.late.length?who(M.late,st.a[0].t)+'. ':'')+l);step(M.pas);clock(T.clkBuzz,ms);
+  stage.focus({preventScroll:true});
+  later(function(){if(st.phase==='second')reveal()},ms);
+ }
+ function reveal(){
+  clearT();var q=round.qs[round.i];st.phase='mark';
+  $('.pb-txt').textContent=q.q;
+  $('.pb-zone').hidden=true;
+  stage.querySelectorAll('.pb-buzz').forEach(function(b){b.hidden=true});
+  var fb=$('.pb-fb');fb.hidden=false;
+  fb.innerHTML='<p class="pb-res"><b></b></p>'+answerHtml(q)+'<div class="pb-next"></div>'+moreHtml(q);
+  mark();
+ }
+ /* asks about each answer in buzz order; stops at the first right one */
+ function mark(){
+  var k=0;while(k<st.a.length&&st.a[k].ok===false)k++;
+  if(k>=st.a.length||st.a[k].ok){done();return}
+  var t=st.a[k].t,l=who(M.mark,t),box=$('.pb-next');
+  $('.pb-res b').textContent=l;
+  box.innerHTML='<div class="pb-mark" role="group" tabindex="-1" aria-label="'+E(l)+'">'+
+   [[1,M.yes,R.points_correct,'✓'],[0,M.no,R.points_wrong,'✕']].map(function(b){return '<button type="button" class="pb-mk" data-v="'+b[0]+'"><kbd aria-hidden="true">'+b[3]+'</kbd><span>'+E(b[1])+'</span><span class="pb-mp mono">'+E(signed(b[2]))+'</span></button>'}).join('')+'</div>';
+  var at=performance.now();
+  box.querySelectorAll('.pb-mk').forEach(function(x){x.addEventListener('click',function(){
+   /* the second team's buttons take the place of the first team's: ignore a double tap */
+   if(st.phase!=='mark'||performance.now()-at<350)return;
+   st.a[k].ok=x.getAttribute('data-v')==='1';mark()})});
+  box.querySelector('.pb-mark').focus({preventScroll:true});
+  $('.pb-fb').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ }
+ function done(){
+  if(st.phase!=='mark')return;st.phase='done';
+  var d=core.deltas(st.a,R.points_correct,R.points_wrong),i;
+  for(i=0;i<2;i++){round.scores[i]+=d[i];$('[data-s="'+i+'"]').textContent=num(round.scores[i])}
+  round.log.push({q:round.qs[round.i],a:st.a,d:d});round.i++;
+  round.over=core.next(round.i,round.n,round.qs.length,round.scores);
+  var parts=st.a.filter(function(x){return x.ok!==null}).map(function(x){return who('{t}',x.t)+' '+signed(d[x.t])}),head=parts.length?parts.join(' · '):M.nobody;
+  $('.pb-res b').textContent=head;
+  var note=st.late.map(function(t){return who(M.late,t)});if(st.a.length===2&&st.a[0].ok)note.push(M.firstOk);
+  if(note.length)$('.pb-res').insertAdjacentHTML('beforeend','<span class="pb-sub">'+E(note.join(' · '))+'</span>');
+  say(head);
+  var end=round.over==='win'||round.over==='draw',box=$('.pb-next');
+  box.innerHTML='<div class="acts"><button type="button" class="btn p" data-a="next">'+E(end?T.seeRes:round.over==='tie'?M.tie:T.next)+'</button></div>';
+  var nx=box.querySelector('button');nx.addEventListener('click',function(){if(end)results();else ask()});
+  nx.focus({preventScroll:true});
+  $('.pb-fb').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ }
+ function results(quiet){
+  stop();
+  var s=round.scores,o=round.over,head=o==='win'?who(M.win,s[0]>s[1]?0:1):o==='draw'?M.draw:M.early;
+  var rev=round.log.map(function(x){
+   var c=x.d[0]>0||x.d[1]>0?'right':x.a.length?'wrong':'none',w=x.a.filter(function(y){return y.ok!==null}).map(function(y){return who('{t}',y.t)+' '+signed(x.d[y.t])}).join(' · ')||M.nobody;
+   return '<li class="'+c+'"><span class="pb-m" aria-hidden="true">'+(c==='right'?'✓':c==='wrong'?'✕':'–')+'</span><div><p>'+E(x.q.q)+'</p><p class="pb-rv mono">'+E(T.answer)+T.sep+E(shortAnswer(x.q))+'</p><p class="pb-rv mono">'+E(w)+'</p></div></li>'}).join('');
+  el.innerHTML='<div class="pb-out"><p class="mono">'+E(T.resK)+'</p><h3 class="pb-big" tabindex="-1">'+E(head)+'</h3>'+
+   (o==='draw'?'<p class="pb-played mono">'+E(M.drawN)+'</p>':'')+
+   '<div class="pb-two pb-final">'+[0,1].map(function(t){return '<div class="pb-side"><p class="pb-tn"><bdi>'+E(names[t])+'</bdi></p><p class="pb-ts">'+E(num(s[t]))+'</p></div>'}).join('')+'</div>'+
+   (rev?'<h4 class="pb-h4 mono">'+E(T.review)+'</h4><ol class="pb-rev">'+rev+'</ol>':'')+
+   '<div class="acts"><button type="button" class="btn p" data-a="again">'+E(M.again)+'</button><button type="button" class="btn s" data-a="change">'+E(T.change)+'</button></div></div>';
+  stage=live=null;
+  el.querySelector('[data-a=again]').addEventListener('click',start);
+  el.querySelector('[data-a=change]').addEventListener('click',setup);
+  if(quiet)return;
+  el.querySelector('.pb-big').focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+ }
+ /* by position on the keyboard, so 1 and 0 also work on French and Arabic layouts */
+ function key(e){
+  if(!st||!stage||e.repeat)return;
+  var c=e.code,t=c==='Digit1'||c==='Numpad1'?0:c==='Digit0'||c==='Numpad0'?1:-1;
+  if(t>-1){if(can(t)){e.preventDefault();buzz(t)}return}
+  if(e.target!==stage||(c!=='Space'&&e.key!=='Enter'))return;
+  e.preventDefault();go();
+ }
+ me.stop=stop;me.end=function(){if(!el.querySelector('.pb-play'))stop();else if(round.log.length)results(true);else setup()};me.key=key;
+ setup();
+ return me;
+}
+
 document.addEventListener('keydown',function(e){
  if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
  var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
@@ -340,16 +546,17 @@ document.addEventListener('keydown',function(e){
 });
 
 function init(){
- var a=document.getElementById('pb-app'),x=document.getElementById('pb-extra');if(!a&&!x)return;
+ var a=document.getElementById('pb-app'),x=document.getElementById('pb-extra'),t=document.getElementById('pb-teams');if(!a&&!x&&!t)return;
  var en=window.PP_DATA&&window.PP_DATA['data/petrobowl.json'];
  Promise.all([en?Promise.resolve(en):fetch((document.documentElement.getAttribute('data-root')||'')+'data/petrobowl.json').then(function(r){return r.json()}),
   PP.load('data/petrobowl.json'),PP.load('data/specialties.json').catch(function(){return {}})]).then(function(v){
   R=v[0].rules;((v[2]&&v[2].specialties)||[]).forEach(function(s){NAMES[s.id]=s.name});
   ALL=merge(v[0],v[1]===v[0]?null:v[1]);
   if(a)Game(a,'tossup');
+  if(t)Match(t);
   if(x)Game(x,'bonus');
   PP.sources(document.getElementById('sources-list'),R.facts);
- }).catch(function(e){console.warn(e&&e.message);[a,x].forEach(function(n){if(n)n.innerHTML='<p class="noscript-note">'+E(T.loadErr)+'</p>'})});
+ }).catch(function(e){console.warn(e&&e.message);[a,t,x].forEach(function(n){if(n)n.innerHTML='<p class="noscript-note">'+E(T.loadErr)+'</p>'})});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -18,7 +18,7 @@ A free website for every petroleum engineering student. It has two parts:
   - specialties: 7 pages, plus an index;
   - opportunities, tools, leaders, countries, influence;
   - future, sustainability, ai.
-- **Study tools:** glossary, flashcards, quiz, calculators, PetroBowl, roadmap page, sources.
+- **Study tools:** glossary, flashcards, quiz, calculators, PetroBowl (alone or two teams on one screen), roadmap page, sources.
 - **Book:** *Petroleum Geology, Mineralogy, Petrography*, in HTML chapters and a PDF; French and Arabic editions merged.
 - **Languages:** English, French, Arabic, German and Spanish page sets (`fr/`, `ar/`, `de/`, `es/`).
 - **Fact corrections against primary sources**, merged (PR 39).
@@ -31,7 +31,7 @@ A free website for every petroleum engineering student. It has two parts:
 | PetroBowl questions | Solved 22 Dec: 30 real questions with sources, in five languages, replaced the test ones. The format is in `docs/petrobowl-questions.md` | a petroleum engineer and native speakers still have to check them |
 | Sidebar tile contrast (site-wide) | Solved 22 Dec: the tiles are darker, at least 4.9:1 | done |
 | `sources.html` entries for the Field Lab | Built in five languages, on the branch | live after the merge |
-| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions merged the same day (PR 57); then the F-12 exercise (PR 59); the lesson sheets follow in the next pull request |
+| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions merged the same day (PR 57); then the F-12 exercise (PR 59); the lesson sheets (PR 61); the two-team PetroBowl match follows in the next pull request |
 | Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
 | Field Lab link in the site navigation, five languages | Built on 131 pages, on the branch; translations need a native check | live after the merge |
 

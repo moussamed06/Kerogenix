@@ -87,6 +87,25 @@
 .pb-src a{text-underline-offset:3px}
 .pb-foot{margin-top:18px;justify-content:flex-end}
 
+/* two teams on one screen: left is always left, also on the Arabic page, because the keys 1 and 0 are */
+.pb-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px;direction:ltr}
+.pb-names label{display:grid;gap:8px}
+.pb-names input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:400 16px Inter,sans-serif}
+.pb-names input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;border-top:1.5px solid var(--ink);direction:ltr}
+.pb-side{display:grid;justify-items:center;align-content:start;gap:8px;padding:16px 8px;text-align:center}
+.pb-side+.pb-side{border-left:1px solid var(--edge)}
+.pb-tn{margin:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+.pb-ts{margin:0;font:400 40px/1 Inter,sans-serif;letter-spacing:-.03em}
+.pb-rest{visibility:hidden}
+.pb-hold[hidden]{display:none}
+.pb-hold .pb-clock[hidden]{display:block;visibility:hidden}
+.pb-hold .pb-show[hidden]{display:flex;visibility:hidden}
+.pb-hold .pb-state{min-height:3.2em}
+.pb-two .pb-buzz{touch-action:none;user-select:none;-webkit-user-select:none}
+.pb-two .pb-buzz[disabled]:not(.hit){opacity:.45}
+html[dir=rtl] :is(.pb-names label,.pb-side){direction:rtl}
+
 /* results */
 .pb-big{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:8px 0 6px}
 .pb-big:focus{outline:none}
