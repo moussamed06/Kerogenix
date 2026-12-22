@@ -1,314 +1,346 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-22",
  "page": {
   "title": "Entraînement PetroBowl",
   "summary": "Un quiz chronométré avec buzzer sur les sept spécialités, dans l’esprit du PetroBowl étudiant de la SPE."
  },
  "questions": [
   {
-   "id": "geo-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
+   "id": "geo-01",
+   "q": "Les roches mères contiennent une matière organique solide que les solvants organiques ne dissolvent pas. Chauffée en profondeur, elle donne du pétrole et du gaz. Comment s’appelle-t-elle ?",
+   "answer": "Le kérogène",
    "accept": [
-    "test"
+    "kérogène"
    ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+   "explain": "Le bitume est la partie que les solvants dissolvent. Le kérogène est celle qu’ils ne dissolvent pas, et la plus grande part du pétrole et du gaz en provient."
   },
   {
-   "id": "geo-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
+   "id": "geo-02",
+   "q": "Beaucoup de gisements se trouvent dans un pli en forme d’arche, avec les couches les plus anciennes au cœur. Comment appelle-t-on ce type de pli ?",
+   "answer": "Un anticlinal",
    "accept": [
-    "test"
+    "anticlinal"
    ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+   "explain": "Le pétrole et le gaz montent et s’accumulent sous le sommet de l’arche si une couverture les retient. Le pli inverse, en forme de gouttière, est un synclinal."
   },
   {
-   "id": "geo-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
+   "id": "geo-03",
+   "q": "Un système pétrolier compte cinq éléments, tous nécessaires pour que du pétrole ou du gaz s’accumule. Citez-en trois.",
+   "answer": "Trois parmi : roche mère mature, voie de migration, roche réservoir, piège, couverture",
    "accept": [],
+   "explain": "Tous doivent être présents, et dans le bon ordre dans le temps. Un piège formé après le passage du pétrole reste vide.",
    "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+    "Roche mère mature",
+    "Voie de migration",
+    "Roche réservoir",
+    "Piège",
+    "Couverture"
+   ]
   },
   {
-   "id": "geo-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
+   "id": "geo-04",
+   "q": "Une diagraphie de densité indique 2,32 g/cm³ dans un grès propre. La masse volumique de la matrice est 2,65 et celle du fluide 1,00 g/cm³. Quelle est la porosité ?",
+   "answer": "20 %",
+   "accept": [
+    "0,20",
+    "0,2"
+   ],
+   "explain": "Plus une roche a de pores, plus elle est légère. La formule situe la lecture entre la roche pleine et le fluide pur.",
+   "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
+  },
+  {
+   "id": "res-01",
+   "q": "Quelle loi relie le débit à travers une roche poreuse à sa perméabilité, à sa section, à la différence de pression et à la viscosité du fluide ?",
+   "answer": "La loi de Darcy",
+   "accept": [
+    "Darcy",
+    "l’équation de Darcy"
+   ],
+   "explain": "Elle a d’abord été établie avec de l’eau traversant du sable. L’unité de perméabilité, le darcy, porte le même nom."
+  },
+  {
+   "id": "res-02",
+   "q": "Quand la pression d’un réservoir de pétrole baisse, le gaz dissous finit par se libérer. Comment appelle-t-on la pression à laquelle cela commence ?",
+   "answer": "La pression de bulle",
+   "accept": [
+    "point de bulle",
+    "pression de saturation"
+   ],
+   "explain": "Au-dessus de cette pression, tout le gaz reste dans le pétrole. En dessous, du gaz libre se forme dans les pores et concurrence le pétrole."
+  },
+  {
+   "id": "res-03",
+   "q": "Citez trois mécanismes naturels de drainage qui poussent le pétrole vers un puits.",
+   "answer": "Trois parmi : poussée d’eau, expansion du gaz, gaz dissous, compaction de la roche, drainage par gravité",
+   "accept": [],
+   "explain": "L’un domine en général, mais plusieurs peuvent agir ensemble. Le mécanisme influe beaucoup sur la part de pétrole récupérable.",
+   "answers_pool": [
+    "Poussée d’eau",
+    "Expansion du gaz (chapeau de gaz)",
+    "Expansion du gaz dissous",
+    "Compaction de la roche",
+    "Drainage par gravité"
+   ]
+  },
+  {
+   "id": "res-04",
+   "q": "Un réservoir couvre 100 acres sur 50 ft d’épaisseur. Porosité 20 %, saturation en eau 25 %, facteur volumétrique du pétrole 1,25. Combien de pétrole y a-t-il en place, en barils de stockage ? Prenez 7758 bbl par acre-ft.",
+   "answer": "Environ 4,65 millions de STB",
+   "accept": [
+    "4 654 800 STB"
+   ],
+   "explain": "Diviser par le facteur volumétrique convertit les barils de fond en barils de surface, où le pétrole a perdu son gaz et s’est contracté.",
+   "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4 654 800 STB"
+  },
+  {
+   "id": "dri-01",
+   "q": "Pendant le forage, comment appelle-t-on une entrée imprévue de fluide de formation dans le puits quand la pression du puits passe sous celle de la formation ?",
+   "answer": "Une venue",
+   "accept": [
+    "venue",
+    "kick"
+   ],
+   "explain": "La venue est la première étape d’un incident de contrôle de puits. Si l’équipe ne la détecte pas et ne ferme pas le puits, elle peut devenir une éruption."
+  },
+  {
+   "id": "dri-02",
+   "q": "Quels tubes lourds à paroi épaisse, dans la partie basse du train de tiges, appliquent le poids sur l’outil ?",
+   "answer": "Les masse-tiges",
+   "accept": [
+    "masse-tige",
+    "drill collars"
+   ],
+   "explain": "Elles apportent le poids, ce qui permet aux tiges plus fines du dessus de rester en tension et de ne pas flamber."
+  },
+  {
+   "id": "dri-03",
+   "q": "Citez trois rôles du fluide de forage.",
+   "answer": "Trois parmi : contrôler la pression de formation, remonter les déblais, colmater les roches perméables, refroidir et lubrifier l’outil, transmettre l’énergie hydraulique, stabiliser le trou",
+   "accept": [],
+   "explain": "Un seul fluide fait tout cela à la fois : un changement utile à l’un des rôles peut nuire à un autre.",
+   "answers_pool": [
+    "Contrôler la pression de formation",
+    "Remonter les déblais",
+    "Colmater les formations perméables",
+    "Refroidir et lubrifier l’outil",
+    "Transmettre l’énergie hydraulique à l’outil et aux équipements de fond",
+    "Maintenir la stabilité du puits"
+   ]
+  },
+  {
+   "id": "dri-04",
+   "q": "Un puits vertical de 10 000 ft est plein de boue à 10 ppg. Quelle est la pression hydrostatique au fond, en psi ?",
+   "answer": "5 200 psi",
+   "accept": [
+    "5200"
+   ],
+   "explain": "Seule la profondeur verticale compte. Dans un puits dévié, on prend la profondeur verticale vraie, jamais la longueur forée.",
+   "working": "P = 0,052 × 10 × 10 000 = 5 200 psi"
+  },
+  {
+   "id": "com-01",
+   "q": "Une fois le tubage cimenté devant un sable pétrolifère, des charges creuses percent des tunnels à travers l’acier et le ciment jusque dans la roche. Comment appelle-t-on un de ces tunnels ?",
+   "answer": "Une perforation",
+   "accept": [
+    "perforation",
+    "perforations"
+   ],
+   "explain": "Le tubage et le ciment isolent le puits du réservoir. Les perforations le rouvrent, seulement aux profondeurs choisies par l’ingénieur."
+  },
+  {
+   "id": "com-02",
+   "q": "En fracturation hydraulique, on injecte avec le fluide des grains de sable ou de céramique qui empêchent les fractures de se refermer. Comment les appelle-t-on ?",
+   "answer": "Le proppant (agent de soutènement)",
+   "accept": [
+    "proppant",
+    "agent de soutènement"
+   ],
+   "explain": "À l’arrêt du pompage, la roche tend à refermer la fracture. Les grains la gardent ouverte et laissent un passage au pétrole et au gaz."
+  },
+  {
+   "id": "com-03",
+   "q": "Citez trois fonctions d’un packer de production.",
+   "answer": "Trois parmi : étancher l’annulaire, empêcher le tubing de descendre, porter une partie du poids du tubing, protéger le tubage, séparer les zones, retenir le fluide d’annulaire",
+   "accept": [],
+   "explain": "Le packer est un joint entre le tubing et le tubage. La plupart de ses autres usages découlent de cette étanchéité.",
+   "answers_pool": [
+    "Faire l’étanchéité entre tubing et tubage",
+    "Empêcher le tubing de descendre",
+    "Porter une partie du poids du tubing",
+    "Protéger le tubage des fluides produits et de la pression",
+    "Séparer les zones productrices",
+    "Retenir le fluide de contrôle ou de complétion dans l’annulaire"
+   ]
+  },
+  {
+   "id": "com-04",
+   "q": "Un tubing de 4 pouces de diamètre intérieur mesure 10 000 ft. Combien de barils contient-il ? La capacité en bbl/ft est le diamètre au carré divisé par 1029,4.",
+   "answer": "Environ 155 bbl",
+   "accept": [
+    "155,4 bbl",
+    "155"
+   ],
+   "explain": "Les équipes utilisent ce volume pour savoir combien de fluide pomper avant qu’il n’arrive au bout du tubing.",
+   "working": "4² / 1029,4 = 0,01554 bbl/ft ; 0,01554 × 10 000 = 155,4 ≈ 155 bbl"
+  },
+  {
+   "id": "pro-01",
+   "q": "Quel ensemble de vannes et de raccords, posé sur un puits terminé pour diriger et contrôler l’écoulement, porte le nom d’une décoration d’hiver ?",
+   "answer": "L’arbre de Noël",
+   "accept": [
+    "arbre de Noël",
+    "tête de production",
+    "Christmas tree"
+   ],
+   "explain": "Il remplace le bloc obturateur quand le puits est prêt à produire. Ses vannes maîtresses et sa vanne latérale de production peuvent chacune arrêter l’écoulement."
+  },
+  {
+   "id": "pro-02",
+   "q": "Quelle méthode d’activation allège la colonne de fluide dans le tubing en y injectant du gaz, en général par des vannes alimentées depuis l’annulaire ?",
+   "answer": "Le gas-lift",
+   "accept": [
+    "gas lift",
+    "allègement au gaz"
+   ],
+   "explain": "Une colonne plus légère appuie moins sur le fond du puits, et davantage de fluide peut entrer depuis le réservoir."
+  },
+  {
+   "id": "pro-03",
+   "q": "Citez trois méthodes d’activation des puits.",
+   "answer": "Trois parmi : pompe à tiges, pompe électrique immergée, gas-lift, pompe hydraulique, plunger lift, pompe à cavité progressive",
+   "accept": [],
+   "explain": "Le choix dépend de la profondeur, du débit, du gaz et du sable dans le puits, et de l’énergie disponible sur place.",
+   "answers_pool": [
+    "Pompe à tiges (à balancier)",
+    "Pompe électrique immergée (ESP)",
+    "Gas-lift",
+    "Pompe hydraulique (à piston ou à jet)",
+    "Plunger lift (piston plongeur)",
+    "Pompe à cavité progressive (PCP)"
+   ]
+  },
+  {
+   "id": "pro-04",
+   "q": "Un puits produit 600 STB de liquide par jour. La pression de réservoir est de 2 500 psi et la pression de fond en écoulement de 2 000 psi. Quel est son indice de productivité ?",
+   "answer": "1,2 STB/jour/psi",
+   "accept": [
+    "1,2"
+   ],
+   "explain": "La différence de pression s’appelle le drawdown. L’indice dit combien le puits donne en plus pour chaque psi supplémentaire.",
+   "working": "J = q / (pr − pwf) = 600 / (2 500 − 2 000) = 1,2 STB/jour/psi"
+  },
+  {
+   "id": "mid-01",
+   "q": "Refroidi à environ moins 162 degrés Celsius, le gaz naturel occupe environ 600 fois moins de place et peut voyager par bateau. Comment appelle-t-on ce liquide froid ?",
+   "answer": "Le gaz naturel liquéfié",
+   "accept": [
+    "GNL",
+    "LNG"
+   ],
+   "explain": "Moins 162 °C correspond à environ moins 260 °F. Les navires transportent ainsi le gaz là où aucun gazoduc ne va."
+  },
+  {
+   "id": "mid-02",
+   "q": "Poussé par l’écoulement, quel appareil circule dans une conduite pour enlever la paraffine, la rouille et le tartre ? En anglais, il porte le nom d’un animal de ferme.",
+   "answer": "Un racleur (pig)",
+   "accept": [
+    "racleur",
+    "pig",
+    "piston racleur"
+   ],
+   "explain": "En anglais, « pig » veut dire cochon. L’opération s’appelle le raclage."
+  },
+  {
+   "id": "mid-03",
+   "q": "Le gaz naturel brut est épuré avant d’être vendu. Citez trois substances autres que des hydrocarbures qu’il peut falloir retirer.",
+   "answer": "Trois parmi : vapeur d’eau, dioxyde de carbone, sulfure d’hydrogène, azote, soufre, hélium",
+   "accept": [],
+   "explain": "Le sulfure d’hydrogène est toxique. L’eau avec le dioxyde de carbone corrode l’acier, et l’azote réduit la chaleur fournie par le gaz.",
+   "answers_pool": [
+    "Vapeur d’eau",
+    "Dioxyde de carbone",
+    "Sulfure d’hydrogène",
+    "Azote",
+    "Soufre",
+    "Hélium"
+   ]
+  },
+  {
+   "id": "mid-04",
+   "q": "Un pétrole brut a une densité relative de 0,85 à 60 °F. Quel est son degré API, arrondi au degré ?",
+   "answer": "35 °API",
+   "accept": [
+    "35"
+   ],
+   "explain": "L’échelle est inversée : plus le pétrole est léger, plus le nombre est grand. L’eau est à 10 °API.",
+   "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
+  },
+  {
+   "id": "hse-01",
+   "q": "Quel gaz toxique des champs pétroliers sent l’œuf pourri à faible concentration mais fait perdre l’odorat vers 100 parties par million ?",
+   "answer": "Le sulfure d’hydrogène",
+   "accept": [
+    "H2S",
+    "H₂S",
+    "hydrogène sulfuré"
+   ],
+   "explain": "Ne plus sentir l’odeur ne veut pas dire que le gaz est parti. Les équipes se fient donc aux détecteurs, pas à leur nez."
+  },
+  {
+   "id": "hse-02",
+   "q": "Avant de réparer une pompe, un technicien coupe son énergie, bloque l’interrupteur et y accroche un avertissement. Comment appelle-t-on cette pratique de sécurité ?",
+   "answer": "La consignation (cadenassage et étiquetage)",
+   "accept": [
+    "consignation",
+    "cadenassage",
+    "lockout/tagout",
+    "LOTO"
+   ],
+   "explain": "Le cadenas empêche de démarrer la machine par erreur. L’étiquette dit qui y travaille et pourquoi."
+  },
+  {
+   "id": "hse-03",
+   "q": "La hiérarchie des mesures de prévention classe cinq façons de traiter un danger. Citez-en trois.",
+   "answer": "Trois parmi : élimination, substitution, mesures techniques, mesures administratives, équipement de protection individuelle",
+   "accept": [],
+   "explain": "Supprimer le danger vient en premier. L’équipement de protection vient en dernier, car il ne marche que si chacun le porte bien à chaque fois.",
+   "answers_pool": [
+    "Élimination",
+    "Substitution",
+    "Mesures techniques",
+    "Mesures administratives",
+    "Équipement de protection individuelle (EPI)"
+   ]
+  },
+  {
+   "id": "hse-04",
+   "q": "En un an, une entreprise a eu 3 accidents enregistrables pour 400 000 heures travaillées. Quel est son taux de fréquence pour 200 000 heures ?",
+   "answer": "1,5",
+   "accept": [
+    "1,5 pour 200 000 heures"
+   ],
+   "explain": "200 000 heures représentent une année de travail de 100 personnes à temps plein. On peut ainsi comparer une petite et une grande entreprise.",
+   "working": "3 × 200 000 / 400 000 = 1,5"
+  },
+  {
+   "id": "gen-01",
+   "q": "En août 1859, près de Titusville en Pennsylvanie, un puits a trouvé du pétrole à seulement 69 pieds et lancé la première ruée vers le pétrole des États-Unis. Qui dirigeait ce forage ?",
+   "answer": "Edwin Drake",
+   "accept": [
+    "Drake",
+    "le colonel Drake"
+   ],
+   "explain": "On l’appelait « colonel », mais ce n’était pas un grade militaire. Ses bailleurs de fonds utilisaient ce titre pour impressionner."
+  },
+  {
+   "id": "gen-02",
+   "q": "Le pétrole se compte presque partout en barils, même si on n’utilise presque plus de vrais barils. Combien de gallons américains y a-t-il dans un baril ?",
    "answer": "42",
    "accept": [
-    "42,0"
+    "42 gallons",
+    "quarante-deux"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "res-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "res-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "res-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "res-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "dri-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "dri-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "dri-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "dri-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "com-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "com-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "com-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "com-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "pro-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "pro-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "pro-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "pro-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "mid-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "mid-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "mid-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "mid-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "hse-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "hse-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "hse-p03",
-   "q": "Bonus provisoire en trois parties pour cette catégorie. Citez trois des quatre éléments test.",
-   "answer": "Trois parmi : élément un, élément deux, élément trois, élément quatre",
-   "accept": [],
-   "answers_pool": [
-    "Élément un",
-    "Élément deux",
-    "Élément trois",
-    "Élément quatre"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "hse-p04",
-   "q": "Calcul provisoire pour cette catégorie. Combien font 6 × 7 ?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "gen-p01",
-   "q": "Question toss-up provisoire 1 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
-  },
-  {
-   "id": "gen-p02",
-   "q": "Question toss-up provisoire 2 pour cette catégorie. Dites « réponse test » à voix haute, puis notez-vous pour tester le buzzer et le score.",
-   "answer": "Réponse test",
-   "accept": [
-    "test"
-   ],
-   "explain": "Explication provisoire. Les vraies questions de l’auteur académique remplaceront celle-ci."
+   "explain": "Cela fait environ 159 litres."
   }
  ]
 }

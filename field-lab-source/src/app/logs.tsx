@@ -166,16 +166,22 @@ function TrackTable({ def, curves, series }: { def: ReturnType<typeof tracksFor>
   )
 }
 
+/** A tour step in this panel: where to put the reading line and which tracks to load. */
+export interface LogStage { well: LogWell; md: number; tracks: string[] }
+
 export interface LogsViewProps {
+  /** Set by a tour: moves the reading line there. */
+  at?: LogStage
   meta: WellLogMeta; series: Series; picks: LogPick[]; full: boolean; shown: Record<string, boolean>; onToggle: (trackId: string, ids: string[], on: boolean) => void
   /** The field data of the well (its path gives the true depth of the reading) and its completion (perforated intervals); both optional. */
   well?: FieldWell | null; completion?: CompletionWell | null
 }
 /** The tracks of one wellbore, presentational: everything it shows comes in as props. */
-export function LogsView({ meta, series, picks, full, shown, onToggle, well = null, completion = null }: LogsViewProps) {
+export function LogsView({ meta, series, picks, full, shown, onToggle, well = null, completion = null, at: asked }: LogsViewProps) {
   const tracks = tracksFor(meta).map((t) => (full && t.def.id === 'hole' ? { ...t, curves: t.curves.map((c) => ({ ...c, scale: WIDE_HOLE })) } : t)), extent = wellExtent(meta, well?.points), rw = reservoirWindow(picks, extent)
   const base = full ? extent : rw.window, uid = meta.well.replace(' ', '')
   const [moved, setAt] = useState<number | null>(null), at = moved ?? (picks.find((p) => p.key === 'hugin_top')?.md ?? rw.window[0]) + 10, [close, setClose] = useState(false)
+  useEffect(() => { if (asked) { setAt(asked.md); setClose(false) } }, [asked])
   const read = Math.min(base[1], Math.max(base[0], at)), mid = Math.min(extent[1] - 50, Math.max(extent[0] + 50, read)), win: [number, number] = close ? [mid - 50, mid + 50] : base
   const tv = well ? interpolatePath(well.points, [read]).tvdss[0] : NaN
   /** A curve is drawn when it is in the default layer or its track's Load box is ticked and the data has arrived. */
@@ -218,13 +224,20 @@ export function LogsView({ meta, series, picks, full, shown, onToggle, well = nu
 }
 
 // ---- panel --------------------------------------------------------------------------------------------------------------
-export function LogsPanel({ scenePicks, wells = null, completion = null, start = 'F-12', shotsFailed = false }: { scenePicks: Pick[] | null; wells?: FieldWell[] | null; completion?: CompletionWell[] | null; start?: LogWell; shotsFailed?: boolean }) {
-  const [well, setWell] = useState<LogWell>(start), fw = wells?.find((w) => w.id === well) ?? null
+export function LogsPanel({ scenePicks, wells = null, completion = null, start = 'F-12', shotsFailed = false, stage }: { stage?: LogStage; scenePicks: Pick[] | null; wells?: FieldWell[] | null; completion?: CompletionWell[] | null; start?: LogWell; shotsFailed?: boolean }) {
+  const [well, setWell] = useState<LogWell>(start)
+  useEffect(() => { if (stage) setWell(stage.well) }, [stage]) // a tour step talks about one well, whatever was chosen before
+  const fw = wells?.find((w) => w.id === well) ?? null
   const [full, setFull] = useState(false)
   const { meta, series, load } = useWellLogs(well)
   const [shown, setShown] = useState<Record<string, boolean>>({})
   useEffect(() => setShown({}), [well])
   const m = meta.status === 'ready' ? meta.data : null
+  useEffect(() => { // a tour step: its tracks and no others, and the reservoir part of the well
+    if (!stage || !m) return
+    setFull(false); setShown(Object.fromEntries(stage.tracks.map((t) => [t, true])))
+    load(tracksFor(m).filter((t) => stage.tracks.includes(t.def.id)).flatMap((t) => t.curves.map((c) => c.id)))
+  }, [stage, m]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className="fl-logs" id="logs-panel" aria-labelledby="logs-h">
       <h2 id="logs-h" className="mono fl-h">Well logs (seven wells)</h2>
@@ -233,7 +246,7 @@ export function LogsPanel({ scenePicks, wells = null, completion = null, start =
       {meta.status === 'loading' && <p className="mono fl-note" role="status">Loading well logs…</p>}
       {meta.status === 'error' && <p className="mono fl-note fl-err" role="alert">The well logs did not load ({meta.message}).</p>}
       {shotsFailed && <p className="mono fl-note fl-err" role="alert">The perforated intervals did not load, so they are not shown beside the logs.</p>}
-      {m && m.well === well && <LogsView key={well} meta={m} series={series} picks={logPicks(well, scenePicks, m, fw?.tops ?? null)} well={fw} completion={completion?.find((c) => c.id === well) ?? null} full={full} shown={shown}
+      {m && m.well === well && <LogsView key={well} meta={m} series={series} picks={logPicks(well, scenePicks, m, fw?.tops ?? null)} well={fw} completion={completion?.find((c) => c.id === well) ?? null} full={full} shown={shown} at={stage}
         onToggle={(track, ids, on) => { setShown((s) => ({ ...s, [track]: on })); if (on) load(ids) }} />}
     </section>
   )

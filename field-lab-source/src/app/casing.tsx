@@ -1,7 +1,7 @@
 // M2b: the casing drawing of one well. A straightened well: depth is length along the well and to scale; widths are drawn far too wide on purpose and say so.
 import { useState } from 'react'
 import { loadCasing } from '../data/access'
-import { agreement, KIND_TEXT, marks, shoe, topOf, type CasingDoc, type CasingWell } from '../data/casing'
+import { agreement, KIND_TEXT, marks, SEABED, shoe, topOf, type CasingDoc, type CasingWell } from '../data/casing'
 import { monthText, wellPoint, type FieldWell } from '../data/field'
 import { CLASS_TEXT, REGISTRY, swatchFor, type Labelled } from '../data/meta'
 import { spread } from './Drawing'
@@ -9,20 +9,21 @@ import { minus, useLazy, type Lazy } from './layers'
 
 const num = (v: number, d = 1) => minus(v.toLocaleString('en-US', { maximumFractionDigits: d }))
 const day = (d: string) => `${Number(d.slice(8))} ${monthText(d.slice(0, 7))}`
-const W = 400, H = 620, T = 22, B = 14, CX = 128, PX_IN = 4.1, SEABED = 146
+const W = 400, H = 620, T = 22, B = 14, CX = 128, PX_IN = 4.1
 const half = (inch: number) => (inch * PX_IN) / 2
 
 /** The drawing. `td` is the total depth, `hugin` the first Top Hugin pick. */
-export function CasingSvg({ c, td, hugin }: { c: CasingWell; td: number; hugin: number | null }) {
-  const y = (md: number) => T + ((md - 100) / (td * 1.01 - 100)) * (H - T - B), id = `cas-${c.id.replace(' ', '')}`
+export function CasingSvg({ c, td, hugin, mark, note, prefix = '' }: { c: CasingWell; td: number; hugin: number | null; mark?: [number, number]; note?: string; prefix?: string }) {
+  const y = (md: number) => T + ((md - 100) / (td * 1.01 - 100)) * (H - T - B), id = `${prefix}cas-${c.id.replace(' ', '')}`
   const ms = marks(c), ly = spread([y(SEABED), ...ms.map((m) => y(m.md))], 13.5, H - 6).slice(1)
   const wide = (md: number) => Math.max(...c.strings.flatMap((s) => s.segments.filter((g) => md >= g.top - 0.5 && md <= g.base + 0.5).map((g) => half(g.od_in))), 0)
   const holes = c.strings.filter((s) => s.hole_in && s.hole_base).sort((a, b) => b.hole_in! - a.hole_in!)
   const ticks = []; for (let d = 500; d < td; d += 500) ticks.push(d)
   return (
     <svg className="fl-sc-svg fl-cas" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-labelledby={id} data-casing={c.id}>
-      <title id={id}>Casing drawing of {c.id}. {ms.map((m) => m.text).join('; ')}. The table below lists the same depths.</title>
+      <title id={id}>Casing drawing of {c.id}. {ms.map((m) => m.text).join('; ')}. {mark ? `Marked in blue: ${note}.` : 'The table below lists the same depths.'}</title>
       <defs><pattern id={id + 'h'} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" className="cem-b" /><line x1="0" x2="0" y1="0" y2="5" className="cem" /></pattern></defs>
+      {mark && <rect className="tour-mk" x={44} width={170} y={y(mark[0]) - 3} height={Math.max(8, y(mark[1]) - y(mark[0]) + 6)} />}
       {holes.map((s, i) => <rect key={s.name} className="hole" x={CX - half(s.hole_in!)} width={2 * half(s.hole_in!)} y={y(i ? holes[i - 1].hole_base! : SEABED)} height={y(s.hole_base!) - y(i ? holes[i - 1].hole_base! : SEABED)} />)}
       {c.strings.map((s) => s.cement && s.segments.map((g) => {
         // cement fills the ring between this pipe and what is outside it: the open hole below the last shoe, the wider pipe above it

@@ -28,10 +28,10 @@ A free website for every petroleum engineering student. It has two parts:
 
 | Item | State | When |
 |---|---|---|
-| PetroBowl check fails on `main` | `docs/petrobowl-questions.md` still holds placeholder questions; the CI check flags them | next site task (separate from the Field Lab) |
-| Sidebar tile contrast (site-wide) | Found in G4, approved as a separate task | next site task |
+| PetroBowl questions | Solved 22 Dec: 30 real questions with sources, in five languages, replaced the test ones. The format is in `docs/petrobowl-questions.md` | a petroleum engineer and native speakers still have to check them |
+| Sidebar tile contrast (site-wide) | Solved 22 Dec: the tiles are darker, at least 4.9:1 | done |
 | `sources.html` entries for the Field Lab | Built in five languages, on the branch | live after the merge |
-| Merge the Field Lab branch into `main` | Branch `claude/zealous-cannon-gpvczi`, G5 built | when the owner asks, by pull request |
+| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions follow in the next pull request |
 | Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
 | Field Lab link in the site navigation, five languages | Built on 131 pages, on the branch; translations need a native check | live after the merge |
 
@@ -74,7 +74,8 @@ First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2
 - **Casing drawings:** built, 22 Dec, for all seven wells: [`field-lab/m2/M2b-casing-report.md`](field-lab/m2/M2b-casing-report.md). Approved 22 Dec.
 - **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Approved 22 Dec.
 - **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Approved 22 Dec, with six more files (DLIS) that give F-14, F-4 and F-5 full tracks too: built the same day.
-- **Formation tops per well** in the well panel: built, 22 Dec. More guided tours: open.
+- **Formation tops per well** in the well panel: built, 22 Dec.
+- **Guided tours:** two more built, 22 Dec, "How a well is built (F-14)" and "Reading the logs (F-12)": [`field-lab/m2/M2e-guided-tours-report.md`](field-lab/m2/M2e-guided-tours-report.md). With them everything planned for Milestone 2 is built; it waits for the owner's approval.
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 
 ### Milestone 3: engineering sandbox

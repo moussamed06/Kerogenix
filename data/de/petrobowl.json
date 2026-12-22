@@ -1,314 +1,344 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-22",
  "page": {
   "title": "PetroBowl-Training",
   "summary": "Ein Buzzer-Quiz auf Zeit über die sieben Fachgebiete, im Stil des studentischen PetroBowl der SPE."
  },
  "questions": [
   {
-   "id": "geo-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "geo-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "geo-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
+   "id": "geo-01",
+   "q": "Muttergesteine enthalten feste organische Substanz, die organische Lösungsmittel nicht lösen können. In der Tiefe erhitzt, liefert sie Erdöl und Erdgas. Wie heißt sie?",
+   "answer": "Kerogen",
    "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+   "explain": "Bitumen ist der Teil, den Lösungsmittel lösen können. Kerogen ist der unlösliche Teil, und aus ihm stammt der größte Teil von Erdöl und Erdgas."
   },
   {
-   "id": "geo-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
+   "id": "geo-02",
+   "q": "Viele Ölfelder liegen in einer bogenförmigen Gesteinsfalte, in deren Kern die ältesten Schichten liegen. Wie heißt eine solche Falte?",
+   "answer": "Eine Antiklinale",
+   "accept": [
+    "Antiklinale",
+    "Antikline",
+    "Sattel"
+   ],
+   "explain": "Öl und Gas steigen auf und sammeln sich unter dem Scheitel, wenn eine Deckschicht sie abdichtet. Die umgekehrte, muldenförmige Falte ist eine Synklinale."
+  },
+  {
+   "id": "geo-03",
+   "q": "Ein Erdölsystem hat fünf Elemente, die alle nötig sind, damit sich Öl oder Gas ansammeln kann. Nenne drei.",
+   "answer": "Drei von: reifes Muttergestein, Migrationsweg, Speichergestein, Falle, Deckgestein",
+   "accept": [],
+   "explain": "Alle müssen vorhanden sein, und zwar in der richtigen zeitlichen Reihenfolge. Eine Falle, die erst nach dem Durchzug des Öls entsteht, bleibt leer.",
+   "answers_pool": [
+    "Reifes Muttergestein",
+    "Migrationsweg",
+    "Speichergestein",
+    "Falle",
+    "Deckgestein"
+   ]
+  },
+  {
+   "id": "geo-04",
+   "q": "Ein Dichtelog zeigt in einem sauberen Sandstein 2,32 g/cm³. Die Matrixdichte ist 2,65 und die Fluiddichte 1,00 g/cm³. Wie groß ist die Porosität?",
+   "answer": "20 %",
+   "accept": [
+    "0,20",
+    "0,2"
+   ],
+   "explain": "Je mehr Porenraum ein Gestein hat, desto leichter ist es. Die Formel ordnet den Messwert zwischen festem Gestein und reinem Fluid ein.",
+   "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
+  },
+  {
+   "id": "res-01",
+   "q": "Welches Gesetz verknüpft die Fließrate durch ein poröses Gestein mit seiner Permeabilität, seiner Fläche, dem Druckunterschied und der Viskosität des Fluids?",
+   "answer": "Das Gesetz von Darcy",
+   "accept": [
+    "Darcy",
+    "Darcy-Gesetz"
+   ],
+   "explain": "Es wurde zuerst mit Wasser gefunden, das durch Sand floss. Die Einheit der Permeabilität, das Darcy, trägt denselben Namen."
+  },
+  {
+   "id": "res-02",
+   "q": "Sinkt der Druck in einer Öllagerstätte, beginnt gelöstes Gas irgendwann auszutreten. Wie heißt der Druck, bei dem das anfängt?",
+   "answer": "Der Blasenpunktdruck",
+   "accept": [
+    "Blasenpunkt",
+    "Sättigungsdruck",
+    "Bubble Point"
+   ],
+   "explain": "Oberhalb dieses Drucks bleibt alles Gas im Öl gelöst. Darunter bildet sich freies Gas in den Poren und konkurriert mit dem Öl."
+  },
+  {
+   "id": "res-03",
+   "q": "Nenne drei natürliche Triebmechanismen, die Öl zu einer Bohrung drücken.",
+   "answer": "Drei von: Wassertrieb, Gasausdehnung, Lösungsgastrieb, Gesteinskompaktion, Schwerkraftdränage",
+   "accept": [],
+   "explain": "Meist überwiegt einer, aber mehrere können zusammenwirken. Der Trieb hat großen Einfluss darauf, wie viel Öl gewonnen werden kann.",
+   "answers_pool": [
+    "Wassertrieb",
+    "Gasausdehnung (Gaskappentrieb)",
+    "Lösungsgastrieb",
+    "Kompaktionstrieb",
+    "Schwerkraftdränage"
+   ]
+  },
+  {
+   "id": "res-04",
+   "q": "Eine Lagerstätte ist 100 Acres groß und 50 ft mächtig. Porosität 20 %, Wassersättigung 25 %, Formationsvolumenfaktor des Öls 1,25. Wie viel Öl ist vorhanden, in Stock-Tank-Barrel? Rechne mit 7758 bbl pro Acre-Fuß.",
+   "answer": "Rund 4,65 Millionen STB",
+   "accept": [
+    "4.654.800 STB"
+   ],
+   "explain": "Das Teilen durch den Formationsvolumenfaktor rechnet Lagerstättenbarrel in Barrel an der Oberfläche um, wo das Öl sein Gas verloren hat und geschrumpft ist.",
+   "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4.654.800 STB"
+  },
+  {
+   "id": "dri-01",
+   "q": "Wie heißt beim Bohren ein ungeplanter Zufluss von Formationsfluid in das Bohrloch, wenn der Druck im Bohrloch unter den Formationsdruck fällt?",
+   "answer": "Ein Kick",
+   "accept": [
+    "Kick"
+   ],
+   "explain": "Ein Kick ist die erste Stufe eines Vorfalls der Bohrlochkontrolle. Wird er nicht erkannt und das Bohrloch nicht geschlossen, kann daraus ein Blowout werden."
+  },
+  {
+   "id": "dri-02",
+   "q": "Welche dickwandigen Rohre im unteren Teil des Bohrstrangs bringen Gewicht auf den Bohrmeißel?",
+   "answer": "Schwerstangen",
+   "accept": [
+    "Schwerstange",
+    "Drill Collars"
+   ],
+   "explain": "Sie liefern das Gewicht, sodass das dünnere Bohrgestänge darüber unter Zug bleiben kann und nicht knickt."
+  },
+  {
+   "id": "dri-03",
+   "q": "Nenne drei Aufgaben der Bohrspülung.",
+   "answer": "Drei von: Formationsdruck beherrschen, Bohrklein austragen, durchlässiges Gestein abdichten, Meißel kühlen und schmieren, hydraulische Energie übertragen, Bohrloch stabil halten",
+   "accept": [],
+   "explain": "Eine einzige Flüssigkeit erledigt das alles gleichzeitig. Eine Änderung, die einer Aufgabe hilft, kann einer anderen schaden.",
+   "answers_pool": [
+    "Formationsdruck beherrschen",
+    "Bohrklein austragen",
+    "Durchlässige Formationen abdichten",
+    "Meißel kühlen und schmieren",
+    "Hydraulische Energie zum Meißel und zu den Bohrlochwerkzeugen übertragen",
+    "Bohrloch stabil halten"
+   ]
+  },
+  {
+   "id": "dri-04",
+   "q": "Eine senkrechte Bohrung ist 10.000 ft tief und mit Spülung von 10 ppg gefüllt. Wie hoch ist der hydrostatische Druck an der Sohle in psi?",
+   "answer": "5.200 psi",
+   "accept": [
+    "5200"
+   ],
+   "explain": "Nur die senkrechte Tiefe zählt. Bei einer abgelenkten Bohrung nimmt man die wahre senkrechte Tiefe, nie die Länge entlang des Bohrlochs.",
+   "working": "P = 0,052 × 10 × 10.000 = 5.200 psi"
+  },
+  {
+   "id": "com-01",
+   "q": "Ist das Casing vor einem Ölsand zementiert, schießen Hohlladungen Tunnel durch Stahl und Zement in das Gestein. Wie heißt ein solcher Tunnel?",
+   "answer": "Eine Perforation",
+   "accept": [
+    "Perforation",
+    "Perforationen"
+   ],
+   "explain": "Casing und Zement trennen die Bohrung von der Lagerstätte. Perforationen öffnen sie wieder, nur in den Tiefen, die der Ingenieur wählt."
+  },
+  {
+   "id": "com-02",
+   "q": "Beim Hydraulic Fracturing werden mit der Flüssigkeit Sand- oder Keramikkörner eingepumpt, damit sich die Risse nicht schließen. Wie heißen diese Körner?",
+   "answer": "Stützmittel (Proppant)",
+   "accept": [
+    "Proppant",
+    "Stützmittel"
+   ],
+   "explain": "Endet das Pumpen, will das Gestein den Riss schließen. Die Körner halten ihn offen und lassen einen Weg für Öl und Gas."
+  },
+  {
+   "id": "com-03",
+   "q": "Nenne drei Aufgaben eines Produktionspackers.",
+   "answer": "Drei von: Ringraum abdichten, Abwärtsbewegung des Tubings verhindern, Tubinggewicht mittragen, Casing schützen, Zonen trennen, Flüssigkeit im Ringraum halten",
+   "accept": [],
+   "explain": "Der Packer ist eine Dichtung zwischen Tubing und Casing. Die meisten anderen Aufgaben folgen aus dieser Dichtung.",
+   "answers_pool": [
+    "Zwischen Tubing und Casing abdichten",
+    "Abwärtsbewegung des Tubings verhindern",
+    "Einen Teil des Tubinggewichts tragen",
+    "Casing vor Fördermedien und Druck schützen",
+    "Förderzonen trennen",
+    "Totpump- oder Packerflüssigkeit im Ringraum halten"
+   ]
+  },
+  {
+   "id": "com-04",
+   "q": "Ein Tubing mit 4 Zoll Innendurchmesser ist 10.000 ft lang. Wie viele Barrel fasst es? Die Kapazität in bbl/ft ist der Durchmesser im Quadrat geteilt durch 1029,4.",
+   "answer": "Rund 155 bbl",
+   "accept": [
+    "155,4 bbl",
+    "155"
+   ],
+   "explain": "Mit diesem Volumen weiß die Mannschaft, wie viel sie pumpen muss, bis die Flüssigkeit das Ende des Tubings erreicht.",
+   "working": "4² / 1029,4 = 0,01554 bbl/ft; 0,01554 × 10.000 = 155,4 ≈ 155 bbl"
+  },
+  {
+   "id": "pro-01",
+   "q": "Welcher Satz aus Ventilen und Anschlüssen sitzt oben auf einer fertigen Bohrung, lenkt und regelt den Fluss und heißt auf Englisch wie ein Winterschmuck?",
+   "answer": "Das Eruptionskreuz (Christmas Tree)",
+   "accept": [
+    "Christmas Tree",
+    "Xmas Tree",
+    "E-Kreuz",
+    "Weihnachtsbaum"
+   ],
+   "explain": "Es ersetzt den Blowout-Preventer, sobald die Bohrung fördern kann. Die Hauptabsperrventile und das Flügelventil der Förderseite können den Fluss jeweils allein stoppen."
+  },
+  {
+   "id": "pro-02",
+   "q": "Welches künstliche Förderverfahren macht die Flüssigkeitssäule im Tubing leichter, indem Gas eingepresst wird, meist über Ventile aus dem Ringraum?",
+   "answer": "Gaslift",
+   "accept": [
+    "Gas Lift",
+    "Gasliftverfahren"
+   ],
+   "explain": "Eine leichtere Säule drückt weniger auf die Bohrlochsohle, sodass mehr Flüssigkeit aus der Lagerstätte zufließt."
+  },
+  {
+   "id": "pro-03",
+   "q": "Nenne drei Verfahren der künstlichen Förderung.",
+   "answer": "Drei von: Gestängetiefpumpe, elektrische Tauchpumpe, Gaslift, hydraulische Pumpe, Plungerlift, Exzenterschneckenpumpe",
+   "accept": [],
+   "explain": "Die Wahl hängt von Tiefe, Rate, Gas und Sand in der Bohrung und der Energie vor Ort ab.",
+   "answers_pool": [
+    "Gestängetiefpumpe (Pferdekopfpumpe)",
+    "Elektrische Tauchpumpe (ESP)",
+    "Gaslift",
+    "Hydraulische Pumpe (Kolben oder Jet)",
+    "Plungerlift",
+    "Exzenterschneckenpumpe (PCP)"
+   ]
+  },
+  {
+   "id": "pro-04",
+   "q": "Eine Bohrung fördert 600 STB Flüssigkeit pro Tag. Der Lagerstättendruck ist 2.500 psi, der fließende Sohlendruck 2.000 psi. Wie groß ist der Produktivitätsindex?",
+   "answer": "1,2 STB/Tag/psi",
+   "accept": [
+    "1,2"
+   ],
+   "explain": "Der Druckunterschied heißt Drawdown. Der Index sagt, wie viel mehr die Bohrung für jedes weitere psi liefert.",
+   "working": "J = q / (pr − pwf) = 600 / (2.500 − 2.000) = 1,2 STB/Tag/psi"
+  },
+  {
+   "id": "mid-01",
+   "q": "Auf rund minus 162 Grad Celsius gekühlt, schrumpft Erdgas auf etwa ein Sechshundertstel und kann per Schiff reisen. Wie heißt diese kalte Flüssigkeit?",
+   "answer": "Flüssigerdgas",
+   "accept": [
+    "LNG",
+    "verflüssigtes Erdgas"
+   ],
+   "explain": "Minus 162 °C sind etwa minus 260 °F. Schiffe bringen Gas so dorthin, wo keine Pipeline hinführt."
+  },
+  {
+   "id": "mid-02",
+   "q": "Welches Gerät wird vom Durchfluss durch eine Pipeline geschoben und entfernt Wachs, Rost und Ablagerungen? Auf Englisch heißt es wie ein Bauernhoftier.",
+   "answer": "Ein Molch (englisch „pig“)",
+   "accept": [
+    "Molch",
+    "Pig"
+   ],
+   "explain": "Im Englischen heißt das Gerät „pig“, also Schwein. Auf Deutsch sagt man Molch, und der Vorgang heißt Molchen."
+  },
+  {
+   "id": "mid-03",
+   "q": "Rohes Erdgas wird vor dem Verkauf gereinigt. Nenne drei Stoffe außer Kohlenwasserstoffen, die entfernt werden müssen, falls sie enthalten sind.",
+   "answer": "Drei von: Wasserdampf, Kohlendioxid, Schwefelwasserstoff, Stickstoff, Schwefel, Helium",
+   "accept": [],
+   "explain": "Schwefelwasserstoff ist giftig. Wasser zusammen mit Kohlendioxid greift Stahl an, und Stickstoff senkt den Heizwert.",
+   "answers_pool": [
+    "Wasserdampf",
+    "Kohlendioxid",
+    "Schwefelwasserstoff",
+    "Stickstoff",
+    "Schwefel",
+    "Helium"
+   ]
+  },
+  {
+   "id": "mid-04",
+   "q": "Ein Rohöl hat bei 60 °F eine relative Dichte von 0,85. Wie groß ist sein API-Grad, auf ein Grad gerundet?",
+   "answer": "35 °API",
+   "accept": [
+    "35"
+   ],
+   "explain": "Die Skala läuft umgekehrt: je leichter das Öl, desto höher die Zahl. Wasser hat 10 °API.",
+   "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
+  },
+  {
+   "id": "hse-01",
+   "q": "Welches giftige Gas riecht in geringer Konzentration nach faulen Eiern, betäubt aber bei rund 100 ppm den Geruchssinn?",
+   "answer": "Schwefelwasserstoff",
+   "accept": [
+    "H2S",
+    "H₂S"
+   ],
+   "explain": "Ist der Geruch weg, heißt das nicht, dass das Gas weg ist. Darum verlassen sich Mannschaften auf Messgeräte, nicht auf die Nase."
+  },
+  {
+   "id": "hse-02",
+   "q": "Vor der Reparatur einer Pumpe schaltet jemand die Energie ab, sichert den Schalter und hängt eine Warnung daran. Wie heißt diese Sicherheitspraxis?",
+   "answer": "Lockout/Tagout (Freischalten und Sichern)",
+   "accept": [
+    "LOTO",
+    "Freischalten",
+    "Lockout Tagout"
+   ],
+   "explain": "Das Schloss verhindert, dass jemand die Maschine aus Versehen startet. Das Schild sagt, wer daran arbeitet und warum."
+  },
+  {
+   "id": "hse-03",
+   "q": "Die Rangfolge der Schutzmaßnahmen ordnet fünf Wege, mit einer Gefahr umzugehen. Nenne drei davon.",
+   "answer": "Drei von: Beseitigung, Ersatz, technische Maßnahmen, organisatorische Maßnahmen, persönliche Schutzausrüstung",
+   "accept": [],
+   "explain": "Die Gefahr zu beseitigen kommt zuerst. Schutzausrüstung kommt zuletzt, denn sie wirkt nur, wenn alle sie jedes Mal richtig tragen.",
+   "answers_pool": [
+    "Beseitigung (Elimination)",
+    "Ersatz (Substitution)",
+    "Technische Maßnahmen",
+    "Organisatorische Maßnahmen",
+    "Persönliche Schutzausrüstung (PSA)"
+   ]
+  },
+  {
+   "id": "hse-04",
+   "q": "Eine Firma hatte in einem Jahr 3 erfassungspflichtige Unfälle (recordable) bei 400.000 Arbeitsstunden. Wie hoch ist ihre Unfallrate je 200.000 Stunden?",
+   "answer": "1,5",
+   "accept": [
+    "1,5 je 200.000 Stunden"
+   ],
+   "explain": "200.000 Stunden sind ein Jahr Arbeit von 100 Vollzeitkräften. So lassen sich kleine und große Firmen vergleichen.",
+   "working": "3 × 200.000 / 400.000 = 1,5"
+  },
+  {
+   "id": "gen-01",
+   "q": "Im August 1859 stieß eine Bohrung bei Titusville in Pennsylvania in nur 69 Fuß Tiefe auf Öl und löste den ersten Ölboom der USA aus. Wer leitete die Bohrung?",
+   "answer": "Edwin Drake",
+   "accept": [
+    "Drake",
+    "Colonel Drake"
+   ],
+   "explain": "Man nannte ihn „Colonel“, aber das war kein militärischer Rang. Seine Geldgeber nutzten den Titel, um Eindruck zu machen."
+  },
+  {
+   "id": "gen-02",
+   "q": "Öl wird fast überall in Barrel gezählt, obwohl kaum noch echte Fässer benutzt werden. Wie viele US-Gallonen hat ein Barrel Öl?",
    "answer": "42",
    "accept": [
-    "42,0"
+    "42 Gallonen",
+    "zweiundvierzig"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "res-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "res-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "res-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "res-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "dri-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "dri-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "dri-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "dri-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "com-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "com-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "com-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "com-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "pro-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "pro-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "pro-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "pro-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "mid-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "mid-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "mid-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "mid-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "hse-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "hse-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "hse-p03",
-   "q": "Platzhalter-Bonus in drei Teilen für diese Kategorie. Nenne drei der vier Testbegriffe.",
-   "answer": "Drei von: Begriff eins, Begriff zwei, Begriff drei, Begriff vier",
-   "accept": [],
-   "answers_pool": [
-    "Begriff eins",
-    "Begriff zwei",
-    "Begriff drei",
-    "Begriff vier"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "hse-p04",
-   "q": "Platzhalter-Rechenaufgabe für diese Kategorie. Wie viel ist 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "gen-p01",
-   "q": "Platzhalter-Toss-up 1 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
-  },
-  {
-   "id": "gen-p02",
-   "q": "Platzhalter-Toss-up 2 für diese Kategorie. Sag laut „Testantwort“ und bewerte dich dann selbst, um Buzzer und Punkte zu testen.",
-   "answer": "Testantwort",
-   "accept": [
-    "Test"
-   ],
-   "explain": "Platzhalter-Erklärung. Die echten Fragen des Academic Author ersetzen diese hier."
+   "explain": "Das sind rund 159 Liter."
   }
  ]
 }

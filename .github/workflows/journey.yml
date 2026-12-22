@@ -4,8 +4,9 @@ name: Journey
 on:
   pull_request:
     paths: &paths ['journey-source/**', 'journey/**', '_template.html', 'assets/js/petropath.js', '.github/workflows/journey.yml']
+  workflow_dispatch:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths: *paths
 
 permissions:
