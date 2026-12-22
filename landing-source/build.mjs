@@ -13,7 +13,7 @@ for(const [lang,t] of Object.entries(TEXT)){const en=lang==='en',file=path.join(
  <div class="stage" id="stage">
   <div class="art" aria-hidden="true">
    <div class="sc" id="s1">
-    ${L('s1-sky')}<p class="word" id="word">Kerogenix</p>${L('s1-mid')}${S('rig-base')}
+    ${L('s1-sky')}<p class="word" id="word">Kerogenix</p>${L('s1-mid')}<canvas class="sp" id="rigA"></canvas>
    </div>
    <div class="sc" id="floor0">${S('deck')}<i id="pit"></i></div>
    <div class="sc" id="s2">
@@ -25,7 +25,7 @@ for(const [lang,t] of Object.entries(TEXT)){const en=lang==='en',file=path.join(
     <div class="col" id="tool">${S('pipe').repeat(3)}${S('bit26')}</div>
     <div class="col" id="shots"></div><div class="col" id="lin"></div><div class="col" id="jets"></div>
    </div>
-   <div class="sc" id="floor">${S('bore')}${S('table')}${S('rig-mast')}</div>
+   <div class="sc" id="floor">${S('bore')}${S('table')}<canvas class="sp" id="rigB"></canvas></div>
    ${img('id="near1" data-l="s1-near"')}
   </div>
   <article class="say" id="t1">
@@ -67,7 +67,7 @@ ${t.g.map((x,i)=>`     <li><a href="specialties/${G[i]}.html"><img data-s="g${i+
 ${mk.map(([a,b,c])=>`    <li><a href="#${a}" data-go="${b}"><span>${lang==='ar'?num(c):c}</span></a></li>`).join('\n')}
    </ol><i id="mark"></i>
   </nav>
-  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 ${t.m}</output><button type="button" id="auto" aria-pressed="false" data-on="${t.stop}" data-off="${t.auto}">${t.auto}</button><button type="button" id="snd" aria-pressed="false" aria-label="${t.sound}" title="${t.sound}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></div>
+  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 ${t.m}</output><button type="button" id="auto" aria-pressed="false" data-on="${t.stop}" data-off="${t.auto}">${t.auto}</button><button type="button" id="spd" data-word="${t.speed}" aria-label="${t.speed} 1×" title="${t.speed}">1×</button><button type="button" id="snd" data-src="${up}assets/audio/journey.mp3" aria-pressed="false" aria-label="${t.music}" title="${t.music}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button></div>
  </div>
 </section>
 
@@ -91,5 +91,6 @@ ${mk.map(([a,b,c])=>`    <li><a href="#${a}" data-go="${b}"><span>${lang==='ar'?
  const a=h.indexOf('<main id="main"'),b=h.indexOf('</footer>',a);if(a<0||b<0)throw Error(file);h=h.slice(0,a)+page+h.slice(b+9);
  if(!h.includes('css/trip.css'))h=h.replace(/(<link rel="stylesheet" href="([^"]*)css\/home\.css">)/,'$1\n<link rel="stylesheet" href="$2css/trip.css">');
  h=h.replace(/<script src="([^"]*)js\/home\.js" defer><\/script>/,'<script src="$1js/fields.js" defer></script>\n<script src="$1js/trip.js" defer></script>');
+ h=h.replace(/(?:<script src="[^"]*js\/rig3d\.js" defer><\/script>\n)?<script src="([^"]*)js\/trip\.js" defer><\/script>/,'<script src="$1js/rig3d.js" defer></script>\n<script src="$1js/trip.js" defer></script>');
  h=h.replace(/family=Inter:wght@[\d;]+/,'family=Inter:wght@400;500;600;700;800').replace(/IBM\+Plex\+Sans\+Arabic:wght@[\d;]+/,'IBM+Plex+Sans+Arabic:wght@300;400;500;600;700');
  fs.writeFileSync(file,h);console.log(lang,(h.length/1024).toFixed(0)+' KB')}

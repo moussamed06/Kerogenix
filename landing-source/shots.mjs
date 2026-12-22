@@ -7,6 +7,6 @@ const ps=(A.p||'0,.1,.16,.2,.24,.28,.31,.385,.46,.52,.58,.63,.69,.76,.8,.84,.88,
 const b=await chromium.launch();
 try{await Promise.all((A.size||'desk,phone').split(',').map(async z=>{const [w,h]=SZ[z],pg=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:+(A.dpr||1),colorScheme:A.night?'dark':'light',reducedMotion:A.rm?'reduce':'no-preference',isMobile:z==='phone',hasTouch:z==='phone'});
   pg.on('pageerror',e=>console.log(z,'ERR',e.message));pg.on('response',r=>{if(r.status()>=400&&r.url().includes('127.0.0.1'))console.log(z,r.status(),r.url())});
-  await pg.goto(`http://127.0.0.1:${port}/${A.lang?A.lang+'/':''}index.html`,{waitUntil:'domcontentloaded'});await pg.waitForSelector('html[data-ready]',{state:'attached',timeout:40000});
+  await pg.goto(`http://127.0.0.1:${port}/${A.lang?A.lang+'/':''}index.html`,{waitUntil:'domcontentloaded'});await pg.waitForSelector('html[data-ready]',{state:'attached',timeout:15000});
   for(const p of ps){await pg.evaluate(p=>TRIP.at(p),p);await pg.waitForTimeout(120);await pg.screenshot({path:`${out}/${z}${A.night?'-night':''}-${String(Math.round(p*1000)).padStart(4,'0')}.png`})}}))}
 finally{await b.close();srv.kill()}
