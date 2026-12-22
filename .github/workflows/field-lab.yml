@@ -155,20 +155,21 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Check out the approved baseline build
         run: git worktree add --detach ${{ runner.temp }}/base "$(node -p "require('../docs/bench/ci-baseline.json').commit")"
-      # M1 load, tier 0, 1920x1080: lighter cases sit at the 60 fps cap on fast runners, which hides regressions.
+      # M1 load, tier 0, 1280x720: a run draws 1,800 frames, and at 1920x1080 (0.28 to 0.77 s a frame) it passed the
+      # 30-minute limit on slow runners. Every run here stays far above the 60 fps cap, which would hide regressions.
       # G45-0-CI2 (approved 2026-12-18): three interleaved runs per build, medians compared (bench-compare.mjs).
       - name: Baseline build, run 1
-        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
       - name: New build, run 1 (also checks draw calls, triangles, JS, transfer and memory)
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-1.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-1.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1280x720
       - name: Baseline build, run 2
-        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
       - name: New build, run 2
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
       - name: Baseline build, run 3
-        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
       - name: New build, run 3
-        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1280x720
       - name: Compare medians on the same runner
         run: node scripts/bench-compare.mjs --base ${{ runner.temp }}/base-1.json,${{ runner.temp }}/base-2.json,${{ runner.temp }}/base-3.json --new ${{ runner.temp }}/new-1.json,${{ runner.temp }}/new-2.json,${{ runner.temp }}/new-3.json --out ${{ runner.temp }}/regression.json
       - uses: actions/upload-artifact@v4
