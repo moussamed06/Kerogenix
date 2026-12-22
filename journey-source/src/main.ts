@@ -2,7 +2,7 @@ import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { cameraAt, captionAt, clamp01, followAt, parcelAt, secondsAt, PARTS, STILLS, STOPS, TAGS, TOTAL, uAt, type V3 } from './route'
+import { bitAt, cameraAt, captionAt, clamp01, followAt, parcelAt, secondsAt, PARTS, STILLS, STOPS, TAGS, TOTAL, uAt, type V3 } from './route'
 import { NOTES, SITE } from './notes'
 import { World } from './world'
 
@@ -101,7 +101,7 @@ if (renderer) {
     } else ctl.update()
     first = false; world.xray(x); world.update(u, clock, cam, p, ctl.target); r.render(world.scene, cam)
     words(u); rects.length = 0; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; if (u < 8.6) place(mine, p, 16, -34); else mine.style.display = 'none'
-    TAGS.forEach((t, i) => { if (u >= t.from && u <= t.to) place(pool[i], t.at, 14, -12); else pool[i].style.display = 'none' })
+    TAGS.forEach((t, i) => { if (u >= t.from && u <= t.to) place(pool[i], t.bit === undefined ? t.at : [t.at[0], t.bit - bitAt(u), t.at[2]], 14, -12); else pool[i].style.display = 'none' })
     // resolution follows the frame time: down when it drops, back up slowly
     if (raw < 400) { slow = raw > 24 ? slow + 1 : Math.max(0, slow - 1); fast = raw < 14 ? fast + 1 : 0 }
     if (slow > 40 && ratio > 0.7) { ratio = Math.max(0.7, ratio * 0.8); slow = 0; size() } else if (fast > 400 && ratio < Math.min(devicePixelRatio, 2)) { ratio = Math.min(devicePixelRatio, 2, ratio * 1.15); fast = 0; size() }

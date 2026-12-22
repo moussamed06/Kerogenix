@@ -13,9 +13,9 @@ const PIPE = [0.075, 0.12], COLLAR = [0.06, 0.2], CAS1 = [0.45, 0.5], CAS2 = [0.
 export class Early {
   root = new THREE.Group()
   private rig = new THREE.Group(); private block = new THREE.Group(); private bop = new THREE.Group(); private diverter = new THREE.Group(); private tree = new THREE.Group(); private line = new THREE.Group(); private head = new THREE.Group(); private bit = new THREE.Group(); private collars!: THREE.Mesh
-  private wall1!: THREE.Mesh; private wall2!: THREE.Mesh; private floor1!: THREE.Mesh; private string!: THREE.Mesh; private joints!: THREE.InstancedMesh; private above!: THREE.Mesh; private aboveJoints!: THREE.InstancedMesh; private fluid!: THREE.Mesh
+  private wall1!: THREE.Mesh; private wall2!: THREE.Mesh; private floor1!: THREE.Mesh; private string!: THREE.Mesh; private joints!: THREE.InstancedMesh; private above!: THREE.Mesh; private aboveJoints!: THREE.InstancedMesh; private fluid!: THREE.Mesh; private plug!: THREE.Mesh
   private cas1!: THREE.Mesh; private cem1!: THREE.Mesh; private cas2!: THREE.Mesh; private cem2!: THREE.Mesh; private tub!: THREE.Mesh; private pack!: THREE.Group; private drops!: THREE.InstancedMesh; private seeds: number[][] = []
-  private F = { uD: U.uD, uT: U.uT, uBit: { value: 0 }, uBase: { value: 0.6 }, uState: { value: new THREE.Vector4() }, uRise: { value: -30 } }
+  private F = { uD: U.uD, uT: U.uT, uBit: { value: 0 }, uBase: { value: 0.6 }, uState: { value: new THREE.Vector4() }, uRise: { value: -30 }, uIn: { value: 0 } }
   private steel!: THREE.MeshStandardMaterial; private m!: Record<'white' | 'blue' | 'dark' | 'zinc' | 'sand' | 'red' | 'rubber' | 'pipe' | 'concrete' | 'deck', THREE.MeshStandardMaterial>
 
   constructor(private shell: Add) {
@@ -46,7 +46,7 @@ export class Early {
   private section() {
     const cement = shade(new THREE.MeshStandardMaterial({ color: 0xa9a9a4, roughness: 0.95 }), { uPerf: U.uPerf }, PERF_GLSL, ' float n=fbm(P*14.); diffuseColor.rgb*=.8+.34*n; hgt=n*.02; float tn=tunnel(P); if(tn>0.) diffuseColor.rgb=vec3(.03,.018,.01);')
     this.cas1 = this.mesh(halfTube(CAS1[0], CAS1[1], 1), this.steel); this.cem1 = this.mesh(halfTube(CAS1[1], WELL.r1, 1), cement)
-    this.cas2 = this.mesh(halfTube(CAS2[0], CAS2[1], 1), this.steel); this.cem2 = this.mesh(halfTube(CAS2[1], WELL.r2, 1), cement)
+    this.cas2 = this.mesh(halfTube(CAS2[0], CAS2[1], 1), this.steel); this.cem2 = this.mesh(halfTube(CAS2[1], WELL.r2, 1), cement); this.plug = this.mesh(halfTube(0.001, CAS2[0], 1), cement)
     this.string = this.mesh(halfTube(PIPE[0], PIPE[1], 1, 20), this.steel); this.tub = this.mesh(halfTube(TUB[0], TUB[1], 1, 20), this.steel)
     this.joints = new THREE.InstancedMesh(halfTube(PIPE[0], PIPE[1] + 0.035, 0.26, 18), this.steel, 12); this.joints.frustumCulled = false; this.root.add(this.joints)
     this.above = this.mesh(new THREE.CylinderGeometry(PIPE[1], PIPE[1], 1, 20).translate(0, 0.5, 0), this.steel); this.aboveJoints = new THREE.InstancedMesh(new THREE.CylinderGeometry(PIPE[1] + 0.035, PIPE[1] + 0.035, 0.26, 20), this.steel, 5); this.aboveJoints.frustumCulled = false; this.root.add(this.aboveJoints)
@@ -60,10 +60,10 @@ export class Early {
       const put = (g: THREE.BufferGeometry, m: THREE.Material) => k.put(g.applyQuaternion(q).translate(X * 0.52, 0.5, Z * 0.52), m)
       put(cone, this.m.dark); put(mergeGeometries(teeth), tooth); k.put(new THREE.BoxGeometry(0.3, 0.8, 0.46), body, [X * 0.8, 0.72, Z * 0.8], [0, -a, 0]); k.cyl(this.m.dark, 0.09, 0.2, [Math.cos(a + 1.05) * 0.5, 0.84, Math.sin(a + 1.05) * 0.5])
     }
-    k.flush(this.bit); this.root.add(this.bit)
+    k.flush(this.bit); this.bit.traverse((o) => { o.castShadow = false }); this.root.add(this.bit) // its shadow on the rock would read as a second cut
     // everything liquid in the hole, on one plane: mud, then well fluid, then oil
     const mud = shade(new THREE.MeshStandardMaterial({ roughness: 0.55 }), this.F, `
-uniform vec2 uD; uniform float uT,uBit,uRise,uBase; uniform vec4 uState; // string in, casing 1 depth, casing 2 depth, tubing depth
+uniform vec2 uD; uniform float uT,uBit,uRise,uBase,uIn; uniform vec4 uState; // string in, casing 1 depth, casing 2 depth, tubing depth
 float chev(float x,float y){ float v=fract(y*1.5-abs(x)*2.6); return smoothstep(.0,.04,v)*(1.-smoothstep(.1,.16,v)); }`, `
  float ax=abs(P.x), wall=P.y>-min(uD.x,${WELL.shoe}.)?${WELL.r1}:${WELL.r2}; if(-P.y<uState.y) wall=${CAS1[0]}; if(-P.y<uState.z) wall=${CAS2[0]};
  if(ax>wall||-P.y>uD.x) discard;
@@ -71,7 +71,7 @@ float chev(float x,float y){ float v=fract(y*1.5-abs(x)*2.6); return smoothstep(
  float below=P.y+uBit; bool col=below<uBase+2.7&&below>uBase; float ro=col?${COLLAR[1]}:${PIPE[1]}, ri=col?${COLLAR[0]}:${PIPE[0]};
  if(uState.x>.5&&P.y>-uBit){ if(ax<ri){ float a=chev(P.x*1.6,-(-P.y*1.-uT*1.3)); c=mix(c*1.15,vec3(.3,.5,.6),a*.8); } else if(ax<ro&&below>uBase) discard;
    else { float mid=(ro+wall)*.5, a=chev(ax-mid,-P.y+uT*.55); c=mix(c,vec3(.34,.55,.66),a*.4*step(abs(ax-mid),(wall-ro)*.42)); vec2 q=vec2(P.x,P.y-uT*.55*.67)/.075, id=floor(q); vec2 h=vec2(h31(vec3(id,1.)),h31(vec3(id,7.))); float d=length((fract(q)-.5-(h-.5)*.5)*vec2(1.,1.35)); c=mix(c,mix(vec3(.5,.4,.27),vec3(.13,.15,.16),step(.55,h.y)),step(.5,h.x)*(1.-smoothstep(.2+.1*h.y,.26+.1*h.y,d))); } }
- if(uState.w>0.){ c=mix(c,vec3(.23,.3,.33),.8); if(ax<${TUB[1]}&&-P.y<uState.w){ if(ax>${TUB[0]}) discard; } bool inTub=ax<${TUB[0]}&&-P.y<uState.w, sump=-P.y>${WELL.packer}; if((inTub||sump)&&P.y<uRise){ c=vec3(.052,.024,.010)*(1.+1.1*fbm(vec3(P.x*22.,(P.y-uT*1.6)*4.,2.))); rgh=.5; } }
+ if(uState.w>0.){ c=mix(c,vec3(.23,.3,.33),.8); if(ax<${TUB[1]}&&-P.y<uState.w){ if(ax>${TUB[0]}) discard; } bool inTub=ax<${TUB[0]}&&-P.y<uState.w, sump=-P.y>${WELL.packer}; float way=sump&&!inTub?smoothstep(-.06,.06,uIn*1.25-.12-fbm(vec3(P.x*7.,(P.y-uT*1.1)*1.6,3.)))*step(-23.92,P.y):step(P.y+.5*fbm(vec3(P.x*9.,uT*2.,5.)),uRise); if((inTub||sump)&&way>0.){ vec3 oil=vec3(.052,.024,.010)*(1.+1.1*fbm(vec3(P.x*22.,(P.y-uT*1.6)*4.,2.))); c=mix(c,oil,way); rgh=.5; } }
  else if(uState.z>${WELL.deep}.-.5) c=mix(c,vec3(.23,.3,.33),.6);
  diffuseColor.rgb=c*(.8+.4*n)*mix(1.,.72,smoothstep(.6,1.,ax/wall));`.replace(/24\.4\./g, '24.4'))
     this.fluid = this.mesh(new THREE.PlaneGeometry(2 * WELL.r1, WELL.deep + 0.2).translate(0, -(WELL.deep + 0.2) / 2, -0.012), mud); this.fluid.castShadow = false
@@ -159,11 +159,11 @@ float chev(float x,float y){ float v=fract(y*1.5-abs(x)*2.6); return smoothstep(
     len(this.wall1, 0, Math.min(D, WELL.shoe)); len(this.wall2, WELL.shoe, D); this.floor1.visible = D > 0; this.floor1.position.y = -D; this.floor1.scale.setScalar(D > WELL.shoe + 0.01 ? WELL.r2 / WELL.r1 : 1)
     // casing goes in from the top; cement comes up around it from the bottom
     const c1 = WELL.shoe * smooth(1.33, 1.355, u), k1 = smooth(1.35, 1.385, u), c2 = WELL.deep * smooth(1.805, 1.845, u), k2 = smooth(1.845, 1.9, u), tb = WELL.tail * smooth(1.9, 1.94, u)
-    len(this.cas1, 0, c1); len(this.cem1, WELL.shoe * (1 - k1), k1 > 0 ? WELL.shoe : 0); len(this.cas2, 0, c2); len(this.cem2, WELL.deep - (WELL.deep - 5.6) * k2, k2 > 0 ? WELL.deep : 0); len(this.tub, 0, tb)
+    len(this.cas1, 0, c1); len(this.cem1, WELL.shoe * (1 - k1), k1 > 0 ? WELL.shoe : 0); len(this.cas2, 0, c2); len(this.cem2, WELL.deep - (WELL.deep - 5.6) * k2, k2 > 0 ? WELL.deep : 0); len(this.tub, 0, tb); len(this.plug, WELL.deep - 0.38 * smooth(1.85, 1.885, u), u > 1.85 ? WELL.deep : 0)
     this.pack.visible = tb > 1; this.pack.position.y = -(tb - (WELL.tail - WELL.packer))
     // string, bit and the parts in the derrick
     const on = u > 1 && u < 1.812, r = D > WELL.shoe + 0.01 || u > 1.4 ? WELL.r2 : WELL.r1, drill = (u > 1.13 && u < 1.305) || (u > 1.48 && u < 1.755), y = -bit
-    this.bit.visible = on; this.bit.scale.set(r * 0.96, r * 0.96, r * 0.96); this.bit.position.y = y; this.bit.rotation.y = drill ? t * 3 : 0.4
+    this.bit.visible = on; this.bit.scale.set(r * 0.96, r * 0.96, r * 0.96); this.bit.position.y = y; this.bit.rotation.y = drill ? -t * 3 : 0.4
     const base = y + r * 1.42, topY = base + 2.7; this.collars.position.y = topY; this.collars.visible = on && y < 0; this.collars.scale.y = Math.min(1, Math.max(0.01, (Math.min(0, topY) - base) / 2.7)); if (topY > 0) this.collars.position.y = 0
     len(this.string, 0, on ? Math.max(0, -topY) : 0)
     let n = 0; for (let j = 0; j < 12; j++) { const Yj = topY + j * 2.05; if (Yj < -0.3) { this.joints.setMatrixAt(n++, M.makeTranslation(0, Yj + 0.26, 0.003)) } } this.joints.count = n; this.joints.visible = on && n > 0; this.joints.instanceMatrix.needsUpdate = true
@@ -172,12 +172,12 @@ float chev(float x,float y){ float v=fract(y*1.5-abs(x)*2.6); return smoothstep(
     const going = on ? PIPE[1] : u > 1.33 && u < 1.356 ? CAS1[1] : u > 1.8 && u < 1.846 ? CAS2[1] : u > 1.895 && u < 1.975 ? TUB[1] : 0
     this.above.visible = going > 0; const foot = on ? Math.max(0, base) : 0; this.above.scale.set(going / PIPE[1] || 1, Math.max(0.01, by - foot), going / PIPE[1] || 1); this.above.position.y = foot
     n = 0; if (on) for (let j = 0; j < 16; j++) { const Yj = topY + j * 2.05; if (Yj > FLOOR && Yj < by && n < 5) this.aboveJoints.setMatrixAt(n++, M.makeTranslation(0, Yj + 0.13, 0)) } this.aboveJoints.count = n; this.aboveJoints.visible = n > 0; this.aboveJoints.instanceMatrix.needsUpdate = true
-    this.F.uBit.value = bit; this.F.uBase.value = r * 1.42; this.F.uState.value.set(on ? 1 : 0, c1, c2, tb); this.F.uRise.value = u < 2.3 ? -40 : -24.4 + 1.8 * smooth(2.3, 2.42, u) + 24.8 * smooth(2.46, 2.78, u); this.fluid.visible = D > 0
+    this.F.uBit.value = bit; this.F.uBase.value = r * 1.42; this.F.uState.value.set(on ? 1 : 0, c1, c2, tb); this.F.uRise.value = u < 2.44 ? -40 : -21.4 + 22 * smooth(2.44, 2.78, u); this.F.uIn.value = smooth(2.34, 2.52, u); this.fluid.visible = D > 0
     // surface: first the diverter, after the first casing the blowout preventer, then the tree; then the rig leaves
     const bopOn = smooth(1.375, 1.4, u), off = smooth(1.95, 1.975, u), treeOn = smooth(1.98, 2.02, u), gone = smooth(2.05, 2.16, u)
     this.diverter.visible = u > 1.02 && u < 1.35; this.head.visible = u > 1.35; this.bop.visible = bopOn > 0 && off < 1; this.bop.position.set(-3.2 * (1 - bopOn) - 3.2 * off, 0.12 * Math.sin(Math.PI * Math.max(bopOn % 1, off % 1)), -1.6 * (1 - bopOn) - 1.6 * off); this.tree.visible = treeOn > 0; this.tree.position.y = 0
     this.tree.children.forEach((o) => { o.position.z = -3 * (1 - treeOn) })
-    const lineOn = smooth(2.1, 2.16, u); this.line.visible = lineOn > 0; this.line.position.y = -3.2 * (1 - lineOn)
+    const lineOn = smooth(2.1, 2.16, u); this.line.visible = lineOn > 0; this.line.position.z = -9 * (1 - lineOn)
     this.rig.visible = u > 0.9 && gone < 1; this.rig.position.set(-46 * gone, 0, -8 * gone)
     // droplets leave the source rock, rise through the layers above it and gather under the cap rock
     const go = u > 0.26 && u < 0.7; this.drops.visible = go

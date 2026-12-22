@@ -232,5 +232,14 @@ def flow():
         if i < 3: a = x + w + 1.4; b += L(a, 1, a + 3.6, 1, INK, .3) + P([(a + 2.8, .3), (a + 3.8, 1), (a + 2.8, 1.7)], INK, .3)
     return svg(174, 50, b, 'Data path from the source files to the browser')
 
+def recall():
+    """The flashcard levels, drawn as a casing scheme: one string per level, days until the card returns below it."""
+    lv = [('Surface', 0), ('30 in conductor', 1), ('20 in surface', 3), ('13 3/8 in casing', 7), ('9 5/8 in casing', 16), ('7 in liner', 35), ('Pay zone', 90)]
+    W, H, top, k = 174, 62, 9, .42; b = L(0, top, W, top, INK, .25)
+    for i, (n, d) in enumerate(lv):
+        x = 2 + i * 25.2; y = top + d * k; last = i == 6; b += T(x, 5.5, n, c=INK, w=600)
+        if d: b += R(x, top, 9, y - top, R1 if last else B1) + L(x, top, x, y, INK, .35) + L(x + 9, top, x + 9, y, INK, .35) + P([(x, y), (x - 1.2, y), (x, y - 1.8)], INK, .1, INK, True) + P([(x + 9, y), (x + 10.2, y), (x + 9, y - 1.8)], INK, .1, INK, True)
+        b += T(x, y + 5, 'today' if not d else f'{d} day' + ('s' if d > 1 else ''), c=INK, z=2.9)
+    return svg(W, H, b, 'Seven flashcard levels with waits of 0, 1, 3, 7, 16, 35 and 90 days')
 def shot(path, box=None, w=1500):
     im = Image.open(DOCS / path).convert('RGB'); im = im.crop(box) if box else im; im.thumbnail((w, 9999), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'JPEG', quality=88); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()

@@ -2,7 +2,7 @@
 // u is the place in the story: stop 1 is 0 to 1, stop 9 is 8 to 9. World units are model units, not metres: the model is not to scale.
 export type V3 = [number, number, number]
 export interface Key<T> { u: number; v: T }
-export interface Tag { text: string; at: V3; from: number; to: number; water?: boolean; note?: string }
+export interface Tag { text: string; at: V3; from: number; to: number; water?: boolean; note?: string; /** height above the bit: the tag travels with it */ bit?: number }
 
 export const STOPS = ['Reservoir', 'Drilling', 'Production', 'Separation', 'Transport', 'Refinery', 'Conversion and blending', 'Distribution', 'Car'] as const
 /** Seconds each stop takes in the automatic run. */
@@ -71,7 +71,7 @@ export const WIDE: Omit<Shot, 'u'> = { pos: [118, 78, 232], look: [121, -8, -6] 
 export const SHOTS: Shot[] = [
   { u: 0, ...WIDE }, { u: 0.09, ...WIDE },
   { u: 0.36, pos: [3, -15, 34], look: [-1, -25, 0] }, { u: 0.6, pos: [0, -18, 24], look: [-1.6, -23.6, 0] }, { u: 0.76, pos: [-2, -22.75, 3.2], look: [-2.2, -23.12, 0] }, { u: 1.0, pos: [-1.95, -22.9, 2.3], look: [-2.15, -23.1, 0] },
-  { u: 1.12, pos: [13, 6.2, 25], look: [-1.6, 5, 0] }, { u: 1.2, pos: [6.5, 0.6, 14], look: [-0.2, -1.6, 0] }, { u: 1.31, pos: [4, -3.4, 10.5], look: [0, -4.6, 0] }, { u: 1.39, pos: [4.6, 0.2, 10.5], look: [0, -1.4, 0] }, { u: 1.49, pos: [3.4, -5.6, 9], look: [0, -7, 0] }, { u: 1.6, pos: [2.6, -13, 6.4], look: [0, -14.6, 0] }, { u: 1.74, pos: [2.2, -22, 6], look: [0, -23.3, 0] }, { u: 1.9, pos: [2.2, -20.6, 5.8], look: [0, -21.9, 0] }, { u: 1.95, pos: [2.2, -19.4, 5.8], look: [0, -20.6, 0] }, { u: 2.04, pos: [9, 4.6, 17], look: [0.2, 2.6, 0] }, { u: 2.14, pos: [5.4, 3.2, 10], look: [0.4, 1.3, 0] },
+  { u: 1.12, pos: [13, 6.2, 25], look: [-1.6, 5, 0] }, { u: 1.2, pos: [6.5, 0.6, 14], look: [-0.2, -1.6, 0] }, { u: 1.31, pos: [4, -3.4, 10.5], look: [0, -4.6, 0] }, { u: 1.42, pos: [4.6, 1.3, 10.5], look: [0, -0.3, 0] }, { u: 1.51, pos: [3.4, -5.6, 9], look: [0, -7, 0] }, { u: 1.6, pos: [3, -11, 9], look: [0, -12.7, 0] }, { u: 1.74, pos: [2.2, -22, 6], look: [0, -23.3, 0] }, { u: 1.9, pos: [2.2, -20.6, 5.8], look: [0, -21.9, 0] }, { u: 1.95, pos: [2.2, -19.4, 5.8], look: [0, -20.6, 0] }, { u: 2.04, pos: [9, 4.6, 17], look: [0.2, 2.6, 0] }, { u: 2.14, pos: [5.4, 3.2, 10], look: [0.4, 1.3, 0] },
   { u: 2.23, pos: [1.2, -21.4, 5.4], look: [-0.4, -22.5, 0] }, { u: 2.36, pos: [-0.9, -22.2, 3.6], look: [-1.5, -22.8, 0] }, { u: 2.5, pos: [0.3, -21.8, 4.2], look: [-0.4, -22.4, 0] }, { u: 2.56, pos: [1.4, -20.2, 5], look: [0, -21.3, 0] }, { u: 2.74, pos: [2.8, -2.2, 7], look: [0.1, -3.6, 0] }, { u: 2.81, pos: [3.2, 2.9, 6.4], look: [0.6, 1.3, 0] }, { u: 3.0, pos: [10, 5, 13], look: [8, 1, -2] },
   { u: 3.22, pos: [16, 4.4, 8], look: [16, 2.1, -2.5] }, { u: 3.7, pos: [18.8, 4, 7], look: [18, 2, -2.5] }, { u: 3.95, pos: [28, 7, 16], look: [32, 1, -3] },
   { u: 4.12, pos: [42, 6, 14], look: [42, 1, -3] }, { u: 4.32, pos: [66, 9, 20], look: [66, 1.5, -4] }, { u: 4.56, pos: [87, 8, 22], look: [89, 0.6, -4] }, { u: 4.76, pos: [106, 13, 32], look: [108, 0, -4] }, { u: 4.95, pos: [131, 9, 22], look: [133, 1.5, -3] },
@@ -104,21 +104,21 @@ export const STILLS = [0.88, 1.62, 2.84, 3.55, 4.56, 5.62, 6.5, 7.72, 8.6] as co
 // ---- words ---------------------------------------------------------------------------------------------------
 export const CAPTIONS: { u: number; text: string }[] = [
   { u: 0, text: 'This is the whole route: from rock deep underground to a car engine.' },
-  { u: 0.28, text: 'Buried deep, the source rock warms up. Remains of tiny sea life in it turn into oil.' },
+  { u: 0.28, text: 'Buried deep, the source rock warms up. Some of the remains of tiny sea life in it turn into oil.' },
   { u: 0.45, text: 'Oil is lighter than water, so it rises until the cap rock stops it.' },
   { u: 0.7, text: 'It sits in tiny pores between sand grains, not in an underground lake.' },
   { u: 1.03, text: 'A rig turns a long steel pipe with a drill bit at its end.' },
   { u: 1.17, text: 'Mud goes down inside the pipe and comes back up around it, carrying the rock chips.' },
-  { u: 1.315, text: 'The first steel casing is cemented in. It protects fresh water near the surface.' },
-  { u: 1.4, text: 'Safety valves go on top: the blowout preventer. It can shut the well in.' },
+  { u: 1.315, text: 'Surface casing, a wide steel pipe, is cemented in. It protects fresh water near the surface.' },
+  { u: 1.4, text: 'Large valves go on top: the blowout preventer. It can shut the well in.' },
   { u: 1.49, text: 'A smaller bit goes through the casing and drills on, down into the reservoir.' },
-  { u: 1.77, text: 'A second casing is cemented to the bottom, so the hole stays open and sealed.' },
+  { u: 1.77, text: 'A longer, narrower casing is cemented in, so the hole stays open and sealed.' },
   { u: 1.895, text: 'A thinner pipe goes inside: the tubing. The oil will travel up through it.' },
   { u: 2.0, text: 'The rig moves on. A set of valves, the Christmas tree, now controls the well.' },
-  { u: 2.2, text: 'Small charges shoot holes through steel and cement into the rock: perforations.' },
+  { u: 2.2, text: 'Small charges, lowered on a cable through the tubing, shoot holes into the rock: perforations.' },
   { u: 2.36, text: 'The pressure in the rock pushes the oil through the pores into the well.' },
   { u: 2.56, text: 'The oil rises up the tubing to the surface.' },
-  { u: 2.8, text: 'The tree’s valves and choke set how fast the well flows.' },
+  { u: 2.8, text: 'The tree’s valves open or shut the well. The choke sets how fast it flows.' },
   { u: 3.0, text: 'What comes up is a mix of oil, gas and water.' },
   { u: 3.26, text: 'The separator lets gas rise and water sink. The oil spills over a wall and leaves on its own.' },
   { u: 3.86, text: 'A pipeline carries the oil away. Pumps keep it moving.' },
@@ -147,9 +147,9 @@ export const TAGS: Tag[] = [
   { text: 'Sand grain', at: [-2.5, -22.86, 0], from: 0.78, to: 1.02, note: 'pore' }, { text: 'Water film', at: [-2.42, -23.4, 0], from: 0.8, to: 1.02, water: true, note: 'film' },
   { text: 'Derrick', at: [0.9, 9.6, 0], from: 1.05, to: 1.17, note: 'derrick' }, { text: 'Mud tanks', at: [-7.4, 1.5, -3], from: 1.07, to: 1.16, note: 'mud' },
   { text: 'Fresh water layer', at: [1.6, -3.4, 0], from: 1.2, to: 1.38, water: true }, { text: 'Mud goes down', at: [0.02, -1.9, 0], from: 1.2, to: 1.3, water: true, note: 'mud' }, { text: 'Mud and rock chips rise', at: [0.42, -4.6, 0], from: 1.23, to: 1.31, water: true, note: 'mud' }, { text: 'Surface casing', at: [0.5, -4.4, 0], from: 1.36, to: 1.54, note: 'casing' }, { text: 'Blowout preventer', at: [0.42, 0.95, 0.1], from: 1.375, to: 1.45, note: 'bop' },
-  { text: 'Drill pipe', at: [0.1, -13, 0], from: 1.56, to: 1.65, note: 'pipe' }, { text: 'Annulus: the gap around the pipe', at: [0.3, -14.4, 0], from: 1.55, to: 1.67, water: true, note: 'mud' }, { text: 'Drill collar', at: [0.18, -22.2, 0], from: 1.735, to: 1.758, note: 'collar' }, { text: 'Bit', at: [0.3, -24.1, 0.2], from: 1.735, to: 1.762, note: 'bit' },
+  { text: 'Drill pipe', at: [0.1, 0, 0], bit: 3.75, from: 1.55, to: 1.65, note: 'pipe' }, { text: 'Annulus: the gap around the pipe', at: [0.3, 0, 0], bit: 1.9, from: 1.55, to: 1.7, water: true, note: 'mud' }, { text: 'Drill collar', at: [0.18, -22.2, 0], from: 1.735, to: 1.758, note: 'collar' }, { text: 'Bit', at: [0.2, 0, 0.3], bit: 0.35, from: 1.735, to: 1.762, note: 'bit' },
   { text: 'Casing', at: [0.32, -21.3, 0], from: 1.835, to: 1.99, note: 'casing' }, { text: 'Cement', at: [0.39, -22.5, 0], from: 1.86, to: 1.99, note: 'cement' }, { text: 'Tubing', at: [0.13, -19.9, 0], from: 1.915, to: 1.98, note: 'tubing' }, { text: 'Christmas tree', at: [0.35, 2.1, 0], from: 2.03, to: 2.18, note: 'tree' },
-  { text: 'Packer', at: [0.25, -20.3, 0], from: 1.935, to: 1.98, note: 'packer' }, { text: 'Packer', at: [0.25, -20.3, 0], from: 2.21, to: 2.33, note: 'packer' }, { text: 'Perforations', at: [-0.95, -22.3, 0], from: 2.26, to: 2.5, note: 'perforations' }, { text: 'Grains drawn far larger than real', at: [-2.3, -23.3, 0], from: 2.34, to: 2.44, note: 'pore' }, { text: 'Tubing', at: [0.12, -17, 0], from: 2.57, to: 2.66, note: 'tubing' }, { text: 'Christmas tree', at: [0.2, 2.5, 0], from: 2.75, to: 2.97, note: 'tree' }, { text: 'Choke', at: [1.36, 1.86, 0.1], from: 2.79, to: 2.95, note: 'choke' },
+  { text: 'Packer', at: [0.25, -20.3, 0], from: 1.935, to: 1.98, note: 'packer' }, { text: 'Packer', at: [0.25, -20.3, 0], from: 2.21, to: 2.33, note: 'packer' }, { text: 'Perforations', at: [-0.95, -22.3, 0], from: 2.26, to: 2.5, note: 'perforations' }, { text: 'Grains drawn far larger than real', at: [-2.3, -22.3, 0], from: 2.2, to: 2.55, note: 'pore' }, { text: 'Tubing', at: [0.12, -17, 0], from: 2.57, to: 2.66, note: 'tubing' }, { text: 'Christmas tree', at: [0.2, 2.5, 0], from: 2.75, to: 2.97, note: 'tree' }, { text: 'Choke', at: [1.36, 1.86, 0.1], from: 2.79, to: 2.95, note: 'choke' },
   { text: 'Gas', at: [16.6, 3.3, -2.4], from: 3.2, to: 3.8 }, { text: 'Oil', at: [18, 2.36, -1.3], from: 3.2, to: 3.6 }, { text: 'Water', at: [16.6, 1.55, -1.3], from: 3.2, to: 3.8, water: true }, { text: 'Weir', at: [19.4, 1.6, -1.3], from: 3.4, to: 3.8 },
   { text: 'Pumping station', at: [41, 2.6, -2.8], from: 3.98, to: 4.2 }, { text: 'Storage tanks', at: [62.5, 4.4, -4], from: 4.2, to: 4.44 }, { text: 'Loading terminal', at: [83, 2, -3.4], from: 4.42, to: 4.6 },
   { text: 'Desalter', at: [145, 3.3, -2.6], from: 5.02, to: 5.24 }, { text: 'Furnace', at: [152, 6.6, -2.8], from: 5.2, to: 5.44 }, { text: 'Trays', at: [159.3, 9.4, -1.2], from: 5.46, to: 5.74 },
@@ -163,7 +163,7 @@ export const TAGS: Tag[] = [
 export const PARTS: [note: string, min: V3, max: V3, from: number, to: number][] = [
   ['cap', [-16, -21.6, -0.1], [16, -19.2, 0], 0.3, 0.72], ['reservoir', [-14, -25, -0.1], [14, -21.6, 0], 0.3, 0.68], ['source', [-14, -34, -0.1], [14, -29.2, 0], 0.24, 0.68], ['pore', [-6, -25, -0.1], [4, -21.4, 0], 0.76, 1.02],
   ['derrick', [-1.2, 2.4, -1.2], [1.2, 13.6, 1.2], 1.03, 2.06], ['mud', [-13, 0, -4.8], [-4, 2, -2.4], 1.03, 2.03], ['bop', [-1.1, 0.4, -0.5], [1.1, 1.7, 0.6], 1.39, 1.97],
-  ['mud', [-0.4, -24, -0.3], [0.4, 0, 0.01], 1.16, 1.76], ['pipe', [-0.13, -21, 0], [0.13, 0, 0.05], 1.5, 1.7], ['casing', [-0.5, -6.8, -0.4], [0.5, 0, 0.02], 1.36, 1.52], ['collar', [-0.2, -23.8, 0], [0.2, -21, 0.05], 1.735, 1.76], ['bit', [-0.45, -24.6, 0], [0.45, -23.7, 0.45], 1.735, 1.76],
+  ['mud', [-0.4, -24, -0.3], [0.4, 0, 0.01], 1.16, 1.76], ['pipe', [-0.13, -2, 0], [0.13, 0, 0.05], 1.27, 1.31], ['pipe', [-0.13, -4.5, 0], [0.13, 0, 0.05], 1.5, 1.7], ['casing', [-0.5, -6.8, -0.4], [0.5, 0, 0.02], 1.36, 1.52], ['collar', [-0.2, -23.8, 0], [0.2, -21, 0.05], 1.735, 1.76], ['bit', [-0.45, -24.6, 0], [0.45, -23.7, 0.45], 1.735, 1.76],
   ['cement', [-0.43, -24.4, -0.4], [0.43, -6, 0], 1.88, 2.5], ['casing', [-0.33, -24.4, -0.3], [0.33, -7, 0.01], 1.84, 2.5], ['tubing', [-0.15, -21, -0.1], [0.15, 0, 0.02], 1.95, 2.72], ['packer', [-0.3, -21, -0.2], [0.3, -20.2, 0.03], 1.96, 2.5], ['perforations', [-1.45, -23.95, -0.1], [-0.42, -21.7, 0.02], 2.26, 2.52], ['perforations', [0.42, -23.95, -0.1], [1.45, -21.7, 0.02], 2.26, 2.52],
   ['tree', [-0.9, 0.4, -0.3], [0.85, 2.7, 0.6], 2.02, 3.02], ['choke', [1.0, 1.2, -0.25], [1.5, 2.1, 0.25], 2.02, 3.02],
 ]
