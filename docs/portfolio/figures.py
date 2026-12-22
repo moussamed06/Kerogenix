@@ -98,7 +98,7 @@ def thickness():
         inside = [q for q in pts if 0 <= q[0] <= S and 0 <= q[1] <= S]; x, y = inside[-1]; ends = len(inside) == len(pts)
         if ends: lab += f'<circle cx="{x:.2f}" cy="{y:.2f}" r=".8" fill="{INK}"/>'
         else: x, y = (S - 11.5, y - (3.6 if w['id'].replace('-', '').replace(' ', '').endswith('F15D') else 1.6)) if x > S - 12 else (x - 12, y + 2.6)
-        lab += f'<g paint-order="stroke" stroke="{PAPER}" stroke-width=".9" stroke-linejoin="round">' + T(x + 1.5, y + .9, w['id'], c=INK, z=2.7, w=600) + '</g>'
+        lab += f'<g paint-order="stroke" stroke="{PAPER}" stroke-width=".9" stroke-linejoin="round">' + T(x + (-2 if w['id'] == 'F-14' else 1.5), y + (3.8 if w['id'] == 'F-14' else .9), w['id'], c=INK, z=2.7, w=600) + '</g>'
     b += lab + '</g>' + R(0, 0, S, S, 'none', GREY) + L(4, S - 4, 4 + 500 * k, S - 4, INK, .5) + T(4 + 250 * k, S - 5.4, '500 m', 'middle', INK, 2.45, 600)
     x = 120; b += T(x, 3, 'Thickness (TVT, gross)', c=INK, w=600)
     b += f'<defs><linearGradient id="tp"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".333" stop-color="{B1}"/><stop offset=".667" stop-color="{B2}"/><stop offset="1" stop-color="{B3}"/></linearGradient><linearGradient id="tn"><stop offset="0" stop-color="{R3}"/><stop offset=".5" stop-color="{R2}"/><stop offset="1" stop-color="{R1}"/></linearGradient></defs>'
