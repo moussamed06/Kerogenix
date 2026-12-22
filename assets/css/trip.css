@@ -74,13 +74,14 @@ a.act{display:inline-flex;align-items:center;text-decoration:none;color:#111}
 #mark{position:absolute;right:0;top:-6px;width:12px;height:12px;background:var(--oil);clip-path:polygon(0 0,100% 0,50% 100%);will-change:transform}
 .ctl{position:absolute;z-index:3;right:max(14px,1.6vw);bottom:4.6vh;display:flex;align-items:center;background:#111;color:#f6efe2;border-radius:3px;padding-left:16px;transition:opacity .15s,visibility .15s}
 .m{font:500 clamp(20px,1.7vw,28px)/1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.ctl button{background:transparent;color:inherit;min-width:112px;border-radius:0 3px 3px 0}
+.ctl button{background:transparent;color:inherit;min-width:0;padding:0 12px;border-radius:0 3px 3px 0}
 .ctl button:hover{background:#3a3236}
-.ctl.done #auto{display:none}
-.ctl #snd{min-width:48px;width:48px;padding:0;border-radius:0 3px 3px 0}
+.ctl.done #auto,.ctl.done #spd{display:none}
+.ctl #snd{min-width:44px;width:44px;padding:0;border-radius:0 3px 3px 0}
 #snd svg{display:block;margin:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-#snd .off{display:block}#snd .wv,#snd[aria-pressed=true] .off{display:none}#snd[aria-pressed=true] .wv{display:block}
-.ctl #auto{border-radius:0}
+#snd circle{fill:currentColor;stroke:none}#snd[aria-pressed=true] .off{display:none}
+.ctl #auto,.ctl #spd{border-radius:0}
+.ctl #spd{min-width:46px;width:46px;padding:0;font-variant-numeric:tabular-nums}
 .stage :focus-visible{outline:3px solid #0007cb;outline-offset:3px;box-shadow:0 0 0 3px #f6efe2}
 
 /* the site menu floats on the picture until the journey ends */
@@ -127,9 +128,11 @@ a.act{display:inline-flex;align-items:center;text-decoration:none;color:#111}
  #t10{left:20px;right:20px;width:auto;translate:none;top:max(84px,12vh)}
  #t10 .far{gap:0 20px}
  /* under the bit, clear of the words */
- .ctl{left:10px;right:auto;padding-left:0;width:96px;flex-wrap:wrap;bottom:calc(100vh - 100svh + 14px)}
+ .ctl{left:6px;right:auto;padding-left:0;width:132px;flex-wrap:wrap;bottom:calc(100vh - 100svh + 14px)}
  .m{font-size:17px;width:100%;text-align:center;padding:12px 0 2px}
- .ctl button,.ctl #snd{min-height:44px;min-width:0;width:50%;padding:0;font-size:0}
+ .ctl button,.ctl #snd,.ctl #spd{min-height:44px;min-width:0;width:44px;padding:0;font-size:0}
+ .ctl #spd{font-size:15px}
+ .ctl.done{width:96px}.ctl.done #snd{width:100%}
  .ctl #auto:before{content:"";display:block;width:12px;height:14px;margin:auto;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
  .ctl #auto[aria-pressed=true]:before{clip-path:none;height:12px}
 }
@@ -152,7 +155,7 @@ a.act{display:inline-flex;align-items:center;text-decoration:none;color:#111}
  [dir=rtl] #t1,[dir=rtl] #t9{left:20px;right:20px}
  [dir=rtl] #words .say{left:34px;right:36vw}
  [dir=rtl] .gauge{left:6px}
- [dir=rtl] .ctl{left:auto;right:10px}
+ [dir=rtl] .ctl{left:auto;right:6px}
 }
 :lang(de) .say p{hyphens:auto}
 /* a phone on its side */
@@ -161,9 +164,9 @@ a.act{display:inline-flex;align-items:center;text-decoration:none;color:#111}
  #t8 h2{font-size:26px}
  .mid p{display:none}
  .ctl{padding-left:10px;bottom:10px}
- .ctl button{min-width:0;padding:0 10px;font-size:13px}
+ .ctl button{min-width:0;padding:0 6px;font-size:13px}
  .m{font-size:16px}
- .ctl #snd{width:40px;min-width:40px}
+ .ctl #snd,.ctl #spd{width:36px;min-width:36px}
  #t9{top:64px;width:44vw}
  #t9 p{display:none}
  #t9 .far{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:.4em}

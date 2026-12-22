@@ -26,6 +26,7 @@
 <script src="../assets/js/data-es.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
 <script src="../assets/js/fields.js" defer></script>
+<script src="../assets/js/rig3d.js" defer></script>
 <script src="../assets/js/trip.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://kerogenix.vercel.app/es/">
@@ -61,7 +62,7 @@
  <div class="stage" id="stage">
   <div class="art" aria-hidden="true">
    <div class="sc" id="s1">
-    <img class="fr" data-l="s1-sky" alt=""><p class="word" id="word">Kerogenix</p><img class="fr" data-l="s1-mid" alt=""><img class="sp" data-s="rig-base" alt="">
+    <img class="fr" data-l="s1-sky" alt=""><p class="word" id="word">Kerogenix</p><img class="fr" data-l="s1-mid" alt=""><canvas class="sp" id="rigA"></canvas>
    </div>
    <div class="sc" id="floor0"><img class="sp" data-s="deck" alt=""><i id="pit"></i></div>
    <div class="sc" id="s2">
@@ -73,7 +74,7 @@
     <div class="col" id="tool"><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt=""></div>
     <div class="col" id="shots"></div><div class="col" id="lin"></div><div class="col" id="jets"></div>
    </div>
-   <div class="sc" id="floor"><img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><img class="sp" data-s="rig-mast" alt=""></div>
+   <div class="sc" id="floor"><img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><canvas class="sp" id="rigB"></canvas></div>
    <img class="fr" id="near1" data-l="s1-near" alt="">
   </div>
   <article class="say" id="t1">
@@ -159,7 +160,7 @@
     <li><a href="#t10" data-go="t10"><span>Te toca</span></a></li>
    </ol><i id="mark"></i>
   </nav>
-  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Parar" data-off="Auto-perforar">Auto-perforar</button><button type="button" id="snd" aria-pressed="false" aria-label="Sonido" title="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></div>
+  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Parar" data-off="Auto-perforar">Auto-perforar</button><button type="button" id="spd" data-word="Velocidad" aria-label="Velocidad 1×" title="Velocidad">1×</button><button type="button" id="snd" data-src="../assets/audio/journey.mp3" aria-pressed="false" aria-label="Música" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button></div>
  </div>
 </section>
 
