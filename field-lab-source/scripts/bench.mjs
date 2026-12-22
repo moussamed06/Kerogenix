@@ -71,7 +71,7 @@ async function frameRun(reduced) {
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' })
   const page = await ctx.newPage()
   await page.goto(base + query(`&bench=1${reduced ? '&motion=reduce' : '&motion=full'}`), { waitUntil: 'domcontentloaded', timeout: 120000 }) // the 'load' event can starve while software GL renders
-  await page.waitForFunction(() => window.__BENCH__, null, { timeout: 1800000, polling: 1000 })
+  await page.waitForFunction(() => window.__BENCH__, null, { timeout: 3600000, polling: 1000 })
   const r = await page.evaluate(() => window.__BENCH__)
   await ctx.close()
   return r
@@ -91,8 +91,8 @@ async function heapTotals(cdp) {
 
 /** Memory: 20 view switches, then a forced garbage collection; heap growth against the start. */
 async function memoryRun() {
-  const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 })
-  const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page)
+  const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }) // the JS heap does not depend on the picture size; a full-size software picture starves the clicks on slow runners
+  const page = await ctx.newPage(); page.setDefaultTimeout(120000); const cdp = await ctx.newCDPSession(page)
   await page.goto(base + query('&motion=reduce'), { waitUntil: 'domcontentloaded', timeout: 120000 }); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 120000 })
   await page.waitForTimeout(3000); await cdp.send('HeapProfiler.enable')
   const before = await heapTotals(cdp)

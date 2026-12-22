@@ -31,7 +31,7 @@ async function open(opts, theme, query, b = browser) {
   const ctx = await b.newContext({ ...opts, deviceScaleFactor: 1, bypassCSP: true }) // the page CSP blocks axe's injected script
   await ctx.addInitScript((t) => localStorage.setItem('pp-theme', t), theme)
   const page = await ctx.newPage()
-  await page.goto(base + query)
+  await page.goto(base + query, { waitUntil: 'domcontentloaded', timeout: 60000 }) // the 'load' event can starve while software GL renders; every state then waits for its own content
   if (query.includes('drawing')) await page.waitForSelector('.fl-draw svg', { timeout: 30000 })
   else await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
   if (query.includes('location=1')) await page.waitForSelector('#loc-panel .fl-loc-src', { timeout: 30000 })
@@ -44,7 +44,7 @@ async function open(opts, theme, query, b = browser) {
     for (const l of ['Load RHOB, NPHI', 'Load RT, RD', 'Load SW, VSH', 'Load KLOGH, KLOGH_NEW']) await page.getByLabel(l).check()
     for (const c of ['NPHI', 'RD', 'VSH', 'KLOGH_NEW']) await page.waitForSelector(`#logs-panel path[data-curve="${c}"]`, { timeout: 30000 })
   }
-  await page.waitForTimeout(1500)
+  await page.evaluate(() => document.fonts.ready.then(() => null)); await page.waitForTimeout(1500)
   return { ctx, page }
 }
 
@@ -326,7 +326,7 @@ try {
   {
     const ctx = await browser.newContext(DESK)
     const page = await ctx.newPage()
-    await page.goto(base + '?shot=1'); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
+    await page.goto(base + '?shot=1', { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
     const box = page.getByLabel('Reduced motion'); const first = await box.isChecked()
     await box.click(); await page.reload(); await page.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 60000 })
     results.persistence = { initial: first, after_reload: await page.getByLabel('Reduced motion').isChecked() }
