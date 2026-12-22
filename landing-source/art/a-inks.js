@@ -1,0 +1,21 @@
+/* Two sets of inks. Orange appears only as oil and on the bit; blue is water and the title. */
+window.INK={
+ day:{ink:'#111111',paper:'#f6efe2',blue:'#0007cb',orange:'#ff5600',
+  sky:['#bd8f75','#cba587','#d8b99b','#e4ccb0','#eedcc3','#f5e9d5'],sun:'#fffaf0',sunSh:'#f3dfc2',
+  mesa:'#b98c76',mesaSh:'#a57a69',
+  d1:['#dcb893','#b48a74'],d2:['#cda079','#8d6a5e'],d3:['#b07f60','#6b5150'],d4:['#4a3a3a','#2b2426'],glow:'#fbe8cc',dk:'#3a2d2e',
+  rig:'#191517',rigB:'#5d4745',rim:'#f3d9b4',steel:'#8d8f97',steelL:'#d9d6cf',steelD:'#3b3d47',iron:'#24232a',
+  deck:['#8a7468','#77645b','#5d4e49'],
+  soil:['#d9b78f','#c79a72','#e3cba8','#a87f63','#8d6b59','#b5917a'],cement:'#cfc6b8',cementD:'#a49a8d',mud:'#4d3b34',hole:'#171316',
+  shale:['#3b3336','#4a4042','#2b2529','#5a4c4c'],sand:['#e2c79f','#d6b387','#ecd8b6','#c59d74'],wet:['#8f9ab0','#7886a6','#a7afc0'],
+  grain:['#f3e6cd','#e2cba6','#c6a27d','#9b7864'],film:'#2a35c9',oil:['#ffb27a','#ff7a2e','#ff5600','#c43c00','#7c2404']},
+ night:{ink:'#05060f',paper:'#f2eee4',blue:'#0007cb',orange:'#ff5600',
+  sky:['#0a0d26','#10143a','#171d50','#212a68','#2f3a80','#424d94'],sun:'#f0ecdf',sunSh:'#c9c8d2',
+  mesa:'#20264f',mesaSh:'#191e42',
+  d1:['#4a5288','#2c3264'],d2:['#363d70','#1d2249'],d3:['#262b56','#131736'],d4:['#0f1229','#080a1a'],glow:'#8a92c4',dk:'#04050d',
+  rig:'#04050c',rigB:'#1b2048',rim:'#a9b0dc',steel:'#666d92',steelL:'#b9bed6',steelD:'#23284a',iron:'#0d1024',
+  deck:['#3b4168','#2f3459','#23274a'],
+  soil:['#3a3b5e','#2e2f52','#4a4a6c','#26274a','#1d1f3e','#35365a'],cement:'#7c7f96',cementD:'#5a5d78',mud:'#15162c',hole:'#05060f',
+  shale:['#12132a','#1a1b36','#0b0c1d','#232444'],sand:['#4b4664','#3e3a5a','#5b546f','#312e4d'],wet:['#2a3a78','#22306a','#364788'],
+  grain:['#c3c2d6','#9b9bb8','#6d6e94','#45466f'],film:'#6d78ff',oil:['#ff9a55','#ff6a1a','#e84c00','#8f2a00','#3d1206']}
+};
