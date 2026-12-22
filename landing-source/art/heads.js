@@ -2,20 +2,16 @@
    what-is: the petroleum system. Depths follow the page: seal 529 m at the crest, reservoir 929 to 1,243 m,
    oil-water contact 1,370 m, source rock 2,500 to 2,800 m. Keep GEO in step with heads.py. */
 window.GEO={d:{w:1920,h:1360,g:520,k:.27,x:1290,s:480},p:{w:1080,h:1850,g:420,k:.468,x:600,s:330}};
-ART['what-is']={dir:'heads',sizes:{2048:2048,2880:2880,p:1200},boxes:{d:[1920,1360],p:[1080,1850]},q:.72,paint(P,C,{w,h,port,night}){
-  const G=GEO[port?'p':'d'],{g,k,x:cx,s}=G,S=C.sky,all=rect(0,0,w,h),D=DEEP(C),r=rng(17);
-  const Y=m=>g+m*k,fold=x=>1-Math.exp(-(((x-cx)/s)**2)),n1=wave(5);
-  /* a bed whose crest is at m metres, bent by a share f of the 785 m fold */
-  const top=(m,f=1,a=0,seed=1)=>{const n=wave(seed),o=[];for(let x=-20;x<=w+20;x+=10)o.push([x,Y(m+785*f*fold(x)+n1(x/300)*26*f)+n(x/70)*a]);return o};
-  const between=(a,b)=>poly([...a,...b.slice().reverse()]);
-
+/* sky, far mesas and two rows of dunes. sx: where the sun stands */
+function headSky(P,C,{w,h,g,port,night,r,sx,sea}){const S=C.sky,all=rect(0,0,w,h);
   /* sky: one flat ink at the top so the page can carry it upwards (no stars where the words go), rings of light round a low sun */
-  const flat=night?S[1]:S[3],hy=g-(port?46:58),sx=port?250:cx+250;P.fill(all,flat);
+  const flat=night?S[1]:S[3],hy=g-(port?46:58);P.fill(all,flat);
   (port?[330,235,150]:[430,310,200]).forEach((R,i)=>{const c=night?S[2+i]:[S[4],mix(S[4],S[5],.55),S[5]][i],d=disc(sx,hy,R);P.fill(d,c);P.shade(d,i?(night?S[1+i]:[S[4],mix(S[4],S[5],.55)][i-1]):flat,{r:[sx,hy,R*.7,R]},[[0,0],[1,.6]],{bb:[sx-R,hy-R,2*R,2*R]})});
   if(night)for(let i=0;i<70;i++)P.fill(disc((port?r():.56+r()*.44)*w,30+r()*(hy-60),.7+r()**6*2.8),hex(C.paper,.35+r()*.55));
   const R=port?74:92;P.fill(disc(sx,hy-6,R),night?C.sun:'#fffdf7');P.shade(disc(sx,hy-6,R),night?C.sunSh:S[5],{l:[0,hy-R*.2,0,hy+R*.6]},[[0,0],[1,.8]]);
   const cloud=(x,y,l,t)=>{const p=new Path2D();p.moveTo(x-l/2,y);p.quadraticCurveTo(x-l*.2,y-t,x+l*.1,y-t*.7);p.quadraticCurveTo(x+l*.4,y-t*.6,x+l/2,y);p.quadraticCurveTo(x,y+t*.5,x-l/2,y);P.fill(p,hex(night?S[3]:S[2],.6))};
   if(port){cloud(210,hy-150,360,8);cloud(900,hy-110,300,7)}else{cloud(1690,hy-190,420,9);cloud(1500,hy-120,300,6);cloud(1010,hy-62,360,6)}
+  if(sea)return;
   const mesa=(x,ww,hh)=>{const p=poly([[x,g],[x+ww*.1,hy-hh*.3],[x+ww*.17,hy-hh],[x+ww*.68,hy-hh*.97],[x+ww*.75,hy-hh*.4],[x+ww,g]]);P.fill(p,C.mesa);P.shade(p,C.mesaSh,{l:[x,0,x+ww,0]},[[0,0],[.6,.2],[1,1]],{bb:[x,hy-hh-2,ww,hh+80]})};
   if(port){mesa(800,330,38)}else{mesa(-60,300,34);mesa(820,250,36);mesa(1640,330,50)}
   const o={bottom:g+60,glow:C.glow};
@@ -26,6 +22,18 @@ ART['what-is']={dir:'heads',sizes:{2048:2048,2880:2880,p:1200},boxes:{d:[1920,13
     dune(P,{...o,l:[[-100,g-60],[120,g-74],[330,g-112]],r:[[330,g-112],[520,g-66],[840,g-36],[2100,g-24]],ridge:[[330,g-112],[380,g-74],[320,g-44],[450,g+20]],c:C.d1,sh:C.d2[1],seed:3,ripples:8});
     dune(P,{...o,l:[[-100,g-16],[700,g-20],[1400,g-26],[1640,g-60],[1790,g-104]],r:[[1790,g-104],[1880,g-76],[2060,g-50]],ridge:[[1790,g-104],[1740,g-64],[1800,g-34],[1700,g+20]],c:C.d2,sh:C.d3[1],seed:6,ripples:16});
   }
+}
+/* a layer from the landing page, scaled down */
+const headSub=(P,C,n,x,y,K,night)=>{const [bw,bh]=ART[n].box,Q=new Painter(bw,bh,Math.round(bw*K*P.s*2));ART[n].paint(Q,C,{w:bw,h:bh,night});P.g.imageSmoothingQuality='high';P.g.drawImage(Q.c,x,y,bw*K,bh*K)};
+const headRig=(P,C,cx,g,K,night)=>{headSub(P,C,'rig-mast',cx-450*K,g-(1560+430)*K+30*K,K,night);headSub(P,C,'rig-base',cx-1150*K,g-430*K+6,K,night)};
+ART['what-is']={dir:'heads',sizes:{2048:2048,2880:2880,p:1200},boxes:{d:[1920,1360],p:[1080,1850]},q:.72,paint(P,C,{w,h,port,night}){
+  const G=GEO[port?'p':'d'],{g,k,x:cx,s}=G,D=DEEP(C),r=rng(17);
+  const Y=m=>g+m*k,fold=x=>1-Math.exp(-(((x-cx)/s)**2)),n1=wave(5);
+  /* a bed whose crest is at m metres, bent by a share f of the 785 m fold */
+  const top=(m,f=1,a=0,seed=1)=>{const n=wave(seed),o=[];for(let x=-20;x<=w+20;x+=10)o.push([x,Y(m+785*f*fold(x)+n1(x/300)*26*f)+n(x/70)*a]);return o};
+  const between=(a,b)=>poly([...a,...b.slice().reverse()]);
+
+  headSky(P,C,{w,h,g,port,night,r,sx:port?250:cx+250});
 
   /* rock, from the surface down; every bed is painted over the one above it */
   const gr=top(0,0,5,31),bed=(b,c,dark,to,al=.8)=>{const p=under(P,b),y0=Math.min(...b.map(q=>q[1]));P.fill(p,c);P.shade(p,dark,{l:[0,y0,0,to]},[[0,.05],[1,al]],{bb:[0,y0-4,w,h-y0+4]});return p};
@@ -68,6 +76,5 @@ ART['what-is']={dir:'heads',sizes:{2048:2048,2880:2880,p:1200},boxes:{d:[1920,13
   wb(Y(1000),Y(1216),2.6,O[1]);
 
   /* the rig from the landing page, small */
-  const K=port?.2:.215,sub=(n,bw,bh,x,y)=>{const Q=new Painter(bw,bh,Math.round(bw*K*P.s*2));ART[n].paint(Q,C,{w:bw,h:bh,night});P.g.imageSmoothingQuality='high';P.g.drawImage(Q.c,x,y,bw*K,bh*K)};
-  sub('rig-mast',900,1560,cx-450*K,g-(1560+430)*K+30*K);sub('rig-base',2300,430,cx-1150*K,g-430*K+6);
+  headRig(P,C,cx,g,port?.2:.215,night);
 }};
