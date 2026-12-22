@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { drawn, wellInterval, wellState, type FieldDoc, type FieldWell, type WellId, type WellState } from '../data/field'
+import { shotsBy, type CompletionWell } from '../data/completion'
 import type { Labelled } from '../data/meta'
 import { exaggerate, type XYZ } from '../data/scene'
 import { useDisposable } from './Objects'
@@ -13,7 +14,7 @@ import { useDisposable } from './Objects'
 const SEABED = -91, DECK = 48
 /** Schematic oil line from the rig to the storage vessel (route and equipment not known: assumption A12). */
 export const STORAGE_LINE: XYZ[] = [[24, 34, -92], [24, -84, -100], [-590, -84, -590], [-640, -10, -620]]
-export const COLOURS = { producer: '#ff6a3d', injector: '#5aa9ff', shut: '#8d939e', selected: '#ffffff', perforation: '#ffd24a' } as const
+export const COLOURS = { producer: '#ff6a3d', injector: '#5aa9ff', shut: '#8d939e', selected: '#ffffff', perforation: '#ffd24a', closed: '#7d6a2c' } as const
 
 const vecs = (p: ArrayLike<number>[], ve: number) => p.map((q) => new THREE.Vector3(q[0], exaggerate(q[1], ve), q[2]))
 const tube = (p: THREE.Vector3[], r: number, per: number, radial = 6) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, false, 'centripetal'), Math.max(2, Math.min(260, Math.round(p.length * per))), r, radial, false)
@@ -23,9 +24,9 @@ function WellTube({ well, ve, colour, onSelect }: { well: FieldWell; ve: number;
   return <mesh geometry={geom} onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(well.id) }}><meshStandardMaterial color={colour} roughness={0.5} /></mesh>
 }
 
-/** Path of the flow markers of one well: from the shallowest perforation (or the top reservoir pick) up to 150 m below the seabed; reversed for an injector. */
-export function flowPath(w: FieldWell, ve: number, inject: boolean): THREE.Vector3[] {
-  const tops = w.perforations.map((p) => p.top_md_rkb_m), picks = w.picks.filter((p) => p.surface === 'top' && !p.qlf).map((p) => p.md_rkb_m)
+/** Path of the flow markers of one well: from the shallowest open perforation (or the top reservoir pick) up to 150 m below the seabed; reversed for an injector. */
+export function flowPath(w: FieldWell, ve: number, inject: boolean, tops: number[]): THREE.Vector3[] {
+  const picks = w.picks.filter((p) => p.surface === 'top' && !p.qlf).map((p) => p.md_rkb_m)
   const end = tops.length ? Math.min(...tops) : picks.length ? Math.min(...picks) : w.points[w.points.length - 1][3]
   const p = vecs(w.points.filter((q) => q[3] <= end && q[1] < SEABED - 150), ve)
   return inject ? p : p.reverse()
@@ -62,14 +63,18 @@ function Flow({ lanes, still }: { lanes: Lane[]; still: boolean }) {
 /** Colour of a well in a month: selected, producing, injecting or shut in. */
 export const wellColour = (s: WellState, selected: boolean) => (selected ? COLOURS.selected : s === 'producing' ? COLOURS.producer : s === 'injecting' ? COLOURS.injector : COLOURS.shut)
 
-export function FieldWells({ field, month, ve, selected, still, flow, onSelect }: { field: Labelled<FieldDoc>; month: number; ve: number; selected: WellId | null; still: boolean; flow: boolean; onSelect: (id: WellId) => void }) {
+export function FieldWells({ field, completion, month, ve, selected, still, flow, onSelect }: { field: Labelled<FieldDoc>; completion: CompletionWell[] | null; month: number; ve: number; selected: WellId | null; still: boolean; flow: boolean; onSelect: (id: WellId) => void }) {
   const f = field.value
   const shown = useMemo(() => f.wells.map((w) => ({ w, s: wellState(f, w, month) })).filter((x) => drawn(x.s)), [f, month])
   const key = shown.map((x) => x.w.id + x.s).join()
-  const perf = useDisposable(useMemo(() => {
-    const g = shown.flatMap(({ w }) => w.perforations.map((p) => wellInterval(w, p.top_md_rkb_m, p.base_md_rkb_m ?? p.top_md_rkb_m + 1))).filter((p) => p.length > 1).map((p) => tube(vecs(p, ve), 11, 1))
+  const shots = useMemo(() => shown.flatMap(({ w }) => { const c = completion?.find((x) => x.id === w.id); return c ? shotsBy(c, f.months[month]).map((s) => ({ ...s, w })) : [] }), [shown, completion, f, month])
+  const shotKey = shots.map((s) => `${s.w.id}${s.top}${s.open}`).join() // most months change nothing: the tubes are rebuilt only when an interval is shot or shut off
+  const shotTubes = (open: boolean) => {
+    const g = shots.filter((s) => s.open === open).map((s) => wellInterval(s.w, s.top, s.base)).filter((p) => p.length > 1).map((p) => tube(vecs(p, ve), open ? 11 : 9, 1))
     return g.length ? mergeGeometries(g) : new THREE.BufferGeometry()
-  }, [key, ve])) // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  const perf = useDisposable(useMemo(() => shotTubes(true), [shotKey, ve])) // eslint-disable-line react-hooks/exhaustive-deps
+  const perfOff = useDisposable(useMemo(() => shotTubes(false), [shotKey, ve])) // eslint-disable-line react-hooks/exhaustive-deps
   const picks = useDisposable(useMemo(() => { // F-12 has its own picks, with more formations
     const g = shown.filter((x) => x.w.id !== 'F-12').flatMap(({ w }) => w.picks.filter((p) => !p.qlf).map((p) => { const b = new THREE.BoxGeometry(16, 3, 16); b.translate(p.x, exaggerate(p.y, ve), p.z); return b }))
     return g.length ? mergeGeometries(g) : new THREE.BufferGeometry()
@@ -79,15 +84,16 @@ export function FieldWells({ field, month, ve, selected, still, flow, onSelect }
     ...STORAGE_LINE.slice(1).map((q, i) => { const a = new THREE.Vector3(...STORAGE_LINE[i]), b = new THREE.Vector3(...q), g = new THREE.CylinderGeometry(1.2, 1.2, a.distanceTo(b), 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, b.clone().sub(a).normalize())); const c = a.add(b).multiplyScalar(0.5); g.translate(c.x, c.y, c.z); return g }),
   ]), [key])) // eslint-disable-line react-hooks/exhaustive-deps
   const lanes = useMemo<Lane[]>(() => {
-    const l = shown.filter((x) => x.s === 'producing' || x.s === 'injecting').map(({ w, s }) => ({ curve: chain(flowPath(w, ve, s === 'injecting')), n: 14, size: 17, speed: 0.05, colour: new THREE.Color(s === 'injecting' ? COLOURS.injector : COLOURS.producer) }))
+    const l = shown.filter((x) => x.s === 'producing' || x.s === 'injecting').map(({ w, s }) => ({ curve: chain(flowPath(w, ve, s === 'injecting', shots.filter((x) => x.w === w && x.open).map((x) => x.top))), n: 14, size: 17, speed: 0.05, colour: new THREE.Color(s === 'injecting' ? COLOURS.injector : COLOURS.producer) }))
     if (shown.some((x) => x.s === 'producing')) l.push({ curve: chain(STORAGE_LINE.map((q) => new THREE.Vector3(...q))), n: 16, size: 6, speed: 0.05, colour: new THREE.Color(COLOURS.producer) })
     return l
-  }, [key, ve]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key, ve, shotKey]) // eslint-disable-line react-hooks/exhaustive-deps
   return <>
     {shown.filter(({ w }) => w.id !== 'F-12').map(({ w, s }) => <WellTube key={w.id} well={w} ve={ve} onSelect={onSelect}
       colour={wellColour(s, w.id === selected)} />)}
     <mesh geometry={picks}><meshBasicMaterial color="#ff5600" /></mesh>
     <mesh geometry={perf}><meshStandardMaterial color={COLOURS.perforation} roughness={0.6} /></mesh>
+    <mesh geometry={perfOff}><meshStandardMaterial color={COLOURS.closed} roughness={0.8} /></mesh>
     <mesh geometry={pipes}><meshStandardMaterial color="#c9ced8" roughness={0.6} /></mesh>
     {flow && <Flow lanes={lanes} still={still} />}
   </>

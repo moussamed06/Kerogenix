@@ -155,7 +155,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Check out the approved baseline build
         run: git worktree add --detach ${{ runner.temp }}/base "$(node -p "require('../docs/bench/ci-baseline.json').commit")"
-      # M1 load, tier 0, 1920x1080: lighter cases sit at the 60 fps cap on fast runners, which hides regressions.
+      # M1 load, tier 0, 1920x1080: heavy enough to stay above the runner's 60 fps cap, which hides regressions
+      # (1280x720 was tried on 2026-12-22 and sat at the cap, 16.7 ms). A run draws 2,100 frames, at 0.28 to 0.77 s
+      # each on GitHub's runners, so bench.mjs allows 60 minutes per run.
       # G45-0-CI2 (approved 2026-12-18): three interleaved runs per build, medians compared (bench-compare.mjs).
       - name: Baseline build, run 1
         run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080

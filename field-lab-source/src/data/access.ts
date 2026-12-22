@@ -1,8 +1,10 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
-import { WELL_IDS, type FieldDoc } from './field'
+import { CASING_VERSION, COMPLETION_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F11B_VERSION, LOGS_F12_VERSION, LOGS_F14_VERSION, LOGS_F15D_VERSION, LOGS_F1C_VERSION, LOGS_F4_VERSION, LOGS_F5_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { shoe, topOf, type CasingDoc } from './casing'
+import { COMPLETION_BASIS, PART_TEXT, type CompletionDoc } from './completion'
+import { QUALIFIERS, WELL_IDS, type FieldDoc, type WellId } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
@@ -388,6 +390,7 @@ export function labelField(d: unknown): Labelled<FieldDoc> {
     if ((w.role !== 'producer' && w.role !== 'injector') || ![w.entry, w.completed, w.plugged].every(date)) bad(`${w.id} role or dates`)
     if (!Array.isArray(w.points) || w.points.length < 2 || !w.points.every((p: unknown, i: number) => Array.isArray(p) && p.length === 4 && p.every(fin) && (i === 0 || p[3] > w.points[i - 1][3]))) bad(`${w.id} path`)
     if (!Array.isArray(w.picks) || !w.picks.every((p: any) => (p.surface === 'top' || p.surface === 'base') && [p.md_rkb_m, p.x, p.y, p.z].every(fin))) bad(`${w.id} picks`)
+    if (!Array.isArray(w.tops) || !w.tops.length || !w.tops.every((t: any) => typeof t.name === 'string' && [t.md_rkb_m, t.tvdss_m].every(fin) && (t.qlf === null || t.qlf in QUALIFIERS))) bad(`${w.id} formation tops`)
     if (!Array.isArray(w.perforations) || !w.perforations.every((p: any) => fin(p.top_md_rkb_m) && (p.base_md_rkb_m === null || p.base_md_rkb_m > p.top_md_rkb_m))) bad(`${w.id} perforations`)
     const h = f.history?.[w.id]
     if (!h || !Object.values(h).every((s) => Array.isArray(s) && s.length === n && s.every((v) => v === null || fin(v)))) bad(`${w.id} history`)
@@ -403,6 +406,56 @@ export async function loadField(opts: LoadOpts = {}): Promise<Labelled<FieldDoc>
   const l = await fetchExport(await readManifest(ms, opts.signal), 'field', ms, opts.signal)
   checkVersion(l.file, FIELD_VERSION, 'wells and history')
   return labelField(parseJson(l.buf, 'wells and history'))
+}
+
+// ---- casing (M2b) --------------------------------------------------------------------------------------------------------
+/** Throws DataError unless the export holds the seven wells, each with strings that get narrower and deeper as this build expects. */
+export function validateCasing(d: unknown): asserts d is CasingDoc {
+  const c = d as CasingDoc, bad = (t: string): never => { throw new DataError(`casing data: ${t}`) }, basis = ['logged', 'reported', 'theoretical']
+  if (!c || c.version !== 1 || !basis.every((b) => typeof c.basis?.[b as keyof CasingDoc['basis']] === 'string')) bad('header')
+  if (!Array.isArray(c.wells) || c.wells.map((w) => w.id).join() !== WELL_IDS.join()) bad('wells')
+  for (const w of c.wells) {
+    if (!Array.isArray(w.strings) || w.strings.length < 4) bad(`${w.id} strings`)
+    for (const s of w.strings) {
+      const g = s.segments, at = `${w.id} ${s.name}`
+      if (!['conductor', 'casing', 'liner', 'tie-back'].includes(s.kind) || typeof s.name !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || !['pipe list', 'report text'].includes(s.source)) bad(at)
+      if (!Array.isArray(g) || !g.length || !g.every((x, i) => [x.od_in, x.top, x.base].every(fin) && x.base > x.top && (!i || (x.od_in < g[i - 1].od_in && x.top >= g[i - 1].base)))) bad(`${at} segments`)
+      if (s.kind !== 'tie-back' && (!fin(s.hole_in) || s.hole_in <= g[g.length - 1].od_in || !fin(s.hole_base) || s.hole_base < shoe(s))) bad(`${at} hole`)
+      if (s.cement && (!fin(s.cement.top) || s.cement.top >= shoe(s) || !basis.includes(s.cement.basis) || !s.cement.document)) bad(`${at} cement`)
+      if (topOf(s) < 100) bad(`${at} top`)
+    }
+  }
+}
+export async function loadCasing(opts: LoadOpts = {}): Promise<Labelled<CasingDoc>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'casing', ms, opts.signal)
+  checkVersion(l.file, CASING_VERSION, 'casing data')
+  const d = parseJson(l.buf, 'casing data'); validateCasing(d)
+  return labelled('casing_strings', d)
+}
+
+// ---- completion (M2c) ----------------------------------------------------------------------------------------------------
+/** Throws DataError unless the export holds the seven wells, each with its tubing, a safety valve, a packer and dated perforations below the tubing. */
+export function validateCompletion(d: unknown): asserts d is CompletionDoc {
+  const c = d as CompletionDoc, bad = (t: string): never => { throw new DataError(`completion data: ${t}`) }, date = /^\d{4}-\d{2}-\d{2}$/
+  if (!c || c.version !== 1 || !COMPLETION_BASIS.every((b) => typeof c.basis?.[b] === 'string')) bad('header')
+  if (!Array.isArray(c.wells) || c.wells.map((w) => w.id).join() !== WELL_IDS.join()) bad('wells')
+  for (const w of c.wells) {
+    const t = w.tubing, sourced = (s: { basis: string; document?: string; report?: string }) => (COMPLETION_BASIS as readonly string[]).includes(s.basis) && !!(s.document || s.report)
+    if (!t || !fin(t.od_in) || !fin(t.end) || !date.test(t.landed) || !sourced(t)) bad(`${w.id} tubing`)
+    if (!Array.isArray(w.parts) || !['valve', 'packer'].every((k) => w.parts.some((p) => p.kind === k))) bad(`${w.id} parts`)
+    if (!w.parts.every((p, i) => p.kind in PART_TEXT && fin(p.top) && fin(p.base) && p.base >= p.top && p.base <= t.end && (!i || p.top >= w.parts[i - 1].top) && sourced(p))) bad(`${w.id} parts`)
+    if (!Array.isArray(w.shots) || !w.shots.length || !w.shots.every((s, i) => fin(s.top) && fin(s.base) && s.base > s.top && s.top > t.end && (!i || s.top >= w.shots[i - 1].top) && date.test(s.date) && s.date >= t.landed && !!s.report && Array.isArray(s.records) && s.records.length > 0)) bad(`${w.id} perforations`)
+    if (!Array.isArray(w.barriers) || !w.barriers.every((b) => ['plug', 'straddle'].includes(b.kind) && fin(b.top) && fin(b.base) && b.base >= b.top && b.top > t.end && date.test(b.date))) bad(`${w.id} plugs`)
+    if (!Array.isArray(w.notes)) bad(`${w.id} notes`)
+  }
+}
+export async function loadCompletion(opts: LoadOpts = {}): Promise<Labelled<CompletionDoc>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'completion', ms, opts.signal)
+  checkVersion(l.file, COMPLETION_VERSION, 'completion data')
+  const d = parseJson(l.buf, 'completion data'); validateCompletion(d)
+  return labelled('completion_parts', d)
 }
 
 // ---- location map (G4.5e) ------------------------------------------------------------------------------------------------
@@ -451,11 +504,16 @@ export async function loadLocation(opts: LoadOpts = {}): Promise<Labelled<Locati
 // There are no trajectory arrays: the position of a sample is interpolated from the scene's F-12 well points (interpolatePath); the meta carries check points to test that against.
 // Nothing loads until a panel or layer asks: the meta first, then each curve on demand. The manifest hash of an array is the SHA-256 of the .gz (the
 // thickness convention); the raw Float32 bytes are checked against the meta's raw_sha256 after gunzip. NaN is a null sample.
-export type LogWell = 'F-12' | 'F-4'
-export const LOG_WELLS: readonly LogWell[] = ['F-12', 'F-4']
+export type LogWell = WellId
+export const LOG_WELLS: readonly LogWell[] = WELL_IDS
 const LOG_KEY: Record<LogWell, { key: string; version: string; id: string; wellbore: string; wellId: string }> = {
   'F-12': { key: 'logs_f12', version: LOGS_F12_VERSION, id: 'logs_15_9-F-12', wellbore: '15/9-F-12', wellId: '15_9-F-12' },
   'F-4': { key: 'logs_f4', version: LOGS_F4_VERSION, id: 'logs_15_9-F-4', wellbore: '15/9-F-4', wellId: '15_9-F-4' },
+  'F-14': { key: 'logs_f14', version: LOGS_F14_VERSION, id: 'logs_15_9-F-14', wellbore: '15/9-F-14', wellId: '15_9-F-14' },
+  'F-11 B': { key: 'logs_f11b', version: LOGS_F11B_VERSION, id: 'logs_15_9-F-11_B', wellbore: '15/9-F-11 B', wellId: '15_9-F-11_B' },
+  'F-15 D': { key: 'logs_f15d', version: LOGS_F15D_VERSION, id: 'logs_15_9-F-15_D', wellbore: '15/9-F-15 D', wellId: '15_9-F-15_D' },
+  'F-1 C': { key: 'logs_f1c', version: LOGS_F1C_VERSION, id: 'logs_15_9-F-1_C', wellbore: '15/9-F-1 C', wellId: '15_9-F-1_C' },
+  'F-5': { key: 'logs_f5', version: LOGS_F5_VERSION, id: 'logs_15_9-F-5', wellbore: '15/9-F-5', wellId: '15_9-F-5' },
 }
 export interface LogArrayRef { file: string; n: number; gz_bytes: number; gz_sha256: string; raw_bytes: number; raw_sha256: string; dtype: string; encoding: string }
 /** A trailing run of identical values in a measured curve that the pipeline took for padding and set to null (it is not in the exported array). */
@@ -463,7 +521,8 @@ export interface LogFill { value: number; n_samples: number; from_md_m: number; 
 export interface LogCurveMeta {
   id: string; alias: string; source_mnemonic: string; unit: string; class: 'measured' | 'interpreted'; interpreter?: string; file: string
   n: number; null_count: number; valid_count: number; depth_range_m: [number, number]; source_description: string; step_header_m?: number; data: LogArrayRef
-  fill_nulled: LogFill | null
+  /** Padding the pipeline set to null: one tail (LAS files), or a list of runs (DLIS files, M2d). */
+  fill_nulled: LogFill | LogFill[] | null
 }
 /** Where the pipeline's path is checked, not the path itself: rows of [md_rkb_m, tvdss_m, scene_x_m, scene_z_m] (check_columns) inside the surveyed MD range. */
 export interface LogTrajectoryMeta { status: string; surveyed_md_range_m?: [number, number]; check_points?: [number, number, number, number][]; check_columns?: string[]; note?: string }
@@ -495,9 +554,18 @@ function trajectoryMeta(t: unknown, tag: string): asserts t is LogTrajectoryMeta
 function fillMeta(c: Record<string, any>) { // eslint-disable-line @typescript-eslint/no-explicit-any
   const f = c.fill_nulled
   if (f === null) return
+  if (Array.isArray(f)) {
+    if (f.length === 0) lfail(`fill of ${c.id}: an empty list`)
+    for (const x of f) fillRun(x, c)
+    if (f.reduce((a, x) => a + x.n_samples, 0) > c.null_count) lfail(`fill of ${c.id} is larger than its null count`)
+    return
+  }
+  fillRun(f, c)
+  if (c.class !== 'measured') lfail(`fill of ${c.id}: in a LAS file only measured curves are checked for fill`)
+}
+function fillRun(f: Record<string, any>, c: Record<string, any>) { // eslint-disable-line @typescript-eslint/no-explicit-any
   if (!f || typeof f !== 'object' || !fin(f.value) || !Number.isInteger(f.n_samples) || f.n_samples < 1 || !fin(f.from_md_m) || !fin(f.to_md_m) || f.to_md_m < f.from_md_m || !str(f.rule)) lfail(`fill of ${c.id}`)
   if (f.n_samples > c.null_count) lfail(`fill of ${c.id} is larger than its null count`) // the fill is nulled, so it is counted among the nulls
-  if (c.class !== 'measured') lfail(`fill of ${c.id}: only measured curves are checked for fill`)
 }
 const HEX64 = /^[0-9a-f]{64}$/
 function arrayRef(a: unknown, what: string): asserts a is LogArrayRef {
@@ -587,9 +655,10 @@ function loadArray(meta: WellLogMeta, ref: LogArrayRef, opts: LoadOpts): Promise
 /** One curve with its depth: depth (MD RKB, m) and values have the same length; NaN is a null sample. */
 export interface LogSeries { well: LogWell; curve: LogCurveMeta; depth: Float32Array; values: Float32Array }
 /** The registry entry that gives a curve's class: measured curves and interpreted curves are filed separately, per well. */
-export function logRegId(well: LogWell, cls: LogCurveMeta['class']): 'logs_measured_f12' | 'logs_interpreted_f12' | 'logs_interpreted_f4' {
-  if (cls === 'measured') { if (well !== 'F-12') lfail('F-4 has no measured curves'); return 'logs_measured_f12' }
-  return well === 'F-12' ? 'logs_interpreted_f12' : 'logs_interpreted_f4'
+export function logRegId(well: LogWell, cls: LogCurveMeta['class']): PropertyId {
+  const id = `logs_${cls}_${LOG_KEY[well].key.replace('logs_', '')}`
+  if (!(id in REGISTRY)) lfail(`${well} has no ${cls} curves`)
+  return id as PropertyId
 }
 export async function loadCurve(meta: WellLogMeta, curveId: string, opts: LoadOpts = {}): Promise<Labelled<LogSeries>> {
   const curve = meta.curves.find((c) => c.id === curveId)

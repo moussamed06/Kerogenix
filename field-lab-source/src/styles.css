@@ -167,6 +167,7 @@
 .fl-logs-scroll:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px }
 .fl-logs-row { display: flex; width: max-content; align-items: stretch }
 .fl-log-col { flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--edge) }
+.fl-log-depth { position: sticky; left: 0; z-index: 1 }
 .fl-log-h { flex: 1 0 auto; padding: 6px 6px 4px; box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--ink) }
 .fl-log-svg { flex: none }
 .fl-log-h .fl-cls { font-size: 10px; margin: 0; line-height: 1.25 }
@@ -194,6 +195,15 @@
 .crv-key.c { border-top: 2px dotted var(--orange-t) }
 .fl-log-svg .pick { stroke: var(--orange-t); stroke-width: 1.2; stroke-dasharray: 6 3 }
 .fl-log-svg text.pick-l { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--chalk); stroke-width: 3px; stroke-linejoin: round }
+.fl-log-svg .read { stroke: var(--blue); stroke-width: 1.2 }
+.fl-log-svg .shot { fill: var(--orange-t); stroke: var(--orange-t); stroke-width: 1 }
+.fl-log-svg .shot.off { fill: none }
+.fl-log-read { border: 1px solid var(--edge); padding: 6px 10px 8px; margin: 8px 0 }
+.fl-log-read input[type=range] { display: block; width: 100%; min-height: 32px; accent-color: var(--blue) }
+.fl-log-read dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 12px; margin: 4px 0 0; font-size: 11px; text-transform: none; letter-spacing: 0 }
+.fl-log-read dl div { border-top: 1px solid var(--edge); padding-top: 3px }
+.fl-log-read dt { color: var(--sec) }
+.fl-log-read dd { margin: 0; font-weight: 600 }
 .fl-log-picks { margin-top: 6px }
 .fl-log-text { margin-top: 10px }
 .fl-log-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 11.5px; text-transform: none; letter-spacing: 0 }
@@ -246,6 +256,29 @@
 .fl-sc-svg .crv.scen { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 6 4 }
 .fl-sc-svg .now { stroke: var(--blue); stroke-width: 1.2 }
 .fl-sc-svg .now-d { fill: var(--blue); stroke: var(--chalk); stroke-width: 1.5 }
+.fl-cas .hole { fill: var(--paper, var(--chalk)); stroke: var(--sec); stroke-width: .8; stroke-dasharray: 3 2 }
+.fl-cas .cem { stroke: var(--sec); stroke-width: 1.2 }
+.fl-cas .cem-b { fill: var(--chalk) }
+.fl-cas .pipe line, .fl-cas .key-pipe { stroke: var(--ink); stroke-width: 2 }
+.fl-cas .pipe.tie line { stroke-width: 1.2 }
+.fl-cas .shoe { fill: var(--ink) }
+.fl-cas .lead { fill: none; stroke: var(--sec); stroke-width: .7 }
+.fl-cas .sea { stroke: var(--blue); stroke-width: 1.2 }
+.fl-cas .hug { stroke: var(--orange); stroke-width: 1.6 }
+.fl-com .old line { stroke: var(--sec); stroke-width: 1.2 }
+.fl-com .tub { fill: var(--blue); fill-opacity: .14 }
+.fl-com .tub-w { stroke: var(--blue); stroke-width: 2 }
+.fl-com .pk rect, .fl-com .vl circle, .fl-com .gg, .fl-com .jt rect, .fl-com .mn { fill: var(--chalk); stroke: var(--ink); stroke-width: 1.5 }
+.fl-com .pk path, .fl-com .vl line { stroke: var(--ink); stroke-width: 1.3; fill: none }
+.fl-com .mn, .fl-com .gg, .fl-com .plug { fill: var(--ink) }
+.fl-com .unsure * { stroke-dasharray: 2 2 }
+.fl-com .sh { fill: var(--orange); stroke: var(--orange); stroke-width: 1 }
+.fl-com .sh.shut { fill: var(--chalk) }
+.fl-cas-t { overflow-x: auto }
+.fl-cas-t:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-cas-t table { min-width: 560px }
+.fl-cas-n { padding-left: 16px; text-transform: none; letter-spacing: 0 }
+.fl-sc-key svg { flex: none }
 .fl-sc-fig figcaption b { color: var(--ink); font-weight: 500 }
 .fl-scen { border: 1px dashed var(--orange); padding: 8px 10px; margin: 8px 0 }
 .fl-scen p { margin: 0 0 4px; font-size: 13px }

@@ -56,7 +56,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -73,7 +73,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
   },
@@ -137,7 +137,7 @@
      "script": "docs/field-lab/g2/scripts/g2_verify.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -163,7 +163,118 @@
    "datasetVersion": "sha256:2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
-   "note": "Qualifiers FP, NR and ER are shown as reported."
+   "note": "Qualifiers FP, NR, ER, NL and FO are shown as reported."
+  },
+  {
+   "id": "casing_strings",
+   "class": "measured",
+   "name": "Casing strings (pipe sizes, tops and shoes)",
+   "units": "m, inch, lb/ft",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    },
+    {
+     "dataset": "Volve F.edm.xml",
+     "path": "CD_ASSEMBLY of the ACTUAL scenario"
+    }
+   ],
+   "processing": [
+    {
+     "step": "joints of one size joined into one string; shoe depths compared between the pipe lists, the daily “last casing” depth and the well database (within 1 m)",
+     "script": "field-lab-source/pipeline/build_casing.py"
+    }
+   ],
+   "datasetVersion": "sha256:1e3c42e2c653d2d1072130eb39d10beeb2e9d4963953a45964694820a89cab9a",
+   "assumptions": [
+    "Two strings (F-12 tie-back, F-11 B 10 3/4 x 9 5/8 inch) have no pipe list: their depths come from the text of the daily reports, and the depth of the size change is worked out from the length run."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Lengths tallied on the rig, as reported."
+  },
+  {
+   "id": "cement_tops",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Cement tops behind casing",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Final well reports (PDF)",
+     "path": "Casing/Liner cementing"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read by hand; document and page kept for each value",
+     "script": "field-lab-source/pipeline/casing_reports.json"
+    }
+   ],
+   "datasetVersion": "sha256:1e3c42e2c653d2d1072130eb39d10beeb2e9d4963953a45964694820a89cab9a",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "One top was seen on a cement log (F-11 B, 9 5/8 inch). The others are the operator’s reported or theoretical tops, often the target of the job, and say so."
+  },
+  {
+   "id": "completion_parts",
+   "class": "measured",
+   "name": "Tubing, valves, packers and gauges",
+   "units": "m, inch, lb/ft",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Final well reports (PDF)",
+     "path": "Completion schematic"
+    },
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read by hand; document and page, or daily report, kept for each depth; daily entries found again by script",
+     "script": "field-lab-source/pipeline/build_completion.py"
+    }
+   ],
+   "datasetVersion": "sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "assumptions": [
+    "F-15 D: the parts come from a drawing made before the tubing went in.",
+    "F-12: no record gives the depth of the packer or of the chemical injection port; both follow from the parts next to them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "As reported. For F-15 D the parts are planned depths, and the drawing says so. Each depth says which kind of record it comes from."
+  },
+  {
+   "id": "perforation_shots",
+   "class": "measured",
+   "name": "Perforated intervals with dates, and later plugs",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    },
+    {
+     "dataset": "Well_perforations_Volve.dat"
+    },
+    {
+     "dataset": "Final well reports (PDF)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "each interval found in the daily report of its day (the five F-12 intervals of 2008 only as one span), then compared with the perforation file and the final well report",
+     "script": "field-lab-source/pipeline/build_completion.py"
+    }
+   ],
+   "datasetVersion": "sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "assumptions": [
+    "A plug is taken to shut off every interval below it."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Depths of the guns as placed on the cable, as reported. Where records differ, the table notes say which was used."
   },
   {
    "id": "perforations",
@@ -184,10 +295,10 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
-   "note": "As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C."
+   "note": "The file as delivered; the 3D view and the drawings use the fuller list (perforation_shots). As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C."
   },
   {
    "id": "top_hugin_surface",
@@ -403,7 +514,7 @@
      "step": "computed by Kerogenix: Qw / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -424,7 +535,7 @@
      "step": "computed by Kerogenix: Qg / Qo"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -445,7 +556,7 @@
      "step": "computed by Kerogenix: Qwi / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "A surface-volume ratio, not reservoir voidage."
@@ -465,7 +576,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [
     "Assumptions are listed beside the forecast wherever it is shown."
    ],
@@ -747,16 +858,110 @@
    "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
   },
   {
+   "id": "logs_measured_f4",
+   "class": "measured",
+   "name": "Measured log curves, 15/9-F-4 (GR, RHOB, NPHI, RT, RD)",
+   "units": "API, g/cm3, v/v, ohm.m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The file states a unit for every curve except RD (UNKNOWN). RD is plotted on the ohm.m scale of RT, which is an assumption about its unit.",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/WLC_PETRO_COMPUTED_INPUT_1.DLIS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    }
+   ],
+   "datasetVersion": "sha256:64b1aae68aec868c7afc721f52cdbecaea74be3d8ddfd2406334034a7e518406",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT never exceeds 5,000 ohm.m and RD never exceeds 200: limits of the file, not values of the rock.",
+    "Some density, neutron and resistivity readings just above a casing shoe (in F-5 RT, the first 445 m) were taken inside steel pipe and do not describe the rock; the page lists them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
    "id": "logs_interpreted_f4",
    "class": "interpreted",
    "interpreter": "Equinor",
-   "name": "Permeability curve KLOGH_NEW, 15/9-F-4",
-   "units": "mD (not stated in the file)",
+   "name": "Petrophysical interpretation curves, 15/9-F-4 (PHIF, SW, VSH, KLOGH, KLOGH_NEW)",
+   "units": "v/v, mD (KLOGH_NEW: not stated in the file)",
    "unitStatus": "inferred",
-   "unitEvidence": "The LAS file states no unit for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale as a permeability curve, which is an assumption about its unit, not a stated fact.",
+   "unitEvidence": "The DLIS file states its units. The LAS file states none for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale, which is an assumption about its unit, not a stated fact.",
    "source": [
     {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS"
+    },
+    {
      "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    },
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:64b1aae68aec868c7afc721f52cdbecaea74be3d8ddfd2406334034a7e518406",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "The KLOGH_NEW file states no datum either; its first sample lies within 0.15 m of the Hugin top.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "KLOGH and KLOGH_NEW are two versions of the permeability and can differ by ten times or more at one depth; KLOGH_NEW is usually the higher one."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
+  },
+  {
+   "id": "logs_measured_f11b",
+   "class": "measured",
+   "name": "Logging-while-drilling curves, 15/9-F-11 B (GR, CALI, BS, RHOB, NPHI, RT, RD, ROP)",
+   "units": "API, inches, g/cm3, v/v, ohm.m, m/hr",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_INPUT_1.LAS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    },
+    {
+     "step": "a trailing run of 100 or more identical values in a measured curve (bit size excepted) is padding, not a measurement: set to null and recorded",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:48060fae2f6985b99620588b4d0a93bc623410a7b562edce1bfc41f57be45654",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT and RD above 2,000 ohm.m are drawn at the edge of the track. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: not to be read as a rock value.",
+    "BS is the nominal size of the bit used, delivered with the measured curves."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
+   "id": "logs_interpreted_f11b",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Petrophysical interpretation curves, 15/9-F-11 B (PHIF, SW, VSH, KLOGH)",
+   "units": "v/v, mD",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS"
     }
    ],
    "processing": [
@@ -765,10 +970,253 @@
      "script": "field-lab-source/pipeline/build_logs.py"
     }
    ],
-   "datasetVersion": "sha256:60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679",
+   "datasetVersion": "sha256:48060fae2f6985b99620588b4d0a93bc623410a7b562edce1bfc41f57be45654",
    "assumptions": [
-    "MD is RKB with the Equinor datum of 54.9 m above MSL, inferred (the file states none) and tied to the Hugin picks within 0.4 m.",
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
     "Null (-999.25) is shown as a gap, never as zero."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
+  },
+  {
+   "id": "logs_measured_f15d",
+   "class": "measured",
+   "name": "Logging-while-drilling curves, 15/9-F-15 D (GR, CALI, BS, RHOB, NPHI, RT, RD, ROP)",
+   "units": "API, inches, g/cm3, v/v, ohm.m, m/hr",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_INPUT_1.LAS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    },
+    {
+     "step": "a trailing run of 100 or more identical values in a measured curve (bit size excepted) is padding, not a measurement: set to null and recorded",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:603c2dbf6836630e13f1a6d7beeb545e9f3674e8fba68fdc349f719ba903e754",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT and RD above 2,000 ohm.m are drawn at the edge of the track. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: not to be read as a rock value.",
+    "BS is the nominal size of the bit used, delivered with the measured curves."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
+   "id": "logs_interpreted_f15d",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Petrophysical interpretation curves, 15/9-F-15 D (PHIF, SW, VSH, KLOGH)",
+   "units": "v/v, mD",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_OUTPUT_1.LAS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:603c2dbf6836630e13f1a6d7beeb545e9f3674e8fba68fdc349f719ba903e754",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
+    "Null (-999.25) is shown as a gap, never as zero."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
+  },
+  {
+   "id": "logs_measured_f1c",
+   "class": "measured",
+   "name": "Logging-while-drilling curves, 15/9-F-1 C (GR, CALI, BS, RHOB, NPHI, RT, RD, ROP)",
+   "units": "API, inches, g/cm3, v/v, ohm.m, m/hr",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_INPUT_1.LAS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    },
+    {
+     "step": "a trailing run of 100 or more identical values in a measured curve (bit size excepted) is padding, not a measurement: set to null and recorded",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:6f66c01562df9955bd79eaac41e6061d25a39ad12e30806549161972f9cebfc2",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT and RD above 2,000 ohm.m are drawn at the edge of the track. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: not to be read as a rock value.",
+    "BS is the nominal size of the bit used, delivered with the measured curves."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
+   "id": "logs_interpreted_f1c",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Petrophysical interpretation curves, 15/9-F-1 C (PHIF, SW, VSH, KLOGH)",
+   "units": "v/v, mD",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_OUTPUT_1.LAS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:6f66c01562df9955bd79eaac41e6061d25a39ad12e30806549161972f9cebfc2",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL (stated in the LAS header).",
+    "Null (-999.25) is shown as a gap, never as zero."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
+  },
+  {
+   "id": "logs_measured_f14",
+   "class": "measured",
+   "name": "Measured log curves, 15/9-F-14 (GR, RHOB, NPHI, RT, RD)",
+   "units": "API, g/cm3, v/v, ohm.m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The file states a unit for every curve except RD (UNKNOWN). RD is plotted on the ohm.m scale of RT, which is an assumption about its unit.",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_INPUT_1.DLIS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    }
+   ],
+   "datasetVersion": "sha256:f3fe312b605529761267ab90a6aaef786ecfa34cc26b052ebeff2f98443ebdda",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT never exceeds 5,000 ohm.m and RD never exceeds 200: limits of the file, not values of the rock.",
+    "Some density, neutron and resistivity readings just above a casing shoe (in F-5 RT, the first 445 m) were taken inside steel pipe and do not describe the rock; the page lists them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
+   "id": "logs_interpreted_f14",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Petrophysical interpretation curves, 15/9-F-14 (VSH, KLOGH, KLOGH_NEW)",
+   "units": "v/v, mD (KLOGH_NEW: not stated in the file)",
+   "unitStatus": "inferred",
+   "unitEvidence": "The DLIS file states its units. The LAS file states none for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale, which is an assumption about its unit, not a stated fact.",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS"
+    },
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/geomod09/NO_15_9-F-14_KLOGH_NEW.las"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    },
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:f3fe312b605529761267ab90a6aaef786ecfa34cc26b052ebeff2f98443ebdda",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "The KLOGH_NEW file states no datum either; its first sample lies within 0.15 m of the Hugin top.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "KLOGH and KLOGH_NEW are two versions of the permeability and can differ by ten times or more at one depth; KLOGH_NEW is usually the higher one."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
+  },
+  {
+   "id": "logs_measured_f5",
+   "class": "measured",
+   "name": "Measured log curves, 15/9-F-5 (GR, CALI, RHOB, NPHI, RT, RD)",
+   "units": "API, inches, g/cm3, v/v, ohm.m",
+   "unitStatus": "inferred",
+   "unitEvidence": "The file states a unit for every curve except RD (UNKNOWN). RD is plotted on the ohm.m scale of RT, which is an assumption about its unit.",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/WLC_PETRO_COMPUTED_INPUT_1.DLIS"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    }
+   ],
+   "datasetVersion": "sha256:ac001e3bf5ea7fa1afb3f51243424d55c7611a3ba88aff85329579b67eb19da7",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "RT never exceeds 5,000 ohm.m and RD never exceeds 200: limits of the file, not values of the rock.",
+    "RT also repeats 4,790.6 ohm.m inside the casing: not a value of the rock.",
+    "Some density, neutron and resistivity readings just above a casing shoe (in F-5 RT, the first 445 m) were taken inside steel pipe and do not describe the rock; the page lists them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Curves as delivered in Equinor’s input file for the interpretation. Curves that no track draws are not shipped."
+  },
+  {
+   "id": "logs_interpreted_f5",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Petrophysical interpretation curves, 15/9-F-5 (PHIF, SW, VSH, KLOGH, KLOGH_NEW)",
+   "units": "v/v, mD (KLOGH_NEW: not stated in the file)",
+   "unitStatus": "inferred",
+   "unitEvidence": "The DLIS file states its units. The LAS file states none for KLOGH_NEW (UNKNOWN); it is plotted on the KLOGH mD scale, which is an assumption about its unit, not a stated fact.",
+   "source": [
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS"
+    },
+    {
+     "dataset": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/geomod09/NO_15_9-F-5_KLOGH_NEW.las"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read from the DLIS file; padding (long runs of one repeated value) set to null and listed in the meta; nothing resampled",
+     "script": "field-lab-source/pipeline/build_logs.py, dlis_reader.py"
+    },
+    {
+     "step": "values as in the LAS file; nulls kept; no resampling",
+     "script": "field-lab-source/pipeline/build_logs.py"
+    }
+   ],
+   "datasetVersion": "sha256:ac001e3bf5ea7fa1afb3f51243424d55c7611a3ba88aff85329579b67eb19da7",
+   "assumptions": [
+    "MD is RKB with the Equinor datum of 54.9 m above MSL. The DLIS header does not state it: it was checked by comparing KLOGH with the KLOGH_NEW file of the same well, whose depths agree within one sample.",
+    "The KLOGH_NEW file states no datum either; its first sample lies within 0.15 m of the Hugin top.",
+    "Null (-999.25) is shown as a gap, never as zero.",
+    "KLOGH and KLOGH_NEW are two versions of the permeability and can differ by ten times or more at one depth; KLOGH_NEW is usually the higher one."
    ],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "Equinor’s petrophysical interpretation; not computed by Kerogenix"
@@ -1113,7 +1561,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [
     "The tube width is not to scale.",
     "A well is drawn from its completion, or its first hours on stream if earlier, until it was plugged."
@@ -1138,7 +1586,7 @@
      "script": "field-lab-source/pipeline/build_field.py"
     }
    ],
-   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "datasetVersion": "sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "Qualifiers FP and NR are shown as reported."

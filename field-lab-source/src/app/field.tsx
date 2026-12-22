@@ -2,10 +2,12 @@
 // Measured volumes are monthly sums of the operator's daily allocated volumes. The forecast is a scenario and never shares a line style with data.
 import { useEffect, useState } from 'react'
 import { loadField } from '../data/access'
-import { cumulativeOil, fieldValues, monthText, monthValues, runs, WELL_IDS, wellState, type FieldDoc, type FieldWell, type WellId } from '../data/field'
+import { cumulativeOil, fieldValues, monthText, monthValues, QUALIFIERS, runs, topName, topRows, WELL_IDS, wellState, type FieldDoc, type FieldWell, type WellId } from '../data/field'
 import { niceTicks } from '../data/logs'
 import { CLASS_TEXT, REGISTRY, swatchFor, type Labelled, type PropertyId } from '../data/meta'
 import { COLOURS } from '../scene/Wells'
+import { CasingPanel } from './casing'
+import { CompletionPanel } from './completion'
 import { minus, useLazy, type Lazy } from './layers'
 
 export const useField = (): Lazy<Labelled<FieldDoc>> => useLazy<Labelled<FieldDoc>>(true, loadField)
@@ -36,14 +38,15 @@ export function TimeControl({ f, month, setMonth, flow, setFlow, still }: { f: F
   )
 }
 
-export function FieldLegend({ flow }: { flow: boolean }) {
-  const rows: [string, string][] = [[COLOURS.producer, 'Producing'], [COLOURS.injector, 'Injecting water'], [COLOURS.shut, 'Shut in this month'], [COLOURS.selected, 'Selected well'], [COLOURS.perforation, 'Perforations (F-15 D and F-1 C: none in the file)']]
+export function FieldLegend({ flow, shotsFailed = false }: { flow: boolean; shotsFailed?: boolean }) {
+  const rows: [string, string][] = [[COLOURS.producer, 'Producing'], [COLOURS.injector, 'Injecting water'], [COLOURS.shut, 'Shut in this month'], [COLOURS.selected, 'Selected well'], [COLOURS.perforation, 'Perforations, open'], [COLOURS.closed, 'Perforations shut off by a plug or straddle']]
   return (
     <section className="fl-lg" aria-label="Wells legend">
       <p className="mono fl-cls"><i className={swatchFor(REGISTRY.field_wells)} aria-hidden="true" />{CLASS_TEXT.computed}</p>
       <p className="fl-lg-t">Wells in the chosen month</p>
       {rows.map(([c, t]) => <p key={t} className="fl-lg-neg mono"><i className="fl-line" style={{ background: c, outline: '1px solid var(--ink)' }} aria-hidden="true" />{t}</p>)}
-      <p className="mono fl-note">Orange plates: Top and Base Hugin picks. Picks flagged as fault-cut (FP) or not reached (NR) are left out. Picks and perforations are interpreted.</p>
+      <p className="mono fl-note">Orange plates: Top and Base Hugin picks. Picks flagged as fault-cut (FP) or not reached (NR) are left out. Picks are interpreted; perforation depths are those the reports give.</p>
+      {shotsFailed && <p className="mono fl-note fl-err" role="alert">The perforations did not load, so none are drawn.</p>}
       <p className="mono fl-note">Pipes above the seabed and the line to the ship are schematic.</p>
       {flow && <p className="mono fl-note" data-flow-label>{FLOW_LABEL}</p>}
     </section>
@@ -73,14 +76,32 @@ export function WellFacts({ w, f, month }: { w: FieldWell; f: FieldDoc; month: n
           <tr><th scope="row">Plugged</th><td>{day(w.plugged)}</td></tr>
           <tr><th scope="row">Length along the well</th><td>{num(w.td_md_rkb_m)} m</td></tr>
           <tr><th scope="row">First Top Hugin pick</th><td>{(() => { const p = w.picks.find((q) => q.surface === 'top'); return p ? `${num(p.md_rkb_m, 1)} m along the well${p.qlf ? ` (marked ${p.qlf})` : ''}` : 'none' })()}</td></tr>
-          <tr><th scope="row">Perforated intervals</th><td>{w.perforations.length || 'none in the file'}</td></tr>
+          <tr><th scope="row">Intervals in the perforation file (the 3D view uses all records)</th><td>{w.perforations.length || 'none'}</td></tr>
           {w.role === 'producer' || (v.oil ?? 0) > 0 ? <><tr><th scope="row">Oil</th><td>{rate(v.oil)}</td></tr><tr><th scope="row">Water</th><td>{rate(v.water)}</td></tr></> : null}
           {w.role === 'injector' && <tr><th scope="row">Water injected</th><td>{rate(v.wi)}</td></tr>}
         </tbody>
       </table>
       <p className="mono fl-note">Rates are the month’s allocated volume divided by its days.</p>
+      <CasingPanel w={w} />
+      <CompletionPanel w={w} />
+      <WellTops w={w} />
     </div>
   )
+}
+
+/** Every formation top of one well, with the marks of the file in plain words. */
+export function WellTops({ w }: { w: FieldWell }) {
+  const rows = topRows(w), marks = [...new Set(rows.flatMap((t) => (t.qlf ? [t.qlf] : [])))]
+  return (
+    <details className="fl-log-text" data-well-tops={w.id}><summary className="mono">Formation tops of {w.id}</summary>
+      <p className="mono fl-note"><i className={swatchFor(REGISTRY.well_picks)} aria-hidden="true" /> {CLASS_TEXT.interpreted}. Read by Equinor’s geologists; shown as reported.</p>
+      <table className="fl-geo-t mono"><caption>{w.name}: where the well meets each rock layer, in metres</caption>
+        <thead><tr><th scope="col">Rock layer</th><th scope="col">Along the well</th><th scope="col">Below sea level</th><th scope="col">Mark</th></tr></thead>
+        <tbody>{rows.map((t, i) => <tr key={i}><td>{topName(t.name)}</td><td>{num(t.md_rkb_m, 1)}</td><td>{num(t.tvdss_m, 1)}</td><td>{t.qlf ? QUALIFIERS[t.qlf] : '–'}</td></tr>)}</tbody></table>
+      {marks.length > 0 && <p className="mono fl-note">The marks are the file’s own, and it does not explain them further. Read a marked depth with care.</p>}
+      <p className="mono fl-note">Length along the well is measured from the drill floor, 54.9 m above sea level. A layer can appear more than once where the well or a fault crosses it again.</p>
+      <p className="mono fl-note">Source: Well_picks_Volve_v1.dat, Equinor, Volve data.</p>
+    </details>)
 }
 
 export function AliasTable({ f }: { f: FieldDoc }) {

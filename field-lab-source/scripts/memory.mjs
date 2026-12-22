@@ -18,7 +18,7 @@ const results = {}
 try {
   const slider10 = async (load) => {
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 760 } }), p = await ctx.newPage()
-    await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce${load}`)
+    await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce${load}`, { waitUntil: 'domcontentloaded', timeout: 60000 })
     await p.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 90000 })
     const mem = async () => { await p.waitForTimeout(700); return p.evaluate(() => ({ ...window.__FL_GL__.info.memory })) }
     const slider = p.getByRole('slider', { name: 'Vertical exaggeration' })
@@ -33,7 +33,7 @@ try {
   }
   const model10 = async () => { // G4.5d reservoir model layer: on and off 10 times, with a report step and a layer change while it is on
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 760 } }), p = await ctx.newPage()
-    await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce`)
+    await p.goto(`http://127.0.0.1:${port}/field-lab/index.html?memtest=1&tier=2&motion=reduce`, { waitUntil: 'domcontentloaded', timeout: 60000 })
     await p.waitForSelector('.fl-canvas[data-ready="true"]', { timeout: 90000 })
     const mem = async () => { await p.waitForTimeout(700); return p.evaluate(() => ({ ...window.__FL_GL__.info.memory })) }
     const box = p.getByLabel('Reservoir model (simulated)')

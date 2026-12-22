@@ -2,7 +2,7 @@
 interval ties, MD -> TVDSS through the G2 minimum-curvature module, export with provenance).
 
 Usage (from field-lab-source/):  python3 -I pipeline/build_logs.py $VOLVE_LAS data/logs
-    VOLVE_LAS is the folder that holds Well_logs/ (the 31 approved LAS files of G4.5a).
+    VOLVE_LAS is the folder that holds Well_logs/ (the 31 approved LAS files of G4.5a and the six DLIS files of M2d-D1).
 Also writes data/logs-checks.json (next to the output folder): the per-file audit.
 
 Rules (decided at G4.5c start; the validation-matrix check each one serves is in brackets)
@@ -19,7 +19,7 @@ Rules (decided at G4.5c start; the validation-matrix check each one serves is in
   * Sampling [VC-5]: the export keeps every source depth; the header STEP and the observed steps are both recorded.
   * Mnemonics [VC-6]: pipeline/log_mnemonics.json; the source mnemonic and unit are kept in every export.
   * MD -> TVDSS [VC-7]: wellpath.minimum_curvature at the survey stations (linear in MD between them, as G2 tied the picks), and
-    only for wellbores that have a survey in the G1 sample (F-12, F-4). No per-sample trajectory is exported: the browser
+    only for the seven wells of the lab: F-12 and F-4 from the G1 sample, the other five from data/field.json (M2d). No per-sample trajectory is exported: the browser
     interpolates the scene.json well points (the same stations, linear in MD); each file's meta carries check points
     (MD, TVDSS, scene x, scene z) from this pipeline so the front end can test its interpolation against them.
   * Classes [VC-9]: CPI / OUTPUT / KLOGH_NEW curves, flags and parameter curves are 'interpreted' (Equinor); inputs 'measured'.
@@ -29,6 +29,11 @@ Rules (decided at G4.5c start; the validation-matrix check each one serves is in
     Float32 little-endian, one .bin.gz per curve, one Float32 depth array per source file (shared by its curves),
     deterministic gzip (level 9, mtime 0), named logs/<well>.<curve>.<hash16>.bin.gz, hash16 = first 16 hex of the SHA-256 of the
     served .gz (as build_thickness.py). The raw SHA-256 is in the meta.
+  * DLIS (M2d-D1): the measured and the interpreted file of F-14, F-4 and F-5 (six files) exist only as DLIS. They are read by dlis_reader.py
+    (this repository's own reader) and exported with M2D_CURVES. Their headers state no drill-floor elevation (ELZ 0.0, PDAT MSL),
+    which alone would exclude them. They pass only when their KLOGH lies at the same depths as the accepted KLOGH_NEW of the same
+    well: best agreement within DLIS_SHIFT_M, and clearly worse 0.9 m away (dlis_datum). They hold padding inside the curves too,
+    so flat_runs replaces trailing_fill for them. They are audited in checks["dlis_files"], apart from the 31 LAS files.
 """
 import csv
 import gzip
@@ -43,6 +48,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from dlis_reader import read_dlis  # noqa: E402
 from wellpath import minimum_curvature, rotate_to_grid  # noqa: E402  (the tested G2 module)
 
 REPO = HERE.parent.parent
@@ -59,11 +65,19 @@ GZIP_LEVEL = 9
 CONV = -0.948                      # grid convergence, ED50 / UTM 31N (G2)
 E0, N0 = 435049.98, 6478563.52     # scene origin (build_scene_data.py)
 MNEMONICS = HERE / "log_mnemonics.json"
+FIELD = HERE.parent / "data" / "field.json"   # M2d: paths of the other five wells (build_field.py, EDM surveys checked at G5)
 SURVEYS = REPO / "docs" / "field-lab" / "g1" / "sample" / "surveys.json"
 SAMPLE_PICKS = REPO / "docs" / "field-lab" / "g1" / "sample" / "well_picks.json"
 EXT_PICKS = HERE / "hugin_picks_md.json"
 HASHES = REPO / "docs" / "field-lab" / "g4.5a" / "hashes.csv"
+DLIS_HASHES = REPO / "docs" / "field-lab" / "m2" / "dlis_hashes.csv"
+DLIS_SHIFT_M = 0.15            # one sample of the DLIS files is 0.1524 m
+FLAT_EDGE_SAMPLES = 20         # DLIS: a flat run at either end of a curve, about 3 m
+FLAT_CURVES = ("GR", "CALI", "RHOB", "NPHI", "RT", "RD", "VSH")   # VSH comes from GR, so it repeats its padding
+CEILINGS = {"RT": 5000.0, "RD": 200.0}   # largest value the DLIS files can hold: a limit, not padding
 NO_SURVEY = "no survey in the G1 sample"
+# M2d: for the wells added in Milestone 2 only the curves that a track draws are exported; the rest stay audited in logs-checks.json.
+M2D_CURVES = ("GR", "CALI", "BS", "RHOB", "NPHI", "RT", "RD", "ROP", "PHIF", "SW", "VSH", "KLOGH", "KLOGH_NEW")
 INTERPRETER = "Equinor"
 INTERPRETED_FILE_KINDS = ("cpi", "output", "klogh")
 PRIORITY_INTERPRETED = ("PHIF", "VSH", "SW", "KLOGH", "KLOGH_NEW", "KLOGV")
@@ -179,10 +193,72 @@ def read_las(path):
     }
 
 
+def read_dlis_file(path):
+    """One DLIS file in the same form as read_las. The index is in 0.1 inch; -999.25 becomes NaN."""
+    d = read_dlis(path)
+    ix, null = d["channels"][0], -999.25
+    if ix["name"] != "DEPTH" or ix["units"] != "0.1 in":
+        raise ValueError(f"index {ix['name']} in {ix['units']!r} is not DEPTH in 0.1 in")
+    depth = ix["values"] * 0.00254
+    curves = [{"mnemonic": c["name"], "unit": c["units"], "descr": c["long_name"], "values": np.where(c["values"] == null, np.nan, c["values"])} for c in d["channels"][1:]]
+    return {"wrap": None, "vers": "RP 66 V1", "null": null, "depth_unit": "0.1 in", "depth_factor": 0.00254, "well": d["origin"]["WELL-NAME"],
+            "strt": float(depth[0]), "stop": float(depth[-1]), "step": round(float(np.median(np.diff(depth))), 6),
+            "header": {k: v[0] for k, v in d["parameters"].items()}, "created": d["origin"]["CREATION-TIME"], "producer": d["origin"]["PRODUCER-NAME"],
+            "depth": depth, "curves": curves, "dlis": True}
+
+
+def dlis_datum(rec, output, klogh_new):
+    """Datum record of a DLIS file. `output` is the interpreted DLIS file of the well (it has KLOGH; the measured file must share its
+    depths), `klogh_new` the KLOGH_NEW LAS file whose own datum gate passed. The two permeability curves are compared as log10 at
+    shifts of -3 to +3 m: the depths agree when the best correlation is within DLIS_SHIFT_M of zero and falls by 0.05 or more at
+    0.9 m, the distance between the 54.0 and 54.9 m datums."""
+    other = {k: rec["header"][k] for k in ("ELZ", "PDAT") if k in rec["header"]}
+    no = lambda why: {"status": "unknown", "datum": "unknown: " + why, "value_m": None, "header_key": None, "pass": False,   # noqa: E731
+                      "other_header": other, "reason": f"datum unknown: {why}; not exported", "evidence": "none"}
+    if output is None or klogh_new is None:
+        return no("no accepted KLOGH_NEW file to compare with")
+    if not np.array_equal(rec["depth"], output["depth"]):
+        return no("the two DLIS files of the well do not share their depths")
+    lg = lambda r, m: np.log10(np.clip(next(c["values"] for c in r["curves"] if c["mnemonic"] == m), 1e-3, None))   # noqa: E731
+    a, b = lg(output, "KLOGH"), lg(klogh_new, "KLOGH_NEW")
+
+    def corr(shift):
+        q = np.interp(klogh_new["depth"], output["depth"] + shift, a)
+        m = np.isfinite(q) & np.isfinite(b)
+        return float(np.corrcoef(q[m], b[m])[0, 1])
+    shifts = [round(x * 0.05, 2) for x in range(-60, 61)]
+    cc = {x: corr(x) for x in shifts}
+    best = max(cc, key=cc.get)
+    away = max(cc[0.9], cc[-0.9])
+    m = {"best_shift_m": best, "correlation_best": round(cc[best], 3), "correlation_0": round(cc[0.0], 3), "correlation_0_9_m_away": round(away, 3)}
+    if abs(best) > DLIS_SHIFT_M or cc[best] - away < 0.05:
+        return {**no(f"KLOGH does not lie at the depths of KLOGH_NEW (best shift {best:+.2f} m)"), "match": m}
+    return {"status": "matched", "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)", "value_m": EQUINOR_DATUM_M, "header_key": None,
+            "pass": True, "reason": None, "other_header": other, "match": m,
+            "evidence": f"the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of {best:+.2f} m (correlation {cc[best]:.3f}, against {away:.3f} at 0.9 m)"}
+
+
+def flat_runs(values, mnemonic):
+    """[(first index, last index, value)] of the padding in a DLIS curve: >= FILL_MIN_SAMPLES identical values in a row, or
+    >= FLAT_EDGE_SAMPLES at either end of the curve. A run at the ceiling of a resistivity curve is a limit, not padding."""
+    if mnemonic not in FLAT_CURVES:
+        return []
+    ok = np.flatnonzero(~np.isnan(values))
+    if len(ok) == 0:
+        return []
+    edge = np.flatnonzero(np.concatenate([[True], values[1:] != values[:-1], [True]]))
+    out = []
+    for a, b in zip(edge[:-1], edge[1:] - 1):
+        need = FLAT_EDGE_SAMPLES if a == ok[0] or b == ok[-1] else FILL_MIN_SAMPLES
+        if b - a + 1 >= need and not np.isnan(values[a]) and values[a] != CEILINGS.get(mnemonic):
+            out.append((int(a), int(b), float(values[a])))
+    return out
+
+
 # ---- datum gate (VC-2) -------------------------------------------------------------------------------------------
 EXPLORATION_PREFIX = "15/9-19"   # exploration wells drilled before the F template: the F template 54.9 m datum is not assumed
 SEABED_MD_M = 91.0 + EQUINOR_DATUM_M   # 91.0 m water depth at the F template (G1) + 54.9 m datum = 145.9 m MD RKB
-NOT_EXPORTED = "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+NOT_EXPORTED = "audited only: not one of the seven wells of the lab, so it has no path here"
 
 
 def datum_support(gate, tie, first_depth):
@@ -312,7 +388,7 @@ def tie_for(wellbore, first, last, picks, interval_file):
 
 # ---- MD -> TVDSS (VC-7) ------------------------------------------------------------------------------------------
 def load_surveys():
-    """Survey stations of the G1 sample (F-12 and F-4 only), with the path at the stations from wellpath.minimum_curvature
+    """Survey stations of the G1 sample (F-12 and F-4), and the paths of the other five wells from data/field.json (M2d). For the first two, with the path at the stations from wellpath.minimum_curvature
     (started at the first station, as G2 did) and rotated to grid by the G2 convergence. Returns
     {label: {'md': md_rkb, 'tvdss': ..., 'e': grid easting, 'n': grid northing}}."""
     s = json.loads(SURVEYS.read_text())["records"]
@@ -324,6 +400,10 @@ def load_surveys():
         tvd, n, e = minimum_curvature(st[:, 0], st[:, 1], st[:, 2], tvd0=st[0, 3])
         de, dn = rotate_to_grid(e, n, CONV)
         out[label] = {"md": st[:, 0], "tvdss": tvd, "e": st[0, 4] + de, "n": st[0, 5] + dn}
+    for w in json.loads(FIELD.read_text())["wells"]:   # points: scene x, y (= -TVDSS), scene z, MD RKB
+        if w["id"] not in out:
+            q = np.array(w["points"], dtype=float)
+            out[w["id"]] = {"md": q[:, 3], "tvdss": -q[:, 1], "e": E0 + q[:, 0], "n": N0 - q[:, 2], "m2d": True}
     return out
 
 
@@ -381,6 +461,12 @@ def list_las(root):
     return sorted(fs, key=lambda p: p.relative_to(root).as_posix())
 
 
+def list_dlis(root):
+    """The six approved DLIS files that are present, by the paths of dlis_hashes.csv; nothing else is opened."""
+    with open(DLIS_HASHES, newline="") as f:
+        return [Path(root) / r["path"] for r in csv.DictReader(f) if (Path(root) / r["path"]).is_file()]
+
+
 def folder_wellbore(p):
     return normalise_wellbore(p.parent.name if p.parent.name not in ("CPI", "geomod09") else p.parent.parent.name)
 
@@ -395,21 +481,22 @@ def build(root, out_dir, checks_path=None):
         for r in csv.DictReader(open(HASHES, newline="")):
             if r["stage"] == "G4.5c":
                 approved[r["path"]] = r["sha256_read1"]
+    dlis_approved = {r["path"]: r["sha256"] for r in csv.DictReader(open(DLIS_HASHES, newline=""))}
     out_dir.mkdir(parents=True, exist_ok=True)
     for p in list(out_dir.glob("*.bin.gz")) + list(out_dir.glob("*.meta.*.json")):
         p.unlink()
 
-    files = list_las(root)
+    files = list_las(root) + list_dlis(root)
     per_well = {}
     for p in files:
         rel = p.relative_to(root).as_posix()
-        rec = read_las(p)
+        rec = read_dlis_file(p) if p.suffix == ".DLIS" else read_las(p)
         kind = file_kind(p)
         wb = folder_wellbore(p)
         per_well.setdefault(wb, []).append((p, rel, rec, kind))
 
     served = {}   # name -> bytes (for the output list)
-    files_audit, wells_out, unmapped = [], [], {}
+    files_audit, dlis_audit, wells_out, unmapped = [], [], [], {}
     mnemonic_missing = set()
 
     def emit(wid, name, arr):
@@ -426,14 +513,33 @@ def build(root, out_dir, checks_path=None):
         entries = sorted(per_well[wb], key=lambda e: e[1])
         meta_files, meta_curves, excluded = [], [], []
         st = surveys.get(g2_label(wb))
+        m2d, left_out = bool(st and st.get("m2d")), []
         counts = {}
         for _, _, rec, kind in entries:
             for c in rec["curves"]:
                 counts[c["mnemonic"]] = counts.get(c["mnemonic"], 0) + 1
+        def klogh_new_of():   # the KLOGH_NEW file of this well, if its own datum gate passes
+            for p, rel, rec, kind in entries:
+                if kind == "klogh":
+                    a = audit_file(rec, mn, kind)
+                    if datum_support(datum_gate(rec, wellbore=wb), tie_for(wb, a["first_nonnull_depth_m"], a["last_nonnull_depth_m"], picks, True), a["first_nonnull_depth_m"])["pass"]:
+                        return rec
+            return None
         for p, rel, rec, kind in entries:
             sha = sha256_file(p)
+            dl_file, audits = bool(rec.get("dlis")), dlis_audit if rec.get("dlis") else files_audit
+            if dl_file and dlis_approved.get(rel) != sha:
+                raise SystemExit(f"{rel}: not the approved file (SHA-256 differs from dlis_hashes.csv)")
             fills = {}
-            for c in rec["curves"]:   # trailing constant fill in measured curves (VC-4): NaN, recorded
+            for c in rec["curves"] if dl_file else []:
+                runs = flat_runs(c["values"], c["mnemonic"])
+                if runs:
+                    c["values"] = c["values"].copy()
+                    for i0, i1, v in runs:
+                        c["values"][i0:i1 + 1] = np.nan
+                        fills.setdefault(c["mnemonic"], []).append({"value": round(v, 6), "n_samples": i1 - i0 + 1, "from_md_m": round(float(rec["depth"][i0]), 4), "to_md_m": round(float(rec["depth"][i1]), 4),
+                                                                    "rule": f"{FILL_MIN_SAMPLES} or more identical values in a row, or {FLAT_EDGE_SAMPLES} or more at an end of the curve: padding, set to NaN"})
+            for c in [] if dl_file else rec["curves"]:   # trailing constant fill in measured curves (VC-4): NaN, recorded
                 al = mn["map"].get(c["mnemonic"]) or "unmapped"
                 if c["mnemonic"] in FILL_EXEMPT or class_of(al, kind, mn) != "measured":
                     continue
@@ -445,10 +551,12 @@ def build(root, out_dir, checks_path=None):
                     fills[c["mnemonic"]] = {"value": round(v, 6), "n_samples": n, "from_md_m": round(float(rec["depth"][i0]), 4),
                                             "to_md_m": round(float(rec["depth"][i1]), 4),
                                             "rule": f"trailing run of >= {FILL_MIN_SAMPLES} identical values in a measured curve: padding, set to NaN"}
-            gate = datum_gate(rec, wellbore=wb)
+            gate = dlis_datum(rec, next((e[2] for e in entries if e[2].get("dlis") and e[3] == "output"), None), klogh_new_of()) if dl_file else datum_gate(rec, wellbore=wb)
             au = audit_file(rec, mn, kind)
             interval = kind in INTERPRETED_FILE_KINDS
             tie = tie_for(wb, au["first_nonnull_depth_m"], au["last_nonnull_depth_m"], picks, interval) if au["first_nonnull_depth_m"] is not None else {"status": "no data", "pass": None, "applies": False}
+            if dl_file:   # these files run far past the picks: an end of theirs is not a formation boundary
+                tie = {"status": "not used: the depths are checked against KLOGH_NEW", "source": None, "pass": None, "applies": False}
             gate = datum_support(gate, tie, au["first_nonnull_depth_m"])
             if st is not None:   # VC-8: the TVDSS difference at each tied end, where a survey exists
                 for end in ("first", "last"):
@@ -458,22 +566,25 @@ def build(root, out_dir, checks_path=None):
                         t["delta_tvdss_m"] = None if (math.isnan(a) or math.isnan(b)) else round(a - b, 3)
             las_wb = normalise_wellbore(rec["well"])
             fa = {"path": rel, "wellbore": wb, "kind": kind, "sha256": sha, "bytes": p.stat().st_size,
-                  "sha256_matches_g4_5a": (approved.get(rel) == sha) if approved else None,
+                  "sha256_matches_g4_5a": (approved.get(rel) == sha) if approved and not dl_file else None,
                   "las_version": rec["vers"], "wrap": rec["wrap"], "las_well": rec["well"], "las_well_normalised": las_wb,
                   "las_well_matches_folder": las_wb == wb, "null_header": rec["null"], "depth_unit_header": rec["depth_unit"],
                   "depth_converted_from_feet": rec["depth_unit"] == "FT", "n_curves": len(rec["curves"]),
                   "datum_gate": gate, "tie": tie, "fill_nulled": fills, **au}
+            if dl_file:
+                del fa["sha256_matches_g4_5a"]
+                fa.update(sha256_approved=True, created=rec["created"], producer=rec["producer"])
             nulls = {c["mnemonic"]: int(np.isnan(c["values"]).sum()) for c in rec["curves"]}
             fa["null_counts"] = nulls
             if not gate["pass"]:
                 fa["excluded"] = gate["reason"]
                 excluded.append({"path": rel, "reason": gate["reason"]})
-                files_audit.append(fa)
+                audits.append(fa)
                 continue
             if st is None:
                 fa["excluded"] = NOT_EXPORTED
                 excluded.append({"path": rel, "reason": NOT_EXPORTED})
-                files_audit.append(fa)
+                audits.append(fa)
                 continue
             tag = kind
             dep = emit(wid, f"DEPTH-{tag}", rec["depth"])
@@ -492,6 +603,9 @@ def build(root, out_dir, checks_path=None):
                                     "check_points": [[round(float(rec["depth"][i]), 4), round(float(tv[i]), 3), round(float(px[i]), 3), round(float(pz[i]), 3)] for i in pick],
                                     "check_columns": ["md_rkb_m", "tvdss_m", "scene_x_m", "scene_z_m"],
                                     "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin"}
+                if m2d:
+                    mf["trajectory"]["status"] = "not exported per sample: the browser interpolates the well points of field.json, linear in MD"
+                    mf["trajectory"]["note"] = "path of data/field.json (EDM definitive survey, checked at G5); TVDSS positive down; scene_x east, scene_z south from the scene origin"
                 fa["trajectory_nonnull_samples"] = int(len(inside))
             else:
                 mf["trajectory"] = {"status": NO_SURVEY if st is None else "no data"}
@@ -500,6 +614,9 @@ def build(root, out_dir, checks_path=None):
             curve_sizes = {}
             for c in rec["curves"]:
                 m = c["mnemonic"]
+                if (m2d or dl_file) and (m not in M2D_CURVES or np.isnan(c["values"]).all()):
+                    left_out.append(m)
+                    continue
                 alias = mn["map"].get(m)
                 if alias is None:
                     mnemonic_missing.add(m)
@@ -520,7 +637,7 @@ def build(root, out_dir, checks_path=None):
                                     "depth_range_m": dr, "file": tag, "data": data})
                 curve_sizes[m] = data["gz_bytes"]
             fa["curve_gz_bytes"] = curve_sizes
-            files_audit.append(fa)
+            audits.append(fa)
 
         if not meta_files:   # nothing exported for this wellbore (audited only)
             wells_out.append({"wellbore": wb, "well_id": wid, "meta": None, "n_files": 0, "n_curves": 0, "survey": st is not None,
@@ -555,6 +672,8 @@ def build(root, out_dir, checks_path=None):
                 "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
                 "survey": None if st is not None else NO_SURVEY,
                 "files": meta_files, "curves": meta_curves, "excluded_files": excluded, "default_layer": dl}
+        if left_out:
+            meta["curves_not_exported"] = {"curves": sorted(set(left_out)), "reason": "no track draws them; audited in logs-checks.json"}
         mtxt = json.dumps(meta, indent=1, sort_keys=True) + "\n"
         mname = f"{wid}.meta.{sha256_bytes(mtxt.encode())[:16]}.json"
         served[mname] = mtxt.encode()
@@ -582,10 +701,10 @@ def build(root, out_dir, checks_path=None):
     outputs = [{"file": f"logs/{n}", "bytes": len(b), "sha256": sha256_bytes(b)} for n, b in sorted(served.items())]
     over = [w["wellbore"] for w in wells_out if w["default_layer"] and not w["default_layer"]["budget"]["pass"]]
     checks = {
-        "id": "logs_checks", "schema": 1, "stage": "G4.5c",
+        "id": "logs_checks", "schema": 1, "stage": "G4.5c, extended at M2d",
         "reader": "lasio 0.34 (MIT), engine='normal'", "mnemonic_table": "pipeline/log_mnemonics.json",
         "datum_rule": f"header KB/DF elevation must be {EQUINOR_DATUM_M} +/- {DATUM_TOL_M} m; with none stated, inferred (Equinor 54.9 m, G2) only if no ELZ/APD/EPD states another value and the file's own data support it (an end within {DATUM_TIE_M} m of a pick of the same wellbore, or a first sample at the seabed MD {SEABED_MD_M} m); otherwise unknown, not exported; 15/9-19 exploration wells: unknown, not exported",
-        "export_rule": "only wellbores with a survey in the G1 sample (F-12, F-4) are exported; the rest are audited only",
+        "export_rule": "the seven wells of the lab are exported (F-12 and F-4 with every curve; the five added at M2d with the curves a track draws); other wellbores are audited only",
         "tie_rule": f"first and last non-null depth of each file against the nearest unflagged pick of the same wellbore (MD RKB); pass when |delta MD| <= {TIE_TOL_M} m at one end at least, applied to CPI/OUTPUT/KLOGH_NEW files with G1-sample picks (F-12, F-4); delta TVDSS reported where a survey exists",
         "summary": {
             "files": len(files_audit), "wellbores": len(wells_out),
@@ -600,16 +719,21 @@ def build(root, out_dir, checks_path=None):
             "files_written": len(outputs), "total_bytes": sum(o["bytes"] for o in outputs),
             "tie_pass_applicable": sum(1 for f in files_audit if f["tie"].get("applies")),
             "tie_pass_ok": sum(1 for f in files_audit if f["tie"].get("applies") and f["tie"]["pass"]),
+            "dlis_files": len(dlis_audit), "dlis_datum_matched": sum(1 for f in dlis_audit if f["datum_gate"]["status"] == "matched"),
+            "dlis_flat_runs_nulled": sum(len(v) for f in dlis_audit for v in f["fill_nulled"].values()),
             "all_depth_units_M": all(f["depth_unit_header"] == "M" for f in files_audit),
             "all_null_header_minus_999_25": all(f["null_header"] == -999.25 for f in files_audit),
             "all_sha256_match_g4_5a": all(f["sha256_matches_g4_5a"] for f in files_audit) if approved else None},
-        "files": files_audit, "wellbores": wells_out, "outputs": outputs}
+        "dlis_files": dlis_audit, "files": files_audit, "wellbores": wells_out, "outputs": outputs}
     cp = Path(checks_path) if checks_path else out_dir.parent / "logs-checks.json"
     cp.write_text(json.dumps(checks, indent=1, sort_keys=True) + "\n")
     return checks
 
 
 def main(root, out_dir):
+    missing = [r["path"] for r in csv.DictReader(open(DLIS_HASHES, newline="")) if not (Path(root) / r["path"]).is_file()]
+    if missing:   # without them the tracks of F-14, F-4 and F-5 would vanish silently
+        sys.exit("missing DLIS files: " + ", ".join(missing))
     c = build(root, out_dir)
     s = c["summary"]
     print("wrote", s["files_written"], "files,", s["total_bytes"], "bytes;", s["files"], "LAS files,", s["wellbores"], "wellbores;",

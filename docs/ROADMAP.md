@@ -39,7 +39,7 @@ A free website for every petroleum engineering student. It has two parts:
 
 The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five milestones. G4.5 has since pulled some Milestone 2 and 4 work forward. This is the current plan.
 
-### Milestone 1: Volve in 3D, data-true (in progress)
+### Milestone 1: Volve in 3D, data-true (done: merged and live, 22 Dec 2026)
 
 | Gate | What | State |
 |---|---|---|
@@ -59,19 +59,22 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 
 ### Journey: "From the drill to the car" (requested 21 Dec 2026)
 
-An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **All three stages are built** (`journey-source/`; reviews: [stops 1 to 3](journey-stage2-review.md), [stops 4 to 9](journey-stage3-review.md)): nine stops in detail, the X-ray view, and shapes prepared in the background so that nothing stutters. Open: the owner's look, timing on real devices, a check by a petroleum engineer, and the decision to put it on the site. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
+An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **All three stages are built** (`journey-source/`; reviews: [stops 1 to 3](journey-stage2-review.md), [stops 4 to 9](journey-stage3-review.md)): nine stops in detail, the X-ray view, and shapes prepared in the background so that nothing stutters. Open: the owner's look, timing on real devices, and a check by a petroleum engineer. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
 
-The website page is ready on the working branch: `journey/` (3D journey, the nine stops in words, 46 equipment notes, sources), with a menu entry and a sources link in five languages. The page itself is in English, like the Field Lab. It goes public when the owner asks for the merge.
+The website page is **live** since 22 Dec 2026: `journey/` (3D journey, the nine stops in words, 46 equipment notes, sources), with a menu entry and a sources link in five languages. The page itself is in English, like the Field Lab.
 
 ### University PDF (requested 21 Dec 2026)
 
 A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. **Built on 22 Dec 2026**, 25 pages: [`portfolio/kerogenix-portfolio.pdf`](portfolio/kerogenix-portfolio.pdf), printed from `docs/portfolio/build.py` and `make.mjs`. It covers the guide, the study tools, the textbook, the Field Lab and the nine stops of the journey. Two independent reviews found errors in the drafts; all were corrected. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
 
-### Milestone 2: wells in depth
+### Milestone 2: wells in depth (started 22 Dec 2026)
 
-- **Well schematics:** completion strings from the Volve well technical data. That folder is not yet inventoried, so it needs its own inventory gate, like G4.5a.
-- **More log tracks** beyond G4.5c's first set, for example the LWD curves that are DLIS-only. This needs the DLIS reader decision (dlisio, LGPL, external).
-- **Formation tops per well** in the inspector; more guided tours.
+First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2/M2a-inventory-report.md). The owner approved its list on 22 Dec; all 1,027 files are copied and hash-checked.
+
+- **Casing drawings:** built, 22 Dec, for all seven wells: [`field-lab/m2/M2b-casing-report.md`](field-lab/m2/M2b-casing-report.md). Approved 22 Dec.
+- **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Approved 22 Dec.
+- **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Approved 22 Dec, with six more files (DLIS) that give F-14, F-4 and F-5 full tracks too: built the same day.
+- **Formation tops per well** in the well panel: built, 22 Dec. More guided tours: open.
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 
 ### Milestone 3: engineering sandbox
@@ -124,5 +127,5 @@ What I will do in M4:
 | Simulation budgets after the pilot | Decided 21 Dec (G45d-D3) |
 | Location map (D-M1) | Default only, approved in advance 21 Dec |
 | G5 scope amendment (D-G5) | Approved in advance 21 Dec |
-| DLIS reader | M2 |
+| DLIS reader | Decided 22 Dec (M2d-D1): own reader, no LGPL code |
 | Accounts and backend; seismic compute cost | M4 |

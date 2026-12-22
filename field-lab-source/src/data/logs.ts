@@ -1,5 +1,6 @@
 // Well-log display helpers (G4.5c): pure functions, no DOM. Null samples (NaN) are gaps: a line is split there, never drawn to zero.
 import type { LogCurveMeta, LogFill, LogSeries, LogWell, WellLogMeta } from './access'
+import type { FieldTop } from './field'
 import type { Pick } from './scene'
 
 /** A run of consecutive plottable samples, as inclusive indices into the depth and value arrays. */
@@ -40,13 +41,24 @@ export function fraction(v: number, s: Scale): number | null {
   return Math.min(1, Math.max(0, t))
 }
 
+/** The samples of a run that a drawing needs: in each half pixel of depth the first, lowest, highest and last. More would fall on the same pixels. */
+export function thin(from: number, to: number, y: (i: number) => number, v: ArrayLike<number>): number[] {
+  const out: number[] = []
+  for (let i = from; i <= to;) {
+    const b = Math.floor(y(i) * 2); let lo = i, hi = i, j = i
+    while (j + 1 <= to && Math.floor(y(j + 1) * 2) === b) { j++; if (v[j] < v[lo]) lo = j; if (v[j] > v[hi]) hi = j }
+    for (const k of [i, Math.min(lo, hi), Math.max(lo, hi), j]) if (out[out.length - 1] !== k) out.push(k)
+    i = j + 1
+  }
+  return out
+}
 /** SVG path of a curve: one `M ... L ...` per run, so a null sample leaves a gap. A one-sample run is drawn as a dot. */
 export function curvePath(depth: ArrayLike<number>, values: ArrayLike<number>, scale: Scale, xOf: (t: number) => number, yOf: (md: number) => number, window?: [number, number]): { d: string; runs: Run[] } {
   const runs = splitRuns(depth, values, { log: scale.log, window })
   const parts: string[] = []
   for (const r of runs) {
     const pts: string[] = []
-    for (let i = r.from; i <= r.to; i++) pts.push(`${xOf(fraction(values[i], scale)!).toFixed(1)},${yOf(depth[i]).toFixed(1)}`)
+    for (const i of thin(r.from, r.to, (k) => yOf(depth[k]), values)) pts.push(`${xOf(fraction(values[i], scale)!).toFixed(1)},${yOf(depth[i]).toFixed(1)}`)
     parts.push(pts.length === 1 ? `M${pts[0]}h0.01` : `M${pts.join('L')}`)
   }
   return { d: parts.join(''), runs }
@@ -75,13 +87,15 @@ export function niceTicks(a: number, b: number, target = 8): number[] {
 // ---- tracks --------------------------------------------------------------------------------------------------------------
 export interface TrackCurve { id: string; scale: Scale; style: 'a' | 'b' | 'c' }
 export interface TrackDef { id: string; title: string; unitNote?: string; curves: TrackCurve[] }
-/** The five tracks, in order, with the standard scales (RHOB and NPHI use the usual overlay, NPHI reversed). */
+/** The tracks, in order, with the standard scales (RHOB and NPHI use the usual overlay, NPHI reversed). Hole size and drilling speed exist for the wells added at M2d. */
 export const TRACKS: readonly TrackDef[] = [
   { id: 'gr', title: 'Gamma ray', curves: [{ id: 'GR', scale: { min: 0, max: 150 }, style: 'a' }] },
+  { id: 'hole', title: 'Hole size', curves: [{ id: 'CALI', scale: { min: 6, max: 16 }, style: 'a' }, { id: 'BS', scale: { min: 6, max: 16 }, style: 'b' }] },
   { id: 'rhob-nphi', title: 'Density and neutron', curves: [{ id: 'RHOB', scale: { min: 1.95, max: 2.95 }, style: 'a' }, { id: 'NPHI', scale: { min: 0.45, max: -0.15 }, style: 'b' }] },
   { id: 'resistivity', title: 'Resistivity', curves: [{ id: 'RT', scale: { min: 0.2, max: 2000, log: true }, style: 'a' }, { id: 'RD', scale: { min: 0.2, max: 2000, log: true }, style: 'b' }] },
   { id: 'interpreted', title: 'Interpreted (CPI)', curves: [{ id: 'PHIF', scale: { min: 0, max: 0.4 }, style: 'a' }, { id: 'SW', scale: { min: 0, max: 1 }, style: 'b' }, { id: 'VSH', scale: { min: 0, max: 1 }, style: 'c' }] },
   { id: 'klogh', title: 'Permeability', curves: [{ id: 'KLOGH', scale: { min: 0.01, max: 10000, log: true }, style: 'a' }, { id: 'KLOGH_NEW', scale: { min: 0.01, max: 10000, log: true }, style: 'b' }] },
+  { id: 'rop', title: 'Drilling speed', curves: [{ id: 'ROP', scale: { min: 0, max: 100 }, style: 'a' }] },
 ]
 /** The tracks a wellbore can show: only curves its meta lists, tracks without any are left out. */
 export function tracksFor(meta: WellLogMeta): { def: TrackDef; curves: (TrackCurve & { meta: LogCurveMeta; byDefault: boolean })[] }[] {
@@ -94,7 +108,7 @@ export function tracksFor(meta: WellLogMeta): { def: TrackDef; curves: (TrackCur
 export const defaultCurves = (meta: WellLogMeta): string[] => [...meta.default_layer.curves]
 
 // ---- picks and the depth window -------------------------------------------------------------------------------------------
-export interface LogPick { key: 'hugin_top' | 'hugin_base' | 'heather_top' | 'skagerrak_top'; name: string; label: string; md: number }
+export interface LogPick { key: 'hugin_top' | 'hugin_base' | 'heather_top' | 'skagerrak_top'; name: string; label: string; md: number; faulted?: boolean }
 const WANT: { key: LogPick['key']; match: RegExp; label: string }[] = [
   { key: 'hugin_top', match: /^Hugin Fm\. VOLVE Top$/, label: 'Hugin Top' },
   { key: 'hugin_base', match: /^Hugin Fm\. VOLVE Base$/, label: 'Hugin Base' },
@@ -103,9 +117,18 @@ const WANT: { key: LogPick['key']; match: RegExp; label: string }[] = [
 ]
 /**
  * Formation tops for a wellbore. F-12 has the full pick list in the scene data (Well_picks_Volve_v1, Equinor); other wellbores take the picks their meta
- * names in its interval ties (the same file). Flagged picks (FP, NR, ER) are not used.
+ * names in its interval ties (the same file), or, when the field data is there, every Hugin top and base of that file: a well can cross the formation more
+ * than once. Of the flagged picks only the faulted ones (FP) are used, marked as such; not reached (NR) and eroded (ER) are not crossings.
  */
-export function logPicks(well: LogWell, scene: Pick[] | null, meta: WellLogMeta | null): LogPick[] {
+export function logPicks(well: LogWell, scene: Pick[] | null, meta: WellLogMeta | null, tops: FieldTop[] | null = null): LogPick[] {
+  if (well !== 'F-12' && tops) {
+    const seen = new Set<string>()
+    return tops.flatMap((t): LogPick[] => {
+      const w = WANT.slice(0, 2).find((x) => x.match.test(t.name)), id = `${t.name}|${t.md_rkb_m}`
+      if (!w || (t.qlf && t.qlf !== 'FP') || seen.has(id)) return []
+      seen.add(id); return [{ key: w.key, name: t.name, label: w.label, md: t.md_rkb_m, ...(t.qlf ? { faulted: true } : {}) }]
+    }).sort((a, b) => a.md - b.md)
+  }
   const raw: { name: string; md: number }[] = []
   if (well === 'F-12' && scene) for (const p of scene) if (!p.qlf) raw.push({ name: p.surface, md: p.md_rkb_m })
   if (!raw.length && meta) for (const f of meta.files) for (const t of [f.tie?.first, f.tie?.last]) if (t && Number.isFinite(t.pick_md_rkb_m)) raw.push({ name: t.pick, md: t.pick_md_rkb_m })
@@ -113,23 +136,41 @@ export function logPicks(well: LogWell, scene: Pick[] | null, meta: WellLogMeta 
   for (const w of WANT) { const p = raw.find((r) => w.match.test(r.name)); if (p) out.push({ key: w.key, name: p.name, label: w.label, md: p.md }) }
   return out
 }
-/** Depth extent (MD, m) of everything the meta lists. */
-export function wellExtent(meta: WellLogMeta): [number, number] {
+/** The whole well: from the first to the last point of its path (MD, m); without a path, the depth extent of everything the meta lists. */
+export function wellExtent(meta: WellLogMeta, points: readonly (readonly number[])[] | null = null): [number, number] {
+  if (points?.length) return [points[0][3], points[points.length - 1][3]]
   return [Math.min(...meta.curves.map((c) => c.depth_range_m[0])), Math.max(...meta.curves.map((c) => c.depth_range_m[1]))]
 }
-/** Default view: the reservoir interval, Heather top minus 50 m to Skagerrak top plus 20 m. Where a wellbore has no such picks, Hugin top minus 50 m to Hugin base plus 20 m; with neither, the whole well. */
+/** Default view: the reservoir interval, Heather top minus 50 m to Skagerrak top plus 20 m. Elsewhere, first Hugin top minus 50 m to last Hugin base plus 20 m, no further than the bottom of the well; with no base, down to that bottom; with neither, the whole well. */
 export function reservoirWindow(picks: LogPick[], extent: [number, number]): { window: [number, number]; basis: string } {
   const at = (k: LogPick['key']) => picks.find((p) => p.key === k)?.md
-  const h = at('heather_top'), s = at('skagerrak_top'), t = at('hugin_top'), b = at('hugin_base')
+  const h = at('heather_top'), s = at('skagerrak_top'), t = at('hugin_top'), b = picks.filter((p) => p.key === 'hugin_base').at(-1)?.md
   if (h !== undefined && s !== undefined) return { window: [h - 50, s + 20], basis: 'Heather top minus 50 m to Skagerrak top plus 20 m' }
-  if (t !== undefined && b !== undefined) return { window: [t - 50, b + 20], basis: 'Hugin top minus 50 m to Hugin base plus 20 m (no Heather or Skagerrak pick for this wellbore)' }
-  return { window: extent, basis: 'the whole well (no formation picks for this wellbore)' }
+  if (t !== undefined) {
+    return { window: [t - 50, Math.min((b ?? Infinity) + 20, extent[1])], basis: b === undefined ? 'first Hugin top minus 50 m to the end of the well' : 'first Hugin top minus 50 m to last Hugin base plus 20 m' }
+  }
+  return { window: extent, basis: 'the whole well (the formation picks are not loaded)' }
+}
+
+/** The value of a curve at a measured depth: its nearest sample, or null when that sample is a gap or lies more than `reach` metres away. */
+export function valueAt(s: LogSeries, md: number, reach = 0.2): number | null {
+  const i = lowerBound(s.depth, md), k = i > 0 && (i >= s.depth.length || md - s.depth[i - 1] <= s.depth[i] - md) ? i - 1 : i
+  return k < s.depth.length && Math.abs(s.depth[k] - md) <= reach && Number.isFinite(s.values[k]) ? s.values[k] : null
 }
 
 /** The disclosure of a constant fill that the pipeline removed from a curve (meta fill_nulled): padding in the source file, not a measurement, shown as a gap. */
+export const fillsOf = (c: { fill_nulled: LogFill | LogFill[] | null }): LogFill[] => (c.fill_nulled === null ? [] : [c.fill_nulled].flat())
 export function fillText(f: LogFill): string {
   const n = (v: number, d: number) => v.toLocaleString('en-US', { maximumFractionDigits: d })
   return `Source fill of ${n(f.n_samples, 0)} samples (value ${n(f.value, 3)}) from ${n(f.from_md_m, 2)} to ${n(f.to_md_m, 2)} m MD removed: padding, not a measurement.`
 }
+
+/** Readings of the DLIS files (M2d) taken while the tool was still inside steel pipe: curves, first depth, and the casing shoe that ends them (casing.json). They do not describe the rock. */
+export const IN_PIPE: Partial<Record<LogWell, { curves: string[]; from: number; shoe: number }[]>> = {
+  'F-14': [{ curves: ['RT'], from: 1038, shoe: 1076.9 }, { curves: ['RHOB', 'NPHI', 'RD'], from: 2777.8, shoe: 2783.5 }],
+  'F-4': [{ curves: ['RT'], from: 1340, shoe: 1351.9 }, { curves: ['RHOB', 'NPHI', 'RD'], from: 2741.3, shoe: 2760.5 }],
+  'F-5': [{ curves: ['RT'], from: 960, shoe: 1404.7 }, { curves: ['RHOB', 'NPHI'], from: 2850.7, shoe: 2921 }, { curves: ['RT'], from: 2907, shoe: 2921 }],
+}
+export const inPipe = (well: LogWell, curve: string, md: number): boolean => !!IN_PIPE[well]?.some((r) => r.curves.includes(curve) && md >= r.from && md <= r.shoe)
 
 export type { LogSeries }

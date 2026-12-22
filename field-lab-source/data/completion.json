@@ -1,0 +1,1027 @@
+{
+ "version": 1,
+ "datum": "metres along the well from the drill floor, 54.9 m above sea level",
+ "basis": {
+  "parts list": "from the list of parts as installed, in the final well report",
+  "well drawing": "from a well drawing in the final well report, made after the tubing was in",
+  "planned drawing": "from a well drawing made before the tubing went in. The lengths run into the hole agree with it to within about 15 m",
+  "daily report": "from the text of the daily reports",
+  "worked out": "no record gives the depth; it follows from the order in which the parts went in"
+ },
+ "wells": [
+  {
+   "id": "F-12",
+   "tubing": {
+    "od_in": 7,
+    "id_in": null,
+    "lb_ft": null,
+    "grade": null,
+    "end": 3030.6,
+    "about": true,
+    "landed": "2008-01-29",
+    "basis": "daily report",
+    "report": "15_9_F_12_2008_01_29"
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 492,
+     "base": 498,
+     "about": true,
+     "basis": "daily report",
+     "report": "15_9_F_12_2009_03_16",
+     "note": "Logging tools passed the valve at 492 and 497 m, and one stopped on it at 498 m."
+    },
+    {
+     "kind": "chemical",
+     "top": 2929,
+     "base": 2929,
+     "about": true,
+     "basis": "worked out",
+     "report": "15_9_F_12_2008_01_26",
+     "note": "It was put together with the gauge, so it sits next to it. No record gives its own depth."
+    },
+    {
+     "kind": "gauge",
+     "top": 2929,
+     "base": 2929,
+     "about": true,
+     "basis": "daily report",
+     "report": "15_9_F_12_2009_03_16"
+    },
+    {
+     "kind": "joint",
+     "top": 2972,
+     "base": 2972,
+     "about": true,
+     "basis": "daily report",
+     "report": "15_9_F_12_2008_02_01",
+     "note": "The joint slid open while the packer was being set, earlier than planned."
+    },
+    {
+     "kind": "packer",
+     "top": 2972,
+     "base": 3014,
+     "between": true,
+     "basis": "worked out",
+     "report": "15_9_F_12_2008_01_25",
+     "note": "The packer went in between the sliding joint and a test plug that sat at about 3,014 m. Before that, 2,980 to 3,000 m was cleaned as the place to set it."
+    }
+   ],
+   "shots": [
+    {
+     "top": 3126.2,
+     "base": 3130.7,
+     "date": "2014-11-26",
+     "report": "15_9_F_12_2014_11_27",
+     "records": [
+      "daily report"
+     ],
+     "note": "The day’s summary says 3,139.7 m for the lower end. The entry on placing the gun says 3,130.7 m, and is used."
+    },
+    {
+     "top": 3130.68,
+     "base": 3147.08,
+     "date": "2008-02-11",
+     "report": "15_9_F_12_2008_02_12",
+     "records": [
+      "daily report (one span)",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3160.48,
+     "base": 3180.48,
+     "date": "2008-02-11",
+     "report": "15_9_F_12_2008_02_12",
+     "records": [
+      "daily report (one span)",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3219.48,
+     "base": 3230.68,
+     "date": "2008-02-11",
+     "report": "15_9_F_12_2008_02_12",
+     "records": [
+      "daily report (one span)",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3235.68,
+     "base": 3242.68,
+     "date": "2008-02-11",
+     "report": "15_9_F_12_2008_02_12",
+     "records": [
+      "daily report (one span)",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3247.68,
+     "base": 3280.68,
+     "date": "2008-02-11",
+     "report": "15_9_F_12_2008_02_12",
+     "records": [
+      "daily report (one span)",
+      "perforation file"
+     ]
+    }
+   ],
+   "barriers": [
+    {
+     "kind": "plug",
+     "top": 3210,
+     "base": 3210,
+     "date": "2010-09-23",
+     "report": "15_9_F_12_2010_09_24"
+    },
+    {
+     "kind": "plug",
+     "top": 3150,
+     "base": 3150,
+     "date": "2014-11-26",
+     "report": "15_9_F_12_2014_11_27"
+    }
+   ],
+   "notes": [
+    "No completion report for this well is in the files. All depths come from the text of the daily reports.",
+    "The guns fired in 2008 stayed in the well. In 2009 their top was met at 3,260.5 m, inside the lowest interval.",
+    "In 2008 one long set of guns was fired. The daily report gives 3,130 to 3,281 m for the whole set; the five intervals are those of the perforation file."
+   ]
+  },
+  {
+   "id": "F-14",
+   "tubing": {
+    "od_in": 7,
+    "id_in": 6.184,
+    "lb_ft": 29,
+    "grade": "S13%Cr110",
+    "end": 2619.6,
+    "about": false,
+    "landed": "2008-06-27",
+    "basis": "parts list",
+    "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+    "page": 57
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 489.98,
+     "base": 492.21,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "annulus",
+     "top": 509.16,
+     "base": 516.48,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "pocket",
+     "top": 1364.79,
+     "base": 1367.97,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "chemical",
+     "top": 2533.75,
+     "base": 2535.06,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "gauge",
+     "top": 2541.12,
+     "base": 2542.94,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "joint",
+     "top": 2583.58,
+     "base": 2592.02,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    },
+    {
+     "kind": "packer",
+     "top": 2596.05,
+     "base": 2597.59,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+     "page": 57
+    }
+   ],
+   "shots": [
+    {
+     "top": 3005,
+     "base": 3020.2,
+     "date": "2008-07-09",
+     "report": "15_9_F_14_2008_07_10",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3021,
+     "base": 3036.2,
+     "date": "2008-07-09",
+     "report": "15_9_F_14_2008_07_10",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3044,
+     "base": 3059.2,
+     "date": "2008-07-08",
+     "report": "15_9_F_14_2008_07_09",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3287,
+     "base": 3296.2,
+     "date": "2008-07-07",
+     "report": "15_9_F_14_2008_07_08",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3312,
+     "base": 3321.2,
+     "date": "2008-07-06",
+     "report": "15_9_F_14_2008_07_07",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3345,
+     "base": 3354.2,
+     "date": "2008-07-05",
+     "report": "15_9_F_14_2008_07_06",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [
+    {
+     "kind": "plug",
+     "top": 3274.8,
+     "base": 3274.8,
+     "date": "2010-09-19",
+     "report": "15_9_F_14_2010_09_20"
+    },
+    {
+     "kind": "plug",
+     "top": 3040,
+     "base": 3040,
+     "date": "2012-01-30",
+     "report": "15_9_F_14_2012_01_31"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "F-11 B",
+   "tubing": {
+    "od_in": 7,
+    "id_in": null,
+    "lb_ft": 29,
+    "grade": "13CrS110",
+    "end": 3098.2,
+    "about": false,
+    "landed": "2013-07-05",
+    "basis": "daily report",
+    "report": "15_9_F_11_B_2013_07_06"
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 503.27,
+     "base": 503.27,
+     "about": true,
+     "basis": "well drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+     "page": 163
+    },
+    {
+     "kind": "gauge",
+     "top": 3033.2,
+     "base": 3033.2,
+     "basis": "well drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+     "page": 163
+    },
+    {
+     "kind": "packer",
+     "top": 3064.39,
+     "base": 3064.39,
+     "basis": "well drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+     "page": 163
+    }
+   ],
+   "shots": [
+    {
+     "top": 3475,
+     "base": 3481,
+     "date": "2016-04-17",
+     "report": "15_9_F_11_B_2016_04_18",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3675,
+     "base": 3684,
+     "date": "2016-04-17",
+     "report": "15_9_F_11_B_2016_04_18",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3910,
+     "base": 3919,
+     "date": "2015-11-02",
+     "report": "15_9_F_11_B_2015_11_03",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3960,
+     "base": 3969,
+     "date": "2015-11-01",
+     "report": "15_9_F_11_B_2015_11_02",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 4031,
+     "base": 4043,
+     "date": "2013-07-20",
+     "report": "15_9_F_11_B_2013_07_21",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4063,
+     "base": 4075,
+     "date": "2013-07-20",
+     "report": "15_9_F_11_B_2013_07_21",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ],
+     "note": "The daily report says 4,065 m for the upper end. The perforation file and the final well report say 4,063 m, which is used."
+    },
+    {
+     "top": 4268,
+     "base": 4280,
+     "date": "2013-07-19",
+     "report": "15_9_F_11_B_2013_07_20",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4286,
+     "base": 4295,
+     "date": "2013-07-18",
+     "report": "15_9_F_11_B_2013_07_19",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4304,
+     "base": 4316,
+     "date": "2013-07-17",
+     "report": "15_9_F_11_B_2013_07_18",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ],
+     "note": "The perforation file gives 19 July 2013 for this interval. The daily report has it on 17 July."
+    },
+    {
+     "top": 4355,
+     "base": 4367,
+     "date": "2013-07-14",
+     "report": "15_9_F_11_B_2013_07_15",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4488,
+     "base": 4500,
+     "date": "2013-07-12",
+     "report": "15_9_F_11_B_2013_07_13",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4527,
+     "base": 4539,
+     "date": "2013-07-11",
+     "report": "15_9_F_11_B_2013_07_12",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [
+    {
+     "kind": "straddle",
+     "top": 3674.4,
+     "base": 3685,
+     "date": "2016-04-22",
+     "report": "15_9_F_11_B_2016_04_23"
+    },
+    {
+     "kind": "straddle",
+     "top": 3473,
+     "base": 3483.5,
+     "date": "2016-04-23",
+     "report": "15_9_F_11_B_2016_04_24"
+    }
+   ],
+   "notes": [
+    "Another drawing in the reports is dated 17 June 2013, before the tubing went in, and gives rounded depths. This one is dated 6 July 2013."
+   ]
+  },
+  {
+   "id": "F-15 D",
+   "tubing": {
+    "od_in": 7,
+    "id_in": null,
+    "lb_ft": 29,
+    "grade": "13%CrS-110",
+    "end": 3175,
+    "about": true,
+    "landed": "2014-01-03",
+    "basis": "daily report",
+    "report": "15_9_F_15_D_2014_01_04"
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 500,
+     "base": 500,
+     "about": true,
+     "basis": "planned drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/FWR_Completion_NO 15-9-F-15 D.pdf",
+     "page": 46
+    },
+    {
+     "kind": "gauge",
+     "top": 2940,
+     "base": 2940,
+     "about": true,
+     "basis": "planned drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/FWR_Completion_NO 15-9-F-15 D.pdf",
+     "page": 46
+    },
+    {
+     "kind": "packer",
+     "top": 3140,
+     "base": 3140,
+     "about": true,
+     "basis": "planned drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/FWR_Completion_NO 15-9-F-15 D.pdf",
+     "page": 46
+    }
+   ],
+   "shots": [
+    {
+     "top": 3483,
+     "base": 3491,
+     "date": "2015-08-14",
+     "report": "15_9_F_15_D_2015_08_15",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3508,
+     "base": 3517,
+     "date": "2015-08-14",
+     "report": "15_9_F_15_D_2015_08_15",
+     "records": [
+      "daily report"
+     ],
+     "note": "The entry on placing the gun says 3,517 m for the lower end, and is used. The next entry says 3,518 m."
+    },
+    {
+     "top": 3540,
+     "base": 3552,
+     "date": "2015-08-13",
+     "report": "15_9_F_15_D_2015_08_14",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3748,
+     "base": 3766,
+     "date": "2015-08-12",
+     "report": "15_9_F_15_D_2015_08_13",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3825,
+     "base": 3831,
+     "date": "2014-01-14",
+     "report": "15_9_F_15_D_2014_01_15",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3853,
+     "base": 3859,
+     "date": "2014-01-13",
+     "report": "15_9_F_15_D_2014_01_14",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3890,
+     "base": 3902,
+     "date": "2014-01-12",
+     "report": "15_9_F_15_D_2014_01_13",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4022,
+     "base": 4034,
+     "date": "2014-01-12",
+     "report": "15_9_F_15_D_2014_01_13",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4110,
+     "base": 4122,
+     "date": "2014-01-11",
+     "report": "15_9_F_15_D_2014_01_12",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4524,
+     "base": 4536,
+     "date": "2014-01-10",
+     "report": "15_9_F_15_D_2014_01_11",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 4582,
+     "base": 4594,
+     "date": "2014-01-09",
+     "report": "15_9_F_15_D_2014_01_10",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [],
+   "notes": []
+  },
+  {
+   "id": "F-1 C",
+   "tubing": {
+    "od_in": 7,
+    "id_in": null,
+    "lb_ft": 29,
+    "grade": "Super 13%Cr P-110",
+    "end": 2930.9,
+    "about": false,
+    "landed": "2014-04-05",
+    "basis": "daily report",
+    "report": "15_9_F_1_C_2014_04_06"
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 483,
+     "base": 490,
+     "about": true,
+     "basis": "daily report",
+     "report": "15_9_F_1_C_2016_06_19",
+     "note": "The well drawing says 500 m, a round number. Tools on a cable met the valve at 483 m in 2014 and 2016, and the length of tubing run agrees with that."
+    },
+    {
+     "kind": "gauge",
+     "top": 2684,
+     "base": 2684,
+     "basis": "well drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
+     "page": 80
+    },
+    {
+     "kind": "packer",
+     "top": 2894,
+     "base": 2894,
+     "basis": "well drawing",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
+     "page": 80
+    }
+   ],
+   "shots": [
+    {
+     "top": 3545,
+     "base": 3554,
+     "date": "2014-04-19",
+     "report": "15_9_F_1_C_2014_04_20",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3579,
+     "base": 3588,
+     "date": "2014-04-19",
+     "report": "15_9_F_1_C_2014_04_20",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3600,
+     "base": 3609,
+     "date": "2014-04-18",
+     "report": "15_9_F_1_C_2014_04_19",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3640,
+     "base": 3658,
+     "date": "2014-04-17",
+     "report": "15_9_F_1_C_2014_04_18",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3715,
+     "base": 3724.6,
+     "date": "2014-12-04",
+     "report": "15_9_F_1_C_2014_12_05",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3733,
+     "base": 3742.6,
+     "date": "2014-12-03",
+     "report": "15_9_F_1_C_2014_12_04",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3768,
+     "base": 3786,
+     "date": "2014-04-16",
+     "report": "15_9_F_1_C_2014_04_17",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3786,
+     "base": 3804,
+     "date": "2014-04-16",
+     "report": "15_9_F_1_C_2014_04_17",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3817,
+     "base": 3835,
+     "date": "2014-04-15",
+     "report": "15_9_F_1_C_2014_04_16",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3852,
+     "base": 3870,
+     "date": "2014-04-13",
+     "report": "15_9_F_1_C_2014_04_14",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3870,
+     "base": 3888,
+     "date": "2014-04-12",
+     "report": "15_9_F_1_C_2014_04_13",
+     "records": [
+      "daily report",
+      "final well report"
+     ],
+     "note": "The daily report repeats the interval of the run before. The final well report says 3,870 to 3,888 m, which fills the gap between its neighbours and is used."
+    },
+    {
+     "top": 3888,
+     "base": 3906,
+     "date": "2014-04-11",
+     "report": "15_9_F_1_C_2014_04_12",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3918,
+     "base": 3936,
+     "date": "2014-04-11",
+     "report": "15_9_F_1_C_2014_04_12",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3936,
+     "base": 3954,
+     "date": "2014-04-10",
+     "report": "15_9_F_1_C_2014_04_11",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3973,
+     "base": 3991,
+     "date": "2014-04-10",
+     "report": "15_9_F_1_C_2014_04_11",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [],
+   "notes": [
+    "In November 2014 the logging tools could go no deeper than 3,931 m, 42 m less than planned. The lowest interval, and the end of the next one, may have been covered by then."
+   ]
+  },
+  {
+   "id": "F-4",
+   "tubing": {
+    "od_in": 7,
+    "id_in": null,
+    "lb_ft": 29,
+    "grade": "S13%Cr",
+    "end": 2665.23,
+    "about": false,
+    "landed": "2008-04-11",
+    "basis": "parts list",
+    "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/FWR_completion.pdf",
+    "page": 49
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 495.93,
+     "base": 498.45,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/FWR_completion.pdf",
+     "page": 49
+    },
+    {
+     "kind": "packer",
+     "top": 2630,
+     "base": 2631.48,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/FWR_completion.pdf",
+     "page": 49
+    }
+   ],
+   "shots": [
+    {
+     "top": 3395,
+     "base": 3408.5,
+     "date": "2008-04-21",
+     "report": "15_9_F_4_2008_04_22",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3408.5,
+     "base": 3422,
+     "date": "2008-04-20",
+     "report": "15_9_F_4_2008_04_21",
+     "records": [
+      "daily report",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [],
+   "notes": [
+    "The perforation file has only a top, 3,422 m, for the second interval. The final well report and the daily report show that 3,422 m is its lower end."
+   ]
+  },
+  {
+   "id": "F-5",
+   "tubing": {
+    "od_in": 7,
+    "id_in": 6.184,
+    "lb_ft": 29,
+    "grade": "13CrS",
+    "end": 2815.98,
+    "about": false,
+    "landed": "2008-08-17",
+    "basis": "parts list",
+    "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/15_9_F_5_FWR_Completion.doc"
+   },
+   "parts": [
+    {
+     "kind": "valve",
+     "top": 508.47,
+     "base": 511,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/15_9_F_5_FWR_Completion.doc"
+    },
+    {
+     "kind": "packer",
+     "top": 2782.23,
+     "base": 2783.77,
+     "basis": "parts list",
+     "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/15_9_F_5_FWR_Completion.doc"
+    }
+   ],
+   "shots": [
+    {
+     "top": 3474,
+     "base": 3492,
+     "date": "2016-04-19",
+     "report": "15_9_F_5_2016_04_20",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3501,
+     "base": 3510,
+     "date": "2016-04-19",
+     "report": "15_9_F_5_2016_04_20",
+     "records": [
+      "daily report"
+     ]
+    },
+    {
+     "top": 3605,
+     "base": 3608,
+     "date": "2008-10-17",
+     "report": "15_9_F_5_2008_10_18",
+     "records": [
+      "daily report",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3619,
+     "base": 3622,
+     "date": "2008-10-16",
+     "report": "15_9_F_5_2008_10_17",
+     "records": [
+      "daily report",
+      "perforation file"
+     ]
+    },
+    {
+     "top": 3651.5,
+     "base": 3670,
+     "date": "2008-08-25",
+     "report": "15_9_F_5_2008_08_26",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3682,
+     "base": 3700.5,
+     "date": "2008-08-25",
+     "report": "15_9_F_5_2008_08_26",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    },
+    {
+     "top": 3704,
+     "base": 3712,
+     "date": "2008-08-24",
+     "report": "15_9_F_5_2008_08_25",
+     "records": [
+      "daily report",
+      "perforation file",
+      "final well report"
+     ]
+    }
+   ],
+   "barriers": [
+    {
+     "kind": "plug",
+     "top": 3592,
+     "base": 3592,
+     "date": "2016-04-18",
+     "report": "15_9_F_5_2016_04_19"
+    }
+   ],
+   "notes": [
+    "On 10 and 11 October 2008 water was pumped in at high pressure to crack the rock. After the second try the daily report says that the rock did not crack."
+   ]
+  }
+ ]
+}

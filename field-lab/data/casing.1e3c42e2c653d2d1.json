@@ -1,0 +1,1213 @@
+{
+ "version": 1,
+ "datum": "metres along the well from the drill floor, 54.9 m above sea level",
+ "basis": {
+  "logged": "seen on a cement log",
+  "reported": "given in the report as the evaluated top, often equal to the target; no cement log",
+  "theoretical": "the report’s theoretical top, mostly the target of the job; not checked"
+ },
+ "sources": {
+  "daily_reports_sha256": "e8b9477764d278a3910267e00d2987edd5cf10497b5d7588574dee23ae1eec40",
+  "daily_reports": 996,
+  "well_database": "casing_edm_actual_scenario.csv"
+ },
+ "wells": [
+  {
+   "id": "F-12",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-06-17",
+     "bore": "F-12",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 140.0,
+       "base": 251.0,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_12_2007_06_17"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 251.0,
+      "well_database": 251.0
+     },
+     "hole_base": 258.0,
+     "note": "The day after the first cement job, a second one was pumped near the seabed. No cement top is given."
+    },
+    {
+     "kind": "casing",
+     "date": "2007-07-15",
+     "bore": "F-12",
+     "hole_in": 26.0,
+     "segments": [
+      {
+       "od_in": 20.0,
+       "top": 145.0,
+       "base": 1357.0,
+       "id_in": 18.73,
+       "lb_ft": 133.0,
+       "grade": "N-80",
+       "thread": "AntaresER"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_12_2007_07_15"
+     ],
+     "name": "20\"",
+     "check": {
+      "daily_last_casing": 1357.0,
+      "well_database": 1357.0
+     },
+     "hole_base": 1369.0
+    },
+    {
+     "kind": "casing",
+     "date": "2007-08-05",
+     "bore": "F-12",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 14.0,
+       "top": 140.0,
+       "base": 2506.0,
+       "id_in": 12.66,
+       "lb_ft": 96.6,
+       "grade": "P-110",
+       "thread": "Vam TOP KA"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_12_2007_08_05"
+     ],
+     "name": "14\"",
+     "check": {
+      "daily_last_casing": 2506.0,
+      "well_database": 2506.0
+     },
+     "hole_base": 2572.5
+    },
+    {
+     "kind": "liner",
+     "date": "2007-08-20",
+     "bore": "F-12",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 9.625,
+       "top": 2404.4,
+       "base": 3113.0,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "13 Cr-80",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_12_2007_08_20"
+     ],
+     "name": "9 5/8\"",
+     "check": {
+      "daily_last_casing": 3113.0,
+      "well_database": 3113.0
+     },
+     "hole_base": 3114.0,
+     "note": "A cement log run in 2016 found good cement from 2,660 to 2,671 m and from 2,895 to 2,960 m. No top is given, so none is drawn."
+    },
+    {
+     "kind": "liner",
+     "date": "2007-08-29",
+     "bore": "F-12",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 3023.0,
+       "base": 3519.0,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_12_2007_08_29"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 3519.0,
+      "well_database": 3519.0
+     },
+     "hole_base": 3520.0
+    },
+    {
+     "kind": "tie-back",
+     "date": "2007-09-09",
+     "bore": "F-12",
+     "hole_in": null,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 140.1,
+       "base": 1604,
+       "id_in": null,
+       "lb_ft": null,
+       "grade": null,
+       "thread": null
+      },
+      {
+       "od_in": 9.625,
+       "top": 1604,
+       "base": 2401.7,
+       "id_in": null,
+       "lb_ft": null,
+       "grade": null,
+       "thread": null
+      }
+     ],
+     "source": "report text",
+     "reports": [
+      "15_9_F_12_2007_09_08",
+      "15_9_F_12_2007_09_09"
+     ],
+     "about": [
+      1604,
+      2401.7
+     ],
+     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 798 m of 9 5/8 inch pipe was run below it. The lower end is worked out too: 2.7 m of pipe was pushed into the liner top.",
+     "name": "10 3/4\" x 9 5/8\""
+    }
+   ]
+  },
+  {
+   "id": "F-14",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-11-12",
+     "bore": "F-14",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 140.1,
+       "base": 196.8,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_14_2007_11_12"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 196.8,
+      "well_database": 196.8
+     },
+     "hole_base": 204.0,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
+      "page": 53
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2007-12-12",
+     "bore": "F-14",
+     "hole_in": 26.0,
+     "segments": [
+      {
+       "od_in": 20.0,
+       "top": 138.9,
+       "base": 1076.9,
+       "id_in": 18.73,
+       "lb_ft": 133.0,
+       "grade": "N-80",
+       "thread": "AntaresER"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_14_2007_12_12"
+     ],
+     "name": "20\"",
+     "check": {
+      "daily_last_casing": 1076.9,
+      "well_database": 1076.9
+     },
+     "hole_base": 1083.0,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
+      "page": 54
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2008-05-19",
+     "bore": "F-14",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 14.0,
+       "top": 140.5,
+       "base": 2275.4,
+       "id_in": 12.66,
+       "lb_ft": 96.9,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_14_2008_05_19"
+     ],
+     "name": "14\"",
+     "check": {
+      "daily_last_casing": 2275.4,
+      "well_database": 2275.4
+     },
+     "hole_base": 2281.0,
+     "cement": {
+      "top": 1701,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
+      "page": 57
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2008-05-27",
+     "bore": "F-14",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 140.5,
+       "base": 1604.4,
+       "id_in": 9.66,
+       "lb_ft": 60.7,
+       "grade": "13 Cr-80",
+       "thread": "Vam TOP"
+      },
+      {
+       "od_in": 9.625,
+       "top": 1604.4,
+       "base": 2783.5,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "13 Cr-80",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_14_2008_05_27"
+     ],
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 2783.5,
+      "well_database": 2783.5
+     },
+     "hole_base": 2788.0,
+     "cement": {
+      "top": 2383,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
+      "page": 59
+     }
+    },
+    {
+     "kind": "liner",
+     "date": "2008-06-18",
+     "bore": "F-14",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 2616.0,
+       "base": 3695.0,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_14_2008_06_18"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 3695.0,
+      "well_database": 3695.0
+     },
+     "hole_base": 3750.0,
+     "cement": {
+      "top": 2616,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Completion_F14.pdf",
+      "page": 53
+     }
+    }
+   ]
+  },
+  {
+   "id": "F-11 B",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2013-03-14",
+     "bore": "F-11",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 140.1,
+       "base": 202.3,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_11_2013_03_14"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 202.3,
+      "well_database": 202.0
+     },
+     "hole_base": 208.0,
+     "cement": {
+      "top": 146,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+      "page": 125,
+      "note": "Cement was seen at the seabed by a remotely operated vehicle."
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2013-04-06",
+     "bore": "F-11 T2",
+     "hole_in": 26.0,
+     "segments": [
+      {
+       "od_in": 20.0,
+       "top": 139.2,
+       "base": 1357.7,
+       "id_in": 18.73,
+       "lb_ft": 133.0,
+       "grade": "N-80",
+       "thread": "TenarisER"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_11_T2_2013_04_06"
+     ],
+     "name": "20\"",
+     "check": {
+      "daily_last_casing": 1357.7,
+      "well_database": 1357.7
+     },
+     "hole_base": 1365.0,
+     "cement": {
+      "top": 140.1,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+      "page": 127
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2013-04-27",
+     "bore": "F-11 T2",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 14.0,
+       "top": 140.4,
+       "base": 2570.7,
+       "id_in": 12.4,
+       "lb_ft": 114.0,
+       "grade": "SM125S",
+       "thread": "Vam TOP KB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_11_T2_2013_04_27"
+     ],
+     "name": "14\"",
+     "check": {
+      "daily_last_casing": 2570.7,
+      "well_database": 2570.7
+     },
+     "hole_base": 2577.0,
+     "cement": {
+      "top": 2270,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+      "page": 130
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2013-06-04",
+     "bore": "F-11 B",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 140,
+       "base": 629,
+       "id_in": null,
+       "lb_ft": null,
+       "grade": null,
+       "thread": null
+      },
+      {
+       "od_in": 9.625,
+       "top": 629,
+       "base": 3192.5,
+       "id_in": null,
+       "lb_ft": null,
+       "grade": null,
+       "thread": null
+      }
+     ],
+     "source": "report text",
+     "reports": [
+      "15_9_F_11_B_2013_06_03",
+      "15_9_F_11_B_2013_06_07"
+     ],
+     "about": [
+      140,
+      629
+     ],
+     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 2,563 m of 9 5/8 inch pipe was run below it. The final well report draws it at about 616 m. The top is taken as the wellhead.",
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 3192.5,
+      "well_database": 3192.4
+     },
+     "hole_base": 3197.0,
+     "cement": {
+      "top": 2679,
+      "basis": "logged",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+      "page": 135,
+      "note": "The target was 2,792 m. On the log, good and poor stretches alternate from 2,679 m down to 3,180 m."
+     }
+    },
+    {
+     "kind": "liner",
+     "date": "2013-06-15",
+     "bore": "F-11 B",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 3094.7,
+       "base": 4768.7,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_11_B_2013_06_15"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 4768.7,
+      "well_database": 4768.0
+     },
+     "hole_base": 4770.0,
+     "cement": {
+      "top": 3099,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
+      "page": 137
+     }
+    }
+   ]
+  },
+  {
+   "id": "F-15 D",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-11-20",
+     "bore": "F-15",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 139.7,
+       "base": 220.6,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-65",
+       "thread": "ABB RL-4"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_15_2007_11_20"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 220.6,
+      "well_database": null
+     },
+     "hole_base": 226.0,
+     "cement": {
+      "top": 144,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 C/COMPLETION_REPORT_1.PDF",
+      "page": 68,
+      "note": "The report says that cement reached the seabed."
+     },
+     "note": "The final report of F-15 gives 274.6 m. That is 54.0 m deeper: the height of the drill floor as that report has it, which looks to have been added twice."
+    },
+    {
+     "kind": "casing",
+     "date": "2007-12-30",
+     "bore": "F-15",
+     "hole_in": 26.0,
+     "segments": [
+      {
+       "od_in": 20.0,
+       "top": 139.7,
+       "base": 1368.4,
+       "id_in": 18.73,
+       "lb_ft": 133.0,
+       "grade": "N-80",
+       "thread": "TenarisER"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_15_2007_12_30"
+     ],
+     "name": "20\"",
+     "check": {
+      "daily_last_casing": 1368.4,
+      "well_database": 1368.4
+     },
+     "hole_base": 1378.0,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 C/COMPLETION_REPORT_1.PDF",
+      "page": 69
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2013-11-20",
+     "bore": "F-15 D",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 13.375,
+       "top": 140.4,
+       "base": 2612.0,
+       "id_in": 12.347,
+       "lb_ft": 72.0,
+       "grade": "Q-125",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_15_D_2013_11_20"
+     ],
+     "name": "13 3/8\"",
+     "check": {
+      "daily_last_casing": 2612.0,
+      "well_database": 2612.0
+     },
+     "hole_base": 2618.0,
+     "cement": {
+      "top": 2312,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
+      "page": 73
+     },
+     "note": "The drawing in the completion report of F-15 D shows this shoe at 2,685 m. The pipe list, the daily reports and the well database all give 2,612 m."
+    },
+    {
+     "kind": "casing",
+     "date": "2013-11-27",
+     "bore": "F-15 D",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 138.9,
+       "base": 602.1,
+       "id_in": 9.56,
+       "lb_ft": 65.7,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      },
+      {
+       "od_in": 9.625,
+       "top": 602.1,
+       "base": 3294.7,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "P-110",
+       "thread": "Vam TOP SC80"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_15_D_2013_11_27"
+     ],
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 3294.7,
+      "well_database": 3294.7
+     },
+     "hole_base": 3299.0,
+     "cement": {
+      "top": 2999,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
+      "page": 77
+     }
+    },
+    {
+     "kind": "liner",
+     "date": "2013-12-03",
+     "bore": "F-15 D",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 3172.5,
+       "base": 4683.6,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_15_D_2013_12_03"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 4683.6,
+      "well_database": 4683.6
+     },
+     "hole_base": 4685.0,
+     "cement": {
+      "top": 3198,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
+      "page": 81,
+      "note": "The report says that the pressure test of the liner after this job failed."
+     }
+    }
+   ]
+  },
+  {
+   "id": "F-1 C",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-12-03",
+     "bore": "F-1",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 139.8,
+       "base": 220.9,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_1_2007_12_03"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 220.9,
+      "well_database": null
+     },
+     "hole_base": 226.0
+    },
+    {
+     "kind": "casing",
+     "date": "2013-07-30",
+     "bore": "F-1",
+     "hole_in": 26.0,
+     "segments": [
+      {
+       "od_in": 20.0,
+       "top": 139.1,
+       "base": 1348.4,
+       "id_in": 18.73,
+       "lb_ft": 133.0,
+       "grade": "N-80",
+       "thread": "TenarisER"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_1_2013_07_30"
+     ],
+     "name": "20\"",
+     "check": {
+      "daily_last_casing": 1348.4,
+      "well_database": 1348.4
+     },
+     "hole_base": 1355.0,
+     "cement": {
+      "top": 140,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-1/FWR_DRILLING_NO 15_9-F-1 F-1 A and F-1 B.pdf",
+      "page": 95
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2014-03-02",
+     "bore": "F-1 C",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 13.375,
+       "top": 140.4,
+       "base": 2507.7,
+       "id_in": 12.347,
+       "lb_ft": 72.0,
+       "grade": "Q-125",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_1_C_2014_03_02"
+     ],
+     "name": "13 3/8\"",
+     "check": {
+      "daily_last_casing": 2507.7,
+      "well_database": 2507.7
+     },
+     "hole_base": 2514.0,
+     "cement": {
+      "top": 2207,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
+      "page": 59
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2014-03-08",
+     "bore": "F-1 C",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 140.1,
+       "base": 637.3,
+       "id_in": 9.56,
+       "lb_ft": 65.7,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      },
+      {
+       "od_in": 9.625,
+       "top": 637.3,
+       "base": 3047.0,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_1_C_2014_03_08"
+     ],
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 3047.0,
+      "well_database": 3047.0
+     },
+     "hole_base": 3056.0,
+     "cement": {
+      "top": 2747,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
+      "page": 63
+     },
+     "note": "A drawing in the completion report rounds the change of size to about 600 m."
+    },
+    {
+     "kind": "liner",
+     "date": "2014-03-19",
+     "bore": "F-1 C",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 2927.3,
+       "base": 4087.1,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_1_C_2014_03_19"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 4087.1,
+      "well_database": 4087.0
+     },
+     "hole_base": 4094.0,
+     "cement": {
+      "top": 2940,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
+      "page": 68
+     }
+    }
+   ]
+  },
+  {
+   "id": "F-4",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-06-11",
+     "bore": "F-4",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 139.7,
+       "base": 251.2,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_4_2007_06_11"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 251.2,
+      "well_database": 251.2
+     },
+     "hole_base": 256.5,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
+      "page": 51
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2007-10-17",
+     "bore": "F-4",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 13.375,
+       "top": 139.7,
+       "base": 1351.9,
+       "id_in": 12.347,
+       "lb_ft": 72.0,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_4_2007_10_17"
+     ],
+     "name": "13 3/8\"",
+     "check": {
+      "daily_last_casing": 1351.9,
+      "well_database": 1351.9
+     },
+     "hole_base": 1360.0,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
+      "page": 53
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2007-11-02",
+     "bore": "F-4",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 139.7,
+       "base": 593.3,
+       "id_in": 9.66,
+       "lb_ft": 60.7,
+       "grade": "C-95",
+       "thread": "Vam TOP"
+      },
+      {
+       "od_in": 9.625,
+       "top": 593.3,
+       "base": 2760.5,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "C-95",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_4_2007_11_02"
+     ],
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 2760.5,
+      "well_database": 2760.5
+     },
+     "hole_base": 2770.0,
+     "cement": {
+      "top": 2361,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
+      "page": 56
+     },
+     "note": "The final well report gives the change of size at 596 m."
+    },
+    {
+     "kind": "liner",
+     "date": "2008-03-09",
+     "bore": "F-4",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 2660.8,
+       "base": 3508.0,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_4_2008_03_09"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 3508.0,
+      "well_database": 3508.0
+     },
+     "hole_base": 3510.0,
+     "cement": {
+      "top": 2661,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
+      "page": 61,
+      "note": "Read from a well drawing dated five days before the job, so it is the plan."
+     }
+    }
+   ]
+  },
+  {
+   "id": "F-5",
+   "strings": [
+    {
+     "kind": "conductor",
+     "date": "2007-11-18",
+     "bore": "F-5",
+     "hole_in": 36.0,
+     "segments": [
+      {
+       "od_in": 30.0,
+       "top": 139.7,
+       "base": 220.8,
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_5_2007_11_18"
+     ],
+     "name": "30\"",
+     "check": {
+      "daily_last_casing": 220.8,
+      "well_database": 220.8
+     },
+     "hole_base": 226.0,
+     "cement": {
+      "top": 145.9,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/COMPLETION_REPORT_1.PDF",
+      "page": 40
+     }
+    },
+    {
+     "kind": "casing",
+     "date": "2007-12-23",
+     "bore": "F-5",
+     "hole_in": 17.5,
+     "segments": [
+      {
+       "od_in": 13.375,
+       "top": 165.7,
+       "base": 1404.7,
+       "id_in": 12.347,
+       "lb_ft": 72.0,
+       "grade": "P-110",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_5_2007_12_23"
+     ],
+     "name": "13 3/8\"",
+     "check": {
+      "daily_last_casing": 1404.7,
+      "well_database": 1404.7
+     },
+     "hole_base": 1415.0,
+     "cement": {
+      "top": 145,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/COMPLETION_REPORT_1.PDF",
+      "page": 42
+     },
+     "note": "The top joints, above this depth, are wider pipe (20 inch) that the pipe list leaves out. The cement around them is not drawn."
+    },
+    {
+     "kind": "casing",
+     "date": "2008-07-24",
+     "bore": "F-5",
+     "hole_in": 12.25,
+     "segments": [
+      {
+       "od_in": 10.75,
+       "top": 140.3,
+       "base": 604.0,
+       "id_in": 9.66,
+       "lb_ft": 60.7,
+       "grade": "C-95",
+       "thread": "Vam TOP"
+      },
+      {
+       "od_in": 9.625,
+       "top": 610.0,
+       "base": 2921.0,
+       "id_in": 8.535,
+       "lb_ft": 53.5,
+       "grade": "C-95",
+       "thread": "Vam TOP"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_5_2008_07_24"
+     ],
+     "name": "10 3/4\" x 9 5/8\"",
+     "check": {
+      "daily_last_casing": 2921.0,
+      "well_database": 2921.0
+     },
+     "hole_base": 2927.0,
+     "cement": {
+      "top": 2521.2,
+      "basis": "reported",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/COMPLETION_REPORT_1.PDF",
+      "page": 45
+     },
+     "note": "The pipe list leaves a gap: 10 3/4 inch ends at 604 m and 9 5/8 inch starts at 610 m. The final well report gives 604 m for both, and the drawing follows it."
+    },
+    {
+     "kind": "liner",
+     "date": "2008-08-04",
+     "bore": "F-5",
+     "hole_in": 8.5,
+     "segments": [
+      {
+       "od_in": 7.0,
+       "top": 2809.5,
+       "base": 3790.1,
+       "id_in": 6.184,
+       "lb_ft": 29.0,
+       "grade": "13 CrS-110",
+       "thread": "Vam TOP HT"
+      }
+     ],
+     "source": "pipe list",
+     "reports": [
+      "15_9_F_5_2008_08_04"
+     ],
+     "name": "7\"",
+     "check": {
+      "daily_last_casing": 3790.1,
+      "well_database": 3790.1
+     },
+     "hole_base": 3792.0,
+     "cement": {
+      "top": 2809,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/15_9_F_5_FWR_Completion.doc"
+     }
+    }
+   ]
+  }
+ ]
+}

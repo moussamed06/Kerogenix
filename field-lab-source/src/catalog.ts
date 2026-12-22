@@ -41,11 +41,11 @@ const TEXT: Record<string, Text> = {
     note: 'The straight pipes above the seabed stand at the measured wellhead positions, but their design is schematic.',
   },
   perfs: {
-    id: 'perfs', reg: 'perforations', name: 'Perforations',
+    id: 'perfs', reg: 'perforation_shots', name: 'Perforations',
     what: 'Intervals where holes were shot through the steel lining to let oil in, or water out.',
-    source: `Well_perforations_Volve.dat, ${EQ}.`,
-    method: 'Placed on each well path by measured depth, as reported. Drawn 22 m wide so they can be seen.',
-    note: 'The file has no perforations for F-15 D and F-1 C. One F-4 interval has a top depth only and is drawn 1 m long.',
+    source: `Daily drilling reports, Well_perforations_Volve.dat and final well reports, ${EQ}.`,
+    method: 'Placed on each well path by measured depth, as reported. An interval appears in the month it was shot, and turns dark when a later plug or straddle shut it off. Drawn about 20 m wide so they can be seen.',
+    note: 'Equinor’s perforation file stops in 2013 and has nothing for F-15 D and F-1 C; the daily reports fill the gap. A plug is taken to shut off everything below it.',
   },
   flow: {
     id: 'flow', reg: 'flowline_animation', name: 'Flow arrows',
