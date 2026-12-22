@@ -47,7 +47,7 @@
 <nav class="top" aria-label="Main">
  <a class="brand" href="index.html" aria-label="Kerogenix home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
- <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="book.html">Book</a></li></ul>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Home</a></li><li><a href="what-is.html">What is PE</a></li><li><a href="specialties/index.html">Specialties</a></li><li><a href="tools.html">Tools</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="leaders.html">Leaders</a></li><li><a href="countries.html">Countries</a></li><li><a href="future.html">Future</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="ai.html">AI</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="field-lab/index.html">Field Lab</a></li><li><a href="journey/index.html">Oil journey</a></li><li><a href="book.html">Book</a></li></ul>
 </nav>
 <main id="main">
 <div class="wrap pagehead"><p class="mono">Index · Sources</p><h1>Sources: <span class="pale">where every fact comes from.</span></h1><p class="serif">Kerogenix facts live in a handful of data files. This page lists every source link in them, grouped by file, with the date each file was last updated.</p></div>
@@ -58,6 +58,34 @@
   <p class="note" id="src-total">Loading sources.</p>
   <div id="src-groups"><noscript><p class="note">The source index is built from the data folder and needs JavaScript.</p></noscript></div>
   <p class="note">Within each file, repeated links are listed once.</p>
+ </div>
+</section>
+<section class="band" id="field-lab">
+ <div class="wrap">
+  <p class="mono">Digital Field Lab</p>
+  <h2 class="head2">What the 3D lab shows, <span class="pale">and where it comes from.</span></h2>
+  <p class="serif">Every layer of the lab, by how it was obtained. This list is written by the lab itself.</p>
+  <div id="fl-groups"></div>
+ </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var C={"measured": "Measured", "interpreted": "Interpreted", "computed": "Computed by Kerogenix", "simulated": "Simulated (operator’s model)", "illustrative": "Illustrative"},host=document.getElementById('fl-groups');
+ PP.load('data/field-lab.json').then(function(d){
+  host.innerHTML=Object.keys(C).map(function(k){
+   var e=d.entries.filter(function(x){return x['class']===k});
+   return '<section class="srcgrp"><h3>'+PP.esc(C[k])+' <span class="pale">· '+e.length+'</span></h3><ol class="sources" lang="en" dir="ltr">'+e.map(function(x){return '<li><span>'+PP.esc(x.name)+(x.source.length?'<span class="asof">'+PP.esc(x.source.join(', '))+'</span>':'')+'<span class="asof">'+PP.esc(x.attribution)+'</span></span></li>'}).join('')+'</ol></section>'}).join('')+
+   '<ol class="sources" lang="en" dir="ltr">'+d.licences.map(function(x){return '<li><span>'+link(x.url,x.name)+'<span class="asof">'+PP.esc(x.covers)+'</span></span></li>'}).join('')+'</ol>';
+  if(location.hash==='#field-lab')document.getElementById('field-lab').scrollIntoView();
+ }).catch(function(){host.innerHTML='<p class="note">Could not be loaded.</p>'});
+});
+</script>
+<section class="band" id="journey">
+ <div class="wrap">
+  <p class="mono">The journey</p>
+  <h2 class="head2">From the drill to the car, <span class="pale">stop by stop.</span></h2>
+  <p class="serif">The typical values in the 3D journey come from published sources, listed on its page.</p>
+  <p style="margin-top:18px"><a class="btn" href="journey/index.html#sources">Open the source list</a></p>
  </div>
 </section>
 <section class="band" id="trademarks">

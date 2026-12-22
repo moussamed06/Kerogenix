@@ -1,0 +1,16 @@
+# Python packages used by the Field Lab data pipeline (field-lab-source/pipeline/) and the
+# G1/G2 verification scripts (docs/field-lab/g1/scripts, g2/scripts). Exact versions used for G1–G4.
+# Checked with pip-audit in G4 (plan section 8).
+numpy==2.5.3
+pandas==3.0.5
+pyproj==3.8.0
+scipy==1.18.1
+pytest==9.1.1
+# Transitive dependency pinned so the owner's licence approval (certifi, MPL-2.0, G45-0-L1) matches what is installed.
+certifi==2026.11.20
+# G4.5c well-log reader (MIT licence, VC-1). dlisio (LGPL-3.0) is not used in this repository.
+lasio==0.34
+# G4.5d simulation pilot: the production workbook reader (MIT) and its dependency (MIT). The Eclipse readers are this
+# repository's own (eclbin.py, simgrid.py, ecldeck.py); resdata, OPM and resfo (GPL/LGPL) are not used (VD-11).
+openpyxl==3.1.5
+et-xmlfile==2.0.0

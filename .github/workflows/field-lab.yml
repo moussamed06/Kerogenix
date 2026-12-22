@@ -1,0 +1,178 @@
+name: Field Lab
+
+# Builds and tests the Digital Field Lab, checks that the committed field-lab/ build matches its source,
+# and runs the G4 release checks (plan section 8): vulnerabilities, licences, accessibility.
+on:
+  pull_request:
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
+  push:
+    branches: [main, 'claude/**']
+    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
+
+permissions:
+  contents: read
+
+# A newer push to the same ref cancels the stale run (the bench job alone takes about 80 minutes).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: field-lab-source
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - name: No high or critical advisories (production and build tools)
+        run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Committed build is up to date
+        run: git diff --exit-code -- ../field-lab || (echo "field-lab/ is stale; run npm run build in field-lab-source and commit" && exit 1)
+
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - name: Every licence on the allow-list or approved by the owner
+        run: node scripts/licenses.mjs
+
+  python-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pip-audit==2.10.1
+      - name: No known vulnerabilities in the pipeline's Python packages
+        run: pip-audit -r pipeline/requirements.txt
+      # Installs the pinned packages (not pip-audit's isolated check) so their metadata can be read.
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: Every Python licence on the allow-list (GPL, LGPL, AGPL and unknown fail)
+        run: python scripts/py-licenses.py pipeline/requirements.txt ${{ runner.temp }}/py-licenses.json
+
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      # Test tools only, never added to package.json: axe-core is MPL-2.0.
+      - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - name: axe audit, drawing label contrast, keyboard and persistence
+        run: node scripts/a11y.mjs ${{ runner.temp }}/a11y.json
+      - name: GPU memory returns to baseline after 10 exaggeration changes (check VX-3)
+        run: node scripts/memory.mjs ${{ runner.temp }}/memory.json
+
+  # Plan section 7: the CI runner is for relative regressions only (SwiftShader, never absolute budgets).
+  # Runners differ in speed (the same build measured 277 and 534 ms in two jobs), so the approved build
+  # (the commit in docs/bench/ci-baseline.json) is measured in the same job, before and after the new build.
+  # Fails if the new median frame time is more than 15% above the baseline runs' mean, or a hard budget fails.
+  # To re-baseline after the owner approves a new look, change "commit" in ci-baseline.json.
+  # Documentation-only pushes skip the bench job (it is the 80-minute one). A job-level check is used instead of
+  # workflow-level paths-ignore, which would also skip build-test, licences, python-audit and accessibility.
+  # "Documentation" = docs/** (but not docs/bench/**, the baseline) and *.md; the workflow file itself always counts as code.
+  # The diff is taken from the last fully successful run on the branch (fail safe: none found means the bench runs).
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        shell: bash
+        working-directory: .
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          docs_only=false
+          # Compare with the last fully successful run of this workflow on the branch, not the previous push:
+          # a newer push cancels a running job (concurrency), so the previous push may never have been benchmarked.
+          BASE_SHA="$PR_BASE"
+          if [ -z "$BASE_SHA" ]; then
+            BASE_SHA=$(gh api "repos/$REPO/actions/workflows/field-lab.yml/runs?branch=$BRANCH&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+          fi
+          echo "base: ${BASE_SHA:-none (bench runs)}"
+          if [ -n "$BASE_SHA" ] && ! echo "$BASE_SHA" | grep -qE '^0+$' && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            echo "$files"
+            # Fail safe: an empty list or any non-documentation file means the bench runs.
+            # No pipes: with pipefail, grep -q closing a long list early broke the pipe and read as "documentation only".
+            if [ -n "$files" ] && ! grep -qvE '^(docs/|[^/]+\.md$|.*\.md$)' <<< "$files" \
+               && ! grep -qE '^docs/bench/' <<< "$files"; then
+              docs_only=true
+            fi
+          fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+          echo "docs_only=$docs_only"
+
+  bench-regression:
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: field-lab-source/package-lock.json
+      - run: npm ci
+      - run: npm i --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - name: Check out the approved baseline build
+        run: git worktree add --detach ${{ runner.temp }}/base "$(node -p "require('../docs/bench/ci-baseline.json').commit")"
+      # M1 load, tier 0, 1920x1080: lighter cases sit at the 60 fps cap on fast runners, which hides regressions.
+      # G45-0-CI2 (approved 2026-12-18): three interleaved runs per build, medians compared (bench-compare.mjs).
+      - name: Baseline build, run 1
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-1.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: New build, run 1 (also checks draw calls, triangles, JS, transfer and memory)
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-1.json --runs 1 --no-reduced --load m1 --tier 0 --viewport 1920x1080
+      - name: Baseline build, run 2
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: New build, run 2
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-2.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: Baseline build, run 3
+        run: node scripts/bench.mjs --root ${{ runner.temp }}/base --out ${{ runner.temp }}/base-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: New build, run 3
+        run: node scripts/bench.mjs --out ${{ runner.temp }}/new-3.json --runs 1 --no-reduced --no-memory --load m1 --tier 0 --viewport 1920x1080
+      - name: Compare medians on the same runner
+        run: node scripts/bench-compare.mjs --base ${{ runner.temp }}/base-1.json,${{ runner.temp }}/base-2.json,${{ runner.temp }}/base-3.json --new ${{ runner.temp }}/new-1.json,${{ runner.temp }}/new-2.json,${{ runner.temp }}/new-3.json --out ${{ runner.temp }}/regression.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-ci
+          path: ${{ runner.temp }}/*.json

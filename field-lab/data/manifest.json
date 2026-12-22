@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "files": {
+  "scene": {
+   "path": "scene.2a936b54e1d0f898.json",
+   "sha256": "2a936b54e1d0f89888ce88d50229d8cf2d6a66e0d45d1688c24c184d917d7f69",
+   "bytes": 742563
+  },
+  "geology_context": {
+   "path": "geology_context.e2d98abfb3f93f5a.json",
+   "sha256": "e2d98abfb3f93f5a94c5337b0ebd4b401078706f82c0b05e95a98e98e48d0ffb",
+   "bytes": 5481
+  },
+  "burial_f12": {
+   "path": "burial_f12.2e79b1206b7fe6b3.json",
+   "sha256": "2e79b1206b7fe6b361d930dcb672e1e51117077c0083feea7f9b50554a7d5912",
+   "bytes": 9448
+  },
+  "burial_f4": {
+   "path": "burial_f4.7183d54c82cb70d6.json",
+   "sha256": "7183d54c82cb70d64194472b0d599de17bb12ec20714d419b4e8c12b86031e77",
+   "bytes": 10243
+  },
+  "location": {
+   "path": "location.760073be3d394b35.json",
+   "sha256": "760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6",
+   "bytes": 43804
+  },
+  "field": {
+   "path": "field.d6b627a4ba6fd9e6.json",
+   "sha256": "d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "bytes": 71680
+  },
+  "thickness": {
+   "path": "thickness.0406c411bb301172.bin.gz",
+   "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
+   "bytes": 218836
+  },
+  "thickness_meta": {
+   "path": "thickness-meta.2eddee2ef396b951.json",
+   "sha256": "2eddee2ef396b951cda52d02e83646318e46e648134496fccfabe098383b7069",
+   "bytes": 4152
+  },
+  "faults": {
+   "path": "faults.656293ebfa7aeba5.json",
+   "sha256": "656293ebfa7aeba5be6aa2796d2fbdbc135e7b0b87b797d752de5b572f394f9e",
+   "bytes": 74464
+  },
+  "logs_f12": {
+   "path": "15_9-F-12.meta.44bd8835e30ac0d8.json",
+   "sha256": "44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e",
+   "bytes": 26141
+  },
+  "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz": {
+   "path": "15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
+   "sha256": "298b05e8b6af6753d95d19153d80f6fe24984c7d6a8cc71134ca22946f92c44c",
+   "bytes": 86464
+  },
+  "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz": {
+   "path": "15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
+   "sha256": "22d387f43c12eca30b65b027ce141fc40f3e480b1ca5d258d503284698bdb315",
+   "bytes": 8516
+  },
+  "logs/15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz": {
+   "path": "15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz",
+   "sha256": "9864903a0e137b8ba13f3d9920e3d30a1fd91324209ae32d4368263cea0524d4",
+   "bytes": 3142
+  },
+  "logs/15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz": {
+   "path": "15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz",
+   "sha256": "960a7c6b2c2840b93781330c6b8ff1aac5a460ec4246e07360c8b0ff87677134",
+   "bytes": 217
+  },
+  "logs/15_9-F-12.COAL_FLAG.4d10a7aced7c83d7.bin.gz": {
+   "path": "15_9-F-12.COAL_FLAG.4d10a7aced7c83d7.bin.gz",
+   "sha256": "4d10a7aced7c83d7e5487a4da1590f23a8e69f3331cd56a3e1661c29ddfa9e46",
+   "bytes": 152
+  },
+  "logs/15_9-F-12.DT.a4c394bfcfe4dbe5.bin.gz": {
+   "path": "15_9-F-12.DT.a4c394bfcfe4dbe5.bin.gz",
+   "sha256": "a4c394bfcfe4dbe5e9acc90a4ccc6f8bb6b8e701982d9a746d17a8ba2f344eb5",
+   "bytes": 40856
+  },
+  "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz": {
+   "path": "15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+   "sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02",
+   "bytes": 58998
+  },
+  "logs/15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz": {
+   "path": "15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz",
+   "sha256": "70c00d9d1d9fcbb1b0a32cece84a1095dffb68839791c931df6b74e073a01636",
+   "bytes": 38406
+  },
+  "logs/15_9-F-12.RD.a25062b76095fce2.bin.gz": {
+   "path": "15_9-F-12.RD.a25062b76095fce2.bin.gz",
+   "sha256": "a25062b76095fce2a9063562b3a271010933185a7778c766e94b64eaea3d511b",
+   "bytes": 59600
+  },
+  "logs/15_9-F-12.RHOB.ee41b40cb7dd1cc8.bin.gz": {
+   "path": "15_9-F-12.RHOB.ee41b40cb7dd1cc8.bin.gz",
+   "sha256": "ee41b40cb7dd1cc862968906e859cfe2add92e311cd3e64521c1903d5418787a",
+   "bytes": 37570
+  },
+  "logs/15_9-F-12.ROP5_RM.9a6d2aa9944fba07.bin.gz": {
+   "path": "15_9-F-12.ROP5_RM.9a6d2aa9944fba07.bin.gz",
+   "sha256": "9a6d2aa9944fba07f0c0b53a005cb39505454d2b569f527b104d8520fee5868f",
+   "bytes": 57199
+  },
+  "logs/15_9-F-12.RS.1cf1b007a7ef8542.bin.gz": {
+   "path": "15_9-F-12.RS.1cf1b007a7ef8542.bin.gz",
+   "sha256": "1cf1b007a7ef8542aeede423814e9f468f8267b535632fd34ed2524a6ffe2902",
+   "bytes": 66174
+  },
+  "logs/15_9-F-12.RT.4a3e0238bfcef644.bin.gz": {
+   "path": "15_9-F-12.RT.4a3e0238bfcef644.bin.gz",
+   "sha256": "4a3e0238bfcef644dd22d43d9bea2e4b6988b473036b6da6ab175a7ac4801cbd",
+   "bytes": 63721
+  },
+  "logs/15_9-F-12.SAND_FLAG.6255f931d6cca113.bin.gz": {
+   "path": "15_9-F-12.SAND_FLAG.6255f931d6cca113.bin.gz",
+   "sha256": "6255f931d6cca113c57e51a61e7b02be79319cdb3d271f122b23cd8d47041f96",
+   "bytes": 296
+  },
+  "logs/15_9-F-12.BVW.8297f4bf5d78166b.bin.gz": {
+   "path": "15_9-F-12.BVW.8297f4bf5d78166b.bin.gz",
+   "sha256": "8297f4bf5d78166b8f1a8c5fa4fa29c0aa76b2d31f472359eebcd80b17bc7886",
+   "bytes": 6949
+  },
+  "logs/15_9-F-12.KLOGH.4628f6ef5f3612ba.bin.gz": {
+   "path": "15_9-F-12.KLOGH.4628f6ef5f3612ba.bin.gz",
+   "sha256": "4628f6ef5f3612ba716201412b32681cb287b07748703dcae463d59fc04d6bad",
+   "bytes": 8553
+  },
+  "logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz": {
+   "path": "15_9-F-12.PHIF.1a2e357739841ae3.bin.gz",
+   "sha256": "1a2e357739841ae3b5fd1ef26f720776ca7cf35e6b809ca8c003812e7dea71c8",
+   "bytes": 7510
+  },
+  "logs/15_9-F-12.SW.e2c2f48f7b61efe6.bin.gz": {
+   "path": "15_9-F-12.SW.e2c2f48f7b61efe6.bin.gz",
+   "sha256": "e2c2f48f7b61efe6236707b9ca02d7d84f37a24f6b0a04c94c619d3675f1333b",
+   "bytes": 6383
+  },
+  "logs/15_9-F-12.VSH.ec339409d40d9222.bin.gz": {
+   "path": "15_9-F-12.VSH.ec339409d40d9222.bin.gz",
+   "sha256": "ec339409d40d92224ebfe071f102ecb39293c7bacdfbe25a8357ae3319ad8750",
+   "bytes": 8477
+  },
+  "logs/15_9-F-12.KLOGH_NEW.8a67027c55f03fc0.bin.gz": {
+   "path": "15_9-F-12.KLOGH_NEW.8a67027c55f03fc0.bin.gz",
+   "sha256": "8a67027c55f03fc0fd1732dd6afa63b1a569fd047f48e188569af09f86fa74c8",
+   "bytes": 3723
+  },
+  "logs_f4": {
+   "path": "15_9-F-4.meta.60279fcc161cad24.json",
+   "sha256": "60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679",
+   "bytes": 5694
+  },
+  "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz": {
+   "path": "15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
+   "sha256": "746133da706f9e885e7dd887463bfc6355a39446da14ad88cba1e03f7aa05847",
+   "bytes": 3637
+  },
+  "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz": {
+   "path": "15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz",
+   "sha256": "cfe3a280f14a8e8256acfd2af9e57e2866d40658b10f30843638dec6e81da512",
+   "bytes": 4179
+  },
+  "sim_model_meta": {
+   "path": "sim-meta.5f535dc97b853697.json",
+   "sha256": "5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973",
+   "bytes": 43941
+  },
+  "sim_series": {
+   "path": "sim-series.effe99ed6c494a48.json",
+   "sha256": "effe99ed6c494a48d57ae7bc31c6531d05c54bc24a301eddc927894e69eff3c3",
+   "bytes": 49939
+  }
+ }
+}

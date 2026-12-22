@@ -1,0 +1,614 @@
+[
+ {
+  "well": "F-1 C",
+  "npdid": 7405,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2014-02-21",
+  "completed": "2014-03-18",
+  "plugged": "2016-10-20",
+  "reg_kb": 54.9,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3181.0,
+  "reg_td_md": 4094.0,
+  "wellhead_edm": [
+   435046.49,
+   6478566.69
+  ],
+  "wellhead_reg": [
+   435046.53,
+   6478566.77
+  ],
+  "wellhead_diff_m": 0.09,
+  "stations": 112,
+  "td_md_rkb": 4094.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.9481,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2884.52,
+     "traj_tvdss": 2884.52,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.067,
+     "qlf": "FP",
+     "surface_tvdss": 2894.54,
+     "surface_misfit": 10.02,
+     "nearest_node_m": 6.9
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 3040.23,
+     "traj_tvdss": 3040.23,
+     "tvd_diff": 0.005,
+     "xy_diff": 0.046,
+     "qlf": "FP",
+     "surface_tvdss": 2989.04,
+     "surface_misfit": -51.19,
+     "nearest_node_m": 1.9
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2927.64,
+     "traj_tvdss": 2927.64,
+     "tvd_diff": 0.0,
+     "xy_diff": 0.034,
+     "qlf": "FP"
+    },
+    {
+     "obs": 2,
+     "pick_tvdss": 3040.23,
+     "traj_tvdss": 3040.23,
+     "tvd_diff": 0.005,
+     "xy_diff": 0.046,
+     "qlf": "FP"
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 3093.45,
+     "traj_tvdss": 3093.45,
+     "tvd_diff": -0.0,
+     "xy_diff": 0.044,
+     "qlf": "FP"
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-11 B",
+  "npdid": 7080,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2013-05-28",
+  "completed": "2013-06-15",
+  "plugged": "2016-10-20",
+  "reg_kb": 54.9,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3258.0,
+  "reg_td_md": 4770.0,
+  "wellhead_edm": [
+   435049.09,
+   6478568.17
+  ],
+  "wellhead_reg": [
+   435049.15,
+   6478568.28
+  ],
+  "wellhead_diff_m": 0.12,
+  "stations": 299,
+  "td_md_rkb": 4770.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.9481,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2829.09,
+     "traj_tvdss": 2829.09,
+     "tvd_diff": -0.0,
+     "xy_diff": 0.056,
+     "qlf": null,
+     "surface_tvdss": 2828.43,
+     "surface_misfit": -0.66,
+     "nearest_node_m": 4.7
+    },
+    {
+     "obs": 2,
+     "pick_tvdss": 2870.6,
+     "traj_tvdss": 2870.6,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.038,
+     "qlf": "FP",
+     "surface_tvdss": 2867.13,
+     "surface_misfit": -3.47,
+     "nearest_node_m": 1.3
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 2875.2,
+     "traj_tvdss": 2875.2,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.039,
+     "qlf": null,
+     "surface_tvdss": 2877.57,
+     "surface_misfit": 2.37,
+     "nearest_node_m": 5.6
+    },
+    {
+     "obs": 4,
+     "pick_tvdss": 2880.21,
+     "traj_tvdss": 2880.21,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.053,
+     "qlf": "FP",
+     "surface_tvdss": 2881.51,
+     "surface_misfit": 1.3,
+     "nearest_node_m": 6.3
+    },
+    {
+     "obs": 5,
+     "pick_tvdss": 2882.92,
+     "traj_tvdss": 2882.92,
+     "tvd_diff": 0.005,
+     "xy_diff": 0.04,
+     "qlf": "FP",
+     "surface_tvdss": 2883.79,
+     "surface_misfit": 0.87,
+     "nearest_node_m": 5.3
+    },
+    {
+     "obs": 6,
+     "pick_tvdss": 2970.87,
+     "traj_tvdss": 2970.87,
+     "tvd_diff": -0.004,
+     "xy_diff": 0.054,
+     "qlf": "FP",
+     "surface_tvdss": 2981.54,
+     "surface_misfit": 10.67,
+     "nearest_node_m": 5.4
+    },
+    {
+     "obs": 7,
+     "pick_tvdss": 3010.74,
+     "traj_tvdss": 3010.74,
+     "tvd_diff": -0.0,
+     "xy_diff": 0.046,
+     "qlf": null,
+     "surface_tvdss": 3013.96,
+     "surface_misfit": 3.22,
+     "nearest_node_m": 7.5
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2849.5,
+     "traj_tvdss": 2849.5,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.059,
+     "qlf": "NR"
+    },
+    {
+     "obs": 2,
+     "pick_tvdss": 2849.5,
+     "traj_tvdss": 2849.5,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.059,
+     "qlf": "NR"
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 2875.9,
+     "traj_tvdss": 2875.9,
+     "tvd_diff": 0.002,
+     "xy_diff": 0.027,
+     "qlf": "NR"
+    },
+    {
+     "obs": 4,
+     "pick_tvdss": 2875.9,
+     "traj_tvdss": 2875.9,
+     "tvd_diff": 0.002,
+     "xy_diff": 0.027,
+     "qlf": "NR"
+    },
+    {
+     "obs": 5,
+     "pick_tvdss": 2917.31,
+     "traj_tvdss": 2917.31,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.06,
+     "qlf": "NR"
+    },
+    {
+     "obs": 6,
+     "pick_tvdss": 2917.31,
+     "traj_tvdss": 2917.31,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.06,
+     "qlf": "NR"
+    },
+    {
+     "obs": 7,
+     "pick_tvdss": 3172.06,
+     "traj_tvdss": 3172.06,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.053,
+     "qlf": null
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-12",
+  "npdid": 5599,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2007-06-14",
+  "completed": "2007-08-27",
+  "plugged": "2016-10-19",
+  "reg_kb": 54.0,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3107.0,
+  "reg_td_md": 3520.0,
+  "wellhead_edm": [
+   435050.21,
+   6478566.22
+  ],
+  "wellhead_reg": [
+   435050.25,
+   6478566.09
+  ],
+  "wellhead_diff_m": 0.14,
+  "stations": 211,
+  "td_md_rkb": 3520.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.948,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2818.39,
+     "traj_tvdss": 2818.39,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.034,
+     "qlf": null,
+     "surface_tvdss": 2818.0,
+     "surface_misfit": -0.39,
+     "nearest_node_m": 6.1
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2909.63,
+     "traj_tvdss": 2909.63,
+     "tvd_diff": 0.003,
+     "xy_diff": 0.045,
+     "qlf": null
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-14",
+  "npdid": 5351,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2007-12-05",
+  "completed": "2008-06-17",
+  "plugged": "2016-10-18",
+  "reg_kb": 54.0,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3158.0,
+  "reg_td_md": 3750.0,
+  "wellhead_edm": [
+   435052.44,
+   6478562.31
+  ],
+  "wellhead_reg": [
+   435052.46,
+   6478562.34
+  ],
+  "wellhead_diff_m": 0.04,
+  "stations": 93,
+  "td_md_rkb": 3750.0,
+  "td_tvd_diff_m": -0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.948,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2805.46,
+     "traj_tvdss": 2805.46,
+     "tvd_diff": -0.0,
+     "xy_diff": 0.053,
+     "qlf": null,
+     "surface_tvdss": 2805.17,
+     "surface_misfit": -0.29,
+     "nearest_node_m": 6.8
+    },
+    {
+     "obs": 2,
+     "pick_tvdss": 2906.64,
+     "traj_tvdss": 2906.65,
+     "tvd_diff": 0.006,
+     "xy_diff": 0.055,
+     "qlf": "NR",
+     "surface_tvdss": 2864.72,
+     "surface_misfit": -41.92,
+     "nearest_node_m": 0.9
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 2906.64,
+     "traj_tvdss": 2906.65,
+     "tvd_diff": 0.006,
+     "xy_diff": 0.055,
+     "qlf": "NR",
+     "surface_tvdss": 2864.72,
+     "surface_misfit": -41.92,
+     "nearest_node_m": 0.9
+    },
+    {
+     "obs": 4,
+     "pick_tvdss": 2944.79,
+     "traj_tvdss": 2944.79,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.021,
+     "qlf": "FP",
+     "surface_tvdss": 2912.83,
+     "surface_misfit": -31.96,
+     "nearest_node_m": 7.0
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2870.69,
+     "traj_tvdss": 2870.69,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.061,
+     "qlf": null
+    },
+    {
+     "obs": 2,
+     "pick_tvdss": 2884.24,
+     "traj_tvdss": 2884.24,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.029,
+     "qlf": "FP"
+    },
+    {
+     "obs": 3,
+     "pick_tvdss": 2944.79,
+     "traj_tvdss": 2944.79,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.021,
+     "qlf": "FP"
+    },
+    {
+     "obs": 4,
+     "pick_tvdss": 3058.95,
+     "traj_tvdss": 3058.95,
+     "tvd_diff": 0.003,
+     "xy_diff": 0.052,
+     "qlf": null
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-15 D",
+  "npdid": 7289,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2013-11-10",
+  "completed": "2013-12-07",
+  "plugged": "2016-10-17",
+  "reg_kb": 54.9,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3197.0,
+  "reg_td_md": 4685.0,
+  "wellhead_edm": [
+   435053.55,
+   6478560.35
+  ],
+  "wellhead_reg": [
+   435053.56,
+   6478560.47
+  ],
+  "wellhead_diff_m": 0.12,
+  "stations": 114,
+  "td_md_rkb": 4685.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.948,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2858.43,
+     "traj_tvdss": 2858.43,
+     "tvd_diff": -0.002,
+     "xy_diff": 0.021,
+     "qlf": null,
+     "surface_tvdss": 2861.94,
+     "surface_misfit": 3.51,
+     "nearest_node_m": 3.7
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-4",
+  "npdid": 5693,
+  "purpose": "INJECTION",
+  "content": "WATER",
+  "entry": "2007-10-13",
+  "completed": "2008-03-09",
+  "plugged": "2016-10-11",
+  "reg_kb": 54.0,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3139.0,
+  "reg_td_md": 3510.0,
+  "wellhead_edm": [
+   435049.83,
+   6478560.82
+  ],
+  "wellhead_reg": [
+   435049.84,
+   6478560.84
+  ],
+  "wellhead_diff_m": 0.02,
+  "stations": 86,
+  "td_md_rkb": 3510.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.9481,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2931.04,
+     "traj_tvdss": 2931.04,
+     "tvd_diff": 0.001,
+     "xy_diff": 0.047,
+     "qlf": null,
+     "surface_tvdss": 2931.24,
+     "surface_misfit": 0.2,
+     "nearest_node_m": 7.2
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 3033.32,
+     "traj_tvdss": 3033.32,
+     "tvd_diff": -0.001,
+     "xy_diff": 0.034,
+     "qlf": null
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-5",
+  "npdid": 5769,
+  "purpose": "INJECTION",
+  "content": "WATER",
+  "entry": "2007-12-18",
+  "completed": "2008-08-01",
+  "plugged": "2016-10-13",
+  "reg_kb": 54.0,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3247.0,
+  "reg_td_md": 3792.0,
+  "wellhead_edm": [
+   435050.95,
+   6478558.87
+  ],
+  "wellhead_reg": [
+   435050.94,
+   6478558.97
+  ],
+  "wellhead_diff_m": 0.1,
+  "stations": 97,
+  "td_md_rkb": 3792.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.948,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 3000.2,
+     "traj_tvdss": 3000.2,
+     "tvd_diff": -0.004,
+     "xy_diff": 0.04,
+     "qlf": null,
+     "surface_tvdss": 2999.79,
+     "surface_misfit": -0.41,
+     "nearest_node_m": 7.5
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 3144.03,
+     "traj_tvdss": 3144.03,
+     "tvd_diff": -0.003,
+     "xy_diff": 0.011,
+     "qlf": null
+    }
+   ]
+  }
+ },
+ {
+  "well": "F-15 C",
+  "npdid": 5794,
+  "purpose": "PRODUCTION",
+  "content": "OIL",
+  "entry": "2009-01-18",
+  "completed": "2009-02-15",
+  "plugged": "2013-11-08",
+  "reg_kb": 54.9,
+  "reg_wd": 91.0,
+  "datum": "ED50",
+  "reg_tvd_rkb": 3044.0,
+  "reg_td_md": 3232.0,
+  "wellhead_edm": [
+   435053.55,
+   6478560.35
+  ],
+  "wellhead_reg": [
+   435053.56,
+   6478560.47
+  ],
+  "wellhead_diff_m": 0.12,
+  "stations": 79,
+  "td_md_rkb": 3232.0,
+  "td_tvd_diff_m": 0.0,
+  "td_lateral_diff_m": 0.0,
+  "convergence_deg": -0.948,
+  "picks": {
+   "hugin_top": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2889.95,
+     "traj_tvdss": 2889.97,
+     "tvd_diff": 0.016,
+     "xy_diff": 0.102,
+     "qlf": null,
+     "surface_tvdss": 2889.83,
+     "surface_misfit": -0.12,
+     "nearest_node_m": 0.8
+    }
+   ],
+   "hugin_base": [
+    {
+     "obs": 1,
+     "pick_tvdss": 2923.7,
+     "traj_tvdss": 2923.71,
+     "tvd_diff": 0.015,
+     "xy_diff": 0.123,
+     "qlf": null
+    }
+   ]
+  }
+ }
+]

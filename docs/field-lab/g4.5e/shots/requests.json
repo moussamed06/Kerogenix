@@ -1,0 +1,6 @@
+{
+ "hosts_contacted_after_opening": [
+  "127.0.0.1"
+ ],
+ "location_file_requested_only_after_opening": true
+}

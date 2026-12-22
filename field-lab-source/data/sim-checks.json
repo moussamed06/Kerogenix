@@ -1,0 +1,977 @@
+{
+ "VD-1": {
+  "converted": "none: METRIC is metres, bar (BARSA), Sm3 and days; the app shows bar and metres",
+  "deck": "METRIC",
+  "grid_unit": "METRES",
+  "init_intehead": "METRIC",
+  "map_units": "METRES",
+  "pass": true
+ },
+ "VD-10": {
+  "WHISTCTL": [
+   {
+    "after_dates": 0,
+    "control": "RESV",
+    "date": "2007-12-31"
+   }
+  ],
+  "compared": [
+   "water cut (WWCT)",
+   "gas-oil ratio (WGOR)",
+   "bottom-hole pressure (WBHP)"
+  ],
+  "controls": {
+   "I-F-1B": {
+    "WCONHIST:ORAT": 1,
+    "WCONINJE:RATE": 10
+   },
+   "I-F-4": {
+    "WCONHIST:ORAT": 2,
+    "WCONINJE:RATE": 306
+   },
+   "I-F-5": {
+    "WCONHIST:ORAT": 2,
+    "WCONINJE:RATE": 279
+   },
+   "I-F4G": {
+    "WCONHIST:ORAT": 1
+   },
+   "P-F-11B": {
+    "WCONHIST:ORAT": 118
+   },
+   "P-F-12": {
+    "WCONHIST:ORAT": 309
+   },
+   "P-F-14": {
+    "WCONHIST:ORAT": 297
+   },
+   "P-F-15C": {
+    "WCONHIST:ORAT": 104
+   },
+   "P-F-15D": {
+    "WCONHIST:ORAT": 97
+   },
+   "P-F-1C": {
+    "WCONHIST:ORAT": 81
+   },
+   "P-F-5": {
+    "WCONHIST:ORAT": 17
+   },
+   "PIL-N": {
+    "WCONHIST:ORAT": 1
+   },
+   "PIL-NW": {
+    "WCONHIST:ORAT": 3
+   }
+  },
+  "imposed": "Every producer is on history control. WCONHIST names ORAT, but WHISTCTL RESV, set before the first of the 339 history dates, switches all of them to the observed reservoir-volume rate: the model is given the measured oil, water and gas rates as one voidage rate, and injectors are on water-rate control. Oil rate is therefore close to the history by construction (VD-9: FOPT against FOPTH) and is not a test of the model; water cut, gas-oil ratio and bottom-hole pressure are.",
+  "pass": true
+ },
+ "VD-14": {
+  "budgets": {
+   "geometry_per_chunk_gz": 3000000,
+   "property_per_step_per_chunk_gz": 1000000
+  },
+  "files": 265,
+  "geometry_gz": {
+   "geometry-block": 2883455,
+   "geometry-outer-1": 1906669,
+   "geometry-outer-2": 1595464,
+   "geometry-wells": 370849
+  },
+  "largest_property_file_gz": 297566,
+  "pass": true,
+  "total_gz": 31556217,
+  "whole_grid_property_per_step_gz": {
+   "PRESSURE": {
+    "all_steps": 17046433,
+    "max": 592057,
+    "min": 577257
+   },
+   "SGAS": {
+    "all_steps": 1122979,
+    "max": 42880,
+    "min": 816
+   },
+   "SWAT": {
+    "all_steps": 6630368,
+    "max": 230584,
+    "min": 194374
+   }
+  }
+ },
+ "VD-2": {
+  "cells": 680400,
+  "deck_DIMENS": [
+   108,
+   100,
+   63
+  ],
+  "grid_DIMENS": [
+   108,
+   100,
+   63
+  ],
+  "grid_cell_records": 680400,
+  "init_INTEHEAD": [
+   108,
+   100,
+   63
+  ],
+  "note": "the grid is the old GRID format (COORDS/CORNERS per cell), not EGRID with GRIDHEAD; DIMENS stands in for GRIDHEAD",
+  "pass": true
+ },
+ "VD-3": {
+  "deck_ACTNUM_include_active": 386892,
+  "deck_active_not_run_active": {
+   "both": 160333,
+   "cells": 203347,
+   "converse": {
+    "active_cells_below_minpv": 0,
+    "active_cells_thinner_than_pinch": 3309
+   },
+   "deck_pore_volume_below_minpv_50rm3": 203347,
+   "edit_porv_factors": {
+    "multiply_boxes": 16,
+    "multireg": 2
+   },
+   "mean_thickness_below_pinch_0_3m": 160333,
+   "method": "pore volume = deck porosity (PHIF_NW, then the deck's EQUALS PORO boxes) x corner-point cell volume x the EDIT section's PORV factors (MULTIREG by FLUXNUM, then MULTIPLY boxes); no net-to-gross, as the deck says",
+   "method_check_active_cells": {
+    "deck_over_init_porv_median": 1.0,
+    "p01": 0.999806,
+    "p99": 1.000193
+   },
+   "not_attributed": 0,
+   "of_which_deck_porosity_zero": 183370,
+   "poro_boxes": 8
+  },
+  "grid_active": 183545,
+  "init_intehead_nactive": 183545,
+  "init_per_cell_arrays": 49,
+  "init_per_cell_lengths": [
+   183545,
+   680400
+  ],
+  "init_porv_positive": 183545,
+  "not_per_cell": {
+   "TAB": 266909,
+   "TRANNNC": 29301
+  },
+  "note": "Reference is the run's own GRID, INIT and restarts, which agree (owner decision G45d-D6). The deck's ACTNUM marks more cells active; deck_active_not_run_active says why they were dropped.",
+  "pass": true,
+  "porv_length": 680400,
+  "restart_pressure_lengths": [
+   183545
+  ],
+  "restart_steps": 29
+ },
+ "VD-4": {
+  "deck_DATES": 339,
+  "deck_START": "2007-12-31",
+  "first": "2007-12-31",
+  "last": "2016-08-06",
+  "last_seq": 333,
+  "mismatches": [],
+  "note": "Restarts are written every few report steps (RPTRST FREQ); each restart's SEQNUM names its deck report date. The deck has 339 DATES after START; the last restart is report 333.",
+  "pass": true,
+  "restart_steps": 29
+ },
+ "VD-5": {
+  "GDORIENT": [
+   "INC",
+   "INC",
+   "INC",
+   "DOWN",
+   "LEFT"
+  ],
+  "MAPAXES": [
+   432156.531,
+   6476477.0,
+   432156.531,
+   6481452.0,
+   437531.531,
+   6481452.0
+  ],
+  "MAPUNITS": "METRES",
+  "crs": "EPSG:23031 (ED50 / UTM 31N)",
+  "crs_basis": "MAPAXES carries no CRS name. It is taken as the CRS of every other Volve file (G1) and is tested by VD-6 (perforation tops land in or next to their own completion cells) and by the shift search in VD-7 (no lateral offset of the grid fits Top Hugin materially better).",
+  "handedness": "left",
+  "j_axis": "local y points south (MAPAXES); J increases to the north, as GDORIENT INC INC with LEFT handedness says",
+  "origin": [
+   432156.531,
+   6481452.0
+  ],
+  "pass": true,
+  "x_axis": [
+   1.0,
+   0.0
+  ],
+  "y_axis": [
+   0.0,
+   -1.0
+  ]
+ },
+ "VD-6": {
+  "completion_cells": {
+   "I-F-4": 64,
+   "I-F4G": 64,
+   "P-F-12": 56,
+   "P-F-14": 123
+  },
+  "outside_grid_rule": "owner decision G45d-D4: a top outside the grid by less than the height of the nearest cell of its column counts on that cell",
+  "pass": true,
+  "pass_subject_to_D4": true,
+  "pass_without_outside_points": false,
+  "perforations": [
+   {
+    "active": true,
+    "cell": [
+     58,
+     37,
+     6
+    ],
+    "cell_height_m": 1.8,
+    "cells_to_nearest_completion": 0,
+    "e": 435033.03,
+    "n": 6478277.29,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "1",
+    "status": "in a completion cell",
+    "top_md": 3130.68,
+    "top_tvdss": 2821.14,
+    "well": "P-F-12",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "active": true,
+    "cell": [
+     59,
+     37,
+     20
+    ],
+    "cell_height_m": 0.94,
+    "cells_to_nearest_completion": 0,
+    "e": 435056.93,
+    "n": 6478274.42,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "2",
+    "status": "in a completion cell",
+    "top_md": 3160.48,
+    "top_tvdss": 2838.71,
+    "well": "P-F-12",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "active": true,
+    "cell": [
+     60,
+     37,
+     49
+    ],
+    "cell_height_m": 0.28,
+    "cells_to_nearest_completion": 0,
+    "e": 435103.93,
+    "n": 6478266.74,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "3",
+    "status": "in a completion cell",
+    "top_md": 3219.48,
+    "top_tvdss": 2873.51,
+    "well": "P-F-12",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "active": true,
+    "cell": [
+     60,
+     36,
+     60
+    ],
+    "cell_height_m": 1.67,
+    "cells_to_nearest_completion": 1,
+    "e": 435116.67,
+    "n": 6478263.95,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "4",
+    "status": "within 1 cell",
+    "top_md": 3235.68,
+    "top_tvdss": 2883.12,
+    "well": "P-F-12",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "active": false,
+    "cell": [
+     60,
+     36,
+     61
+    ],
+    "cell_height_m": 5.47,
+    "cells_to_nearest_completion": 1,
+    "e": 435126.1,
+    "n": 6478261.89,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "5",
+    "status": "within 1 cell",
+    "top_md": 3247.68,
+    "top_tvdss": 2890.24,
+    "well": "P-F-12",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "active": true,
+    "cell": [
+     65,
+     48,
+     1
+    ],
+    "cell_height_m": 0.22,
+    "cells_to_nearest_completion": 0,
+    "e": 435370.53,
+    "n": 6478804.99,
+    "outside_grid_m": -0.068,
+    "outside_less_than_cell_height": true,
+    "perf": "1",
+    "status": "in a completion cell; the point is 0.07 m above that cell (outside the grid)",
+    "top_md": 3005.0,
+    "top_tvdss": 2807.28,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": false,
+    "cell": [
+     65,
+     48,
+     8
+    ],
+    "cell_height_m": 0.57,
+    "cells_to_nearest_completion": 0,
+    "e": 435383.46,
+    "n": 6478811.69,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "2",
+    "status": "in a completion cell",
+    "top_md": 3021.0,
+    "top_tvdss": 2813.89,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": true,
+    "cell": [
+     66,
+     48,
+     19
+    ],
+    "cell_height_m": 0.35,
+    "cells_to_nearest_completion": 0,
+    "e": 435402.69,
+    "n": 6478820.41,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "3",
+    "status": "in a completion cell",
+    "top_md": 3044.0,
+    "top_tvdss": 2822.89,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": true,
+    "cell": [
+     70,
+     49,
+     63
+    ],
+    "cell_height_m": 2.66,
+    "cells_to_nearest_completion": 1,
+    "e": 435630.11,
+    "n": 6478873.09,
+    "outside_grid_m": 1.673,
+    "outside_less_than_cell_height": true,
+    "perf": "4",
+    "status": "within 1 cell; the point is 1.67 m below that cell (outside the grid)",
+    "top_md": 3287.0,
+    "top_tvdss": 2884.28,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": true,
+    "cell": [
+     71,
+     49,
+     63
+    ],
+    "cell_height_m": 2.2,
+    "cells_to_nearest_completion": 0,
+    "e": 435654.56,
+    "n": 6478875.08,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "5",
+    "status": "in a completion cell",
+    "top_md": 3312.0,
+    "top_tvdss": 2889.05,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": true,
+    "cell": [
+     71,
+     49,
+     63
+    ],
+    "cell_height_m": 2.2,
+    "cells_to_nearest_completion": 0,
+    "e": 435686.3,
+    "n": 6478877.54,
+    "outside_grid_m": 0.876,
+    "outside_less_than_cell_height": true,
+    "perf": "6",
+    "status": "in a completion cell; the point is 0.88 m below that cell (outside the grid)",
+    "top_md": 3345.0,
+    "top_tvdss": 2897.68,
+    "well": "P-F-14",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "active": true,
+    "cell": [
+     72,
+     26,
+     58
+    ],
+    "cell_height_m": 2.52,
+    "cells_to_nearest_completion": 0,
+    "e": 435686.55,
+    "n": 6477765.43,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "1",
+    "status": "in a completion cell",
+    "top_md": 3395.0,
+    "top_tvdss": 3016.98,
+    "well": "I-F-4",
+    "wellbore": "15/9-F-4"
+   },
+   {
+    "active": true,
+    "cell": [
+     72,
+     25,
+     63
+    ],
+    "cell_height_m": 4.02,
+    "cells_to_nearest_completion": 0,
+    "e": 435679.78,
+    "n": 6477744.36,
+    "outside_grid_m": 0.0,
+    "outside_less_than_cell_height": true,
+    "perf": "2",
+    "status": "in a completion cell",
+    "top_md": 3422.0,
+    "top_tvdss": 3032.44,
+    "well": "I-F-4",
+    "wellbore": "15/9-F-4"
+   }
+  ],
+  "rule": "each perforation top (Well_perforations_Volve.dat: top easting, northing and TVDSS) lies in one of the well's COMPDAT cells, or within 1 cell (Chebyshev distance in I, J, K)",
+  "substitution": "The plan asked for the G2 trajectory at the perforation depths; the perforation file's own top easting, northing and TVDSS (from the same survey) are used instead."
+ },
+ "VD-7": {
+  "model_minus_top_hugin_m": {
+   "grid_top": {
+    "at_unflagged_well_picks": {
+     "model_median_abs_m": 2.62,
+     "n": 18,
+     "picks": [
+      {
+       "model_top_minus_pick_m": 0.92,
+       "obs": "1",
+       "pick_tvdss": 3012.99,
+       "top_hugin_surface_minus_pick_m": 0.05,
+       "well": "NO 15/9-19 A"
+      },
+      {
+       "model_top_minus_pick_m": -2.06,
+       "obs": "1",
+       "pick_tvdss": 3148.92,
+       "top_hugin_surface_minus_pick_m": -1.4,
+       "well": "NO 15/9-19 BT2"
+      },
+      {
+       "model_top_minus_pick_m": 29.06,
+       "obs": "1",
+       "pick_tvdss": 2861.41,
+       "top_hugin_surface_minus_pick_m": -0.22,
+       "well": "NO 15/9-19 SR"
+      },
+      {
+       "model_top_minus_pick_m": 81.61,
+       "obs": "1",
+       "pick_tvdss": 3007.24,
+       "top_hugin_surface_minus_pick_m": 0.19,
+       "well": "NO 15/9-F-1 A"
+      },
+      {
+       "model_top_minus_pick_m": 4.91,
+       "obs": "1",
+       "pick_tvdss": 2986.94,
+       "top_hugin_surface_minus_pick_m": -0.24,
+       "well": "NO 15/9-F-1 B"
+      },
+      {
+       "model_top_minus_pick_m": 0.58,
+       "obs": "1",
+       "pick_tvdss": 2943.29,
+       "top_hugin_surface_minus_pick_m": -0.06,
+       "well": "NO 15/9-F-11 A"
+      },
+      {
+       "model_top_minus_pick_m": -0.14,
+       "obs": "1",
+       "pick_tvdss": 2829.09,
+       "top_hugin_surface_minus_pick_m": -0.32,
+       "well": "NO 15/9-F-11 B"
+      },
+      {
+       "model_top_minus_pick_m": -3.74,
+       "obs": "3",
+       "pick_tvdss": 2875.2,
+       "top_hugin_surface_minus_pick_m": 2.33,
+       "well": "NO 15/9-F-11 B"
+      },
+      {
+       "model_top_minus_pick_m": -3.74,
+       "obs": "7",
+       "pick_tvdss": 3010.74,
+       "top_hugin_surface_minus_pick_m": 3.29,
+       "well": "NO 15/9-F-11 B"
+      },
+      {
+       "model_top_minus_pick_m": -27.71,
+       "obs": "1",
+       "pick_tvdss": 3181.5,
+       "top_hugin_surface_minus_pick_m": -2.92,
+       "well": "NO 15/9-F-11 T2"
+      },
+      {
+       "model_top_minus_pick_m": 2.36,
+       "obs": "1",
+       "pick_tvdss": 2818.39,
+       "top_hugin_surface_minus_pick_m": -0.44,
+       "well": "NO 15/9-F-12"
+      },
+      {
+       "model_top_minus_pick_m": 2.87,
+       "obs": "1",
+       "pick_tvdss": 2805.46,
+       "top_hugin_surface_minus_pick_m": -0.3,
+       "well": "NO 15/9-F-14"
+      },
+      {
+       "model_top_minus_pick_m": 0.22,
+       "obs": "1",
+       "pick_tvdss": 2945.79,
+       "top_hugin_surface_minus_pick_m": -0.19,
+       "well": "NO 15/9-F-15 A"
+      },
+      {
+       "model_top_minus_pick_m": -0.6,
+       "obs": "1",
+       "pick_tvdss": 2874.9,
+       "top_hugin_surface_minus_pick_m": 0.25,
+       "well": "NO 15/9-F-15 B"
+      },
+      {
+       "model_top_minus_pick_m": 0.5,
+       "obs": "1",
+       "pick_tvdss": 2889.95,
+       "top_hugin_surface_minus_pick_m": -0.12,
+       "well": "NO 15/9-F-15 C"
+      },
+      {
+       "model_top_minus_pick_m": -10.03,
+       "obs": "1",
+       "pick_tvdss": 2858.43,
+       "top_hugin_surface_minus_pick_m": 3.34,
+       "well": "NO 15/9-F-15 D"
+      },
+      {
+       "model_top_minus_pick_m": -0.79,
+       "obs": "1",
+       "pick_tvdss": 2931.04,
+       "top_hugin_surface_minus_pick_m": 0.25,
+       "well": "NO 15/9-F-4"
+      },
+      {
+       "model_top_minus_pick_m": 3.48,
+       "obs": "1",
+       "pick_tvdss": 3000.2,
+       "top_hugin_surface_minus_pick_m": 0.03,
+       "well": "NO 15/9-F-5"
+      }
+     ],
+     "surface_median_abs_m": 0.25
+    },
+    "columns_in_block": 2333,
+    "lateral_shift_search": {
+     "at_zero_median_abs_m": 17.31,
+     "best": {
+      "dE": 50,
+      "dN": -25,
+      "median_abs_m": 16.04
+     },
+     "grid_m": "dE, dN from -150 to 150 m in 25 m steps; every 7th Top Hugin node in the block"
+    },
+    "max": 146.22,
+    "median": 3.99,
+    "median_abs": 15.18,
+    "min": -84.21,
+    "p05": -25.46,
+    "p95": 74.56,
+    "share_abs_le_10m": 0.381,
+    "top_layer_k": {
+     "1": 1844,
+     "2": 4,
+     "5": 5,
+     "6": 78,
+     "7": 17,
+     "8": 19
+    }
+   },
+   "uppermost_active_cell": {
+    "columns_in_block": 1806,
+    "max": 128.82,
+    "median": 2.09,
+    "median_abs": 11.8,
+    "min": -84.21,
+    "p05": -20.5,
+    "p95": 71.71,
+    "share_abs_le_10m": 0.455,
+    "top_layer_k": {
+     "1": 1109,
+     "2": 47,
+     "3": 10,
+     "4": 1,
+     "6": 229,
+     "7": 36
+    }
+   }
+  },
+  "model_top": "top face (mean of its 4 corners) at the column's top: the grid's top (first cell with volume, the K = 1 horizon) and, separately, the uppermost active cell",
+  "pass": false,
+  "reading": "Not met. The model's top differs from the official Top Hugin surface (median 15 m in the block, tails to tens of metres). No lateral shift fits materially better (search grid 25 m), so the cause is not a misplaced grid. At the unflagged well picks the model top is close at most picks but misses some by 10 m or more, while the official surface fits all of them within a few metres; the model was likely tied to these picks, so they are not an independent test.",
+  "rule": "median |grid top - Top Hugin| <= 10.0 m in the scene block (P)",
+  "sign": "depth difference: positive means the model top is deeper than Top Hugin (or the pick), negative shallower",
+  "tol_median_abs_m": 10.0
+ },
+ "VD-8": {
+  "aliases": [
+   {
+    "deck": "P-F-12",
+    "npd_code": 5599,
+    "production_file": "NO 15/9-F-12 H",
+    "wellbore": "15/9-F-12"
+   },
+   {
+    "deck": "P-F-14",
+    "npd_code": 5351,
+    "production_file": "NO 15/9-F-14 H",
+    "wellbore": "15/9-F-14"
+   },
+   {
+    "deck": "I-F-4",
+    "note": "water injection",
+    "npd_code": 5693,
+    "production_file": "NO 15/9-F-4 AH",
+    "wellbore": "15/9-F-4"
+   },
+   {
+    "deck": "I-F4G",
+    "note": "gas injection, same wellbore as I-F-4",
+    "npd_code": 5693,
+    "production_file": "NO 15/9-F-4 AH",
+    "wellbore": "15/9-F-4"
+   },
+   {
+    "deck": "I-F-5",
+    "note": "water injection",
+    "npd_code": 5769,
+    "production_file": "NO 15/9-F-5 AH",
+    "wellbore": "15/9-F-5"
+   },
+   {
+    "deck": "P-F-5",
+    "note": "early production from the injector wellbore",
+    "npd_code": 5769,
+    "production_file": "NO 15/9-F-5 AH",
+    "wellbore": "15/9-F-5"
+   },
+   {
+    "deck": "P-F-11B",
+    "note": "the production file labels code 7078 'F-11'; it is F-11 B (G1)",
+    "npd_code": 7080,
+    "production_file": "NO 15/9-F-11 H",
+    "production_file_code": 7078,
+    "wellbore": "15/9-F-11 B"
+   },
+   {
+    "deck": "P-F-15C",
+    "note": "not in the production file",
+    "npd_code": 5794,
+    "production_file": null,
+    "wellbore": "15/9-F-15 C"
+   },
+   {
+    "deck": "P-F-15D",
+    "npd_code": 7289,
+    "production_file": "NO 15/9-F-15 D",
+    "wellbore": "15/9-F-15 D"
+   },
+   {
+    "deck": "P-F-1C",
+    "npd_code": 7405,
+    "production_file": "NO 15/9-F-1 C",
+    "wellbore": "15/9-F-1 C"
+   },
+   {
+    "deck": "I-F-1B",
+    "note": "injection wellbore; F-1 B is in the perforation file, not in the production file",
+    "npd_code": 7397,
+    "production_file": null,
+    "wellbore": "15/9-F-1 B"
+   },
+   {
+    "deck": "PIL-N",
+    "note": "model-only pseudo well (group P_NORTH, rate 0); no drilled wellbore",
+    "npd_code": null,
+    "production_file": null,
+    "wellbore": null
+   },
+   {
+    "deck": "PIL-NW",
+    "note": "model-only pseudo well (group P_NW, shut); no drilled wellbore",
+    "npd_code": null,
+    "production_file": null,
+    "wellbore": null
+   }
+  ],
+  "code_mismatches": [],
+  "deck_wells": [
+   "I-F-1B",
+   "I-F-4",
+   "I-F-5",
+   "I-F4G",
+   "P-F-11B",
+   "P-F-12",
+   "P-F-14",
+   "P-F-15C",
+   "P-F-15D",
+   "P-F-1C",
+   "P-F-5",
+   "PIL-N",
+   "PIL-NW"
+  ],
+  "pass": true,
+  "production_file_codes": {
+   "NO 15/9-F-1 C": "7405",
+   "NO 15/9-F-11 H": "7078",
+   "NO 15/9-F-12 H": "5599",
+   "NO 15/9-F-14 H": "5351",
+   "NO 15/9-F-15 D": "7289",
+   "NO 15/9-F-4 AH": "5693",
+   "NO 15/9-F-5 AH": "5769"
+  },
+  "unmapped": []
+ },
+ "VD-9": {
+  "difference_pct": -0.561,
+  "model_FOPTH_sm3": 10060777.0,
+  "model_FOPT_sm3": 9980819.0,
+  "model_last_date": "2016-10-01",
+  "note": "reported, never adjusted. FOPTH is the history the deck was given (WCONHIST); FOPT is what the model produced.",
+  "production_file_cum_oil_sm3": 10037080.6
+ },
+ "comparison": {
+  "P-F-11B": {
+   "bhp_bias_bar": 12.2028,
+   "bhp_rms_bar": [
+    34.1715,
+    39
+   ],
+   "gor_bias_sm3_sm3": -25.7851,
+   "gor_rms_sm3_sm3": [
+    26.3266,
+    39
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.0006,
+   "wct_rms": [
+    0.0505,
+    39
+   ]
+  },
+  "P-F-12": {
+   "bhp_bias_bar": 12.917,
+   "bhp_rms_bar": [
+    17.4158,
+    33
+   ],
+   "gor_bias_sm3_sm3": -3.0907,
+   "gor_rms_sm3_sm3": [
+    10.3688,
+    102
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": 0.0132,
+   "wct_rms": [
+    0.075,
+    102
+   ]
+  },
+  "P-F-14": {
+   "bhp_bias_bar": 13.1411,
+   "bhp_rms_bar": [
+    17.397,
+    97
+   ],
+   "gor_bias_sm3_sm3": -7.8468,
+   "gor_rms_sm3_sm3": [
+    12.8178,
+    97
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.0218,
+   "wct_rms": [
+    0.0296,
+    97
+   ]
+  },
+  "P-F-15D": {
+   "bhp_bias_bar": 40.8283,
+   "bhp_rms_bar": [
+    52.6338,
+    30
+   ],
+   "gor_bias_sm3_sm3": -23.868,
+   "gor_rms_sm3_sm3": [
+    27.1673,
+    30
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": -0.0,
+   "wct_bias": 0.137,
+   "wct_rms": [
+    0.1812,
+    30
+   ]
+  },
+  "P-F-1C": {
+   "bhp_bias_bar": 81.0446,
+   "bhp_rms_bar": [
+    81.4651,
+    24
+   ],
+   "gor_bias_sm3_sm3": -2.1704,
+   "gor_rms_sm3_sm3": [
+    6.1188,
+    24
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.1627,
+   "wct_rms": [
+    0.2133,
+    24
+   ]
+  },
+  "note": "RMS and mean bias (model minus measured) over months where both exist. Model BHP is time-weighted over steps with oil flowing; measured BHP is the mean daily downhole gauge pressure on days with on-stream hours. Not a pass/fail check: shown for the owner and the G5 chart."
+ },
+ "exports": {
+  "meta": "sim-meta.5f535dc97b853697.json",
+  "series": "sim-series.effe99ed6c494a48.json"
+ },
+ "inputs": {
+  "VOLVE_2016.DATA": {
+   "bytes": 22671,
+   "sha256": "803fb22925fcee0f1ce8de08d59b6c6cbe653c3cd79c9a397026cb543a463025"
+  },
+  "VOLVE_2016.GRID": {
+   "bytes": 128150508,
+   "sha256": "634fc63884fc18c1b98b45d6e8c579bb968cccba540d3480042e1538d4edb781"
+  },
+  "VOLVE_2016.INIT": {
+   "bytes": 40299220,
+   "sha256": "ed5afa03dfcaf8042cfa4a3154dfab92ab46c931496a10fc1c5e90dd9fce6dc8"
+  },
+  "VOLVE_2016.SMSPEC": {
+   "bytes": 363848,
+   "sha256": "860b62178784dc06f41f1a72eb8182464737c71ea98cbfb486993d669749ae0b"
+  },
+  "VOLVE_2016.UNRST": {
+   "bytes": 811620080,
+   "sha256": "a777de886bab313ae31da9181b87ff6b78466313e90f2bee71f62198649b375a"
+  },
+  "VOLVE_2016.UNSMRY": {
+   "bytes": 32393304,
+   "sha256": "f0027ff014161fa1a759bcbaef993ac962729619fe60a1e7845e2b5dc6e7ea05"
+  }
+ },
+ "parts": {
+  "block": 75045,
+  "outer": 93242,
+  "wells": 15258
+ },
+ "readers": "eclbin.py, simgrid.py, ecldeck.py (MIT, this repository); openpyxl 3.1.5 (MIT) for the production file",
+ "saturation_range": {
+  "SGAS": {
+   "cell_steps_above_1": 0,
+   "cell_steps_below_0": 0,
+   "max": 0.52413,
+   "min": -2e-05,
+   "restarts_affected": 0
+  },
+  "SUM": {
+   "cell_steps_above_1": 1227,
+   "cell_steps_below_0": 5,
+   "max": 1.05118,
+   "min": -0.01765,
+   "restarts_affected": 28
+  },
+  "SWAT": {
+   "cell_steps_above_1": 1181,
+   "cell_steps_below_0": 5,
+   "max": 1.04863,
+   "min": -0.01765,
+   "restarts_affected": 28
+  },
+  "note": "reported as delivered; nothing is clipped in the files. Cell counts are over all 29 restarts of 183,545 cells.",
+  "tolerance": 0.001
+ },
+ "summary": {
+  "VD-1": true,
+  "VD-10": true,
+  "VD-14": true,
+  "VD-2": true,
+  "VD-3": true,
+  "VD-4": true,
+  "VD-5": true,
+  "VD-6": true,
+  "VD-7": false,
+  "VD-8": true
+ }
+}

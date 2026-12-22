@@ -1,0 +1,81 @@
+{
+ "g3": {
+  "start": {
+   "geometries": 40,
+   "textures": 2
+  },
+  "end": {
+   "geometries": 40,
+   "textures": 2
+  },
+  "peak_geometries": 40,
+  "pass": true
+ },
+ "m1": {
+  "start": {
+   "geometries": 72,
+   "textures": 2
+  },
+  "end": {
+   "geometries": 72,
+   "textures": 2
+  },
+  "peak_geometries": 72,
+  "pass": true
+ },
+ "sim": {
+  "start": {
+   "geometries": 40,
+   "textures": 2
+  },
+  "end": {
+   "geometries": 40,
+   "textures": 2
+  },
+  "while_on": [
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   },
+   {
+    "geometries": 42,
+    "textures": 2
+   }
+  ],
+  "geometries_added_while_on": 2,
+  "pass": true
+ },
+ "pass": true
+}

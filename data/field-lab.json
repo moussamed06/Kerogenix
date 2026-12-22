@@ -1,0 +1,483 @@
+{
+ "as_of": "2026-12-22",
+ "generated_from": "field-lab-source/src/data/meta.ts (do not edit by hand)",
+ "licences": [
+  {
+   "name": "Equinor Open Data Licence (Volve)",
+   "url": "https://www.equinor.com/energy/volve-data-sharing",
+   "covers": "Volve field data and the reservoir model"
+  },
+  {
+   "name": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+   "url": "https://data.norge.no/nlod/en/2.0",
+   "covers": "Data of the Norwegian Offshore Directorate"
+  },
+  {
+   "name": "Creative Commons Attribution 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "covers": "EMODnet bathymetry; the plate model of Merdith and others"
+  },
+  {
+   "name": "Public domain (Natural Earth)",
+   "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "covers": "Coastlines of the location map"
+  }
+ ],
+ "entries": [
+  {
+   "id": "production_daily",
+   "name": "Daily production per well",
+   "class": "measured",
+   "source": [
+    "Volve production data.xlsx"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "production_monthly",
+   "name": "Monthly production per well",
+   "class": "measured",
+   "source": [
+    "Volve production data.xlsx"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "regulator_yearly_totals",
+   "name": "Regulator yearly totals",
+   "class": "measured",
+   "source": [
+    "Sodir FactPages"
+   ],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "wellbore_registry",
+   "name": "Wellbore registry (dates, purpose, KB, water depth, wellhead)",
+   "class": "measured",
+   "source": [
+    "Sodir FactMaps"
+   ],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "survey_stations",
+   "name": "Directional survey stations (definitive, ACTUAL)",
+   "class": "measured",
+   "source": [
+    "Volve F.edm.xml"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "trajectory_xyz",
+   "name": "Well path coordinates",
+   "class": "computed",
+   "source": [
+    "survey_stations"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "well_picks",
+   "name": "Formation tops (well picks)",
+   "class": "interpreted",
+   "source": [
+    "Well_picks_Volve_v1.dat"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "perforations",
+   "name": "Perforation intervals",
+   "class": "interpreted",
+   "source": [
+    "Well_perforations_Volve.dat"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "top_hugin_surface",
+   "name": "Top of the Hugin Formation (depth)",
+   "class": "interpreted",
+   "source": [
+    "Hugin_Fm_Top depth horizon"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "base_hugin_surface",
+   "name": "Base of the Hugin Formation (depth)",
+   "class": "interpreted",
+   "source": [
+    "Hugin_Fm_Base depth horizon"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "hugin_thickness_gross",
+   "name": "true vertical thickness (TVT), gross; not stratigraphic thickness",
+   "class": "interpreted",
+   "source": [
+    "Hugin_Fm_Top depth horizon",
+    "Hugin_Fm_Base depth horizon"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_sticks",
+   "name": "Fault sticks (two-way time)",
+   "class": "interpreted",
+   "source": [
+    "Volve_Official_Faults.dat"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_traces_top_hugin",
+   "name": "Fault traces on Top Hugin",
+   "class": "computed",
+   "source": [
+    "fault_sticks",
+    "top_hugin_twt",
+    "top_hugin_surface"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "fault_traces_base_hugin",
+   "name": "Fault traces on Base Hugin",
+   "class": "computed",
+   "source": [
+    "fault_sticks",
+    "base_hugin_twt",
+    "base_hugin_surface"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "bathymetry",
+   "name": "Bathymetry cells (EMODnet DTM, mean depth)",
+   "class": "measured",
+   "source": [
+    "EMODnet DTM"
+   ],
+   "attribution": "CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM)."
+  },
+  {
+   "id": "pdo_reservoir_facts",
+   "name": "Reservoir facts quoted from the PDO",
+   "class": "measured",
+   "source": [
+    "Volve PUD (PDO) 2005"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "water_cut",
+   "name": "Water cut",
+   "class": "measured",
+   "source": [
+    "production_daily"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "gor",
+   "name": "Gas-oil ratio",
+   "class": "measured",
+   "source": [
+    "production_daily"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "injection_withdrawal_surface_ratio",
+   "name": "Injection to withdrawal ratio (surface volumes)",
+   "class": "measured",
+   "source": [
+    "production_daily"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "arps_forecast",
+   "name": "Decline forecast (Arps)",
+   "class": "computed",
+   "source": [
+    "production_daily"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "geology_ages",
+   "name": "Formation ages (published, stage level)",
+   "class": "interpreted",
+   "source": [
+    "geology_context.json"
+   ],
+   "attribution": "Cited from the NW European Stratigraphic Lexicon and the ICS International Chronostratigraphic Chart; not Volve measurements."
+  },
+  {
+   "id": "location_coast",
+   "name": "Coastline of the location map",
+   "class": "interpreted",
+   "source": [
+    "Natural Earth 1:10m land 5.1.1"
+   ],
+   "attribution": "Made with Natural Earth (public domain)."
+  },
+  {
+   "id": "location_field_outline",
+   "name": "Outline of the Volve field",
+   "class": "interpreted",
+   "source": [
+    "location_inputs.json"
+   ],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "location_positions",
+   "name": "Positions and distances on the location map",
+   "class": "computed",
+   "source": [
+    "scene.json",
+    "location_inputs.json",
+    "Natural Earth 1:10m land 5.1.1"
+   ],
+   "attribution": "Inputs: regulator positions (NLOD 2.0) and Natural Earth (public domain)."
+  },
+  {
+   "id": "plate_position",
+   "name": "Paleolatitude of the F-12 area (published reconstruction, latitude only)",
+   "class": "interpreted",
+   "source": [
+    "geology_context.json"
+   ],
+   "attribution": "Merdith et al. 2021, Earth-Science Reviews; model data CC BY 4.0 (Zenodo 10.5281/zenodo.13635864)."
+  },
+  {
+   "id": "source_rock_regional",
+   "name": "Source-rock facts, South Viking Graben (regional)",
+   "class": "interpreted",
+   "source": [
+    "geology_context.json"
+   ],
+   "attribution": "Justwan H. (2006), University of Bergen; facts paraphrased and cited."
+  },
+  {
+   "id": "burial_f12",
+   "name": "Burial history at F-12 (scenario)",
+   "class": "computed",
+   "source": [
+    "well_picks.json",
+    "geology_ages"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "burial_f4",
+   "name": "Burial history at F-4 (scenario)",
+   "class": "computed",
+   "source": [
+    "well_picks.json",
+    "geology_ages"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "logs_measured_f12",
+   "name": "Wireline and LWD curves, 15/9-F-12 (GR, RHOB, NPHI, RT, RD, DT and others)",
+   "class": "measured",
+   "source": [
+    "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "logs_interpreted_f12",
+   "name": "Petrophysical interpretation curves, 15/9-F-12 (PHIF, SW, VSH, BVW, KLOGH, flags)",
+   "class": "interpreted",
+   "source": [
+    "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+    "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/geomod09/NO_15_9-F-12_KLOGH_NEW.las",
+    "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "logs_interpreted_f4",
+   "name": "Permeability curve KLOGH_NEW, 15/9-F-4",
+   "class": "interpreted",
+   "source": [
+    "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "gr_well_path_f12",
+   "name": "Gamma ray along the 15/9-F-12 well path",
+   "class": "computed",
+   "source": [
+    "logs_measured_f12",
+    "trajectory_xyz"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_grid",
+   "name": "Cells of Equinor’s reservoir model (corner-point grid)",
+   "class": "simulated",
+   "source": [
+    "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_pressure",
+   "name": "Oil-phase pressure in Equinor’s reservoir model",
+   "class": "simulated",
+   "source": [
+    "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_swat",
+   "name": "Water saturation in Equinor’s reservoir model",
+   "class": "simulated",
+   "source": [
+    "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_sgas",
+   "name": "Gas saturation in Equinor’s reservoir model",
+   "class": "simulated",
+   "source": [
+    "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_series_model",
+   "name": "Model water cut, gas-oil ratio and bottom-hole pressure, five producers",
+   "class": "simulated",
+   "source": [
+    "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.UNSMRY, .SMSPEC)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "sim_series_measured",
+   "name": "Measured monthly water cut, gas-oil ratio and bottom-hole pressure, five producers (comparison with the model)",
+   "class": "measured",
+   "source": [
+    "Volve production data.xlsx"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "rig_maersk_inspirer",
+   "name": "Mærsk Inspirer (jack-up rig)",
+   "class": "computed",
+   "source": [
+    "Volve production file (facility name)",
+    "Semco Maritime; NOV CJ70 page (hull size not yet confirmed, A11)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "storage_vessel_navion_saga",
+   "name": "Navion Saga (storage vessel)",
+   "class": "computed",
+   "source": [
+    "Public ship register, IMO 8914740"
+   ],
+   "attribution": "Ship register data (facts)."
+  },
+  {
+   "id": "wellheads_template",
+   "name": "Wellhead positions on the F template",
+   "class": "measured",
+   "source": [
+    "wellbore_registry",
+    "Volve F.edm.xml"
+   ],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "well_tubes",
+   "name": "Well 15/9-F-12 path",
+   "class": "computed",
+   "source": [
+    "trajectory_xyz"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "field_wells",
+   "name": "Paths of the seven Volve wells",
+   "class": "computed",
+   "source": [
+    "trajectory_xyz",
+    "wellbore_registry"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "field_picks",
+   "name": "Top and Base Hugin picks in the seven wells",
+   "class": "interpreted",
+   "source": [
+    "Well_picks_Volve_v1.dat"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "pipes_schematic",
+   "name": "Pipes above the seabed and the line to the storage vessel",
+   "class": "illustrative",
+   "source": [],
+   "attribution": "None (not data)."
+  },
+  {
+   "id": "seabed",
+   "name": "Seabed",
+   "class": "computed",
+   "source": [
+    "bathymetry"
+   ],
+   "attribution": "CC BY 4.0. EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM)."
+  },
+  {
+   "id": "flowline_animation",
+   "name": "Flow animation",
+   "class": "illustrative",
+   "source": [],
+   "attribution": "None (not data)."
+  },
+  {
+   "id": "ocean_waves_lighting",
+   "name": "Sea surface",
+   "class": "illustrative",
+   "source": [],
+   "attribution": "None (not data)."
+  },
+  {
+   "id": "block_rock_fill",
+   "name": "Rock fill of the cut-away block",
+   "class": "illustrative",
+   "source": [],
+   "attribution": "None (not data)."
+  },
+  {
+   "id": "background_lighting",
+   "name": "Background, base and light",
+   "class": "illustrative",
+   "source": [],
+   "attribution": "None (not data)."
+  }
+ ]
+}

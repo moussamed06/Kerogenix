@@ -1,0 +1,7 @@
+# The CI regression baseline and the workflow that enforces it need the owner's review
+# (re-baselining changes what "no regression" means). Requires branch protection
+# "Require review from Code Owners" to be enforced.
+/docs/bench/ci-baseline.json            @moussamed06
+/.github/workflows/field-lab.yml        @moussamed06
+/.github/CODEOWNERS                     @moussamed06
+/field-lab-source/scripts/bench-compare.mjs @moussamed06

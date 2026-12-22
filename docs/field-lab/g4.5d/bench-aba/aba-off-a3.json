@@ -1,0 +1,169 @@
+{
+ "protocol": "plan section 7, v1",
+ "layers": null,
+ "sim": null,
+ "device": null,
+ "date": "2026-12-19T09:41:36.324Z",
+ "commit": "ac41022776daef149fba92e341109fb238efe11a",
+ "load": "g3",
+ "tier": 0,
+ "viewport": "1280x720",
+ "renderer_mode": "SwiftShader (software GL): relative regressions only",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "os": "linux 6.18.44-fc-v3140",
+  "memory_gb": 15.7
+ },
+ "browser": "Chromium 158.0.8127.88",
+ "load_metrics": {
+  "network": "N-2 (9 Mbps down, 1.5 Mbps up, 85 ms RTT), cold cache",
+  "time_to_interactive_ms": 3157,
+  "lab_js_transfer_bytes": 363602,
+  "lab_transfer_bytes": 625913,
+  "page_transfer_bytes": 1011451,
+  "transfer_by_type": {
+   "css": 10605,
+   "link": 1344,
+   "js": 445179,
+   "svg": 0,
+   "png": 277583,
+   "jpg": 18180,
+   "json": 255300,
+   "html": 3260
+  },
+  "time_to_interactive_runs_ms": [
+   3157
+  ],
+  "runs": 1
+ },
+ "runs": [
+  {
+   "motion": "normal",
+   "protocol": "plan-7-v1",
+   "frames": 1800,
+   "p50_ms": 100.9,
+   "p95_ms": 236.3,
+   "gpu_timer": "not available",
+   "gpu_p50_ms": null,
+   "gpu_p95_ms": null,
+   "gpu_samples": 0,
+   "draw_calls": 41,
+   "triangles": 107445,
+   "draw_calls_p50": 38,
+   "triangles_p50": 107409,
+   "textures": 6,
+   "geometries": 44,
+   "time_to_interactive_ms": 329,
+   "time_to_first_frame_ms": 632,
+   "js_heap_mb": 20.7,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+   "viewport": "1280x720",
+   "dpr": 1,
+   "canvas": "860x518",
+   "date": "2026-12-19T09:45:50.128Z",
+   "transfer_bytes": 994811,
+   "transfer_by_type": {
+    "css": 10605,
+    "link": 1344,
+    "js": 445179,
+    "svg": 0,
+    "png": 260943,
+    "jpg": 18180,
+    "json": 255300,
+    "html": 3260
+   },
+   "tier": 0,
+   "adaptive": false,
+   "preset": "desktop",
+   "sim_layer": false,
+   "load": "g3",
+   "reduced_motion": false
+  },
+  {
+   "motion": "reduced",
+   "protocol": "plan-7-v1",
+   "frames": 1800,
+   "p50_ms": 97.1,
+   "p95_ms": 232.1,
+   "gpu_timer": "not available",
+   "gpu_p50_ms": null,
+   "gpu_p95_ms": null,
+   "gpu_samples": 0,
+   "draw_calls": 41,
+   "triangles": 107445,
+   "draw_calls_p50": 38,
+   "triangles_p50": 107409,
+   "textures": 6,
+   "geometries": 44,
+   "time_to_interactive_ms": 540,
+   "time_to_first_frame_ms": 890,
+   "js_heap_mb": 19.6,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+   "viewport": "1280x720",
+   "dpr": 1,
+   "canvas": "860x518",
+   "date": "2026-12-19T09:49:52.303Z",
+   "transfer_bytes": 993409,
+   "transfer_by_type": {
+    "css": 10605,
+    "link": 1344,
+    "js": 445179,
+    "svg": 0,
+    "png": 259541,
+    "jpg": 18180,
+    "json": 255300,
+    "html": 3260
+   },
+   "tier": 0,
+   "adaptive": false,
+   "preset": "desktop",
+   "sim_layer": false,
+   "load": "g3",
+   "reduced_motion": true
+  }
+ ],
+ "summary": {
+  "normal": {
+   "runs": 1,
+   "p50_ms_median": 100.9,
+   "p95_ms_median": 236.3,
+   "gpu_p50_ms_median": null,
+   "draw_calls_max": 41,
+   "triangles_max": 107445
+  },
+  "reduced": {
+   "runs": 1,
+   "p50_ms_median": 97.1,
+   "p95_ms_median": 232.1,
+   "gpu_p50_ms_median": null,
+   "draw_calls_max": 41,
+   "triangles_max": 107445
+  }
+ },
+ "budget_checks": {
+  "note": "Draw calls, triangles, transfer and memory are hardware-independent and checked here. Frame-time and time-to-interactive budgets apply only on reference hardware.",
+  "draw_calls": {
+   "value": 41,
+   "budget": 150,
+   "ok": true
+  },
+  "triangles": {
+   "value": 107445,
+   "budget": 600000,
+   "ok": true
+  },
+  "lab_js_gzip_kb": {
+   "value": 355,
+   "budget": 450,
+   "ok": true
+  },
+  "page_transfer_mb": {
+   "value": 0.96,
+   "budget": 3,
+   "ok": true
+  }
+ }
+}

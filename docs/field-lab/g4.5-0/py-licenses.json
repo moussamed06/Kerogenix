@@ -1,0 +1,93 @@
+[
+ {
+  "package": "certifi==2026.11.20",
+  "license": "MPL-2.0",
+  "licence_from": "License",
+  "pinned": true,
+  "status": "approved"
+ },
+ {
+  "package": "iniconfig==2.3.1",
+  "license": "MIT",
+  "licence_from": "License-Expression",
+  "pinned": false,
+  "status": "allowed"
+ },
+ {
+  "package": "numpy==2.5.3",
+  "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "licence_from": "License-Expression",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "packaging==26.4",
+  "license": "Apache-2.0 OR BSD-2-Clause",
+  "licence_from": "License-Expression",
+  "pinned": false,
+  "status": "allowed"
+ },
+ {
+  "package": "pandas==3.0.5",
+  "license": "bsd",
+  "licence_from": "Classifier",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "pillow==13.0.0",
+  "license": "MIT-CMU",
+  "licence_from": "License-Expression",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "pluggy==1.7.0",
+  "license": "mit",
+  "licence_from": "Classifier",
+  "pinned": false,
+  "status": "allowed"
+ },
+ {
+  "package": "pygments==2.21.0",
+  "license": "BSD-2-Clause",
+  "licence_from": "License-Expression",
+  "pinned": false,
+  "status": "allowed"
+ },
+ {
+  "package": "pyproj==3.8.0",
+  "license": "MIT",
+  "licence_from": "License-Expression",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "pytest==9.1.1",
+  "license": "MIT",
+  "licence_from": "License-Expression",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "python-dateutil==4.0.0",
+  "license": "BSD-3-Clause",
+  "licence_from": "License-Expression",
+  "pinned": false,
+  "status": "allowed"
+ },
+ {
+  "package": "scipy==1.18.1",
+  "license": "bsd",
+  "licence_from": "Classifier",
+  "pinned": true,
+  "status": "allowed"
+ },
+ {
+  "package": "tzdata==2026.6",
+  "license": "Apache-2.0",
+  "licence_from": "License",
+  "pinned": false,
+  "status": "allowed"
+ }
+]

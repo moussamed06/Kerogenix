@@ -1,0 +1,320 @@
+{
+ "stage": "G4.5b",
+ "frame": {
+  "E0": 435049.98,
+  "N0": 6478563.52
+ },
+ "scene_block": {
+  "x0": -1150.0,
+  "x1": 1250.0,
+  "z0": -900.0,
+  "z1": 1500.0
+ },
+ "reference_window_A": {
+  "x0": -1200.0,
+  "x1": 1200.0,
+  "z0": -1200.0,
+  "z1": 1200.0
+ },
+ "grids": {
+  "top_depth": {
+   "nodes": 184066,
+   "il": [
+    9969,
+    10361
+   ],
+   "xl": [
+    1959,
+    2476
+   ],
+   "il_steps": [
+    1
+   ],
+   "xl_steps": [
+    1
+   ],
+   "spacing_m_min_max_by_index_step": {
+    "IL+1": [
+     12.5,
+     12.5
+    ],
+    "XL+1": [
+     12.5,
+     12.5
+    ],
+    "IL+2": [
+     25.0,
+     25.0
+    ],
+    "XL+2": [
+     25.0,
+     25.0
+    ],
+    "IL+4": [
+     50.0,
+     50.0
+    ],
+    "XL+4": [
+     50.0,
+     50.0
+    ]
+   },
+   "z_min": 2723.3371582,
+   "z_max": 3393.9101562
+  },
+  "base_depth": {
+   "nodes": 186756,
+   "il": [
+    9963,
+    10361
+   ],
+   "xl": [
+    1959,
+    2477
+   ],
+   "il_steps": [
+    1
+   ],
+   "xl_steps": [
+    1
+   ],
+   "spacing_m_min_max_by_index_step": {
+    "IL+1": [
+     12.5,
+     12.5
+    ],
+    "XL+1": [
+     12.5,
+     12.5
+    ],
+    "IL+2": [
+     25.0,
+     25.0
+    ],
+    "XL+2": [
+     25.0,
+     25.0
+    ],
+    "IL+4": [
+     50.0,
+     50.0
+    ],
+    "XL+4": [
+     50.0,
+     50.0
+    ]
+   },
+   "z_min": 2741.1989746,
+   "z_max": 3486.7712402
+  },
+  "top_twt": {
+   "nodes": 175558,
+   "il": [
+    9976,
+    10359
+   ],
+   "xl": [
+    1966,
+    2469
+   ],
+   "il_steps": [
+    1
+   ],
+   "xl_steps": [
+    1
+   ],
+   "spacing_m_min_max_by_index_step": {
+    "IL+1": [
+     12.5,
+     12.5
+    ],
+    "XL+1": [
+     12.5,
+     12.5
+    ],
+    "IL+2": [
+     25.0,
+     25.0
+    ],
+    "XL+2": [
+     25.0,
+     25.0
+    ],
+    "IL+4": [
+     50.0,
+     50.0
+    ],
+    "XL+4": [
+     50.0,
+     50.0
+    ]
+   },
+   "z_min": 2467.5527344,
+   "z_max": 2936.7922363
+  },
+  "base_twt": {
+   "nodes": 180566,
+   "il": [
+    9963,
+    10363
+   ],
+   "xl": [
+    1961,
+    2470
+   ],
+   "il_steps": [
+    1
+   ],
+   "xl_steps": [
+    1
+   ],
+   "spacing_m_min_max_by_index_step": {
+    "IL+1": [
+     12.5,
+     12.5
+    ],
+    "XL+1": [
+     12.5,
+     12.5
+    ],
+    "IL+2": [
+     25.0,
+     25.0
+    ],
+    "XL+2": [
+     25.0,
+     25.0
+    ],
+    "IL+4": [
+     50.0,
+     50.0
+    ],
+    "XL+4": [
+     50.0,
+     50.0
+    ]
+   },
+   "z_min": 2474.864502,
+   "z_max": 2978.9890137
+  }
+ },
+ "crs": {
+  "header_name": "ST_ED50_UTM31N_P23031_T1133",
+  "epsg": "EPSG:23031"
+ },
+ "max_xy_mismatch_m": {
+  "depth_top_vs_base_same_IL_XL_field_wide": 0.0,
+  "twt_top_vs_base_same_IL_XL_field_wide": 0.0
+ },
+ "field_wide": {
+  "common_nodes": 183556,
+  "top_only": 510,
+  "base_only": 3200,
+  "min": -125.18139649999966,
+  "median": 73.43432615000006,
+  "max": 225.54052729999967,
+  "negative": 6303
+ },
+ "scene_block_stats": {
+  "common_nodes": 36875,
+  "top_only": 0,
+  "base_only": 0,
+  "min": -68.5251,
+  "median": 57.6846,
+  "max": 151.7595,
+  "negative": 1301
+ },
+ "reference_window_A_stats": {
+  "common_nodes": 36880,
+  "top_only": 0,
+  "base_only": 0,
+  "min": -68.5251,
+  "median": 54.1908,
+  "max": 151.7595,
+  "negative": 1297
+ },
+ "vb6_negative_depth_nodes_also_negative_in_twt": {
+  "field_wide": {
+   "depth_negative": 6303,
+   "with_twt_node": 5872,
+   "without_twt_node": 431,
+   "also_negative_in_twt": 5832,
+   "share_of_those_with_twt_node": 0.9932,
+   "share_of_all_depth_negative": 0.9253,
+   "not_negative_in_twt": {
+    "nodes": 40,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.79,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.58,
+     -0.07
+    ]
+   }
+  },
+  "reference_window_A": {
+   "depth_negative": 1297,
+   "with_twt_node": 1297,
+   "without_twt_node": 0,
+   "also_negative_in_twt": 1260,
+   "share_of_those_with_twt_node": 0.9715,
+   "share_of_all_depth_negative": 0.9715,
+   "not_negative_in_twt": {
+    "nodes": 37,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.76,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.65,
+     -0.07
+    ]
+   }
+  },
+  "scene_block": {
+   "depth_negative": 1301,
+   "with_twt_node": 1301,
+   "without_twt_node": 0,
+   "also_negative_in_twt": 1264,
+   "share_of_those_with_twt_node": 0.9716,
+   "share_of_all_depth_negative": 0.9716,
+   "not_negative_in_twt": {
+    "nodes": 37,
+    "twt_ms_min_median_max": [
+     0.12,
+     1.76,
+     5.4
+    ],
+    "depth_m_min_median_max": [
+     -6.9,
+     -1.65,
+     -0.07
+    ]
+   }
+  }
+ },
+ "export": {
+  "file": "thickness.f540a14bf0793da2.bin",
+  "bytes": 325734,
+  "served_file": "thickness.0406c411bb301172.bin.gz",
+  "served_bytes": 218836,
+  "rows": 233,
+  "cols": 233,
+  "il0": 10012,
+  "xl0": 2151,
+  "nodes": 36875,
+  "cells_without_node": 17414,
+  "affine_fit_max_error_m": 0.0
+ },
+ "quantisation_max_error_m": {
+  "top": 0.003384996029581089,
+  "base": 0.0038474102234431484,
+  "tvt": 0.0016799740285478038
+ },
+ "quantisation_limit_m": 0.005
+}

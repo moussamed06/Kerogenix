@@ -1,0 +1,13 @@
+GeoScience_OW_Archive
+Geophysical_Interpretations
+HRS and Terms and conditions for license to data - Volve.pdf
+PI System Manager Sleipner
+Production_data
+Reports
+Reservoir_Model-Eclipse_model
+Reservoir_Model-RMS_model
+Seismic
+WITSML Realtime drilling data
+Well_logs
+Well_logs_pr_WELL
+Well_technical_data

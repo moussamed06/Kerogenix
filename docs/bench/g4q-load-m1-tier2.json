@@ -1,0 +1,49 @@
+{
+ "protocol": "plan section 7, v1",
+ "date": "2026-12-16T23:51:48.020Z",
+ "commit": "c1b01589ae0e2ff09910bde53c8d35f0d2ab3a03",
+ "load": "m1",
+ "tier": 2,
+ "viewport": "1280x720",
+ "renderer_mode": "SwiftShader (software GL): relative regressions only",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "os": "linux 6.18.44-fc-v2641",
+  "memory_gb": 15.7
+ },
+ "browser": "Chromium 158.0.8127.88",
+ "load_metrics": {
+  "network": "N-2 (9 Mbps down, 1.5 Mbps up, 85 ms RTT), cold cache",
+  "time_to_interactive_ms": 1274,
+  "lab_js_transfer_bytes": 330991,
+  "lab_transfer_bytes": 589343,
+  "page_transfer_bytes": 934693,
+  "transfer_by_type": {
+   "css": 9139,
+   "link": 1344,
+   "js": 412568,
+   "svg": 0,
+   "png": 237395,
+   "jpg": 18180,
+   "json": 252808,
+   "html": 3259
+  },
+  "time_to_interactive_runs_ms": [
+   1299,
+   1272,
+   1274
+  ],
+  "runs": 3
+ },
+ "runs": [],
+ "memory": {
+  "switches": 20,
+  "heap_before_mb": 23.91,
+  "heap_after_mb": 25.12,
+  "growth_pct": 5.1,
+  "growth_excluding_compiled_code_pct": 0.5,
+  "compiled_code_growth_kb": 1141,
+  "budget_pct": 10
+ }
+}

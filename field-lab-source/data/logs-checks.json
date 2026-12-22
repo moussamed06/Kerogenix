@@ -1,0 +1,2930 @@
+{
+ "datum_rule": "header KB/DF elevation must be 54.9 +/- 0.05 m; with none stated, inferred (Equinor 54.9 m, G2) only if no ELZ/APD/EPD states another value and the file's own data support it (an end within 0.45 m of a pick of the same wellbore, or a first sample at the seabed MD 145.9 m); otherwise unknown, not exported; 15/9-19 exploration wells: unknown, not exported",
+ "export_rule": "only wellbores with a survey in the G1 sample (F-12, F-4) are exported; the rest are audited only",
+ "files": [
+  {
+   "bytes": 1100423,
+   "datum_gate": {
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
+    "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
+    "header_key": null,
+    "other_header": {},
+    "pass": false,
+    "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3666.5916,
+   "kind": "cpi",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-19_A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-19 A",
+   "last_nonnull_depth_m": 4124.8584,
+   "n_curves": 23,
+   "n_samples": 3008,
+   "null_counts": {
+    "BS": 0,
+    "BVW": 1043,
+    "CARB_FLAG": 316,
+    "COAL_FLAG": 0,
+    "DELTA": 1041,
+    "GRMAX": 1041,
+    "GRMIN": 1041,
+    "J": 1085,
+    "KLHC_INT": 1041,
+    "KLOGH": 1041,
+    "M": 1041,
+    "N": 1041,
+    "PERF_FLAG": 2674,
+    "PHIF": 1041,
+    "PORD": 1041,
+    "RHOFL": 0,
+    "RHOMA": 1041,
+    "RW": 1043,
+    "SAND_FLAG": 1041,
+    "SW": 1043,
+    "SWIRR": 1046,
+    "TEMP": 1043,
+    "VSH": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 A/CPI/15_9-19_A_CPI.las",
+   "sha256": "2b0bae3caa0c10f2f6fb3323cde198edcaf0e0ff3adb0c00308cf139cae9035b",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -154.908,
+     "depth_m": 3666.5916,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3821.5
+    },
+    "last": {
+     "delta_md_m": 303.358,
+     "depth_m": 4124.8584,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3821.5
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-19 A",
+   "wrap": "YES"
+  },
+  {
+   "bytes": 666161,
+   "datum_gate": {
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
+    "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
+    "header_key": null,
+    "other_header": {},
+    "pass": false,
+    "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3768.09,
+   "kind": "cpi",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-19_BT2",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-19 BT2",
+   "last_nonnull_depth_m": 4249.8264,
+   "n_curves": 13,
+   "n_samples": 3162,
+   "null_counts": {
+    "BVW": 236,
+    "CARB_FLAG": 147,
+    "COAL_FLAG": 0,
+    "KLOGH": 236,
+    "KLOGV": 241,
+    "PHIF": 236,
+    "RHOFL": 0,
+    "RHOMA": 236,
+    "RW": 236,
+    "SAND_FLAG": 236,
+    "SW": 236,
+    "TEMP": 236,
+    "VSH": 236
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 BT2/CPI/15_9-19_BT2_CPI.las",
+   "sha256": "a74392b27450944ea973b16a800958a60e66b579496d218eba2f58bc54b424f9",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -267.71,
+     "depth_m": 3768.09,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4035.8
+    },
+    "last": {
+     "delta_md_m": 214.026,
+     "depth_m": 4249.8264,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4035.8
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-19 BT2",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 29521,
+   "datum_gate": {
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
+    "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
+    "header_key": null,
+    "other_header": {},
+    "pass": false,
+    "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 4035.7622,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-19_BT2",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-19 BT2",
+   "last_nonnull_depth_m": 4178.8657,
+   "n_curves": 1,
+   "n_samples": 940,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 BT2/geomod09/NO_15_9-19_BT2_KLOGH_NEW.las",
+   "sha256": "0bda4b605f7485d226fa3719e42e675cf538518c490034d860e8673a0918c9a9",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.0,
+   "step_irregular_header_zero": true,
+   "step_max_abs_deviation_from_header_m": null,
+   "step_observed_m": {
+    "max": 0.1529,
+    "median": 0.1524,
+    "min": 0.1523
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -0.038,
+     "depth_m": 4035.7622,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4035.8
+    },
+    "last": {
+     "delta_md_m": 143.066,
+     "depth_m": 4178.8657,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4035.8
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-19 BT2",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 2621599,
+   "datum_gate": {
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
+    "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
+    "header_key": null,
+    "other_header": {},
+    "pass": false,
+    "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {
+    "CALI": {
+     "from_md_m": 4596.5852,
+     "n_samples": 141,
+     "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+     "to_md_m": 4617.9212,
+     "value": 6.0
+    }
+   },
+   "first_nonnull_depth_m": 102.1568,
+   "kind": "composite",
+   "las_version": "2.0",
+   "las_well": "15/9-19",
+   "las_well_matches_folder": false,
+   "las_well_normalised": "15/9-19",
+   "last_nonnull_depth_m": 4636.514,
+   "n_curves": 7,
+   "n_samples": 29754,
+   "null_counts": {
+    "AC": 22747,
+    "CALI": 22888,
+    "DEN": 22670,
+    "GR": 1637,
+    "NEU": 22658,
+    "RDEP": 17531,
+    "RMED": 17531
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/04.COMPOSITE/15_9-19 SR/STAT1990__30-1__15-9-19_SR__COMPOSITE__1.LAS",
+   "sha256": "91b2124f29fbcaf3c2e05a78ae98c432499d6c73303d980841a62fca194c4b01",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -4214.093,
+     "depth_m": 102.1568,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4316.25
+    },
+    "last": {
+     "delta_md_m": 320.264,
+     "depth_m": 4636.514,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4316.25
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-19 SR",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 948421,
+   "datum_gate": {
+    "datum": "unknown: exploration well drilled before the F template; its datum is not stated",
+    "evidence": "the Equinor 54.9 m datum belongs to the F template wells",
+    "header_key": null,
+    "other_header": {},
+    "pass": false,
+    "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3549.7008,
+   "kind": "cpi",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-19_SR",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-19 SR",
+   "last_nonnull_depth_m": 4618.3296,
+   "n_curves": 8,
+   "n_samples": 7013,
+   "null_counts": {
+    "BWV": 1,
+    "DT": 1,
+    "KLOGH": 231,
+    "KLOGV": 3148,
+    "PHIF": 127,
+    "SAND_FLAG": 127,
+    "SW": 127,
+    "VSH": 5131
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 SR/CPI/15_9-19_SR_CPI.las",
+   "sha256": "e4bd02b48733e465994809823187e7282119c784c396e29e130fed94eebb1ed8",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.0,
+   "step_irregular_header_zero": true,
+   "step_max_abs_deviation_from_header_m": null,
+   "step_observed_m": {
+    "max": 0.1546,
+    "median": 0.1524,
+    "min": 0.1502
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -766.549,
+     "depth_m": 3549.7008,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4316.25
+    },
+    "last": {
+     "delta_md_m": 302.08,
+     "depth_m": 4618.3296,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4316.25
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-19 SR",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 11752331,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 145.9,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1",
+   "last_nonnull_depth_m": 3631.9,
+   "n_curves": 20,
+   "n_samples": 34861,
+   "null_counts": {
+    "ABDCQF01": 25185,
+    "ABDCQF02": 25185,
+    "ABDCQF03": 25185,
+    "ABDCQF04": 25185,
+    "BS": 0,
+    "CALI": 24726,
+    "DRHO": 24719,
+    "DT": 25039,
+    "GR": 692,
+    "NPHI": 24843,
+    "PEF": 24392,
+    "RACEHM": 1051,
+    "RACELM": 1051,
+    "RD": 1152,
+    "RHOB": 24815,
+    "RM": 1152,
+    "ROP": 806,
+    "RPCEHM": 1051,
+    "RPCELM": 1051,
+    "RT": 1051
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "b7adf7938ff7c43d23d504370871ddb55304797ccfb6e6c886bf923118b2c789",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "no pick to tie"
+   },
+   "wellbore": "15/9-F-1",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 526414,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3271.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1",
+   "last_nonnull_depth_m": 3631.9,
+   "n_curves": 8,
+   "n_samples": 3610,
+   "null_counts": {
+    "BVW": 738,
+    "COAL_FLAG": 250,
+    "KLOGH": 738,
+    "PHIF": 738,
+    "SAND_FLAG": 737,
+    "SW": 738,
+    "VCARB": 488,
+    "VSH": 76
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "53b060678accbae3afb3b40a8abe0881456fafbe4571cafeff80b1b2630c38c4",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "no pick to tie"
+   },
+   "wellbore": "15/9-F-1",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 11354958,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 145.9,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 A",
+   "last_nonnull_depth_m": 3681.9,
+   "n_curves": 19,
+   "n_samples": 35361,
+   "null_counts": {
+    "ABDCQF01": 24859,
+    "ABDCQF02": 24859,
+    "ABDCQF03": 24859,
+    "ABDCQF04": 24857,
+    "BS": 0,
+    "CALI": 24616,
+    "DRHO": 24714,
+    "DT": 25137,
+    "DTS": 25147,
+    "GR": 690,
+    "NPHI": 24837,
+    "PEF": 24810,
+    "RACEHM": 1150,
+    "RACELM": 1150,
+    "RHOB": 24810,
+    "ROP": 884,
+    "RPCEHM": 1150,
+    "RPCELM": 1150,
+    "RT": 1150
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "494513a2f4448df524e6b0229697e26d2453640c37f8be2e45d3e7219a600602",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -3289.1,
+     "depth_m": 145.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3435.0
+    },
+    "last": {
+     "delta_md_m": 246.9,
+     "depth_m": 3681.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3435.0
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-1 A",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 472730,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3358.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 A",
+   "last_nonnull_depth_m": 3681.9,
+   "n_curves": 8,
+   "n_samples": 3240,
+   "null_counts": {
+    "BVW": 959,
+    "COAL_FLAG": 0,
+    "KLOGH": 959,
+    "PHIF": 959,
+    "SAND_FLAG": 954,
+    "SW": 959,
+    "VCARB": 245,
+    "VSH": 74
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "4216236e9618ce348c80a1c2aef1cedde1bba9fa8c32dca0a6438a400439d845",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -77.0,
+     "depth_m": 3358.0,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3435.0
+    },
+    "last": {
+     "delta_md_m": 246.9,
+     "depth_m": 3681.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3435.0
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-1 A",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 12251855,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 145.9,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 B",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 B",
+   "last_nonnull_depth_m": 3464.9,
+   "n_curves": 22,
+   "n_samples": 33191,
+   "null_counts": {
+    "ABDCQF01": 29965,
+    "ABDCQF02": 29965,
+    "ABDCQF03": 29965,
+    "ABDCQF04": 29965,
+    "BS": 0,
+    "CALI": 29672,
+    "DRHO": 29665,
+    "DT": 28929,
+    "DTS": 29382,
+    "GR": 693,
+    "NBGRCFM": 20004,
+    "NPHI": 29778,
+    "PEF": 29750,
+    "RACEHM": 24653,
+    "RACELM": 24653,
+    "RD": 1281,
+    "RHOB": 29750,
+    "RM": 1281,
+    "ROP": 807,
+    "RPCEHM": 24653,
+    "RPCELM": 24653,
+    "RT": 24653
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "ad9af11d31c9e116d686294ecb2c3aff7cd96ae7a03e633c70dcbcd7e0748468",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -3099.5,
+     "depth_m": 145.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3245.4
+    },
+    "last": {
+     "delta_md_m": 219.5,
+     "depth_m": 3464.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3245.4
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-1 B",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 423193,
+   "datum_gate": {
+    "datum": "unknown: the header states another reference",
+    "evidence": "conflicting header field",
+    "header_key": null,
+    "other_header": {
+     "ELZ": 0.0,
+     "PD": "MSL"
+    },
+    "pass": false,
+    "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+    "status": "unknown",
+    "value_m": null
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3204.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 B",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 B",
+   "last_nonnull_depth_m": 3464.9,
+   "n_curves": 9,
+   "n_samples": 2610,
+   "null_counts": {
+    "BVW": 505,
+    "CARB_FLAG": 90,
+    "COAL_FLAG": 0,
+    "KLOGH": 505,
+    "PHIF": 505,
+    "SAND_FLAG": 504,
+    "SW": 505,
+    "VCARB": 505,
+    "VSH": 77
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "6576989d3a8935f9f497ce05831b5dac396e653fbe7f7e4738de18bccf535645",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -41.4,
+     "depth_m": 3204.0,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3245.4
+    },
+    "last": {
+     "delta_md_m": 219.5,
+     "depth_m": 3464.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3245.4
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-1 B",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 13309433,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 145.9,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 C",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 C",
+   "last_nonnull_depth_m": 4093.9,
+   "n_curves": 20,
+   "n_samples": 39481,
+   "null_counts": {
+    "ABDCQF01": 29281,
+    "ABDCQF02": 29281,
+    "ABDCQF03": 29281,
+    "ABDCQF04": 29281,
+    "BS": 0,
+    "CALI": 29256,
+    "DRHO": 29258,
+    "GR": 646,
+    "NBGRCFM": 28892,
+    "NPHI": 29378,
+    "PEF": 29352,
+    "RACEHM": 12196,
+    "RACELM": 12196,
+    "RD": 1356,
+    "RHOB": 29352,
+    "RM": 1332,
+    "ROP": 805,
+    "RPCEHM": 12196,
+    "RPCELM": 12220,
+    "RT": 1332
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "39816fd2394c47bf876a813fc3cea7ea89ad7db85431039dc48959a32faf67ac",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "no pick to tie"
+   },
+   "wellbore": "15/9-F-1 C",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 1434236,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3205.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-1 C",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-1 C",
+   "last_nonnull_depth_m": 4093.8,
+   "n_curves": 9,
+   "n_samples": 8889,
+   "null_counts": {
+    "BADDATA_FLAG": 39,
+    "BVW": 467,
+    "COAL_FLAG": 201,
+    "KLOGH": 467,
+    "PHIF": 467,
+    "SAND_FLAG": 232,
+    "SW": 467,
+    "VCARB": 444,
+    "VSH": 210
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "636849642b435c51c4be661ab627ec618c00672a310d43a58f30334d8ce5c5a9",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "no pick to tie"
+   },
+   "wellbore": "15/9-F-1 C",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 196328,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 188.5,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11",
+   "last_nonnull_depth_m": 346.7,
+   "n_curves": 10,
+   "n_samples": 1583,
+   "null_counts": {
+    "BS": 0,
+    "GR": 215,
+    "RACEHM": 290,
+    "RACELM": 290,
+    "RD": 359,
+    "RM": 359,
+    "ROP": 356,
+    "RPCEHM": 290,
+    "RPCELM": 290,
+    "RT": 359
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "e275dc032b65ab048eb6ab225ad2b7fc386131c5b016b5ac9e32de260d683a0b",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "no pick to tie"
+   },
+   "wellbore": "15/9-F-11",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 8687815,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 188.5,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 A",
+   "last_nonnull_depth_m": 3761.9,
+   "n_curves": 21,
+   "n_samples": 35735,
+   "null_counts": {
+    "ABDCQF01": 23267,
+    "ABDCQF02": 23402,
+    "ABDCQF03": 23839,
+    "ABDCQF04": 23410,
+    "BS": 0,
+    "CALI": 24054,
+    "DRHO": 24047,
+    "DT": 24260,
+    "DTS": 24651,
+    "GR": 144,
+    "NPHI": 24138,
+    "PEF": 24110,
+    "RACEHM": 23857,
+    "RACELM": 23857,
+    "RD": 570,
+    "RHOB": 24110,
+    "RM": 570,
+    "ROP": 386,
+    "RPCEHM": 23909,
+    "RPCELM": 23891,
+    "RT": 570
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 A/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "84ee266e0635a123ad51c96006835539b200fbc9fa6694d2b20a9067f1352870",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -3406.1,
+     "depth_m": 188.5,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3594.6
+    },
+    "last": {
+     "delta_md_m": 167.3,
+     "depth_m": 3761.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3594.6
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 A",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 189896,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3575.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 A",
+   "last_nonnull_depth_m": 3761.8,
+   "n_curves": 8,
+   "n_samples": 1869,
+   "null_counts": {
+    "BVW": 336,
+    "CARB_FLAG": 224,
+    "COAL_FLAG": 0,
+    "KLOGH": 336,
+    "PHIF": 336,
+    "SAND_FLAG": 251,
+    "SW": 336,
+    "VSH": 104
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "680fe7522c635f23e034b9cc1a5b06593fc62f7c1c1d86e2565730ea785f94bf",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -19.6,
+     "depth_m": 3575.0,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3594.6
+    },
+    "last": {
+     "delta_md_m": 167.2,
+     "depth_m": 3761.8,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3594.6
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 A",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 10129811,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 188.5,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 B",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 B",
+   "last_nonnull_depth_m": 4770.2,
+   "n_curves": 19,
+   "n_samples": 45818,
+   "null_counts": {
+    "ABDCQF01": 30623,
+    "ABDCQF02": 30623,
+    "ABDCQF03": 30623,
+    "ABDCQF04": 30623,
+    "BS": 0,
+    "CALI": 30275,
+    "DRHO": 30280,
+    "GR": 147,
+    "NPHI": 30352,
+    "PEF": 30326,
+    "RACEHM": 24043,
+    "RACELM": 24043,
+    "RD": 961,
+    "RHOB": 30326,
+    "RM": 744,
+    "ROP": 407,
+    "RPCEHM": 24043,
+    "RPCELM": 24260,
+    "RT": 744
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "cdf8cdee5b842969dd50a92135cd4f1e072243297d3a09d603910ba61e74405a",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -3278.97,
+     "depth_m": 188.5,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3467.47
+    },
+    "last": {
+     "delta_md_m": 1302.73,
+     "depth_m": 4770.2,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3467.47
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 B",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 1410696,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3351.6,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 B",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 B",
+   "last_nonnull_depth_m": 4759.2,
+   "n_curves": 8,
+   "n_samples": 14077,
+   "null_counts": {
+    "BVW": 144,
+    "CARB_FLAG": 143,
+    "COAL_FLAG": 143,
+    "KLOGH": 144,
+    "PHIF": 144,
+    "SAND_FLAG": 144,
+    "SW": 144,
+    "VSH": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "33826a7f34211ecec8a25fad6bc1c3f85bc69fc91e017b56858e864f6f50d3c0",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -115.87,
+     "depth_m": 3351.6,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3467.47
+    },
+    "last": {
+     "delta_md_m": 1291.73,
+     "depth_m": 4759.2,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3467.47
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 B",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 10631197,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 188.5,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 T2",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 T2",
+   "last_nonnull_depth_m": 4561.7,
+   "n_curves": 21,
+   "n_samples": 43733,
+   "null_counts": {
+    "ABDCQF01": 24364,
+    "ABDCQF02": 24364,
+    "ABDCQF03": 24364,
+    "ABDCQF04": 24364,
+    "BS": 0,
+    "CALI": 24056,
+    "DRHO": 24050,
+    "DT": 24268,
+    "DTS": 25012,
+    "GR": 167,
+    "NPHI": 24140,
+    "PEF": 24113,
+    "RACEHM": 888,
+    "RACELM": 888,
+    "RD": 572,
+    "RHOB": 24113,
+    "RM": 572,
+    "ROP": 386,
+    "RPCEHM": 888,
+    "RPCELM": 888,
+    "RT": 572
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 T2/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "6ef9631e99d7da34b3d95356fa58dd6ecac230413723c320c30340dd7ed7979c",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -4204.5,
+     "depth_m": 188.5,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4393.0
+    },
+    "last": {
+     "delta_md_m": 168.7,
+     "depth_m": 4561.7,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4393.0
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 T2",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 229964,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 4334.7,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-11 T2",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-11 T2",
+   "last_nonnull_depth_m": 4561.7,
+   "n_curves": 8,
+   "n_samples": 2271,
+   "null_counts": {
+    "BVW": 254,
+    "CARB_FLAG": 322,
+    "COAL_FLAG": 3,
+    "KLOGH": 254,
+    "PHIF": 254,
+    "SAND_FLAG": 272,
+    "SW": 254,
+    "VSH": 107
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 T2/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "d4c214e11d18a2aaa325dc8811d8d42ea77396f21f7d0bd9d022dfa08554a611",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -58.3,
+     "depth_m": 4334.7,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4393.0
+    },
+    "last": {
+     "delta_md_m": 168.7,
+     "depth_m": 4561.7,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 4393.0
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-11 T2",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 3447460,
+   "curve_gz_bytes": {
+    "CARB_FLAG": 217,
+    "COAL_FLAG": 152,
+    "DT": 40856,
+    "GR": 58998,
+    "NPHI": 38406,
+    "RD": 59600,
+    "RHOB": 37570,
+    "ROP5_RM": 57199,
+    "RS": 66174,
+    "RT": 63721,
+    "SAND_FLAG": 296
+   },
+   "datum_gate": {
+    "datum": "header: ELEV (KB) 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "ELEV (KB)",
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
+    "gz_bytes": 86464
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "fill_nulled": {
+    "GR": {
+     "from_md_m": 3509.01,
+     "n_samples": 4448,
+     "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+     "to_md_m": 4186.7328,
+     "value": 100.668998
+    }
+   },
+   "first_nonnull_depth_m": 239.8776,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-12",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-12",
+   "last_nonnull_depth_m": 3519.9828,
+   "n_curves": 11,
+   "n_samples": 25899,
+   "null_counts": {
+    "CARB_FLAG": 23156,
+    "COAL_FLAG": 23252,
+    "DT": 12822,
+    "GR": 4452,
+    "NPHI": 7836,
+    "RD": 4634,
+    "RHOB": 11948,
+    "ROP5_RM": 4379,
+    "RS": 4627,
+    "RT": 4625,
+    "SAND_FLAG": 23248
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "c38ffd606d7065e5c8904e126fd36ef736a4ce1149918ea88216bb3fe73db84e",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": 93.878,
+     "delta_tvdss_m": 93.877,
+     "depth_m": 239.8776,
+     "pick": "NORDLAND GP. Top",
+     "pick_md_rkb_m": 146.0
+    },
+    "last": {
+     "delta_md_m": 182.423,
+     "delta_tvdss_m": 109.771,
+     "depth_m": 3519.9828,
+     "pick": "Skagerrak Fm. Top",
+     "pick_md_rkb_m": 3337.56
+    },
+    "n_unflagged_picks": 14,
+    "pass": null,
+    "source": "G1 sample well_picks.json",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "trajectory_nonnull_samples": 21524,
+   "wellbore": "15/9-F-12",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 179900,
+   "curve_gz_bytes": {
+    "BVW": 6949,
+    "KLOGH": 8553,
+    "PHIF": 7510,
+    "SW": 6383,
+    "VSH": 8477
+   },
+   "datum_gate": {
+    "datum": "header: ELEV (KB) 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "ELEV (KB)",
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
+    "gz_bytes": 8516
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3102.102,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-12",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-12",
+   "last_nonnull_depth_m": 3505.8096,
+   "n_curves": 5,
+   "n_samples": 2650,
+   "null_counts": {
+    "BVW": 0,
+    "KLOGH": 3,
+    "PHIF": 3,
+    "SW": 0,
+    "VSH": 3
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "3633fd2e7797d80b7dc0b272276bc34124e06d275a129926f0afc57ce596a3dc",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": 0.102,
+     "delta_tvdss_m": 0.06,
+     "depth_m": 3102.102,
+     "pick": "Heather Fm. Top",
+     "pick_md_rkb_m": 3102.0
+    },
+    "last": {
+     "delta_md_m": 168.25,
+     "delta_tvdss_m": 101.215,
+     "depth_m": 3505.8096,
+     "pick": "Skagerrak Fm. Top",
+     "pick_md_rkb_m": 3337.56
+    },
+    "n_unflagged_picks": 14,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory_nonnull_samples": 2650,
+   "wellbore": "15/9-F-12",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 31711,
+   "curve_gz_bytes": {
+    "KLOGH_NEW": 3723
+   },
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.013 m from Hugin Fm. VOLVE Top (3126.0 m MD RKB, G1 sample well_picks.json); last sample -0.124 m from Hugin Fm. VOLVE Base (3280.34 m MD RKB, G1 sample well_picks.json)",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz",
+    "gz_bytes": 3142
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3125.9871,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-12",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-12",
+   "last_nonnull_depth_m": 3280.2158,
+   "n_curves": 1,
+   "n_samples": 1013,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/geomod09/NO_15_9-F-12_KLOGH_NEW.las",
+   "sha256": "aedc85027c7609212b8d18c4bb7d39fa1bf6582569053e8c365fe07d8c0dbba6",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 1e-05,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.15239
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": -0.013,
+     "delta_tvdss_m": -0.008,
+     "depth_m": 3125.9871,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3126.0
+    },
+    "last": {
+     "delta_md_m": -0.124,
+     "delta_tvdss_m": -0.074,
+     "depth_m": 3280.2158,
+     "pick": "Hugin Fm. VOLVE Base",
+     "pick_md_rkb_m": 3280.34
+    },
+    "n_unflagged_picks": 14,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory_nonnull_samples": 1013,
+   "wellbore": "15/9-F-12",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 42241,
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.119 m from Hugin Fm. VOLVE Top (3000.6 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3000.4814,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-14",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-14",
+   "last_nonnull_depth_m": 3208.2026,
+   "n_curves": 1,
+   "n_samples": 1364,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/geomod09/NO_15_9-F-14_KLOGH_NEW.las",
+   "sha256": "06edfb89996834e0bfc67ccf45c52fbd57a37bba25edea43edd718c45d9fbe8d",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -0.119,
+     "depth_m": 3000.4814,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3000.6
+    },
+    "last": {
+     "delta_md_m": 207.603,
+     "depth_m": 3208.2026,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3000.6
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-F-14",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 20491,
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample +0.147 m from Hugin Fm. VOLVE Top (3799.43 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3799.5774,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-15_A",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-15 A",
+   "last_nonnull_depth_m": 3896.8085,
+   "n_curves": 1,
+   "n_samples": 639,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 A/geomod09/NO_15_9-F-15_A_KLOGH_NEW.las",
+   "sha256": "da88455b09887a568d1aa08af507e3ed3bf8e9bc06cad324c1d9a8bd71044418",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 1e-05,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.15239
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": 0.147,
+     "depth_m": 3799.5774,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3799.43
+    },
+    "last": {
+     "delta_md_m": 97.379,
+     "depth_m": 3896.8085,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3799.43
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-F-15 A",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 2941,
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.124 m from Hugin Fm. VOLVE Top (3370.7 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3370.5759,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-15_B",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-15 B",
+   "last_nonnull_depth_m": 3378.6531,
+   "n_curves": 1,
+   "n_samples": 54,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 B/geomod09/NO_15_9-F-15_B_KLOGH_NEW.las",
+   "sha256": "10c24b14e4dde96ea39cdc0e765123293d2d3f35b33f5a5b3a35a3f2a3edebfb",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -0.124,
+     "depth_m": 3370.5759,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3370.7
+    },
+    "last": {
+     "delta_md_m": 7.953,
+     "depth_m": 3378.6531,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3370.7
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-F-15 B",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 8431,
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample +0.106 m from Hugin Fm. VOLVE Top (3125.24 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3125.3457,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-15_C",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-15 C",
+   "last_nonnull_depth_m": 3161.3122,
+   "n_curves": 1,
+   "n_samples": 237,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 C/geomod09/NO_15_9-F-15_C_KLOGH_NEW.las",
+   "sha256": "5769e287c06df9f6edec41f8fbd8fca63a489e8c6f68a3e2aba1b41aa7116dc8",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 1e-05,
+   "step_observed_m": {
+    "max": 0.15241,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": 0.106,
+     "depth_m": 3125.3457,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3125.24
+    },
+    "last": {
+     "delta_md_m": 36.072,
+     "depth_m": 3161.3122,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3125.24
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-F-15 C",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 15301179,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 145.9,
+   "kind": "input",
+   "las_version": "2.0",
+   "las_well": "15/9-F-15 D",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-15 D",
+   "last_nonnull_depth_m": 4684.9,
+   "n_curves": 20,
+   "n_samples": 45391,
+   "null_counts": {
+    "ABDCQF01": 31055,
+    "ABDCQF02": 31055,
+    "ABDCQF03": 31055,
+    "ABDCQF04": 31055,
+    "BS": 0,
+    "CALI": 31733,
+    "DRHO": 31727,
+    "GR": 745,
+    "NBGRCFM": 18333,
+    "NPHI": 31825,
+    "PEF": 31799,
+    "RACEHM": 12517,
+    "RACELM": 12517,
+    "RD": 12809,
+    "RHOB": 31799,
+    "RM": 12694,
+    "ROP": 713,
+    "RPCEHM": 12517,
+    "RPCELM": 12632,
+    "RT": 12706
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "sha256": "f441fa8ca36d6fc85953562c9acca86137d653817c9ae36b1421b39471c7eced",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -3337.3,
+     "depth_m": 145.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3483.2
+    },
+    "last": {
+     "delta_md_m": 1201.7,
+     "depth_m": 4684.9,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3483.2
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-15 D",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 1771868,
+   "datum_gate": {
+    "datum": "header: EDF 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "EDF",
+    "other_header": {
+     "ELZ": 54.9,
+     "PD": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3465.0,
+   "kind": "output",
+   "las_version": "2.0",
+   "las_well": "15/9-F-15 D",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-15 D",
+   "last_nonnull_depth_m": 4684.7,
+   "n_curves": 8,
+   "n_samples": 12198,
+   "null_counts": {
+    "BVW": 262,
+    "COAL_FLAG": 0,
+    "KLOGH": 262,
+    "PHIF": 262,
+    "SAND_FLAG": 117,
+    "SW": 262,
+    "VCARB": 262,
+    "VSH": 117
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "sha256": "3f38b6db8bb37f86181ce64b811f58618fd6e8e57cc2d250c3aaf8f894d96807",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1,
+    "median": 0.1,
+    "min": 0.1
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -18.2,
+     "depth_m": 3465.0,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3483.2
+    },
+    "last": {
+     "delta_md_m": 1201.5,
+     "depth_m": 4684.7,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3483.2
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "wellbore": "15/9-F-15 D",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 35731,
+   "curve_gz_bytes": {
+    "KLOGH_NEW": 4179
+   },
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.074 m from Hugin Fm. VOLVE Top (3249.31 m MD RKB, G1 sample well_picks.json); last sample +0.356 m from Hugin Fm. VOLVE Base (3423.53 m MD RKB, G1 sample well_picks.json)",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
+    "gz_bytes": 3637
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3249.2358,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-4",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-4",
+   "last_nonnull_depth_m": 3423.8862,
+   "n_curves": 1,
+   "n_samples": 1147,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/geomod09/NO_15_9-F-4_KLOGH_NEW.las",
+   "sha256": "157e25fb42b1dfe74841e703081b7ecd4376501120814529127cfb65b2196641",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": -0.074,
+     "delta_tvdss_m": -0.046,
+     "depth_m": 3249.2358,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3249.31
+    },
+    "last": {
+     "delta_md_m": 0.356,
+     "delta_tvdss_m": 0.204,
+     "depth_m": 3423.8862,
+     "pick": "Hugin Fm. VOLVE Base",
+     "pick_md_rkb_m": 3423.53
+    },
+    "n_unflagged_picks": 15,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory_nonnull_samples": 1147,
+   "wellbore": "15/9-F-4",
+   "wrap": "NO"
+  },
+  {
+   "bytes": 48631,
+   "datum_gate": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.039 m from Hugin Fm. VOLVE Top (3473.11 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "other_header": {},
+    "pass": true,
+    "reason": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "M",
+   "excluded": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3473.0713,
+   "kind": "klogh",
+   "las_version": "2.0",
+   "las_well": "NO_15/9-F-5",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-5",
+   "last_nonnull_depth_m": 3713.2537,
+   "n_curves": 1,
+   "n_samples": 1577,
+   "null_counts": {
+    "KLOGH_NEW": 0
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/geomod09/NO_15_9-F-5_KLOGH_NEW.las",
+   "sha256": "e64691a9a2811695195aabae13d9c2744efc2be4da4b3a7fb15c518f3b117d10",
+   "sha256_matches_g4_5a": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -0.039,
+     "depth_m": 3473.0713,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3473.11
+    },
+    "last": {
+     "delta_md_m": 240.144,
+     "depth_m": 3713.2537,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3473.11
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "wellbore": "15/9-F-5",
+   "wrap": "NO"
+  }
+ ],
+ "id": "logs_checks",
+ "mnemonic_table": "pipeline/log_mnemonics.json",
+ "outputs": [
+  {
+   "bytes": 6949,
+   "file": "logs/15_9-F-12.BVW.8297f4bf5d78166b.bin.gz",
+   "sha256": "8297f4bf5d78166b8f1a8c5fa4fa29c0aa76b2d31f472359eebcd80b17bc7886"
+  },
+  {
+   "bytes": 217,
+   "file": "logs/15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz",
+   "sha256": "960a7c6b2c2840b93781330c6b8ff1aac5a460ec4246e07360c8b0ff87677134"
+  },
+  {
+   "bytes": 152,
+   "file": "logs/15_9-F-12.COAL_FLAG.4d10a7aced7c83d7.bin.gz",
+   "sha256": "4d10a7aced7c83d7e5487a4da1590f23a8e69f3331cd56a3e1661c29ddfa9e46"
+  },
+  {
+   "bytes": 86464,
+   "file": "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
+   "sha256": "298b05e8b6af6753d95d19153d80f6fe24984c7d6a8cc71134ca22946f92c44c"
+  },
+  {
+   "bytes": 3142,
+   "file": "logs/15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz",
+   "sha256": "9864903a0e137b8ba13f3d9920e3d30a1fd91324209ae32d4368263cea0524d4"
+  },
+  {
+   "bytes": 8516,
+   "file": "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
+   "sha256": "22d387f43c12eca30b65b027ce141fc40f3e480b1ca5d258d503284698bdb315"
+  },
+  {
+   "bytes": 40856,
+   "file": "logs/15_9-F-12.DT.a4c394bfcfe4dbe5.bin.gz",
+   "sha256": "a4c394bfcfe4dbe5e9acc90a4ccc6f8bb6b8e701982d9a746d17a8ba2f344eb5"
+  },
+  {
+   "bytes": 58998,
+   "file": "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+   "sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02"
+  },
+  {
+   "bytes": 8553,
+   "file": "logs/15_9-F-12.KLOGH.4628f6ef5f3612ba.bin.gz",
+   "sha256": "4628f6ef5f3612ba716201412b32681cb287b07748703dcae463d59fc04d6bad"
+  },
+  {
+   "bytes": 3723,
+   "file": "logs/15_9-F-12.KLOGH_NEW.8a67027c55f03fc0.bin.gz",
+   "sha256": "8a67027c55f03fc0fd1732dd6afa63b1a569fd047f48e188569af09f86fa74c8"
+  },
+  {
+   "bytes": 38406,
+   "file": "logs/15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz",
+   "sha256": "70c00d9d1d9fcbb1b0a32cece84a1095dffb68839791c931df6b74e073a01636"
+  },
+  {
+   "bytes": 7510,
+   "file": "logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz",
+   "sha256": "1a2e357739841ae3b5fd1ef26f720776ca7cf35e6b809ca8c003812e7dea71c8"
+  },
+  {
+   "bytes": 59600,
+   "file": "logs/15_9-F-12.RD.a25062b76095fce2.bin.gz",
+   "sha256": "a25062b76095fce2a9063562b3a271010933185a7778c766e94b64eaea3d511b"
+  },
+  {
+   "bytes": 37570,
+   "file": "logs/15_9-F-12.RHOB.ee41b40cb7dd1cc8.bin.gz",
+   "sha256": "ee41b40cb7dd1cc862968906e859cfe2add92e311cd3e64521c1903d5418787a"
+  },
+  {
+   "bytes": 57199,
+   "file": "logs/15_9-F-12.ROP5_RM.9a6d2aa9944fba07.bin.gz",
+   "sha256": "9a6d2aa9944fba07f0c0b53a005cb39505454d2b569f527b104d8520fee5868f"
+  },
+  {
+   "bytes": 66174,
+   "file": "logs/15_9-F-12.RS.1cf1b007a7ef8542.bin.gz",
+   "sha256": "1cf1b007a7ef8542aeede423814e9f468f8267b535632fd34ed2524a6ffe2902"
+  },
+  {
+   "bytes": 63721,
+   "file": "logs/15_9-F-12.RT.4a3e0238bfcef644.bin.gz",
+   "sha256": "4a3e0238bfcef644dd22d43d9bea2e4b6988b473036b6da6ab175a7ac4801cbd"
+  },
+  {
+   "bytes": 296,
+   "file": "logs/15_9-F-12.SAND_FLAG.6255f931d6cca113.bin.gz",
+   "sha256": "6255f931d6cca113c57e51a61e7b02be79319cdb3d271f122b23cd8d47041f96"
+  },
+  {
+   "bytes": 6383,
+   "file": "logs/15_9-F-12.SW.e2c2f48f7b61efe6.bin.gz",
+   "sha256": "e2c2f48f7b61efe6236707b9ca02d7d84f37a24f6b0a04c94c619d3675f1333b"
+  },
+  {
+   "bytes": 8477,
+   "file": "logs/15_9-F-12.VSH.ec339409d40d9222.bin.gz",
+   "sha256": "ec339409d40d92224ebfe071f102ecb39293c7bacdfbe25a8357ae3319ad8750"
+  },
+  {
+   "bytes": 26141,
+   "file": "logs/15_9-F-12.meta.44bd8835e30ac0d8.json",
+   "sha256": "44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e"
+  },
+  {
+   "bytes": 3637,
+   "file": "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
+   "sha256": "746133da706f9e885e7dd887463bfc6355a39446da14ad88cba1e03f7aa05847"
+  },
+  {
+   "bytes": 4179,
+   "file": "logs/15_9-F-4.KLOGH_NEW.cfe3a280f14a8e82.bin.gz",
+   "sha256": "cfe3a280f14a8e8256acfd2af9e57e2866d40658b10f30843638dec6e81da512"
+  },
+  {
+   "bytes": 5694,
+   "file": "logs/15_9-F-4.meta.60279fcc161cad24.json",
+   "sha256": "60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679"
+  }
+ ],
+ "reader": "lasio 0.34 (MIT), engine='normal'",
+ "schema": 1,
+ "stage": "G4.5c",
+ "summary": {
+  "all_depth_units_M": true,
+  "all_null_header_minus_999_25": true,
+  "all_sha256_match_g4_5a": true,
+  "datum_gate_failed": 0,
+  "datum_header": 13,
+  "datum_inferred": 7,
+  "datum_unknown": 11,
+  "exported_wellbores": [
+   "15/9-F-12",
+   "15/9-F-4"
+  ],
+  "files": 31,
+  "files_written": 24,
+  "fills_nulled": [
+   {
+    "curve": "CALI",
+    "from_md_m": 4596.5852,
+    "n_samples": 141,
+    "path": "Well_logs/04.COMPOSITE/15_9-19 SR/STAT1990__30-1__15-9-19_SR__COMPOSITE__1.LAS",
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4617.9212,
+    "value": 6.0
+   },
+   {
+    "curve": "GR",
+    "from_md_m": 3509.01,
+    "n_samples": 4448,
+    "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4186.7328,
+    "value": 100.668998
+   }
+  ],
+  "mnemonics_missing_from_table": [],
+  "tie_pass_applicable": 3,
+  "tie_pass_ok": 3,
+  "total_bytes": 602557,
+  "unmapped_mnemonics": [
+   "ROP5_RM",
+   "RS"
+  ],
+  "wellbores": 19,
+  "wells_over_budget": []
+ },
+ "tie_rule": "first and last non-null depth of each file against the nearest unflagged pick of the same wellbore (MD RKB); pass when |delta MD| <= 1.5 m at one end at least, applied to CPI/OUTPUT/KLOGH_NEW files with G1-sample picks (F-12, F-4); delta TVDSS reported where a survey exists",
+ "wellbores": [
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 A/CPI/15_9-19_A_CPI.las",
+     "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-19_A",
+   "wellbore": "15/9-19 A"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 BT2/CPI/15_9-19_BT2_CPI.las",
+     "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 BT2/geomod09/NO_15_9-19_BT2_KLOGH_NEW.las",
+     "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-19_BT2",
+   "wellbore": "15/9-19 BT2"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/04.COMPOSITE/15_9-19 SR/STAT1990__30-1__15-9-19_SR__COMPOSITE__1.LAS",
+     "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-19 SR/CPI/15_9-19_SR_CPI.las",
+     "reason": "datum unknown (15/9-19 exploration well, not the F template's 54.9 m); not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-19_SR",
+   "wellbore": "15/9-19 SR"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-1",
+   "wellbore": "15/9-F-1"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-1_A",
+   "wellbore": "15/9-F-1 A"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "datum unknown: no drill-floor elevation, and the header states ELZ 0 m (PD MSL), which does not match 54.9 m; not exported"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-1_B",
+   "wellbore": "15/9-F-1 B"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-1_C",
+   "wellbore": "15/9-F-1 C"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-11",
+   "wellbore": "15/9-F-11"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 A/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-11_A",
+   "wellbore": "15/9-F-11 A"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-11_B",
+   "wellbore": "15/9-F-11 B"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 T2/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-11 T2/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-11_T2",
+   "wellbore": "15/9-F-11 T2"
+  },
+  {
+   "default_layer": {
+    "budget": {
+     "budget_bytes": 400000,
+     "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
+     "meta_gz_bytes": 6258,
+     "pass": true,
+     "states": {
+      "all_curves_opt_in": {
+       "budgeted": false,
+       "bytes": 569164,
+       "files": 21,
+       "pass": null
+      },
+      "layer_3d_gr": {
+       "budgeted": true,
+       "bytes": 151720,
+       "files": 3,
+       "pass": true
+      },
+      "panel_default": {
+       "budgeted": true,
+       "bytes": 167746,
+       "files": 5,
+       "pass": true
+      },
+      "panel_default_plus_3d": {
+       "budgeted": true,
+       "bytes": 167746,
+       "files": 5,
+       "pass": true
+      }
+     },
+     "unit": "bytes, decimal (400 KB)"
+    },
+    "curves": [
+     "GR",
+     "PHIF"
+    ]
+   },
+   "excluded_files": [],
+   "meta": "logs/15_9-F-12.meta.44bd8835e30ac0d8.json",
+   "n_curves": 17,
+   "n_files": 3,
+   "survey": true,
+   "well_id": "15_9-F-12",
+   "wellbore": "15/9-F-12"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/geomod09/NO_15_9-F-14_KLOGH_NEW.las",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-14",
+   "wellbore": "15/9-F-14"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 A/geomod09/NO_15_9-F-15_A_KLOGH_NEW.las",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-15_A",
+   "wellbore": "15/9-F-15 A"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 B/geomod09/NO_15_9-F-15_B_KLOGH_NEW.las",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-15_B",
+   "wellbore": "15/9-F-15 B"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 C/geomod09/NO_15_9-F-15_C_KLOGH_NEW.las",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-15_C",
+   "wellbore": "15/9-F-15 C"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    },
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-15_D",
+   "wellbore": "15/9-F-15 D"
+  },
+  {
+   "default_layer": {
+    "budget": {
+     "budget_bytes": 400000,
+     "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
+     "meta_gz_bytes": 2235,
+     "pass": true,
+     "states": {
+      "all_curves_opt_in": {
+       "budgeted": false,
+       "bytes": 10051,
+       "files": 3,
+       "pass": null
+      },
+      "panel_default": {
+       "budgeted": true,
+       "bytes": 10051,
+       "files": 3,
+       "pass": true
+      }
+     },
+     "unit": "bytes, decimal (400 KB)"
+    },
+    "curves": [
+     "KLOGH_NEW"
+    ],
+    "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
+   },
+   "excluded_files": [],
+   "meta": "logs/15_9-F-4.meta.60279fcc161cad24.json",
+   "n_curves": 1,
+   "n_files": 1,
+   "survey": true,
+   "well_id": "15_9-F-4",
+   "wellbore": "15/9-F-4"
+  },
+  {
+   "default_layer": null,
+   "excluded_files": [
+    {
+     "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/geomod09/NO_15_9-F-5_KLOGH_NEW.las",
+     "reason": "audited only: no survey in the G1 sample, so not drawn in the scene; export deferred to G5"
+    }
+   ],
+   "meta": null,
+   "n_curves": 0,
+   "n_files": 0,
+   "survey": false,
+   "well_id": "15_9-F-5",
+   "wellbore": "15/9-F-5"
+  }
+ ]
+}

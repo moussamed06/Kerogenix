@@ -1,0 +1,279 @@
+/* Field Lab layout. Colours and type come from the site's petropath.css tokens. */
+.fl-head { padding-bottom: 8px }
+.fl-facts { display: flex; align-items: center; padding: 24px 32px }
+.fl-facts dl { margin: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--ink) }
+.fl-facts dl > div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--edge) }
+.fl-facts dt { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale) }
+.fl-facts dd { margin: 4px 0 0; font-size: 26px; letter-spacing: -.01em }
+.fl-facts dd.src { font-size: 10.5px; color: var(--sec); margin-top: 2px; letter-spacing: 0 }
+.fl-lab { margin-top: 8px }
+.fl-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; border: 1px solid var(--ink) }
+.fl-canvas { position: relative; height: min(72vh, 720px); min-height: 420px; background: radial-gradient(120% 90% at 50% 35%, #23272f 0%, #14161b 55%, #0d0e12 100%); color-scheme: dark }
+.fl-canvas canvas { display: block; touch-action: none }
+.fl-ve { position: absolute; left: 12px; top: 12px; margin: 0; padding: 4px 8px; background: var(--bg); border: 1px solid var(--orange); color: var(--ink); font-size: 12px }
+#bench { position: absolute; left: 12px; right: 12px; bottom: 12px; max-height: 60%; overflow: auto; margin: 0; padding: 6px 8px; background: var(--bg); border: 1px solid var(--ink); font-size: 11px }
+#bench, #bench * { text-transform: none; letter-spacing: 0 }
+#bench p { margin: 0 0 6px }
+#bench pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-all }
+#bench button { min-height: 44px; padding: 0 14px; font: inherit; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer }
+.fl-side { border-left: 1px solid var(--ink); padding: 14px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
+.fl-ctl { display: flex; gap: 8px; margin-bottom: 12px }
+.fl-ctl .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; white-space: nowrap; cursor: pointer }
+.fl-ve-ctl, .fl-chk { display: block; font-size: 12px; margin: 8px 0 }
+.fl-ve-ctl input { width: 100%; accent-color: var(--blue) }
+.fl-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); margin: 16px 0 6px; font-weight: 500 }
+.fl-objs, .fl-legend { list-style: none; margin: 0; padding: 0 }
+.fl-obj { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; border-left: 2px solid transparent }
+.fl-obj:hover, .fl-obj.on { background: var(--warm); border-left-color: var(--blue) }
+.fl-obj:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-insp { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
+.fl-insp h2 { font-size: 18px; margin: 4px 0 6px }
+.fl-insp p.serif { margin: 0 0 8px; font-size: 14px }
+.fl-insp dl { margin: 0; font-size: 12.5px }
+.fl-insp dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--pale); margin-top: 8px }
+.fl-insp dd { margin: 2px 0 0 }
+.fl-cls { font-size: 11px; margin: 0; display: flex; align-items: center; gap: 6px; color: var(--sec) }
+.fl-legend li { display: flex; align-items: center; gap: 8px; font-size: 11.5px; padding: 2px 0 }
+.fl-note { font-size: 10.5px; color: var(--pale); margin-top: 12px }
+.fl-layers { border: 0; padding: 0; margin: 8px 0 }
+.fl-layers legend { padding: 0 }
+.fl-layers .fl-chk i { flex: none }
+.fl-err { color: var(--ink) }
+.fl-lg { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
+.fl-lg-t { margin: 4px 0 8px; font-size: 13px; font-weight: 600 }
+.fl-ramp { height: 14px; border: 1px solid var(--ink) }
+.fl-ramp-l { display: flex; justify-content: space-between; font-size: 11px; margin: 2px 0 0 }
+.fl-lg-neg { display: flex; align-items: center; gap: 8px; font-size: 11.5px; margin: 8px 0 0 }
+.fl-neg { flex: none; width: 14px; height: 14px; border: 1px solid var(--ink) }
+.fl-line { flex: none; width: 22px; height: 4px; border: 1px solid var(--ink) }
+.fl-fault select { display: block; width: 100%; min-height: 44px; margin-top: 4px; font: inherit; font-size: 12px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink) }
+.fl-msg { padding: 24px }
+/* Data-class markers (phase 1 plan, section 4) */
+.cls { flex: none; width: 10px; height: 10px; display: inline-block; box-sizing: border-box }
+.cls.measured { background: var(--ink) }
+.cls.interpreted { border: 1.5px solid var(--ink) }
+.cls.computed { border: 1px solid var(--ink); background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 3px) }
+/* simulated: dotted ring with a centre dot, so it never reads as measured (solid) or interpreted (ring) */
+.cls.simulated { border-radius: 2px; border: 1.5px dotted var(--ink); background: radial-gradient(circle, var(--ink) 0 1.5px, transparent 2px) }
+.cls.scenario { border: 1.5px dashed var(--orange); background: var(--orange) }
+.cls.illustrative { border-radius: 50%; border: 1px solid var(--pale); background: linear-gradient(var(--chalk), var(--edge)) }
+@media (max-width: 860px) {
+  .fl-grid { grid-template-columns: 1fr }
+  .fl-side { border-left: 0; border-top: 1px solid var(--ink); max-height: none }
+  .fl-canvas { height: 62vh }
+}
+
+.fl-load { position: absolute; right: 12px; top: 12px; max-width: 46%; margin: 0; padding: 4px 8px; background: var(--bg); border: 1px dashed var(--orange); font-size: 11px; text-transform: none }
+.fl-canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px }
+.fl-keys { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 3px 8px; background: var(--bg); font-size: 11px; color: var(--sec); text-transform: none; max-width: calc(100% - 24px) }
+.fl-ve-ctl input { min-height: 44px }
+.fl-chk { display: flex; align-items: center; gap: 8px; min-height: 44px }
+.fl-chk input { width: 20px; height: 20px; accent-color: var(--blue) }
+.fl-drawbtn { width: 100%; cursor: pointer; margin-top: 4px }
+.fl-draw { padding: 20px 24px; overflow: auto; max-height: min(72vh, 720px); background: var(--bg) }
+.fl-reason { margin: 0 0 12px; font-size: 15px }
+.fl-draw .btn { cursor: pointer; margin-bottom: 12px }
+.fl-draw figure { margin: 8px 0 0 }
+.fl-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: start }
+.fl-sec { display: block; height: min(50vh, 560px); width: auto; max-width: 100%; background: var(--chalk) }
+.fl-sec text { font-family: var(--mono, monospace); font-weight: 400; fill: var(--ink); paint-order: stroke; stroke: var(--chalk); stroke-width: 0.25em; stroke-linejoin: round }
+.fl-sec .lead { stroke: var(--sec); stroke-width: 3; fill: none }
+.fl-picks { margin: 0; padding-left: 2.2em; font-size: 13px; line-height: 1.6; text-transform: none }
+.fl-fig figcaption { grid-column: 1 / -1 }
+.fl-sec .axis { fill: var(--sec) }
+.fl-sec .sea-l { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 24 12 }
+.fl-sec .seabed-l { stroke: var(--ink); stroke-width: 8; fill: none }
+.fl-sec .top-l { stroke: var(--blue); stroke-width: 8; fill: none }
+.fl-sec .rig-l { stroke: var(--ink); stroke-width: 6; fill: none }
+.fl-sec .well-l { stroke: var(--ink); stroke-width: 10; fill: none }
+.fl-sec .pick-m { fill: var(--bg); stroke: var(--ink); stroke-width: 5 }
+.fl-sec .bar { stroke: var(--ink); stroke-width: 10 }
+.fl-draw figcaption { font-size: 11px; color: var(--sec); margin-top: 8px; text-transform: none }
+@media (max-width: 860px) { .fl-draw { max-height: none } .fl-keys { display: none } .fl-fig { grid-template-columns: 1fr } .fl-sec { height: auto; width: 100% } }
+.fl-attr p { margin: 0 0 10px }
+.fl-attr p:last-child { margin-bottom: 0 }
+
+/* G4 quality pass: dark showcase overlays */
+.fl-canvas .fl-keys { background: rgba(13,14,18,.78); color: #c9c6be; border: 1px solid #3a3f47 }
+.fl-lbls { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.fl-lbl { position: absolute; left: 0; top: 0; margin-top: -6px; white-space: nowrap; pointer-events: auto; cursor: pointer;
+  font: 500 11px/1.2 var(--mono, monospace); letter-spacing: .04em; color: #f2efe8; background: rgba(13,14,18,.82);
+  border: 1px solid #4a515b; border-left: 2px solid #ff5600; padding: 3px 7px }
+.fl-lbl:hover { background: #ff5600; color: #0d0e12 }
+.fl-lbl.part { pointer-events: none; font-size: 10.5px; padding: 2px 6px; border-left-color: #e0b43a }
+.fl-apart { margin: 6px 0 10px }
+.fl-apart > .btn { width: 100%; cursor: pointer }
+.fl-parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; counter-reset: p }
+.fl-parts button { all: unset; box-sizing: border-box; width: 100%; min-height: 32px; padding: 4px 6px; font-size: 11.5px; cursor: pointer; border-left: 2px solid transparent }
+.fl-parts button:hover, .fl-parts button.on { background: var(--warm); border-left-color: var(--orange) }
+.fl-parts button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-partinfo { font-size: 13.5px; margin: 8px 0 0 }
+.fl-lg .mono { text-transform: none; letter-spacing: 0 }
+
+/* G4.5b geology context panel (technical-drawing look: hairlines, mono, dashed scenario lines) */
+.fl-sim { margin: 6px 0; padding: 4px 8px; border: 1px dashed var(--orange); font-size: 11.5px; text-transform: none; letter-spacing: 0 }
+.fl-geo { border-top: 1px solid var(--ink); margin-top: 12px }
+.fl-geo-s { border-top: 1px solid var(--edge); margin-top: 12px; padding-top: 10px }
+.fl-geo .fl-h4 { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); margin: 10px 0 4px; font-weight: 500 }
+.fl-geo-l { margin: 0; padding-left: 1.2em; font-size: 11px; text-transform: none; letter-spacing: 0 }
+.fl-geo-l li { margin: 2px 0 }
+.fl-geo-t { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 11px; text-transform: none; letter-spacing: 0; margin: 6px 0 }
+.fl-geo-t caption { text-align: left; font-size: 10.5px; color: var(--sec); padding-bottom: 3px }
+.fl-geo-t th, .fl-geo-t td { text-align: left; padding: 3px 4px 3px 0; border-bottom: 1px solid var(--edge); vertical-align: top; font-weight: 400; overflow-wrap: break-word }
+.fl-geo-t tbody th { white-space: nowrap; font-weight: 500 }
+.fl-geo .fl-note, .fl-geo .fl-cls { text-transform: none; letter-spacing: 0 }
+.fl-geo .fl-src { overflow-wrap: anywhere }
+.fl-geo-t thead th { color: var(--sec); border-bottom-color: var(--ink) }
+.fl-geo-w { margin-top: 10px }
+.fl-geo-w + .fl-geo-w { border-top: 1px dashed var(--edge); padding-top: 8px }
+.fl-unit-note { color: var(--sec) }
+.fl-bur { margin: 8px 0 0 }
+/* Location map (G4.5e) */
+.fl-loc-svg { display: block; width: 100%; height: auto; background: var(--bg); border: 1px solid var(--ink); box-sizing: border-box }
+.fl-loc-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round }
+.fl-loc-svg .land { fill: color-mix(in srgb, var(--ink) 9%, var(--bg)); stroke: var(--sec); stroke-width: .6; fill-rule: evenodd }
+.fl-loc-svg .land-name { stroke: color-mix(in srgb, var(--ink) 9%, var(--bg)) }
+.fl-loc-svg .sea { fill: var(--sec); font-style: italic }
+.fl-loc-svg .name { font-weight: 600 }
+.fl-loc-svg .dist { stroke: var(--sec); stroke-width: .9; stroke-dasharray: 3 3 }
+.fl-loc-svg .end { fill: var(--ink) }
+.fl-loc-svg .spot { fill: var(--blue); stroke: var(--bg); stroke-width: 1.5 }
+.fl-loc-svg .field { fill: color-mix(in srgb, var(--ink) 9%, var(--bg)); stroke: var(--ink); stroke-width: 1.2; fill-rule: evenodd }
+.fl-loc-svg .block { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 5 3 }
+.fl-loc-svg .scale path, .fl-loc-svg .north path { fill: none; stroke: var(--ink); stroke-width: 1.2 }
+.fl-loc-lead { margin: 0 0 8px; font-size: 14px; line-height: 1.45 }
+.fl-loc-src { list-style: none;  margin: 8px 0 0; padding: 0; font-size: 10.5px; color: var(--pale) }
+.fl-loc-src li { text-transform: none; letter-spacing: 0; display: flex; gap: 8px; margin: 6px 0 }
+.fl-loc-src b { font-weight: 500; color: var(--ink) }
+.fl-loc-src i { margin-top: 3px }
+.fl-bur-svg { display: block; width: 100%; height: auto; background: var(--chalk) }
+.fl-bur-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px }
+.fl-bur-svg .grid { stroke: var(--edge); stroke-width: .6 }
+.fl-bur-svg .frame { fill: none; stroke: var(--ink); stroke-width: .8 }
+.fl-bur-svg .other { fill: none; stroke: var(--sec); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6 }
+.fl-bur-svg .hugin { fill: none; stroke: var(--orange); stroke-width: 2.6; stroke-dasharray: 7 3 }
+.fl-bur-svg .dot { fill: var(--bg); stroke: var(--orange); stroke-width: 1.4 }
+.fl-bur-svg .lbl { font-weight: 600 }
+.fl-bur-svg .axis { fill: var(--sec); font-size: 9px }
+.fl-bur figcaption { margin: 4px 0 0 }
+
+/* G4.5c well-logs panel: SVG tracks in a sideways-scrolling row; text, grid and frame use the site tokens so light and dark both read */
+.fl-grid.logs-open { grid-template-columns: minmax(0, 1fr) min(640px, 52vw) }
+@media (max-width: 860px) { .fl-grid.logs-open { grid-template-columns: 1fr } }
+.fl-logs { border-top: 1px solid var(--ink); margin-top: 12px }
+.fl-logs-sel select { margin-left: 6px; min-height: 36px; font: inherit }
+.fl-logs .fl-note, .fl-logs .fl-cls { text-transform: none; letter-spacing: 0 }
+.fl-logs-scroll { overflow-x: auto; border: 1px solid var(--edge); background: var(--chalk) }
+.fl-logs-scroll:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px }
+.fl-logs-row { display: flex; width: max-content; align-items: stretch }
+.fl-log-col { flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--edge) }
+.fl-log-h { flex: 1 0 auto; padding: 6px 6px 4px; box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--ink) }
+.fl-log-svg { flex: none }
+.fl-log-h .fl-cls { font-size: 10px; margin: 0; line-height: 1.25 }
+.fl-log-t { margin: 0 0 4px; font-size: 10.5px; font-weight: 600; text-transform: none; letter-spacing: 0 }
+.fl-log-c { margin-bottom: 5px }
+.fl-log-m { margin: 0; font-size: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; text-transform: none; letter-spacing: 0 }
+.fl-log-m span { color: var(--sec) }
+.fl-log-s { margin: 0; font-size: 10px; color: var(--sec); text-transform: none; letter-spacing: 0 }
+.fl-log-load { font-size: 11px; min-height: 44px; text-transform: none; letter-spacing: 0; gap: 6px; align-items: center }
+.fl-log-load input { width: 20px; height: 20px; flex: none }
+.crv-key { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--ink); flex: none }
+.fl-log-svg { display: block; background: var(--chalk) }
+.fl-log-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px }
+/* halo in the track background: labels stay legible where a curve or pick line passes under them */
+.fl-log-svg text { paint-order: stroke; stroke: var(--chalk); stroke-width: 4px; stroke-linejoin: round }
+.fl-log-svg .grid { stroke: var(--edge); stroke-width: .7 }
+.fl-log-svg .frame { fill: none; stroke: var(--ink); stroke-width: 1 }
+.fl-log-svg line.tick { stroke: var(--ink); stroke-width: .8 }
+.fl-log-svg text.axis, .fl-log-svg text.msg { fill: var(--sec) }
+.fl-log-svg .crv { fill: none; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round }
+.fl-log-svg .crv.a { stroke: var(--ink) }
+.fl-log-svg .crv.b { stroke: var(--blue); stroke-dasharray: 5 2 }
+.crv-key.b { border-top: 2px dashed var(--blue) }
+.fl-log-svg .crv.c { stroke: var(--orange-t); stroke-dasharray: 1.5 2.5; stroke-width: 1.8 }
+.crv-key.c { border-top: 2px dotted var(--orange-t) }
+.fl-log-svg .pick { stroke: var(--orange-t); stroke-width: 1.2; stroke-dasharray: 6 3 }
+.fl-log-svg text.pick-l { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--chalk); stroke-width: 3px; stroke-linejoin: round }
+.fl-log-picks { margin-top: 6px }
+.fl-log-text { margin-top: 10px }
+.fl-log-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 11.5px; text-transform: none; letter-spacing: 0 }
+.fl-log-text summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.fl-log-tab { margin-bottom: 14px }
+.fl-logs .fl-src { overflow-wrap: anywhere }
+
+/* G4.5d model pressure layer and the model-versus-measured charts. --sim is the colour of the model (simulated) lines: dashed, never the measured look. */
+:root { --sim: #7a1fa2 }
+:root[data-theme=dark] { --sim: #d58cff }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --sim: #d58cff } }
+.fl-simov { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); z-index: 1 }
+.fl-simov.with-ve { top: 50px }
+.fl-simov .fl-sim { margin: 0; background: var(--bg); color: var(--ink) }
+.fl-simctl { margin: 0 0 8px 28px }
+.fl-simctl .fl-chk, .fl-simctl .fl-note { text-transform: none; letter-spacing: 0; margin-top: 4px }
+.fl-simd { display: block }
+.fl-simd input { display: block; width: 100%; min-height: 24px; margin: 4px 0; accent-color: var(--ink) }
+.fl-simk { display: block }
+.fl-simk select { margin-left: 6px; min-height: 44px; font: inherit; max-width: 100% }
+.fl-lg .fl-sim { margin: 6px 0 }
+.fl-simc { border-top: 1px solid var(--ink); margin-top: 12px }
+.fl-simc .fl-note, .fl-simc .fl-cls { text-transform: none; letter-spacing: 0 }
+.fl-sc-w .fl-sim { margin: 6px 0 }
+.fl-sc-key { list-style: none; margin: 8px 0; padding: 0; font-size: 11.5px; text-transform: none; letter-spacing: 0 }
+.fl-sc-key li { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 }
+.fl-sc-key .crv-key { margin-top: 7px; width: 26px }
+.fl-sc-key .crv-key.sim { border-top: 2.5px dashed var(--sim) }
+.fl-sc-key .crv-key.meas { border-top: 2.5px solid var(--ink) }
+.fl-sc-fig { margin: 8px 0 12px }
+.fl-sc-fig figcaption { font-size: 11px; color: var(--sec); text-transform: none; letter-spacing: 0; margin: 0 0 2px }
+.fl-sc-svg { display: block; height: auto; background: var(--chalk) }
+.fl-sc-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 10.5px; paint-order: stroke; stroke: var(--chalk); stroke-width: 4px; stroke-linejoin: round }
+.fl-sc-svg text.axis { fill: var(--sec) }
+.fl-sc-svg .grid { stroke: var(--edge); stroke-width: .7 }
+.fl-sc-svg .frame { fill: none; stroke: var(--ink); stroke-width: 1 }
+.fl-sc-svg line.tick { stroke: var(--ink); stroke-width: .8 }
+.fl-sc-svg .crv { fill: none; stroke-linejoin: round; stroke-linecap: round }
+.fl-sc-svg .crv.meas { stroke: var(--ink); stroke-width: 1.4 }
+.fl-sc-svg .crv.sim { stroke: var(--sim); stroke-width: 1.8; stroke-dasharray: 7 3 1.5 3 }
+.fl-sc-svg .dot.meas { fill: var(--ink) }
+.fl-sc-svg .dot.sim { fill: var(--sim) }
+.fl-sc-well + .fl-sc-well { border-top: 1px dashed var(--edge); padding-top: 8px; margin-top: 10px }
+
+/* G5: production month, charts, tour, cards, questions, sources */
+.fl-time { border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); padding: 8px 0; margin: 8px 0 }
+.fl-time .btn, .fl-card .btn { cursor: pointer; margin: 4px 0 }
+.fl-qs { border: 0; padding: 0; margin: 6px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 10px }
+.fl-sc-svg.fl-fc { cursor: pointer }
+.fl-sc-svg .crv.scen { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 6 4 }
+.fl-sc-svg .now { stroke: var(--blue); stroke-width: 1.2 }
+.fl-sc-svg .now-d { fill: var(--blue); stroke: var(--chalk); stroke-width: 1.5 }
+.fl-sc-fig figcaption b { color: var(--ink); font-weight: 500 }
+.fl-scen { border: 1px dashed var(--orange); padding: 8px 10px; margin: 8px 0 }
+.fl-scen p { margin: 0 0 4px; font-size: 13px }
+.fl-scen ul { margin: 0; padding-left: 16px }
+.fl-tour { border: 1px solid var(--ink); padding: 12px 14px; margin-bottom: 12px; background: var(--bg) }
+.fl-tour h2 { margin: 4px 0 6px; font-size: 20px; line-height: 1.2; outline-offset: 4px }
+.fl-tour .serif { font-size: 15px; line-height: 1.5; margin: 6px 0 }
+.fl-tour .btn[disabled] { opacity: .45; cursor: default }
+.fl-card h3 { margin: 10px 0 4px; font-size: 18px }
+.fl-card h4 { margin: 10px 0 2px; font-size: 11px; font-weight: 500; color: var(--sec) }
+.fl-card .serif, .fl-q .serif { font-size: 14.5px; line-height: 1.5; margin: 0 }
+.fl-q { border: 0; border-top: 1px solid var(--edge); padding: 10px 0; margin: 0 }
+.fl-q legend { padding: 10px 0 4px; font-size: 15px; float: left; width: 100% }
+.fl-q .fl-chk { clear: both }
+.fl-ans { min-height: 1.5em }
+.fl-srcs { list-style: none; margin: 6px 0; padding: 0; font-size: 12px; line-height: 1.45 }
+.fl-srcs li { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid var(--edge) }
+.fl-srcs li > i { margin-top: 3px; flex: none }
+.fl-srcs b { font-weight: 500 }
+.fl-credit { color: var(--sec) }
+.fl-plan { margin-top: 18px }
+.fl-loc-svg .pw { fill: none; stroke: var(--sec); stroke-width: 1.4 }
+.fl-loc-svg .pw.prod { stroke: var(--ink) }
+.fl-loc-svg .pw.inj { stroke: var(--blue); stroke-dasharray: 9 4 }
+.fl-loc-svg .pw.idle { stroke-dasharray: 1.5 3 }
+.fl-loc-svg .pw.sel { stroke-width: 2.6 }
+.fl-tour .serif, .fl-card .serif, .fl-q .serif, .fl-q legend, .fl-scen p { color: var(--ink) }
+#sources-panel > .serif { font-size: 14.5px; line-height: 1.5; color: var(--ink) }
+.fl-q .fl-chk input { flex: none }
+.fl-plan svg { grid-column: 1 / -1; max-width: 620px }
+#tour-start { margin-bottom: 10px }

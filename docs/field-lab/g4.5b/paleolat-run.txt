@@ -1,0 +1,10 @@
+pygplates 1.1.0
+archive sha256 c08cd59f9fc26a99315a9a28c7a8da33ef7dc16e60c14eaec24e673cb6b78e6e (Zenodo 10.5281/zenodo.13635864 v1.2.4)
+sha256 9ab561d7185c268bca654246240d21189be8d8b85ae1344cac6854305a6f2624 Rotations/1000_0_rotfile_Merdith_etal.rot
+sha256 6775fdfc1a8d3e62c3c1105f5e824b7c04c70662ce668cf7abe71c25a12e7b52 StaticPolygons/shapes_static_polygons_Merdith_etal.gpml
+plate id 302 Baltica
+0 Ma 58.44 N (longitude 1.89 not used)
+66 Ma 47.68 N (longitude 9.3 not used)
+100 Ma 50.39 N (longitude 18.05 not used)
+150 Ma 39.6 N (longitude 29.34 not used)
+165 Ma 42.7 N (longitude 22.9 not used)

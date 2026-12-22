@@ -48,7 +48,7 @@
 <nav class="top" aria-label="Navigation principale">
  <a class="brand" href="index.html" aria-label="Kerogenix, accueil"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menu</button>
- <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="book.html">Livre</a></li></ul>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="../field-lab/index.html" hreflang="en">Labo 3D</a></li><li><a href="../journey/index.html" hreflang="en">Voyage du pétrole</a></li><li><a href="book.html">Livre</a></li></ul>
 </nav>
 <main id="main">
 <div class="wrap pagehead"><p class="mono">Index · Sources</p><h1>Sources : <span class="pale">d’où vient chaque fait.</span></h1><p class="serif">Les faits de Kerogenix sont stockés dans quelques fichiers de données. Cette page liste chaque lien de source qu’ils contiennent, regroupés par fichier, avec la date de dernière mise à jour de chaque fichier.</p></div>
@@ -59,6 +59,34 @@
   <p class="note" id="src-total">Chargement des sources.</p>
   <div id="src-groups"><noscript><p class="note">L’index des sources est construit à partir du dossier data et nécessite JavaScript.</p></noscript></div>
   <p class="note">Dans chaque fichier, les liens répétés ne sont listés qu’une fois.</p>
+ </div>
+</section>
+<section class="band" id="field-lab">
+ <div class="wrap">
+  <p class="mono">Labo 3D</p>
+  <h2 class="head2">Ce que montre le labo 3D, <span class="pale">et d’où cela vient.</span></h2>
+  <p class="serif">Chaque couche du labo, selon la façon dont elle a été obtenue. Cette liste est produite par le labo lui-même ; les noms sont en anglais.</p>
+  <div id="fl-groups"></div>
+ </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var C={"measured": "Mesuré", "interpreted": "Interprété", "computed": "Calculé par Kerogenix", "simulated": "Simulé (modèle de l’opérateur)", "illustrative": "Illustratif"},host=document.getElementById('fl-groups');
+ PP.load('data/field-lab.json').then(function(d){
+  host.innerHTML=Object.keys(C).map(function(k){
+   var e=d.entries.filter(function(x){return x['class']===k});
+   return '<section class="srcgrp"><h3>'+PP.esc(C[k])+' <span class="pale">· '+e.length+'</span></h3><ol class="sources" lang="en" dir="ltr">'+e.map(function(x){return '<li><span>'+PP.esc(x.name)+(x.source.length?'<span class="asof">'+PP.esc(x.source.join(', '))+'</span>':'')+'<span class="asof">'+PP.esc(x.attribution)+'</span></span></li>'}).join('')+'</ol></section>'}).join('')+
+   '<ol class="sources" lang="en" dir="ltr">'+d.licences.map(function(x){return '<li><span>'+link(x.url,x.name)+'<span class="asof">'+PP.esc(x.covers)+'</span></span></li>'}).join('')+'</ol>';
+  if(location.hash==='#field-lab')document.getElementById('field-lab').scrollIntoView();
+ }).catch(function(){host.innerHTML='<p class="note">Chargement impossible.</p>'});
+});
+</script>
+<section class="band" id="journey">
+ <div class="wrap">
+  <p class="mono">Le voyage du pétrole</p>
+  <h2 class="head2">Du forage à la voiture, <span class="pale">étape par étape.</span></h2>
+  <p class="serif">Les valeurs typiques du voyage en 3D viennent de sources publiées, citées sur sa page (en anglais).</p>
+  <p style="margin-top:18px"><a class="btn" href="../journey/index.html#sources" hreflang="en">Ouvrir la liste des sources</a></p>
  </div>
 </section>
 <section class="band" id="trademarks">

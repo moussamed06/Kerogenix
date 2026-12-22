@@ -1,0 +1,27 @@
+{
+ "g3": {
+  "start": {
+   "geometries": 40,
+   "textures": 2
+  },
+  "end": {
+   "geometries": 62,
+   "textures": 2
+  },
+  "peak_geometries": 59,
+  "pass": false
+ },
+ "m1": {
+  "start": {
+   "geometries": 72,
+   "textures": 2
+  },
+  "end": {
+   "geometries": 112,
+   "textures": 2
+  },
+  "peak_geometries": 107,
+  "pass": false
+ },
+ "pass": false
+}

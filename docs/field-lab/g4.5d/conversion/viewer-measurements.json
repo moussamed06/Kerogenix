@@ -1,0 +1,373 @@
+{
+ "date": "2026-12-21T23:52:52.190Z",
+ "renderer": "SwiftShader (software GL)",
+ "tier": 0,
+ "cost": {
+  "desktop_wells": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 37,
+    "triangles": 113069,
+    "lines": 2689,
+    "points": 262
+   },
+   "added": {
+    "draw_calls": -1,
+    "triangles": 13768
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 1417,
+   "ms_to_next_date": 817,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 470004
+  },
+  "desktop_block": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 37,
+    "triangles": 233581,
+    "lines": 2689,
+    "points": 669
+   },
+   "added": {
+    "draw_calls": -1,
+    "triangles": 134280
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 1604,
+   "ms_to_next_date": 632,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "geometry-block.da156a94795d9e18.bin.gz",
+     "bytes": 2883455
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    },
+    {
+     "file": "pressure-block-333.13439775dd95460e.bin.gz",
+     "bytes": 243912
+    }
+   ],
+   "fetched_total_bytes": 3597371
+  },
+  "desktop_whole": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 37,
+    "triangles": 369133,
+    "lines": 2689,
+    "points": 731
+   },
+   "added": {
+    "draw_calls": -1,
+    "triangles": 269832
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 2074,
+   "ms_to_next_date": 1089,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "geometry-outer-1.c774f7dba61fa5b8.bin.gz",
+     "bytes": 1906669
+    },
+    {
+     "file": "geometry-block.da156a94795d9e18.bin.gz",
+     "bytes": 2883455
+    },
+    {
+     "file": "geometry-outer-2.cf520c5838862bc2.bin.gz",
+     "bytes": 1595464
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    },
+    {
+     "file": "pressure-block-333.13439775dd95460e.bin.gz",
+     "bytes": 243912
+    },
+    {
+     "file": "pressure-outer-333.c4d6e370f5775ec8.bin.gz",
+     "bytes": 295227
+    }
+   ],
+   "fetched_total_bytes": 7394731
+  },
+  "desktop_tier1_block": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 20,
+    "triangles": 222085,
+    "lines": 0,
+    "points": 669
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": 134280
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 2939,
+   "ms_to_next_date": 504,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "geometry-block.da156a94795d9e18.bin.gz",
+     "bytes": 2883455
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    },
+    {
+     "file": "pressure-block-333.13439775dd95460e.bin.gz",
+     "bytes": 243912
+    }
+   ],
+   "fetched_total_bytes": 3597371
+  },
+  "desktop_tier1_whole_slice": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 20,
+    "triangles": 107793,
+    "lines": 0,
+    "points": 731
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": 19988
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 2501,
+   "ms_to_next_date": 338,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "geometry-block.da156a94795d9e18.bin.gz",
+     "bytes": 2883455
+    },
+    {
+     "file": "geometry-outer-1.c774f7dba61fa5b8.bin.gz",
+     "bytes": 1906669
+    },
+    {
+     "file": "geometry-outer-2.cf520c5838862bc2.bin.gz",
+     "bytes": 1595464
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    },
+    {
+     "file": "pressure-block-333.13439775dd95460e.bin.gz",
+     "bytes": 243912
+    },
+    {
+     "file": "pressure-outer-333.c4d6e370f5775ec8.bin.gz",
+     "bytes": 295227
+    }
+   ],
+   "fetched_total_bytes": 7394731
+  },
+  "phone_wells_slice": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 20,
+    "triangles": 71133,
+    "lines": 0,
+    "points": 262
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": -16672
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 1547,
+   "ms_to_next_date": 141,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 470004
+  },
+  "phone_whole_slice": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 20,
+    "triangles": 107793,
+    "lines": 0,
+    "points": 731
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": 19988
+   },
+   "geometries_added": 2,
+   "ms_to_first_view": 1565,
+   "ms_to_next_date": 166,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 6860
+    },
+    {
+     "file": "sim-meta.5f535dc97b853697.json",
+     "bytes": 43941
+    },
+    {
+     "file": "geometry-wells.75c7b49be03ff976.bin.gz",
+     "bytes": 370849
+    },
+    {
+     "file": "geometry-block.da156a94795d9e18.bin.gz",
+     "bytes": 2883455
+    },
+    {
+     "file": "geometry-outer-1.c774f7dba61fa5b8.bin.gz",
+     "bytes": 1906669
+    },
+    {
+     "file": "geometry-outer-2.cf520c5838862bc2.bin.gz",
+     "bytes": 1595464
+    },
+    {
+     "file": "pressure-wells-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    },
+    {
+     "file": "pressure-block-333.13439775dd95460e.bin.gz",
+     "bytes": 243912
+    },
+    {
+     "file": "pressure-outer-333.c4d6e370f5775ec8.bin.gz",
+     "bytes": 295227
+    }
+   ],
+   "fetched_total_bytes": 7394731
+  }
+ },
+ "meta_json_bytes": {
+  "raw": 43941,
+  "gzip_as_served_by_a_host_that_compresses_text": 15966
+ },
+ "lab_js": {
+  "file": "index-Dr7LgYsj.js",
+  "raw_bytes": 1325545,
+  "gzip_bytes": 367139,
+  "budget_gzip_bytes": 460800
+ }
+}

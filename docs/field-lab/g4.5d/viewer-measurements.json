@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-19T09:09:00.988Z",
+ "renderer": "SwiftShader (software GL)",
+ "tier": 0,
+ "cost": {
+  "desktop_all_layers": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 38,
+    "triangles": 114029,
+    "lines": 2896,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": 14728,
+    "lines": -28306
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 474042
+  },
+  "desktop_k21_slice": {
+   "layer_off": {
+    "draw_calls": 38,
+    "triangles": 99301,
+    "lines": 31202,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 38,
+    "triangles": 83589,
+    "lines": 2896,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 0,
+    "triangles": -15712,
+    "lines": -28306
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 474042
+  },
+  "phone_slice": {
+   "layer_off": {
+    "draw_calls": 20,
+    "triangles": 87805,
+    "lines": 0,
+    "points": 0
+   },
+   "layer_on": {
+    "draw_calls": 21,
+    "triangles": 72093,
+    "lines": 207,
+    "points": 0
+   },
+   "added": {
+    "draw_calls": 1,
+    "triangles": -15712,
+    "lines": 207
+   },
+   "geometries_added": 2,
+   "fetched_when_turned_on": [
+    {
+     "file": "manifest.json",
+     "bytes": 7130
+    },
+    {
+     "file": "sim-pilot-meta.50b1dd5e90e72336.json",
+     "bytes": 51485
+    },
+    {
+     "file": "pilot-geometry.4ce72925ec967faa.bin.gz",
+     "bytes": 367073
+    },
+    {
+     "file": "pilot-pressure-333.628206bec4b9e00e.bin.gz",
+     "bytes": 48354
+    }
+   ],
+   "fetched_total_bytes": 474042
+  }
+ },
+ "meta_json_bytes": {
+  "raw": 51485,
+  "gzip_as_served_by_a_host_that_compresses_text": 8052
+ },
+ "lab_js": {
+  "file": "index-BWUx9ZtI.js",
+  "raw_bytes": 1310962,
+  "gzip_bytes": 362293,
+  "budget_gzip_bytes": 460800
+ }
+}

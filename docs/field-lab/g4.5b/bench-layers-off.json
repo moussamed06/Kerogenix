@@ -1,0 +1,115 @@
+{
+ "protocol": "plan section 7, v1",
+ "layers": null,
+ "date": "2026-12-18T19:51:24.176Z",
+ "commit": "6f855d4d636d373cbad9c92ad6166693d48d7112",
+ "load": "m1",
+ "tier": 0,
+ "viewport": "1920x1080",
+ "renderer_mode": "SwiftShader (software GL): relative regressions only",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "os": "linux 6.18.44-fc-v2836",
+  "memory_gb": 15.7
+ },
+ "browser": "Chromium 158.0.8127.88",
+ "load_metrics": {
+  "network": "N-2 (9 Mbps down, 1.5 Mbps up, 85 ms RTT), cold cache",
+  "time_to_interactive_ms": 2759,
+  "lab_js_transfer_bytes": 340409,
+  "lab_transfer_bytes": 599591,
+  "page_transfer_bytes": 966251,
+  "transfer_by_type": {
+   "css": 9328,
+   "link": 1344,
+   "js": 421986,
+   "svg": 0,
+   "png": 258705,
+   "jpg": 18180,
+   "json": 253449,
+   "html": 3259
+  },
+  "time_to_interactive_runs_ms": [
+   2759
+  ],
+  "runs": 1
+ },
+ "runs": [
+  {
+   "motion": "normal",
+   "protocol": "plan-7-v1",
+   "frames": 1800,
+   "p50_ms": 119.9,
+   "p95_ms": 270.3,
+   "gpu_timer": "not available",
+   "gpu_p50_ms": null,
+   "gpu_p95_ms": null,
+   "gpu_samples": 0,
+   "draw_calls": 73,
+   "triangles": 232697,
+   "draw_calls_p50": 59,
+   "triangles_p50": 232529,
+   "textures": 6,
+   "geometries": 77,
+   "time_to_interactive_ms": 275,
+   "time_to_first_frame_ms": 713,
+   "js_heap_mb": 26.3,
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+   "viewport": "1920x1080",
+   "dpr": 1,
+   "canvas": "860x720",
+   "date": "2026-12-18T19:56:18.811Z",
+   "transfer_bytes": 972573,
+   "transfer_by_type": {
+    "css": 9328,
+    "link": 1344,
+    "js": 421986,
+    "svg": 0,
+    "png": 265027,
+    "jpg": 18180,
+    "json": 253449,
+    "html": 3259
+   },
+   "tier": 0,
+   "adaptive": false,
+   "preset": "desktop",
+   "load": "m1",
+   "reduced_motion": false
+  }
+ ],
+ "summary": {
+  "normal": {
+   "runs": 1,
+   "p50_ms_median": 119.9,
+   "p95_ms_median": 270.3,
+   "gpu_p50_ms_median": null,
+   "draw_calls_max": 73,
+   "triangles_max": 232697
+  }
+ },
+ "budget_checks": {
+  "note": "Draw calls, triangles, transfer and memory are hardware-independent and checked here. Frame-time and time-to-interactive budgets apply only on reference hardware.",
+  "draw_calls": {
+   "value": 73,
+   "budget": 150,
+   "ok": true
+  },
+  "triangles": {
+   "value": 232697,
+   "budget": 600000,
+   "ok": true
+  },
+  "lab_js_gzip_kb": {
+   "value": 332,
+   "budget": 450,
+   "ok": true
+  },
+  "page_transfer_mb": {
+   "value": 0.92,
+   "budget": 3,
+   "ok": true
+  }
+ }
+}

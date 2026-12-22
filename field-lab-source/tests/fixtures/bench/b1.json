@@ -1,0 +1,18 @@
+{
+ "protocol": "plan section 7, v1",
+ "load": "m1",
+ "tier": 0,
+ "viewport": "1920x1080",
+ "renderer_mode": "SwiftShader",
+ "summary": {
+  "normal": {
+   "runs": 1,
+   "p50_ms_median": 300
+  }
+ },
+ "runs": [
+  {
+   "protocol": "plan-7-v1"
+  }
+ ]
+}

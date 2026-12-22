@@ -1,0 +1,54 @@
+{
+ "note": "Approved build for the CI regression check: the bench-regression job checks out this commit and benchmarks it twice in the same job as the new build (same runner), so only 'commit' is used by CI. The figures below are a record of run 49998407690 (1920x1080, one run) for commit d318592, after the owner approved the new look and the phone preset on 2026-12-17; they are not compared against, because runner speed varies (the same build later measured 534 ms). SwiftShader: relative regressions only.",
+ "commit": "d318592",
+ "case": "M1 placeholder load, tier 0, 1920x1080, 1 run (desktop preset)",
+ "summary": {
+  "normal": {
+   "runs": 1,
+   "p50_ms_median": 277,
+   "p95_ms_median": 509.2,
+   "gpu_p50_ms_median": 274.92,
+   "draw_calls_max": 73,
+   "triangles_max": 232697
+  }
+ },
+ "load_ms": 3422,
+ "budget_checks": {
+  "note": "Draw calls, triangles, transfer and memory are hardware-independent and checked here. Frame-time and time-to-interactive budgets apply only on reference hardware.",
+  "draw_calls": {
+   "value": 73,
+   "budget": 150,
+   "ok": true
+  },
+  "triangles": {
+   "value": 232697,
+   "budget": 600000,
+   "ok": true
+  },
+  "lab_js_gzip_kb": {
+   "value": 323,
+   "budget": 450,
+   "ok": true
+  },
+  "page_transfer_mb": {
+   "value": 0.93,
+   "budget": 3,
+   "ok": true
+  },
+  "heap_growth_excluding_compiled_code_pct": {
+   "value": -1.5,
+   "budget": 10,
+   "ok": true,
+   "raw_growth_pct": 4
+  }
+ },
+ "memory": {
+  "switches": 20,
+  "heap_before_mb": 27.13,
+  "heap_after_mb": 28.21,
+  "growth_pct": 4,
+  "growth_excluding_compiled_code_pct": -1.5,
+  "compiled_code_growth_kb": 1478,
+  "budget_pct": 10
+ }
+}

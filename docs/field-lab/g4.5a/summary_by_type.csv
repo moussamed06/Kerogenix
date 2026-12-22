@@ -1,0 +1,12 @@
+folder,detected_type,files,bytes
+Reservoir_Model-Eclipse_model,ECLIPSE_FORMATTED,1,68535254
+Reservoir_Model-Eclipse_model,ECLIPSE_UNFORMATTED,8,1013465980
+Reservoir_Model-Eclipse_model,ZIP,1,4705122
+Reservoir_Model-Eclipse_model,other,54,617278292
+Well_logs,DLIS,607,6139462948
+Well_logs,LAS,306,898558596
+Well_logs,LIS?,20,23005713
+Well_logs,PDF,638,3266890973
+Well_logs,ZIP,29,65337531
+Well_logs,other,1070,5829960869
+Well_logs_pr_WELL,other,5,42496

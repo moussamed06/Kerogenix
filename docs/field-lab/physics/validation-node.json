@@ -1,0 +1,47 @@
+{
+ "rapier3d-deterministic-compat 0.21.0": {
+  "free_fall_err_m": -0.04093444824218295,
+  "incline30": {
+   "a_sim": 1.5067,
+   "a_true": 1.5067,
+   "err_pct": 0,
+   "slid_m": 4.5264
+  },
+  "incline20": {
+   "a_sim": 0,
+   "a_true": 0,
+   "err_pct": null,
+   "slid_m": 0
+  }
+ },
+ "rapier3d-compat 0.21.0": {
+  "free_fall_err_m": -0.04093444824218295,
+  "incline30": {
+   "a_sim": 1.5067,
+   "a_true": 1.5067,
+   "err_pct": 0,
+   "slid_m": 4.5264
+  },
+  "incline20": {
+   "a_sim": 0,
+   "a_true": 0,
+   "err_pct": null,
+   "slid_m": 0
+  }
+ },
+ "cannon-es 0.20.0": {
+  "free_fall_err_m": -0.032708644190691416,
+  "incline30": {
+   "a_sim": 0,
+   "a_true": 1.5067,
+   "err_pct": -100,
+   "slid_m": 0
+  },
+  "incline20": {
+   "a_sim": 0,
+   "a_true": 0,
+   "err_pct": null,
+   "slid_m": 0
+  }
+ }
+}

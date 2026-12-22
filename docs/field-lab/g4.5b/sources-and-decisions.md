@@ -1,0 +1,23 @@
+# G4.5b: sources for the scope-amendment additions, and what ships
+
+**Date:** 18 Dec 2026. A helper searched for sources (Sonnet, read-only). I ran the paleolatitude computation (pyGPlates; script `field-lab-source/pipeline/offline/paleolat.py`, log `paleolat-run.txt`); the decisions below are mine, made under the owner's instruction to work autonomously. Each value is shown only with its source; anything unsourced is left out (roadmap, "G4.5b scope amendment").
+
+| Addition | Decision | Source | Class on screen | Notes |
+|---|---|---|---|---|
+| Formation ages | **Ships** | Formation age statements: NW European Stratigraphic Lexicon (timescalefoundation.org/resources/NW_Europe_Lex/), which reproduces the NPD lithostratigraphy bulletins. Stage ages: ICS International Chronostratigraphic Chart v2024-12 (Cohen et al. 2013, updated), cited as numbers | Interpreted (published) | Shown as stage-level ranges, never as formation-boundary dates. Skagerrak Fm: lexicon page not found, so its age is left out. Chart: cited, not reproduced |
+| Burial history at F-12 and F-4 (F-4 added after the review) | **Ships, as a scenario labelled minimum burial (no erosion)**, if the backstripping test passes | Formation ages (above); present depths from the G1 picks; Sclater & Christie 1980 (JGR 85(B7) 3711–3739) compaction constants: shale 0.63 / 0.51 km⁻¹, sandstone 0.49 / 0.27 km⁻¹, chalk 0.70 / 0.71 km⁻¹ | Computed by Kerogenix (scenario): dashed, "Scenario: not Volve data", with an assumptions block | The original paper was not read. The constants were checked on 2026-12-18 against four secondary reproductions, which all agree: the pyBacktrack lithology table (decay lengths 1,960 / 3,704 / 1,408 / 2,564 m, i.e. 1/c), TNO 2017 (Salt Tectonics Early Movement, table 3.5.1), the Alwyn thesis (core.ac.uk 9641023, section 2.4.1.1) and Rüpke et al. 2008 (sandstone 0.49 / 0.27). Shaly sand 0.56 / 0.39 appears in the thesis and pyBacktrack tables. No erosion: stated as an assumption |
+| Source rock | **Ships, regional only** | Justwan 2006, PhD thesis *The Petroleum Systems of the South Viking Graben, Norway*, University of Bergen. Heather Fm: average TOC 3.6 wt%, HI 184, "relatively lean, mostly gas-prone". Upper Draupne: TOC 5.3 wt%, HI 340, the most oil-prone unit | Interpreted (published literature), labelled "South Viking Graben (regional), not Volve measurements" | Facts paraphrased and cited; no text copied |
+| Thermal and maturity history | **Left out** | No primary source for Volve reservoir temperature or South Viking Graben heat flow was found this session. The roadmap's "about 110 °C from the PDO" was not found in a primary source either | — | Re-open if the PDO or a heat-flow paper is obtained |
+| Migration | **Left out** | The only claim that Volve oil is Draupne-sourced is in a third-party README, not a primary source | — | Not shown, even as a schematic |
+| Plate position | **Ships** | Merdith et al. 2021, *Earth-Science Reviews* (doi:10.1016/j.earscirev.2020.103477); model data on Zenodo 10.5281/zenodo.13635864 v1.2.4, CC BY 4.0. Computed with pyGPlates for 58.44°N 1.89°E, plate 302 (Baltica). Paleolatitude: 0 Ma 58.4°N; 66 Ma 47.7°N; 100 Ma 50.4°N; 150 Ma 39.6°N; 165 Ma 42.7°N | Interpreted (published reconstruction), latitude only | Longitude is not constrained in a paleomagnetic frame and is not shown. The 150 Ma dip below 165 Ma is the model's result; the uncertainty is several degrees. pyGPlates runs offline only; a static table ships |
+| Fault traces | **Ships** (Top and Base Hugin; the Base TWT horizon is in the archive) | ADR-001 method on the official fault sticks | Reconstructed from interpreted sticks; "Not all faults are mapped" | Pipeline in progress |
+
+## Changes after the independent review (18 Dec 2026)
+
+- **F-4:** burial is now computed for F-4 as well as F-12. Draupne is 37 m thick at F-4. At F-12 it has no thickness and its pick is flagged ER.
+- **Ages:** every unit's start and end age now lies inside its cited stage range, and a test checks this.
+  - Ty Fm runs 63–61 Ma, inside the cited 66–61 Ma.
+  - The Hordaland row includes the unpicked Lista and Sele shales and starts at 60 Ma, inside the cited Lista range of late Selandian to early Thanetian.
+  - Tor Fm (late Campanian to Maastrichtian, Sodir factpage NPDID 171) is cited for the chalk row.
+- **Compaction constants:** each of the four secondary sources is listed with the constants it covers. Rüpke et al. 2008 covers sandstone only.
+- **Plate position:** the reference frame is named. The model is purely palaeomagnetic (Tetley 2018, per the model README).

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-16T23:54:46.677Z",
+ "renderer": "SwiftShader",
+ "not_tested": "screen reader by hand (VoiceOver / NVDA)",
+ "pan_zoom_keys": {
+  "pan_changed": 0.4625,
+  "zoom_in_changed": 0.7408,
+  "zoom_out_changed": 0.7408,
+  "after_pan_and_home": 0,
+  "pass": true
+ },
+ "focus_order": {
+  "sequence": [
+   "3D view of the Volve field",
+   "Overview",
+   "Rig",
+   "Subsurface",
+   "range",
+   "checkbox",
+   "Show as a drawing",
+   "Mærsk Inspirer (jack-up rig)",
+   "Navion Saga (storage vessel)",
+   "Seabed",
+   "Well 15/9-F-12 (oil producer)",
+   "Formation tops on F-12",
+   "Top of the Hugin Formation",
+   "Sea surface",
+   "Rock between the seabed and the reservoi",
+   "Background and light",
+   "Take apart"
+  ],
+  "leaves_lab_after_tabs": 17,
+  "pass": true
+ },
+ "reduced_motion": {
+  "change_over_2s_reduced": 0,
+  "change_over_2s_full_motion": 0.0003,
+  "take_apart_change_after_150ms": 0,
+  "camera_cut_change_after_150ms": 0,
+  "pass": true
+ }
+}

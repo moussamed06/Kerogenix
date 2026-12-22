@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "id": "hugin_thickness_gross",
+ "label": "true vertical thickness (TVT), gross; not stratigraphic thickness",
+ "class": "Interpreted",
+ "processing": "computed by Kerogenix: Base - Top at identical IL/XL nodes (no interpolation, no clipping; negative values kept)",
+ "interpreter": "Equinor",
+ "licence": "Equinor Open Data Licence (Volve)",
+ "attribution": "Equinor and the former Volve licence partners",
+ "url": "https://www.equinor.com/energy/volve-data-sharing",
+ "inputs": [
+  {
+   "role": "top_depth",
+   "path": "Geophysical_Interpretations/Horizons/Horizons_DEPTH/Official_Horizons/Hugin_Fm_Top+ST10010ZC11_Near_190314_adj2_2760_EasyDC+STAT+DEPTH.dat",
+   "sha256": "6675bc9217f0540cef4dd2ba9ce5da9ef4f7e968e6e606674aabb41ca33bd9f5",
+   "bytes": 13057031
+  },
+  {
+   "role": "base_depth",
+   "path": "Geophysical_Interpretations/Horizons/Horizons_DEPTH/Official_Horizons/Hugin_Fm_Base+ST10010ZC11_Near_190314_adj_2999_EasyDC+STAT+DEPTH.dat",
+   "sha256": "0f95fe8f6f81f65855730d19b6953f5399111800d00b59a2162a11123a74b820",
+   "bytes": 13246452
+  },
+  {
+   "role": "top_twt",
+   "path": "Geophysical_Interpretations/Horizons/Horizons_TWT/Official_Horizons/Hugin_Fm_Top+ST10010ZC11_Near_190314+STAT+TIME.dat",
+   "sha256": "44e12e9c80fa59de95f6c6ea8ad76e3c7ebbefd6f6a8142966509f979666355d",
+   "bytes": 12456204
+  },
+  {
+   "role": "base_twt",
+   "path": "Geophysical_Interpretations/Horizons/Horizons_TWT/Official_Horizons/Hugin_Fm_Base+ST10010ZC11_Near_190314+STAT+TIME.dat",
+   "sha256": "d290b3408d2c2ad931d8877613771ade845494179262fc00a6177d3d74ed7196",
+   "bytes": 12809914
+  }
+ ],
+ "archive": {
+  "file": "raw.zip",
+  "sha256": "808fe228dd28c4b174a11c103016712e0f2944631ab9e26373d1923a5f9c5ba0"
+ },
+ "crs": {
+  "header": "ST_ED50_UTM31N_P23031_T1133",
+  "epsg": "EPSG:23031",
+  "horizontal": "ED50 / UTM 31N, EPSG:23031 (datum shift EPSG:1133 named in the header)"
+ },
+ "z": {
+  "unit": "m",
+  "unit_status": "inferred: metres TVDSS positive down",
+  "evidence": "the headers do not state the unit; unflagged in-block well picks tie the grids within 6.9 m (G4.5 review, g45b-horizon-checks.txt)"
+ },
+ "frame": {
+  "E0": 435049.98,
+  "N0": 6478563.52,
+  "mapping": "x = E - E0, z = -(N - N0), y = -TVDSS"
+ },
+ "block": {
+  "x0": -1150.0,
+  "x1": 1250.0,
+  "z0": -900.0,
+  "z1": 1500.0
+ },
+ "layout": {
+  "file": "thickness.f540a14bf0793da2.bin",
+  "bytes": 325734,
+  "sha256": "f540a14bf0793da20ac066c5c6b24f66ab270840b447c4c55ded3407377a4e32",
+  "served": {
+   "file": "thickness.0406c411bb301172.bin.gz",
+   "encoding": "gzip",
+   "bytes": 218836,
+   "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",
+   "gzip": {
+    "level": 9,
+    "mtime": 0
+   },
+   "note": "the manifest hash is the SHA-256 of this gzip file; layout.sha256 and layout.bytes describe the decompressed bytes"
+  },
+  "endian": "little",
+  "dtype": "uint16",
+  "rows": 233,
+  "cols": 233,
+  "il0": 10012,
+  "xl0": 2151,
+  "order": [
+   "top",
+   "base",
+   "tvt"
+  ],
+  "row_axis": "inline",
+  "col_axis": "crossline",
+  "nodata_code": 0,
+  "decode": "value = offset + (code - 1) * scale",
+  "arrays": {
+   "top": {
+    "byte_offset": 0,
+    "offset": 2802.0466309,
+    "scale": 0.00677016921750542,
+    "max_error_m": 0.003384996029581089,
+    "unit": "m",
+    "positive": "down"
+   },
+   "base": {
+    "byte_offset": 108578,
+    "offset": 2849.8439941,
+    "scale": 0.00769494487746818,
+    "max_error_m": 0.0038474102234431484,
+    "unit": "m",
+    "positive": "down"
+   },
+   "tvt": {
+    "byte_offset": 217156,
+    "offset": -68.52514650000012,
+    "scale": 0.0033613798638874514,
+    "max_error_m": 0.0016799740285478038,
+    "unit": "m",
+    "positive": "down"
+   }
+  },
+  "node_position": {
+   "x": [
+    1102.507952865531,
+    3.024373611111188,
+    -12.128608026316016
+   ],
+   "z": [
+    2059.4867573510164,
+    -12.128608101851615,
+    -3.0243785526310276
+   ],
+   "formula": "x = x[0] + x[1]*(il - il0) + x[2]*(xl - xl0); same for z (scene metres)",
+   "max_fit_error_m": 0.0
+  }
+ },
+ "qc": "1301 of 36875 block nodes are negative (Base above Top); shown, never clipped.",
+ "checks": "thickness-checks.json"
+}

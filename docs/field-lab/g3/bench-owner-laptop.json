@@ -1,0 +1,17 @@
+{
+ "note": "Owner's Lenovo Legion 7i Gen 10 with NVIDIA RTX 5060 laptop GPU (owner's statement), Windows, Brave; RH-1 substitute (A13). Preview of commit 42820e0, pasted by the owner on 2026-12-16. Brave masks the WebGL renderer name, so which GPU the browser used is not recorded.",
+ "result": {
+  "frames": 1170,
+  "p50_ms": 6.1,
+  "p95_ms": 6.3,
+  "draw_calls": 24,
+  "triangles": 116918,
+  "renderer": "Brave",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "viewport": "1463x752",
+  "dpr": 1.75,
+  "canvas": "1506x947",
+  "date": "2026-12-16T19:32:14.083Z",
+  "transfer_bytes": 992045
+ }
+}

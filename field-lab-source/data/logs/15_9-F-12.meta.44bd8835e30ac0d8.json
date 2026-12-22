@@ -1,0 +1,1213 @@
+{
+ "attribution": "Contains data from the Volve field data set, made available by Equinor and the former Volve licence partners",
+ "curves": [
+  {
+   "alias": "CARB_FLAG",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.CARB_FLAG.960a7c6b2c2840b9.bin.gz",
+    "gz_bytes": 217,
+    "gz_sha256": "960a7c6b2c2840b93781330c6b8ff1aac5a460ec4246e07360c8b0ff87677134",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "179a7afa4732a297816a61e46536041d29f063b802f3b2e9678e4df45f25e2f5"
+   },
+   "depth_range_m": [
+    3102.102,
+    3519.9828
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "CARB_FLAG",
+   "interpreter": "Equinor",
+   "n": 25899,
+   "null_count": 23156,
+   "source_description": "v1",
+   "source_mnemonic": "CARB_FLAG",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 2743
+  },
+  {
+   "alias": "COAL_FLAG",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.COAL_FLAG.4d10a7aced7c83d7.bin.gz",
+    "gz_bytes": 152,
+    "gz_sha256": "4d10a7aced7c83d7e5487a4da1590f23a8e69f3331cd56a3e1661c29ddfa9e46",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "e27552660e8600de1a934969c2546262bdf708cac7c2cb2336c2bd4939c4b110"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.3524
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "COAL_FLAG",
+   "interpreter": "Equinor",
+   "n": 25899,
+   "null_count": 23252,
+   "source_description": "v1",
+   "source_mnemonic": "COAL_FLAG",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 2647
+  },
+  {
+   "alias": "DT",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.DT.a4c394bfcfe4dbe5.bin.gz",
+    "gz_bytes": 40856,
+    "gz_sha256": "a4c394bfcfe4dbe5e9acc90a4ccc6f8bb6b8e701982d9a746d17a8ba2f344eb5",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "540d623386b240278f10dde4e0c82a4782b9778659e79016330648953c3c032d"
+   },
+   "depth_range_m": [
+    1368.7044,
+    3442.5636
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "DT",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 12822,
+   "source_description": "v2",
+   "source_mnemonic": "DT",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "us/ft",
+   "valid_count": 13077
+  },
+  {
+   "alias": "GR",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.GR.3fa587f0fb90d8bf.bin.gz",
+    "gz_bytes": 58998,
+    "gz_sha256": "3fa587f0fb90d8bf6d65419d3d5f5005865e4bf33c548d67605a2d8f51d83f02",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "51b5f57aa26d916d71b1122ca0c526589be5b1fee99b09b1f59a8bdcd85939b0"
+   },
+   "depth_range_m": [
+    240.3348,
+    3508.8576
+   ],
+   "file": "input",
+   "fill_nulled": {
+    "from_md_m": 3509.01,
+    "n_samples": 4448,
+    "rule": "trailing run of >= 100 identical values in a measured curve: padding, set to NaN",
+    "to_md_m": 4186.7328,
+    "value": 100.668998
+   },
+   "id": "GR",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 4452,
+   "source_description": "v1",
+   "source_mnemonic": "GR",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "API",
+   "valid_count": 21447
+  },
+  {
+   "alias": "NPHI",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.NPHI.70c00d9d1d9fcbb1.bin.gz",
+    "gz_bytes": 38406,
+    "gz_sha256": "70c00d9d1d9fcbb1b0a32cece84a1095dffb68839791c931df6b74e073a01636",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "9b3eb7b6df6f5079cb12e26f333f119bdc8025cfbc197f48fabd05b41a12f10b"
+   },
+   "depth_range_m": [
+    717.6516,
+    3505.3524
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "NPHI",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 7836,
+   "source_description": "v1",
+   "source_mnemonic": "NPHI",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 18063
+  },
+  {
+   "alias": "RD",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.RD.a25062b76095fce2.bin.gz",
+    "gz_bytes": 59600,
+    "gz_sha256": "a25062b76095fce2a9063562b3a271010933185a7778c766e94b64eaea3d511b",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "cd8835f050fbc6e5c883118f81b02f77d70fdfd240cdeacaa5061bc95fa6a8f3"
+   },
+   "depth_range_m": [
+    239.8776,
+    3505.962
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RD",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 4634,
+   "source_description": "v1",
+   "source_mnemonic": "RD",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 21265
+  },
+  {
+   "alias": "RHOB",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.RHOB.ee41b40cb7dd1cc8.bin.gz",
+    "gz_bytes": 37570,
+    "gz_sha256": "ee41b40cb7dd1cc862968906e859cfe2add92e311cd3e64521c1903d5418787a",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "8f54d5d46f73edc4c26a74e81a93473a8765de12c047b49c1ea6e362008976c7"
+   },
+   "depth_range_m": [
+    1349.9592,
+    3507.486
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RHOB",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 11948,
+   "source_description": "v1",
+   "source_mnemonic": "RHOB",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "g/cm3",
+   "valid_count": 13951
+  },
+  {
+   "alias": "unmapped",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.ROP5_RM.9a6d2aa9944fba07.bin.gz",
+    "gz_bytes": 57199,
+    "gz_sha256": "9a6d2aa9944fba07f0c0b53a005cb39505454d2b569f527b104d8520fee5868f",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "98ac7db47719eaf3a70b33c9196b6961248d11512a9b3c1a8b38eebd5b8f08da"
+   },
+   "depth_range_m": [
+    239.8776,
+    3519.3732
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "ROP5_RM",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 4379,
+   "source_description": "v1",
+   "source_mnemonic": "ROP5_RM",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 21520
+  },
+  {
+   "alias": "unmapped",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.RS.1cf1b007a7ef8542.bin.gz",
+    "gz_bytes": 66174,
+    "gz_sha256": "1cf1b007a7ef8542aeede423814e9f468f8267b535632fd34ed2524a6ffe2902",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "2171c6c8997ed749827e23bea8ffcc957dfeb7b6a9aa9796c3c8e534993b65a2"
+   },
+   "depth_range_m": [
+    239.8776,
+    3505.962
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RS",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 4627,
+   "source_description": "v1",
+   "source_mnemonic": "RS",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 21272
+  },
+  {
+   "alias": "RT",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.RT.4a3e0238bfcef644.bin.gz",
+    "gz_bytes": 63721,
+    "gz_sha256": "4a3e0238bfcef644dd22d43d9bea2e4b6988b473036b6da6ab175a7ac4801cbd",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "7efe43f770839df58060b38db770f865b6a40f0cc6f9d0751448c943fbf08f7f"
+   },
+   "depth_range_m": [
+    239.8776,
+    3505.962
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RT",
+   "interpreter": null,
+   "n": 25899,
+   "null_count": 4625,
+   "source_description": "v1",
+   "source_mnemonic": "RT",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "ohm.m",
+   "valid_count": 21274
+  },
+  {
+   "alias": "SAND_FLAG",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.SAND_FLAG.6255f931d6cca113.bin.gz",
+    "gz_bytes": 296,
+    "gz_sha256": "6255f931d6cca113c57e51a61e7b02be79319cdb3d271f122b23cd8d47041f96",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "94fdd5b80dc1179ba9403181bb89f9e1fefba0802e3dbb54ed4f4a90a4be0b19"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.962
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "SAND_FLAG",
+   "interpreter": "Equinor",
+   "n": 25899,
+   "null_count": 23248,
+   "source_description": "v1",
+   "source_mnemonic": "SAND_FLAG",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 2651
+  },
+  {
+   "alias": "BVW",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.BVW.8297f4bf5d78166b.bin.gz",
+    "gz_bytes": 6949,
+    "gz_sha256": "8297f4bf5d78166b8f1a8c5fa4fa29c0aa76b2d31f472359eebcd80b17bc7886",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "e566882ea0838cced1c9b408bcde929c9a4a1887c04f660e63cc1289e9166b4e"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.8096
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "BVW",
+   "interpreter": "Equinor",
+   "n": 2650,
+   "null_count": 0,
+   "source_description": "v1",
+   "source_mnemonic": "BVW",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 2650
+  },
+  {
+   "alias": "KLOGH",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.KLOGH.4628f6ef5f3612ba.bin.gz",
+    "gz_bytes": 8553,
+    "gz_sha256": "4628f6ef5f3612ba716201412b32681cb287b07748703dcae463d59fc04d6bad",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "ca1c83a429e17fc9e956187cbb7a1bbaad9cb2a0339c6bb969302f851d09d7e7"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.3524
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "KLOGH",
+   "interpreter": "Equinor",
+   "n": 2650,
+   "null_count": 3,
+   "source_description": "v1",
+   "source_mnemonic": "KLOGH",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "mD",
+   "valid_count": 2647
+  },
+  {
+   "alias": "PHIF",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.PHIF.1a2e357739841ae3.bin.gz",
+    "gz_bytes": 7510,
+    "gz_sha256": "1a2e357739841ae3b5fd1ef26f720776ca7cf35e6b809ca8c003812e7dea71c8",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "0098e6b572d7cd913b0cb839e904aac70ba4a4c0e6721a7819222d6ba7e60266"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.3524
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "PHIF",
+   "interpreter": "Equinor",
+   "n": 2650,
+   "null_count": 3,
+   "source_description": "v1",
+   "source_mnemonic": "PHIF",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 2647
+  },
+  {
+   "alias": "SW",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.SW.e2c2f48f7b61efe6.bin.gz",
+    "gz_bytes": 6383,
+    "gz_sha256": "e2c2f48f7b61efe6236707b9ca02d7d84f37a24f6b0a04c94c619d3675f1333b",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "61d6b52605d965a04e29178b5422f90eb43ea04bf3d83dcbed6502edecad42f8"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.8096
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "SW",
+   "interpreter": "Equinor",
+   "n": 2650,
+   "null_count": 0,
+   "source_description": "v1",
+   "source_mnemonic": "SW",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 2650
+  },
+  {
+   "alias": "VSH",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.VSH.ec339409d40d9222.bin.gz",
+    "gz_bytes": 8477,
+    "gz_sha256": "ec339409d40d92224ebfe071f102ecb39293c7bacdfbe25a8357ae3319ad8750",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "f7bdcfd3297fb9a34a78b5a19d2621f6317c26c07f3dc4f1d8e15c1e0bb68f27"
+   },
+   "depth_range_m": [
+    3102.102,
+    3505.3524
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "VSH",
+   "interpreter": "Equinor",
+   "n": 2650,
+   "null_count": 3,
+   "source_description": "v1",
+   "source_mnemonic": "VSH",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 2647
+  },
+  {
+   "alias": "KLOGH_NEW",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.KLOGH_NEW.8a67027c55f03fc0.bin.gz",
+    "gz_bytes": 3723,
+    "gz_sha256": "8a67027c55f03fc0fd1732dd6afa63b1a569fd047f48e188569af09f86fa74c8",
+    "n": 1013,
+    "raw_bytes": 4052,
+    "raw_sha256": "afd22940a06a1b54043dd1b55f0f9e26f866c16610a4825ff7cda55ae7046529"
+   },
+   "depth_range_m": [
+    3125.9871,
+    3280.2158
+   ],
+   "file": "klogh",
+   "fill_nulled": null,
+   "id": "KLOGH_NEW",
+   "interpreter": "Equinor",
+   "n": 1013,
+   "null_count": 0,
+   "source_description": "v1",
+   "source_mnemonic": "KLOGH_NEW",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 1013
+  }
+ ],
+ "default_layer": {
+  "curves": [
+   "GR",
+   "PHIF"
+  ]
+ },
+ "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
+ "excluded_files": [],
+ "files": [
+  {
+   "bytes": 3447460,
+   "datum": {
+    "datum": "header: ELEV (KB) 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "ELEV (KB)",
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.DEPTH-input.298b05e8b6af6753.bin.gz",
+    "gz_bytes": 86464,
+    "gz_sha256": "298b05e8b6af6753d95d19153d80f6fe24984c7d6a8cc71134ca22946f92c44c",
+    "n": 25899,
+    "raw_bytes": 103596,
+    "raw_sha256": "17f070baeecb280fb09f624b0529df458a107a72cb6b9269470793a5a5e12674",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "M",
+   "first_nonnull_depth_m": 239.8776,
+   "kind": "input",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+   "las_well": "15/9-F-12",
+   "last_nonnull_depth_m": 3519.9828,
+   "sha256": "c38ffd606d7065e5c8904e126fd36ef736a4ce1149918ea88216bb3fe73db84e",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "input",
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": 93.878,
+     "delta_tvdss_m": 93.877,
+     "depth_m": 239.8776,
+     "pick": "NORDLAND GP. Top",
+     "pick_md_rkb_m": 146.0
+    },
+    "last": {
+     "delta_md_m": 182.423,
+     "delta_tvdss_m": 109.771,
+     "depth_m": 3519.9828,
+     "pick": "Skagerrak Fm. Top",
+     "pick_md_rkb_m": 3337.56
+    },
+    "n_unflagged_picks": 14,
+    "pass": null,
+    "source": "G1 sample well_picks.json",
+    "status": "not tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": false
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      239.8776,
+      184.977,
+      0.315,
+      -2.581
+     ],
+     [
+      376.5804,
+      321.677,
+      1.157,
+      -2.697
+     ],
+     [
+      513.2832,
+      458.068,
+      4.916,
+      -9.354
+     ],
+     [
+      649.8336,
+      593.816,
+      11.293,
+      -22.312
+     ],
+     [
+      786.5364,
+      729.556,
+      0.772,
+      -32.496
+     ],
+     [
+      923.2392,
+      862.529,
+      -30.472,
+      -31.99
+     ],
+     [
+      1059.942,
+      994.873,
+      -64.515,
+      -29.083
+     ],
+     [
+      1196.6448,
+      1125.81,
+      -102.086,
+      -20.502
+     ],
+     [
+      1333.1952,
+      1255.101,
+      -143.409,
+      -6.177
+     ],
+     [
+      1469.898,
+      1384.989,
+      -181.213,
+      12.02
+     ],
+     [
+      1606.6008,
+      1512.16,
+      -226.627,
+      32.705
+     ],
+     [
+      1743.3036,
+      1637.624,
+      -278.537,
+      48.538
+     ],
+     [
+      1880.0064,
+      1763.011,
+      -330.55,
+      64.678
+     ],
+     [
+      2016.5568,
+      1888.978,
+      -380.893,
+      79.996
+     ],
+     [
+      2153.2596,
+      2020.938,
+      -413.035,
+      93.836
+     ],
+     [
+      2289.9624,
+      2155.833,
+      -423.628,
+      111.816
+     ],
+     [
+      2426.6652,
+      2289.267,
+      -411.288,
+      138.02
+     ],
+     [
+      2563.2156,
+      2418.456,
+      -377.993,
+      166.634
+     ],
+     [
+      2699.9184,
+      2539.524,
+      -325.108,
+      200.385
+     ],
+     [
+      2836.6212,
+      2644.269,
+      -245.584,
+      235.923
+     ],
+     [
+      2973.324,
+      2729.503,
+      -142.786,
+      264.112
+     ],
+     [
+      3110.0268,
+      2808.988,
+      -33.545,
+      284.356
+     ],
+     [
+      3246.5772,
+      2889.588,
+      75.253,
+      301.445
+     ],
+     [
+      3383.28,
+      2971.155,
+      180.835,
+      331.096
+     ],
+     [
+      3519.9828,
+      3053.448,
+      285.533,
+      361.961
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
+   }
+  },
+  {
+   "bytes": 179900,
+   "datum": {
+    "datum": "header: ELEV (KB) 54.900 m",
+    "evidence": "stated in the file header",
+    "header_key": "ELEV (KB)",
+    "status": "header",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.DEPTH-output.22d387f43c12eca3.bin.gz",
+    "gz_bytes": 8516,
+    "gz_sha256": "22d387f43c12eca30b65b027ce141fc40f3e480b1ca5d258d503284698bdb315",
+    "n": 2650,
+    "raw_bytes": 10600,
+    "raw_sha256": "85c08ba5a4daf8242b6f26a60ed8ecdf8b01525efbeb40654a10985f9dcc7900",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "M",
+   "first_nonnull_depth_m": 3102.102,
+   "kind": "output",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+   "las_well": "15/9-F-12",
+   "last_nonnull_depth_m": 3505.8096,
+   "sha256": "3633fd2e7797d80b7dc0b272276bc34124e06d275a129926f0afc57ce596a3dc",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "output",
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": 0.102,
+     "delta_tvdss_m": 0.06,
+     "depth_m": 3102.102,
+     "pick": "Heather Fm. Top",
+     "pick_md_rkb_m": 3102.0
+    },
+    "last": {
+     "delta_md_m": 168.25,
+     "delta_tvdss_m": 101.215,
+     "depth_m": 3505.8096,
+     "pick": "Skagerrak Fm. Top",
+     "pick_md_rkb_m": 3337.56
+    },
+    "n_unflagged_picks": 14,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3102.102,
+      2804.324,
+      -39.911,
+      283.635
+     ],
+     [
+      3118.866,
+      2814.19,
+      -26.444,
+      285.16
+     ],
+     [
+      3135.7824,
+      2824.146,
+      -12.855,
+      286.699
+     ],
+     [
+      3152.5464,
+      2834.03,
+      0.586,
+      288.326
+     ],
+     [
+      3169.4628,
+      2844.005,
+      14.147,
+      289.973
+     ],
+     [
+      3186.2268,
+      2853.889,
+      27.509,
+      292.14
+     ],
+     [
+      3202.9908,
+      2863.773,
+      40.854,
+      294.426
+     ],
+     [
+      3219.9072,
+      2873.76,
+      54.285,
+      296.858
+     ],
+     [
+      3236.6712,
+      2883.709,
+      67.465,
+      299.741
+     ],
+     [
+      3253.4352,
+      2893.658,
+      80.645,
+      302.625
+     ],
+     [
+      3270.3516,
+      2903.702,
+      93.844,
+      305.942
+     ],
+     [
+      3287.1156,
+      2913.656,
+      106.897,
+      309.338
+     ],
+     [
+      3303.8796,
+      2923.622,
+      119.898,
+      312.891
+     ],
+     [
+      3320.796,
+      2933.695,
+      132.935,
+      316.727
+     ],
+     [
+      3337.56,
+      2943.677,
+      145.855,
+      320.529
+     ],
+     [
+      3354.4764,
+      2953.845,
+      158.797,
+      324.439
+     ],
+     [
+      3371.2404,
+      2963.921,
+      171.622,
+      328.313
+     ],
+     [
+      3388.0044,
+      2973.993,
+      184.451,
+      332.188
+     ],
+     [
+      3404.9208,
+      2984.156,
+      197.396,
+      336.098
+     ],
+     [
+      3421.6848,
+      2994.229,
+      210.223,
+      339.977
+     ],
+     [
+      3438.6012,
+      3004.396,
+      223.16,
+      343.903
+     ],
+     [
+      3455.3652,
+      3014.472,
+      235.981,
+      347.793
+     ],
+     [
+      3472.1292,
+      3024.579,
+      248.825,
+      351.525
+     ],
+     [
+      3489.0456,
+      3034.778,
+      261.787,
+      355.282
+     ],
+     [
+      3505.8096,
+      3044.893,
+      274.649,
+      358.925
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
+   }
+  },
+  {
+   "bytes": 31711,
+   "datum": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.013 m from Hugin Fm. VOLVE Top (3126.0 m MD RKB, G1 sample well_picks.json); last sample -0.124 m from Hugin Fm. VOLVE Base (3280.34 m MD RKB, G1 sample well_picks.json)",
+    "header_key": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-12.DEPTH-klogh.9864903a0e137b8b.bin.gz",
+    "gz_bytes": 3142,
+    "gz_sha256": "9864903a0e137b8ba13f3d9920e3d30a1fd91324209ae32d4368263cea0524d4",
+    "n": 1013,
+    "raw_bytes": 4052,
+    "raw_sha256": "6315eebc6aa09d68d20866dd6a425f8585e86d16e47748ea7cab41c5da0506bb",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "M",
+   "first_nonnull_depth_m": 3125.9871,
+   "kind": "klogh",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-12/geomod09/NO_15_9-F-12_KLOGH_NEW.las",
+   "las_well": "NO_15/9-F-12",
+   "last_nonnull_depth_m": 3280.2158,
+   "sha256": "aedc85027c7609212b8d18c4bb7d39fa1bf6582569053e8c365fe07d8c0dbba6",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.15239
+   },
+   "tag": "klogh",
+   "tie": {
+    "applies": true,
+    "first": {
+     "delta_md_m": -0.013,
+     "delta_tvdss_m": -0.008,
+     "depth_m": 3125.9871,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3126.0
+    },
+    "last": {
+     "delta_md_m": -0.124,
+     "delta_tvdss_m": -0.074,
+     "depth_m": 3280.2158,
+     "pick": "Hugin Fm. VOLVE Base",
+     "pick_md_rkb_m": 3280.34
+    },
+    "n_unflagged_picks": 14,
+    "pass": true,
+    "source": "G1 sample well_picks.json",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3125.9871,
+      2818.381,
+      -20.724,
+      285.808
+     ],
+     [
+      3132.3879,
+      2822.148,
+      -15.582,
+      286.39
+     ],
+     [
+      3138.7887,
+      2825.917,
+      -10.444,
+      286.986
+     ],
+     [
+      3145.1895,
+      2829.692,
+      -5.312,
+      287.609
+     ],
+     [
+      3151.7427,
+      2833.556,
+      -0.059,
+      288.248
+     ],
+     [
+      3158.1435,
+      2837.33,
+      5.073,
+      288.871
+     ],
+     [
+      3164.5443,
+      2841.105,
+      10.204,
+      289.494
+     ],
+     [
+      3170.9451,
+      2844.879,
+      15.336,
+      290.117
+     ],
+     [
+      3177.3459,
+      2848.653,
+      20.44,
+      290.929
+     ],
+     [
+      3183.8991,
+      2852.517,
+      25.656,
+      291.823
+     ],
+     [
+      3190.2999,
+      2856.291,
+      30.751,
+      292.695
+     ],
+     [
+      3196.7007,
+      2860.064,
+      35.847,
+      293.568
+     ],
+     [
+      3203.1015,
+      2863.838,
+      40.942,
+      294.441
+     ],
+     [
+      3209.5023,
+      2867.612,
+      46.037,
+      295.314
+     ],
+     [
+      3215.903,
+      2871.386,
+      51.132,
+      296.186
+     ],
+     [
+      3222.3038,
+      2875.182,
+      56.169,
+      297.27
+     ],
+     [
+      3228.857,
+      2879.071,
+      61.321,
+      298.397
+     ],
+     [
+      3235.2578,
+      2882.87,
+      66.354,
+      299.498
+     ],
+     [
+      3241.6586,
+      2886.669,
+      71.386,
+      300.599
+     ],
+     [
+      3248.0594,
+      2890.467,
+      76.419,
+      301.7
+     ],
+     [
+      3254.4602,
+      2894.266,
+      81.451,
+      302.802
+     ],
+     [
+      3261.0134,
+      2898.156,
+      86.573,
+      304.05
+     ],
+     [
+      3267.4142,
+      2901.957,
+      91.557,
+      305.347
+     ],
+     [
+      3273.815,
+      2905.758,
+      96.541,
+      306.643
+     ],
+     [
+      3280.2158,
+      2909.559,
+      101.524,
+      307.94
+     ]
+    ],
+    "note": "minimum curvature (wellpath.py) from the G1-sample survey; TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the scene.json well points (same survey stations, linear in MD)",
+    "surveyed_md_range_m": [
+     145.9,
+     3520.0
+    ]
+   }
+  }
+ ],
+ "id": "logs_15_9-F-12",
+ "licence": "Equinor Open Data Licence (Volve)",
+ "schema": 1,
+ "survey": null,
+ "url": "https://www.equinor.com/energy/volve-data-sharing",
+ "well_id": "15_9-F-12",
+ "wellbore": "15/9-F-12"
+}

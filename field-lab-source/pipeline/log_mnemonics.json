@@ -1,0 +1,252 @@
+{
+ "aliases": {
+  "BADDATA_FLAG": {
+   "class": "interpreted",
+   "description": "Bad data flag, Equinor interpretation"
+  },
+  "BS": {
+   "class": "measured",
+   "description": "Bit size"
+  },
+  "BVW": {
+   "class": "interpreted",
+   "description": "Bulk volume water, Equinor interpretation"
+  },
+  "CALI": {
+   "class": "measured",
+   "description": "Caliper"
+  },
+  "CARB_FLAG": {
+   "class": "interpreted",
+   "description": "Carbonate flag, Equinor interpretation"
+  },
+  "COAL_FLAG": {
+   "class": "interpreted",
+   "description": "Coal flag, Equinor interpretation"
+  },
+  "DELTA": {
+   "class": "interpreted",
+   "description": "NPHI minus PORD, Equinor interpretation"
+  },
+  "DRHO": {
+   "class": "measured",
+   "description": "Density correction"
+  },
+  "DT": {
+   "class": "measured",
+   "description": "Compressional sonic slowness"
+  },
+  "DTS": {
+   "class": "measured",
+   "description": "Shear sonic slowness"
+  },
+  "GR": {
+   "class": "measured",
+   "description": "Gamma ray"
+  },
+  "GRMAX": {
+   "class": "interpreted",
+   "description": "Gamma ray shale value, Equinor interpretation parameter"
+  },
+  "GRMIN": {
+   "class": "interpreted",
+   "description": "Gamma ray clean value, Equinor interpretation parameter"
+  },
+  "J": {
+   "class": "interpreted",
+   "description": "J-function, Equinor interpretation"
+  },
+  "KLHC_INT": {
+   "class": "interpreted",
+   "description": "Permeability, interval version (KLHC_INT), Equinor interpretation"
+  },
+  "KLOGH": {
+   "class": "interpreted",
+   "description": "Horizontal permeability, Equinor interpretation"
+  },
+  "KLOGH_NEW": {
+   "class": "interpreted",
+   "description": "Horizontal permeability, revised (geomod09 folder), Equinor interpretation"
+  },
+  "KLOGV": {
+   "class": "interpreted",
+   "description": "Vertical permeability, Equinor interpretation"
+  },
+  "M": {
+   "class": "interpreted",
+   "description": "Cementation exponent curve, Equinor interpretation parameter"
+  },
+  "N": {
+   "class": "interpreted",
+   "description": "Saturation exponent curve, Equinor interpretation parameter"
+  },
+  "NPHI": {
+   "class": "measured",
+   "description": "Neutron porosity (as delivered; unit kept from source)"
+  },
+  "PEF": {
+   "class": "measured",
+   "description": "Photoelectric factor"
+  },
+  "PERF_FLAG": {
+   "class": "interpreted",
+   "description": "Perforation flag, Equinor interpretation"
+  },
+  "PHIF": {
+   "class": "interpreted",
+   "description": "Final (effective) porosity, Equinor interpretation"
+  },
+  "PORD": {
+   "class": "interpreted",
+   "description": "Density porosity, Equinor interpretation"
+  },
+  "RACEHM": {
+   "class": "measured",
+   "description": "LWD attenuation resistivity channel RACEHM (not merged into RT)"
+  },
+  "RACELM": {
+   "class": "measured",
+   "description": "LWD attenuation resistivity channel RACELM (not merged into RT)"
+  },
+  "RD": {
+   "class": "measured",
+   "description": "Deep resistivity"
+  },
+  "RHOB": {
+   "class": "measured",
+   "description": "Bulk density"
+  },
+  "RHOFL": {
+   "class": "interpreted",
+   "description": "Fluid density, Equinor interpretation parameter"
+  },
+  "RHOMA": {
+   "class": "interpreted",
+   "description": "Matrix density, Equinor interpretation parameter"
+  },
+  "RM": {
+   "class": "measured",
+   "description": "Medium resistivity"
+  },
+  "ROP": {
+   "class": "measured",
+   "description": "Rate of penetration"
+  },
+  "RPCEHM": {
+   "class": "measured",
+   "description": "LWD phase-shift resistivity channel RPCEHM (not merged into RT)"
+  },
+  "RPCELM": {
+   "class": "measured",
+   "description": "LWD phase-shift resistivity channel RPCELM (not merged into RT)"
+  },
+  "RT": {
+   "class": "measured",
+   "description": "True formation resistivity (as delivered in the input file)"
+  },
+  "RW": {
+   "class": "interpreted",
+   "description": "Formation water resistivity, Equinor interpretation parameter"
+  },
+  "SAND_FLAG": {
+   "class": "interpreted",
+   "description": "Sand flag, Equinor interpretation"
+  },
+  "SW": {
+   "class": "interpreted",
+   "description": "Water saturation, Equinor interpretation"
+  },
+  "SWIRR": {
+   "class": "interpreted",
+   "description": "Irreducible water saturation, Equinor interpretation"
+  },
+  "TEMP": {
+   "class": "interpreted",
+   "description": "Calculated temperature, Equinor interpretation"
+  },
+  "VCARB": {
+   "class": "interpreted",
+   "description": "Carbonate volume, Equinor interpretation"
+  },
+  "VSH": {
+   "class": "interpreted",
+   "description": "Shale volume, Equinor interpretation"
+  }
+ },
+ "class_rule": "A curve read from a CPI, PETRO_COMPUTED_OUTPUT or KLOGH_NEW file is class 'interpreted' (interpreter: Equinor), whatever its alias. Otherwise the alias class applies (flags and parameter curves are interpreted). 'measured' covers wireline/LWD inputs.",
+ "map": {
+  "ABDCQF01": "unmapped",
+  "ABDCQF02": "unmapped",
+  "ABDCQF03": "unmapped",
+  "ABDCQF04": "unmapped",
+  "AC": "DT",
+  "BADDATA_FLAG": "BADDATA_FLAG",
+  "BS": "BS",
+  "BVW": "BVW",
+  "BWV": "unmapped",
+  "CALI": "CALI",
+  "CARB_FLAG": "CARB_FLAG",
+  "COAL_FLAG": "COAL_FLAG",
+  "DELTA": "DELTA",
+  "DEN": "RHOB",
+  "DRHO": "DRHO",
+  "DT": "DT",
+  "DTS": "DTS",
+  "GR": "GR",
+  "GRMAX": "GRMAX",
+  "GRMIN": "GRMIN",
+  "J": "J",
+  "KLHC_INT": "KLHC_INT",
+  "KLOGH": "KLOGH",
+  "KLOGH_NEW": "KLOGH_NEW",
+  "KLOGV": "KLOGV",
+  "M": "M",
+  "N": "N",
+  "NBGRCFM": "unmapped",
+  "NEU": "NPHI",
+  "NPHI": "NPHI",
+  "PEF": "PEF",
+  "PERF_FLAG": "PERF_FLAG",
+  "PHIF": "PHIF",
+  "PORD": "PORD",
+  "RACEHM": "RACEHM",
+  "RACELM": "RACELM",
+  "RD": "RD",
+  "RDEP": "RD",
+  "RHOB": "RHOB",
+  "RHOFL": "RHOFL",
+  "RHOMA": "RHOMA",
+  "RM": "RM",
+  "RMED": "RM",
+  "ROP": "ROP",
+  "ROP5_RM": "unmapped",
+  "RPCEHM": "RPCEHM",
+  "RPCELM": "RPCELM",
+  "RS": "unmapped",
+  "RT": "RT",
+  "RW": "RW",
+  "SAND_FLAG": "SAND_FLAG",
+  "SW": "SW",
+  "SWIRR": "SWIRR",
+  "TEMP": "TEMP",
+  "VCARB": "VCARB",
+  "VSH": "VSH"
+ },
+ "notes": {
+  "ABDCQF01": "Density quality channel of an LWD density tool (unit g/cm3); meaning not documented in the file, so not mapped.",
+  "ABDCQF02": "As ABDCQF01.",
+  "ABDCQF03": "As ABDCQF01.",
+  "ABDCQF04": "As ABDCQF01.",
+  "AC": "Composite file (15/9-19 SR), 'Sonic Transit Time (Slowness)', US/F; mapped to DT. Unit kept from source.",
+  "BWV": "One file, description '0', no unit. Possibly BVW, but the file does not say, so not merged.",
+  "DEN": "Composite file, 'Bulk Density', G/CC; mapped to RHOB.",
+  "NBGRCFM": "GR-type channel in API, source tool and meaning not documented, so not merged into GR.",
+  "NEU": "Composite file, 'Neutron Porosity', unit %; mapped to NPHI. Unit kept, no conversion.",
+  "RDEP": "Composite file, deep resistivity, OHMM; mapped to RD.",
+  "RMED": "Composite file, medium resistivity, OHMM; mapped to RM.",
+  "ROP5_RM": "Rate-of-penetration variant, no unit; smoothing and meaning not documented, so not merged into ROP.",
+  "RS": "Resistivity channel with unit UNKNOWN in one file; meaning not documented, so not merged into RM or RT."
+ },
+ "purpose": "VC-6 mnemonic table for the 31 approved Volve LAS files (G4.5c). Every source mnemonic maps to a canonical alias or to 'unmapped'. Source mnemonic and unit are kept in every export.",
+ "version": 1
+}

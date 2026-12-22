@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>From the drill to the car: a 3D journey of oil | Kerogenix</title>
+<meta name="description" content="Follow one parcel of oil in 3D, from the reservoir rock through drilling, the separator, the tanker and the refinery to a car engine. Nine stops, with sources.">
+<link rel="canonical" href="https://kerogenix.vercel.app/journey/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:title" content="From the drill to the car: a 3D journey of oil | Kerogenix">
+<meta property="og:description" content="Follow one parcel of oil in 3D, from the reservoir rock to a car engine. Nine stops.">
+<meta property="og:url" content="https://kerogenix.vercel.app/journey/index.html">
+<meta property="og:image" content="https://kerogenix.vercel.app/journey/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A refinery cut open: a furnace, a distillation column with its trays, and a glowing parcel of oil inside.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!--NAV-->
+<main id="main">
+<div class="wrap">
+ <header class="jr-head">
+  <p class="mono">The journey · Nine stops</p>
+  <h1>From the drill to the car, <span class="pale">with one parcel of oil.</span></h1>
+  <p class="serif">Follow the orange light from the rock to the engine. Press pause at any time, turn the model, or select the equipment for a short note.</p>
+ </header>
+ <iframe id="stage" class="jr-stage" src="stage.html?embed=1" title="3D journey from the reservoir to a car engine, with its own controls" allow="fullscreen"></iframe>
+ <p class="jr-help"><span>Drag to turn. Click the model once, then scroll to zoom. A simplified model, not to scale, and not a real field.</span> <a class="btn" href="stage.html">Open full window</a></p>
+</div>
+<section class="band" id="stops">
+ <div class="wrap">
+  <h2 class="head2">The nine stops, <span class="pale">in words.</span></h2>
+  <p class="serif">The same story without the 3D model, with every equipment note.</p>
+  <ol class="jr-stops">
+<!--STOPS-->
+  </ol>
+ </div>
+</section>
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2 class="head2">Sources <span class="pale">for the values shown.</span></h2>
+  <p class="serif">A note gives a value only where its source was read. An AI reviewer checked the models. No petroleum engineer has checked them yet.</p>
+  <ol class="sources">
+<!--SOURCES-->
+  </ol>
+ </div>
+</section>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Title block">
+   <div><span>Project</span><b>Kerogenix</b></div>
+   <div><span>Sheet</span><b>Journey</b></div>
+   <div><span>Title</span><b>Drill to car</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>As of</span><b>22 Dec 2026</b></div>
+  </div>
+  <p>Kerogenix is free for every petroleum engineering student. The 3D model is drawn with <a href="https://threejs.org">three.js</a> (<a href="three-license.txt">MIT licence</a>).</p>
+ </div>
+</footer>
+</body>
+</html>
