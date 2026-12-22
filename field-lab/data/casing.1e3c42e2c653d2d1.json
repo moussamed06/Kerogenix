@@ -3,8 +3,8 @@
  "datum": "metres along the well from the drill floor, 54.9 m above sea level",
  "basis": {
   "logged": "seen on a cement log",
-  "reported": "given in the report as the evaluated top; no cement log",
-  "calculated": "calculated from the volume pumped, not checked"
+  "reported": "given in the report as the evaluated top, often equal to the target; no cement log",
+  "theoretical": "the report’s theoretical top, mostly the target of the job; not checked"
  },
  "sources": {
   "daily_reports_sha256": "e8b9477764d278a3910267e00d2987edd5cf10497b5d7588574dee23ae1eec40",
@@ -40,7 +40,8 @@
       "daily_last_casing": 251.0,
       "well_database": 251.0
      },
-     "hole_base": 258.0
+     "hole_base": 258.0,
+     "note": "The day after the first cement job, a second one was pumped near the seabed. No cement top is given."
     },
     {
      "kind": "casing",
@@ -121,7 +122,8 @@
       "daily_last_casing": 3113.0,
       "well_database": 3113.0
      },
-     "hole_base": 3114.0
+     "hole_base": 3114.0,
+     "note": "A cement log run in 2016 found good cement from 2,660 to 2,671 m and from 2,895 to 2,960 m. No top is given, so none is drawn."
     },
     {
      "kind": "liner",
@@ -181,9 +183,10 @@
       "15_9_F_12_2007_09_09"
      ],
      "about": [
-      1604
+      1604,
+      2401.7
      ],
-     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 798 m of 9 5/8 inch pipe was run below it.",
+     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 798 m of 9 5/8 inch pipe was run below it. The lower end is worked out too: 2.7 m of pipe was pushed into the liner top.",
      "name": "10 3/4\" x 9 5/8\""
     }
    ]
@@ -285,7 +288,7 @@
      "hole_base": 2281.0,
      "cement": {
       "top": 1701,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
       "page": 57
      }
@@ -327,7 +330,7 @@
      "hole_base": 2788.0,
      "cement": {
       "top": 2383,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-14/FWR_Drilling_F14.pdf",
       "page": 59
      }
@@ -380,10 +383,10 @@
        "od_in": 30.0,
        "top": 140.1,
        "base": 202.3,
-       "id_in": 27.0,
-       "lb_ft": 457.0,
-       "grade": "X-56",
-       "thread": "GE Vetco RL-4 HC DS "
+       "id_in": 28.0,
+       "lb_ft": 309.7,
+       "grade": "X-52",
+       "thread": "ABB ST-2 FB"
       }
      ],
      "source": "pipe list",
@@ -465,7 +468,7 @@
      "hole_base": 2577.0,
      "cement": {
       "top": 2270,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
       "page": 130
      }
@@ -504,7 +507,7 @@
       140,
       629
      ],
-     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 2,563 m of 9 5/8 inch pipe was run below it. The final well report draws it at about 600 m. The top is taken as the wellhead.",
+     "note": "Read from the text of the daily reports, not from a pipe list. The change of size is worked out: 2,563 m of 9 5/8 inch pipe was run below it. The final well report draws it at about 616 m. The top is taken as the wellhead.",
      "name": "10 3/4\" x 9 5/8\"",
      "check": {
       "daily_last_casing": 3192.5,
@@ -516,7 +519,7 @@
       "basis": "logged",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-11 B/COMPLETION_REPORT_2.PDF",
       "page": 135,
-      "note": "Planned at 2,792 m. The log rates the bond good from 2,679 to 2,735 m and poorer below."
+      "note": "The target was 2,792 m. On the log, good and poor stretches alternate from 2,679 m down to 3,180 m."
      }
     },
     {
@@ -585,12 +588,12 @@
      "hole_base": 226.0,
      "cement": {
       "top": 144,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 C/COMPLETION_REPORT_1.PDF",
       "page": 68,
       "note": "The report says that cement reached the seabed."
      },
-     "note": "The final report of F-15 gives 274.6 m. That is 54.0 m deeper, the height of the drill floor, which looks to have been added twice."
+     "note": "The final report of F-15 gives 274.6 m. That is 54.0 m deeper: the height of the drill floor as that report has it, which looks to have been added twice."
     },
     {
      "kind": "casing",
@@ -653,7 +656,7 @@
      "hole_base": 2618.0,
      "cement": {
       "top": 2312,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
       "page": 73
      },
@@ -696,7 +699,7 @@
      "hole_base": 3299.0,
      "cement": {
       "top": 2999,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
       "page": 77
      }
@@ -729,7 +732,7 @@
      "hole_base": 4685.0,
      "cement": {
       "top": 3198,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-15 D/COMPLETION_REPORT_1.PDF",
       "page": 81,
       "note": "The report says that the pressure test of the liner after this job failed."
@@ -795,7 +798,7 @@
      "hole_base": 1355.0,
      "cement": {
       "top": 140,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-1/FWR_DRILLING_NO 15_9-F-1 F-1 A and F-1 B.pdf",
       "page": 95
      }
@@ -828,7 +831,7 @@
      "hole_base": 2514.0,
      "cement": {
       "top": 2207,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
       "page": 59
      }
@@ -870,10 +873,11 @@
      "hole_base": 3056.0,
      "cement": {
       "top": 2747,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
       "page": 63
-     }
+     },
+     "note": "A drawing in the completion report rounds the change of size to about 600 m."
     },
     {
      "kind": "liner",
@@ -903,7 +907,7 @@
      "hole_base": 4094.0,
      "cement": {
       "top": 2940,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-1 C/COMPLETION_REPORT_1.PDF",
       "page": 68
      }
@@ -1019,7 +1023,8 @@
       "basis": "reported",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
       "page": 56
-     }
+     },
+     "note": "The final well report gives the change of size at 596 m."
     },
     {
      "kind": "liner",
@@ -1046,7 +1051,14 @@
       "daily_last_casing": 3508.0,
       "well_database": 3508.0
      },
-     "hole_base": 3510.0
+     "hole_base": 3510.0,
+     "cement": {
+      "top": 2661,
+      "basis": "theoretical",
+      "document": "Well_logs/14.DIV. REPORTS/15_9-F-4/COMPLETION_REPORT_1.PDF",
+      "page": 61,
+      "note": "Read from a well drawing dated five days before the job, so it is the plan."
+     }
     }
    ]
   },
@@ -1118,7 +1130,7 @@
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/COMPLETION_REPORT_1.PDF",
       "page": 42
      },
-     "note": "The top joints, above this depth, are wider pipe (20 inch) that the pipe list leaves out."
+     "note": "The top joints, above this depth, are wider pipe (20 inch) that the pipe list leaves out. The cement around them is not drawn."
     },
     {
      "kind": "casing",
@@ -1160,7 +1172,8 @@
       "basis": "reported",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/COMPLETION_REPORT_1.PDF",
       "page": 45
-     }
+     },
+     "note": "The pipe list leaves a gap: 10 3/4 inch ends at 604 m and 9 5/8 inch starts at 610 m. The final well report gives 604 m for both, and the drawing follows it."
     },
     {
      "kind": "liner",
@@ -1190,7 +1203,7 @@
      "hole_base": 3792.0,
      "cement": {
       "top": 2809,
-      "basis": "calculated",
+      "basis": "theoretical",
       "document": "Well_logs/14.DIV. REPORTS/15_9-F-5/15_9_F_5_FWR_Completion.doc"
      }
     }

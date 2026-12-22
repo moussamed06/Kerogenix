@@ -170,8 +170,9 @@ try {
   for (const k of ['states', 'labels', 'burial_labels', 'log_labels', 'sim_chart_labels', 'sim_banner']) results[k] = Object.fromEntries(states.filter(([n]) => n in results[k]).map(([n]) => [n, results[k][n]])) // file order, not finish order
 
   // Keyboard: Tab reaches the 3D view; arrows change the picture; Home restores it. Reduced motion keeps the scene still.
+  // The quality is fixed (tier=1): otherwise a software-rendered machine can fail the start-up speed test and swap the 3D view for the drawing half-way.
   {
-    const { ctx, page } = await open(DESK, 'light', '?shot=1&motion=reduce')
+    const { ctx, page } = await open(DESK, 'light', '?shot=1&motion=reduce&tier=1')
     let reached = false
     for (let i = 0; i < 120 && !reached; i++) { await page.keyboard.press('Tab'); reached = await page.evaluate(() => document.activeElement?.classList.contains('fl-canvas') ?? false) }
     const snap = async () => { await page.waitForTimeout(600); return (await page.locator('.fl-canvas canvas').screenshot()).toString('base64') }

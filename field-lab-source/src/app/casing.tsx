@@ -53,28 +53,28 @@ export function CasingView({ data, w }: { data: Labelled<CasingDoc>; w: FieldWel
   return (
     <>
       <figure className="fl-sc-fig">
-        <figcaption className="mono"><i className={swatchFor(REGISTRY.casing_strings)} aria-hidden="true" /> {CLASS_TEXT.measured}. The steel pipes of {w.id} as built, straightened out. Depth is to scale; <b>widths are drawn far too wide</b>. The plugs set in 2016 are not drawn.</figcaption>
+        <figcaption className="mono"><i className={swatchFor(REGISTRY.casing_strings)} aria-hidden="true" /> {CLASS_TEXT.measured}. The steel pipes of {w.id} as built, straightened out. Depth is to scale; <b>widths are drawn far too wide</b>. In 2016 the wells were plugged, and some upper pipes were cut and pulled: that is not drawn.</figcaption>
         <CasingSvg c={c} td={td} hugin={hugin} />
       </figure>
       <ul className="fl-sc-key mono">
         <li><svg width="26" height="14" aria-hidden="true" className="fl-cas"><line className="key-pipe" x1="13" x2="13" y1="0" y2="14" /></svg><span>Steel pipe. The small triangle is its shoe, the lower end.</span></li>
-        <li><svg width="26" height="14" aria-hidden="true" className="fl-cas"><rect width="26" height="14" fill={`url(#cas-${c.id.replace(' ', '')}h)`} /></svg><span><i className={swatchFor(REGISTRY.cement_tops)} aria-hidden="true" /> {CLASS_TEXT.interpreted}. Cement. Its top is mostly calculated, not measured: see the table. Where no top is reported, no cement is drawn.</span></li>
+        <li><svg width="26" height="14" aria-hidden="true" className="fl-cas"><rect width="26" height="14" fill={`url(#cas-${c.id.replace(' ', '')}h)`} /></svg><span><i className={swatchFor(REGISTRY.cement_tops)} aria-hidden="true" /> {CLASS_TEXT.interpreted}. Cement. Its top is mostly the target of the job, not a measurement: see the table. Where no top is reported, no cement is drawn.</span></li>
         <li><svg width="26" height="14" aria-hidden="true" className="fl-cas"><rect className="hole" x=".5" y=".5" width="25" height="13" /></svg><span>Drilled hole</span></li>
       </ul>
       <div className="fl-cas-t" tabIndex={0} role="region" aria-label={`Table of the pipes of ${w.id}`}>
         <table className="fl-geo-t mono"><caption>{w.name}: pipes in the order they went in. Depths in metres along the well from the drill floor.</caption>
           <thead><tr><th scope="col">Pipe</th><th scope="col">Top</th><th scope="col">Shoe</th><th scope="col">Shoe below sea level</th><th scope="col">Cement top</th><th scope="col">Date reported</th><th scope="col">Shoe depth found in</th></tr></thead>
           <tbody>{c.strings.map((s) => { const ab = (v: number) => (s.about?.includes(v) ? 'about ' : '')
-            return <tr key={s.date + s.name}><th scope="row">{s.name}<br />{s.kind}</th><td>{ab(topOf(s))}{num(topOf(s))}</td><td>{num(shoe(s))}</td><td>{below(shoe(s))}</td>
+            return <tr key={s.date + s.name}><th scope="row">{s.name}<br />{s.kind}</th><td>{ab(topOf(s))}{num(topOf(s))}</td><td>{ab(shoe(s))}{num(shoe(s))}</td><td>{below(shoe(s))}</td>
               <td>{s.cement ? <>{num(s.cement.top)}<br />{s.cement.basis}</> : s.kind === 'tie-back' ? 'not cemented in this record' : 'not reported'}</td><td>{day(s.date)}</td><td>{agreement(s)}</td></tr> })}</tbody></table></div>
       <details className="fl-log-text"><summary className="mono">Steel of each pipe</summary>
         <div className="fl-cas-t" tabIndex={0} role="region" aria-label={`Table of the steel of ${w.id}`}><table className="fl-geo-t mono"><caption>As the pipe lists give it. A dash means that the list is missing.</caption>
           <thead><tr><th scope="col">Pipe</th><th scope="col">From, m</th><th scope="col">To, m</th><th scope="col">Inside, inch</th><th scope="col">Weight, lb/ft</th><th scope="col">Grade</th><th scope="col">Thread</th></tr></thead>
           <tbody>{c.strings.flatMap((s) => s.segments.map((g) => <tr key={s.date + g.od_in}><th scope="row">{num(g.od_in, 3)} inch</th><td>{num(g.top)}</td><td>{num(g.base)}</td><td>{g.id_in ?? '–'}</td><td>{g.lb_ft ?? '–'}</td><td>{g.grade ?? '–'}</td><td>{g.thread ?? '–'}</td></tr>))}</tbody></table></div>
-        <p className="mono fl-note">Where a pipe has short pieces of another make, the table gives the make of most of its length.</p></details>
+        <p className="mono fl-note">Where a pipe is made of more than one type of steel or weight, the table gives the type that makes up most of its length.</p></details>
       <ul className="mono fl-note fl-cas-n">
         {[...new Set(c.strings.map((s) => s.kind))].map((k) => <li key={k}>{KIND_TEXT[k]}.</li>)}
-        <li>Cement top, “logged”: {data.value.basis.logged}. “Reported”: {data.value.basis.reported}. “Calculated”: {data.value.basis.calculated}.</li>
+        <li>Cement top, “logged”: {data.value.basis.logged}. “Reported”: {data.value.basis.reported}. “Theoretical”: {data.value.basis.theoretical}.</li>
         {bores.length > 0 && <li>{w.id} was drilled as a side branch. Its upper pipes were set in {bores.join(' and ')}.</li>}
         {notes.map((t) => <li key={t}>{t}</li>)}
         <li>The records are all the operator’s own. That they agree shows careful copying, not separate measurements.</li>

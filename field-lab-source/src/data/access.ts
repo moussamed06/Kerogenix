@@ -410,7 +410,7 @@ export async function loadField(opts: LoadOpts = {}): Promise<Labelled<FieldDoc>
 // ---- casing (M2b) --------------------------------------------------------------------------------------------------------
 /** Throws DataError unless the export holds the seven wells, each with strings that get narrower and deeper as this build expects. */
 export function validateCasing(d: unknown): asserts d is CasingDoc {
-  const c = d as CasingDoc, bad = (t: string): never => { throw new DataError(`casing data: ${t}`) }, basis = ['logged', 'reported', 'calculated']
+  const c = d as CasingDoc, bad = (t: string): never => { throw new DataError(`casing data: ${t}`) }, basis = ['logged', 'reported', 'theoretical']
   if (!c || c.version !== 1 || !basis.every((b) => typeof c.basis?.[b as keyof CasingDoc['basis']] === 'string')) bad('header')
   if (!Array.isArray(c.wells) || c.wells.map((w) => w.id).join() !== WELL_IDS.join()) bad('wells')
   for (const w of c.wells) {

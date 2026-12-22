@@ -52,7 +52,12 @@ def segments(ps):
     """Joints of one outside diameter joined into one segment; its data are those of the pipe that makes up most of its length."""
     out = []
     for od in sorted({p["od_in"] for p in ps}, reverse=True):
-        q = sorted((p for p in ps if p["od_in"] == od), key=lambda p: p["top"])
+        q = []  # a report can hold two tallies of one string (F-11, 30"): keep the finer one, drop pieces that lie on kept ones
+        for p in sorted((p for p in ps if p["od_in"] == od), key=lambda p: p["base"] - p["top"]):
+            on = sum(max(0, min(p["base"], k["base"]) - max(p["top"], k["top"])) for k in q)
+            if on < 0.5 * (p["base"] - p["top"]):
+                q.append(p)
+        q.sort(key=lambda p: p["top"])
         gap = max([b["top"] - a["base"] for a, b in zip(q, q[1:])] or [0])
         assert gap < 0.5, (od, gap)
         kinds = collections.Counter()
