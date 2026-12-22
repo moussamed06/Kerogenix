@@ -5,7 +5,7 @@ numpy==2.5.3
 pandas==3.0.5
 pyproj==3.8.0
 scipy==1.18.1
-pytest==9.1.1
+pytest==9.2.0
 # Transitive dependency pinned so the owner's licence approval (certifi, MPL-2.0, G45-0-L1) matches what is installed.
 certifi==2026.11.20
 # G4.5c well-log reader (MIT licence, VC-1). dlisio (LGPL-3.0) is not used in this repository: DLIS files are read by pipeline/dlis_reader.py.
