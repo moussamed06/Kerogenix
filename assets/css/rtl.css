@@ -31,7 +31,6 @@ html[dir=rtl] nav.top .links{margin-left:0;margin-right:auto}
 html[dir=rtl] .menu-btn{margin-left:0;margin-right:auto}
 html[dir=rtl] .theme-sw{margin-left:0;margin-right:10px}
 html[dir=rtl] .theme-sw button+button{border-left:0;border-right:1px solid var(--ink)}
-html[dir=rtl] .copy{border-right:0;border-left:1px solid var(--edge)}
 html[dir=rtl] .tb div{border-right:0;border-left:1px solid var(--edge)}
 html[dir=rtl] .tb div:last-child{border-left:0}
 html[dir=rtl] .rev th,html[dir=rtl] .rev td,html[dir=rtl] .idx th{text-align:right}
@@ -47,9 +46,6 @@ html[dir=rtl] .lang-sw{margin-inline-start:10px}
  html:not(.js)[dir=rtl] nav.top .links{margin-right:0}
 }
 html[dir=rtl].js nav.top.compact .links a[aria-current=page]{box-shadow:inset -3px 0 0 var(--blue);padding-left:4px;padding-right:12px}
-@media(max-width:900px){
- html[dir=rtl] .copy{border-left:0}
-}
 @media(max-width:600px){
  html[dir=rtl] .tb div{border-left:1px solid var(--edge)}
  html[dir=rtl] .tb div:nth-child(2n){border-left:0}

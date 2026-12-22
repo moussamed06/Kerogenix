@@ -73,8 +73,16 @@ nav.top .links .home-l{display:none}
 .zones{position:absolute;display:flex;justify-content:space-around;font:400 11px var(--mono);color:var(--sec)}
 .zones.t{top:3px;left:22px;right:22px}.zones.b{bottom:3px;left:22px;right:22px}
 .zones.l,.zones.r{flex-direction:column;top:22px;bottom:22px}.zones.l{left:7px}.zones.r{right:7px}
-.inner{border:1px solid var(--ink);background:var(--bg);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px;border-right:1px solid var(--edge)}
+.inner{border:1px solid var(--ink);background:var(--bg);}
+.copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px;border-bottom:1px solid var(--edge)}
+/* wide screens: title on one side, text on the other, and the drawing across the full sheet below, so neither leaves a hole */
+@media(min-width:901px){
+ .copy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;gap:0 clamp(32px,4vw,64px);padding:clamp(24px,3vw,40px)}
+ .copy>*{grid-column:2;margin:0 0 20px}
+ .copy>.mono:first-child{grid-column:1/-1;margin-bottom:16px!important}
+ .copy>h1{grid-column:1;grid-row:2/-1;margin:0;font-size:clamp(36px,3.9vw,52px)}
+ .copy>:last-child{margin-bottom:0}
+}
 .draw{padding:12px 12px 0;display:flex;flex-direction:column;justify-content:space-between}
 .draw svg{width:100%;height:auto;display:block}
 .dwg-scroll{overflow-x:auto;overscroll-behavior-x:contain}
@@ -145,9 +153,8 @@ footer.site{padding:32px 0 48px;color:var(--sec);font-size:14px}
 footer.site .tb{border:1px solid var(--ink);margin-bottom:20px;background:var(--bg)}
 footer.site p{max-width:760px}
 
+@media(max-width:1200px){.rev td.n{white-space:normal}}
 @media(max-width:900px){
- .inner{grid-template-columns:minmax(0,1fr)}
- .copy{border-right:0;border-bottom:1px solid var(--edge)}
  .chap{grid-template-columns:minmax(0,1fr)}
  .tb.five{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tb.five div{border-bottom:1px solid var(--edge)}
