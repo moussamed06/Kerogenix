@@ -1,0 +1,210 @@
+"""Builds kerogenix-portfolio.html; make.mjs prints it to PDF. Run: python3 docs/portfolio/build.py && node docs/portfolio/make.mjs"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import figures as F
+
+CSS = '''
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.ttf) } @font-face { font-family: Inter; font-weight: 600; src: url(fonts/Inter-SemiBold.ttf) }
+@font-face { font-family: 'Inter Display'; font-weight: 300; src: url(fonts/InterDisplay-Light.ttf) } @font-face { font-family: 'Inter Display'; src: url(fonts/InterDisplay-Regular.ttf) }
+@page { size: 210mm 297mm; margin: 0 } * { box-sizing: border-box; margin: 0 }
+body { font: 400 9.1pt/1.56 Inter, sans-serif; color: #1f1f1d; background: #fcfcfb; -webkit-print-color-adjust: exact;  }
+.p { position: relative; width: 210mm; height: 297mm; padding: 30mm 18mm 22mm; overflow: hidden; break-after: page; background: #fcfcfb; display: flex; flex-direction: column }
+.p:last-child { break-after: auto }
+.hd { position: absolute; top: 12mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #5b5a55; border-top: .25mm solid #1f1f1d; padding-top: 1.8mm }
+.hd b { color: #1f1f1d; font-weight: 600 } .ft { position: absolute; bottom: 10mm; right: 18mm; font-size: 7.4pt; color: #5b5a55 }
+h1, h2 { font-family: "Inter Display", Inter, sans-serif; font-weight: 300; letter-spacing: -.021em; text-wrap: balance }
+h2 { font-size: 27pt; line-height: 1.12; max-width: 160mm; margin-bottom: 6mm } b { font-weight: 600 } h3 { font-size: 9.1pt; font-weight: 600; margin-bottom: .8mm }
+p + p { margin-top: 2.4mm } .two > p, .three > p { margin-top: 0 } .big { font-size: 8.8pt; line-height: 1.5 } .big td { padding: 2.5mm 4mm 2.5mm 0 } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm } .lead { font: 400 12pt/1.5 "Inter Display", Inter; max-width: 150mm; margin-bottom: 7mm; text-wrap: pretty }
+figure { margin: 6mm 0 } figcaption { font-size: 7.4pt; line-height: 1.5; color: #5b5a55; margin-top: 2.2mm; max-width: 160mm } figcaption b { color: #1f1f1d; font-weight: 600 } .fig { display: block; font-family: Inter, sans-serif }
+table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.45 } th { text-align: left; font-weight: 600; border-bottom: .25mm solid #1f1f1d; padding: 0 3mm 1.4mm 0; vertical-align: bottom } td { border-bottom: .15mm solid #c9c7c0; padding: 1.7mm 3mm 1.7mm 0; vertical-align: top } .n { text-align: right; font-variant-numeric: tabular-nums } td:last-child, th:last-child { padding-right: 0 }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 6mm } .nums div { border-top: .25mm solid #1f1f1d; padding: 2mm 0 5mm } .nums b { display: block; font: 300 20pt/1.2 "Inter Display", Inter; letter-spacing: -.02em } .nums span { font-size: 7.8pt; line-height: 1.4; display: block; color: #5b5a55 }
+.toc { font-size: 9.1pt } .toc td { padding: 1.35mm 0 } .push { margin-top: auto } .shot { width: 100%; display: block } .cls td:first-child { width: 30mm; font-weight: 600 }
+.cover { padding: 0; } .cover .t { padding: 16mm 18mm 0; height: 87mm } .cover h1 { font-size: 62pt; line-height: 1; letter-spacing: -.035em } .cover .s { font: 400 13.5pt/1.4 "Inter Display", Inter; margin-top: 5mm; max-width: 140mm } .cover .m { position: absolute; top: 72mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 8pt; color: #5b5a55 } .cover svg { position: absolute; bottom: 0; left: 0 }
+.src { font-size: 7.6pt; line-height: 1.5; columns: 2; column-gap: 9mm; padding-left: 5mm } .src li { break-inside: avoid; margin-bottom: 1.5mm; overflow-wrap: anywhere }
+'''
+pages, toc = [], []
+def page(part, title, body, short=None):
+    pages.append((part, title, body)); toc.append((short or title, len(pages) + 1))
+fig = lambda s, cap: f'<figure>{s}<figcaption>{cap}</figcaption></figure>'
+img = lambda *a: f'<img class="shot" alt="" src="{F.shot(*a)}">'
+def tab(head, rows, num=(), cls=''):
+    c = lambda i: ' class="n"' if i in num else ''
+    return f'<table class="{cls}"><thead><tr>' + ''.join(f'<th{c(i)}>{h}</th>' for i, h in enumerate(head)) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td{c(i)}>{v}</td>' for i, v in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table>'
+
+G, E, D = 'The geology', 'The engineering', 'Position and direction'
+
+page('The project', 'One real oil field, open to every student', f'''
+<div class="two"><div><p>Volve is an oil field in the Norwegian North Sea. It produced from 2008 to 2016. In 2018 its operator, Equinor, and the licence partners released about 40,000 files from it, so that students could train on real data [1, 2].</p>
+<p>The files are open, but they are not easy to open. They come in the formats of professional software: survey databases, interpretation grids, well logs, and the binary output of a reservoir simulator. A student needs the software, and the experience, before seeing anything.</p>
+<p>Kerogenix removes that step. Its Digital Field Lab reads the source files, checks them, and puts the field in a web page. The student turns the reservoir, follows seven wells down to it, plays nine years of production month by month, and compares the operator's simulation with what was measured.</p></div>
+<div>{F.location()}<p style="font-size:7.4pt;line-height:1.5;color:#5b5a55;margin-top:2.2mm"><b style="color:#1f1f1d">Figure 1.</b> Location. Distances run to the nearest land, from the full coastline. WGS 84 / UTM 31N. Sources: Natural Earth; Norwegian Offshore Directorate.</p></div></div>
+<div class="two" style="margin-top:8mm"><div><h3>The website</h3><p>Kerogenix began as a free guide for petroleum engineering students: seven specialties, tools, careers, countries, a glossary, flashcards, a quiz, calculators and a book. It has page sets in English, French, Arabic, German and Spanish. The home page is itself a well: as the reader scrolls, the bit goes down and each chapter opens at a casing shoe.</p></div>
+<div><h3>The Digital Field Lab</h3><p>The Field Lab is the technical centre of the project and the subject of this document. Its first milestone is built, tested and independently reviewed. It has not been merged into the public site yet. That step waits for the author's decision and for the human checks listed on page LIMITS.</p></div></div>
+<div style="margin-top:14mm">{tab(['Volve in brief', ''], [['Position', '58.44° N, 1.89° E; 196.5 km from Norway, 234.2 km from the United Kingdom'], ['Water depth at the platform', '91 m'], ['Reservoir', 'Hugin Formation, sandstone; its top is 2,818 m below sea level at well F-12'], ['Production', '10.07 million Sm³ of oil by the regulator’s figures, 2008 to 2016'], ['Wells in the lab', 'Five oil producers and two water injectors, one of which also produced for 129 days in 2016']], cls='cls')}</div>''', 'The project and the field')
+
+page(G, 'From an ancient coast to 2.8 kilometres down', f'''
+<div class="two"><p>The Hugin Formation is dated from the early Bathonian to the early Oxfordian, about 168 to 158 million years ago [3]. At F-12 it is overlain by the Heather Formation, then by Cretaceous and Paleocene chalk, and by more than two kilometres of mostly shale and sand laid down since.</p>
+<p>We computed how it was buried. Each younger layer is removed in turn and the rocks below are allowed to expand, using published porosity and depth constants for shale, sand and chalk [4]. The calculation returns today’s well picks within 0.15 m, which tests its bookkeeping, not its geology.</p></div>
+{fig(F.burial(), '<b>Figure 2.</b> Left: units at F-12, to scale. Right: a computed scenario, not Volve data. Blue band: Hugin; grey lines: bases of the other units; depth below the sea floor of the time. Dots: sand. Dashes: shale. Bricks: chalk. It is the least possible burial: no erosion is modelled, and water depth, sea level and isostasy are left out. Class: computed by Kerogenix from interpreted picks (Equinor) and published ages [3].')}
+<div class="two push"><div><h3>What it shows</h3><p>The reservoir stayed shallow for most of its life. In this scenario it was only 332 m deep 72 million years ago. Most of its burial came later, under the last of the chalk, the Paleocene sands and the thick Hordaland and Nordland groups.</p></div>
+<div><h3>What was left out</h3><p>No primary source was found for the temperature of the field or for its heat flow. The lab therefore shows no maturity history and no migration path. Regional source-rock values are shown, and are named as regional [5].</p></div></div>''', 'Stratigraphy and burial')
+
+page(G, 'The reservoir, its thickness and its faults', f'''
+<div class="two"><p>Equinor mapped the top and the base of the Hugin on the same seismic grid, with a node every 12.5 m. Their difference is the reservoir’s vertical thickness. We subtract node by node, with no smoothing and no interpolation.</p>
+<p>At 1,301 of the 36,875 nodes the base lies above the top, which is impossible in the ground. We did not hide it. For 1,264 of them the two horizons already cross in two-way time, so the cause is the interpretation near a fault, not the depth conversion.</p></div>
+{fig(F.thickness(), '<b>Figure 3.</b> True vertical thickness of the Hugin in the 2.4 km scene block, with fault traces and well paths seen from above. Red marks negative values, kept as they are. Not stratigraphic thickness. ED50 / UTM 31N; grid north is up. Class: interpreted (Equinor); difference, traces and paths computed by Kerogenix.')}
+<div class="two push"><div><h3>Faults</h3><p>The fault file holds 1,767 sticks, the short lines an interpreter draws on seismic sections, under 66 fault names. The lab crosses each fault with the horizon in two-way time and reads the depth from the operator’s own depth grid. No velocity model has to be invented. The traces are labelled “not all faults are mapped”.</p></div>
+<div><h3>Tie to the wells</h3><p>All 26 sound picks inside the block fall within 6.93 m of their surface. The test is a check of consistency and position, not independent proof: such surfaces are usually tied to the same picks. Picks marked as faulted or not reached miss by up to 71 m and are listed, never moved.</p></div></div>''', 'Thickness and faults')
+
+page(G, 'Reading the rock along one well', f'''
+<div class="two"><p>Well logs are the closest look at the reservoir. In F-12 the gamma ray drops in the clean sand, and the resistivity is high where oil fills the pores. The lab draws the measured curves and Equinor’s own interpretation side by side, and says which is which.</p>
+<p>Kerogenix computes no porosity, saturation or permeability. A test scans the code for such formulas and fails if one appears. Interpreted curves are Equinor’s and carry that name.</p></div>
+{fig(F.logs(), '<b>Figure 4.</b> F-12 through the Hugin, shaded. Depth in metres along the well (MD), from the drill floor at 54.9 m above sea level. Density and neutron scales run in opposite directions, as is usual. Classes: measured, and interpreted by Equinor, as marked above each track.')}
+<div class="two push"><div><h3>A gate for depth</h3><p>A log is only as good as its depth reference. Two heights for the drill floor are in circulation for these wells, 54.0 and 54.9 m. Of 31 log files, 13 state 54.9 m, and 7 could be shown to use it from their own ties to the picks. The other 11 stay out of the lab, because their reference is not known.</p></div>
+<div><h3>False data found</h3><p>The gamma ray of F-12 ends with 4,448 samples of exactly 100.669 API, which run below the bottom of the well. That is padding, not rock. The pipeline finds such runs, blanks them and records what it removed. The lab tells the reader.</p></div></div>''', 'Well logs')
+
+page(G, 'Nine years of production, well by well', f'''
+<div class="two"><p>Two wells, F-12 and F-14, gave most of the oil. As water moved in, its share of the liquid rose, and the later wells F-11 B, F-15 D and F-1 C were drilled into what was left. Water was injected through F-4 and F-5 to hold the pressure.</p>
+<p>In the lab one slider moves the whole field through these months: wells appear when completed and go when plugged, arrows show flow in or out, and the charts follow.</p></div>
+{fig(F.production(), '<b>Figure 5.</b> Oil rate and water cut at surface conditions. Class: measured for the field; the split between wells is allocated by the operator. Source: Volve production data, Equinor; charts by Kerogenix.')}
+<div class="push"><h3 style="margin-bottom:2.4mm">Checked against the regulator’s yearly figures</h3>{tab(['Difference, file against regulator', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016'], [['Oil, %', '−0.09', '−1.13', '−0.02', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00'], ['Gas, %', '<b>+13.72</b>', '−1.15', '−0.02', '0.00', '0.00', '0.00', '−0.61', '0.00', '−0.12']], num=range(1, 10))}
+<p style="margin-top:3.4mm">The 2008 gas figure stands out and its cause is not known. The file’s gas-oil ratio is smooth through that year, which points to how start-up gas was booked, but that is not proven. In 2009 the missing gas and oil have the same ratio as the field, as if one producing well were absent. The likely candidate is F-15 C, which the regulator lists and the file does not. The lab shows both differences.</p></div>''', 'Production history')
+
+page(G, 'The operator’s model against the measurements', f'''
+<div class="two"><p>Equinor delivered a full reservoir simulation with the data. The lab shows it whole: 183,545 cells, three properties, 29 dates. It is always marked “Simulation model output, not measurement”.</p>
+<p>The oil rate cannot be used to judge this model. Its wells are told to produce the measured volumes, so agreement there is built in. Water cut, gas-oil ratio and pressure are free to be wrong, and those are what we compare.</p></div>
+{fig(F.match(), '<b>Figure 6.</b> Five producers, monthly. Black: measured. Blue: simulated by Equinor’s model. Pressure is not like for like: the model gives it at a reference depth, the file does not state the depth of the gauges. Pressure axis cut at 100 and 400 bar. The F-12 gauge stops in October 2010.')}
+<div class="push">{tab(['RMS difference, mean bias', 'F-12', 'F-14', 'F-11 B', 'F-15 D', 'F-1 C'], [['Water cut, fraction', '0.075, +0.013', '0.030, −0.022', '0.051, −0.001', '0.181, +0.137', '0.213, −0.163'], ['Gas-oil ratio, Sm³/Sm³', '10.4, −3.1', '12.8, −7.8', '26.3, −25.8', '27.2, −23.9', '6.1, −2.2'], ['Bottom-hole pressure, bar', '17.4, +12.9', '17.4, +13.1', '34.2, +12.2', '52.6, +40.8', '81.5, +81.0']], num=range(1, 6))}
+<p style="margin-top:3.4mm">The match is good in the early wells and poorer in the late ones, F-15 D and F-1 C. For a student that is the lesson: a model tuned to past wells can still miss the next one.</p></div>''', 'Model against measurement')
+
+page(G, 'A check that failed, and is shown', f'''
+<div class="two"><p>Before the model went into the lab we set a condition: the top of its grid should match Equinor’s mapped Top Hugin, with a median difference of 10 m or less. It does not. The median size is 15.2 m.</p>
+<p>The large differences are not scattered. They lie along the north-west and north edges and in the south-east corner. In the middle of the block the two mostly agree. Both surfaces are Equinor’s, and we do not say which is right, or why they differ.</p></div>
+{fig(F.vd7_map(), '<b>Figure 7.</b> Model grid top minus the official Top Hugin surface, 2,333 grid columns. Red: the model is deeper. Blue: the model is shallower. White strips hold no column centre. ED50 / UTM 31N, metres. Simulation model against interpreted surface, both Equinor; comparison by Kerogenix. This map is also the cover.')}
+<div class="two push"><div><h3>What follows from it</h3><p>The model was accepted with conditions. While it is on screen the lab hides the mapped surface, never calls the model’s top “Top Hugin”, and states the difference in the legend. The threshold was not moved to turn a failure into a pass.</p></div>
+<div><h3>Why this page exists</h3><p>A display that looks exact is easily believed. In this project a failed check is published with its size and its place on the map, so that a reader can judge how far to trust the picture.</p></div></div>''', 'A failed check')
+
+page(E, 'Every value can be traced to a file', f'''
+<div class="two"><p>The lab is two programs. A Python pipeline runs on the source files and writes small, checked data files. A TypeScript application draws them in the browser. No server computes anything while the student works.</p>
+<p>The rule between them is strict: the application may show only what the pipeline published, and each object on screen must name its entry in a register of data. If a name is missing, the tests fail.</p></div>
+{fig(F.flow(), '<b>Figure 8.</b> The path of the data. A file’s name contains the hash of its content, so a changed or damaged file cannot pass for the original.')}
+<h3 style="margin:4mm 0 2.4mm">Five classes of data, marked on screen by shape and word, never by colour alone</h3>
+{tab(['Class', 'Meaning', 'Example at Volve'], [['Measured', 'Recorded by an instrument or in the accounts', 'Gamma ray; monthly oil volume'], ['Interpreted', 'A specialist’s reading of measurements', 'Top Hugin surface; formation picks; porosity'], ['Computed', 'Calculated by Kerogenix, method stated', 'Well paths; fault traces; burial scenario'], ['Simulated', 'Output of the operator’s reservoir model', 'Pressure and saturation in 183,545 cells'], ['Illustrative', 'Drawn to explain; not to be measured from', 'The line to the storage vessel']], cls='cls')}
+<div class="two push"><div><h3>One frame of reference</h3><p>The files mix two geodetic datums, two depth references and two norths. The 3D scene uses one frame: ED50 / UTM 31N and metres below sea level. The transform to today’s datum moves each of the 22 wellheads to within 5.3 cm of the regulator’s own position. True north and grid north differ by 0.948° here. Ignoring that would shift the wells 5 to 11 m at reservoir depth.</p></div>
+<div><h3>Well paths</h3><p>Paths are computed from the drilling surveys by the minimum-curvature method, written for this project. The result reproduces the operator’s stored depth and position at the bottom of eight wellbores to under one millimetre. This tests our calculation against theirs; it is not an independent survey.</p></div></div>''', 'Architecture and provenance')
+
+page(E, 'Reading a reservoir simulator’s files from first principles', f'''
+<div class="two"><p>The model was delivered as output of Eclipse, a commercial simulator. Open-source readers exist, but under licences that would bind our own code. We wrote the readers ourselves: one for the binary files, one for the input deck, one for the grid.</p>
+<p>The binary format is a chain of big-endian records, each framed by its own length, first laid out for Fortran. The grid file stores 680,400 cells one by one. Read naively that is 1.36 million separate reads. Ours reads the file once and views it as a single strided array.</p></div>
+<div class="two" style="margin:7mm 0 3mm;align-items:center"><figure style="margin:0">{F.corner()}<figcaption><b>Figure 9.</b> A corner-point cell, drawn to explain. Eight corners slide along four sloping pillars, so cells can follow dipping layers and break across faults.</figcaption></figure>
+<div><h3>From cells to a picture</h3><p>Most simulator grids are not boxes. Each cell has eight free corners, and neighbours need not touch. The viewer draws only the faces that can be seen, and builds a slice when the student cuts the model along I, J or K.</p><p>Coordinates are stored as small integers with a scale. A reviewer compared every corner of every published cell with the raw file. The largest error was 0.1 mm.</p></div></div>
+{fig(F.cells(), '<b>Figure 10.</b> Cells in Equinor’s model. Class: simulated; counts by Kerogenix from the grid, the deck and the results.')}
+<div class="two push"><div><h3>The puzzle of the missing cells</h3><p>The deck marks 386,892 cells active, yet the run kept 183,545. Nothing in the output says why. Thickness explained part of it and left 43,014 cells open. So we rebuilt each cell’s pore volume from the deck: its porosity, the volumes of the corner-point cells, and the correction factors for two regions and 16 boxes.</p></div>
+<div><h3>The answer</h3><p>All 203,347 dropped cells fall below the deck’s limit of 50 m³ of pore volume at reservoir conditions, and no kept cell does. There is no exception either way. On the kept cells, where the simulator reports its own pore volume, the median ratio of ours to theirs is 1.000000.</p></div></div>''', 'Simulator files and geometry')
+
+page(E, 'A reservoir model that fits in a web page', f'''
+<div class="two"><p>The lab must open on an ordinary laptop and on a phone. Each kind of cost therefore has a limit, and an automatic test rejects a build that draws more than 15% slower than the last approved one. Nothing in the model is thinned or averaged to meet them.</p>
+<p>The whole model is 31.65 MB in 267 files, but it is never sent at once. The student chooses the wells, the block or the whole field, and sees the size before the download starts.</p></div>
+{fig(F.budgets(), '<b>Figure 11.</b> Budgets on the desktop tier. Phones and small graphics chips have half the triangles and two thirds of the draw calls. Each was measured at the stage that built the part, with software rendering; the slowdown is a paired comparison on one machine, three runs each. Speed on real phones has not been measured.')}
+<div class="three"><div><h3>Adapts to the device</h3><p>The page times itself as it opens and picks a quality tier. Weak devices see the whole model as slices.</p></div><div><h3>Works without 3D</h3><p>Every panel also runs beside a flat drawing. If the graphics fail, the content stays.</p></div><div><h3>Cleans up</h3><p>Ten rounds of loading and removing the model leave the same 40 geometries in memory as before.</p></div></div>
+<figure class="push" style="margin-bottom:0">{img('g4.5d/conversion/shots/pressure-whole-2016.png', (0, 210, 1690, 1000))}<figcaption><b>Plate 1.</b> The whole reservoir model in the browser, coloured by oil-phase pressure, August 2016. Class: simulated, Equinor’s model as delivered.</figcaption></figure>''', 'Performance')
+
+page(E, 'The lab as the student sees it', f'''
+<figure style="margin:0">{img('g5/shots/wells-2014.png', (0, 60, 1690, 1215))}<figcaption><b>Plate 2.</b> From the platform to the Hugin, seven wells on their surveyed paths, June 2014. True vertical scale. Paths computed; reservoir surface interpreted; rig and ship at their real length and width.</figcaption></figure>
+<div class="two" style="margin-top:6mm"><figure style="margin:0">{img('g4.5d/conversion/shots/water-block-2016.png', (0, 0, 1712, 960), 1000)}<figcaption><b>Plate 3.</b> Water saturation in the scene block, August 2016. Simulated.</figcaption></figure><figure style="margin:0">{img('g5/shots/tour-model.png', (0, 0, 2324, 1302), 1200)}<figcaption><b>Plate 4.</b> Step 7 of the guided tour, “From reservoir to tanker”. Ten steps lead from the sandstone to the storage vessel. Each has one thing to look for.</figcaption></figure></div>
+<div class="three push"><div><h3>To explore</h3><p>Seven wells, a month slider, ten production charts, a thickness map, fault traces, well logs and the simulation.</p></div><div><h3>To understand</h3><p>Thirteen cards explain each component: what it is, why it is there, how it works, and the case at Volve.</p></div><div><h3>To check</h3><p>Three questions with reasons, a full list of sources, and a table of each well’s name in every file.</p></div></div>''', 'The lab in use')
+
+page(E, 'Tested by machines, then doubted by reviewers', f'''
+<div class="two"><p>Each stage of the work ends at a gate: a written report, checks written down in advance, and a review by a separate AI reviewer that did not do the work and recomputes results with its own code. Approval is the author’s. For the last stages it was given in advance, with the reports as the record.</p>
+<p>The reviews have earned their place. In the final stage of this milestone the reviewer found seven errors serious enough to stop it. All seven were fixed, and the report lists them.</p></div>
+<div class="nums" style="margin-top:8mm"><div><b>225</b><span>tests of the viewer</span></div><div><b>103</b><span>tests of the data pipeline, with all source files present</span></div><div><b>38</b><span>page states audited for accessibility, no violation found in the lab</span></div><div><b>6 of 6</b><span>automatic jobs passed on the final code, 22 December 2026</span></div></div>
+<h3 style="margin:3mm 0 2.4mm">Errors the process caught</h3>
+{tab(['Found', 'What was wrong', 'What changed'], [['False well paths', 'The pilot joined each well’s completion cells in grid order, which made zigzags in near-horizontal wells', 'Separate dots, labelled as not the path'], ['Incomplete explanation', 'The first account of the dropped cells ignored the deck’s editing section and found exceptions that do not exist', 'Factors applied; no exception left'], ['A blind instrument', 'The accessibility script read some labels from the wrong pixels, and most passed anyway', 'Rewritten; stops if a label is not where it was measured'], ['A wrong sentence', 'The tour said nobody can measure between the wells. Seismic does', 'Now says pressure cannot be measured directly there'], ['A skipped test', 'A rule for “documents only” changes misread long lists, so the speed test did not run', 'Rule fixed; test run and passed']], cls='cls big')}
+<div class="two" style="margin-top:9mm"><div><h3>Accessibility</h3><p>The lab is audited in light and dark, on desktop and phone, against the WCAG rules that software can test. All controls work from the keyboard. Charts have text versions. Motion stops for readers who ask for less of it.</p></div>
+<div><h3>Security and licences</h3><p>Every dependency is checked against public advisories on each build. When a picture library received an advisory with no fix, it was removed and replaced by a small reader of our own; the output was identical. No code under a GPL or LGPL licence is used.</p></div></div>''', 'Verification')
+
+page(D, 'How Kerogenix differs', f'''
+<p class="lead">Kerogenix does not compete with professional software, which does far more. It answers a different question: how can a student meet a real field, with nothing to install and nothing hidden?</p>
+{tab(['Work', 'What it is', 'What sets Kerogenix apart'], [
+['Petrel, SLB [6]', 'A commercial platform for geoscience and reservoir engineering, from interpretation to simulation', 'It explains a finished case; it does not build or run models. It needs only a browser'],
+['ResInsight [7]', 'Open-source, cross-platform viewer for Eclipse models, developed by Ceetron Solutions with Equinor. Offers flow diagnostics and completion modelling that Kerogenix does not', 'One field, already prepared, joined to its geology, logs and production, and explained for beginners'],
+['Webviz components, Equinor [8]', 'Open-source web components for subsurface grids, horizons, wells and logs. The closest technology we found', 'Webviz supplies building blocks for dashboards. Kerogenix is a finished lesson with its own sources and checks'],
+['GeologiQ, InformatiQ [9]', '3D “field digital twin” built with game technology, reported in use on several Norwegian fields', 'Its users are field teams and their colleagues. Kerogenix is for students, on public data'],
+['PetroQube [10]', 'Free 3D browser games on geosteering, reservoir management and more; states that they are not field models', 'Shares the browser and the audience. Kerogenix uses the data of a real field'],
+['Research on Volve [11, 12]', 'Papers and theses that use the data to test methods, for example simulation and machine learning', 'They answer a research question. Kerogenix makes the field itself explorable'],
+], cls='big')}
+<div class="two" style="margin-top:9mm"><div><h3>What we found, and did not</h3><p>In a short web search on 22 December 2026 we found browser viewers, teaching games and studies of Volve. We found no public site that brings Volve’s geology, logs, production and full simulation model together in one teaching tool. The search was not a systematic review, and such a site may exist.</p></div>
+<div><h3>The distinctive part</h3><p>Three habits, more than any single feature: each value carries its class and source; checks are fixed before the result is known; and failures are shown to the reader. These are ordinary in good engineering. They are less common in teaching material.</p></div></div>''', 'How Kerogenix differs')
+
+page(D, 'What is not yet proven', f'''
+<p class="lead">A technical reader should know where the ground is soft. These points are open today.</p>
+{tab(['Open point', 'State', 'Who can close it'], [
+['Petroleum engineering review', 'The cards, tour and calculations have been checked by automated reviewers. No independent petroleum engineer has signed them off', 'A lecturer or practising engineer'],
+['Use by students', 'No classroom trial yet. We make no claim that the lab improves learning', 'A course or study group'],
+['Speed on real devices', 'Measured only with software rendering. No timing on a real phone', 'Anyone with a phone and the preview'],
+['Screen readers', 'Automatic checks pass. VoiceOver and NVDA have not been tried by hand', 'A user of either'],
+['Translations', 'Field Lab texts on the site exist in five languages; no native speaker has checked them', 'Native speakers'],
+['Gas in 2008', '13.7% above the regulator’s figure, cause unknown', 'The regulator’s monthly records'],
+['Model against surface', 'Median difference 15.2 m against a limit of 10 m, cause unknown', 'Someone who knows the 2016 model'],
+['Licence text', 'The grant of use is on record; the full licence page could not be saved by the tool used', 'The author'],
+], cls='big')}
+<div class="two" style="margin-top:9mm"><div><h3>Limits by design</h3><p>The lab covers one block, 2.4 by 2.4 km, and the wells of the final development. It shows no temperature or maturity history. It runs no simulation of its own. Its single forecast, a decline curve for F-14, is dashed, boxed and marked “not Volve data”.</p></div>
+<div><h3>How the work was done</h3><p>Moussa Mohamed Sid’Ahmed directs the project: the aim, the scope, the rules and the approval of each stage. The code, the data pipeline, the reviews and this document were produced with Claude, an AI system made by Anthropic, under that direction. We state this so that the work can be judged for what it is.</p></div></div>''', 'Open points and method')
+
+page(D, 'Where it is heading', f'''
+<p class="lead">Milestone 1 made one field visible and checkable. The next steps go deeper into the wells, then let the student change something and see what follows.</p>
+{tab(['Step', 'What it adds', 'What it depends on'], [
+['<b>Release</b>', 'The Field Lab joins the public website, in the menu and the list of sources, in five languages', 'The author’s decision; the human checks'],
+['<b>The journey</b><br>in progress', '“From the drill to the car”: one parcel of oil followed through nine stops, from the pore to the engine. A first model of the whole route exists; finished scenes come next', 'A source for every figure shown'],
+['<b>Milestone 2</b><br>Wells in depth', 'Well schematics with casing and completion; more log tracks; formation tops for each well; more guided tours', 'An inventory of the well technical data'],
+['<b>Milestone 3</b><br>Engineering sandbox', 'Material balance, inflow and outflow of a well, and simple waterflood cases that the student can alter. All synthetic, and marked so', 'Closed-form solutions to test each one against'],
+['<b>Milestone 4</b><br>Volumes and seismic', 'Property volumes and slices; a small part of the seismic survey; a newer graphics path with the present one as a fallback', 'A licence and cost decision for seismic: one survey alone is a 2.8 TB archive'],
+['<b>Milestone 5</b><br>A second field', 'Huldra, a gas field, as a contrast to Volve. Built from regulator data, with its geology declared illustrative', 'Milestones 1 to 4'],
+], cls='big')}
+<div style="margin-top:11mm"><h3 style="margin-bottom:2.4mm">Where a university could help</h3><div class="three"><p><b>Review.</b> An hour from a petroleum engineer or geologist on the cards, the tour and the comparison on page MATCH.</p><p><b>Trial.</b> One class that uses the lab for a session, with questions before and after, so that its value can be measured and not assumed.</p><p><b>Direction.</b> Advice on which exercise in the Milestone 3 sandbox would serve a real course first.</p></div></div>''', 'Direction')
+
+page(D, 'Sources and credits', '''
+<ol class="src">
+<li>Equinor. Volve field data set. equinor.com/energy/volve-data-sharing. Read 22 December 2026.</li>
+<li>Equinor. Disclosing all Volve data. Press release, 14 June 2018. equinor.com/news/archive/14jun2018-disclosing-volve-data.</li>
+<li>NW European Stratigraphic Lexicon, which reproduces the bulletins of the Norwegian Petroleum Directorate; Norwegian Offshore Directorate factpages; International Chronostratigraphic Chart, v2024-12.</li>
+<li>Sclater, J. G. and Christie, P. A. F. (1980). J. Geophys. Res. 85(B7), 3711–3739. doi:10.1029/JB085iB07p03711. The constants were checked in secondary sources; the paper itself was not read.</li>
+<li>Justwan, H. (2006). The Petroleum Systems of the South Viking Graben, Norway. PhD thesis, University of Bergen.</li>
+<li>SLB. Petrel subsurface software, product page. slb.com. Read 22 December 2026.</li>
+<li>ResInsight. About. resinsight.org/about. Read 22 December 2026.</li>
+<li>Equinor. webviz-subsurface-components. github.com/equinor/webviz-subsurface-components. Read 22 December 2026.</li>
+<li>Geo365. All you need is a Field Digital Twin. 14 March 2023. geo365.no.</li>
+<li>PetroQube. Games. petroqube.com/games.html. Read 22 December 2026.</li>
+<li>Data-Driven Reduced-Order Models for Volve Field Using Reservoir Simulation and Physics-Informed Machine Learning Techniques. SPE Reservoir Evaluation &amp; Engineering 26(03), 780. onepetro.org. Only its listing was read.</li>
+<li>Reservoir Simulation of the Volve Oil field using AI-based Top-Down Modeling Approach. Dissertation, West Virginia University. researchrepository.wvu.edu. Only its listing was read.</li>
+</ol>
+<div class="two" style="margin-top:9mm"><div><h3>Data</h3><p>Volve data © Equinor and the former Volve licence partners, used under the Equinor Open Data Licence. Regulator’s data: Norwegian Offshore Directorate, NLOD 2.0. Coastline: Natural Earth, public domain. Seabed in Plates 2 and 4: EMODnet Bathymetry Consortium, CC BY 4.0.</p></div>
+<div><h3>Independence</h3><p>Kerogenix is an independent student project. Neither Equinor nor any other company or authority named here has sponsored, reviewed or endorsed it. Product names belong to their owners and are used only to identify them.</p></div></div>
+<div class="two" style="margin-top:7mm"><div><h3>Evidence</h3><p>Figures for the checks come from the project’s gate reports G1 to G5, kept with the code. Figures 1 to 8, 10 and 11 are drawn by a script from the published data files and those reports, so they can be made again.</p></div>
+<div><h3>Units</h3><p>Sm³: cubic metre at standard surface conditions. mD: millidarcy. MD: depth measured along the well. TVT: true vertical thickness. RMS: root mean square. Ma: million years ago.</p></div></div>
+<div class="push" style="border-top:.25mm solid #1f1f1d;padding-top:3mm;display:flex;justify-content:space-between;font-size:8pt"><span><b style="font-weight:600">Kerogenix</b><br>Moussa Mohamed Sid’Ahmed</span><span style="text-align:right">kerogenix.vercel.app<br>December 2026</span></div>''', 'Sources and credits')
+
+n0 = 2  # cover and summary come first
+num = {t: i + 1 for t, i in toc}
+summary = f'''<h2>A real oil field, rebuilt in the browser from its own data</h2>
+<p class="lead">Kerogenix is a free teaching project for petroleum engineering. Its Digital Field Lab turns the open data of the Volve field into an interactive 3D model in which every value shows where it came from.</p>
+<div class="nums"><div><b>7</b><span>wells on their surveyed paths</span></div><div><b>112</b><span>months of field history, 2007 to 2016</span></div><div><b>183,545</b><span>cells of the operator’s reservoir model, none thinned</span></div><div><b>29</b><span>model dates, three properties</span></div>
+<div><b>45</b><span>faults traced on the reservoir top in the scene block</span></div><div><b>51</b><span>entries in the register of data and sources</span></div><div><b>328</b><span>automated tests</span></div><div><b>1.25 MB</b><span>first load, everything included</span></div></div>
+<div class="two" style="margin-top:3mm"><div><h3>Two crafts of equal weight</h3><p>The first half of this document is geology: the age and burial of the reservoir, its thickness and faults, its logs, its production, and how well the operator’s model matches it. The second is engineering: how the files were read, checked, compressed and drawn so that a phone can open them.</p>
+<p>It is written for engineers and lecturers. It also states what failed, what is unproven, and what comes next.</p></div>
+<table class="toc"><tbody>TOC</tbody></table></div>'''
+allp = [('Summary', None, summary)] + pages
+rows, part = '', ''
+for i, (t, _) in enumerate(toc): rows += f'<tr><td>{t}</td><td class="n">{i + 3}</td></tr>'
+ref = {'LIMITS': 3 + [t for t, _ in toc].index('Open points and method'), 'MATCH': 3 + [t for t, _ in toc].index('Model against measurement')}
+html = f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Kerogenix: a real oil field, rebuilt in the browser from its own data</title><style>{CSS}</style><body>
+<section class="p cover"><div class="t"><h1>Kerogenix</h1><p class="s">The geology and the engineering behind a real oil field, rebuilt in the browser from its own data</p></div><div class="m"><span>Moussa Mohamed Sid’Ahmed</span><span>December 2026</span></div>{F.cover()}</section>'''
+for i, (part, title, body) in enumerate(allp):
+    for k, v in ref.items(): body = body.replace(f'page {k}', f'page {v}')
+    body = body.replace('TOC', rows) if i == 0 else f'<h2>{title}</h2>{body}'
+    html += f'<section class="p"><div class="hd"><b>Kerogenix</b><span>{part}</span></div>{body}<div class="ft">{i + 2}</div></section>'
+import re
+html = re.sub(r'\bF-(?=\d)', 'F\u2011', html)  # keep well names on one line
+Path(__file__).with_name('kerogenix-portfolio.html').write_text(html + '</body></html>')
+print(len(allp) + 1, 'pages')
