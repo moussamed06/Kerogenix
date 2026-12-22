@@ -15,7 +15,7 @@ import type { LogStage } from './logs'
 export interface Figure { kind: 'casing' | 'completion' | 'shots'; mark: [number, number]; note: string }
 /** What a tour step asks the lab to show. Anything left out goes back to its default, so steps can be taken in any order. */
 export interface Stage { view: 'overview' | 'surface' | 'subsurface' | 'reservoir' | 'ship'; sel: string; well?: WellId; who?: WellId | 'field'; layers?: LayerId[]; ve?: number; panel?: 'logs' | 'production'; month?: string; figure?: Figure; log?: LogStage }
-export interface Step { id: string; title: string; text: string; look: string; reg: PropertyId; stage: Stage }
+export interface Step { id: string; title: string; text: string; look: string; reg: PropertyId; stage: Stage; /** The next step gives away the answer of "You make the call": offer the exercise first. */ tryFirst?: true }
 export const TOUR: readonly Step[] = [
   { id: 'rock', title: 'The oil starts in sandstone', reg: 'top_hugin_surface', stage: { view: 'reservoir', sel: 'surface' },
     text: 'The Hugin Formation is sand from an ancient coast, now rock, about 2.8 km below the sea. Oil sat in the tiny spaces between its grains.', look: 'The coloured surface is the top of that rock. Orange parts are higher, blue parts deeper.' },
@@ -61,18 +61,18 @@ export const BUILD: readonly Step[] = [
 ]
 /** M2e: the values quoted are the samples of the F-12 logs at the reading depth (tests/tours.test.ts compares them). */
 export const READ: readonly Step[] = [
-  { id: 'gr', title: 'Gamma ray: is it sand?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: [] } },
+  { id: 'gr', title: 'Gamma ray: is it sand?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: [], hideShots: true } },
     text: 'A tool in the well records natural radioactivity. Shale has more of it than clean sand. At 3,190 m the log reads 28, a clean sand.', look: 'The blue line crosses the tracks at 3,190 m. The gamma ray curve swings to the left there.' },
-  { id: 'shale', title: 'Gamma ray: more shale', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3290, tracks: [] } },
+  { id: 'shale', title: 'Gamma ray: more shale', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3290, tracks: [], hideShots: true } },
     text: 'At 3,290 m, just below the Hugin sand, the same curve reads 84. More gamma ray usually means more shale. It is a hint, not proof: some sands are radioactive too.', look: 'The curve moves right at the blue line, below the mark Hugin Base.' },
-  { id: 'density', title: 'Density and neutron: how much pore space?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: ['rhob-nphi'] } },
+  { id: 'density', title: 'Density and neutron: how much pore space?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: ['rhob-nphi'], hideShots: true } },
     text: 'Rock with more pores is lighter. In the sand at 3,190 m the density is 2.17 g/cm³. At 3,290 m it is 2.59, close to solid rock. The neutron curve responds to the fluid in the pores.', look: 'Compare the density at the two depths by moving the reading slider.' },
-  { id: 'resistivity', title: 'Resistivity: oil or water?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity'] } },
+  { id: 'resistivity', title: 'Resistivity: oil or water?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity'], hideShots: true } },
     text: 'Salt water carries electric current and oil does not. RT is 625 ohm.m at 3,190 m but only 3.3 at 3,255 m, although both have pores. That points to more water in the deeper rock. Shale lowers the reading too, and there is more of it at 3,255 m.', look: 'RT drops a few metres above the blue line. The scale is logarithmic: each step is ten times more.' },
-  { id: 'saturation', title: 'From measurement to interpretation', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity', 'interpreted'] } },
+  { id: 'saturation', title: 'From measurement to interpretation', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity', 'interpreted'], hideShots: true } },
     text: 'Equinor’s specialists turned these curves into porosity and water saturation. At 3,190 m water fills 4% of the pore space, at 3,255 m 37%. These numbers are calculated and depend on the method chosen.', look: 'SW, the dashed curve, moves right where RT moves left.' },
-  { id: 'permeability', title: 'Pores are not enough', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3250, tracks: ['interpreted', 'klogh'] } },
-    text: 'Permeability says how easily fluid moves. The porosity is much the same at 3,190 m and 3,250 m: 25% and 23%. Yet the calculated permeability is 913 mD at the first depth and 0.9 at the second, where there is more shale.', look: 'KLOGH falls by a thousand times while PHIF hardly moves.' },
+  { id: 'permeability', title: 'Pores are not enough', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3250, tracks: ['interpreted', 'klogh'], hideShots: true } },
+    text: 'Permeability says how easily fluid moves. The porosity is much the same at 3,190 m and 3,250 m: 25% and 23%. Yet the calculated permeability is 913 mD at the first depth and 0.9 at the second, where there is more shale.', look: 'KLOGH falls by a thousand times while PHIF hardly moves.', tryFirst: true },
   { id: 'choice', title: 'Where the holes went', reg: 'perforation_shots', stage: { view: 'reservoir', sel: 'perfs', well: 'F-12', panel: 'logs', month: '2008-06', log: { well: 'F-12', md: 3170, tracks: ['resistivity', 'klogh'] } },
     text: 'In February 2008 five intervals of F-12 were perforated between 3,131 and 3,281 m. The very good sand near 3,190 m is not among them. The logs do not say why: engineers also weigh where water may come from and how the sands connect.', look: 'The column “Holes shot” beside the depth scale. The top block, 3,126 to 3,131 m, was added in 2014. Hollow blocks were shut off later.' },
 ]
@@ -99,7 +99,7 @@ function TourFigure({ f, w }: { f: Figure; w: FieldWell }) {
     </figure>)
 }
 
-export function Tour({ tour, at, go, close, shown, wells = null, children }: { tour: TourId; at: number; go: (i: number) => void; close: () => void; shown: boolean; wells?: FieldWell[] | null; children?: ReactNode }) {
+export function Tour({ tour, at, go, close, exercise, shown, wells = null, children }: { tour: TourId; at: number; go: (i: number) => void; close: () => void; exercise: () => void; shown: boolean; wells?: FieldWell[] | null; children?: ReactNode }) {
   const t = TOURS.find((x) => x.id === tour)!, TOUR = t.steps, s = TOUR[at], w = wells?.find((x) => x.id === s.stage.well), h = useRef<HTMLHeadingElement>(null), m = REGISTRY[s.reg]
   useEffect(() => { h.current?.focus({ preventScroll: true }) }, [tour, at])
   return (
@@ -114,6 +114,7 @@ export function Tour({ tour, at, go, close, shown, wells = null, children }: { t
         {at < TOUR.length - 1 ? <button type="button" className="btn p" onClick={() => go(at + 1)}>Next</button> : <button type="button" className="btn p" onClick={close}>Finish</button>}
         <button type="button" className="btn" onClick={close}>Leave tour</button>
       </div>
+      {s.tryFirst && <><p className="serif">The next step tells where Equinor shot the holes. You can choose for yourself first.</p><button type="button" className="btn fl-drawbtn" id="tour-call" onClick={exercise}>Try it: where would you shoot?</button></>}
       {s.stage.figure && w && <TourFigure f={s.stage.figure} w={w} />}
       {children}
     </section>

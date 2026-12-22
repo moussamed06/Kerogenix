@@ -31,7 +31,7 @@ No new file was downloaded and no data file changed. Averages have their own ent
 
 ## 4. Independent review
 
-A second reader recomputed every figure in separate code, for two different choices, and found all of them right. It also found that the main observation is robust: the medians are 2.2 mD (opened) and 114 mD (closed), and moving the intervals 12 m up or down does not change it. It raised 17 points to fix and 7 options. All were applied, except a link from the logs tour to the exercise. The main ones:
+A second reader recomputed every figure in separate code, for two different choices, and found all of them right. It also found that the main observation is robust: the medians are 2.2 mD (opened) and 114 mD (closed), and moving the intervals 12 m up or down does not change it. It raised 17 points to fix and 7 options. All were applied, except a link from the logs tour to the exercise (added later, in the closing work of Milestone 2). The main ones:
 
 - the choke, left out of the 2014 story;
 - the marks Measured and Interpreted, now on every track before and after the answer;

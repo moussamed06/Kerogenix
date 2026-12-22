@@ -49,6 +49,59 @@
    "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
   },
   {
+   "id": "geo-05",
+   "q": "Ein für Fluide kaum durchlässiges Gestein, oft Tonstein, Anhydrit oder Salz, liegt über einer Lagerstätte und hält Öl und Gas zurück. Wie heißt es?",
+   "answer": "Deckgestein",
+   "accept": [
+    "Deckschicht",
+    "Abdichtung",
+    "Cap Rock"
+   ],
+   "explain": "Ohne Deckgestein würden Öl und Gas weiter aufsteigen. Es ist ein wesentlicher Teil eines Erdölsystems."
+  },
+  {
+   "id": "geo-06",
+   "q": "Welche Bohrlochmessung erfasst die natürliche Radioaktivität des Gesteins in API-Einheiten und hilft, Tonstein von Sandstein zu unterscheiden?",
+   "answer": "Das Gamma-Ray-Log",
+   "accept": [
+    "Gamma Ray",
+    "Gammastrahlen-Log",
+    "GR-Log"
+   ],
+   "explain": "Tonsteine und Sandsteine liefern meist verschiedene Werte. Deshalb lassen sich mit diesem Log auch Schichten von Bohrung zu Bohrung vergleichen."
+  },
+  {
+   "id": "geo-07",
+   "q": "Unter schwererem Sediment begraben, steigt ein leichtes Mineral langsam auf und bildet einen Pilz oder Pfropfen, um den herum viele Ölfallen entstehen. Wie heißt diese Struktur?",
+   "answer": "Ein Salzstock",
+   "accept": [
+    "Salzstock",
+    "Salzdom",
+    "Salzdiapir",
+    "Diapir"
+   ],
+   "explain": "Salz ist leichter als das Sediment darüber und steigt deshalb auf. Dabei verbiegt und zerbricht es die Schichten, und es dichtet selbst hervorragend ab."
+  },
+  {
+   "id": "geo-08",
+   "q": "Jüngeres Gestein liegt direkt auf viel älterem, und dazwischen fehlt ein Teil der Erdgeschichte. Wie heißt die Fläche zwischen beiden?",
+   "answer": "Eine Diskordanz",
+   "accept": [
+    "Diskordanz"
+   ],
+   "explain": "Sie entsteht, wenn die Ablagerung eine Zeit lang aussetzt, oft verbunden mit Erosion. Bei einer Winkeldiskordanz sind die älteren Schichten unter den jüngeren gekippt."
+  },
+  {
+   "id": "geo-09",
+   "q": "Wie nennt man den Gesteinszylinder, der während oder nach dem Bohren aus einer Formation geschnitten wird, um ihn im Labor zu untersuchen?",
+   "answer": "Ein Bohrkern",
+   "accept": [
+    "Bohrkern",
+    "Kern"
+   ],
+   "explain": "Ein besonderer Meißel mit einem Loch in der Mitte schneidet um das Gestein herum. Kleinere Proben, die Seitenkerne, nimmt man nach dem Bohren."
+  },
+  {
    "id": "res-01",
    "q": "Welches Gesetz verknüpft die Fließrate durch ein poröses Gestein mit seiner Permeabilität, seiner Fläche, dem Druckunterschied und der Viskosität des Fluids?",
    "answer": "Das Gesetz von Darcy",
@@ -92,6 +145,57 @@
    ],
    "explain": "Das Teilen durch den Formationsvolumenfaktor rechnet Lagerstättenbarrel in Barrel an der Oberfläche um, wo das Öl sein Gas verloren hat und geschrumpft ist.",
    "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4.654.800 STB"
+  },
+  {
+   "id": "res-05",
+   "q": "Eine Bohrung fördert 100 Barrel Flüssigkeit, davon sind 80 Wasser. Wie heißt dieses Verhältnis von Wasser zur gesamten Flüssigkeit?",
+   "answer": "Der Wasseranteil (Water Cut)",
+   "accept": [
+    "Water Cut",
+    "Wasseranteil",
+    "Verwässerungsgrad",
+    "Verwässerung"
+   ],
+   "explain": "Hier beträgt er 80 %. In Lagerstätten mit Wassertrieb kann er sehr hoch werden."
+  },
+  {
+   "id": "res-06",
+   "q": "Bei welchem sekundären Förderverfahren wird Wasser in einige der Bohrungen gepumpt, um das Öl zu den Förderbohrungen zu treiben?",
+   "answer": "Das Wasserfluten",
+   "accept": [
+    "Wasserfluten",
+    "Waterflooding",
+    "Wasserinjektion"
+   ],
+   "explain": "Es wirkt schlechter, wenn das Gestein ungleichmäßig ist: Das Wasser nimmt die durchlässigen Schichten und erreicht die Förderbohrungen zu früh."
+  },
+  {
+   "id": "res-07",
+   "q": "Manche Gesteine werden lieber von Wasser berührt, andere lieber von Öl. Wie heißt diese Vorliebe einer festen Oberfläche für ein Fluid?",
+   "answer": "Die Benetzbarkeit",
+   "accept": [
+    "Benetzbarkeit"
+   ],
+   "explain": "Gestein kann wasserbenetzt, ölbenetzt oder etwas dazwischen sein. Das bevorzugte Fluid breitet sich auf den Körnern aus und verdrängt das andere."
+  },
+  {
+   "id": "res-08",
+   "q": "Freies Gas sammelt sich im höchsten Teil einer Öllagerstätte. Wird Öl gefördert, dehnt es sich aus und hilft, das Öl herauszudrücken. Wie heißt dieser Gaskörper?",
+   "answer": "Die Gaskappe",
+   "accept": [
+    "Gaskappe"
+   ],
+   "explain": "Ihre Ausdehnung kann der wichtigste Antrieb der Lagerstätte sein. Deshalb will man dieses Gas nicht zu früh fördern."
+  },
+  {
+   "id": "res-09",
+   "q": "Welche dimensionslose Zahl ist positiv, wenn das Gestein nahe der Bohrung geschädigt ist, und negativ, wenn eine Stimulation die Bohrung verbessert hat?",
+   "answer": "Der Skin-Faktor",
+   "accept": [
+    "Skin",
+    "Skinfaktor"
+   ],
+   "explain": "Er vergleicht die echte Bohrung mit einer idealen. Null bedeutet weder Schaden noch Verbesserung."
   },
   {
    "id": "dri-01",
@@ -138,6 +242,62 @@
    "working": "P = 0,052 × 10 × 10.000 = 5.200 psi"
   },
   {
+   "id": "dri-05",
+   "q": "Die Mannschaft hat die Kontrolle über die Fluide aus der Bohrung verloren. Welche große Absperreinrichtung am Bohrlochkopf schließt sie, die notfalls sogar das Gestänge durchtrennt?",
+   "answer": "Der Blowout-Preventer",
+   "accept": [
+    "BOP",
+    "Preventer",
+    "Blowout Preventer"
+   ],
+   "explain": "Manche Typen verschließen das offene Bohrloch, andere dichten um das Rohr ab, wieder andere schneiden es mit Stahlbacken durch. Alle werden regelmäßig geprüft."
+  },
+  {
+   "id": "dri-06",
+   "q": "Spülung wird durch den Bohrstrang nach unten gepumpt, aber es kommt weniger oder gar nichts zurück, weil sie ins Gestein entweicht. Wie heißt dieses Problem?",
+   "answer": "Der Spülungsverlust",
+   "accept": [
+    "Spülungsverlust",
+    "Spülungsverluste",
+    "Zirkulationsverlust"
+   ],
+   "explain": "In schweren Fällen sinkt der Spülungsspiegel im Bohrloch. Dann fällt auch der Druck, und eine andere Schicht kann in die Bohrung einströmen."
+  },
+  {
+   "id": "dri-07",
+   "q": "Welcher Motor hängt am Haken, fährt im Bohrturm auf und ab und dreht den Bohrstrang, anstelle von Kelly und Drehtisch?",
+   "answer": "Der Top Drive",
+   "accept": [
+    "Top Drive",
+    "Topdrive",
+    "Kraftdrehkopf"
+   ],
+   "explain": "Mit ihm bohrt man Züge aus drei Stangen statt einzelner Stangen, und das Gestänge klemmt seltener fest."
+  },
+  {
+   "id": "dri-08",
+   "q": "Auf der Bohranlage läuft die zurückkehrende Spülung über ein schnell bewegtes Drahtgewebe, das das Bohrklein entfernt. Wie heißt diese Maschine?",
+   "answer": "Das Schüttelsieb",
+   "accept": [
+    "Schüttelsieb",
+    "Vibrationssieb",
+    "Shale Shaker"
+   ],
+   "explain": "Die Flüssigkeit und die feinsten Teilchen gehen durch das Sieb. Die größeren Stücke fallen am Ende herunter."
+  },
+  {
+   "id": "dri-09",
+   "q": "Ein Werkzeug ist abgebrochen und liegt unten im Bohrloch. Welches Alltagswort, bei dem man an Tiere im Wasser denkt, bezeichnet die Arbeit, es herauszuholen?",
+   "answer": "Fischen",
+   "accept": [
+    "Fangen",
+    "Fangarbeit",
+    "Fangarbeiten",
+    "Fishing"
+   ],
+   "explain": "Der verlorene Gegenstand heißt Fisch. Die Mannschaft misst alles, was ins Bohrloch kommt, damit sie das passende Fangwerkzeug wählen kann."
+  },
+  {
    "id": "com-01",
    "q": "Ist das Casing vor einem Ölsand zementiert, schießen Hohlladungen Tunnel durch Stahl und Zement in das Gestein. Wie heißt ein solcher Tunnel?",
    "answer": "Eine Perforation",
@@ -182,6 +342,59 @@
    ],
    "explain": "Mit diesem Volumen weiß die Mannschaft, wie viel sie pumpen muss, bis die Flüssigkeit das Ende des Tubings erreicht.",
    "working": "4² / 1029,4 = 0,01554 bbl/ft; 0,01554 × 10.000 = 155,4 ≈ 155 bbl"
+  },
+  {
+   "id": "com-05",
+   "q": "Eine reaktive Flüssigkeit wird in die Bohrung gepumpt, um Schäden in Bohrlochnähe aufzulösen und die Förderung zu steigern. Wie heißt diese Behandlung?",
+   "answer": "Das Säuern",
+   "accept": [
+    "Säuern",
+    "Säuerung",
+    "Säurebehandlung",
+    "Acidizing"
+   ],
+   "explain": "Im Sandstein reinigt die Säure die Poren, im Karbonat löst sie das Gestein selbst. Oberhalb des Drucks, der das Gestein aufbricht, spricht man von Säurefracturing."
+  },
+  {
+   "id": "com-06",
+   "q": "Wie heißt das lange, durchgehende Stahlrohr, das auf einer Trommel geliefert, beim Einfahren in eine unter Druck stehende Bohrung gerade gebogen und danach wieder aufgewickelt wird?",
+   "answer": "Coiled Tubing",
+   "accept": [
+    "CT",
+    "Wickelrohr"
+   ],
+   "explain": "Es hat keine Verbindungen zum Verschrauben. Deshalb kann man jederzeit Flüssigkeit pumpen, während es ein- oder ausfährt."
+  },
+  {
+   "id": "com-07",
+   "q": "Um losen Sand aus einer Bohrung fernzuhalten, setzt man einen Stahlfilter ein und füllt den Raum darum mit Körnern bestimmter Größe. Wie heißt diese Komplettierung?",
+   "answer": "Eine Kiespackung",
+   "accept": [
+    "Kiespackung",
+    "Gravel Pack",
+    "Kiesschüttung"
+   ],
+   "explain": "Die Körner sind klein genug, um den Formationssand zurückzuhalten, aber groß genug, um das Öl durchzulassen."
+  },
+  {
+   "id": "com-08",
+   "q": "Wie heißt der Zwischenraum zwischen zwei ineinander liegenden Rohren oder zwischen Futterrohr und Gestein?",
+   "answer": "Der Ringraum",
+   "accept": [
+    "Ringraum",
+    "Annulus"
+   ],
+   "explain": "Beim Bohren steigt darin die Spülung nach oben. Später füllt Zement einen Teil davon hinter dem Futterrohr."
+  },
+  {
+   "id": "com-09",
+   "q": "Welche Rohrtour reicht nicht bis zur Oberfläche, sondern hängt im unteren Ende der vorherigen Rohrtour?",
+   "answer": "Der Liner",
+   "accept": [
+    "Liner",
+    "verlorene Rohrtour"
+   ],
+   "explain": "Er spart viel Stahl, braucht aber zusätzliche Werkzeuge und bringt etwas mehr Risiko mit sich."
   },
   {
    "id": "pro-01",
@@ -231,6 +444,64 @@
    "working": "J = q / (pr − pwf) = 600 / (2.500 − 2.000) = 1,2 STB/Tag/psi"
   },
   {
+   "id": "pro-05",
+   "q": "Über Tage strömt das Fluid aus der Bohrung in einen Behälter, in dem Gas aufsteigt, Öl schwimmt und Wasser absinkt. Wie heißt dieser Behälter?",
+   "answer": "Ein Separator",
+   "accept": [
+    "Separator",
+    "Abscheider",
+    "Dreiphasenabscheider"
+   ],
+   "explain": "Die Schwerkraft leistet die meiste Arbeit. Ein Zweiphasenabscheider trennt Gas von Flüssigkeit, ein Dreiphasenabscheider auch Öl von Wasser."
+  },
+  {
+   "id": "pro-06",
+   "q": "Welches künstliche Förderverfahren nutzt mehrere Kreiselpumpenstufen tief in der Bohrung, angetrieben mit Strom? Die englische Abkürzung hat drei Buchstaben.",
+   "answer": "Die elektrische Tauchkreiselpumpe",
+   "accept": [
+    "ESP",
+    "elektrische Tauchpumpe",
+    "Tauchkreiselpumpe",
+    "Tauchpumpe"
+   ],
+   "explain": "Es gibt sie in vielen Größen, und die Zahl der Stufen wird passend zur Bohrung gewählt."
+  },
+  {
+   "id": "pro-07",
+   "q": "Welche Vorrichtung regelt, wie schnell eine Bohrung fördert, indem sie das Fluid durch eine kleine Öffnung leitet?",
+   "answer": "Eine Düse (Choke)",
+   "accept": [
+    "Choke",
+    "Düse",
+    "Drossel",
+    "Drosselventil"
+   ],
+   "explain": "Eine verstellbare Düse lässt sich im Betrieb ändern. Eine feste nicht, sie widersteht aber der Erosion besser."
+  },
+  {
+   "id": "pro-08",
+   "q": "Bei hohem Druck und niedriger Temperatur können Wasser und Erdgas einen eisähnlichen Feststoff bilden. Wie heißt er?",
+   "answer": "Gashydrat",
+   "accept": [
+    "Hydrat",
+    "Gashydrate",
+    "Methanhydrat",
+    "Klathrat"
+   ],
+   "explain": "Wassermoleküle bauen einen Käfig um jedes Gasmolekül. Hydrate kommen in Permafrostgebieten und in tiefem Wasser vor."
+  },
+  {
+   "id": "pro-09",
+   "q": "Nach Jahren der Förderung kommt eine Anlage für große Reparaturen zurück an die Bohrung, oft um den Förderstrang zu ziehen und zu ersetzen. Wie heißt diese Arbeit?",
+   "answer": "Ein Workover",
+   "accept": [
+    "Workover",
+    "Aufwältigung",
+    "Bohrlochaufwältigung"
+   ],
+   "explain": "Meist wird die Bohrung zuerst totgepumpt. Kleinere Arbeiten laufen durch den Förderstrang und sparen Zeit und Geld."
+  },
+  {
    "id": "mid-01",
    "q": "Auf rund minus 162 Grad Celsius gekühlt, schrumpft Erdgas auf etwa ein Sechshundertstel und kann per Schiff reisen. Wie heißt diese kalte Flüssigkeit?",
    "answer": "Flüssigerdgas",
@@ -274,6 +545,60 @@
    ],
    "explain": "Die Skala läuft umgekehrt: je leichter das Öl, desto höher die Zahl. Wasser hat 10 °API.",
    "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
+  },
+  {
+   "id": "mid-05",
+   "q": "Welche schiffsförmige Einheit nimmt Öl aus Unterwasserbohrungen auf, bereitet es an Deck auf, lagert es im Rumpf und übergibt es an Tanker? Ihr Name hat vier Buchstaben.",
+   "answer": "Eine FPSO",
+   "accept": [
+    "FPSO",
+    "schwimmende Produktions- und Lagereinheit"
+   ],
+   "explain": "Die Buchstaben stehen für schwimmende Förderung, Lagerung und Entladung. Sie eignet sich für abgelegene Orte mit wenigen Pipelines."
+  },
+  {
+   "id": "mid-06",
+   "q": "Erdgas ist geruchlos. Welchen Stoff setzen Gasunternehmen zu, damit man ein Leck bemerkt?",
+   "answer": "Mercaptan",
+   "accept": [
+    "Mercaptane",
+    "Thiol",
+    "Thiole",
+    "THT",
+    "Tetrahydrothiophen"
+   ],
+   "explain": "Es riecht nach faulen Eiern, und man bemerkt es schnell, wenn Gas austritt."
+  },
+  {
+   "id": "mid-07",
+   "q": "Nach der Destillation spaltet eine Raffinerie mit Hitze, Druck und Katalysatoren schwere Kohlenwasserstoffmoleküle in leichtere. Wie heißt dieses Verfahren?",
+   "answer": "Cracken",
+   "accept": [
+    "Cracking",
+    "katalytisches Cracken",
+    "Hydrocracken"
+   ],
+   "explain": "Es ist das am häufigsten genutzte Umwandlungsverfahren. Es macht aus schweren Fraktionen leichtere Produkte wie Benzin."
+  },
+  {
+   "id": "mid-08",
+   "q": "In einer Gasaufbereitungsanlage steigt feuchtes Gas durch einen Turm auf, während eine Flüssigkeit herabfließt und das Wasser aufnimmt. Danach kocht man das Wasser aus ihr heraus und nutzt sie erneut. Welche Flüssigkeit ist es?",
+   "answer": "Glykol",
+   "accept": [
+    "Triethylenglykol",
+    "TEG"
+   ],
+   "explain": "Der Turm heißt Absorber, und der Erhitzer, der das Wasser austreibt, heißt Reboiler."
+  },
+  {
+   "id": "mid-09",
+   "q": "Rohöl mit sehr wenig Schwefel ist leichter zu handhaben und weniger korrosiv. Mit welchem Wort, das man vom Geschmack kennt, beschreibt man es?",
+   "answer": "Süß",
+   "accept": [
+    "süßes Rohöl",
+    "sweet"
+   ],
+   "explain": "Das Gegenteil ist saures Rohöl. Die Anlagen für süßes Rohöl können viel einfacher sein."
   },
   {
    "id": "hse-01",
@@ -321,6 +646,51 @@
    "working": "3 × 200.000 / 400.000 = 1,5"
   },
   {
+   "id": "hse-05",
+   "q": "Wie nennt man einen unkontrollierten Ausfluss von Öl, Gas oder Wasser aus einer Bohrung?",
+   "answer": "Ein Blowout",
+   "accept": [
+    "Blowout",
+    "Ausbruch"
+   ],
+   "explain": "Er kann auch unter Tage auftreten, wenn Fluid aus einer Schicht in eine andere mit niedrigerem Druck fließt. Spezialmannschaften müssen ihn stoppen."
+  },
+  {
+   "id": "hse-06",
+   "q": "Ein Tank ist groß genug zum Einsteigen, hat nur einen begrenzten Zugang und ist nicht für den Aufenthalt von Menschen gedacht. Wie nennen Sicherheitsregeln einen solchen Ort?",
+   "answer": "Ein enger Raum",
+   "accept": [
+    "enger Raum",
+    "beengter Raum",
+    "Confined Space",
+    "Behälter und enger Raum"
+   ],
+   "explain": "Birgt er eine ernste Gefahr, etwa schlechte Luft, verlangen die US-Regeln vor dem Einstieg eine schriftliche Erlaubnis."
+  },
+  {
+   "id": "hse-07",
+   "q": "Im April 2010 explodierte und sank eine Bohranlage, die am Macondo-Vorkommen arbeitete. Elf Arbeiter starben, und 87 Tage lang floss Öl aus. Wie hieß die Anlage?",
+   "answer": "Deepwater Horizon",
+   "accept": [],
+   "explain": "Für die US-Behörden ist es die größte Ölpest in der Geschichte der Meeresbohrungen. Die Bohrung wurde am 15. Juli 2010 verschlossen."
+  },
+  {
+   "id": "hse-08",
+   "q": "Am 6. Juli 1988 zerstörten Explosionen und Feuer eine Förderplattform in der Nordsee, 167 Menschen starben. Wie hieß die Plattform?",
+   "answer": "Piper Alpha",
+   "accept": [],
+   "explain": "165 der 226 Menschen an Bord starben, dazu zwei Besatzungsmitglieder eines Rettungsboots. Lord Cullen leitete die öffentliche Untersuchung."
+  },
+  {
+   "id": "hse-09",
+   "q": "Kann Gas aus einem Ölfeld weder verkauft noch genutzt werden, verbrennt man es manchmal an der Spitze eines hohen Rohrs. Wie heißt dieses Verbrennen?",
+   "answer": "Abfackeln",
+   "accept": [
+    "Flaring"
+   ],
+   "explain": "Es verschwendet einen wertvollen Brennstoff und schadet der Umwelt. Man tut es, wenn es keinen Weg gibt, das Gas zum Markt zu bringen."
+  },
+  {
    "id": "gen-01",
    "q": "Im August 1859 stieß eine Bohrung bei Titusville in Pennsylvania in nur 69 Fuß Tiefe auf Öl und löste den ersten Ölboom der USA aus. Wer leitete die Bohrung?",
    "answer": "Edwin Drake",
@@ -339,6 +709,47 @@
     "zweiundvierzig"
    ],
    "explain": "Das sind rund 159 Liter."
+  },
+  {
+   "id": "gen-03",
+   "q": "Am 10. Januar 1901 schoss aus einer Bohrung auf einem Salzstock bei Beaumont in Texas Öl hoch in die Luft. Damit begann der texanische Ölboom. Wie hieß das Feld?",
+   "answer": "Spindletop",
+   "accept": [],
+   "explain": "Anthony Lucas bohrte dort, obwohl Geologen zweifelten. Neun Tage lang schoss das Öl heraus, geschätzt 100.000 Barrel am Tag."
+  },
+  {
+   "id": "gen-04",
+   "q": "Die OPEC wurde im September 1960 vom Iran, dem Irak, Kuwait, Saudi-Arabien und Venezuela gegründet. In welcher Stadt?",
+   "answer": "Bagdad",
+   "accept": [],
+   "explain": "Das Treffen heißt Konferenz von Bagdad und dauerte vom 10. bis 14. September 1960."
+  },
+  {
+   "id": "gen-05",
+   "q": "Wie heißt das größte konventionelle Ölfeld der Welt, das an Land im Osten Saudi-Arabiens liegt?",
+   "answer": "Ghawar",
+   "accept": [
+    "al-Ghawar"
+   ],
+   "explain": "Es lieferte von 2014 bis 2020 rund 40 % des Rohöls und Kondensats von Saudi-Arabien."
+  },
+  {
+   "id": "gen-06",
+   "q": "Welche Meerenge zwischen Oman und dem Iran verbindet den Persischen Golf mit dem Golf von Oman und dem Arabischen Meer und ist einer der wichtigsten Ölwege der Welt?",
+   "answer": "Die Straße von Hormus",
+   "accept": [
+    "Hormus",
+    "Straße von Hormus",
+    "Hormuz"
+   ],
+   "explain": "2024 ging mehr als ein Viertel des über See gehandelten Öls hindurch und etwa ein Fünftel des weltweiten LNG-Handels."
+  },
+  {
+   "id": "gen-07",
+   "q": "West Texas Intermediate ist eine Referenzsorte der USA, doch das Öl aus seinem wichtigsten Terminkontrakt wird nicht in Texas übergeben. In welcher Stadt in Oklahoma geschieht das?",
+   "answer": "Cushing",
+   "accept": [],
+   "explain": "Wer einen WTI-Terminkontrakt bis zum Ablauf hält, muss dort normalerweise echtes Öl liefern oder abnehmen, in großen Tanklagern."
   }
  ]
 }

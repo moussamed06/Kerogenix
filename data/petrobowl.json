@@ -139,6 +139,112 @@
    "verified": true
   },
   {
+   "id": "geo-05",
+   "specialty": "geoscience",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "A rock that fluids can hardly pass through, often shale, anhydrite or salt, lies over a reservoir and keeps the oil and gas from escaping. What is it called?",
+   "answer": "A seal",
+   "accept": [
+    "seal",
+    "cap rock",
+    "caprock"
+   ],
+   "explain": "Without a seal the oil and gas would keep rising. It is one of the essential parts of a petroleum system.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"seal\"",
+     "url": "https://glossary.slb.com/en/terms/s/seal"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "geo-06",
+   "specialty": "geoscience",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Which well log measures the natural radioactivity of the rock, in API units, and helps to tell shale from sandstone?",
+   "answer": "The gamma ray log",
+   "accept": [
+    "gamma ray",
+    "GR log"
+   ],
+   "explain": "Shales and sandstones usually give different readings, so the log is also used to match layers from well to well.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"gamma ray log\"",
+     "url": "https://glossary.slb.com/en/terms/g/gamma_ray_log"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "geo-07",
+   "specialty": "geoscience",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Buried under heavier sediment, a light mineral slowly flows upward and forms a mushroom or plug shape, with many oil traps around it. What is this structure called?",
+   "answer": "A salt dome",
+   "accept": [
+    "salt dome",
+    "salt diapir",
+    "diapir"
+   ],
+   "explain": "Salt is lighter than the sediment above it, so it rises. The moving salt bends and breaks the layers, and salt itself is an excellent seal.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"salt dome\"",
+     "url": "https://glossary.slb.com/en/terms/s/salt_dome"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "geo-08",
+   "specialty": "geoscience",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Younger rock lies directly on much older rock, and part of the geological record between them is missing. What is the surface between the two called?",
+   "answer": "An unconformity",
+   "accept": [
+    "unconformity"
+   ],
+   "explain": "It forms when deposition stops for a time, often with erosion. In an angular unconformity the older layers are tilted below the younger ones.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"unconformity\"",
+     "url": "https://glossary.slb.com/en/terms/u/unconformity"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "geo-09",
+   "specialty": "geoscience",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "What do geologists call the cylinder of rock that is cut from a formation during or after drilling, so that it can be studied in a laboratory?",
+   "answer": "A core",
+   "accept": [
+    "core",
+    "core sample"
+   ],
+   "explain": "A special bit with a hole in its centre cuts around the rock. Smaller samples, called sidewall cores, are taken after the hole is drilled.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"core\"",
+     "url": "https://glossary.slb.com/en/terms/c/core"
+    }
+   ],
+   "verified": true
+  },
+  {
    "id": "res-01",
    "specialty": "reservoir",
    "round": "tossup",
@@ -224,6 +330,107 @@
     {
      "ref": "AAPG Wiki, Reserves estimation",
      "url": "https://wiki.aapg.org/Reserves_estimation"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "res-05",
+   "specialty": "reservoir",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "A well makes 100 barrels of liquid, and 80 of them are water. What is the name of this ratio of water to total liquid?",
+   "answer": "The water cut",
+   "accept": [
+    "water cut",
+    "WC"
+   ],
+   "explain": "Here it is 80%. The water cut can reach very high values in reservoirs driven by water.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"water cut\"",
+     "url": "https://glossary.slb.com/en/terms/w/water_cut"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "res-06",
+   "specialty": "reservoir",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "In which secondary recovery method is water pumped down some of the wells to sweep oil toward the producing wells?",
+   "answer": "Waterflooding",
+   "accept": [
+    "waterflood",
+    "water flood",
+    "water injection"
+   ],
+   "explain": "It works less well when the rock is uneven: water takes the easy layers and arrives early at the producers.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"waterflood\"",
+     "url": "https://glossary.slb.com/en/terms/w/waterflood"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "res-07",
+   "specialty": "reservoir",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Some rocks prefer to touch water, others prefer oil. What is this preference of a solid surface for one fluid called?",
+   "answer": "Wettability",
+   "accept": [],
+   "explain": "Rock can be water-wet, oil-wet or in between. The preferred fluid spreads over the grains and pushes the other away from them.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"wettability\"",
+     "url": "https://glossary.slb.com/en/terms/w/wettability"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "res-08",
+   "specialty": "reservoir",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Free gas collects in the highest part of an oil reservoir. As oil is produced, it expands and helps to push the oil out. What is this body of gas called?",
+   "answer": "The gas cap",
+   "accept": [
+    "gas cap"
+   ],
+   "explain": "Its expansion can be the main drive of the reservoir, so engineers try not to produce that gas too early.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"gas cap\"",
+     "url": "https://glossary.slb.com/en/terms/g/gas_cap"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "res-09",
+   "specialty": "reservoir",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "high",
+   "q": "Which dimensionless number is positive when the rock near a well is damaged, and negative when stimulation has improved the well?",
+   "answer": "The skin factor",
+   "accept": [
+    "skin"
+   ],
+   "explain": "It compares the real well with an ideal one. Zero means neither damage nor improvement.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"skin\"",
+     "url": "https://glossary.slb.com/en/terms/s/skin"
     }
    ],
    "verified": true
@@ -319,6 +526,115 @@
    "verified": true
   },
   {
+   "id": "dri-05",
+   "specialty": "drilling",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "The crew has lost control of the fluids coming from a well. Which large valve assembly at the top of the well do they close, sometimes cutting the drillpipe?",
+   "answer": "The blowout preventer",
+   "accept": [
+    "BOP",
+    "blowout preventer stack"
+   ],
+   "explain": "Some types close on an open hole, some seal around the pipe and some have steel blades that cut through it. All are tested regularly.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"blowout preventer\"",
+     "url": "https://glossary.slb.com/en/terms/b/blowout_preventer"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "dri-06",
+   "specialty": "drilling",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Mud is pumped down the drillstring, but less of it comes back up, or none at all, because it escapes into the rock. What is this problem called?",
+   "answer": "Lost circulation",
+   "accept": [
+    "lost returns",
+    "mud losses"
+   ],
+   "explain": "In bad cases the mud level in the hole falls. The pressure drops too, and another layer can start to flow into the well.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"lost circulation\"",
+     "url": "https://glossary.slb.com/en/terms/l/lost_circulation"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "dri-07",
+   "specialty": "drilling",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Which motor hangs from the hook, travels up and down the derrick and turns the drillstring, replacing the kelly and rotary table?",
+   "answer": "The top drive",
+   "accept": [
+    "top drive",
+    "topdrive"
+   ],
+   "explain": "It lets the crew drill with stands of three joints instead of single joints, and it makes stuck pipe less frequent.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"top drive\"",
+     "url": "https://glossary.slb.com/en/terms/t/top_drive"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "dri-08",
+   "specialty": "drilling",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "On the rig, mud coming back from the well flows over a vibrating screen that removes the rock cuttings. What is this machine called?",
+   "answer": "The shale shaker",
+   "accept": [
+    "shale shaker",
+    "shaker"
+   ],
+   "explain": "The liquid and the finest solids pass through the screen. The larger pieces fall off its end.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"shale shaker\"",
+     "url": "https://glossary.slb.com/en/terms/s/shale_shaker"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "dri-09",
+   "specialty": "drilling",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "A tool has broken off and lies at the bottom of the well. Which everyday word, usually about catching animals in water, names the job of getting it out?",
+   "answer": "Fishing",
+   "accept": [
+    "fishing job",
+    "fishing operation"
+   ],
+   "explain": "The lost object is called the fish. The crew measures everything that goes into the hole, so that the right tool can be chosen to catch it.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"fishing\"",
+     "url": "https://glossary.slb.com/en/terms/f/fishing"
+    },
+    {
+     "ref": "SLB Energy Glossary, \"fish\"",
+     "url": "https://glossary.slb.com/en/terms/f/fish"
+    }
+   ],
+   "verified": true
+  },
+  {
    "id": "com-01",
    "specialty": "completions",
    "round": "tossup",
@@ -404,6 +720,115 @@
     {
      "ref": "IADC, Formula sheet, field units",
      "url": "https://iadc.org/wp-content/uploads/2018/05/WSP-FormulaSheet_FieldUnits_rev3.pdf"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "com-05",
+   "specialty": "completions",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "A reactive liquid is pumped into a well to dissolve damage near the wellbore and raise production. What is this treatment called?",
+   "answer": "Acidizing",
+   "accept": [
+    "acid job",
+    "acid stimulation",
+    "matrix acidizing"
+   ],
+   "explain": "In sandstone the acid clears the pores, and in carbonate it dissolves the rock itself. Above the pressure that breaks the rock it is called acid fracturing.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"acidizing\"",
+     "url": "https://glossary.slb.com/en/terms/a/acidizing"
+    },
+    {
+     "ref": "SLB Energy Glossary, \"matrix acidizing\"",
+     "url": "https://glossary.slb.com/en/terms/m/matrix_acidizing"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "com-06",
+   "specialty": "completions",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "What is the name of the long, continuous steel pipe that comes on a spool, is straightened as it goes into a live well, and is wound back afterwards?",
+   "answer": "Coiled tubing",
+   "accept": [
+    "CT",
+    "coil tubing"
+   ],
+   "explain": "It has no joints to screw together, so fluid can be pumped at any time while it moves in or out of the well.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"coiled tubing\"",
+     "url": "https://glossary.slb.com/en/terms/c/coiled_tubing"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "com-07",
+   "specialty": "completions",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "To keep loose sand out of a well, a steel screen is set in it and the space around the screen is filled with sized grains. What is this completion called?",
+   "answer": "A gravel pack",
+   "accept": [
+    "gravel pack",
+    "gravel packing"
+   ],
+   "explain": "The grains are small enough to hold back the formation sand but large enough to let the oil flow through.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"gravel pack\"",
+     "url": "https://glossary.slb.com/en/terms/g/gravel_pack"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "com-08",
+   "specialty": "completions",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "What is the ring-shaped space between two pipes, one inside the other, or between the casing and the rock?",
+   "answer": "The annulus",
+   "accept": [
+    "annulus",
+    "annular space"
+   ],
+   "explain": "Mud returns to surface through it while drilling. Later, cement fills part of it behind the casing.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"annulus\"",
+     "url": "https://glossary.slb.com/en/terms/a/annulus"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "com-09",
+   "specialty": "completions",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Which casing string does not reach the surface, but hangs from inside the bottom of the string before it?",
+   "answer": "A liner",
+   "accept": [
+    "liner"
+   ],
+   "explain": "It saves a lot of steel, but it needs extra tools and brings some extra risk.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"liner\"",
+     "url": "https://glossary.slb.com/en/terms/l/liner"
     }
    ],
    "verified": true
@@ -499,6 +924,115 @@
    "verified": true
   },
   {
+   "id": "pro-05",
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "At the surface, the fluid from a well enters a vessel where gas rises, oil floats and water sinks. What is this vessel called?",
+   "answer": "A separator",
+   "accept": [
+    "separator",
+    "three-phase separator",
+    "free-water knockout"
+   ],
+   "explain": "Gravity does most of the work. A two-phase type splits gas from liquid; a three-phase type also splits oil from water.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"separator\"",
+     "url": "https://glossary.slb.com/en/terms/s/separator"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "pro-06",
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Which type of artificial lift uses several centrifugal pump stages deep in the well, driven by electric power? Its short name has three letters.",
+   "answer": "The electrical submersible pump",
+   "accept": [
+    "ESP",
+    "electric submersible pump"
+   ],
+   "explain": "It comes in a wide range of sizes, and the number of stages is chosen to suit each well.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"electric submersible pump\"",
+     "url": "https://glossary.slb.com/en/terms/e/electric_submersible_pump"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "pro-07",
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Which device controls how fast a well flows by making the fluid pass through a small opening?",
+   "answer": "A choke",
+   "accept": [
+    "choke",
+    "choke valve",
+    "adjustable choke",
+    "bean"
+   ],
+   "explain": "An adjustable choke can be changed while the well flows. A fixed one cannot, but it resists erosion better.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"choke\"",
+     "url": "https://glossary.slb.com/en/terms/c/choke"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "pro-08",
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Under high pressure and low temperature, water and natural gas can form an ice-like solid. What is this solid called?",
+   "answer": "A gas hydrate",
+   "accept": [
+    "hydrate",
+    "gas hydrates",
+    "methane hydrate",
+    "clathrate"
+   ],
+   "explain": "Water molecules build a cage around each gas molecule. Hydrates occur in permafrost zones and in deep water.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"gas hydrate\"",
+     "url": "https://glossary.slb.com/en/terms/g/gas_hydrate"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "pro-09",
+   "specialty": "production",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "After years of production, a rig comes back to a well for major repairs, often to pull and replace the tubing. What is this job called?",
+   "answer": "A workover",
+   "accept": [
+    "workover"
+   ],
+   "explain": "The well is usually killed first. Lighter jobs can be done through the tubing, which saves time and money.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"workover\"",
+     "url": "https://glossary.slb.com/en/terms/w/workover"
+    }
+   ],
+   "verified": true
+  },
+  {
    "id": "mid-01",
    "specialty": "midstream",
    "round": "tossup",
@@ -584,6 +1118,115 @@
     {
      "ref": "US EIA Glossary, API gravity",
      "url": "https://www.eia.gov/tools/glossary/index.php?id=API%20gravity"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "mid-05",
+   "specialty": "midstream",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Which ship-shaped unit takes oil from subsea wells, processes it on deck, stores it in its hull and hands it to tankers? Its name has four letters.",
+   "answer": "An FPSO",
+   "accept": [
+    "FPSO",
+    "floating production storage and offloading"
+   ],
+   "explain": "The letters stand for floating production, storage and offloading. It suits remote places with few pipelines.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"FPSO\"",
+     "url": "https://glossary.slb.com/en/terms/f/fpso"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "mid-06",
+   "specialty": "midstream",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "Natural gas has no smell. Which chemical do gas companies add so that people notice a leak?",
+   "answer": "Mercaptan",
+   "accept": [
+    "mercaptans",
+    "ethyl mercaptan",
+    "thiol",
+    "THT",
+    "tetrahydrothiophene"
+   ],
+   "explain": "It smells of rotten eggs, and people notice it quickly when gas leaks.",
+   "source": [
+    {
+     "ref": "US EIA, \"Natural gas explained\"",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "mid-07",
+   "specialty": "midstream",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "After distillation, a refinery uses heat, pressure and catalysts to break heavy hydrocarbon molecules into lighter ones. What is this process called?",
+   "answer": "Cracking",
+   "accept": [
+    "catalytic cracking",
+    "hydrocracking",
+    "fluid catalytic cracking"
+   ],
+   "explain": "It is the most widely used conversion method. It turns heavy fractions into lighter products such as gasoline.",
+   "source": [
+    {
+     "ref": "US EIA, \"Refining crude oil: the refining process\"",
+     "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "mid-08",
+   "specialty": "midstream",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "high",
+   "q": "In a gas plant, wet gas rises through a tower while a liquid flows down and takes up its water. Heat then drives the water out of the liquid, so it can be used again. Which liquid is it?",
+   "answer": "Glycol",
+   "accept": [
+    "triethylene glycol",
+    "TEG"
+   ],
+   "explain": "The tower is called the absorber, and the heater that boils off the water is the reboiler.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"glycol dehydrator\"",
+     "url": "https://glossary.slb.com/en/terms/g/glycol_dehydrator"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "mid-09",
+   "specialty": "midstream",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Crude oil with very little sulfur is easier to handle and less corrosive. Which word about taste describes this crude?",
+   "answer": "Sweet",
+   "accept": [
+    "sweet crude",
+    "sweet crude oil"
+   ],
+   "explain": "The opposite is sour crude. Equipment for sweet crude can be much simpler.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"sweet crude\"",
+     "url": "https://glossary.slb.com/en/terms/s/sweet_crude"
     }
    ],
    "verified": true
@@ -678,6 +1321,103 @@
    "verified": true
   },
   {
+   "id": "hse-05",
+   "specialty": "hse",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "What is an uncontrolled flow of oil, gas or water from a well called?",
+   "answer": "A blowout",
+   "accept": [
+    "blowout"
+   ],
+   "explain": "It can also happen underground, when fluid flows from one layer into another with lower pressure. Special crews are called in to stop it.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"blowout\"",
+     "url": "https://glossary.slb.com/en/terms/b/blowout"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "hse-06",
+   "specialty": "hse",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "A tank or vessel is large enough to enter, has a limited way in and out, and is not meant for people to stay in. What do safety rules call such a place?",
+   "answer": "A confined space",
+   "accept": [
+    "confined space"
+   ],
+   "explain": "If it holds a serious hazard, such as bad air, US rules require a written permit before anyone goes in.",
+   "source": [
+    {
+     "ref": "US OSHA, 29 CFR 1910.146, \"Permit-required confined spaces\"",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "hse-07",
+   "specialty": "hse",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "In April 2010 a drilling rig working on the Macondo prospect exploded and sank. Eleven workers died, and oil flowed for 87 days. What was the rig called?",
+   "answer": "Deepwater Horizon",
+   "accept": [],
+   "explain": "The US government calls it the largest spill in the history of marine oil drilling. The well was capped on 15 July 2010.",
+   "source": [
+    {
+     "ref": "US EPA, \"Deepwater Horizon\" oil spill enforcement page",
+     "url": "https://www.epa.gov/enforcement/deepwater-horizon-bp-gulf-america-oil-spill"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "hse-08",
+   "specialty": "hse",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "On 6 July 1988, explosions and fire destroyed a North Sea production platform and 167 people died. What was the platform called?",
+   "answer": "Piper Alpha",
+   "accept": [],
+   "explain": "165 of the 226 people on board died, and two of the crew of a rescue boat. Lord Cullen led the public inquiry.",
+   "source": [
+    {
+     "ref": "UK HSE, \"The Public Inquiry into the Piper Alpha Disaster\", volume 1",
+     "url": "https://www.hse.gov.uk/offshore/assets/docs/piper-alpha-public-inquiry-volume1.pdf"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "hse-09",
+   "specialty": "hse",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "When gas from an oil field cannot be sold or used, it is sometimes burned at the top of a tall stack. What is this burning called?",
+   "answer": "Flaring",
+   "accept": [
+    "gas flaring",
+    "flare"
+   ],
+   "explain": "It wastes a valuable fuel and harms the environment. It is done when there is no way to bring the gas to market.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"flare\"",
+     "url": "https://glossary.slb.com/en/terms/f/flare"
+    }
+   ],
+   "verified": true
+  },
+  {
    "id": "gen-01",
    "specialty": "general",
    "round": "tossup",
@@ -720,6 +1460,109 @@
     {
      "ref": "US EIA, Definitions of petroleum terms",
      "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_crd_api_tbldef2.asp"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gen-03",
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "On 10 January 1901 a well on a salt dome near Beaumont, Texas, blew oil high into the air and started the Texas oil boom. What was the field called?",
+   "answer": "Spindletop",
+   "accept": [
+    "Spindletop field",
+    "Spindletop oilfield"
+   ],
+   "explain": "Anthony Lucas drilled there although geologists doubted him. The well ran wild for nine days, at an estimated 100,000 barrels a day.",
+   "source": [
+    {
+     "ref": "Texas State Historical Association, \"Spindletop Oilfield\"",
+     "url": "https://www.tshaonline.org/handbook/entries/spindletop-oilfield"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gen-04",
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "medium",
+   "q": "OPEC was created in September 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela. In which city?",
+   "answer": "Baghdad",
+   "accept": [],
+   "explain": "The meeting is known as the Baghdad Conference and ran from 10 to 14 September 1960.",
+   "source": [
+    {
+     "ref": "OPEC, \"Brief history\"",
+     "url": "https://www.opec.org/brief-history.html"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gen-05",
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "What is the name of the largest conventional oil field in the world, which lies onshore in the east of Saudi Arabia?",
+   "answer": "Ghawar",
+   "accept": [
+    "Ghawar field"
+   ],
+   "explain": "It gave about 40% of the crude oil and condensate of Saudi Arabia from 2014 to 2020.",
+   "source": [
+    {
+     "ref": "US EIA, background brief on Saudi Arabia",
+     "url": "https://www.eia.gov/international/content/analysis/countries_long/Saudi_Arabia/archive/pdf/saudi_arabia_background.pdf"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gen-06",
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "low",
+   "q": "Which narrow strait between Oman and Iran links the Persian Gulf to the Gulf of Oman and the Arabian Sea and is one of the most important oil routes in the world?",
+   "answer": "The Strait of Hormuz",
+   "accept": [
+    "Hormuz"
+   ],
+   "explain": "In 2024 more than a quarter of the oil traded by sea went through it, and about a fifth of the world’s LNG trade.",
+   "source": [
+    {
+     "ref": "US EIA, \"World Oil Transit Chokepoints\"",
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gen-07",
+   "specialty": "general",
+   "round": "tossup",
+   "format": "verbal",
+   "difficulty": "high",
+   "q": "West Texas Intermediate is a benchmark crude of the United States, but its main futures contract is not delivered in Texas. In which Oklahoma city is the oil handed over?",
+   "answer": "Cushing",
+   "accept": [
+    "Cushing, Oklahoma"
+   ],
+   "explain": "Anyone who holds a WTI futures contract until it expires must normally deliver or collect real oil there, in large tank farms.",
+   "source": [
+    {
+     "ref": "US EIA, Today in Energy, 27 April 2020",
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495"
+    },
+    {
+     "ref": "US EIA, state energy profile of Oklahoma",
+     "url": "https://www.eia.gov/state/analysis.php?sid=OK"
     }
    ],
    "verified": true

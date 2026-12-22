@@ -147,7 +147,7 @@ try {
     ['phone-light-3d', PHONE, 'light', '?shot=1'], ['phone-light-drawing-geology', PHONE, 'light', '?mode=drawing&geology=1'], ['phone-dark-drawing', PHONE, 'dark', '?mode=drawing'],
     // G5: tour, production history, cards, questions, sources
     ['desktop-light-tour', DESK, 'light', '?shot=1&step=6&motion=reduce'], ['desktop-dark-tour', DESK, 'dark', '?shot=1&step=6&motion=reduce'], ['phone-light-tour', PHONE, 'light', '?mode=drawing&step=9'],
-    ['desktop-light-tour-build', DESK, 'light', '?mode=drawing&tour=build&step=3'], ['phone-dark-tour-build', PHONE, 'dark', '?mode=drawing&tour=build&step=8'], ['desktop-dark-tour-logs', DESK, 'dark', '?mode=drawing&tour=logs&step=5'], ['phone-light-tour-logs', PHONE, 'light', '?mode=drawing&tour=logs&step=7'],
+    ['phone-light-tour-try', PHONE, 'light', '?mode=drawing&tour=logs&step=6'], ['desktop-light-tour-build', DESK, 'light', '?mode=drawing&tour=build&step=3'], ['phone-dark-tour-build', PHONE, 'dark', '?mode=drawing&tour=build&step=8'], ['desktop-dark-tour-logs', DESK, 'dark', '?mode=drawing&tour=logs&step=5'], ['phone-light-tour-logs', PHONE, 'light', '?mode=drawing&tour=logs&step=7'],
     ['desktop-light-production', DESK, 'light', '?mode=drawing&production=1'], ['desktop-dark-production', DESK, 'dark', '?mode=drawing&production=1'], ['phone-dark-production', PHONE, 'dark', '?mode=drawing&production=1'],
     ['desktop-light-learn', DESK, 'light', '?mode=drawing&cards=1&check=1&sources=1'], ['desktop-dark-learn', DESK, 'dark', '?mode=drawing&cards=1&check=1&sources=1'], ['phone-light-learn', PHONE, 'light', '?mode=drawing&cards=1&check=1&sources=1'],
     // "You make the call": before and after the choice is shown
@@ -341,17 +341,22 @@ try {
     const { ctx, page } = await open(DESK, 'light', '?mode=drawing')
     if (id === 'logs') { await page.locator('#tour-start-build').click(); await page.waitForTimeout(300); await page.keyboard.press('Escape'); await page.waitForTimeout(300) } // the other tour leaves F-14 chosen; this one must still show F-12
     await page.locator(`#tour-start-${id}`).focus(); await page.keyboard.press('Enter')
-    const heads = []; let f12 = true
+    const heads = []; let f12 = true, tried = false, early = 0
     for (let i = 0; i < 12; i++) {
       await page.waitForTimeout(200)
       if (id === 'logs') f12 = f12 && await page.locator('.fl-tour select').first().inputValue() === 'F-12'
+      if (id === 'logs' && i < 6) early += await page.locator('[data-log-shots]').count()
       heads.push(await page.evaluate(() => (document.activeElement?.id === 'tour-h' ? document.activeElement.textContent : null)))
+      if (id === 'logs' && await page.locator('#tour-call').count()) { // the offer to try the exercise before the step that gives its answer: it opens on its heading and closing it comes back to the tour
+        await page.locator('#tour-call').focus(); await page.keyboard.press('Enter'); await page.waitForSelector('[data-call-equinor]'); tried = await page.evaluate(() => document.activeElement?.id === 'call-h')
+        await page.locator('.fl-call-top .btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200); tried = tried && await page.evaluate(() => document.activeElement?.id === 'tour-h')
+      }
       let next = null
       for (let k = 0; k < 6 && !next; k++) { await page.keyboard.press('Tab'); const n = await page.evaluate(() => document.activeElement?.textContent); if (n === 'Next' || n === 'Finish') next = n }
       await page.keyboard.press('Enter'); if (next !== 'Next') break
     }
     await page.waitForTimeout(200)
-    results.keyboard_tours[id] = { steps: heads.filter(Boolean).length, different: new Set(heads).size, finish_returns_focus: await page.evaluate((x) => document.activeElement?.id === `tour-start-${x}`, id), ...(id === 'logs' ? { always_f12: f12 } : {}) }
+    results.keyboard_tours[id] = { steps: heads.filter(Boolean).length, different: new Set(heads).size, finish_returns_focus: await page.evaluate((x) => document.activeElement?.id === `tour-start-${x}`, id), ...(id === 'logs' ? { always_f12: f12, exercise_offered: tried, answer_hidden_until_last_step: early === 0 } : {}) }
     await ctx.close()
   }
 
@@ -403,7 +408,7 @@ for (const [s, v] of Object.entries(results.sim_chart_labels)) { const w = [...v
 const BANNER = 'Simulation model output — not measurement'
 const bannerOk = Object.keys(results.sim_banner).length === 6 && Object.entries(results.sim_banner).every(([s, v]) => { const ok = v.some((b) => b.visible && b.text === BANNER); if (!ok) console.error(`simulation banner missing or hidden in ${s}`); return ok })
 const g5 = results.keyboard_g5 ?? {}, prodRatios = Object.fromEntries(Object.entries(results.production_labels).map(([s, v]) => [s, Math.min(...v.map((l) => l.worst_ratio))]))
-const toursOk = results.keyboard_tours.build.steps === 8 && results.keyboard_tours.logs.steps === 7 && Object.values(results.keyboard_tours).every((t) => t.steps === t.different && t.finish_returns_focus && t.always_f12 !== false)
+const toursOk = results.keyboard_tours.build.steps === 8 && results.keyboard_tours.logs.steps === 7 && Object.values(results.keyboard_tours).every((t) => t.steps === t.different && t.finish_returns_focus && t.always_f12 !== false && t.exercise_offered !== false && t.answer_hidden_until_last_step !== false)
 const g5Ok = toursOk && Object.values(results.keyboard_call).every(Boolean) && g5.tour_steps_with_focus_on_heading >= 8 && g5.tour_steps_with_focus_on_heading === g5.tour_different_headings && Object.values(g5).every(Boolean) && Math.min(...Object.values(prodRatios)) >= 4.5
 const operated = g5Ok && Object.values(results.keyboard_sim_operated ?? { missing: false }).every(Boolean) && results.reopen_while_loading?.maps_drawn === true
 const ks = results.keyboard_sim, kc = results.keyboard_simchart

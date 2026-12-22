@@ -287,7 +287,7 @@ export function App() {
               <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
               <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={(layers.thickness && thick.status === 'ready') || (layers.sim && !!simShown)} />
               {f12On && <Well well={scene.well} ve={ve} palette={field ? { ...palette, ink: wellColour(wellState(field.value, field.value.wells[0], mi), sel === 'well' || (sel === 'fieldwells' && well === 'F-12')) } : palette} onSelect={(id) => { setWell('F-12'); setSel(id) }} />}
-              {field && <FieldWells field={field} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} month={mi} ve={ve} selected={sel === 'fieldwells' ? well : null} still={reduced} flow={flow} onSelect={pickWell} />}
+              {field && <FieldWells field={field} completion={shotData.status === 'ready' ? shotData.data.value.wells.filter((w) => !(stage?.log?.hideShots && w.id === stage.log.well)) : null} month={mi} ve={ve} selected={sel === 'fieldwells' ? well : null} still={reduced} flow={flow} onSelect={pickWell} />}
               {layers.thickness && thick.status === 'ready' && <ThicknessLayer grid={thick.data} ve={ve} onSelect={setSel} />}
               {layers.faults && faultData.status === 'ready' && <>
                 <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
@@ -330,6 +330,7 @@ export function App() {
           <a className="btn fl-drawbtn" id="lessons-link" href="../lessons/index.html">For teachers: lesson sheets</a>
         </div>
           : <Tour tour={step.tour} at={step.at} wells={field?.value.wells} go={(i) => setStep({ tour: step.tour, at: i })} shown={!draw}
+              exercise={() => { if (callOpen) document.getElementById('call-h')?.focus(); else setCallOpen(true) }}
               close={() => { const id = `tour-start${step.tour === 'field' ? '' : '-' + step.tour}`; setStep(null); setTimeout(() => document.getElementById(id)?.focus(), 0) }}>{stage?.log && logsPanel}</Tour>}
         {!draw && <>
           <div className="fl-ctl" role="group" aria-label="View">
