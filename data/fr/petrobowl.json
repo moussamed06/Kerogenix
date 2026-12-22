@@ -49,6 +49,58 @@
    "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
   },
   {
+   "id": "geo-05",
+   "q": "Une roche que les fluides traversent à peine, souvent une argilite, une anhydrite ou un sel, se trouve au-dessus d’un réservoir et empêche le pétrole et le gaz de s’échapper. Comment l’appelle-t-on ?",
+   "answer": "La roche couverture",
+   "accept": [
+    "couverture",
+    "roche-couverture"
+   ],
+   "explain": "Sans couverture, le pétrole et le gaz continueraient à monter. C’est l’un des éléments essentiels d’un système pétrolier."
+  },
+  {
+   "id": "geo-06",
+   "q": "Quelle diagraphie mesure la radioactivité naturelle de la roche, en unités API, et aide à distinguer l’argile du grès ?",
+   "answer": "La diagraphie gamma ray",
+   "accept": [
+    "gamma ray",
+    "diagraphie de rayons gamma",
+    "GR"
+   ],
+   "explain": "Les argiles et les grès donnent en général des valeurs différentes. Cette diagraphie sert donc aussi à corréler les couches d’un puits à l’autre."
+  },
+  {
+   "id": "geo-07",
+   "q": "Enfoui sous des sédiments plus lourds, un minéral léger remonte lentement et prend la forme d’un champignon ou d’un bouchon, entouré de nombreux pièges à pétrole. Comment s’appelle cette structure ?",
+   "answer": "Un dôme de sel",
+   "accept": [
+    "dôme de sel",
+    "dôme salin",
+    "diapir de sel",
+    "diapir"
+   ],
+   "explain": "Le sel est plus léger que les sédiments qui le recouvrent, donc il monte. En bougeant, il plie et casse les couches, et il forme lui-même une excellente couverture."
+  },
+  {
+   "id": "geo-08",
+   "q": "Une roche jeune repose directement sur une roche bien plus ancienne, et une partie de l’histoire géologique manque entre les deux. Comment s’appelle la surface qui les sépare ?",
+   "answer": "Une discordance",
+   "accept": [
+    "discordance",
+    "discontinuité stratigraphique"
+   ],
+   "explain": "Elle se forme quand le dépôt s’arrête un temps, souvent avec de l’érosion. Dans une discordance angulaire, les couches anciennes sont inclinées sous les plus jeunes."
+  },
+  {
+   "id": "geo-09",
+   "q": "Comment les géologues appellent-ils le cylindre de roche découpé dans une formation pendant ou après le forage, pour l’étudier au laboratoire ?",
+   "answer": "Une carotte",
+   "accept": [
+    "carotte"
+   ],
+   "explain": "Un outil spécial, percé en son centre, découpe la roche tout autour. De plus petits échantillons, les carottes latérales, sont pris une fois le trou foré."
+  },
+  {
    "id": "res-01",
    "q": "Quelle loi relie le débit à travers une roche poreuse à sa perméabilité, à sa section, à la différence de pression et à la viscosité du fluide ?",
    "answer": "La loi de Darcy",
@@ -91,6 +143,62 @@
    ],
    "explain": "Diviser par le facteur volumétrique convertit les barils de fond en barils de surface, où le pétrole a perdu son gaz et s’est contracté.",
    "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4 654 800 STB"
+  },
+  {
+   "id": "res-05",
+   "q": "Un puits produit 100 barils de liquide, dont 80 d’eau. Comment s’appelle ce rapport entre l’eau et le liquide total ?",
+   "answer": "Le water cut",
+   "accept": [
+    "water cut",
+    "fraction d’eau",
+    "teneur en eau",
+    "pourcentage d’eau"
+   ],
+   "explain": "Il vaut ici 80 %. Il peut devenir très élevé dans les réservoirs poussés par l’eau."
+  },
+  {
+   "id": "res-06",
+   "q": "Dans quelle méthode de récupération secondaire envoie-t-on de l’eau dans certains puits pour balayer le pétrole vers les puits producteurs ?",
+   "answer": "L’injection d’eau",
+   "accept": [
+    "injection d’eau",
+    "waterflood",
+    "waterflooding",
+    "balayage à l’eau"
+   ],
+   "explain": "Elle marche moins bien quand la roche est irrégulière : l’eau prend les couches faciles et arrive trop tôt aux puits producteurs."
+  },
+  {
+   "id": "res-07",
+   "q": "Certaines roches préfèrent le contact de l’eau, d’autres celui du pétrole. Comment s’appelle cette préférence d’une surface solide pour un fluide ?",
+   "answer": "La mouillabilité",
+   "accept": [
+    "mouillabilité"
+   ],
+   "explain": "Une roche peut être mouillable à l’eau, à l’huile, ou entre les deux. Le fluide préféré s’étale sur les grains et en écarte l’autre."
+  },
+  {
+   "id": "res-08",
+   "q": "Du gaz libre s’accumule dans la partie haute d’un réservoir de pétrole. Quand on produit le pétrole, il se dilate et aide à le pousser dehors. Comment s’appelle ce volume de gaz ?",
+   "answer": "Le gas cap",
+   "accept": [
+    "gas cap",
+    "chapeau de gaz",
+    "calotte de gaz"
+   ],
+   "explain": "Sa dilatation peut être le principal moteur du réservoir. Les ingénieurs évitent donc de produire ce gaz trop tôt."
+  },
+  {
+   "id": "res-09",
+   "q": "Quel nombre sans dimension est positif quand la roche proche du puits est endommagée, et négatif quand une stimulation a amélioré le puits ?",
+   "answer": "Le skin",
+   "accept": [
+    "skin",
+    "facteur de skin",
+    "effet pariétal",
+    "effet de skin"
+   ],
+   "explain": "Il compare le puits réel à un puits idéal. Zéro veut dire ni dommage ni amélioration."
   },
   {
    "id": "dri-01",
@@ -136,6 +244,62 @@
    ],
    "explain": "Seule la profondeur verticale compte. Dans un puits dévié, on prend la profondeur verticale vraie, jamais la longueur forée.",
    "working": "P = 0,052 × 10 × 10 000 = 5 200 psi"
+  },
+  {
+   "id": "dri-05",
+   "q": "L’équipe a perdu le contrôle des fluides qui montent d’un puits. Quel gros ensemble de vannes ferme-t-elle en tête de puits, quitte parfois à couper la tige de forage ?",
+   "answer": "Le bloc obturateur de puits",
+   "accept": [
+    "BOP",
+    "obturateur",
+    "bloc d’obturation",
+    "bloc obturateur"
+   ],
+   "explain": "Certains modèles ferment un trou ouvert, d’autres se serrent autour du tube, d’autres le coupent avec des lames d’acier. Tous sont testés régulièrement."
+  },
+  {
+   "id": "dri-06",
+   "q": "On pompe la boue dans le train de tiges, mais il en remonte moins, ou plus du tout, car elle s’échappe dans la roche. Comment s’appelle ce problème ?",
+   "answer": "La perte de circulation",
+   "accept": [
+    "perte de circulation",
+    "pertes de boue",
+    "pertes"
+   ],
+   "explain": "Dans les cas graves, le niveau de boue baisse dans le trou. La pression chute aussi, et une autre couche peut se mettre à débiter dans le puits."
+  },
+  {
+   "id": "dri-07",
+   "q": "Quel moteur est suspendu au crochet, monte et descend dans le derrick et fait tourner le train de tiges, à la place de la kelly et de la table de rotation ?",
+   "answer": "Le top drive",
+   "accept": [
+    "top drive",
+    "tête d’injection motorisée"
+   ],
+   "explain": "Il permet de forer par longueurs de trois tiges au lieu d’une seule, et il rend les coincements moins fréquents."
+  },
+  {
+   "id": "dri-08",
+   "q": "Sur l’appareil de forage, la boue qui revient du puits passe sur une toile métallique secouée sans arrêt, qui retient les déblais de roche. Comment s’appelle cette machine ?",
+   "answer": "Le tamis vibrant",
+   "accept": [
+    "tamis vibrant",
+    "shale shaker",
+    "vibrateur"
+   ],
+   "explain": "Le liquide et les solides les plus fins traversent la toile. Les plus gros morceaux tombent au bout."
+  },
+  {
+   "id": "dri-09",
+   "q": "Un outil s’est cassé et repose au fond du puits. Quel mot de tous les jours, qui évoque des animaux pris dans l’eau, désigne l’opération pour le récupérer ?",
+   "answer": "Le repêchage",
+   "accept": [
+    "repêchage",
+    "pêche",
+    "instrumentation",
+    "fishing"
+   ],
+   "explain": "L’objet perdu s’appelle le poisson. L’équipe mesure tout ce qui descend dans le trou, pour pouvoir choisir le bon outil de repêchage."
   },
   {
    "id": "com-01",
@@ -184,6 +348,59 @@
    "working": "4² / 1029,4 = 0,01554 bbl/ft ; 0,01554 × 10 000 = 155,4 ≈ 155 bbl"
   },
   {
+   "id": "com-05",
+   "q": "On pompe un liquide réactif dans un puits pour dissoudre le dommage près du trou et augmenter la production. Comment s’appelle ce traitement ?",
+   "answer": "L’acidification",
+   "accept": [
+    "acidification",
+    "acidification matricielle",
+    "traitement à l’acide"
+   ],
+   "explain": "Dans un grès, l’acide dégage les pores ; dans un carbonate, il dissout la roche elle-même. Au-dessus de la pression qui casse la roche, on parle de fracturation acide."
+  },
+  {
+   "id": "com-06",
+   "q": "Comment s’appelle le long tube d’acier continu, livré sur une bobine, que l’on redresse en le descendant dans un puits sous pression et que l’on rembobine ensuite ?",
+   "answer": "Le coiled tubing",
+   "accept": [
+    "coiled tubing",
+    "tube enroulé",
+    "tubing enroulé"
+   ],
+   "explain": "Il n’a pas de joints à visser : on peut donc pomper du fluide à tout moment pendant qu’il monte ou descend."
+  },
+  {
+   "id": "com-07",
+   "q": "Pour empêcher le sable d’entrer dans un puits, on y place une crépine en acier et on remplit l’espace autour avec des grains calibrés. Comment s’appelle cette complétion ?",
+   "answer": "Le gravel pack",
+   "accept": [
+    "gravel pack",
+    "massif de gravier",
+    "gravillonnage des crépines"
+   ],
+   "explain": "Les grains sont assez fins pour retenir le sable de la formation, mais assez gros pour laisser passer le pétrole."
+  },
+  {
+   "id": "com-08",
+   "q": "Comment s’appelle l’espace vide entre deux tubes placés l’un dans l’autre, ou entre le cuvelage et la roche ?",
+   "answer": "L’annulaire",
+   "accept": [
+    "annulaire",
+    "espace annulaire"
+   ],
+   "explain": "Pendant le forage, la boue remonte par là. Plus tard, le ciment en remplit une partie derrière le cuvelage."
+  },
+  {
+   "id": "com-09",
+   "q": "Quelle colonne de cuvelage ne remonte pas jusqu’à la surface, mais est suspendue à l’intérieur du bas de la colonne précédente ?",
+   "answer": "Le liner",
+   "accept": [
+    "liner",
+    "colonne perdue"
+   ],
+   "explain": "Il économise beaucoup d’acier, mais demande des outils supplémentaires et comporte un peu plus de risques."
+  },
+  {
    "id": "pro-01",
    "q": "Quel ensemble de vannes et de raccords, posé sur un puits terminé pour diriger et contrôler l’écoulement, porte le nom d’une décoration d’hiver ?",
    "answer": "L’arbre de Noël",
@@ -230,6 +447,61 @@
    "working": "J = q / (pr − pwf) = 600 / (2 500 − 2 000) = 1,2 STB/jour/psi"
   },
   {
+   "id": "pro-05",
+   "q": "En surface, le fluide du puits entre dans une cuve où le gaz monte, le pétrole flotte et l’eau descend. Comment s’appelle cette cuve ?",
+   "answer": "Un séparateur",
+   "accept": [
+    "séparateur",
+    "séparateur triphasique"
+   ],
+   "explain": "La gravité fait l’essentiel du travail. Un modèle diphasique sépare le gaz du liquide ; un modèle triphasique sépare aussi le pétrole de l’eau."
+  },
+  {
+   "id": "pro-06",
+   "q": "Quel type d’activation utilise plusieurs étages de pompe centrifuge au fond du puits, entraînés par l’électricité ? Son sigle anglais compte trois lettres.",
+   "answer": "La pompe électrique submersible",
+   "accept": [
+    "ESP",
+    "pompe immergée électrique",
+    "pompe submersible"
+   ],
+   "explain": "Elle existe en de nombreuses tailles, et l’on choisit le nombre d’étages selon le puits."
+  },
+  {
+   "id": "pro-07",
+   "q": "Quel dispositif règle le débit d’un puits en faisant passer le fluide par une petite ouverture ?",
+   "answer": "Une duse",
+   "accept": [
+    "duse",
+    "choke",
+    "duse réglable"
+   ],
+   "explain": "Une duse réglable se modifie pendant que le puits produit. Une duse fixe ne le peut pas, mais elle résiste mieux à l’érosion."
+  },
+  {
+   "id": "pro-08",
+   "q": "Sous haute pression et à basse température, l’eau et le gaz naturel peuvent former un solide qui ressemble à de la glace. Comment s’appelle ce solide ?",
+   "answer": "Un hydrate de gaz",
+   "accept": [
+    "hydrate",
+    "hydrates",
+    "hydrate de méthane",
+    "clathrate"
+   ],
+   "explain": "Les molécules d’eau construisent une cage autour de chaque molécule de gaz. On trouve des hydrates dans les zones de pergélisol et en eau profonde."
+  },
+  {
+   "id": "pro-09",
+   "q": "Après des années de production, un appareil revient sur un puits pour de grosses réparations, souvent pour retirer et remplacer le tubing. Comment s’appelle cette opération ?",
+   "answer": "Un workover",
+   "accept": [
+    "workover",
+    "reconditionnement",
+    "reprise de puits"
+   ],
+   "explain": "On commence en général par neutraliser le puits. Des opérations plus légères passent par le tubing, ce qui économise du temps et de l’argent."
+  },
+  {
    "id": "mid-01",
    "q": "Refroidi à environ moins 162 degrés Celsius, le gaz naturel occupe environ 600 fois moins de place et peut voyager par bateau. Comment appelle-t-on ce liquide froid ?",
    "answer": "Le gaz naturel liquéfié",
@@ -274,6 +546,62 @@
    ],
    "explain": "L’échelle est inversée : plus le pétrole est léger, plus le nombre est grand. L’eau est à 10 °API.",
    "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
+  },
+  {
+   "id": "mid-05",
+   "q": "Quelle unité en forme de navire reçoit le pétrole de puits sous-marins, le traite sur le pont, le stocke dans sa coque et le transfère à des pétroliers ? Son sigle compte quatre lettres.",
+   "answer": "Un FPSO",
+   "accept": [
+    "FPSO",
+    "unité flottante de production, de stockage et de déchargement"
+   ],
+   "explain": "Ce sigle anglais signifie production, stockage et déchargement flottants. Cette unité convient aux lieux isolés qui ont peu de pipelines."
+  },
+  {
+   "id": "mid-06",
+   "q": "Le gaz naturel n’a pas d’odeur. Quel produit chimique les compagnies gazières y ajoutent-elles pour que l’on remarque une fuite ?",
+   "answer": "Le mercaptan",
+   "accept": [
+    "mercaptan",
+    "mercaptans",
+    "thiol",
+    "THT",
+    "tétrahydrothiophène"
+   ],
+   "explain": "Il sent l’œuf pourri, et on le remarque vite quand du gaz s’échappe."
+  },
+  {
+   "id": "mid-07",
+   "q": "Après la distillation, une raffinerie utilise la chaleur, la pression et des catalyseurs pour casser les molécules lourdes d’hydrocarbures en molécules plus légères. Comment s’appelle ce procédé ?",
+   "answer": "Le craquage",
+   "accept": [
+    "craquage",
+    "cracking",
+    "craquage catalytique",
+    "hydrocraquage"
+   ],
+   "explain": "C’est la méthode de conversion la plus utilisée. Elle transforme des fractions lourdes en produits plus légers, comme l’essence."
+  },
+  {
+   "id": "mid-08",
+   "q": "Dans une usine de traitement de gaz, le gaz humide monte dans une tour pendant qu’un liquide descend et capte son eau. On chauffe ensuite ce liquide pour chasser l’eau, puis on le réutilise. Quel est ce liquide ?",
+   "answer": "Le glycol",
+   "accept": [
+    "glycol",
+    "triéthylène glycol",
+    "TEG"
+   ],
+   "explain": "La tour s’appelle l’absorbeur, et le réchauffeur qui chasse l’eau est le rebouilleur."
+  },
+  {
+   "id": "mid-09",
+   "q": "Un pétrole brut qui contient très peu de soufre est plus facile à traiter et moins corrosif. Quel mot, qui évoque le goût, décrit ce brut ?",
+   "answer": "Doux",
+   "accept": [
+    "brut doux",
+    "sweet"
+   ],
+   "explain": "Le contraire est un brut acide, dit « sour » en anglais. Les équipements pour un brut doux peuvent être bien plus simples."
   },
   {
    "id": "hse-01",
@@ -323,6 +651,51 @@
    "working": "3 × 200 000 / 400 000 = 1,5"
   },
   {
+   "id": "hse-05",
+   "q": "Comment appelle-t-on un écoulement non contrôlé de pétrole, de gaz ou d’eau hors d’un puits ?",
+   "answer": "Une éruption",
+   "accept": [
+    "éruption",
+    "blowout"
+   ],
+   "explain": "Cela peut aussi arriver sous terre, quand le fluide passe d’une couche à une autre où la pression est plus faible. Des équipes spécialisées viennent l’arrêter."
+  },
+  {
+   "id": "hse-06",
+   "q": "Une cuve est assez grande pour qu’on y entre, mais son accès est limité et elle n’est pas faite pour qu’on y reste. Comment les règles de sécurité appellent-elles un tel lieu ?",
+   "answer": "Un espace confiné",
+   "accept": [
+    "espace confiné",
+    "espace clos"
+   ],
+   "explain": "S’il présente un danger grave, comme un air vicié, les règles américaines exigent un permis écrit avant d’y entrer."
+  },
+  {
+   "id": "hse-07",
+   "q": "En avril 2010, un appareil de forage qui travaillait sur le prospect Macondo a explosé et coulé. Onze travailleurs sont morts et le pétrole a coulé pendant 87 jours. Comment s’appelait cet appareil ?",
+   "answer": "Deepwater Horizon",
+   "accept": [],
+   "explain": "Pour les autorités américaines, c’est la plus grande marée noire de l’histoire du forage en mer. Le puits a été coiffé le 15 juillet 2010."
+  },
+  {
+   "id": "hse-08",
+   "q": "Le 6 juillet 1988, des explosions et un incendie ont détruit une plateforme de production en mer du Nord et 167 personnes sont mortes. Comment s’appelait cette plateforme ?",
+   "answer": "Piper Alpha",
+   "accept": [],
+   "explain": "165 des 226 personnes à bord sont mortes, ainsi que deux membres d’équipage d’un canot de sauvetage. Lord Cullen a dirigé l’enquête publique."
+  },
+  {
+   "id": "hse-09",
+   "q": "Quand le gaz d’un champ de pétrole ne peut être ni vendu ni utilisé, on le brûle parfois en haut d’une grande cheminée. Comment s’appelle cette pratique ?",
+   "answer": "Le torchage",
+   "accept": [
+    "torchage",
+    "flaring",
+    "brûlage à la torche"
+   ],
+   "explain": "Il gaspille un combustible précieux et nuit à l’environnement. On y recourt quand rien ne permet d’amener le gaz jusqu’au marché."
+  },
+  {
    "id": "gen-01",
    "q": "En août 1859, près de Titusville en Pennsylvanie, un puits a trouvé du pétrole à seulement 69 pieds et lancé la première ruée vers le pétrole des États-Unis. Qui dirigeait ce forage ?",
    "answer": "Edwin Drake",
@@ -341,6 +714,45 @@
     "quarante-deux"
    ],
    "explain": "Cela fait environ 159 litres."
+  },
+  {
+   "id": "gen-03",
+   "q": "Le 10 janvier 1901, près de Beaumont au Texas, un puits foré sur un dôme de sel projeta du pétrole très haut et lança le boom pétrolier texan. Comment s’appelait ce champ ?",
+   "answer": "Spindletop",
+   "accept": [],
+   "explain": "Anthony Lucas y fora malgré les doutes des géologues. Le puits jaillit pendant neuf jours, à un débit estimé à 100 000 barils par jour."
+  },
+  {
+   "id": "gen-04",
+   "q": "L’OPEP a été créée en septembre 1960 par l’Iran, l’Irak, le Koweït, l’Arabie saoudite et le Venezuela. Dans quelle ville ?",
+   "answer": "Bagdad",
+   "accept": [],
+   "explain": "Cette réunion, la conférence de Bagdad, a duré du 10 au 14 septembre 1960."
+  },
+  {
+   "id": "gen-05",
+   "q": "Comment s’appelle le plus grand champ de pétrole conventionnel du monde, situé à terre dans l’est de l’Arabie saoudite ?",
+   "answer": "Ghawar",
+   "accept": [],
+   "explain": "Il a fourni environ 40 % du brut et des condensats de l’Arabie saoudite de 2014 à 2020."
+  },
+  {
+   "id": "gen-06",
+   "q": "Quel détroit entre Oman et l’Iran relie le golfe Persique au golfe d’Oman et à la mer d’Arabie et compte parmi les routes pétrolières les plus importantes du monde ?",
+   "answer": "Le détroit d’Ormuz",
+   "accept": [
+    "Ormuz",
+    "détroit d’Ormuz",
+    "Hormuz"
+   ],
+   "explain": "En 2024, plus d’un quart du pétrole échangé par mer y est passé, et environ un cinquième du commerce mondial de GNL."
+  },
+  {
+   "id": "gen-07",
+   "q": "Le West Texas Intermediate est un brut de référence des États-Unis, mais son principal contrat à terme n’est pas livré au Texas. Dans quelle ville de l’Oklahoma le pétrole est-il livré ?",
+   "answer": "Cushing",
+   "accept": [],
+   "explain": "Celui qui garde un contrat à terme WTI jusqu’à l’échéance doit normalement y livrer ou y retirer du vrai pétrole, dans de grands parcs de réservoirs."
   }
  ]
 }

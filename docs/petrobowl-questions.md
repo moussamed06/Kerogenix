@@ -90,4 +90,5 @@ Each translation file also has a `page` block (`title`, `summary`) used by the s
 
 - One clear right answer that a moderator could accept without debate, and an `accept` list for the usual other wordings.
 - Units and numbers written the way the site writes them elsewhere.
-- Aim for about 20 toss-ups per category before launch, so a 10-question round on one category does not repeat.
+- On 22 December 2026 there are 56 toss-ups, seven in each of the eight categories, and 14 bonus questions.
+- Aim for about 20 toss-ups per category, so a 10-question round on one category does not repeat.

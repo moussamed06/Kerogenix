@@ -22,9 +22,10 @@
 | Milestone 2, M2b casing drawings | Built for seven wells. Report `m2/M2b-casing-report.md`: approved 22 Dec |
 | Milestone 2, M2c completion drawings | Built for seven wells. Report `m2/M2c-completion-report.md`: approved 22 Dec |
 | Milestone 2, M2d log tracks | Built for seven wells. Report `m2/M2d-log-tracks-report.md`: approved 22 Dec with M2d-D1; the six DLIS files of F-14, F-4 and F-5 are read (section 5 of the report) |
-| Milestone 2, M2e guided tours | Two more tours built. Report `m2/M2e-guided-tours-report.md`: waits for the owner. Do not start Milestone 3 before the owner has chosen what comes next |
-| Milestone 2, M2f "You make the call" | F-12 perforation exercise built and reviewed. Report `m2/M2f-you-make-the-call-report.md`: waits for the owner |
-| Milestone 2, M2g lesson sheets | Four printable sheets with keys in `lessons/`. After any data change run `python3 scripts/lessons.py`. Report `m2/M2g-lesson-sheets-report.md`: waits for the owner |
+| Milestone 2, M2e guided tours | Two more tours built. Report `m2/M2e-guided-tours-report.md`: merged 22 Dec |
+| Milestone 2, M2f "You make the call" | F-12 perforation exercise built and reviewed. Report `m2/M2f-you-make-the-call-report.md`: merged 22 Dec |
+| Milestone 2, M2g lesson sheets | Four printable sheets with keys in `lessons/`. After any data change run `python3 scripts/lessons.py`. Report `m2/M2g-lesson-sheets-report.md`: merged 22 Dec |
+| Milestone 2, closing | Report `m2/M2-closing-report.md`. Do not start Milestone 3 before the owner says so |
 
 ## Open owner decisions
 

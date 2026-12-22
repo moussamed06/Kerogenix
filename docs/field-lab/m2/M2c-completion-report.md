@@ -153,7 +153,7 @@ Where records differ:
 - F-12: the guns fired in 2008 stayed in the well; in 2009 their top was met at 3,260.5 m, inside the lowest interval. F-1 C: in November 2014 tools stopped at 3,931 m, so the lowest interval, and the end of the next one, may have been covered. Both are noted on the page.
 - F-5: water was pumped in at high pressure on 10 and 11 October 2008 to crack the rock. After the second try the daily report says it did not crack. Noted on the page.
 - The 2016 plugging is not drawn. The tubing was then pulled, in whole (F-12) or in part after a cut (the other six). The page says so.
-- **The 3D view still uses the perforation file only.** It shows fewer intervals than the drawings, and none for F-15 D and F-1 C. The row in the well table now says so. Bringing the 3D view into line is a small later step.
+- **The 3D view still uses the perforation file only.** It shows fewer intervals than the drawings, and none for F-15 D and F-1 C. The row in the well table now says so. Bringing the 3D view into line was left for later, and was done the same day (M2d, section 1).
 - F-12: a place for a second packer was cleaned at 500 to 520 m in January 2008, but no report says that one was installed. None is drawn.
 - The records are all the operator's own. That they agree shows careful copying, not separate measurements.
 - No names of people and no comments from the reports are in the website's data.

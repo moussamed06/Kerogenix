@@ -49,6 +49,61 @@
    "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
   },
   {
+   "id": "geo-05",
+   "q": "Una roca que los fluidos apenas atraviesan, a menudo lutita, anhidrita o sal, está encima de un reservorio y evita que el petróleo y el gas escapen. ¿Cómo se llama?",
+   "answer": "El sello",
+   "accept": [
+    "sello",
+    "roca sello",
+    "roca cobertera"
+   ],
+   "explain": "Sin sello, el petróleo y el gas seguirían subiendo. Es una de las partes esenciales de un sistema petrolero."
+  },
+  {
+   "id": "geo-06",
+   "q": "¿Qué registro de pozo mide la radiactividad natural de la roca, en unidades API, y ayuda a distinguir la lutita de la arenisca?",
+   "answer": "El registro de rayos gamma",
+   "accept": [
+    "rayos gamma",
+    "gamma ray",
+    "registro GR"
+   ],
+   "explain": "Las lutitas y las areniscas suelen dar valores distintos, así que el registro sirve también para correlacionar capas entre pozos."
+  },
+  {
+   "id": "geo-07",
+   "q": "Enterrado bajo sedimentos más pesados, un mineral ligero sube lentamente y toma forma de hongo o de tapón, con muchas trampas de petróleo a su alrededor. ¿Cómo se llama esta estructura?",
+   "answer": "Un domo de sal",
+   "accept": [
+    "domo salino",
+    "diapiro de sal",
+    "diapiro"
+   ],
+   "explain": "La sal es más ligera que los sedimentos que la cubren, por eso sube. Al moverse dobla y rompe las capas, y la propia sal es un sello excelente."
+  },
+  {
+   "id": "geo-08",
+   "q": "Una roca joven descansa directamente sobre otra mucho más antigua y entre las dos falta parte del registro geológico. ¿Cómo se llama la superficie que las separa?",
+   "answer": "Una discordancia",
+   "accept": [
+    "discordancia",
+    "discontinuidad estratigráfica",
+    "inconformidad"
+   ],
+   "explain": "Se forma cuando la sedimentación se detiene un tiempo, a menudo con erosión. En una discordancia angular, las capas antiguas están inclinadas bajo las más jóvenes."
+  },
+  {
+   "id": "geo-09",
+   "q": "¿Cómo llaman los geólogos al cilindro de roca que se corta de una formación durante la perforación o después de ella, para estudiarlo en el laboratorio?",
+   "answer": "Un núcleo",
+   "accept": [
+    "núcleo",
+    "testigo",
+    "testigo corona"
+   ],
+   "explain": "Una broca especial, hueca en el centro, corta alrededor de la roca. Las muestras más pequeñas, los núcleos laterales, se toman con el pozo ya perforado."
+  },
+  {
    "id": "res-01",
    "q": "¿Qué ley relaciona el caudal a través de una roca porosa con su permeabilidad, su área, la diferencia de presión y la viscosidad del fluido?",
    "answer": "La ley de Darcy",
@@ -93,6 +148,60 @@
    ],
    "explain": "Dividir por el factor volumétrico convierte los barriles de yacimiento en barriles en superficie, donde el petróleo ha perdido su gas y se ha encogido.",
    "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4 654 800 STB"
+  },
+  {
+   "id": "res-05",
+   "q": "Un pozo produce 100 barriles de líquido y 80 son agua. ¿Cómo se llama esta relación entre el agua y el líquido total?",
+   "answer": "El corte de agua",
+   "accept": [
+    "corte de agua",
+    "water cut"
+   ],
+   "explain": "Aquí es del 80 %. Puede llegar a valores muy altos en reservorios con empuje de agua."
+  },
+  {
+   "id": "res-06",
+   "q": "¿En qué método de recuperación secundaria se bombea agua por algunos pozos para barrer el petróleo hacia los pozos productores?",
+   "answer": "La inyección de agua",
+   "accept": [
+    "inyección de agua",
+    "waterflood",
+    "inundación con agua"
+   ],
+   "explain": "Funciona peor cuando la roca es irregular: el agua toma las capas fáciles y llega demasiado pronto a los productores."
+  },
+  {
+   "id": "res-07",
+   "q": "Algunas rocas prefieren el contacto con el agua y otras con el petróleo. ¿Cómo se llama esta preferencia de una superficie sólida por un fluido?",
+   "answer": "La mojabilidad",
+   "accept": [
+    "mojabilidad",
+    "humectabilidad"
+   ],
+   "explain": "Una roca puede ser mojada por agua, por petróleo o tener un estado intermedio. El fluido preferido se extiende sobre los granos y aparta al otro."
+  },
+  {
+   "id": "res-08",
+   "q": "El gas libre se acumula en la parte más alta de un reservorio de petróleo. Al producir petróleo, se expande y ayuda a empujarlo hacia afuera. ¿Cómo se llama ese volumen de gas?",
+   "answer": "El casquete de gas",
+   "accept": [
+    "casquete de gas",
+    "casquete gasífero",
+    "capa de gas"
+   ],
+   "explain": "Su expansión puede ser el empuje principal del reservorio, por eso los ingenieros procuran no producir ese gas demasiado pronto."
+  },
+  {
+   "id": "res-09",
+   "q": "¿Qué número sin dimensiones es positivo cuando la roca cercana al pozo ha perdido permeabilidad y negativo cuando una estimulación ha mejorado el pozo?",
+   "answer": "El factor de daño (skin)",
+   "accept": [
+    "skin",
+    "factor skin",
+    "factor de daño",
+    "efecto skin"
+   ],
+   "explain": "Compara el pozo real con uno ideal. Cero significa que no hay daño ni mejora."
   },
   {
    "id": "dri-01",
@@ -144,6 +253,63 @@
    "working": "P = 0,052 × 10 × 10 000 = 5200 psi"
   },
   {
+   "id": "dri-05",
+   "q": "La cuadrilla ha perdido el control de los fluidos que salen de un pozo. ¿Qué gran conjunto de válvulas cierra en la boca del pozo, a veces cortando la tubería de perforación?",
+   "answer": "El preventor de reventones",
+   "accept": [
+    "BOP",
+    "preventor",
+    "preventora",
+    "impiderreventones"
+   ],
+   "explain": "Unos tipos cierran el pozo abierto, otros sellan alrededor de la tubería y otros la cortan con cuchillas de acero. Todos se prueban con regularidad."
+  },
+  {
+   "id": "dri-06",
+   "q": "Se bombea lodo por la sarta de perforación, pero vuelve menos, o nada, porque se escapa hacia la roca. ¿Cómo se llama este problema?",
+   "answer": "La pérdida de circulación",
+   "accept": [
+    "pérdida de circulación",
+    "pérdidas de lodo",
+    "circulación perdida"
+   ],
+   "explain": "En los casos graves baja el nivel de lodo en el pozo. También cae la presión, y otra capa puede empezar a fluir hacia el pozo."
+  },
+  {
+   "id": "dri-07",
+   "q": "¿Qué motor cuelga del gancho, sube y baja por la torre y hace girar la sarta de perforación, en lugar del kelly y la mesa rotaria?",
+   "answer": "El top drive",
+   "accept": [
+    "top drive",
+    "topdrive",
+    "mando superior"
+   ],
+   "explain": "Permite perforar con paradas de tres tubos en lugar de uno solo y hace menos frecuentes las pegas de tubería."
+  },
+  {
+   "id": "dri-08",
+   "q": "En el equipo de perforación, el lodo que vuelve del pozo pasa sobre una malla en movimiento rápido que separa los recortes de roca. ¿Cómo se llama esta máquina?",
+   "answer": "La zaranda vibratoria",
+   "accept": [
+    "zaranda",
+    "zaranda vibratoria",
+    "shale shaker",
+    "temblorina"
+   ],
+   "explain": "El líquido y los sólidos más finos atraviesan la malla. Los trozos más grandes caen por el extremo."
+  },
+  {
+   "id": "dri-09",
+   "q": "Una herramienta se rompió y quedó en el fondo del pozo. ¿Qué palabra cotidiana, que hace pensar en animales en el agua, nombra el trabajo de sacarla?",
+   "answer": "La pesca",
+   "accept": [
+    "pesca",
+    "operación de pesca",
+    "fishing"
+   ],
+   "explain": "El objeto perdido se llama pez o pescado. La cuadrilla mide todo lo que baja al pozo para poder elegir la herramienta de pesca adecuada."
+  },
+  {
    "id": "com-01",
    "q": "Con el revestimiento ya cementado frente a una arena petrolífera, unas cargas huecas abren túneles a través del acero y el cemento hasta la roca. ¿Cómo se llama cada túnel?",
    "answer": "Un disparo (perforación)",
@@ -192,6 +358,62 @@
    "working": "4² / 1029,4 = 0,01554 bbl/ft; 0,01554 × 10 000 = 155,4 ≈ 155 bbl"
   },
   {
+   "id": "com-05",
+   "q": "Se bombea un líquido reactivo en un pozo para disolver el daño cercano y aumentar la producción. ¿Cómo se llama este tratamiento?",
+   "answer": "La acidificación",
+   "accept": [
+    "acidificación",
+    "estimulación ácida",
+    "acidificación matricial"
+   ],
+   "explain": "En la arenisca el ácido limpia los poros; en el carbonato disuelve la propia roca. Por encima de la presión que rompe la roca se llama fracturamiento ácido."
+  },
+  {
+   "id": "com-06",
+   "q": "¿Cómo se llama el tubo de acero largo y sin uniones que viene en un carrete, se endereza al bajar a un pozo con presión y después regresa al carrete?",
+   "answer": "La tubería flexible",
+   "accept": [
+    "coiled tubing",
+    "tubería continua",
+    "tubería enrollada",
+    "tubería flexible"
+   ],
+   "explain": "No tiene uniones que enroscar, así que se puede bombear fluido en cualquier momento mientras sube o baja."
+  },
+  {
+   "id": "com-07",
+   "q": "Para que la arena suelta no entre en un pozo, se coloca una malla de acero y se rellena el espacio a su alrededor con granos de tamaño elegido. ¿Cómo se llama esta terminación?",
+   "answer": "El empaque de grava",
+   "accept": [
+    "empaque de grava",
+    "empaque con grava",
+    "gravel pack"
+   ],
+   "explain": "Los granos son lo bastante pequeños para retener la arena de la formación y lo bastante grandes para dejar pasar el petróleo."
+  },
+  {
+   "id": "com-08",
+   "q": "¿Cómo se llama el hueco que queda entre dos tubos, uno dentro del otro, o entre el revestimiento y la roca?",
+   "answer": "El espacio anular",
+   "accept": [
+    "anular",
+    "ánulo",
+    "espacio anular"
+   ],
+   "explain": "Durante la perforación el lodo sube por ahí. Más tarde el cemento llena una parte detrás del revestimiento."
+  },
+  {
+   "id": "com-09",
+   "q": "¿Qué sarta de revestimiento no llega a la superficie, sino que cuelga dentro de la parte inferior de la sarta anterior?",
+   "answer": "El liner",
+   "accept": [
+    "liner",
+    "tubería de revestimiento corta",
+    "camisa"
+   ],
+   "explain": "Ahorra mucho acero, pero necesita herramientas adicionales y añade algo de riesgo."
+  },
+  {
    "id": "pro-01",
    "q": "¿Qué conjunto de válvulas y accesorios se coloca sobre un pozo terminado para dirigir y controlar el flujo, y se llama como un adorno de invierno?",
    "answer": "El árbol de Navidad",
@@ -236,6 +458,63 @@
    ],
    "explain": "La diferencia de presión se llama drawdown. El índice dice cuánto más da el pozo por cada psi adicional.",
    "working": "J = q / (pr − pwf) = 600 / (2500 − 2000) = 1,2 STB/día/psi"
+  },
+  {
+   "id": "pro-05",
+   "q": "En superficie, el fluido de un pozo entra en un recipiente donde el gas sube, el petróleo flota y el agua baja. ¿Cómo se llama este recipiente?",
+   "answer": "Un separador",
+   "accept": [
+    "separador",
+    "separador trifásico"
+   ],
+   "explain": "La gravedad hace casi todo el trabajo. El de dos fases separa el gas del líquido; el de tres fases separa también el petróleo del agua."
+  },
+  {
+   "id": "pro-06",
+   "q": "¿Qué tipo de levantamiento artificial usa varias etapas de bomba centrífuga en el fondo del pozo, movidas por electricidad? Su sigla en inglés tiene tres letras.",
+   "answer": "La bomba electrosumergible",
+   "accept": [
+    "ESP",
+    "BES",
+    "bomba eléctrica sumergible",
+    "bombeo electrosumergible"
+   ],
+   "explain": "Existe en muchos tamaños, y el número de etapas se elige según el pozo."
+  },
+  {
+   "id": "pro-07",
+   "q": "¿Qué dispositivo controla el caudal de un pozo haciendo pasar el fluido por una abertura pequeña?",
+   "answer": "Un estrangulador",
+   "accept": [
+    "estrangulador",
+    "choke",
+    "orificio",
+    "reductor"
+   ],
+   "explain": "Un estrangulador ajustable se puede cambiar mientras el pozo fluye. Uno fijo no, pero resiste mejor la erosión."
+  },
+  {
+   "id": "pro-08",
+   "q": "A alta presión y baja temperatura, el agua y el gas natural pueden formar un sólido parecido al hielo. ¿Cómo se llama este sólido?",
+   "answer": "Un hidrato de gas",
+   "accept": [
+    "hidrato",
+    "hidratos",
+    "hidrato de metano",
+    "clatrato"
+   ],
+   "explain": "Las moléculas de agua forman una jaula alrededor de cada molécula de gas. Hay hidratos en zonas de permafrost y en aguas profundas."
+  },
+  {
+   "id": "pro-09",
+   "q": "Tras años de producción, un equipo vuelve a un pozo para hacer trabajos mayores, a menudo para sacar y cambiar la tubería de producción. ¿Cómo se llama este trabajo?",
+   "answer": "Un reacondicionamiento",
+   "accept": [
+    "workover",
+    "reacondicionamiento",
+    "reparación de pozo"
+   ],
+   "explain": "Lo habitual es matar primero el pozo. Los trabajos más ligeros se hacen a través de la tubería y ahorran tiempo y dinero."
   },
   {
    "id": "mid-01",
@@ -285,6 +564,62 @@
    "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
   },
   {
+   "id": "mid-05",
+   "q": "¿Qué unidad con forma de barco recibe petróleo de pozos submarinos, lo procesa en cubierta, lo almacena en el casco y lo entrega a buques tanque? Su sigla tiene cuatro letras.",
+   "answer": "Un FPSO",
+   "accept": [
+    "FPSO",
+    "unidad flotante de producción, almacenamiento y descarga"
+   ],
+   "explain": "Es la sigla en inglés de producción, almacenamiento y descarga flotantes. Es útil en lugares remotos con pocos ductos."
+  },
+  {
+   "id": "mid-06",
+   "q": "El gas natural no huele. ¿Qué sustancia química añaden las compañías de gas para que se note una fuga?",
+   "answer": "El mercaptano",
+   "accept": [
+    "mercaptano",
+    "mercaptanos",
+    "tiol",
+    "THT",
+    "tetrahidrotiofeno"
+   ],
+   "explain": "Huele a huevo podrido, y se nota enseguida cuando hay una fuga."
+  },
+  {
+   "id": "mid-07",
+   "q": "Después de la destilación, una refinería usa calor, presión y catalizadores para romper moléculas pesadas de hidrocarburos en otras más ligeras. ¿Cómo se llama este proceso?",
+   "answer": "El craqueo",
+   "accept": [
+    "craqueo",
+    "cracking",
+    "craqueo catalítico",
+    "hidrocraqueo"
+   ],
+   "explain": "Es el método de conversión más usado. Convierte fracciones pesadas en productos más ligeros, como la gasolina."
+  },
+  {
+   "id": "mid-08",
+   "q": "En una planta de gas, el gas húmedo sube por una torre mientras un líquido baja y absorbe su agua. Luego se hierve el líquido para quitarle el agua y se vuelve a usar. ¿Qué líquido es?",
+   "answer": "El glicol",
+   "accept": [
+    "glicol",
+    "trietilenglicol",
+    "TEG"
+   ],
+   "explain": "La torre se llama absorbedor, y el calentador que elimina el agua es el rehervidor."
+  },
+  {
+   "id": "mid-09",
+   "q": "El crudo con muy poco azufre es más fácil de manejar y menos corrosivo. ¿Qué palabra relacionada con el sabor describe este crudo?",
+   "answer": "Dulce",
+   "accept": [
+    "crudo dulce",
+    "sweet"
+   ],
+   "explain": "Lo contrario es el crudo agrio o ácido. Los equipos para crudo dulce pueden ser mucho más sencillos."
+  },
+  {
    "id": "hse-01",
    "q": "¿Qué gas tóxico de los campos petroleros huele a huevo podrido en baja concentración, pero anula el olfato hacia las 100 partes por millón?",
    "answer": "Sulfuro de hidrógeno",
@@ -330,6 +665,51 @@
    "working": "3 × 200 000 / 400 000 = 1,5"
   },
   {
+   "id": "hse-05",
+   "q": "¿Cómo se llama un flujo sin control de petróleo, gas o agua desde un pozo?",
+   "answer": "Un reventón",
+   "accept": [
+    "reventón",
+    "blowout",
+    "descontrol de pozo"
+   ],
+   "explain": "También puede ocurrir bajo tierra, cuando el fluido pasa de una capa a otra con menos presión. Lo detienen equipos especializados."
+  },
+  {
+   "id": "hse-06",
+   "q": "Un tanque es lo bastante grande para entrar, tiene una entrada y salida limitadas y no está pensado para que haya gente dentro. ¿Cómo llaman las normas de seguridad a un lugar así?",
+   "answer": "Un espacio confinado",
+   "accept": [
+    "espacio confinado"
+   ],
+   "explain": "Si contiene un peligro grave, como aire en mal estado, las normas de Estados Unidos exigen un permiso escrito antes de entrar."
+  },
+  {
+   "id": "hse-07",
+   "q": "En abril de 2010 explotó y se hundió una plataforma de perforación que trabajaba en el prospecto Macondo. Murieron once trabajadores y el petróleo fluyó durante 87 días. ¿Cómo se llamaba?",
+   "answer": "Deepwater Horizon",
+   "accept": [],
+   "explain": "Para el gobierno de Estados Unidos es el mayor derrame de la historia de la perforación marina. El pozo se tapó el 15 de julio de 2010."
+  },
+  {
+   "id": "hse-08",
+   "q": "El 6 de julio de 1988, varias explosiones y un incendio destruyeron una plataforma de producción en el mar del Norte y murieron 167 personas. ¿Cómo se llamaba la plataforma?",
+   "answer": "Piper Alpha",
+   "accept": [],
+   "explain": "Murieron 165 de las 226 personas a bordo y dos tripulantes de un bote de rescate. Lord Cullen dirigió la investigación pública."
+  },
+  {
+   "id": "hse-09",
+   "q": "Cuando el gas de un campo petrolero no se puede vender ni usar, a veces se le prende fuego en lo alto de una torre. ¿Cómo se llama esta práctica?",
+   "answer": "La quema en antorcha",
+   "accept": [
+    "flaring",
+    "quema de gas",
+    "quema en antorcha"
+   ],
+   "explain": "Desperdicia un combustible valioso y daña el medio ambiente. Se hace cuando no hay forma de llevar el gas al mercado."
+  },
+  {
    "id": "gen-01",
    "q": "En agosto de 1859, cerca de Titusville, Pensilvania, un pozo halló petróleo a solo 69 pies e inició el primer auge petrolero de Estados Unidos. ¿Quién dirigía la perforación?",
    "answer": "Edwin Drake",
@@ -348,6 +728,45 @@
     "cuarenta y dos"
    ],
    "explain": "Son unos 159 litros."
+  },
+  {
+   "id": "gen-03",
+   "q": "El 10 de enero de 1901, un pozo perforado en un domo de sal cerca de Beaumont, Texas, lanzó petróleo a gran altura e inició el auge petrolero de Texas. ¿Cómo se llamaba el campo?",
+   "answer": "Spindletop",
+   "accept": [],
+   "explain": "Anthony Lucas perforó allí aunque los geólogos dudaban. El pozo brotó sin control nueve días, con unos 100.000 barriles diarios estimados."
+  },
+  {
+   "id": "gen-04",
+   "q": "La OPEP fue creada en septiembre de 1960 por Irán, Irak, Kuwait, Arabia Saudita y Venezuela. ¿En qué ciudad?",
+   "answer": "Bagdad",
+   "accept": [],
+   "explain": "La reunión se conoce como la Conferencia de Bagdad y duró del 10 al 14 de septiembre de 1960."
+  },
+  {
+   "id": "gen-05",
+   "q": "¿Cómo se llama el mayor campo de petróleo convencional del mundo, situado en tierra en el este de Arabia Saudita?",
+   "answer": "Ghawar",
+   "accept": [],
+   "explain": "Aportó cerca del 40 % del crudo y condensado de Arabia Saudita de 2014 a 2020."
+  },
+  {
+   "id": "gen-06",
+   "q": "¿Qué estrecho entre Omán e Irán une el golfo Pérsico con el golfo de Omán y el mar Arábigo y es una de las rutas petroleras más importantes del mundo?",
+   "answer": "El estrecho de Ormuz",
+   "accept": [
+    "Ormuz",
+    "estrecho de Ormuz",
+    "Hormuz"
+   ],
+   "explain": "En 2024 pasó por él más de una cuarta parte del petróleo que se comercia por mar y cerca de una quinta parte del comercio mundial de GNL."
+  },
+  {
+   "id": "gen-07",
+   "q": "El West Texas Intermediate es un crudo de referencia de Estados Unidos, pero su principal contrato de futuros no se entrega en Texas. ¿En qué ciudad de Oklahoma se entrega el petróleo?",
+   "answer": "Cushing",
+   "accept": [],
+   "explain": "Quien conserva un contrato de futuros WTI hasta su vencimiento normalmente debe entregar o recoger petróleo real allí, en grandes parques de tanques."
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Kerogenix: whole-project roadmap
 
-**Updated:** 18 Dec 2026. **Owner:** Moussa. **Builder:** Claude (director's role, under the owner's delegation of 5 Dec 2026).
-**Detail for the current work:** [`field-lab/g4.5-execution-roadmap.md`](field-lab/g4.5-execution-roadmap.md). This file is the map of everything; that one is the step-by-step for G4.5.
+**Updated:** 22 Dec 2026. **Owner:** Moussa. **Builder:** Claude (director's role, under the owner's delegation of 5 Dec 2026).
+**Latest closed milestone:** [`field-lab/m2/M2-closing-report.md`](field-lab/m2/M2-closing-report.md).
 
 ## 1. What Kerogenix is
 
@@ -28,16 +28,16 @@ A free website for every petroleum engineering student. It has two parts:
 
 | Item | State | When |
 |---|---|---|
-| PetroBowl questions | Solved 22 Dec: 30 real questions with sources, in five languages, replaced the test ones. The format is in `docs/petrobowl-questions.md` | a petroleum engineer and native speakers still have to check them |
+| PetroBowl questions | Solved 22 Dec: 70 real questions with sources (56 toss-ups, 14 bonus), in five languages. The format is in `docs/petrobowl-questions.md` | a petroleum engineer and native speakers still have to check them |
 | Sidebar tile contrast (site-wide) | Solved 22 Dec: the tiles are darker, at least 4.9:1 | done |
-| `sources.html` entries for the Field Lab | Built in five languages, on the branch | live after the merge |
-| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2 up to the log tracks (PR 56) | the tours and the PetroBowl questions merged the same day (PR 57); then the F-12 exercise (PR 59); the lesson sheets (PR 61); the two-team PetroBowl match follows in the next pull request |
-| Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
-| Field Lab link in the site navigation, five languages | Built on 131 pages, on the branch; translations need a native check | live after the merge |
+| `sources.html` entries for the Field Lab | Live in five languages since 22 Dec | done |
+| Merge the Field Lab branch into `main` | Merged 22 Dec: G5 and the journey, then Milestone 2: up to the log tracks (PR 56), the tours (PR 57), the F-12 exercise (PR 59), the lesson sheets (PR 61), the two-team PetroBowl match (PR 62) | 40 more PetroBowl questions and the closing report follow in the next pull request |
+| Dependabot on the Field Lab lockfile | Running: update pull requests are open | once GitHub's checks run again (owner: billing) |
+| Field Lab link in the site navigation, five languages | Live on 131 pages since 22 Dec | translations need a native check |
 
 ## 3. The Field Lab: milestones
 
-The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five milestones. G4.5 has since pulled some Milestone 2 and 4 work forward. This is the current plan.
+The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set six milestones; the sixth, the Field Lab in French, Arabic, German and Spanish, is not scheduled yet. G4.5 has since pulled some Milestone 2 and 4 work forward. This is the current plan.
 
 ### Milestone 1: Volve in 3D, data-true (done: merged and live, 22 Dec 2026)
 
@@ -55,7 +55,7 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 | G4.5e | Location map inset, without Google tiles | Built; approved in advance 21 Dec |
 | **G5** | **Integration**: seven wells and their history, 10-step tour, cards, questions, Sources, plan sheet, site link ([report](field-lab/g5/G5-gate-report.md)) | Built and reviewed; approved in advance 21 Dec. Left for people: VoiceOver and NVDA, real phones, petroleum engineer's check |
 
-**Milestone 1 ends** when G5 is approved and the lab is merged and live.
+**Milestone 1 ended** on 22 Dec 2026, when the lab was merged and went live.
 
 ### Journey: "From the drill to the car" (requested 21 Dec 2026)
 
@@ -67,7 +67,9 @@ The website page is **live** since 22 Dec 2026: `journey/` (3D journey, the nine
 
 A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. **Built on 22 Dec 2026**, 25 pages: [`portfolio/kerogenix-portfolio.pdf`](portfolio/kerogenix-portfolio.pdf), printed from `docs/portfolio/build.py` and `make.mjs`. It covers the guide, the study tools, the textbook, the Field Lab and the nine stops of the journey. Two independent reviews found errors in the drafts; all were corrected. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
 
-### Milestone 2: wells in depth (started 22 Dec 2026)
+### Milestone 2: wells in depth (done: built and closed, 22 Dec 2026)
+
+Closing report: [`field-lab/m2/M2-closing-report.md`](field-lab/m2/M2-closing-report.md).
 
 First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2/M2a-inventory-report.md). The owner approved its list on 22 Dec; all 1,027 files are copied and hash-checked.
 
@@ -75,12 +77,12 @@ First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2
 - **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Approved 22 Dec.
 - **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Approved 22 Dec, with six more files (DLIS) that give F-14, F-4 and F-5 full tracks too: built the same day.
 - **Formation tops per well** in the well panel: built, 22 Dec.
-- **Guided tours:** two more built, 22 Dec, "How a well is built (F-14)" and "Reading the logs (F-12)": [`field-lab/m2/M2e-guided-tours-report.md`](field-lab/m2/M2e-guided-tours-report.md). With them everything planned for Milestone 2 is built; it waits for the owner's approval.
+- **Guided tours:** two more built, 22 Dec, "How a well is built (F-14)" and "Reading the logs (F-12)": [`field-lab/m2/M2e-guided-tours-report.md`](field-lab/m2/M2e-guided-tours-report.md). With them everything planned for Milestone 2 is built.
 - **Exercise "You make the call"** (an idea chosen by the owner after the plan): built, 22 Dec. The visitor chooses where to perforate F-12 from its real logs, then sees what Equinor did and what the well produced: [`field-lab/m2/M2f-you-make-the-call-report.md`](field-lab/m2/M2f-you-make-the-call-report.md).
 - **Lesson sheets for teachers** (also chosen by the owner): built, 22 Dec. Four printable sheets with answer keys in `lessons/`, written from the data by `field-lab-source/scripts/lessons.py`: [`field-lab/m2/M2g-lesson-sheets-report.md`](field-lab/m2/M2g-lesson-sheets-report.md).
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 
-### Milestone 3: engineering sandbox
+### Milestone 3: engineering sandbox (next; starts when the owner says so)
 
 - Material balance with PVT, IPR and nodal analysis, waterflood what-ifs.
 - All of these are **synthetic** and clearly marked; they run in Web Workers if needed.
@@ -126,7 +128,7 @@ What I will do in M4:
 | Decision | Milestone |
 |---|---|
 | Colour of negative thickness; tolerance VB-7 | Decided 18 Dec (G4.5b: pink #ff2d8a; ±7.5 m) |
-| Log thresholds VC-2 and VC-8 | M1 (G4.5c) |
+| Log thresholds VC-2 and VC-8 | Decided 19 Dec (G45c-D1 and D2) |
 | Simulation budgets after the pilot | Decided 21 Dec (G45d-D3) |
 | Location map (D-M1) | Default only, approved in advance 21 Dec |
 | G5 scope amendment (D-G5) | Approved in advance 21 Dec |

@@ -23,6 +23,9 @@ const at = (id: string, md: number) => { const c = meta.curves.find((x: { id: st
 describe('guided tours', () => {
   it('has three tours whose steps point at things that exist', () => {
     expect(TOURS.map((t) => [t.id, t.steps.length])).toEqual([['field', 10], ['build', 8], ['logs', 7]])
+    expect(READ.filter((s) => s.tryFirst).map((s) => s.id)).toEqual(['permeability']) // the step just before the one that gives the answer away
+    expect(READ[READ.findIndex((s) => s.tryFirst) + 1].id).toBe('choice')
+    expect(READ.map((s) => !!s.stage.log?.hideShots)).toEqual([true, true, true, true, true, true, false]) // the answer is on show only in the last step
     const months = read('field.json').months
     for (const t of TOURS) {
       expect(new Set(t.steps.map((s) => s.id)).size).toBe(t.steps.length)
