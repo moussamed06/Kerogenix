@@ -156,4 +156,9 @@
     var a = document.createElement("a"); a.className = "anchor"; a.href = "#" + h.id; a.setAttribute("aria-label", "Link to this section"); a.textContent = "#";
     h.appendChild(a);
   });
+
+  /* ------------------------------------------------ visitor counts: no cookies, live addresses only */
+  if (/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname)) {
+    var count = document.createElement("script"); count.defer = true; count.src = "/_vercel/insights/script.js"; document.head.appendChild(count);
+  }
 })();

@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://kerogenix.vercel.app"
+SITE = "https://www.kerogenix.site"
 LANGS = ["en", "fr", "de", "es", "ar"]
 
 # Share cards (1200 x 630 PNG), one per page key and language, drawn by the Designer:

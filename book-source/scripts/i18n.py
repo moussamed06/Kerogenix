@@ -63,7 +63,7 @@ LABELS = {
 
 # Where each edition lives on the site, relative to the site root, and how to reach the others from it.
 EDITIONS = [("en", "book/", "EN", "English"), ("fr", "fr/book/", "FR", "Français"), ("ar", "ar/book/", "AR", "العربية")]
-SITE = "https://kerogenix.vercel.app"
+SITE = "https://www.kerogenix.site"
 
 KEYS = {
     "en": {
@@ -110,7 +110,7 @@ KEYS = {
 UI = {
     "en": {
         "skip": "Skip to content", "nav_aria": "Book", "contents": "Contents", "start": "Start reading", "exercises": "Exercises",
-        "glossary": "Glossary", "kx_home": "Kerogenix home", "kx_url": "https://kerogenix.vercel.app/", "search_aria": "Search the book",
+        "glossary": "Glossary", "kx_home": "Kerogenix home", "kx_url": "https://www.kerogenix.site/", "search_aria": "Search the book",
         "search": "Search", "menu_aria": "All chapters", "close": "Close", "pdf": "PDF", "pdf_edition": "PDF edition",
         "search_ph": "Search chapters, sections, figures, tables and terms", "search_q": "Search query",
         "footer_aria": "Footer", "howto": "How to use this book", "cases": "Case studies",
@@ -155,7 +155,7 @@ UI = {
     },
     "fr": {
         "skip": "Aller au contenu", "nav_aria": "Livre", "contents": "Sommaire", "start": "Commencer la lecture", "exercises": "Exercices",
-        "glossary": "Glossaire", "kx_home": "Accueil Kerogenix", "kx_url": "https://kerogenix.vercel.app/fr/", "search_aria": "Rechercher dans le livre",
+        "glossary": "Glossaire", "kx_home": "Accueil Kerogenix", "kx_url": "https://www.kerogenix.site/fr/", "search_aria": "Rechercher dans le livre",
         "search": "Rechercher", "menu_aria": "Tous les chapitres", "close": "Fermer", "pdf": "PDF (anglais)", "pdf_edition": "PDF (édition anglaise)",
         "search_ph": "Chapitres, sections, figures, tableaux et termes", "search_q": "Recherche",
         "footer_aria": "Pied de page", "howto": "Mode d’emploi du livre", "cases": "Études de cas",
@@ -199,7 +199,7 @@ UI = {
     },
     "ar": {
         "skip": "انتقل إلى المحتوى", "nav_aria": "الكتاب", "contents": "المحتويات", "start": "ابدأ القراءة", "exercises": "التمارين",
-        "glossary": "المسرد", "kx_home": "الصفحة الرئيسية لـ Kerogenix", "kx_url": "https://kerogenix.vercel.app/ar/", "search_aria": "ابحث في الكتاب",
+        "glossary": "المسرد", "kx_home": "الصفحة الرئيسية لـ Kerogenix", "kx_url": "https://www.kerogenix.site/ar/", "search_aria": "ابحث في الكتاب",
         "search": "بحث", "menu_aria": "كل الفصول", "close": "إغلاق", "pdf": "PDF (بالإنجليزية)", "pdf_edition": "PDF (النسخة الإنجليزية)",
         "search_ph": "ابحث في الفصول والأقسام والأشكال والجداول والمصطلحات", "search_q": "عبارة البحث",
         "footer_aria": "تذييل الصفحة", "howto": "كيف تستخدم هذا الكتاب", "cases": "دراسات الحالة",

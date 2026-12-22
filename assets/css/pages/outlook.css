@@ -1,6 +1,6 @@
 /* Outlook pages: opportunities, future, sustainability, ai, sources */
 .lead{margin:22px 0 32px;max-width:760px}
-.pagehead{padding:clamp(32px,5vw,64px) 0 0}
+.pagehead{padding-top:clamp(32px,5vw,64px);padding-bottom:0}
 .pagehead .serif{max-width:760px;margin-top:18px}
 .band h3{font:500 15px Inter,sans-serif;margin:0 0 10px}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}

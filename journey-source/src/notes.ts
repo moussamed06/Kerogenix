@@ -1,6 +1,6 @@
 // The small notes behind the equipment. A value appears only with the source it was read in.
 export interface Note { name: string; what: string; value?: [label: string, value: string]; source?: [name: string, url: string]; lesson?: [name: string, path: string] }
-export const SITE = 'https://kerogenix.vercel.app/'
+export const SITE = 'https://www.kerogenix.site/'
 const BOOK = (n: string, sec: string, name: string): [string, string] => [`Book ${sec}: ${name}`, `book/ch${n}.html#s${sec}`]
 const GLOSSARY = (t: string, path: string): [string, string] => [`SLB Energy Glossary, “${t}”`, `https://glossary.slb.com/en/terms/${path}`]
 const REVIEW: [string, string] = ['SLB Oilfield Review, “Overview of Drilling Operations”, 2011', 'https://www.slb.com/resource-library/oilfield-review/defining-series/defining-drilling']
