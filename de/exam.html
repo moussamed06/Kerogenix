@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX INNER-PAGE TEMPLATE  (copy to NAME.html, then replace the CAPITALISED placeholders)
+
+  Rules
+  - data-root on <html>: "" for pages in the site root, "../" for pages in specialties/.
+    When data-root is "../", also prefix every href/src below that points to site files (nav links,
+    logo, CSS, JS, prev/next) with "../".
+  - Facts come only from data/*.json via PP.load('data/NAME.json'). Main text stays in the HTML so it reads
+    without JavaScript; JS refreshes lists and fills sources.
+  - Anything with verified:false renders with PP.confirm(item), the small grey "to confirm" tag.
+  - Insert JSON values only as text or through PP.esc(). Never concatenate raw values into HTML.
+  - Helpers: PP.esc, PP.load, PP.confirm, PP.sources(listEl, items), PP.stackLabels (automatic),
+    table.stack gives labelled cards on phones (labels come from the <th> text, or data-l).
+  - Colour: ink and paper; blue for annotations; orange only for the target of a drawing.
+  - Drawings are inline SVG, role="img" with <title>/<desc>; wide ones go in .dwg-scroll with the hint above.
+-->
+<html lang="de" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Probeklausur | Kerogenix</title>
+<meta name="description" content="Eine kostenlose Probeklausur für Studierende der Erdöltechnik: Definitionen, Kurzantworten und Rechenaufgaben, mit Uhr, Ergebnis nach Thema und Lesetipps.">
+<link rel="alternate" hreflang="en" href="https://kerogenix.vercel.app/exam.html">
+<link rel="alternate" hreflang="fr" href="https://kerogenix.vercel.app/fr/exam.html">
+<link rel="alternate" hreflang="de" href="https://kerogenix.vercel.app/de/exam.html">
+<link rel="alternate" hreflang="es" href="https://kerogenix.vercel.app/es/exam.html">
+<link rel="alternate" hreflang="ar" href="https://kerogenix.vercel.app/ar/exam.html">
+<link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/exam.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/petropath.css">
+<link rel="stylesheet" href="../assets/css/pages/petrobowl.css">
+<link rel="stylesheet" href="../assets/css/pages/exam.css">
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/data-de.js" defer></script>
+<script src="../assets/js/petropath.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+<script src="../assets/js/exam.js" defer></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://kerogenix.vercel.app/de/exam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://kerogenix.vercel.app/de/exam.html">
+<meta property="og:title" content="Probeklausur | Kerogenix">
+<meta property="og:description" content="Eine kostenlose Probeklausur für Studierende der Erdöltechnik: Definitionen, Kurzantworten und Rechenaufgaben, mit Uhr, Ergebnis nach Thema und Lesetipps.">
+<meta property="og:image" content="https://kerogenix.vercel.app/assets/og/og-default-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Beim Scrollen wird gebohrt. Ein kostenloser Leitfaden für Studierende der Erdöl- und Erdgastechnik. Technische Zeichnung: ein Bohrlochschnitt mit seinen Verrohrungen. Kerogenix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Probeklausur | Kerogenix">
+<meta name="twitter:description" content="Eine kostenlose Probeklausur für Studierende der Erdöltechnik: Definitionen, Kurzantworten und Rechenaufgaben, mit Uhr, Ergebnis nach Thema und Lesetipps.">
+<meta name="twitter:image" content="https://kerogenix.vercel.app/assets/og/og-default-de.png">
+<meta name="twitter:image:alt" content="Beim Scrollen wird gebohrt. Ein kostenloser Leitfaden für Studierende der Erdöl- und Erdgastechnik. Technische Zeichnung: ein Bohrlochschnitt mit seinen Verrohrungen. Kerogenix">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kerogenix.vercel.app/de/exam.html#webpage","url":"https://kerogenix.vercel.app/de/exam.html","name":"Probeklausur | Kerogenix","description":"Eine kostenlose Probeklausur für Studierende der Erdöltechnik: Definitionen, Kurzantworten und Rechenaufgaben, mit Uhr, Ergebnis nach Thema und Lesetipps.","inLanguage":"de","isPartOf":{"@id":"https://kerogenix.vercel.app/de/#website"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptnavigation">
+ <a class="brand" href="index.html" aria-label="Kerogenix, Startseite"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menü</button>
+ <ul class="links" id="site-links"><li><a href="index.html" class="home-l">Startseite</a></li><li><a href="what-is.html">Was ist PE</a></li><li><a href="specialties/index.html">Fachgebiete</a></li><li><a href="tools.html">Werkzeuge</a></li><li><a href="opportunities.html">Chancen</a></li><li><a href="leaders.html">Branchenführer</a></li><li><a href="countries.html">Länder</a></li><li><a href="future.html">Zukunft</a></li><li><a href="influence.html">Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="../journey/index.html" hreflang="en">Reise des Öls</a></li><li><a href="book.html">Buch</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="zones r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">Blatt 13C · Probeklausur</p>
+    <h1>Schreib die Klausur <span class="pale">vor der Klausur.</span></h1>
+    <p class="serif">Wähle deine Themen und die Länge. Die Seite stellt eine Klausur aus Definitionen, Kurzantworten und Rechenaufgaben zusammen, wertet sie nach der Abgabe aus und zeigt dir, welche Kapitel und Rechner du dir noch einmal ansehen solltest.</p>
+    <div class="acts"><a class="btn p" href="#exam">Prüfung zusammenstellen</a><a class="btn s" href="#marking">So wird gewertet</a></div>
+   </div>
+   <div class="draw">
+    <p class="mono dwg-hint">Zeichnung seitlich scrollen</p>
+    <div class="dwg-scroll dwg" role="region" aria-label="Zeichnung einer Klausur und ihres Ergebnisses, scrollbar" tabindex="0">
+     <svg viewBox="0 0 760 360" role="img" aria-labelledby="ext exd"><title id="ext">Von der Klausur zur Leseliste</title><desc id="exd">Links eine Klausur mit drei Teilen: Definitionen, Kurzantworten und Rechenaufgaben. Ein Pfeil führt zum Ergebnis nach Thema, gezeichnet als drei Balken. Der kürzeste Balken ist orange als Ziel markiert, und von ihm führt ein Pfeil zu den Kapiteln zum Nachlesen.</desc><defs><marker id="exa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--ink)"/></marker><marker id="exo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--orange)"/></marker></defs><rect x="6" y="6" width="748" height="348" fill="none" stroke="var(--edge)" stroke-dasharray="6 5"/><text class="sm" x="30" y="48" text-anchor="start">KLAUSUR</text><rect x="30" y="60" width="190" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="42" y="86" text-anchor="start" style="font-size:13px">A  Definitionen</text><rect x="42" y="97" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 102 L166 102" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="110" width="7" height="7" fill="var(--blue)" stroke="var(--ink)"/><path d="M56 115 L186 115" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="42" y="123" width="7" height="7" fill="none" stroke="var(--ink)"/><path d="M56 128 L146 128" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 143 L220 143" fill="none" stroke="var(--ink)"/><text x="42" y="169" text-anchor="start" style="font-size:13px">B  Kurzantworten</text><path d="M42 185 L166 185" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 198 L186 198" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 211 L146 211" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M30 226 L220 226" fill="none" stroke="var(--ink)"/><text x="42" y="252" text-anchor="start" style="font-size:13px">C  Rechenaufgaben</text><path d="M42 268 L120 268" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M42 281 L120 281" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="134" y="262" width="74" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"/><path d="M224 185 L284 185" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#exa)"/><text class="sm" x="252" y="176" text-anchor="middle">abgeben</text><text class="sm" x="294" y="48" text-anchor="start">ERGEBNIS NACH THEMA</text><path d="M294 60 L294 310" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="84" text-anchor="start" style="font-size:13px">Bohrtechnik</text><rect x="294" y="92" width="170" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="164" text-anchor="start" style="font-size:13px">Lagerstätte</text><rect x="294" y="172" width="130" height="24" fill="var(--chalk)" stroke="var(--ink)" stroke-width="1.5"/><text x="304" y="244" text-anchor="start" style="font-size:13px">Geowissenschaften</text><rect x="294" y="252" width="62" height="24" fill="var(--pay)" stroke="var(--orange)" stroke-width="1.5"/><text class="or" x="304" y="296" text-anchor="start" style="font-size:12px">schwächstes Thema</text><path d="M360 264 L520 264 L520 185 L548 185" fill="none" stroke="var(--orange)" stroke-width="1.5" marker-end="url(#exo)"/><text class="sm" x="556" y="48" text-anchor="start">NACHLESEN</text><rect x="556" y="60" width="172" height="250" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="568" y="107" text-anchor="start" style="font-size:13px">Buchkapitel</text><path d="M556 143 L728 143" fill="none" stroke="var(--ink)"/><text x="568" y="190" text-anchor="start" style="font-size:13px">Rechner</text><path d="M556 226 L728 226" fill="none" stroke="var(--ink)"/><text x="568" y="273" text-anchor="start" style="font-size:13px">Fachgebietsblatt</text></svg>
+    </div>
+    <div class="tb">
+     <div><span>Projekt</span><b>Kerogenix</b></div>
+     <div><span>Blatt</span><b>13C von 14</b></div>
+     <div><span>Titel</span><b>Probeklausur</b></div>
+     <div><span>Maßstab / Rev</span><b>NTS · A</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ <p class="note">Blatt 13C zeigt die Idee; die Balken sind ein Beispiel, kein echtes Ergebnis.</p>
+</div>
+
+<section class="band warm" id="exam" style="margin-top:48px">
+ <div class="wrap">
+  <p class="mono">Blatt 13C · Die Prüfung</p>
+  <h2 class="head2">Deine Klausur, <span class="pale">deine Uhr.</span></h2>
+  <p class="serif" style="margin:18px 0 28px;max-width:760px">Vor der Abgabe siehst du keine Wertung, wie in einer echten Klausur. Es wird nichts gesendet: Deine Antworten und Ergebnisse bleiben in diesem Browser.</p>
+  <div class="pb" id="ex-app">
+   <p class="noscript-note">Die Prüfung wird geladen. Sie braucht JavaScript.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="marking">
+ <div class="wrap chap">
+  <div>
+   <p class="mono">Blatt 13C · Wertung</p>
+   <h2 class="head2">So wird <span class="pale">gewertet.</span></h2>
+   <p class="serif">Jede Frage zählt gleich viel, und eine falsche Antwort kostet nichts. Etwa die Hälfte sind Definitionen, ein Drittel Kurzantworten und ein Fünftel Rechenaufgaben. Das Zeitlimit rechnet mit 45 Sekunden für eine Definition oder Kurzantwort und 3 Minuten für eine Rechenaufgabe. Das sind Einstellungen dieser Seite, keine Regeln einer Hochschule.</p>
+  </div>
+  <table class="rev stack">
+   <thead><tr><th>Teil</th><th>Wertung</th></tr></thead>
+   <tbody><tr><td>A · Definitionen</td><td>Du wählst einen von vier Begriffen. Die Definitionen stammen aus dem Kerogenix-Glossar.</td></tr><tr><td>B · Kurzantworten</td><td>Du tippst einen Begriff oder einen Namen. Kleine Tippfehler sind erlaubt. Hat dich die Seite falsch bewertet, kannst du die Wertung ändern.</td></tr><tr><td>C · Rechenaufgaben</td><td>Du tippst eine Zahl. Sie ist richtig, wenn sie höchstens 1 % vom Ergebnis der Kerogenix-Rechner abweicht (0,5 % bei der relativen Dichte).</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band warm" id="teachers">
+ <div class="wrap">
+  <p class="mono">Für Lehrende</p>
+  <h2 class="head2">Ein Code, <span class="pale">eine Prüfung.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">Jede Prüfung hat einen Code, zum Beispiel 7KQ2M-20F-GRDCPMHX. Wer ihn eingibt oder den Link öffnet, den du beim Ergebnis kopierst, bekommt dieselben Fragen mit denselben Zahlen, in jeder der fünf Sprachen. Der Code gilt, bis sich die Fragen auf der Website ändern. Die Seite hindert niemanden am Nachschlagen; nutze sie zum Üben, nicht zum Benoten.</p>
+ </div>
+</section>
+
+<section class="band" id="takeaways">
+ <div class="wrap chap">
+  <div><p class="mono">Das Wichtigste für Studierende</p><h2 class="head2">So nutzt du <span class="pale">dein Ergebnis.</span></h2></div>
+  <ul class="bullets"><li><span>Beginne ohne Zeitlimit und schreib dann eine zweite Prüfung mit Uhr.</span></li><li><span>Lies noch am selben Tag nach, was du nicht wusstest, und wiederhole die Prüfung eine Woche später mit demselben Code.</span></li><li><span>Notiere bei einer Rechenaufgabe zuerst die Einheiten, dann die Formel.</span></li></ul>
+ </div>
+</section>
+
+<section class="band warm" id="sources">
+ <div class="wrap">
+  <p class="mono">Quellen</p>
+  <h2 class="head2">Woher die Fragen <span class="pale">kommen.</span></h2>
+  <p class="serif" style="margin:18px 0 0;max-width:760px">Die Kurzantworten sind die PetroBowl-Übungsfragen, jede mit ihrer Quelle, die du im Ergebnis siehst. Die Formeln und ihre Quellen stehen auf dem <a href="calculators.html#sources">Rechner-Blatt</a>, die Definitionen und ihre Quellen im <a href="glossary.html#sources">Glossar</a>. Die Prüfung stammt von Kerogenix. Keine Hochschule und keine Prüfungsstelle hat sie geprüft.</p>
+ </div>
+</section>
+<nav class="wrap" aria-label="Vorheriges und nächstes Blatt" style="margin-top:56px">
+ <div class="pn">
+  <a href="petrobowl.html" rel="prev"><span class="mono">Vorheriges Blatt · 13B</span><span class="nm">PetroBowl-Training</span></a>
+  <a href="calculators.html" rel="next"><span class="mono">Nächstes Blatt · 14</span><span class="nm">Rechner</span></a>
+ </div>
+</nav>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Schriftfeld">
+   <div><span>Projekt</span><b>Kerogenix</b></div>
+   <div><span>Blatt</span><b>13C von 14</b></div>
+   <div><span>Titel</span><b>PROBEKLAUSUR</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>Stand</span><b>22. Dez. 2026</b></div>
+  </div>
+  <p>Kerogenix ist für alle Studierenden der Erdöl- und Erdgastechnik kostenlos. Die Fakten stammen aus den Quellen, die auf jedem Blatt aufgeführt sind.</p>
+ </div>
+</footer>
+</body>
+</html>

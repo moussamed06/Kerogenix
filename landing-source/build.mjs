@@ -60,7 +60,7 @@ ${t.g.map((x,i)=>`     <li><a href="specialties/${G[i]}.html"><img data-s="g${i+
   <article class="say" id="t10">
    <h2>${t.t10[0]}</h2>
    <div class="go"><a class="act" href="quiz.html">${t.t10[1]}</a></div>
-   <ul class="far">${li(t.t10[2],['roadmap.html','glossary.html','calculators.html',up+'field-lab/index.html','book.html'])}</ul>
+   <ul class="far">${li(t.t10[2],['roadmap.html','glossary.html','exam.html','calculators.html',up+'field-lab/index.html','book.html'])}</ul>
   </article>
   <nav class="gauge" id="gauge" aria-label="${t.depth}">
    <ol>
