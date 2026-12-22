@@ -137,7 +137,7 @@ try {
   const queue = [...states]
   await Promise.all(Array.from({ length: Math.max(1, Math.min(3, availableParallelism() - 1)) }, async () => { const lane = await launch(); try { for (let next = queue.shift(); next; next = queue.shift()) {
     const [name, opts, theme, q] = next
-    const { ctx, page } = await open(opts, theme, q, lane)
+    const began = performance.now(), { ctx, page } = await open(opts, theme, q, lane)
     await page.addScriptTag({ content: axeSrc })
     const r = await page.evaluate((tags) => window.axe.run(document, { runOnly: { type: 'tag', values: tags } }), TAGS)
     const inLab = (n) => n.target.join(' ').startsWith('#main') || !/\.sb-|\.sd|#sb|\.eb-/.test(n.target.join(' '))
@@ -147,15 +147,18 @@ try {
       // incomplete = axe could not decide (e.g. text over a canvas); counted per rule, split like the violations
       incomplete: r.incomplete.map((i) => ({ id: i.id, nodes: i.nodes.length, in_field_lab: i.nodes.filter((n) => inLab(n)).length, outside_field_lab: i.nodes.filter((n) => !inLab(n)).length })),
     }
+    // Chart and map text is measured with the 3D view replaced by the drawing: the same panel, without a software-rendered canvas
+    // that made full-page screenshots hang on GitHub's machine. axe, the banner and the keyboard checks stay on the 3D page.
+    const flat = async (measure) => { if (!q.includes('shot=1')) return measure(page); const o = await open(opts, theme, q.replace('shot=1', 'mode=drawing'), lane); try { return await measure(o.page) } finally { await o.ctx.close() } }
     if (q.includes('drawing')) results.labels[name] = await labelContrast(page)
-    if (q.includes('location=1')) results.location_labels[name] = await locationContrast(page)
-    if (q.includes('geology=1') && opts === DESK) results.burial_labels[name] = await burialContrast(page)
-    if (q.includes('logs=1') && opts === DESK) results.log_labels[name] = await logsContrast(page)
-    if (q.includes('production=1')) results.production_labels[name] = await productionContrast(page)
-    if (q.includes('simchart=1')) results.sim_chart_labels[name] = await simChartContrast(page)
+    if (q.includes('location=1')) results.location_labels[name] = await flat(locationContrast)
+    if (q.includes('geology=1') && opts === DESK) results.burial_labels[name] = await flat(burialContrast)
+    if (q.includes('logs=1') && opts === DESK) results.log_labels[name] = await flat(logsContrast)
+    if (q.includes('production=1')) results.production_labels[name] = await flat(productionContrast)
+    if (q.includes('simchart=1')) results.sim_chart_labels[name] = await flat(simChartContrast)
     // VD-13: every state that draws a model value shows the fixed banner, visible on screen, with its exact text
     if (q.includes('sim=1') || q.includes('simchart=1')) results.sim_banner[name] = await page.evaluate(() => [...document.querySelectorAll('[data-sim-banner]')].map((el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { text: el.querySelector('b')?.textContent ?? '', visible: r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0 } }))
-    await ctx.close()
+    await ctx.close(); console.log(`${name}: ${((performance.now() - began) / 1000).toFixed(1)} s`)
   } } finally { await lane.close() } }))
   console.log(`${states.length} states audited in ${Math.round(performance.now() / 1000)} s`)
   for (const k of ['states', 'labels', 'burial_labels', 'log_labels', 'sim_chart_labels', 'sim_banner']) results[k] = Object.fromEntries(states.filter(([n]) => n in results[k]).map(([n]) => [n, results[k][n]])) // file order, not finish order
