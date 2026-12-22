@@ -32,6 +32,7 @@ radios($('views'), VIEWS, () => view, setView); radios($('routes'), PATHS, () =>
 /** Everything on the page that depends on the route: stops, labels, colour. The 3D part adds its own labels. */
 let onRoute = () => {}
 function dress() {
+  document.querySelector('h1')!.textContent = document.title = { oil: 'From the drill to the car', gas: 'From the drill to the flame', water: 'The water goes back down' }[R.id]
   document.body.dataset.route = R.id; mark($('routes'), R.id); $('views').children[1].textContent = `Close to the ${R.id}`; stops.textContent = ''; delete stops.dataset.n
   R.stops.forEach((name, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Stop ${i + 1}: ${name}`); b.innerHTML = '<i></i><span></span>'; b.querySelector('span')!.textContent = name; b.onclick = () => goStop(i); li.append(b); stops.append(li) }); onRoute()
 }

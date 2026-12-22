@@ -31,6 +31,7 @@ describe('every route', () => {
     for (let u = 5.04; u < 5.95; u += 0.01) expect(GAS.parcelAt(u)[1]).toBeCloseTo(LINE.y, 5); for (let u = 6.81; u < 7.03; u += 0.01) expect(GAS.parcelAt(u)[1]).toBeCloseTo(MAIN.y, 5)
     const [x, y] = GAS.parcelAt(7.6); expect(Math.abs(x - BURNER[0])).toBeLessThan(0.18); expect(y).toBeGreaterThan(BURNER[1])
   })
+  it('names the right things in the injection well: nothing there speaks of oil going up', () => { for (const t of WATER.tags) if (t.from > 2.1 && t.text !== 'Oil well') expect(t.note).not.toMatch(/^(tubing|packer)$/) })
   it('keeps the water under the oil: spinning in the cyclone, then into rock below the contact', () => {
     for (let u = 0.63; u < 0.92; u += 0.002) expect(Math.abs(WATER.parcelAt(u)[1] - CYCLONE.y)).toBeLessThan(0.34)
     for (const d of INJECTOR.perfs) { expect(-d).toBeLessThan(CONTACT); expect(-d).toBeGreaterThan(floorAt(INJECTOR.x)) }
