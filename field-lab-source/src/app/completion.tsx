@@ -23,15 +23,16 @@ function Symbol({ kind, y, r }: { kind: PartKind; y: number; r: number }) {
 }
 
 /** The whole well: casing in grey, the tubing with its parts, and the span of the perforations. */
-export function CompletionSvg({ c, cas, td }: { c: CompletionWell; cas: CasingWell; td: number }) {
-  const H = 560, y = (md: number) => T + ((md - 100) / (td * 1.01 - 100)) * (H - T - B), id = `com-${c.id.replace(' ', '')}`
+export function CompletionSvg({ c, cas, td, mark, note, prefix = '' }: { c: CompletionWell; cas: CasingWell; td: number; mark?: [number, number]; note?: string; prefix?: string }) {
+  const H = 560, y = (md: number) => T + ((md - 100) / (td * 1.01 - 100)) * (H - T - B), id = `${prefix}com-${c.id.replace(' ', '')}`
   const lo = Math.min(...c.shots.map((s) => s.top)), hi = Math.max(...c.shots.map((s) => s.base))
   const ms = [...completionMarks(c), { md: (lo + hi) / 2, text: `Perforations, ${metres(lo)} to ${metres(hi)} m` }], ly = spread([y(SEABED), ...ms.map((m) => y(m.md))], 13.5, H - 6).slice(1)
   const inner = (md: number) => { const r = cas.strings.flatMap((s) => s.segments.filter((g) => md >= g.top && md <= g.base).map((g) => half(g.od_in))); return r.length ? Math.min(...r) : half(9.625) }
   const ticks = []; for (let d = 500; d < td; d += 500) ticks.push(d)
   return (
     <svg className="fl-sc-svg fl-cas fl-com" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-labelledby={id} data-completion={c.id}>
-      <title id={id}>Completion drawing of {c.id}. {ms.map((m) => m.text).join('; ')}. The tables below list the same depths.</title>
+      <title id={id}>Completion drawing of {c.id}. {ms.map((m) => m.text).join('; ')}. {mark ? `Marked in blue: ${note}.` : 'The tables below list the same depths.'}</title>
+      {mark && <rect className="tour-mk" x={44} width={134} y={y(mark[0]) - 3} height={Math.max(8, y(mark[1]) - y(mark[0]) + 6)} />}
       {cas.strings.filter((s) => s.kind !== 'conductor').map((s) => s.segments.map((g, i) => { const a = i ? s.segments[i - 1].base : g.top, r = half(g.od_in)
         return <g key={s.date + s.name + g.od_in} className="old">{[-1, 1].map((d) => <g key={d}><line x1={CX + d * r} x2={CX + d * r} y1={y(a)} y2={y(g.base)} />{i > 0 && <line x1={CX + d * half(s.segments[i - 1].od_in)} x2={CX + d * r} y1={y(a)} y2={y(a)} />}</g>)}</g> }))}
       <rect className="tub" x={CX - TUB} width={2 * TUB} y={T} height={y(c.tubing.end) - T} />
@@ -46,15 +47,16 @@ export function CompletionSvg({ c, cas, td }: { c: CompletionWell; cas: CasingWe
 }
 
 /** Closer up: every perforated interval with the month it was made, and the plugs and straddles set later. */
-export function ShotsSvg({ c, td }: { c: CompletionWell; td: number }) {
+export function ShotsSvg({ c, td, mark, note, prefix = '' }: { c: CompletionWell; td: number; mark?: [number, number]; note?: string; prefix?: string }) {
   const items = [...c.shots.map((s) => ({ md: (s.top + s.base) / 2, text: `${metres(s.top, 1)} to ${metres(s.base, 1)} m, ${monthText(s.date.slice(0, 7))}`, end: 16 })),
     ...c.barriers.map((b) => ({ md: b.kind === 'plug' ? b.top : b.base, text: `${b.kind === 'plug' ? 'plug' : 'straddle'}, ${metres(b.top, 1)} m, ${monthText(b.date.slice(0, 7))}`, end: 0 }))].sort((a, b) => a.md - b.md)
   const H = Math.max(300, items.length * 17 + 70), lo = Math.min(...c.shots.map((s) => s.top)), hi = Math.max(...c.shots.map((s) => s.base)), pad = (hi - lo) * 0.05, step = hi - lo > 700 ? 200 : hi - lo > 300 ? 100 : 50
-  const a = lo - pad, b = Math.min(td, hi + pad), y = (md: number) => T + ((md - a) / (b - a)) * (H - T - B), ly = spread(items.map((m) => y(m.md)), 14, H - 6), R = 20, id = `sho-${c.id.replace(' ', '')}`
+  const a = lo - pad, b = Math.min(td, hi + pad), y = (md: number) => T + ((md - a) / (b - a)) * (H - T - B), ly = spread(items.map((m) => y(m.md)), 14, H - 6), R = 20, id = `${prefix}sho-${c.id.replace(' ', '')}`
   const ticks = []; for (let d = Math.ceil(a / step) * step; d < b; d += step) ticks.push(d)
   return (
     <svg className="fl-sc-svg fl-cas fl-com" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-labelledby={id} data-shots={c.id}>
-      <title id={id}>Perforated part of {c.id}, closer up: {c.shots.length} intervals and {c.barriers.length} later plugs or straddles. The table below lists them.</title>
+      <title id={id}>Perforated part of {c.id}, closer up: {c.shots.length} intervals and {c.barriers.length} later plugs or straddles. {mark ? `Marked in blue: ${note}.` : 'The table below lists them.'}</title>
+      {mark && <rect className="tour-mk" x={CX - 42} width={84} y={y(mark[0]) - 3} height={Math.max(8, y(mark[1]) - y(mark[0]) + 6)} />}
       {[-1, 1].map((d) => <g className="pipe" key={d}><line x1={CX + d * R} x2={CX + d * R} y1={T} y2={H - B} /></g>)}
       {c.shots.map((s) => [-1, 1].map((d) => <rect key={`${s.top}${d}`} className={closedBy(s, c) ? 'sh shut' : 'sh'} x={d < 0 ? CX - R - 16 : CX + R + 1} width={15} y={y(s.top)} height={Math.max(2, y(s.base) - y(s.top) - 1)} />))}
       {c.barriers.map((p) => p.kind === 'plug' ? <rect key={p.top} className="plug" x={CX - R + 2} width={2 * R - 4} y={y(p.top) - 3.5} height={7} />

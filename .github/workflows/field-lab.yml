@@ -5,8 +5,11 @@ name: Field Lab
 on:
   pull_request:
     paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
+  # The repository is private, so every minute is billed. A pull request already tests its branch: pushes to work
+  # branches no longer start a second, identical run. A branch without a pull request can be tested by hand.
+  workflow_dispatch:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
 
 permissions:
@@ -67,6 +70,9 @@ jobs:
       - run: python -m pip install -r pipeline/requirements.txt
       - name: Every Python licence on the allow-list (GPL, LGPL, AGPL and unknown fail)
         run: python scripts/py-licenses.py pipeline/requirements.txt ${{ runner.temp }}/py-licenses.json
+      # Tests that need the raw Volve files skip themselves here.
+      - name: Data pipeline tests
+        run: python -m pytest -q pipeline
 
   accessibility:
     runs-on: ubuntu-latest
@@ -139,7 +145,8 @@ jobs:
 
   bench-regression:
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    # Not on main: the pull request has just measured the same build.
+    if: needs.changes.outputs.docs_only != 'true' && github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

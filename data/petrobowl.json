@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-22",
  "_format": "See docs/petrobowl-questions.md. Questions use the Academic Author’s format: free-text answer with an accept list, round tossup or bonus, format verbal, multi or calculation. Translations in data/<lang>/petrobowl.json repeat id plus the text fields only.",
  "page": {
   "title": "PetroBowl practice",
@@ -54,519 +54,675 @@
  },
  "questions": [
   {
-   "id": "geo-p01",
-   "placeholder": true,
+   "id": "geo-01",
    "specialty": "geoscience",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
-   "accept": [
-    "test"
+   "q": "Source rocks hold solid organic matter that organic solvents cannot dissolve. Heated deep in the Earth, it gives oil and gas. What is it called?",
+   "answer": "Kerogen",
+   "accept": [],
+   "explain": "Bitumen is the part that solvents can dissolve. Kerogen is the part they cannot, and most oil and gas comes from it.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"kerogen\"",
+     "url": "https://glossary.slb.com/en/terms/k/kerogen"
+    }
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "verified": true
   },
   {
-   "id": "geo-p02",
-   "placeholder": true,
+   "id": "geo-02",
    "specialty": "geoscience",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Many oil fields sit in a fold of rock shaped like an arch, with the oldest layers in its core. What is this kind of fold called?",
+   "answer": "An anticline",
    "accept": [
-    "test"
+    "anticline"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Oil and gas rise and collect under the top of the arch if a seal covers it. The opposite fold, shaped like a trough, is a syncline.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"anticline\"",
+     "url": "https://glossary.slb.com/en/terms/a/anticline"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "geo-p03",
-   "placeholder": true,
+   "id": "geo-03",
    "specialty": "geoscience",
    "round": "bonus",
    "format": "multi",
-   "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "difficulty": "medium",
+   "q": "A petroleum system has five elements that must be in place before oil or gas can collect. Name three.",
+   "answer": "Any three of: mature source rock, migration pathway, reservoir rock, trap, seal",
    "accept": [],
+   "explain": "All of them must be there, and in the right order in time. A trap that forms after the oil has passed stays empty.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Mature source rock",
+    "Migration pathway",
+    "Reservoir rock",
+    "Trap",
+    "Seal"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"petroleum system\"",
+     "url": "https://glossary.slb.com/en/terms/p/petroleum_system"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "geo-p04",
-   "placeholder": true,
+   "id": "geo-04",
    "specialty": "geoscience",
    "round": "bonus",
    "format": "calculation",
-   "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "difficulty": "medium",
+   "q": "A density log reads 2.32 g/cm³ in a clean sandstone. The matrix density is 2.65 and the fluid density 1.00 g/cm³. What is the porosity?",
+   "answer": "20%",
    "accept": [
-    "42.0"
+    "0.20",
+    "0.2"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "The more pore space a rock has, the lighter it is. The formula places the log reading between solid rock and pure fluid.",
+   "working": "φ = (2.65 − 2.32) / (2.65 − 1.00) = 0.33 / 1.65 = 0.20",
+   "source": [
+    {
+     "ref": "AAPG Wiki, Density-neutron log porosity",
+     "url": "https://wiki.aapg.org/Density-neutron_log_porosity"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "res-p01",
-   "placeholder": true,
+   "id": "res-01",
    "specialty": "reservoir",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Which law links the flow rate through a porous rock to its permeability, its area, the pressure difference and the viscosity of the fluid?",
+   "answer": "Darcy’s law",
    "accept": [
-    "test"
+    "Darcy",
+    "the Darcy equation"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "It was first found with water flowing through sand. Its unit of permeability, the darcy, carries the same name.",
+   "source": [
+    {
+     "ref": "AAPG Wiki, Fluid flow fundamentals",
+     "url": "https://wiki.aapg.org/Fluid_flow_fundamentals"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "res-p02",
-   "placeholder": true,
+   "id": "res-02",
    "specialty": "reservoir",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "As the pressure in an oil reservoir falls, gas dissolved in the oil at some point begins to come out. What is the pressure at which this starts called?",
+   "answer": "The bubblepoint pressure",
    "accept": [
-    "test"
+    "bubblepoint",
+    "bubble point",
+    "saturation pressure"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Above this pressure all the gas stays in the oil. Below it free gas forms in the pores and starts to compete with the oil.",
+   "source": [
+    {
+     "ref": "SPE PetroWiki, Oil bubblepoint pressure",
+     "url": "https://onepetro.org/spe/general-information/1867/Oil-bubblepoint-pressure"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "res-p03",
-   "placeholder": true,
+   "id": "res-03",
    "specialty": "reservoir",
    "round": "bonus",
    "format": "multi",
-   "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "difficulty": "medium",
+   "q": "Name three natural drive mechanisms that push oil toward a well.",
+   "answer": "Any three of: water drive, gas expansion, solution gas, rock compaction, gravity drainage",
    "accept": [],
+   "explain": "One usually dominates, but several can work together. The drive has a strong effect on how much oil can be recovered.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Water drive",
+    "Gas expansion (gas cap drive)",
+    "Solution gas drive",
+    "Rock or compaction drive",
+    "Gravity drainage"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "AAPG Wiki, Reservoir drive mechanisms",
+     "url": "https://wiki.aapg.org/Reservoir_drive_mechanisms"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "res-p04",
-   "placeholder": true,
+   "id": "res-04",
    "specialty": "reservoir",
    "round": "bonus",
    "format": "calculation",
-   "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "difficulty": "high",
+   "q": "A reservoir covers 100 acres and is 50 ft thick. Porosity is 20%, water saturation 25% and the oil formation volume factor 1.25. In stock-tank barrels, how much oil is in place? Use 7758 bbl per acre-ft.",
+   "answer": "About 4.65 million STB",
    "accept": [
-    "42.0"
+    "4.65 MMSTB",
+    "4,654,800 STB"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Dividing by the formation volume factor turns reservoir barrels into barrels at the surface, where the oil has lost its gas and shrunk.",
+   "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0.20 × 0.75 / 1.25 = 4,654,800 STB",
+   "source": [
+    {
+     "ref": "AAPG Wiki, Reserves estimation",
+     "url": "https://wiki.aapg.org/Reserves_estimation"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "dri-p01",
-   "placeholder": true,
+   "id": "dri-01",
    "specialty": "drilling",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "During drilling, what is an unplanned flow of formation fluid into the wellbore called when wellbore pressure falls below formation pressure?",
+   "answer": "A kick",
    "accept": [
-    "test"
+    "kick",
+    "well kick",
+    "influx"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "A kick is the first stage of a well control event. If the crew does not detect it and shut the well in, it can grow into a blowout.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"kick\"",
+     "url": "https://glossary.slb.com/en/terms/k/kick"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "dri-p02",
-   "placeholder": true,
+   "id": "dri-02",
    "specialty": "drilling",
    "round": "tossup",
    "format": "verbal",
-   "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "difficulty": "medium",
+   "q": "Which heavy, thick-walled pipes in the lower part of the drillstring put weight on the bit?",
+   "answer": "Drill collars",
    "accept": [
-    "test"
+    "drill collar",
+    "collars"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "They supply the weight so that the thinner drill pipe above can stay in tension and does not buckle.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"drill collar\"",
+     "url": "https://glossary.slb.com/en/terms/d/drill_collar"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "dri-p03",
-   "placeholder": true,
+   "id": "dri-03",
    "specialty": "drilling",
    "round": "bonus",
    "format": "multi",
    "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "q": "Name three jobs that drilling fluid does.",
+   "answer": "Any three of: control formation pressure, remove cuttings, seal permeable rock, cool and lubricate the bit, transmit hydraulic energy, keep the hole stable",
    "accept": [],
+   "explain": "One fluid does all of this at once, so a change that helps one job can harm another.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Control formation pressure",
+    "Remove cuttings from the hole",
+    "Seal permeable formations",
+    "Cool and lubricate the bit",
+    "Send hydraulic energy to the bit and tools",
+    "Keep the wellbore stable"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "SLB, The Defining Series: Drilling Fluid Basics",
+     "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-drilling-fluids"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "dri-p04",
-   "placeholder": true,
+   "id": "dri-04",
    "specialty": "drilling",
    "round": "bonus",
    "format": "calculation",
    "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "q": "A vertical well is 10,000 ft deep and full of 10 ppg mud. What is the hydrostatic pressure at the bottom, in psi?",
+   "answer": "5,200 psi",
    "accept": [
-    "42.0"
+    "5200"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Only the vertical depth counts. A deviated well uses its true vertical depth, never the length along the hole.",
+   "working": "P = 0.052 × 10 × 10,000 = 5,200 psi",
+   "source": [
+    {
+     "ref": "AAPG Wiki, Wellsite math",
+     "url": "https://wiki.aapg.org/Wellsite_math"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "com-p01",
-   "placeholder": true,
+   "id": "com-01",
    "specialty": "completions",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "After casing is cemented across an oil sand, shaped charges make tunnels through the steel and cement into the rock. What is one of these tunnels called?",
+   "answer": "A perforation",
    "accept": [
-    "test"
+    "perforation",
+    "perforations"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Casing and cement seal the well off from the reservoir. Perforations open it again, only at the depths the engineer chooses.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"perforation\"",
+     "url": "https://glossary.slb.com/en/terms/p/perforation"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "com-p02",
-   "placeholder": true,
+   "id": "com-02",
    "specialty": "completions",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "In hydraulic fracturing, sand or ceramic grains are pumped in with the fluid to stop the fractures from closing. What are these grains called?",
+   "answer": "Proppant",
    "accept": [
-    "test"
+    "proppants",
+    "propping agent"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "When pumping stops, the rock pushes to close the fracture. The grains prop it open and leave a path for oil and gas.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"proppant\"",
+     "url": "https://glossary.slb.com/en/terms/p/proppant"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "com-p03",
-   "placeholder": true,
+   "id": "com-03",
    "specialty": "completions",
    "round": "bonus",
    "format": "multi",
-   "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "difficulty": "medium",
+   "q": "Name three things that a production packer does.",
+   "answer": "Any three of: seal the annulus, stop the tubing moving down, support some tubing weight, protect the casing, separate zones, hold fluid in the annulus",
    "accept": [],
+   "explain": "The packer is a seal between the tubing and the casing. Most of its other uses follow from that seal.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Seal between tubing and casing",
+    "Stop the tubing from moving down",
+    "Support some of the tubing’s weight",
+    "Protect the casing from produced fluids and pressure",
+    "Separate producing zones",
+    "Hold kill or packer fluid in the annulus"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "SPE PetroWiki, PEH: Completion Systems",
+     "url": "https://petrowiki.spe.org/PEH:Completion_Systems"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "com-p04",
-   "placeholder": true,
+   "id": "com-04",
    "specialty": "completions",
    "round": "bonus",
    "format": "calculation",
-   "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "difficulty": "medium",
+   "q": "Tubing with an inside diameter of 4 inches is 10,000 ft long. How many barrels does it hold? Capacity in bbl/ft is the diameter squared over 1029.4.",
+   "answer": "About 155 bbl",
    "accept": [
-    "42.0"
+    "155.4 bbl",
+    "155"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Crews use this volume to know how much fluid to pump before it reaches the end of the tubing.",
+   "working": "4² / 1029.4 = 0.01554 bbl/ft; 0.01554 × 10,000 = 155.4 ≈ 155 bbl",
+   "source": [
+    {
+     "ref": "IADC, Formula sheet, field units",
+     "url": "https://iadc.org/wp-content/uploads/2018/05/WSP-FormulaSheet_FieldUnits_rev3.pdf"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "pro-p01",
-   "placeholder": true,
+   "id": "pro-01",
    "specialty": "production",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Which set of valves, spools and fittings sits on top of a finished well to direct and control its flow, and shares its name with a winter decoration?",
+   "answer": "A Christmas tree",
    "accept": [
-    "test"
+    "Christmas tree",
+    "Xmas tree",
+    "production tree",
+    "tree"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "It replaces the blowout preventer once the well is ready to produce. Its master valves and its production wing valve can each shut off the flow.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"Christmas tree\"",
+     "url": "https://glossary.slb.com/en/terms/c/christmas_tree"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "pro-p02",
-   "placeholder": true,
+   "id": "pro-02",
    "specialty": "production",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Which method helps a weak well to produce by injecting gas into the tubing, usually through valves fed from the annulus, to make the fluid column lighter?",
+   "answer": "Gas lift",
    "accept": [
-    "test"
+    "gas-lift"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "A lighter column presses less on the bottom of the well, so more fluid can flow in from the reservoir.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"gas lift\"",
+     "url": "https://glossary.slb.com/en/terms/g/gas_lift"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "pro-p03",
-   "placeholder": true,
+   "id": "pro-03",
    "specialty": "production",
    "round": "bonus",
    "format": "multi",
    "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "q": "Name three methods of artificial lift.",
+   "answer": "Any three of: sucker-rod pump, electrical submersible pump, gas lift, hydraulic pump, plunger lift, progressive cavity pump",
    "accept": [],
+   "explain": "The choice depends on the depth, the rate, the gas and sand in the well, and the power at the site.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Sucker-rod (beam) pump",
+    "Electrical submersible pump (ESP)",
+    "Gas lift",
+    "Hydraulic pump (piston or jet)",
+    "Plunger lift",
+    "Progressive cavity pump (PCP)"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "SPE PetroWiki, Artificial lift",
+     "url": "https://onepetro.org/spe/general-information/1261/Artificial-lift"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "pro-p04",
-   "placeholder": true,
+   "id": "pro-04",
    "specialty": "production",
    "round": "bonus",
    "format": "calculation",
-   "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "difficulty": "medium",
+   "q": "A well makes 600 STB of liquid a day. Reservoir pressure is 2,500 psi and flowing bottomhole pressure 2,000 psi. What is its productivity index?",
+   "answer": "1.2 STB/day/psi",
    "accept": [
-    "42.0"
+    "1.2"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "The pressure difference is called the drawdown. The index says how much more the well gives for each extra psi of it.",
+   "working": "J = q / (pr − pwf) = 600 / (2,500 − 2,000) = 1.2 STB/day/psi",
+   "source": [
+    {
+     "ref": "SPE PetroWiki, Productivity index (J)",
+     "url": "https://onepetro.org/spe/general-information/2012/Productivity-index-J"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "mid-p01",
-   "placeholder": true,
+   "id": "mid-01",
    "specialty": "midstream",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Cooled to about minus 260 degrees Fahrenheit, natural gas shrinks about 600 times and can travel by ship. What is this cold liquid called?",
+   "answer": "Liquefied natural gas",
    "accept": [
-    "test"
+    "LNG"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Minus 260 °F is about minus 162 °C. Ships carry gas this way where a pipeline cannot reach.",
+   "source": [
+    {
+     "ref": "US EIA, Liquefied natural gas",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "mid-p02",
-   "placeholder": true,
+   "id": "mid-02",
    "specialty": "midstream",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Pushed along by the flow, which device travels inside a pipeline to clean out wax, rust and scale, and shares its name with a farm animal?",
+   "answer": "A pig",
    "accept": [
-    "test"
+    "pig",
+    "scraper",
+    "pipeline pig"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Sending one through is called pigging.",
+   "source": [
+    {
+     "ref": "SLB Energy Glossary, \"pig\"",
+     "url": "https://glossary.slb.com/en/terms/p/pig"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "mid-p03",
-   "placeholder": true,
+   "id": "mid-03",
    "specialty": "midstream",
    "round": "bonus",
    "format": "multi",
-   "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "difficulty": "medium",
+   "q": "Raw natural gas is cleaned before it is sold. Name three things other than hydrocarbons that may have to be removed.",
+   "answer": "Any three of: water vapour, carbon dioxide, hydrogen sulfide, nitrogen, sulfur, helium",
    "accept": [],
+   "explain": "Hydrogen sulfide is toxic. Water with carbon dioxide corrodes steel, and nitrogen lowers the heat the gas gives.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Water vapour",
+    "Carbon dioxide",
+    "Hydrogen sulfide",
+    "Nitrogen",
+    "Sulfur",
+    "Helium"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "US EIA, Natural gas explained",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "mid-p04",
-   "placeholder": true,
+   "id": "mid-04",
    "specialty": "midstream",
    "round": "bonus",
    "format": "calculation",
    "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "q": "A crude oil has a specific gravity of 0.85 at 60 °F. What is its API gravity, to the nearest degree?",
+   "answer": "35 °API",
    "accept": [
-    "42.0"
+    "35",
+    "35 degrees API"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "The scale runs backwards: the lighter the oil, the higher the number. Water is 10 °API.",
+   "working": "API = 141.5 / 0.85 − 131.5 ≈ 166.5 − 131.5 = 35",
+   "source": [
+    {
+     "ref": "US EIA Glossary, API gravity",
+     "url": "https://www.eia.gov/tools/glossary/index.php?id=API%20gravity"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "hse-p01",
-   "placeholder": true,
+   "id": "hse-01",
    "specialty": "hse",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Which toxic oilfield gas smells of rotten eggs at low concentration but dulls your sense of smell at about 100 parts per million?",
+   "answer": "Hydrogen sulfide",
    "accept": [
-    "test"
+    "H2S",
+    "H₂S"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "Losing the smell does not mean that the gas has gone. That is why crews trust detectors, not their noses.",
+   "source": [
+    {
+     "ref": "OSHA, Hydrogen sulfide hazards",
+     "url": "https://www.osha.gov/hydrogen-sulfide/hazards"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "hse-p02",
-   "placeholder": true,
+   "id": "hse-02",
    "specialty": "hse",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Before repairing a pump, a worker shuts off its energy, fixes the switch in place and hangs a warning on it. What is this safety practice called?",
+   "answer": "Lockout/tagout",
    "accept": [
-    "test"
+    "LOTO",
+    "lock out tag out",
+    "isolation"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "The lock stops anyone from starting the machine by mistake. The tag says who is working on it and why.",
+   "source": [
+    {
+     "ref": "OSHA, Control of hazardous energy",
+     "url": "https://www.osha.gov/control-hazardous-energy"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "hse-p03",
-   "placeholder": true,
+   "id": "hse-03",
    "specialty": "hse",
    "round": "bonus",
    "format": "multi",
-   "difficulty": "low",
-   "q": "Placeholder three-part bonus for this category. Name three of the four test items.",
-   "answer": "Any three of: item one, item two, item three, item four",
+   "difficulty": "medium",
+   "q": "The hierarchy of controls ranks five ways to deal with a hazard. Name three of them.",
+   "answer": "Any three of: elimination, substitution, engineering controls, administrative controls, personal protective equipment",
    "accept": [],
+   "explain": "Removing the hazard comes first. Protective equipment comes last, because it works only if every person wears it properly every time.",
    "answers_pool": [
-    "Item one",
-    "Item two",
-    "Item three",
-    "Item four"
+    "Elimination",
+    "Substitution",
+    "Engineering controls",
+    "Administrative controls",
+    "Personal protective equipment (PPE)"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "source": [
+    {
+     "ref": "NIOSH, Hierarchy of controls",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "hse-p04",
-   "placeholder": true,
+   "id": "hse-04",
    "specialty": "hse",
    "round": "bonus",
    "format": "calculation",
-   "difficulty": "low",
-   "q": "Placeholder calculation for this category. What is 6 × 7?",
-   "answer": "42",
+   "difficulty": "medium",
+   "q": "In one year a company had 3 recordable injuries in 400,000 hours worked. What is its incidence rate per 200,000 hours?",
+   "answer": "1.5",
    "accept": [
-    "42.0"
+    "1.5 per 200,000 hours"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "200,000 hours is a year’s work for 100 full-time people, so a small and a large company can be compared.",
+   "working": "3 × 200,000 / 400,000 = 1.5",
+   "source": [
+    {
+     "ref": "US Bureau of Labor Statistics, How to compute your firm’s incidence rate",
+     "url": "https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "gen-p01",
-   "placeholder": true,
+   "id": "gen-01",
    "specialty": "general",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 1 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "In August 1859, near Titusville, Pennsylvania, a well struck oil at only 69 feet and started the first oil boom in the United States. Who was in charge of drilling it?",
+   "answer": "Edwin Drake",
    "accept": [
-    "test"
+    "Drake",
+    "Colonel Drake",
+    "Edwin L. Drake"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "People called him “Colonel”, but it was not a military rank. His backers used the title to impress people.",
+   "source": [
+    {
+     "ref": "SPE PetroWiki, Drake Well",
+     "url": "https://onepetro.org/spe/general-information/1469/Drake-Well"
+    },
+    {
+     "ref": "American Chemical Society, Development of the Pennsylvania oil industry",
+     "url": "https://www.acs.org/education/whatischemistry/landmarks/pennsylvaniaoilindustry.html"
+    }
+   ],
+   "verified": true
   },
   {
-   "id": "gen-p02",
-   "placeholder": true,
+   "id": "gen-02",
    "specialty": "general",
    "round": "tossup",
    "format": "verbal",
    "difficulty": "low",
-   "q": "Placeholder toss-up 2 for this category. Say “test answer” aloud, then mark yourself to test the buzzer and the scoring.",
-   "answer": "Test answer",
+   "q": "Oil is counted in barrels almost everywhere, though few real barrels are used any more. How many US gallons are in one barrel of oil?",
+   "answer": "42",
    "accept": [
-    "test"
+    "42 gallons",
+    "forty-two"
    ],
-   "explain": "Placeholder explanation. The Academic Author’s real questions will replace this one.",
-   "source": [],
-   "verified": false
+   "explain": "That is about 159 litres.",
+   "source": [
+    {
+     "ref": "US EIA, Definitions of petroleum terms",
+     "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_crd_api_tbldef2.asp"
+    }
+   ],
+   "verified": true
   }
  ]
 }

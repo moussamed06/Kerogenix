@@ -1,6 +1,8 @@
 // M2b: the steel pipes (casing) of the seven wells. Types, plain-word helpers and the layout of the drawing (no React), unit-tested.
 import type { WellId } from './field'
 
+/** The seabed, in metres along the well from the drill floor: 54.9 m of air and 91 m of water. */
+export const SEABED = 146
 export type CementBasis = 'logged' | 'reported' | 'theoretical'
 export interface CasingSegment { od_in: number; top: number; base: number; id_in: number | null; lb_ft: number | null; grade: string | null; thread: string | null }
 export interface CasingString {

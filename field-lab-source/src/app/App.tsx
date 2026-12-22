@@ -25,7 +25,7 @@ import { GeologyPanel, useGeologyData } from './geology'
 import { LocationPanel, useLocationData } from './location'
 import { LogsPanel } from './logs'
 import { FieldLegend, PlanSheet, ProductionPanel, TimeControl, useField, WellFacts, WellSelect } from './field'
-import { CardsPanel, CheckPanel, SourcesPanel, Tour, TOUR, type Stage } from './learn'
+import { CardsPanel, CheckPanel, SourcesPanel, Tour, TOURS, type Stage, type TourAt } from './learn'
 import { FieldWells, wellColour } from '../scene/Wells'
 import { DEFAULT_MONTH, drawn, wellState, type WellId } from '../data/field'
 
@@ -186,15 +186,16 @@ export function App() {
   const [who, setWho] = useState<WellId | 'field'>('field')
   const [open, setOpen] = useState<Record<'production' | 'cards' | 'check' | 'sources', boolean>>(() => ({ production: params.get('production') === '1', cards: params.get('cards') === '1', check: params.get('check') === '1', sources: params.get('sources') === '1' }))
   const [card, setCard] = useState('reservoir')
-  const [step, setStep] = useState<number | null>(() => { const s = Number(params.get('step')); return s >= 1 && s <= TOUR.length ? s - 1 : null })
+  const [step, setStep] = useState<TourAt | null>(() => { const t = TOURS.find((x) => x.id === (params.get('tour') ?? 'field')), s = Number(params.get('step')); return t && Number.isInteger(s) && s >= 1 && s <= t.steps.length ? { tour: t.id, at: s - 1 } : null })
+  const stage = step ? TOURS.find((t) => t.id === step.tour)!.steps[step.at].stage : null
   const months = field?.value.months ?? [], asked = months.indexOf(params.get('month') ?? ''), mi = month ?? (asked >= 0 ? asked : months.indexOf(DEFAULT_MONTH))
   const sceneDate = field ? field.value.months[mi] : (data?.scene_date ?? '2014-06-30')
   const f12On = !field || drawn(wellState(field.value, field.value.wells[0], mi))
   const shipOn = !field || field.value.months[mi] <= '2016-10' // Navion Saga left the field in October 2016
   const pickWell = (id: WellId) => { setWell(id); setSel(id === 'F-12' ? 'well' : 'fieldwells') }
   useEffect(() => { // a tour step sets the whole stage; whatever it does not name goes back to its default
-    if (step === null) return
-    const s = TOUR[step].stage
+    if (!stage) return
+    const s = stage
     setSimView(initialSim('')); setApart(false); setPart(null); setVe(s.ve ?? 1); setSel(s.sel); setView(s.view)
     setLayers((l) => Object.fromEntries(Object.keys(l).map((k) => [k, !!s.layers?.includes(k as LayerId)])) as typeof l)
     setWell(s.well ?? 'F-12'); setWho(s.who ?? (s.well && s.well !== 'F-12' ? s.well : 'field')); if (field) setMonth(field.value.months.indexOf(s.month ?? DEFAULT_MONTH))
@@ -247,6 +248,8 @@ export function App() {
   const e = CATALOG[sel]
   const frameloop = BENCH || probing ? 'always' : !visible ? 'never' : reduced ? 'demand' : 'always'
   const detail = tier === 0
+
+  const logsPanel = <LogsPanel scenePicks={scene?.picks.value ?? null} wells={field?.value.wells ?? null} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} start={stage?.log?.well ?? well} shotsFailed={shotData.status === 'error'} stage={stage?.log} />
 
   return (
     <div className={'fl-grid' + (logsOpen || simChartOpen || open.production ? ' logs-open' : '')}>
@@ -309,14 +312,17 @@ export function App() {
       </div>)}
 
       <aside className="fl-side" aria-label="Field lab controls and inspector">
-        {step === null ? <button type="button" id="tour-start" className="btn p fl-drawbtn" onClick={() => setStep(0)}>Tour: reservoir to tanker</button>
-          : <Tour at={step} go={setStep} close={() => { setStep(null); setTimeout(() => document.getElementById('tour-start')?.focus(), 0) }} shown={!draw} />}
+        {step === null ? <div className="fl-tours" role="group" aria-label="Guided tours">
+          {TOURS.map((t, i) => <button key={t.id} type="button" id={`tour-start${i ? '-' + t.id : ''}`} className={'btn fl-drawbtn' + (i ? '' : ' p')} onClick={() => setStep({ tour: t.id, at: 0 })}>Tour: {t.name[0].toLowerCase() + t.name.slice(1)}</button>)}
+        </div>
+          : <Tour tour={step.tour} at={step.at} wells={field?.value.wells} go={(i) => setStep({ tour: step.tour, at: i })} shown={!draw}
+              close={() => { const id = `tour-start${step.tour === 'field' ? '' : '-' + step.tour}`; setStep(null); setTimeout(() => document.getElementById(id)?.focus(), 0) }}>{stage?.log && logsPanel}</Tour>}
         {!draw && <>
           <div className="fl-ctl" role="group" aria-label="View">
             {(['overview', 'surface', 'subsurface'] as const).map((v) => (
               <button key={v} type="button" className={'btn' + (view === v ? ' p' : '')} aria-pressed={view === v} onClick={() => setView(v)}>{v === 'overview' ? 'Overview' : v === 'surface' ? 'Rig' : 'Subsurface'}</button>))}
           </div>
-          {field && <TimeControl key={step ?? 'free'} f={field.value} month={mi} setMonth={setMonth} flow={flow} setFlow={setFlow} still={reduced} />}
+          {field && <TimeControl key={step ? step.tour + step.at : 'free'} f={field.value} month={mi} setMonth={setMonth} flow={flow} setFlow={setFlow} still={reduced} />}
           {fieldData.status === 'error' && <p className="mono fl-note fl-err" role="alert">The seven wells and their history did not load ({fieldData.message}).</p>}
           <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
@@ -331,12 +337,13 @@ export function App() {
         {locOpen && <LocationPanel state={loc} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
-        <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (seven wells)' : 'Well logs (seven wells)'}</button>
-        {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} wells={field?.value.wells ?? null} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} start={well} shotsFailed={shotData.status === 'error'} />}
+        {/* In the logs tour the panel stands in the tour box, so this button would hide nothing. */}
+        {!stage?.log && <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (seven wells)' : 'Well logs (seven wells)'}</button>}
+        {logsOpen && !stage?.log && logsPanel}
         <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (five producers)' : 'Model vs measured (five producers)'}</button>
         {simChartOpen && <SimChartsPanel state={simSeries} />}
         <PanelButton id="prod-panel" on={open.production} set={(v) => setOpen((o) => ({ ...o, production: v }))} name="Production history" />
-        {draw && open.production && field && <TimeControl key={step ?? 'free'} f={field.value} month={mi} setMonth={setMonth} flow={false} still={reduced} />}
+        {draw && open.production && field && <TimeControl key={step ? step.tour + step.at : 'free'} f={field.value} month={mi} setMonth={setMonth} flow={false} still={reduced} />}
         {open.production && <ProductionPanel state={fieldData} month={mi} setMonth={setMonth} who={who} setWho={setWho} />}
         <PanelButton id="cards-panel" on={open.cards} set={(v) => setOpen((o) => ({ ...o, cards: v }))} name="Parts of the system" />
         {open.cards && <CardsPanel card={card} setCard={setCard} select={(s) => { if (s === 'fieldwells') setWell(card === 'injector' ? 'F-4' : 'F-14'); setSel(s) }} />}

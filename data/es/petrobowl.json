@@ -1,314 +1,353 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-22",
  "page": {
   "title": "Práctica de PetroBowl",
   "summary": "Un cuestionario cronometrado con pulsador sobre las siete especialidades, al estilo del PetroBowl estudiantil de la SPE."
  },
  "questions": [
   {
-   "id": "geo-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
+   "id": "geo-01",
+   "q": "Las rocas madre contienen materia orgánica sólida que los disolventes orgánicos no disuelven. Calentada en profundidad, da petróleo y gas. ¿Cómo se llama?",
+   "answer": "Kerógeno",
    "accept": [
-    "prueba"
+    "querógeno"
    ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+   "explain": "El bitumen es la parte que los disolventes sí disuelven. El kerógeno es la que no, y de él procede la mayor parte del petróleo y el gas."
   },
   {
-   "id": "geo-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
+   "id": "geo-02",
+   "q": "Muchos yacimientos están en un pliegue de roca con forma de arco, con las capas más antiguas en su núcleo. ¿Cómo se llama este tipo de pliegue?",
+   "answer": "Un anticlinal",
    "accept": [
-    "prueba"
+    "anticlinal"
    ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+   "explain": "El petróleo y el gas suben y se acumulan bajo la parte alta del arco si un sello los cubre. El pliegue contrario, con forma de canal, es un sinclinal."
   },
   {
-   "id": "geo-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
+   "id": "geo-03",
+   "q": "Un sistema petrolero tiene cinco elementos, todos necesarios para que se acumule petróleo o gas. Nombra tres.",
+   "answer": "Tres de: roca madre madura, vía de migración, roca reservorio, trampa, sello",
    "accept": [],
+   "explain": "Deben estar todos, y en el orden correcto en el tiempo. Una trampa que se forma después de que pase el petróleo queda vacía.",
    "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+    "Roca madre madura",
+    "Vía de migración",
+    "Roca reservorio",
+    "Trampa",
+    "Sello"
+   ]
   },
   {
-   "id": "geo-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
+   "id": "geo-04",
+   "q": "Un registro de densidad marca 2,32 g/cm³ en una arenisca limpia. La densidad de la matriz es 2,65 y la del fluido 1,00 g/cm³. ¿Cuál es la porosidad?",
+   "answer": "20 %",
+   "accept": [
+    "0,20",
+    "0,2"
+   ],
+   "explain": "Cuantos más poros tiene una roca, más ligera es. La fórmula sitúa la lectura entre la roca sólida y el fluido puro.",
+   "working": "φ = (2,65 − 2,32) / (2,65 − 1,00) = 0,33 / 1,65 = 0,20"
+  },
+  {
+   "id": "res-01",
+   "q": "¿Qué ley relaciona el caudal a través de una roca porosa con su permeabilidad, su área, la diferencia de presión y la viscosidad del fluido?",
+   "answer": "La ley de Darcy",
+   "accept": [
+    "Darcy",
+    "la ecuación de Darcy"
+   ],
+   "explain": "Se halló primero con agua que fluía a través de arena. La unidad de permeabilidad, el darcy, lleva el mismo nombre."
+  },
+  {
+   "id": "res-02",
+   "q": "Cuando baja la presión en un yacimiento de petróleo, el gas disuelto empieza en algún momento a salir. ¿Cómo se llama la presión a la que empieza?",
+   "answer": "La presión de burbuja",
+   "accept": [
+    "punto de burbuja",
+    "presión de saturación",
+    "presión de burbujeo",
+    "presión del punto de burbuja"
+   ],
+   "explain": "Por encima de esa presión todo el gas sigue en el petróleo. Por debajo se forma gas libre en los poros y compite con el petróleo."
+  },
+  {
+   "id": "res-03",
+   "q": "Nombra tres mecanismos naturales de empuje que llevan el petróleo hacia un pozo.",
+   "answer": "Tres de: empuje de agua, expansión del gas, gas en solución, compactación de la roca, drenaje por gravedad",
+   "accept": [],
+   "explain": "Suele dominar uno, pero varios pueden actuar a la vez. El empuje influye mucho en cuánto petróleo se puede recuperar.",
+   "answers_pool": [
+    "Empuje de agua",
+    "Expansión del gas (casquete de gas)",
+    "Empuje por gas en solución",
+    "Compactación de la roca",
+    "Drenaje por gravedad"
+   ]
+  },
+  {
+   "id": "res-04",
+   "q": "Un yacimiento ocupa 100 acres y tiene 50 ft de espesor. Porosidad 20 %, saturación de agua 25 % y factor volumétrico del petróleo 1,25. ¿Cuánto petróleo hay in situ, en barriles de tanque? Usa 7758 bbl por acre-ft.",
+   "answer": "Unos 4,65 millones de STB",
+   "accept": [
+    "4 654 800 STB"
+   ],
+   "explain": "Dividir por el factor volumétrico convierte los barriles de yacimiento en barriles en superficie, donde el petróleo ha perdido su gas y se ha encogido.",
+   "working": "N = 7758 × A × h × φ × (1 − Sw) / Bo = 7758 × 100 × 50 × 0,20 × 0,75 / 1,25 = 4 654 800 STB"
+  },
+  {
+   "id": "dri-01",
+   "q": "Durante la perforación, ¿cómo se llama la entrada imprevista de fluido de formación al pozo cuando la presión del pozo cae por debajo de la de la formación?",
+   "answer": "Un influjo (kick)",
+   "accept": [
+    "kick",
+    "influjo",
+    "arremetida",
+    "golpe de presión",
+    "surgencia"
+   ],
+   "explain": "El influjo es la primera etapa de un incidente de control de pozo. Si el equipo no lo detecta y no cierra el pozo, puede acabar en un reventón."
+  },
+  {
+   "id": "dri-02",
+   "q": "¿Qué tubos pesados de pared gruesa, en la parte baja de la sarta de perforación, ponen peso sobre la barrena?",
+   "answer": "Los portamechas",
+   "accept": [
+    "lastrabarrenas",
+    "drill collars",
+    "collares de perforación"
+   ],
+   "explain": "Aportan el peso para que la tubería más delgada de arriba siga en tensión y no se pandee."
+  },
+  {
+   "id": "dri-03",
+   "q": "Nombra tres funciones del fluido de perforación.",
+   "answer": "Tres de: controlar la presión de formación, sacar los recortes, sellar rocas permeables, enfriar y lubricar la barrena, transmitir energía hidráulica, mantener estable el pozo",
+   "accept": [],
+   "explain": "Un solo fluido hace todo a la vez, así que un cambio que ayuda a una función puede perjudicar a otra.",
+   "answers_pool": [
+    "Controlar la presión de formación",
+    "Sacar los recortes del pozo",
+    "Sellar formaciones permeables",
+    "Enfriar y lubricar la barrena",
+    "Transmitir energía hidráulica a la barrena y a las herramientas de fondo",
+    "Mantener estable el pozo"
+   ]
+  },
+  {
+   "id": "dri-04",
+   "q": "Un pozo vertical de 10 000 ft está lleno de lodo de 10 ppg. ¿Cuál es la presión hidrostática en el fondo, en psi?",
+   "answer": "5200 psi",
+   "accept": [
+    "5 200"
+   ],
+   "explain": "Solo cuenta la profundidad vertical. En un pozo desviado se usa la profundidad vertical verdadera, nunca la longitud perforada.",
+   "working": "P = 0,052 × 10 × 10 000 = 5200 psi"
+  },
+  {
+   "id": "com-01",
+   "q": "Con el revestimiento ya cementado frente a una arena petrolífera, unas cargas huecas abren túneles a través del acero y el cemento hasta la roca. ¿Cómo se llama cada túnel?",
+   "answer": "Un disparo (perforación)",
+   "accept": [
+    "perforación",
+    "punzado",
+    "cañoneo"
+   ],
+   "explain": "El revestimiento y el cemento aíslan el pozo del yacimiento. Los disparos lo abren de nuevo, solo a las profundidades que elige el ingeniero."
+  },
+  {
+   "id": "com-02",
+   "q": "En la fracturación hidráulica se bombean con el fluido granos de arena o cerámica para que las fracturas no se cierren. ¿Cómo se llaman esos granos?",
+   "answer": "Apuntalante (proppant)",
+   "accept": [
+    "proppant",
+    "agente de sostén",
+    "apuntalante"
+   ],
+   "explain": "Al parar el bombeo, la roca tiende a cerrar la fractura. Los granos la mantienen abierta y dejan paso al petróleo y al gas."
+  },
+  {
+   "id": "com-03",
+   "q": "Nombra tres funciones de un packer de producción.",
+   "answer": "Tres de: sellar el anular, impedir que la tubería baje, soportar parte de su peso, proteger el revestimiento, separar zonas, retener fluido en el anular",
+   "accept": [],
+   "explain": "El packer es un sello entre la tubería de producción y el revestimiento. Casi todos sus otros usos derivan de ese sello.",
+   "answers_pool": [
+    "Sellar entre la tubería y el revestimiento",
+    "Impedir que la tubería baje",
+    "Soportar parte del peso de la tubería",
+    "Proteger el revestimiento de los fluidos y la presión",
+    "Separar zonas productoras",
+    "Retener fluido de control o de packer en el anular"
+   ]
+  },
+  {
+   "id": "com-04",
+   "q": "Una tubería de 4 pulgadas de diámetro interior mide 10 000 ft. ¿Cuántos barriles contiene? La capacidad en bbl/ft es el diámetro al cuadrado entre 1029,4.",
+   "answer": "Unos 155 bbl",
+   "accept": [
+    "155,4 bbl",
+    "155"
+   ],
+   "explain": "Con este volumen el equipo sabe cuánto fluido bombear hasta que llegue al final de la tubería.",
+   "working": "4² / 1029,4 = 0,01554 bbl/ft; 0,01554 × 10 000 = 155,4 ≈ 155 bbl"
+  },
+  {
+   "id": "pro-01",
+   "q": "¿Qué conjunto de válvulas y accesorios se coloca sobre un pozo terminado para dirigir y controlar el flujo, y se llama como un adorno de invierno?",
+   "answer": "El árbol de Navidad",
+   "accept": [
+    "árbol de Navidad",
+    "árbol de producción",
+    "Christmas tree"
+   ],
+   "explain": "Sustituye al preventor de reventones cuando el pozo está listo para producir. Sus válvulas maestras y su válvula lateral de producción pueden cortar el flujo cada una por sí sola."
+  },
+  {
+   "id": "pro-02",
+   "q": "¿Qué método ayuda a producir a un pozo débil inyectando gas en la tubería, normalmente por válvulas alimentadas desde el anular, para aligerar la columna de fluido?",
+   "answer": "Levantamiento por gas (gas lift)",
+   "accept": [
+    "gas lift",
+    "levantamiento por gas"
+   ],
+   "explain": "Una columna más ligera presiona menos sobre el fondo del pozo, y entra más fluido desde el yacimiento."
+  },
+  {
+   "id": "pro-03",
+   "q": "Nombra tres métodos de levantamiento artificial.",
+   "answer": "Tres de: bombeo mecánico, bomba electrosumergible, gas lift, bombeo hidráulico, plunger lift, bomba de cavidades progresivas",
+   "accept": [],
+   "explain": "La elección depende de la profundidad, el caudal, el gas y la arena del pozo, y la energía disponible.",
+   "answers_pool": [
+    "Bombeo mecánico (balancín)",
+    "Bomba electrosumergible (ESP)",
+    "Levantamiento por gas (gas lift)",
+    "Bombeo hidráulico (pistón o jet)",
+    "Plunger lift (émbolo viajero)",
+    "Bomba de cavidades progresivas (PCP)"
+   ]
+  },
+  {
+   "id": "pro-04",
+   "q": "Un pozo da 600 STB de líquido al día. La presión del yacimiento es 2500 psi y la de fondo fluyente 2000 psi. ¿Cuál es su índice de productividad?",
+   "answer": "1,2 STB/día/psi",
+   "accept": [
+    "1,2"
+   ],
+   "explain": "La diferencia de presión se llama drawdown. El índice dice cuánto más da el pozo por cada psi adicional.",
+   "working": "J = q / (pr − pwf) = 600 / (2500 − 2000) = 1,2 STB/día/psi"
+  },
+  {
+   "id": "mid-01",
+   "q": "Enfriado a unos 162 grados Celsius bajo cero, el gas natural ocupa unas 600 veces menos y puede viajar en barco. ¿Cómo se llama este líquido frío?",
+   "answer": "Gas natural licuado",
+   "accept": [
+    "GNL",
+    "LNG"
+   ],
+   "explain": "Son unos 260 °F bajo cero. Los barcos llevan así el gas adonde no llega un gasoducto."
+  },
+  {
+   "id": "mid-02",
+   "q": "Empujado por el flujo, ¿qué dispositivo recorre un ducto por dentro para quitar parafina, óxido e incrustaciones? En inglés se llama como un animal de granja.",
+   "answer": "Un raspador (pig)",
+   "accept": [
+    "pig",
+    "raspador",
+    "diablo",
+    "cochino"
+   ],
+   "explain": "En inglés «pig» significa cerdo. La operación se llama limpieza con raspadores o pigging."
+  },
+  {
+   "id": "mid-03",
+   "q": "El gas natural bruto se limpia antes de venderse. Nombra tres sustancias que no son hidrocarburos y que puede haber que retirar.",
+   "answer": "Tres de: vapor de agua, dióxido de carbono, sulfuro de hidrógeno, nitrógeno, azufre, helio",
+   "accept": [],
+   "explain": "El sulfuro de hidrógeno es tóxico. El agua con dióxido de carbono corroe el acero, y el nitrógeno reduce el calor que da el gas.",
+   "answers_pool": [
+    "Vapor de agua",
+    "Dióxido de carbono",
+    "Sulfuro de hidrógeno",
+    "Nitrógeno",
+    "Azufre",
+    "Helio"
+   ]
+  },
+  {
+   "id": "mid-04",
+   "q": "Un crudo tiene una gravedad específica de 0,85 a 60 °F. ¿Cuál es su gravedad API, redondeada al grado?",
+   "answer": "35 °API",
+   "accept": [
+    "35"
+   ],
+   "explain": "La escala va al revés: cuanto más ligero es el petróleo, mayor es el número. El agua tiene 10 °API.",
+   "working": "API = 141,5 / 0,85 − 131,5 ≈ 166,5 − 131,5 = 35"
+  },
+  {
+   "id": "hse-01",
+   "q": "¿Qué gas tóxico de los campos petroleros huele a huevo podrido en baja concentración, pero anula el olfato hacia las 100 partes por millón?",
+   "answer": "Sulfuro de hidrógeno",
+   "accept": [
+    "H2S",
+    "H₂S",
+    "ácido sulfhídrico"
+   ],
+   "explain": "Dejar de olerlo no significa que el gas se haya ido. Por eso los equipos confían en detectores, no en la nariz."
+  },
+  {
+   "id": "hse-02",
+   "q": "Antes de reparar una bomba, un trabajador corta su energía, bloquea el interruptor y cuelga un aviso. ¿Cómo se llama esta práctica de seguridad?",
+   "answer": "Bloqueo y etiquetado (lockout/tagout)",
+   "accept": [
+    "LOTO",
+    "bloqueo y etiquetado"
+   ],
+   "explain": "El candado impide que alguien arranque la máquina por error. La etiqueta dice quién trabaja en ella y por qué."
+  },
+  {
+   "id": "hse-03",
+   "q": "La jerarquía de controles ordena cinco formas de tratar un peligro. Nombra tres.",
+   "answer": "Tres de: eliminación, sustitución, controles de ingeniería, controles administrativos, equipo de protección personal",
+   "accept": [],
+   "explain": "Eliminar el peligro va primero. El equipo de protección va al final, porque solo sirve si todos lo llevan bien cada vez.",
+   "answers_pool": [
+    "Eliminación",
+    "Sustitución",
+    "Controles de ingeniería",
+    "Controles administrativos",
+    "Equipo de protección personal (EPP)"
+   ]
+  },
+  {
+   "id": "hse-04",
+   "q": "En un año, una empresa tuvo 3 lesiones registrables en 400 000 horas trabajadas. ¿Cuál es su tasa de incidencia por 200 000 horas?",
+   "answer": "1,5",
+   "accept": [
+    "1,5 por 200 000 horas"
+   ],
+   "explain": "200 000 horas son un año de trabajo de 100 personas a tiempo completo. Así se pueden comparar una empresa pequeña y una grande.",
+   "working": "3 × 200 000 / 400 000 = 1,5"
+  },
+  {
+   "id": "gen-01",
+   "q": "En agosto de 1859, cerca de Titusville, Pensilvania, un pozo halló petróleo a solo 69 pies e inició el primer auge petrolero de Estados Unidos. ¿Quién dirigía la perforación?",
+   "answer": "Edwin Drake",
+   "accept": [
+    "Drake",
+    "el coronel Drake"
+   ],
+   "explain": "Lo llamaban «coronel», pero no era un grado militar. Sus socios usaban el título para impresionar."
+  },
+  {
+   "id": "gen-02",
+   "q": "El petróleo se cuenta en barriles casi en todas partes, aunque ya casi no se usan barriles de verdad. ¿Cuántos galones estadounidenses tiene un barril de petróleo?",
    "answer": "42",
    "accept": [
-    "42,0"
+    "42 galones",
+    "cuarenta y dos"
    ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "res-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "res-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "res-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "res-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "dri-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "dri-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "dri-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "dri-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "com-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "com-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "com-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "com-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "pro-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "pro-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "pro-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "pro-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "mid-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "mid-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "mid-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "mid-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "hse-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "hse-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "hse-p03",
-   "q": "Bonus provisional de tres partes para esta categoría. Nombra tres de los cuatro elementos de prueba.",
-   "answer": "Tres de: elemento uno, elemento dos, elemento tres, elemento cuatro",
-   "accept": [],
-   "answers_pool": [
-    "Elemento uno",
-    "Elemento dos",
-    "Elemento tres",
-    "Elemento cuatro"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "hse-p04",
-   "q": "Cálculo provisional para esta categoría. ¿Cuánto es 6 × 7?",
-   "answer": "42",
-   "accept": [
-    "42,0"
-   ],
-   "working": "6 × 7 = 42",
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "gen-p01",
-   "q": "Pregunta de pulsador provisional 1 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
-  },
-  {
-   "id": "gen-p02",
-   "q": "Pregunta de pulsador provisional 2 para esta categoría. Di «respuesta de prueba» en voz alta y luego puntúate para probar el pulsador y los puntos.",
-   "answer": "Respuesta de prueba",
-   "accept": [
-    "prueba"
-   ],
-   "explain": "Explicación provisional. Las preguntas reales del autor académico sustituirán a esta."
+   "explain": "Son unos 159 litros."
   }
  ]
 }

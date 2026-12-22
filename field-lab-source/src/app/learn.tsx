@@ -1,12 +1,20 @@
-// G5: the guided tour "From reservoir to tanker", the component cards, the three check questions, and the Sources panel made from the registry.
-import { useEffect, useRef, useState } from 'react'
+// The guided tours ("Reservoir to tanker" from G5; "How a well is built" and "Reading the logs" from M2e), the component cards, the three check questions, and the Sources panel made from the registry.
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { loadCasing, loadCompletion } from '../data/access'
 import { CARDS, FIELD_PAGE, termText } from '../data/cards'
-import type { WellId } from '../data/field'
-import { CLASS_TEXT, CLASSES, INTERNAL, LICENCES, REGISTRY, swatchFor, type Meta, type PropertyId } from '../data/meta'
-import type { LayerId } from './layers'
+import { shoe, type CasingDoc } from '../data/casing'
+import type { CompletionDoc } from '../data/completion'
+import type { FieldWell, WellId } from '../data/field'
+import { CLASS_TEXT, CLASSES, INTERNAL, LICENCES, REGISTRY, swatchFor, type Labelled, type Meta, type PropertyId } from '../data/meta'
+import { CasingSvg } from './casing'
+import { CompletionSvg, ShotsSvg } from './completion'
+import { useLazy, type LayerId } from './layers'
+import type { LogStage } from './logs'
 
+/** A drawing of F-14 shown inside the tour box, with one stretch of depth marked. */
+export interface Figure { kind: 'casing' | 'completion' | 'shots'; mark: [number, number]; note: string }
 /** What a tour step asks the lab to show. Anything left out goes back to its default, so steps can be taken in any order. */
-export interface Stage { view: 'overview' | 'surface' | 'subsurface' | 'reservoir' | 'ship'; sel: string; well?: WellId; who?: WellId | 'field'; layers?: LayerId[]; ve?: number; panel?: 'logs' | 'production'; month?: string }
+export interface Stage { view: 'overview' | 'surface' | 'subsurface' | 'reservoir' | 'ship'; sel: string; well?: WellId; who?: WellId | 'field'; layers?: LayerId[]; ve?: number; panel?: 'logs' | 'production'; month?: string; figure?: Figure; log?: LogStage }
 export interface Step { id: string; title: string; text: string; look: string; reg: PropertyId; stage: Stage }
 export const TOUR: readonly Step[] = [
   { id: 'rock', title: 'The oil starts in sandstone', reg: 'top_hugin_surface', stage: { view: 'reservoir', sel: 'surface' },
@@ -31,21 +39,83 @@ export const TOUR: readonly Step[] = [
     text: 'The oil was stored on the Navion Saga, and other tankers carried it away. The field closed in 2016 after about 10 million Sm³ of oil.', look: 'The ship’s length and width are real. Its position and the line to it are schematic.' },
 ]
 
-export function Tour({ at, go, close, shown }: { at: number; go: (i: number) => void; close: () => void; shown: boolean }) {
-  const s = TOUR[at], h = useRef<HTMLHeadingElement>(null), m = REGISTRY[s.reg]
-  useEffect(() => { h.current?.focus({ preventScroll: true }) }, [at])
+const F14: Pick<Stage, 'sel' | 'well'> = { sel: 'fieldwells', well: 'F-14' }
+/** M2e: every depth and date is in casing.json or completion.json (tests/tours.test.ts compares them). */
+export const BUILD: readonly Step[] = [
+  { id: 'conductor', title: 'Start with a wide pipe', reg: 'casing_strings', stage: { view: 'surface', ...F14, month: '2008-07', figure: { kind: 'casing', mark: [140.1, 196.8], note: 'the 30 inch pipe' } },
+    text: 'In November 2007 a hole 36 inches wide was drilled just below the seabed at well F-14. A 30 inch steel pipe went in, down to 197 m. It keeps the loose seabed out of the hole.', look: 'The widest pipe, at the very top of the drawing. Depths are counted along the well from the drill floor, 146 m above the seabed.' },
+  { id: 'surface', title: 'Then a narrower one', reg: 'casing_strings', stage: { view: 'subsurface', ...F14, month: '2008-07', figure: { kind: 'casing', mark: [138.9, 1076.9], note: 'the 20 inch pipe' } },
+    text: 'The next hole is drilled through the first pipe, so it must be narrower. In December 2007 a 20 inch pipe was set at 1,077 m.', look: 'The small triangle at the lower end of the pipe. That end is called the shoe.' },
+  { id: 'cement', title: 'Cement behind the steel', reg: 'cement_tops', stage: { view: 'subsurface', ...F14, month: '2008-07', figure: { kind: 'casing', mark: [1701, 2788], note: 'the cement behind the two pipes of May 2008' } },
+    text: 'Two more pipes followed in May 2008, to 2,275 m and 2,784 m. Cement is pumped down inside each pipe and comes up behind it. It holds the pipe and stops fluids moving from one layer to another.', look: 'The hatched bands are cement. Behind these two pipes its top is a calculated depth, not a measured one.' },
+  { id: 'liner', title: 'A liner through the oil sand', reg: 'casing_strings', stage: { view: 'reservoir', ...F14, month: '2008-07', figure: { kind: 'casing', mark: [2616, 3695], note: 'the 7 inch liner' } },
+    text: 'The last pipe, 7 inches wide, does not reach back to the top. It starts at 2,616 m, inside the pipe above, and ends at 3,695 m. A pipe like this is called a liner. It crosses the Hugin sand.', look: 'The narrow pipe at the bottom, and the line marked Top Hugin.' },
+  { id: 'tubing', title: 'The pipe the oil flows through', reg: 'completion_parts', stage: { view: 'subsurface', ...F14, month: '2008-07', figure: { kind: 'completion', mark: [2541.12, 2619.6], note: 'the gauge, the packer and the lower end of the tubing' } },
+    text: 'The oil enters the liner, then flows up inside a separate 7 inch tubing, in place on 27 June 2008. A packer at 2,596 m seals the space around the tubing, so the oil does not touch the pipes above it.', look: 'The packer is the crossed box near the lower end. The diamond above it is a gauge that measures pressure and temperature.' },
+  { id: 'valve', title: 'A valve that shuts by itself', reg: 'completion_parts', stage: { view: 'surface', ...F14, month: '2008-07', figure: { kind: 'completion', mark: [489.98, 516.48], note: 'the safety valve and the upper packer' } },
+    text: 'At 490 m, below the seabed, sits the safety valve. It stays open only while it is held open from above. If that control is lost, it closes and the well is shut.', look: 'The circle with a line through it, near the top of the drawing.' },
+  { id: 'shots', title: 'Making holes for the oil', reg: 'perforation_shots', stage: { view: 'reservoir', sel: 'perfs', well: 'F-14', month: '2008-07', figure: { kind: 'shots', mark: [3005, 3354.2], note: 'the six perforated intervals' } },
+    text: 'The liner is solid steel, so holes are shot through it. F-14 got six intervals between 5 and 9 July 2008, 73 m of pipe in all, starting from the deepest.', look: 'The blocks beside the pipe, each with its depths and month.' },
+  { id: 'plugs', title: 'Closing the lower part', reg: 'perforation_shots', stage: { view: 'reservoir', sel: 'perfs', well: 'F-14', month: '2012-03', figure: { kind: 'shots', mark: [3040, 3354.2], note: 'the part below the two plugs' } },
+    text: 'A plug at 3,274.8 m in September 2010 shut off the three lowest intervals. Another at 3,040 m in January 2012 shut off one more. Two of the six stayed open above it.', look: 'Hollow blocks are shut off. Open “Production history” and choose F-14 to see its oil and water in those months.' },
+]
+/** M2e: the values quoted are the samples of the F-12 logs at the reading depth (tests/tours.test.ts compares them). */
+export const READ: readonly Step[] = [
+  { id: 'gr', title: 'Gamma ray: is it sand?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: [] } },
+    text: 'A tool in the well records natural radioactivity. Shale has more of it than clean sand. At 3,190 m the log reads 28, a clean sand.', look: 'The blue line crosses the tracks at 3,190 m. The gamma ray curve swings to the left there.' },
+  { id: 'shale', title: 'Gamma ray: more shale', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3290, tracks: [] } },
+    text: 'At 3,290 m, just below the Hugin sand, the same curve reads 84. More gamma ray usually means more shale. It is a hint, not proof: some sands are radioactive too.', look: 'The curve moves right at the blue line, below the mark Hugin Base.' },
+  { id: 'density', title: 'Density and neutron: how much pore space?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3190, tracks: ['rhob-nphi'] } },
+    text: 'Rock with more pores is lighter. In the sand at 3,190 m the density is 2.17 g/cm³. At 3,290 m it is 2.59, close to solid rock. The neutron curve responds to the fluid in the pores.', look: 'Compare the density at the two depths by moving the reading slider.' },
+  { id: 'resistivity', title: 'Resistivity: oil or water?', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity'] } },
+    text: 'Salt water carries electric current and oil does not. RT is 625 ohm.m at 3,190 m but only 3.3 at 3,255 m, although both have pores. That points to more water in the deeper rock. Shale lowers the reading too, and there is more of it at 3,255 m.', look: 'RT drops a few metres above the blue line. The scale is logarithmic: each step is ten times more.' },
+  { id: 'saturation', title: 'From measurement to interpretation', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3255, tracks: ['resistivity', 'interpreted'] } },
+    text: 'Equinor’s specialists turned these curves into porosity and water saturation. At 3,190 m water fills 4% of the pore space, at 3,255 m 37%. These numbers are calculated and depend on the method chosen.', look: 'SW, the dashed curve, moves right where RT moves left.' },
+  { id: 'permeability', title: 'Pores are not enough', reg: 'logs_interpreted_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs', log: { well: 'F-12', md: 3250, tracks: ['interpreted', 'klogh'] } },
+    text: 'Permeability says how easily fluid moves. The porosity is much the same at 3,190 m and 3,250 m: 25% and 23%. Yet the calculated permeability is 913 mD at the first depth and 0.9 at the second, where there is more shale.', look: 'KLOGH falls by a thousand times while PHIF hardly moves.' },
+  { id: 'choice', title: 'Where the holes went', reg: 'perforation_shots', stage: { view: 'reservoir', sel: 'perfs', well: 'F-12', panel: 'logs', month: '2008-06', log: { well: 'F-12', md: 3170, tracks: ['resistivity', 'klogh'] } },
+    text: 'In February 2008 five intervals of F-12 were perforated between 3,131 and 3,281 m. The very good sand near 3,190 m is not among them. The logs do not say why: engineers also weigh where water may come from and how the sands connect.', look: 'The column “Holes shot” beside the depth scale. The top block, 3,126 to 3,131 m, was added in 2014. Hollow blocks were shut off later.' },
+]
+export type TourId = 'field' | 'build' | 'logs'
+export const TOURS: readonly { id: TourId; name: string; steps: readonly Step[] }[] = [
+  { id: 'field', name: 'From reservoir to tanker', steps: TOUR },
+  { id: 'build', name: 'How a well is built (F-14)', steps: BUILD },
+  { id: 'logs', name: 'Reading the logs (F-12)', steps: READ },
+]
+/** Where a visitor is: which tour, and which step of it. */
+export interface TourAt { tour: TourId; at: number }
+
+function TourFigure({ f, w }: { f: Figure; w: FieldWell }) {
+  const cas = useLazy<Labelled<CasingDoc>>(true, loadCasing), com = useLazy<Labelled<CompletionDoc>>(f.kind !== 'casing', loadCompletion)
+  const bad = cas.status === 'error' ? cas.message : com.status === 'error' ? com.message : null
+  if (bad !== null) return <p className="mono fl-note fl-err" role="alert">The drawing did not load ({bad}).</p>
+  if (cas.status !== 'ready' || (f.kind !== 'casing' && com.status !== 'ready')) return <p className="mono fl-note" role="status">Loading the drawing…</p>
+  const c = cas.data.value.wells.find((x) => x.id === w.id)!, td = Math.max(w.td_md_rkb_m, ...c.strings.map(shoe)), k = com.status === 'ready' ? com.data.value.wells.find((x) => x.id === w.id)! : null
+  return (
+    <figure className="fl-sc-fig fl-tour-fig" data-figure={f.kind}>
+      <figcaption className="mono fl-note">Marked in blue: {f.note}. Depth is to scale; widths are drawn far too wide.</figcaption>
+      {f.kind === 'casing' ? <CasingSvg c={c} td={td} hugin={w.picks.find((p) => p.surface === 'top')?.md_rkb_m ?? null} mark={f.mark} note={f.note} prefix="tour-" />
+        : f.kind === 'completion' ? <CompletionSvg c={k!} cas={c} td={td} mark={f.mark} note={f.note} prefix="tour-" /> : <ShotsSvg c={k!} td={td} mark={f.mark} note={f.note} prefix="tour-" />}
+    </figure>)
+}
+
+export function Tour({ tour, at, go, close, shown, wells = null, children }: { tour: TourId; at: number; go: (i: number) => void; close: () => void; shown: boolean; wells?: FieldWell[] | null; children?: ReactNode }) {
+  const t = TOURS.find((x) => x.id === tour)!, TOUR = t.steps, s = TOUR[at], w = wells?.find((x) => x.id === s.stage.well), h = useRef<HTMLHeadingElement>(null), m = REGISTRY[s.reg]
+  useEffect(() => { h.current?.focus({ preventScroll: true }) }, [tour, at])
   return (
     <section className="fl-tour" id="tour" aria-labelledby="tour-h" onKeyDown={(e) => { if (e.key === 'Escape') close() }}>
-      <p className="mono fl-note">From reservoir to tanker · Step {at + 1} of {TOUR.length}</p>
+      <p className="mono fl-note">{t.name} · Step {at + 1} of {TOUR.length}</p>
       <h2 id="tour-h" ref={h} tabIndex={-1}>{s.title}</h2>
       <p className="mono fl-cls"><i className={swatchFor(m)} aria-hidden="true" />{CLASS_TEXT[m.class]}</p>
       <p className="serif">{s.text}</p>
-      {shown ? <p className="serif"><b>Look for:</b> {s.look}</p> : <p className="mono fl-note">This step points at the 3D view, which is off in drawing mode.</p>}
+      {shown || s.stage.figure || s.stage.log ? <p className="serif"><b>Look for:</b> {s.look}</p> : <p className="mono fl-note">This step points at the 3D view, which is off in drawing mode.</p>}
       <div className="fl-ctl">
         <button type="button" className="btn" disabled={at === 0} onClick={() => go(at - 1)}>Back</button>
         {at < TOUR.length - 1 ? <button type="button" className="btn p" onClick={() => go(at + 1)}>Next</button> : <button type="button" className="btn p" onClick={close}>Finish</button>}
         <button type="button" className="btn" onClick={close}>Leave tour</button>
       </div>
+      {s.stage.figure && w && <TourFigure f={s.stage.figure} w={w} />}
+      {children}
     </section>
   )
 }

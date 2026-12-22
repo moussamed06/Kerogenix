@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T20:14:02.534Z",
+ "date": "2026-12-22T20:41:53.156Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -60,18 +60,7 @@
   },
   "desktop-dark-drawing": {
    "passes": 47,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -83,41 +72,25 @@
   },
   "desktop-light-3d-thickness-faults": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
      "nodes": 28,
      "in_field_lab": 27,
      "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 3,
+     "in_field_lab": 3,
+     "outside_field_lab": 0
     }
    ]
   },
   "desktop-light-location": {
    "passes": 56,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -153,18 +126,7 @@
   },
   "desktop-light-geology": {
    "passes": 56,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -188,18 +150,7 @@
   },
   "desktop-light-3d-gr": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -223,34 +174,13 @@
   },
   "desktop-light-logs": {
    "passes": 53,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
      "nodes": 57,
      "in_field_lab": 56,
      "outside_field_lab": 1
-    },
-    {
-     "id": "heading-order",
-     "nodes": 4,
-     "in_field_lab": 4,
-     "outside_field_lab": 0
     }
    ]
   },
@@ -268,50 +198,24 @@
   },
   "desktop-light-logs-all-tracks": {
    "passes": 53,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 69,
-     "in_field_lab": 68,
+     "nodes": 71,
+     "in_field_lab": 70,
      "outside_field_lab": 1
     }
    ]
   },
   "desktop-dark-logs-all-tracks": {
    "passes": 53,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 69,
-     "in_field_lab": 68,
+     "nodes": 71,
+     "in_field_lab": 70,
      "outside_field_lab": 1
     }
    ]
@@ -322,8 +226,8 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 105,
-     "in_field_lab": 104,
+     "nodes": 107,
+     "in_field_lab": 106,
      "outside_field_lab": 1
     }
    ]
@@ -334,31 +238,20 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 105,
-     "in_field_lab": 104,
+     "nodes": 112,
+     "in_field_lab": 111,
      "outside_field_lab": 1
     }
    ]
   },
   "phone-light-logs-f11b": {
    "passes": 53,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 79,
-     "in_field_lab": 78,
+     "nodes": 66,
+     "in_field_lab": 65,
      "outside_field_lab": 1
     }
    ]
@@ -401,18 +294,7 @@
   },
   "desktop-light-3d-sim": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -424,18 +306,7 @@
   },
   "desktop-dark-3d-sim": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -466,12 +337,6 @@
      "nodes": 275,
      "in_field_lab": 274,
      "outside_field_lab": 1
-    },
-    {
-     "id": "heading-order",
-     "nodes": 9,
-     "in_field_lab": 9,
-     "outside_field_lab": 0
     }
    ]
   },
@@ -484,12 +349,6 @@
      "nodes": 275,
      "in_field_lab": 274,
      "outside_field_lab": 1
-    },
-    {
-     "id": "heading-order",
-     "nodes": 9,
-     "in_field_lab": 9,
-     "outside_field_lab": 0
     }
    ]
   },
@@ -543,18 +402,7 @@
   },
   "desktop-light-tour": {
    "passes": 58,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -588,20 +436,57 @@
     }
    ]
   },
-  "desktop-light-production": {
-   "passes": 52,
-   "violations": [
+  "desktop-light-tour-build": {
+   "passes": 57,
+   "violations": [],
+   "incomplete": [
     {
      "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
+     "nodes": 57,
+     "in_field_lab": 56,
+     "outside_field_lab": 1
     }
-   ],
+   ]
+  },
+  "phone-dark-tour-build": {
+   "passes": 57,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 41,
+     "in_field_lab": 40,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-tour-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 68,
+     "in_field_lab": 67,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-tour-logs": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 55,
+     "in_field_lab": 54,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-production": {
+   "passes": 52,
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -613,18 +498,7 @@
   },
   "desktop-dark-production": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -648,18 +522,7 @@
   },
   "desktop-light-learn": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -671,18 +534,7 @@
   },
   "desktop-dark-learn": {
    "passes": 52,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -705,46 +557,8 @@
    ]
   },
   "desktop-light-casing": {
-   "passes": 58,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "nodes": 59,
-     "in_field_lab": 58,
-     "outside_field_lab": 1
-    }
-   ]
-  },
-  "desktop-dark-casing": {
    "passes": 57,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
@@ -754,8 +568,8 @@
     }
    ]
   },
-  "phone-light-casing": {
-   "passes": 57,
+  "desktop-dark-casing": {
+   "passes": 58,
    "violations": [],
    "incomplete": [
     {
@@ -766,38 +580,50 @@
     }
    ]
   },
+  "phone-light-casing": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 46,
+     "in_field_lab": 45,
+     "outside_field_lab": 1
+    }
+   ]
+  },
   "desktop-light-completion": {
-   "passes": 57,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "nodes": 91,
-     "in_field_lab": 90,
-     "outside_field_lab": 1
-    }
-   ]
-  },
-  "desktop-dark-completion": {
-   "passes": 57,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "nodes": 91,
-     "in_field_lab": 90,
-     "outside_field_lab": 1
-    }
-   ]
-  },
-  "phone-light-completion": {
-   "passes": 57,
+   "passes": 58,
    "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
      "nodes": 79,
      "in_field_lab": 78,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-completion": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 79,
+     "in_field_lab": 78,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-completion": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 66,
+     "in_field_lab": 65,
      "outside_field_lab": 1
     }
    ]
@@ -1440,6 +1266,514 @@
    }
   ],
   "phone-light-tour": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-light-tour-build": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   }
+  ],
+  "phone-dark-tour-build": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   }
+  ],
+  "desktop-dark-tour-logs": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   }
+  ],
+  "phone-light-tour-logs": [
    {
     "text": "1",
     "rendered_px": 17,
@@ -10589,6 +10923,128 @@
   ]
  },
  "location_labels": {
+  "phone-light-location": [
+   {
+    "map": "pl-t pl-d",
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 13,
+    "worst_ratio": 7.11
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   }
+  ],
   "desktop-light-location": [
    {
     "map": "pl-t pl-d",
@@ -10832,128 +11288,6 @@
     "rendered_px": 11,
     "worst_ratio": 16.85
    }
-  ],
-  "phone-light-location": [
-   {
-    "map": "pl-t pl-d",
-    "text": "F-12",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-14",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-11 B",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-15 D",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-1 C",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-4",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "F-5",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "500 m",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "pl-t pl-d",
-    "text": "N",
-    "rendered_px": 8,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Norway",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Scotland",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Denmark",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "North Sea",
-    "rendered_px": 13,
-    "worst_ratio": 7.11
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "Volve",
-    "rendered_px": 13,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "200 km",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-r-t loc-r-d",
-    "text": "N",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Platform",
-    "rendered_px": 13,
-    "worst_ratio": 15.7
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "Block",
-    "rendered_px": 13,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "1 km",
-    "rendered_px": 13,
-    "worst_ratio": 18.88
-   },
-   {
-    "map": "loc-f-t loc-f-d",
-    "text": "N",
-    "rendered_px": 13,
-    "worst_ratio": 18.88
-   }
   ]
  },
  "sim_banner": {
@@ -11014,7 +11348,7 @@
  },
  "keyboard_geology": {
   "reached_by_tab": true,
-  "tab_presses": 24,
+  "tab_presses": 26,
   "button_text_when_focused": "Geology context (F-12 and F-4)",
   "focus_visible": true,
   "focus_outline": {
@@ -11030,7 +11364,7 @@
  },
  "keyboard_logs": {
   "reached_by_tab": true,
-  "tab_presses": 25,
+  "tab_presses": 27,
   "button_text_when_focused": "Well logs (seven wells)",
   "focus_visible": true,
   "focus_outline": {
@@ -11049,7 +11383,7 @@
  },
  "keyboard_sim": {
   "checkbox_reached_by_tab": true,
-  "tab_presses": 21,
+  "tab_presses": 23,
   "layer_off_before_space": true,
   "layer_on_after_space": true,
   "property_select_reached_by_tab": true,
@@ -11062,7 +11396,7 @@
  },
  "keyboard_simchart": {
   "reached_by_tab": true,
-  "tab_presses": 22,
+  "tab_presses": 23,
   "button_text_when_focused": "Model vs measured (five producers)",
   "focus_visible": true,
   "focus_outline": {
@@ -11089,6 +11423,19 @@
  },
  "reopen_while_loading": {
   "maps_drawn": true
+ },
+ "keyboard_tours": {
+  "build": {
+   "steps": 8,
+   "different": 8,
+   "finish_returns_focus": true
+  },
+  "logs": {
+   "steps": 7,
+   "different": 7,
+   "finish_returns_focus": true,
+   "always_f12": true
+  }
  },
  "keyboard_g5": {
   "tour_steps_with_focus_on_heading": 10,
