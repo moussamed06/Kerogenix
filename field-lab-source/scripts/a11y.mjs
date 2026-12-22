@@ -57,7 +57,7 @@ async function textContrast(page, sel, describe) {
     const r = t.getBoundingClientRect()
     return { who: new Function('t', `return ${d}`)(t), txt: t.textContent, fill: getComputedStyle(t).fill, px: r.height, r: [r.x + scrollX, r.y + scrollY, r.width, r.height] }
   }), [sel, describe])
-  const shoot = async () => (await page.screenshot({ fullPage: true })).toString('base64')
+  const shoot = async () => (await page.screenshot({ fullPage: true, timeout: 120000 })).toString('base64') // CI draws the 3D view in software, three pages at once: a full page can take over 30 s there
   for (let attempt = 1; ; attempt++) {
     const items = await measure(), shown = await shoot()
     const style = await page.addStyleTag({ content: `${sel}{fill:transparent!important}` })

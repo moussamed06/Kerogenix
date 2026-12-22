@@ -192,11 +192,11 @@ export function App() {
   const shipOn = !field || field.value.months[mi] <= '2016-10' // Navion Saga left the field in October 2016
   const pickWell = (id: WellId) => { setWell(id); setSel(id === 'F-12' ? 'well' : 'fieldwells') }
   useEffect(() => { // a tour step sets the whole stage; whatever it does not name goes back to its default
-    if (step === null || !field) return
+    if (step === null) return
     const s = TOUR[step].stage
-    setApart(false); setPart(null); setVe(s.ve ?? 1); setSel(s.sel); setView(s.view)
+    setSimView(initialSim('')); setApart(false); setPart(null); setVe(s.ve ?? 1); setSel(s.sel); setView(s.view)
     setLayers((l) => Object.fromEntries(Object.keys(l).map((k) => [k, !!s.layers?.includes(k as LayerId)])) as typeof l)
-    setWell(s.well ?? 'F-12'); setWho(s.well && s.well !== 'F-12' ? s.well : 'field'); setMonth(field.value.months.indexOf(s.month ?? DEFAULT_MONTH))
+    setWell(s.well ?? 'F-12'); setWho(s.who ?? (s.well && s.well !== 'F-12' ? s.well : 'field')); if (field) setMonth(field.value.months.indexOf(s.month ?? DEFAULT_MONTH))
     setLogsOpen(s.panel === 'logs'); setOpen((o) => ({ ...o, production: s.panel === 'production' }))
   }, [step, !!field]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const el = document.getElementById('tb-date'); if (el && field) el.textContent = monthLong(field.value.months[mi]) }, [mi, !!field]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -277,7 +277,7 @@ export function App() {
                 <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
                 <FaultLines traces={faultData.data.base} ve={ve} horizon="base" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
               </>}
-              {layers.gr && grData.status === 'ready' && <GrPathLayer input={grData.data.input} ve={ve} onSelect={setSel} />}
+              {f12On && layers.gr && grData.status === 'ready' && <GrPathLayer input={grData.data.input} ve={ve} onSelect={setSel} />}
               {layers.sim && simShown && <>
                 <SimCellLayer geometry={simShown.geometry} values={simShown.values.value} range={SIM_RANGES[simShown.prop]} slice={simSlice} ve={ve} onSelect={setSel} />
                 {simWells && <SimWellDots wells={simWells} ve={ve} />}
@@ -315,7 +315,7 @@ export function App() {
             {(['overview', 'surface', 'subsurface'] as const).map((v) => (
               <button key={v} type="button" className={'btn' + (view === v ? ' p' : '')} aria-pressed={view === v} onClick={() => setView(v)}>{v === 'overview' ? 'Overview' : v === 'surface' ? 'Rig' : 'Subsurface'}</button>))}
           </div>
-          {field && <TimeControl f={field.value} month={mi} setMonth={setMonth} flow={flow} setFlow={setFlow} still={reduced} />}
+          {field && <TimeControl key={step ?? 'free'} f={field.value} month={mi} setMonth={setMonth} flow={flow} setFlow={setFlow} still={reduced} />}
           {fieldData.status === 'error' && <p className="mono fl-note fl-err" role="alert">The seven wells and their history did not load ({fieldData.message}).</p>}
           <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
@@ -335,7 +335,7 @@ export function App() {
         <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (five producers)' : 'Model vs measured (five producers)'}</button>
         {simChartOpen && <SimChartsPanel state={simSeries} />}
         <PanelButton id="prod-panel" on={open.production} set={(v) => setOpen((o) => ({ ...o, production: v }))} name="Production history" />
-        {draw && open.production && field && <TimeControl f={field.value} month={mi} setMonth={setMonth} flow={false} still={reduced} />}
+        {draw && open.production && field && <TimeControl key={step ?? 'free'} f={field.value} month={mi} setMonth={setMonth} flow={false} still={reduced} />}
         {open.production && <ProductionPanel state={fieldData} month={mi} setMonth={setMonth} who={who} setWho={setWho} />}
         <PanelButton id="cards-panel" on={open.cards} set={(v) => setOpen((o) => ({ ...o, cards: v }))} name="Parts of the system" />
         {open.cards && <CardsPanel card={card} setCard={setCard} select={(s) => { if (s === 'fieldwells') setWell(card === 'injector' ? 'F-4' : 'F-14'); setSel(s) }} />}

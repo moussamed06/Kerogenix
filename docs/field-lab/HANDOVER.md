@@ -16,8 +16,8 @@
 | G4.5c well logs | **Approved** (19 Dec) with D1–D6 as proposed; CI green on 9fa6c59 (bench −0.9%). Report: `g4.5c/G4.5c-gate-report.md` |
 | G4.5d pilot | **Approved** (21 Dec): D1 to D6 as proposed. Report: `g4.5d/G4.5d-pilot-report.md` |
 | G4.5d conversion | **Built**, approved in advance (21 Dec). Whole model, 3 properties, 29 dates. Report: `g4.5d/G4.5d-conversion-report.md` |
-| G4.5e, G5 | Approved in advance (21 Dec): "you have my complete approval for every step so work without a stop until you finshes G5". Each still gets its report and independent review. Merging to `main` still needs the owner's explicit ask |
-| Journey "From the drill to the car" | Requested 21 Dec; starts after G5. Brief: `../journey-brief.md` |
+| G4.5e, G5 | **Built and reviewed**; approved in advance (21 Dec). Reports: `g4.5e/G4.5e-gate-report.md`, `g5/G5-gate-report.md`. Merging to `main` still needs the owner's explicit ask |
+| Journey "From the drill to the car" | Stage 1 (grey blockout) built in `journey-source/`; the owner looks at it before stage 2. Brief: `../journey-brief.md` |
 
 ## Open owner decisions
 
@@ -47,7 +47,7 @@
 2. Done 18 Dec: G4.5b approved (D1–D4).
 3. G4.5c well logs approved 19 Dec with D1–D6 as proposed (datum rule, ties, export scope F-12/F-4, 3D thinning, VC-11 bytes, fill rule).
 4. G4.5d pilot approved 21 Dec and the conversion built.
-5. Next: G4.5e location map, then G5, then the journey (`docs/journey-brief.md`).
+5. G4.5e and G5 built. Next: the owner's look at the journey blockout, then its stage 2.
 
 ## Databricks connection (optional, read-only)
 

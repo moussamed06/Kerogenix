@@ -100,10 +100,10 @@ const of = (k: 'oil' | 'gas' | 'water' | 'wi' | 'wct' | 'gor' | 'bhp' | 'whp' | 
 export const QUANTITIES: readonly Quantity[] = [
   { id: 'oil', short: 'Oil rate', title: 'Oil rate (allocated)', axis: 'Oil', unit: 'Sm³/d', reg: 'production_monthly', zero: true, get: (f, w, i) => (w === 'field' ? fieldValues(f, i).oil : of('oil')(f, w, i)) },
   { id: 'water', short: 'Water rate', title: 'Water rate (allocated)', axis: 'Water', unit: 'Sm³/d', reg: 'production_monthly', zero: true, get: (f, w, i) => (w === 'field' ? fieldValues(f, i).water : of('water')(f, w, i)) },
-  { id: 'gas', short: 'Gas rate', title: 'Gas rate (allocated)', axis: 'Gas', unit: 'Sm³/d', reg: 'production_monthly', zero: true, get: of('gas') },
+  { id: 'gas', short: 'Gas rate', title: 'Gas rate (allocated)', axis: 'Gas', unit: 'Sm³/d', reg: 'production_monthly', zero: true, get: (f, w, i) => (w === 'field' ? fieldValues(f, i).gas : of('gas')(f, w, i)) },
   { id: 'wi', short: 'Water injected', title: 'Water injected (allocated)', axis: 'Injected', unit: 'Sm³/d', reg: 'production_monthly', zero: true, get: (f, w, i) => (w === 'field' ? fieldValues(f, i).wi : of('wi')(f, w, i)) },
-  { id: 'wct', short: 'Water cut', title: 'Water cut: water as a share of oil and water', axis: 'Water cut', unit: 'fraction', reg: 'water_cut', fixed: [0, 1], get: (f, w, i) => { if (w !== 'field') return of('wct')(f, w, i); const v = fieldValues(f, i); return v.oil + v.water > 0 ? v.water / (v.oil + v.water) : null } },
-  { id: 'gor', short: 'Gas-oil ratio', title: 'Gas-oil ratio', axis: 'GOR', unit: 'Sm³/Sm³', reg: 'gor', zero: true, get: of('gor') },
+  { id: 'wct', short: 'Water cut', title: 'Water cut: water as a share of oil and water', axis: 'Water cut', unit: 'fraction', reg: 'water_cut', fixed: [0, 1], get: (f, w, i) => { if (w !== 'field') return of('wct')(f, w, i); const v = fieldValues(f, i); return v.oil !== null && v.water !== null && v.oil + v.water > 0 ? v.water / (v.oil + v.water) : null } },
+  { id: 'gor', short: 'Gas-oil ratio', title: 'Gas-oil ratio', axis: 'GOR', unit: 'Sm³/Sm³', reg: 'gor', zero: true, get: (f, w, i) => { if (w !== 'field') return of('gor')(f, w, i); const v = fieldValues(f, i); return v.gas !== null && v.oil ? v.gas / v.oil : null } },
   { id: 'bhp', short: 'Downhole pressure', title: 'Pressure at the downhole gauge, mean of the days on stream', axis: 'Pressure', unit: 'bar', reg: 'production_daily', get: of('bhp') },
   { id: 'whp', short: 'Wellhead pressure', title: 'Pressure at the wellhead, mean of the days on stream', axis: 'Pressure', unit: 'bar', reg: 'production_daily', get: of('whp') },
   { id: 'choke', short: 'Choke opening', title: 'Choke opening, mean of the days on stream', axis: 'Choke', unit: '%', reg: 'production_daily', get: of('choke') },
@@ -158,7 +158,7 @@ export function ProductionView({ data, month, setMonth, who, setWho }: { data: L
         <p><b>{SCENARIO_LABEL}.</b> Dashed orange line, on the oil chart.</p>
         <ul className="mono fl-note">
           <li>Arps decline with b = {s.b} (exponential), fitted by Kerogenix to {s.months_fitted} months, {monthText(s.fit_from)} to {monthText(s.fit_to)}.</li>
-          <li>Starts at {num(s.qi_sm3_d)} Sm³/d and falls {num(s.di_per_month * 100, 1)}% a month. Typical misfit over the fit: {num((Math.exp(s.rms_ln) - 1) * 100)}%.</li>
+          <li>Starts at {num(s.qi_sm3_d)} Sm³/d and falls {num((1 - Math.exp(-s.di_per_month)) * 100, 1)}% a month. Typical misfit over the fit: {num((Math.exp(s.rms_ln) - 1) * 100)}%.</li>
           <li>From {monthText(s.forecast_from)} on it is a forecast: it assumes that the well, its choke and the injection had carried on unchanged. The field was in fact shut down in September 2016.</li>
         </ul></div>}
       {has.filter((q) => on.includes(q.id)).map((q) => <HistoryChart key={q.id} q={q} who={who} f={f} month={month} setMonth={setMonth} scenario={scen} />)}

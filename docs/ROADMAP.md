@@ -30,10 +30,10 @@ A free website for every petroleum engineering student. It has two parts:
 |---|---|---|
 | PetroBowl check fails on `main` | `docs/petrobowl-questions.md` still holds placeholder questions; the CI check flags them | next site task (separate from the Field Lab) |
 | Sidebar tile contrast (site-wide) | Found in G4, approved as a separate task | next site task |
-| `sources.html` entries for the Field Lab | Deferred to G5 (G4 decision) | G5 |
-| Merge the Field Lab branch into `main` | Branch `claude/zealous-cannon-gpvczi` (from `claude/nice-goodall-8gvdoe`) | after G5 approval, by pull request |
+| `sources.html` entries for the Field Lab | Built in five languages, on the branch | live after the merge |
+| Merge the Field Lab branch into `main` | Branch `claude/zealous-cannon-gpvczi`, G5 built | when the owner asks, by pull request |
 | Dependabot on the Field Lab lockfile | Alerts only scan `main` | after the merge |
-| Field Lab link in the site navigation and in the 4 translations | Not started | G5 |
+| Field Lab link in the site navigation, five languages | Built on 131 pages, on the branch; translations need a native check | live after the merge |
 
 ## 3. The Field Lab: milestones
 
@@ -51,15 +51,15 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 | G4.5a | Inventory of Eclipse and log folders; 74 files copied and hashed inside Databricks | Approved 18 Dec |
 | **G4.5b** | Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history at F-12 and F-4 (scenario, minimum burial), regional source rock, plate position. Maturity and migration were left out: no primary source | **Approved** 18 Dec |
 | G4.5c | Well logs: log tracks and one curve along the well in 3D (pulled forward from M2). Datum gate first | Approved 19 Dec (D1–D6) |
-| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Pilot approved 21 Dec (D1–D6); conversion built, approved in advance |
-| G4.5e | Location map inset | Next; approved in advance 21 Dec, without Google tiles |
-| **G5** | **Integration**: tour, inspector, dashboard, well and property selection, time playback, Sources panel and `sources.html`, accessibility (VoiceOver and NVDA), phone timing; then merge to `main` | After G4.5b–d |
+| G4.5d | Simulation: Equinor's model results beside the measurements; whole model, 3 properties, 29 dates | Built; approved in advance 21 Dec |
+| G4.5e | Location map inset, without Google tiles | Built; approved in advance 21 Dec |
+| **G5** | **Integration**: seven wells and their history, 10-step tour, cards, questions, Sources, plan sheet, site link ([report](field-lab/g5/G5-gate-report.md)) | Built and reviewed; approved in advance 21 Dec. Left for people: VoiceOver and NVDA, real phones, petroleum engineer's check |
 
 **Milestone 1 ends** when G5 is approved and the lab is merged and live.
 
 ### Journey: "From the drill to the car" (requested 21 Dec 2026)
 
-An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). It starts after G5, in the brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
+An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **Stage 1, the grey blockout, is built** (`journey-source/`) and waits for the owner's look. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
 
 ### University PDF (requested 21 Dec 2026)
 

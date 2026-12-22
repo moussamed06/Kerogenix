@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T00:06:52.067Z",
+ "date": "2026-12-22T00:16:50.434Z",
  "renderer": "SwiftShader (software GL)",
  "hosts": [
   "127.0.0.1:8841",
@@ -13,73 +13,73 @@
   "nebosh.org.uk",
   "worldoil.com"
  ],
- "js_gzip_bytes": 382414,
+ "js_gzip_bytes": 382605,
  "js_budget_gzip_bytes": 460800,
  "cost": {
-  "tour-wells": {
-   "draw_calls": 47,
-   "triangles": 122729,
-   "transfer_gzip_bytes": 1240205,
-   "errors": []
-  },
   "tour-rock": {
    "draw_calls": 43,
    "triangles": 69609,
-   "transfer_gzip_bytes": 1247325,
+   "transfer_gzip_bytes": 1253079,
+   "errors": []
+  },
+  "tour-wells": {
+   "draw_calls": 47,
+   "triangles": 122729,
+   "transfer_gzip_bytes": 1240943,
    "errors": []
   },
   "tour-model": {
    "draw_calls": 42,
    "triangles": 83377,
-   "transfer_gzip_bytes": 1681547,
+   "transfer_gzip_bytes": 1686939,
    "errors": []
   },
   "tour-ship": {
    "draw_calls": 26,
    "triangles": 92523,
-   "transfer_gzip_bytes": 1246227,
+   "transfer_gzip_bytes": 1244455,
    "errors": []
   },
   "wells-2008": {
    "draw_calls": 64,
    "triangles": 115919,
-   "transfer_gzip_bytes": 1246227,
+   "transfer_gzip_bytes": 1247527,
    "errors": []
   },
   "wells-2014": {
    "draw_calls": 68,
    "triangles": 132323,
-   "transfer_gzip_bytes": 1247325,
+   "transfer_gzip_bytes": 1246037,
    "errors": []
   },
   "tier1-2014": {
    "draw_calls": 50,
    "triangles": 120827,
-   "transfer_gzip_bytes": 1240205,
+   "transfer_gzip_bytes": 1246429,
    "errors": []
   },
   "phone-tour": {
    "draw_calls": 27,
    "triangles": 59073,
-   "transfer_gzip_bytes": 1246227,
+   "transfer_gzip_bytes": 1049401,
+   "errors": []
+  },
+  "production": {
+   "transfer_gzip_bytes": 1246429,
    "errors": []
   },
   "phone-2014": {
    "draw_calls": 50,
    "triangles": 120827,
-   "transfer_gzip_bytes": 1047081,
-   "errors": []
-  },
-  "production": {
-   "transfer_gzip_bytes": 1250759,
+   "transfer_gzip_bytes": 1055805,
    "errors": []
   },
   "plan": {
-   "transfer_gzip_bytes": 1241303,
+   "transfer_gzip_bytes": 1247527,
    "errors": []
   },
   "production-dark": {
-   "transfer_gzip_bytes": 1250759,
+   "transfer_gzip_bytes": 1232803,
    "errors": []
   }
  }

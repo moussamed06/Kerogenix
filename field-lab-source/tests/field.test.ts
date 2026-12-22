@@ -32,7 +32,7 @@ describe('months', () => {
   })
   it('has the measured ratio 1.09 in June 2014, and none in a month without production', () => {
     expect(fieldValues(f, at(DEFAULT_MONTH)).injectionRatio).toBeCloseTo(1.09, 2)
-    const none = f.months.findIndex((_, i) => { const v = fieldValues(f, i); return v.oil + v.water === 0 })
+    const none = f.months.findIndex((_, i) => !fieldValues(f, i).oil && !fieldValues(f, i).water)
     expect(none).toBeGreaterThanOrEqual(0); expect(fieldValues(f, none).injectionRatio).toBeNull()
   })
   it('knows when a well exists, flows and is gone', () => {

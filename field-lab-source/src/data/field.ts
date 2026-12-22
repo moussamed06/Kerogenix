@@ -35,10 +35,11 @@ export function monthValues(f: FieldDoc, id: WellId, i: number): MonthValues {
   return { oil: per(oil), gas: per(gas), water: per(water), wi: per(wi), wct: oil === null || water === null || water < 0 ? null : ratio(water, oil + water), gor: ratio(gas, oil), bhp: at(h.bhp, i), whp: at(h.whp, i), choke: at(h.choke, i), onH: at(h.on_h, i) }
 }
 /** The whole field in one month: sums over the seven wells, and injected water over produced oil and water, at surface conditions. */
-export function fieldValues(f: FieldDoc, i: number): { oil: number; water: number; wi: number; injectionRatio: number | null } {
-  let oil = 0, water = 0, wi = 0
-  for (const id of WELL_IDS) { const v = monthValues(f, id, i); oil += v.oil ?? 0; water += v.water ?? 0; wi += v.wi ?? 0 }
-  return { oil, water, wi, injectionRatio: ratio(wi, oil + water) }
+export function fieldValues(f: FieldDoc, i: number): { oil: number | null; gas: number | null; water: number | null; wi: number | null; injectionRatio: number | null } {
+  const all = WELL_IDS.map((id) => monthValues(f, id, i))
+  const sum = (k: 'oil' | 'gas' | 'water' | 'wi') => { const v = all.map((x) => x[k]).filter((x): x is number => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) : null } // no well has a value: no value
+  const oil = sum('oil'), water = sum('water'), wi = sum('wi')
+  return { oil, gas: sum('gas'), water, wi, injectionRatio: oil === null || water === null ? null : ratio(wi, oil + water) }
 }
 export const cumulativeOil = (f: FieldDoc, i: number): number => WELL_IDS.reduce((s, id) => s + (f.history[id].oil ?? []).slice(0, i + 1).reduce<number>((t, v) => t + (v ?? 0), 0), 0)
 

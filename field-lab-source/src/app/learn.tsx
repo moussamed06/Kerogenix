@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { CARDS, FIELD_PAGE, termText } from '../data/cards'
 import type { WellId } from '../data/field'
-import { CLASS_TEXT, CLASSES, LICENCES, REGISTRY, swatchFor, type Meta, type PropertyId } from '../data/meta'
+import { CLASS_TEXT, CLASSES, INTERNAL, LICENCES, REGISTRY, swatchFor, type Meta, type PropertyId } from '../data/meta'
 import type { LayerId } from './layers'
 
 /** What a tour step asks the lab to show. Anything left out goes back to its default, so steps can be taken in any order. */
-export interface Stage { view: 'overview' | 'surface' | 'subsurface' | 'reservoir' | 'ship'; sel: string; well?: WellId; layers?: LayerId[]; ve?: number; panel?: 'logs' | 'production'; month?: string }
+export interface Stage { view: 'overview' | 'surface' | 'subsurface' | 'reservoir' | 'ship'; sel: string; well?: WellId; who?: WellId | 'field'; layers?: LayerId[]; ve?: number; panel?: 'logs' | 'production'; month?: string }
 export interface Step { id: string; title: string; text: string; look: string; reg: PropertyId; stage: Stage }
 export const TOUR: readonly Step[] = [
   { id: 'rock', title: 'The oil starts in sandstone', reg: 'top_hugin_surface', stage: { view: 'reservoir', sel: 'surface' },
@@ -14,19 +14,19 @@ export const TOUR: readonly Step[] = [
   { id: 'thickness', title: 'How much rock is there?', reg: 'hugin_thickness_gross', stage: { view: 'reservoir', sel: 'thickness', layers: ['thickness'] },
     text: 'The distance from the top to the bottom of the formation changes from place to place. More rock can hold more oil, if it is good rock.', look: 'The colours now show that distance. Pink marks places where the two mapped surfaces cross.' },
   { id: 'log', title: 'What the well measured', reg: 'logs_measured_f12', stage: { view: 'subsurface', sel: 'grpath', layers: ['gr'], panel: 'logs' },
-    text: 'Tools lowered into the hole measured the rock all the way down. Gamma ray is low in clean sand and high in shale.', look: 'The sleeve on well F-12 shows gamma ray. Dark blue is sand, yellow is shale. The well logs panel shows the same curve and others.' },
+    text: 'Tools in the hole measured the rock along the well. Gamma ray is low in clean sand and high in shale.', look: 'The sleeve on well F-12 shows gamma ray. Dark blue is sand, yellow is shale. The well logs panel shows the same curve and others.' },
   { id: 'wells', title: 'Seven wells, one starting point', reg: 'field_wells', stage: { view: 'subsurface', sel: 'fieldwells', well: 'F-14' },
-    text: 'The wells start a few metres apart on the seabed and bend away to reach different parts of the reservoir.', look: 'Orange wells produce and blue wells inject, in the month on the slider.' },
+    text: 'The wells start a few metres apart on the seabed and bend away to reach different parts of the reservoir.', look: 'Orange wells produce and blue wells inject, in the month on the slider. The white one, F-14, is selected.' },
   { id: 'perforations', title: 'Where the oil gets in', reg: 'perforations', stage: { view: 'reservoir', sel: 'perfs', well: 'F-14' },
     text: 'A finished well is lined with steel. Holes are shot through the lining at the depth of the oil sand, and oil flows in through them.', look: 'Yellow marks the intervals that Equinor reports as perforated.' },
-  { id: 'pressure', title: 'Keeping the pressure up', reg: 'production_monthly', stage: { view: 'subsurface', sel: 'fieldwells', well: 'F-4', panel: 'production' },
-    text: 'Taking oil out lowers the pressure, and with it the flow. Volve pumped water into the reservoir through F-4 and F-5 to hold it up.', look: 'The arrows in the blue wells point down. The production panel shows how much water went in and what came out.' },
+  { id: 'pressure', title: 'Keeping the pressure up', reg: 'production_monthly', stage: { view: 'subsurface', sel: 'fieldwells', well: 'F-4', who: 'field', panel: 'production' },
+    text: 'Taking oil out lowers the pressure, and with it the flow. Volve pumped water into the reservoir through F-4 and F-5 to hold it up.', look: 'The arrows in F-4, drawn white, and in F-5, drawn blue, point down. The production panel shows how much water went in and what came out.' },
   { id: 'model', title: 'What the engineers’ model says', reg: 'sim_grid', stage: { view: 'reservoir', sel: 'simmodel', layers: ['sim'] },
-    text: 'Between the wells nobody can measure. Equinor built a computer model of the reservoir and tuned it to follow the wells. It follows some wells better than others.', look: 'Each block is one cell of that model, coloured by pressure. This is model output, not a measurement.' },
+    text: 'Between the wells, nobody can measure the pressure directly. Equinor built a computer model of the reservoir and tuned it to follow the wells. It follows some wells better than others.', look: 'Each block is one cell of that model, coloured by pressure. This is model output, not a measurement.' },
   { id: 'rig', title: 'Up to the rig', reg: 'rig_maersk_inspirer', stage: { view: 'surface', sel: 'rig' },
     text: 'What reaches the rig is a mix of oil, gas and water. The plant on deck separates them. The gas went to the nearby Sleipner A platform.', look: 'The boxes on deck stand for the plant. Their layout is schematic.' },
   { id: 'history', title: 'Eight years, month by month', reg: 'production_monthly', stage: { view: 'overview', sel: 'fieldwells', well: 'F-12', panel: 'production', month: '2008-06' },
-    text: 'Production began in February 2008. Oil fell as water came through, until new wells from 2013 reached oil that the first ones had missed.', look: 'Press “Play months” to watch wells appear, flow and stop.' },
+    text: 'Production began in February 2008. Oil fell as water came through. New wells from 2013 on raised it again for a time.', look: 'Press “Play months” to watch wells appear, flow and stop.' },
   { id: 'ship', title: 'Off to market', reg: 'storage_vessel_navion_saga', stage: { view: 'ship', sel: 'vessel' },
     text: 'The oil was stored on the Navion Saga, and other tankers carried it away. The field closed in 2016 after about 10 million Sm³ of oil.', look: 'The ship’s length and width are real. Its position and the line to it are schematic.' },
 ]
@@ -78,7 +78,7 @@ export const QUESTIONS: readonly Question[] = [
   { id: 'wct', q: 'A well makes 200 Sm³ of oil and 600 Sm³ of water in a day. What is its water cut?', options: ['33%', '75%', '300%'], right: 1,
     why: 'Water cut is water divided by oil and water together: 600 ÷ (200 + 600) = 0.75.' },
   { id: 'model', q: 'The reservoir model shows 310 bar in a cell far from any well. What is that number?', options: ['A measurement', 'The geologist’s reading of a log', 'A calculated value that nobody has measured there'], right: 2,
-    why: 'Between wells there is only the model. That is why the lab marks every such value as simulated.' },
+    why: 'Away from the wells, pressure is not measured directly. This value comes from the model, so the lab marks it as simulated.' },
 ]
 export function CheckPanel() {
   const [ans, setAns] = useState<Record<string, number>>({})
@@ -96,7 +96,7 @@ export function CheckPanel() {
 
 /** Everything the lab shows, by class, straight from the registry: nothing here is typed by hand. */
 export function SourcesPanel() {
-  const all = Object.entries(REGISTRY) as [string, Meta][]
+  const all = (Object.entries(REGISTRY) as [string, Meta][]).filter(([id]) => !INTERNAL.includes(id as PropertyId))
   return (
     <section className="fl-simc" id="sources-panel" aria-labelledby="src-h">
       <h2 id="src-h" className="mono fl-h">Sources and classes</h2>

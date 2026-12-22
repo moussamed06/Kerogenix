@@ -12,14 +12,14 @@
 | Base Hugin, faults | From G4.5b, unchanged |
 | Risers and flowlines, with the label | Schematic pipes to the rig and a line to the storage vessel; flow arrows with the agreed "visual representation" label |
 | About 12 component cards | 13, each with what, why, how, the case at Volve, its source, its data classes and glossary links |
-| Dashboard with measured series and one synthetic scenario | 10 quantities, for the field or one well, marked "allocated" where they are; one decline scenario on F-12, dashed and boxed, "not Volve data" |
+| Dashboard with measured series and one synthetic scenario | 10 quantities: 7 for the whole field, 9 for a single well, marked "allocated" where they are; one decline scenario on F-14, dashed and boxed, "not Volve data" |
 | Tour "From reservoir to tanker" | 10 steps. Three of them open the thickness map, the logs and the model |
 | Three check questions | Three, each with the reason |
 | Drawing mode | The F-12 section, now with a plan of the seven wells. All panels work without 3D |
 | Time playback | One production month moves the wells, arrows, charts and dates. The model keeps its own dates |
 | Well selection and names | A picker, clicks in the scene, and a table of the names in each source |
 | Sources | A panel in the lab, and a section on `sources.html` in five languages. Both are written from the registry |
-| Site link and `sitemap.xml` | Field Lab in the menu of 132 pages and in the sitemap; the lab's own page is no longer hidden from search engines. **On this branch only** |
+| Site link and `sitemap.xml` | Field Lab in the menu of 131 pages and in the sitemap; the lab's own page is no longer hidden from search engines. **On this branch only** |
 
 **Changes from the plan:** charts are drawn as SVG and not with uPlot. The G4.5 charts already worked that way, SVG text can be read by a screen reader, and it saves a library. Close-up models of a wellhead and a separator were not made; both have a card.
 
@@ -47,13 +47,13 @@ Software rendering, reduced motion (`viewer-measurements.json`, pictures in `sho
 | Same, tier 1 and phone | 120,827 | 50 | 300,000 and 100 |
 | Tour, model step, desktop | 83,377 | 42 | 600,000 and 150 |
 
-- **JavaScript:** 382,414 B gzipped (limit 460,800); it was 367,139 before G5.
-- **First load:** 1.25 MB with everything the page asks for (limit 3 MB). The well history adds one file of its own.
+- **JavaScript:** 382,605 B gzipped (limit 460,800); it was 367,139 before G5.
+- **First load:** 1.25 MB with everything the page asks for, 1.68 MB at the tour's model step (limit 3 MB). The well history adds one file of its own.
 - **Frame time was not measured here.** CI compares it with the approved build.
 
 ## 4. Accessibility
 
-`scripts/a11y.mjs`, 38 page states (9 new), light and dark, desktop and phone: **0 violations in the lab.** Lowest text contrast 5.93:1 (well logs); the new charts 14.76:1.
+`scripts/a11y.mjs`, 38 page states (9 new), light and dark, desktop and phone: **0 violations in the lab.** On some text over pictures and charts axe cannot decide; the script measures chart and drawing text itself. Lowest text contrast 5.93:1 (well logs); the new charts 14.76:1.
 
 By keyboard alone: all 10 tour steps move the focus to the new heading, Finish and Escape return it to the start button, and the month, the well, a card and a question all work. This is now part of the check that must pass in CI.
 
@@ -77,7 +77,17 @@ Every object, layer and quantity has a registry entry with class and source: 51 
 
 ## 7. Independent review
 
-REVIEW_G5
+An independent subagent recomputed every well and month from the workbook (all match within 1 unit), checked the words as a lecturer would, and used the page in a browser. It confirmed the figures in section 2 and found **seven blocking errors, all fixed:**
+
+1. This report named the wrong well for the decline scenario; it is F-14.
+2. Tour step 6 promised a chart of what came out, and showed only what went in.
+3. "Play months" kept running after a step change, so the ship vanished on the ship's own step.
+4. The tour did not reset the model's property, so "coloured by pressure" could stand beside a water map.
+5. When the well history failed to load, the tour's text ran on while the scene stood still.
+6. "Between the wells nobody can measure" was wrong: seismic measures there. It now says pressure cannot be measured directly there.
+7. The gauge card did not say that F-12's readings stop in October 2010.
+
+Fixes 2 to 5 were then checked in a browser. Smaller points were corrected too: gas and gas-oil ratio for the whole field, no zeros before first oil and after the last, the decline rate (5.2% a month, not 5.3%), F-12's last day (12 August 2016), an uncited claim in the tour, and the test placeholder on the public sources list.
 
 ## 8. CI
 

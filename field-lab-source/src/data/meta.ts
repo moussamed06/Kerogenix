@@ -317,9 +317,11 @@ export const LICENCES: readonly { name: string; url: string; covers: string }[] 
   { name: 'Creative Commons Attribution 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', covers: 'EMODnet bathymetry; the plate model of Merdith and others' },
   { name: 'Public domain (Natural Earth)', url: 'https://www.naturalearthdata.com/about/terms-of-use/', covers: 'Coastlines of the location map' },
 ]
+/** Entries that only a developer's test switch shows; not on the public lists. */
+export const INTERNAL: readonly PropertyId[] = ['m1_load_placeholder']
 /** The short list that the site's sources pages read (data/field-lab.json). */
 export const siteSourcesJson = (asOf: string) => ({ as_of: asOf, generated_from: 'field-lab-source/src/data/meta.ts (do not edit by hand)', licences: LICENCES,
-  entries: Object.entries(REGISTRY).map(([id, m]) => ({ id, name: m.name, class: m.class, source: m.source.map((s) => s.dataset), attribution: m.attribution })) })
+  entries: Object.entries(REGISTRY).filter(([id]) => !INTERNAL.includes(id as PropertyId)).map(([id, m]) => ({ id, name: m.name, class: m.class, source: m.source.map((s) => s.dataset), attribution: m.attribution })) })
 
 export function registryJson(asOf: string) {
   return {

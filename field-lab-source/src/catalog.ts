@@ -29,7 +29,7 @@ const TEXT: Record<string, Text> = {
   },
   well: {
     id: 'well', reg: 'well_tubes', name: 'Well 15/9-F-12 (oil producer)',
-    what: 'The first Volve producer, on stream from 12 Feb 2008 to Sep 2016. It reaches the Hugin sandstone about 2.8 km below the sea.',
+    what: 'The first Volve producer, on stream from 12 Feb 2008 to 12 Aug 2016. It reaches the Hugin sandstone about 2.8 km below the sea.',
     source: `Definitive directional survey (ACTUAL), ${EQ}.`,
     method: 'Path from the survey stations: minimum curvature, grid convergence −0.948° applied. Verified at gate G2 against the well picks (within 5 cm). The tube is drawn 8 m wide so it can be seen; the real hole is about 0.2 m.',
   },
