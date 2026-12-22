@@ -2,7 +2,7 @@
 // through the data-access module, and are off by default (registry flag: defaultOn).
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { loadFaults, loadGrPath, loadSimGeometry, loadSimMeta, loadSimSeries, loadSimValues, loadThickness, SIM_PROPS, SIM_REG, simScopeBytes, simScopeCells, type GrPathData, type LabelledFaults, type SimGeometry, type SimMeta, type SimProp, type SimSeriesDoc } from '../data/access'
-import { fillText } from '../data/logs'
+import { fillsOf, fillText } from '../data/logs'
 import { CLASS_TEXT, FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, swatchFor, type PropertyId } from '../data/meta'
 import type { SceneData, ThicknessGrid } from '../data/scene'
 import type { Labelled } from '../data/meta'
@@ -110,7 +110,7 @@ export function GrLegend({ data }: { data: GrPathData }) {
       <div className="fl-ramp" style={{ background: grGradientCss() }} aria-hidden="true" />
       <p className="fl-ramp-l mono"><span>{GR_SCALE.min} API</span><span>{GR_SCALE.max} API</span></p>
       <p className="mono fl-note">Values above {GR_SCALE.max} API take the top colour. Gaps in the sleeve are null samples or depths outside the surveyed path; nothing is drawn across them.</p>
-      {c.fill_nulled && <p className="mono fl-note" data-fill={c.id}>{fillText(c.fill_nulled)} The sleeve ends there.</p>}
+      {fillsOf(c).map((f) => <p key={f.from_md_m} className="mono fl-note" data-fill={c.id}>{fillText(f)} The sleeve ends there.</p>)}
       <p className="mono fl-note">Source: Equinor wireline log (the {c.file} LAS file), {c.valid_count.toLocaleString('en-US')} of {c.n.toLocaleString('en-US')} samples non-null. GR is Measured; the path under it is computed by Kerogenix ({path.kind}), interpolated in the browser from the well points of the scene (linear in MD).</p>
       <p className="mono fl-note">Drawn about {GR_STEP_M} m apart ({drawn.toLocaleString('en-US')} samples shown, run ends always kept; the log is sampled every {c.step_header_m ?? 0.1524} m), as a sleeve {GR_RADIUS_M * 2} m wide around the 8 m well tube. Not to scale.</p>
     </section>

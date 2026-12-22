@@ -1,7 +1,7 @@
 """G4.5c tests: well logs (VC-1 to VC-11).
 Run: VOLVE_LAS=<folder holding Well_logs/> python3 -m pytest -q pipeline/   (from field-lab-source/)
 
-Tests marked "las" need the 31 approved LAS files; set VOLVE_LAS to the folder that holds Well_logs/. Without it they skip
+Tests marked "las" need the 31 approved LAS files and the six DLIS files of M2d; set VOLVE_LAS to the folder that holds Well_logs/. Without it they skip
 (CI has none). The rest use the synthetic fixtures in pipeline/fixtures/, the committed G1 sample and the committed exports.
 """
 import gzip
@@ -36,7 +36,8 @@ def committed_checks():
 
 SCENE_JSON = DATA / "scene.json"
 SEVEN = {"15/9-F-12", "15/9-F-14", "15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C", "15/9-F-4", "15/9-F-5"}   # the lab's wells, all exported since M2d
-FULL = {"15/9-F-12", "15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C"}   # with measured curves; the other three have KLOGH_NEW only
+FULL = {"15/9-F-12", "15/9-F-11 B", "15/9-F-15 D", "15/9-F-1 C"}   # measured curves from LAS files
+DLIS_WELLS = {"15/9-F-14", "15/9-F-4", "15/9-F-5"}   # measured and interpreted curves from DLIS files (M2d-D1), KLOGH_NEW from LAS
 LAS_DIR = "05.PETROPHYSICAL INTERPRETATION"
 
 
@@ -73,6 +74,11 @@ def build_one(tmp_path):
 @pytest.fixture(scope="module")
 def las_files():
     return {p.relative_to(LAS).as_posix(): bl.read_las(p) for p in bl.list_las(LAS)}
+
+
+@pytest.fixture(scope="module")
+def dlis_files():
+    return {p.relative_to(LAS).as_posix(): bl.read_dlis_file(p) for p in bl.list_dlis(LAS)}
 
 
 # ---- VC-1 reader ---------------------------------------------------------------------------------------------------
@@ -325,7 +331,7 @@ def test_vc8_delta_tvdss_on_tie_ends_where_a_survey_exists():
     for w in c["wellbores"]:   # the same numbers sit in the exported meta
         if w["meta"]:
             for mf in json.loads((DATA / w["meta"]).read_text())["files"]:
-                assert mf["tie"]["status"] == "no pick to tie" or all(isinstance(mf["tie"][e]["delta_tvdss_m"], float) or mf["tie"][e]["depth_m"] > mf["trajectory"]["surveyed_md_range_m"][1] for e in ("first", "last")), mf["las_path"]
+                assert mf["tie"]["status"] == "no pick to tie" or mf["tie"]["status"].startswith("not used") or all(isinstance(mf["tie"][e]["delta_tvdss_m"], float) or mf["tie"][e]["depth_m"] > mf["trajectory"]["surveyed_md_range_m"][1] for e in ("first", "last")), mf["las_path"]
     assert "delta TVDSS" in c["tie_rule"]
 
 
@@ -368,7 +374,8 @@ def test_vc4_nulls_stay_nan_zero_stays_zero_no_interpolation():
 
 
 @needs_las
-def test_vc4_exports_match_source_values_and_have_no_sentinels(las_files):
+def test_vc4_exports_match_source_values_and_have_no_sentinels(las_files, dlis_files):
+    las_files = {**las_files, **dlis_files}
     c = committed_checks()
     metas = {w["wellbore"]: json.loads((DATA / w["meta"]).read_text()) for w in c["wellbores"] if w["meta"]}
     assert set(metas) == SEVEN
@@ -380,7 +387,13 @@ def test_vc4_exports_match_source_values_and_have_no_sentinels(las_files):
             src = recs[by_tag[cv["file"]]["las_path"]]
             col = next(x for x in src["curves"] if x["mnemonic"] == cv["source_mnemonic"])
             fl = cv["fill_nulled"]
-            if fl:   # the trailing constant fill is padding: NaN in the export, the only difference from the source
+            if isinstance(fl, list):   # DLIS: each listed run is one repeated value in the source, and the only difference from it
+                col = {**col, "values": col["values"].copy()}
+                for r in fl:
+                    k = (src["depth"] >= r["from_md_m"] - 1e-3) & (src["depth"] <= r["to_md_m"] + 1e-3)
+                    assert k.sum() == r["n_samples"] and len(set(col["values"][k])) == 1
+                    col["values"][k] = np.nan
+            elif fl:   # the trailing constant fill is padding: NaN in the export, the only difference from the source
                 col = {**col, "values": col["values"].copy()}
                 i0 = int(np.flatnonzero(np.isclose(src["depth"], fl["from_md_m"], atol=1e-4))[0])
                 assert (~np.isnan(col["values"][i0:])).sum() == fl["n_samples"] and np.all(col["values"][i0:][~np.isnan(col["values"][i0:])] == col["values"][-1])
@@ -454,9 +467,9 @@ def test_vc4_committed_fills_nulled():
     assert cali["n_samples"] == 141 and cali["value"] == 6.0
     assert sorted(x["curve"] for x in c["summary"]["fills_nulled"]) == ["CALI", "GR"]
     assert all("excluded" in f for f in c["files"] if f["wellbore"] == "15/9-19 SR")     # the CALI fill is audited, not exported
-    for w in c["wellbores"]:   # in the exported curves only F-12 GR carries a fill
+    for w in c["wellbores"]:   # in the curves exported from LAS files only F-12 GR carries a fill
         if w["meta"]:
-            assert [cv["id"] for cv in json.loads((DATA / w["meta"]).read_text())["curves"] if cv["fill_nulled"]] == (["GR"] if w["wellbore"] == "15/9-F-12" else [])
+            assert [cv["id"] for cv in json.loads((DATA / w["meta"]).read_text())["curves"] if isinstance(cv["fill_nulled"], dict)] == (["GR"] if w["wellbore"] == "15/9-F-12" else [])
 
 
 def test_vc4_exported_f12_gr_has_no_value_below_the_fill_start():
@@ -660,8 +673,8 @@ def test_vc7_f4_check_points_match_a_recomputation_with_path_at():
     w = next(w for w in c["wellbores"] if w["wellbore"] == "15/9-F-4")
     sv = bl.load_surveys()["F-4"]
     m = json.loads((DATA / w["meta"]).read_text())
-    assert [f["tag"] for f in m["files"]] == ["klogh"]
-    for cmd, tv, x, z in m["files"][0]["trajectory"]["check_points"]:
+    assert [f["tag"] for f in m["files"]] == ["input", "output", "klogh"]
+    for cmd, tv, x, z in [r for f in m["files"] for r in f["trajectory"]["check_points"]]:
         a, e, n = bl.path_at(sv, cmd)
         assert abs(a - tv) <= 0.0006 and abs((e - bl.E0) - x) <= 0.0006 and abs(-(n - bl.N0) - z) <= 0.0006, cmd   # values are rounded to 1 mm
     # and the points are real samples of the file's depth array
@@ -780,9 +793,9 @@ def test_vc11_budget_is_400_000_bytes_decimal_and_every_budgeted_state_passes():
             else:
                 assert st["budgeted"] is True and st["pass"] is True and st["bytes"] <= 400_000, (w["wellbore"], k, st["bytes"])
             seen += 1
-        assert dl["curves"] == (["GR", "PHIF"] if w["wellbore"] in FULL else ["KLOGH_NEW"])
-        assert ("note" in dl) == (w["wellbore"] not in FULL)
-    assert seen == 4 * 4 + 3 * 2   # with GR: panel, 3D, both, all; without: panel, all
+        assert dl["curves"] == (["GR", "VSH"] if w["wellbore"] == "15/9-F-14" else ["GR", "PHIF"])   # the F-14 file holds no porosity
+        assert "note" not in dl
+    assert seen == 7 * 4   # panel, 3D, both, all
     f12 = next(w for w in c["wellbores"] if w["wellbore"] == "15/9-F-12")["default_layer"]["budget"]["states"]
     assert f12["all_curves_opt_in"]["bytes"] > 400_000 and f12["layer_3d_gr"]["bytes"] < f12["panel_default"]["bytes"]
 
@@ -846,7 +859,7 @@ def test_build_is_deterministic(tmp_path):
     bl.build(LAS, a)
     bl.build(LAS, b)
     fa = sorted(p.name for p in a.iterdir())
-    assert fa == sorted(p.name for p in b.iterdir()) and len(fa) == 75
+    assert fa == sorted(p.name for p in b.iterdir()) and len(fa) == 107
     for n in fa:
         assert (a / n).read_bytes() == (b / n).read_bytes(), n
     assert (a.parent / "logs-checks.json").read_bytes() == (b.parent / "logs-checks.json").read_bytes()
@@ -904,7 +917,97 @@ def test_m2d_bit_size_changes_match_the_hole_depths_of_the_daily_reports():
 def test_m2d_says_which_curves_were_left_out():
     for wb in SEVEN:
         m = _meta(wb)
-        assert ("curves_not_exported" in m) == (wb in FULL - {"15/9-F-12"})
+        assert ("curves_not_exported" in m) == (wb != "15/9-F-12")
         assert not set(m.get("curves_not_exported", {}).get("curves", [])) & {c["id"] for c in m["curves"]}
 
 
+
+
+# ---- M2d-D1: the DLIS files of F-14, F-4 and F-5 --------------------------------------------------------------------
+def test_dlis_requirements_and_the_reader_use_no_lgpl_code():
+    for p in HERE.glob("*.py"):
+        assert not re.search(r"^\s*(import|from)\s+dlisio", p.read_text(), re.M), p
+
+
+def _segment(body, attr, typ):
+    pad = max(0, 16 - 4 - len(body)) + (len(body) + max(0, 12 - len(body))) % 2
+    if pad:
+        body, attr = body + bytes(pad - 1) + bytes([pad]), attr | 1
+    return (len(body) + 4).to_bytes(2, "big") + bytes([attr, typ]) + body
+
+
+def _small_dlis(tmp_path, split=False, values=(1.5, -999.25, 3.5), numbers=(1, 2, 3)):
+    """A DLIS file of three depths and one curve, written from the standard."""
+    import struct
+    i = lambda s: bytes([len(s)]) + s.encode()
+    ob = lambda s: b"\x01\x00" + i(s)
+    st = lambda t, labels, objs: b"\xf0" + i(t) + b"".join(b"\x30" + i(x) for x in labels) + b"".join(b"\x70" + ob(n) + b"".join(a) for n, a in objs)
+    val = lambda code, *v: b"\x2d" + bytes([len(v), code]) + b"".join(v)
+    eflr = [(st("ORIGIN", ["WELL-NAME"], [("O", [val(20, i("15/9-F-4"))])]), 1),
+            (st("CHANNEL", ["LONG-NAME", "REPRESENTATION-CODE", "UNITS", "DIMENSION"], [("DEPTH", [val(20, i("Depth")), val(15, b"\x0e"), val(27, i("0.1 in")), val(18, b"\x01")]),
+                                                                                    ("GR", [b"\x00", val(15, b"\x02"), val(27, i("API")), val(18, b"\x01")])]), 3),
+            (st("FRAME", ["CHANNELS"], [("0", [val(23, ob("DEPTH"), ob("GR"))])]), 4)]
+    segs = []
+    for body, typ in eflr:
+        segs += [_segment(body[:20], 0x80 | 0x20, typ), _segment(body[20:], 0x80 | 0x40, typ)] if split else [_segment(body, 0x80, typ)]
+    segs += [_segment(ob("0") + bytes([k]) + struct.pack(">if", 60000 * k, v), 0, 0) for k, v in zip(numbers, values)]
+    blob = b"   1V1.00RECORD 8192" + b" " * 60 + b"".join((len(s) + 4).to_bytes(2, "big") + b"\xff\x01" + s if len(s) >= 16 else s for s in segs)
+    p = tmp_path / "small.DLIS"
+    p.write_bytes(blob)
+    return p
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_dlis_reader_on_a_small_file(tmp_path, split):
+    r = bl.read_dlis_file(_small_dlis(tmp_path, split))
+    assert r["well"] == "15/9-F-4" and r["depth"].tolist() == pytest.approx([152.4, 304.8, 457.2])
+    c, = r["curves"]
+    assert (c["mnemonic"], c["unit"], c["descr"]) == ("GR", "API", "") and c["values"][0] == 1.5 and np.isnan(c["values"][1]) and c["values"][2] == 3.5
+
+
+def test_dlis_reader_refuses_what_it_does_not_know(tmp_path):
+    p = _small_dlis(tmp_path, numbers=(1, 3, 4))
+    with pytest.raises(ValueError, match="frame numbers"):
+        bl.read_dlis_file(p)
+    b = _small_dlis(tmp_path).read_bytes()
+    for bad, why in ((b[:-3], "visible record"), (b"x" * 200, "not a DLIS"), (b[:86] + bytes([b[86] | 0x10]) + b[87:], "encrypted")):
+        p.write_bytes(bad)
+        with pytest.raises(ValueError, match=why):
+            bl.read_dlis_file(p)
+
+
+def test_dlis_flat_runs():
+    v = np.sin(np.arange(1000.0)); v[:20] = 5; v[300:400] = 7; v[500:599] = 8; v[-19:] = 9
+    assert bl.flat_runs(v, "GR") == [(0, 19, 5.0), (300, 399, 7.0)]      # 99 inside and 19 at the end are kept
+    v[300:400] = 5000
+    assert bl.flat_runs(v, "RT") == [(0, 19, 5.0)] and bl.flat_runs(v, "SW") == []   # the ceiling of RT is a limit; SW = 1 is a result
+
+
+def test_dlis_datum_needs_the_same_depths_as_klogh_new():
+    d = 3000 + 0.1524 * np.arange(1500); k = 10 ** np.interp(d, np.arange(3000, 3230, 0.7), np.random.default_rng(1).uniform(-2, 3, 329))
+    f = lambda depth, m, v: {"header": {"ELZ": 0.0, "PDAT": "MSL"}, "depth": depth, "curves": [{"mnemonic": m, "values": v}]}
+    out, new = f(d, "KLOGH", k), f(d[300:1200], "KLOGH_NEW", k[300:1200] * 3)
+    g = bl.dlis_datum(out, out, new)
+    assert g["status"] == "matched" and g["pass"] and g["match"]["best_shift_m"] == 0.0
+    moved = bl.dlis_datum(f(d - 0.9, "KLOGH", k), f(d - 0.9, "KLOGH", k), new)
+    assert moved["status"] == "unknown" and not moved["pass"] and moved["match"]["best_shift_m"] == 0.9
+    assert not bl.dlis_datum(out, out, None)["pass"] and not bl.dlis_datum(f(d + 1, "GR", k), out, new)["pass"]
+
+
+def test_dlis_files_are_the_six_approved_ones_and_all_passed():
+    import csv
+    rows = {r["path"]: r["sha256"] for r in csv.DictReader(open(bl.DLIS_HASHES, newline=""))}
+    fs = committed_checks()["dlis_files"]
+    assert {f["path"]: f["sha256"] for f in fs} == rows and len(rows) == 6 and {f["wellbore"] for f in fs} == DLIS_WELLS
+    for f in fs:
+        m = f["datum_gate"]["match"]
+        assert f["datum_gate"]["status"] == "matched" and "excluded" not in f and f["las_well_matches_folder"]
+        assert abs(m["best_shift_m"]) <= 0.15 and m["correlation_best"] - m["correlation_0_9_m_away"] >= 0.05
+
+
+def test_dlis_build_stops_at_another_file(tmp_path):
+    d = tmp_path / "las" / "Well_logs" / LAS_DIR / "15_9-F-4"
+    d.mkdir(parents=True)
+    _small_dlis(tmp_path).rename(d / "WLC_PETRO_COMPUTED_INPUT_1.DLIS")
+    with pytest.raises(SystemExit, match="not the approved file"):
+        bl.build(tmp_path / "las", tmp_path / "out" / "logs")

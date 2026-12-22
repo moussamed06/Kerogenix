@@ -1,9 +1,9 @@
 // G4.5c well-logs panel, extended to the seven wells at M2d: SVG tracks, MD increasing downward. Loads nothing until it is opened; then the meta, then only the default layer
-// (GR and PHIF; KLOGH_NEW where a well has nothing else). Other tracks fetch when their "Load" box is ticked. Null samples are gaps. Every curve shows its source mnemonic,
+// (GR and PHIF; GR and VSH for F-14, whose file holds no porosity). Other tracks fetch when their "Load" box is ticked. Null samples are gaps. Every curve shows its source mnemonic,
 // unit and class; every track has a table as a text alternative.
 import { memo, useEffect, useRef, useState } from 'react'
 import { loadCurve, loadWellLogMeta, LOG_WELLS, type LogSeries, type LogWell, type WellLogMeta } from '../data/access'
-import { curvePath, curveStats, defaultCurves, fillText, logPicks, niceTicks, reservoirWindow, tracksFor, valueAt, wellExtent, type LogPick, type Scale } from '../data/logs'
+import { curvePath, curveStats, defaultCurves, fillsOf, fillText, IN_PIPE, inPipe, logPicks, niceTicks, reservoirWindow, tracksFor, valueAt, wellExtent, type LogPick, type Scale } from '../data/logs'
 import { CLASS_TEXT, SWATCH, type Labelled } from '../data/meta'
 import { closedBy, type CompletionWell } from '../data/completion'
 import type { FieldWell } from '../data/field'
@@ -14,7 +14,7 @@ export const DEPTH_AXIS_TEXT = 'MD RKB (m), Equinor datum 54.9 m above MSL'
 export const WELL_TEXT: Record<LogWell, string> = Object.fromEntries(LOG_WELLS.map((w) => [w, `15/9-${w}`])) as Record<LogWell, string>
 const num = (v: number, d = 1) => minus(v.toLocaleString('en-US', { maximumFractionDigits: d }))
 /** A unit the file does not state is shown as that, not guessed. */
-export const unitText = (u: string) => (u === 'UNKNOWN' ? 'unit not stated' : u)
+export const unitText = (u: string) => (u === 'UNKNOWN' ? 'unit not stated' : u.replace('_decimal', ''))
 const WIDE_HOLE: Scale = { min: 6, max: 38 } // the whole well: bits of 36 to 8.5 inches
 const statsOf = new WeakMap<LogSeries, ReturnType<typeof curveStats>>()
 const stats = (s: LogSeries) => { let r = statsOf.get(s); if (!r) statsOf.set(s, r = curveStats(s.depth, s.values)); return r }
@@ -142,7 +142,7 @@ function TrackHeader({ def, curves, series, shown, onToggle }: {
 
 /** The table that is the text alternative to a track: depth range, sample count, null count, min, median and max of every curve. */
 function TrackTable({ def, curves, series }: { def: ReturnType<typeof tracksFor>[number]['def']; curves: ReturnType<typeof tracksFor>[number]['curves']; series: Series }) {
-  const fills = curves.filter((c) => c.meta.fill_nulled)
+  const fills = curves.flatMap((c) => fillsOf(c.meta).map((f) => ({ c, f })))
   return (
     <>
     <table className="fl-geo-t mono fl-log-tab" data-track={def.id}>
@@ -161,7 +161,7 @@ function TrackTable({ def, curves, series }: { def: ReturnType<typeof tracksFor>
           </tr>)
       })}</tbody>
     </table>
-    {fills.map((c) => <p key={c.id} className="mono fl-note" data-fill={c.id}>{c.meta.source_mnemonic}: {fillText(c.meta.fill_nulled!)}</p>)}
+    {fills.map(({ c, f }) => <p key={c.id + f.from_md_m} className="mono fl-note" data-fill={c.id}>{c.meta.source_mnemonic}: {fillText(f)}</p>)}
     </>
   )
 }
@@ -180,11 +180,10 @@ export function LogsView({ meta, series, picks, full, shown, onToggle, well = nu
   const tv = well ? interpolatePath(well.points, [read]).tvdss[0] : NaN
   /** A curve is drawn when it is in the default layer or its track's Load box is ticked and the data has arrived. */
   const visible = (track: string, curves: { id: string; byDefault: boolean }[]): Series => Object.fromEntries(curves.filter((c) => (c.byDefault || shown[track]) && series[c.id]).map((c) => [c.id, series[c.id]]))
-  const inferred = meta.files.filter((x) => x.datum && x.datum.status !== 'header').map((x) => x.tag)
+  const inferred = meta.files.filter((x) => x.datum?.status === 'inferred').map((x) => x.tag)
   return (
     <div className="fl-logs-w" data-well={meta.well}>
-      <p className="mono fl-note">{WELL_TEXT[meta.well]}. View: {close ? '100 m around the reading depth' : full ? 'the whole well' : rw.basis}, {num(win[0], 0)} to {num(win[1], 0)} m MD. Depth axis: {DEPTH_AXIS_TEXT}.{inferred.length ? ` The ${inferred.join(' and ')} LAS file${inferred.length > 1 ? 's state' : ' states'} no drill-floor elevation; the Equinor datum is assumed there and was checked against the formation picks.` : ''}</p>
-      {meta.curves.length === 1 && <p className="mono fl-note">For {meta.well} the files read so far hold one curve only: {meta.curves[0].source_mnemonic}, Equinor’s permeability, along {picks.filter((p) => p.key === 'hugin_top').length > 1 ? 'the first pass' : 'its way'} through the Hugin sand.</p>}
+      <p className="mono fl-note">{WELL_TEXT[meta.well]}. View: {close ? '100 m around the reading depth' : full ? 'the whole well' : rw.basis}, {num(win[0], 0)} to {num(win[1], 0)} m MD. Depth axis: {DEPTH_AXIS_TEXT}.{inferred.length ? ` The ${inferred.join(' and ')} LAS file${inferred.length > 1 ? 's state' : ' states'} no drill-floor elevation; the Equinor datum is assumed there and was checked against the formation picks.` : ''}{meta.files.some((f) => f.datum?.status === 'matched') ? ' The two DLIS files do not state it either: their depths were checked against the klogh file of this well.' : ''}</p>
       <div className="fl-logs-scroll" role="region" aria-label={`Log tracks for ${WELL_TEXT[meta.well]}, scroll sideways for more tracks`} tabIndex={0}>
         <div className="fl-logs-row">
           <div className="fl-log-col fl-log-depth" style={{ width: AW }}><div className="fl-log-h" style={{ width: AW }}><p className="mono fl-log-t">Depth</p></div><DepthAxis win={win} uid={uid} /></div>
@@ -202,17 +201,18 @@ export function LogsView({ meta, series, picks, full, shown, onToggle, well = nu
         <label className="fl-chk mono"><input type="checkbox" checked={close} onChange={(ev) => setClose(ev.target.checked)} />Close-up: 100 m around this depth</label>
         <dl className="mono">{tracks.flatMap(({ def, curves }) => curves.filter((c) => visible(def.id, curves)[c.id]?.status === 'ready').map((c) => {
           const s = series[c.id] as { data: Labelled<LogSeries> }, v = valueAt(s.data.value, read)
-          return <div key={c.id}><dt>{c.meta.source_mnemonic}</dt><dd>{v === null ? 'no value' : `${num(v, Math.abs(v) < 10 ? 3 : 1)}${c.meta.unit === 'UNKNOWN' ? '' : ` ${c.meta.unit.replace('_decimal', '')}`}${c.scale.log && v > c.scale.max ? ', off the scale' : ''}`}</dd></div>
+          return <div key={c.id}><dt>{c.meta.source_mnemonic}</dt><dd>{v === null ? 'no value' : `${num(v, Math.abs(v) < 10 ? 3 : 1)}${c.meta.unit === 'UNKNOWN' ? '' : ` ${c.meta.unit.replace('_decimal', '')}`}${c.scale.log && v > c.scale.max ? ', off the scale' : ''}${inPipe(meta.well, c.id, read) ? ', inside pipe' : ''}`}</dd></div>
         }))}</dl>
       </div>
-      <p className="mono fl-note">Gaps are null samples: the line stops and starts again, and is never drawn to zero. A value outside a track’s scale is drawn at its edge. Hugin Top and Hugin Base are formation picks from Equinor (Interpreted).{picks.some((p) => p.faulted) ? ' A star marks what the file calls a faulted pick: read that depth with care.' : ''}{completion ? ' Holes shot: filled bars are open, outlined ones were shut off later by a plug or a straddle.' : ''} The blue line is the reading depth.{meta.curves.some((c) => c.id === 'BS') ? ' BS is the nominal size of the bit used, not a measurement. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: do not read it as a value of the rock.' : ''}</p>
-      {meta.curves.filter((c) => c.fill_nulled && series[c.id]?.status === 'ready').map((c) => <p key={c.id} className="mono fl-note" data-fill={c.id}>{c.source_mnemonic}: {fillText(c.fill_nulled!)} It is shown as a gap.</p>)}
+      <p className="mono fl-note">Gaps are null samples: the line stops and starts again, and is never drawn to zero. A value outside a track’s scale is drawn at its edge. Hugin Top and Hugin Base are formation picks from Equinor (Interpreted).{picks.some((p) => p.faulted) ? ' A star marks what the file calls a faulted pick: read that depth with care.' : ''}{completion ? ' Holes shot: filled bars are open, outlined ones were shut off later by a plug or a straddle.' : ''} The blue line is the reading depth.{meta.curves.some((c) => c.id === 'BS') ? ' BS is the nominal size of the bit used, not a measurement. RT often repeats one value, 62,290.77 ohm.m, in flat stretches: do not read it as a value of the rock.' : ''}{meta.files.some((f) => f.datum?.status === 'matched') ? ' In this well’s file RT never exceeds 5,000 and RD never exceeds 200: those are limits of the file, not values of the rock.' : ''}{meta.well === 'F-5' ? ' RT also repeats 4,790.6 inside the pipe: not a value of the rock either.' : ''}{meta.well === 'F-14' ? ' The F-14 file has no porosity and no water saturation. KLOGH_NEW covers only its first pass through the Hugin sand.' : ''}{meta.curves.some((c) => c.id === 'NPHI' && c.file === 'input') && IN_PIPE[meta.well] && meta.well !== 'F-5' ? ' The few NPHI values below zero look like faults in the file.' : ''}{meta.curves.some((c) => c.id === 'KLOGH') && meta.curves.some((c) => c.id === 'KLOGH_NEW') ? ' KLOGH and KLOGH_NEW are two versions of Equinor’s permeability. They can differ by ten times or more at one depth; KLOGH_NEW is usually the higher one.' : ''}</p>
+      {IN_PIPE[meta.well] && <p className="mono fl-note" data-pipe>Read inside steel pipe, so not the rock: {IN_PIPE[meta.well]!.map((r) => `${r.curves.join(', ')} from ${num(r.from, 0)} m to the casing shoe at ${num(r.shoe, 1)} m`).join('; ')}.</p>}
+      {meta.curves.filter((c) => series[c.id]?.status === 'ready').flatMap((c) => fillsOf(c).map((f) => <p key={c.id + f.from_md_m} className="mono fl-note" data-fill={c.id}>{c.source_mnemonic}: {fillText(f)} It is shown as a gap.</p>))}
       <ul className="fl-geo-l mono fl-log-picks">{picks.filter((p) => p.key.startsWith('hugin')).map((p, i) => <li key={i}>{p.label}: {num(p.md, 1)} m MD RKB{p.faulted ? '*' : ''}</li>)}</ul>
       <details className="fl-log-text">
         <summary className="mono">Text version of the tracks (tables)</summary>
         {tracks.map(({ def, curves }) => <TrackTable key={def.id} def={def} curves={curves} series={visible(def.id, curves)} />)}
       </details>
-      <p className="mono fl-note fl-src">Source: {meta.attribution}. {meta.licence}. Values as in the LAS file; nulls kept; no resampling.</p>
+      <p className="mono fl-note fl-src">Source: {meta.attribution}. {meta.licence}. Values as in the log files; nulls kept; no resampling.</p>
     </div>
   )
 }

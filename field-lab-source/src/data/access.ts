@@ -521,7 +521,8 @@ export interface LogFill { value: number; n_samples: number; from_md_m: number; 
 export interface LogCurveMeta {
   id: string; alias: string; source_mnemonic: string; unit: string; class: 'measured' | 'interpreted'; interpreter?: string; file: string
   n: number; null_count: number; valid_count: number; depth_range_m: [number, number]; source_description: string; step_header_m?: number; data: LogArrayRef
-  fill_nulled: LogFill | null
+  /** Padding the pipeline set to null: one tail (LAS files), or a list of runs (DLIS files, M2d). */
+  fill_nulled: LogFill | LogFill[] | null
 }
 /** Where the pipeline's path is checked, not the path itself: rows of [md_rkb_m, tvdss_m, scene_x_m, scene_z_m] (check_columns) inside the surveyed MD range. */
 export interface LogTrajectoryMeta { status: string; surveyed_md_range_m?: [number, number]; check_points?: [number, number, number, number][]; check_columns?: string[]; note?: string }
@@ -553,9 +554,18 @@ function trajectoryMeta(t: unknown, tag: string): asserts t is LogTrajectoryMeta
 function fillMeta(c: Record<string, any>) { // eslint-disable-line @typescript-eslint/no-explicit-any
   const f = c.fill_nulled
   if (f === null) return
+  if (Array.isArray(f)) {
+    if (f.length === 0) lfail(`fill of ${c.id}: an empty list`)
+    for (const x of f) fillRun(x, c)
+    if (f.reduce((a, x) => a + x.n_samples, 0) > c.null_count) lfail(`fill of ${c.id} is larger than its null count`)
+    return
+  }
+  fillRun(f, c)
+  if (c.class !== 'measured') lfail(`fill of ${c.id}: in a LAS file only measured curves are checked for fill`)
+}
+function fillRun(f: Record<string, any>, c: Record<string, any>) { // eslint-disable-line @typescript-eslint/no-explicit-any
   if (!f || typeof f !== 'object' || !fin(f.value) || !Number.isInteger(f.n_samples) || f.n_samples < 1 || !fin(f.from_md_m) || !fin(f.to_md_m) || f.to_md_m < f.from_md_m || !str(f.rule)) lfail(`fill of ${c.id}`)
   if (f.n_samples > c.null_count) lfail(`fill of ${c.id} is larger than its null count`) // the fill is nulled, so it is counted among the nulls
-  if (c.class !== 'measured') lfail(`fill of ${c.id}: only measured curves are checked for fill`)
 }
 const HEX64 = /^[0-9a-f]{64}$/
 function arrayRef(a: unknown, what: string): asserts a is LogArrayRef {

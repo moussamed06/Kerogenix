@@ -159,9 +159,18 @@ export function valueAt(s: LogSeries, md: number, reach = 0.2): number | null {
 }
 
 /** The disclosure of a constant fill that the pipeline removed from a curve (meta fill_nulled): padding in the source file, not a measurement, shown as a gap. */
+export const fillsOf = (c: { fill_nulled: LogFill | LogFill[] | null }): LogFill[] => (c.fill_nulled === null ? [] : [c.fill_nulled].flat())
 export function fillText(f: LogFill): string {
   const n = (v: number, d: number) => v.toLocaleString('en-US', { maximumFractionDigits: d })
   return `Source fill of ${n(f.n_samples, 0)} samples (value ${n(f.value, 3)}) from ${n(f.from_md_m, 2)} to ${n(f.to_md_m, 2)} m MD removed: padding, not a measurement.`
 }
+
+/** Readings of the DLIS files (M2d) taken while the tool was still inside steel pipe: curves, first depth, and the casing shoe that ends them (casing.json). They do not describe the rock. */
+export const IN_PIPE: Partial<Record<LogWell, { curves: string[]; from: number; shoe: number }[]>> = {
+  'F-14': [{ curves: ['RT'], from: 1038, shoe: 1076.9 }, { curves: ['RHOB', 'NPHI', 'RD'], from: 2777.8, shoe: 2783.5 }],
+  'F-4': [{ curves: ['RT'], from: 1340, shoe: 1351.9 }, { curves: ['RHOB', 'NPHI', 'RD'], from: 2741.3, shoe: 2760.5 }],
+  'F-5': [{ curves: ['RT'], from: 960, shoe: 1404.7 }, { curves: ['RHOB', 'NPHI'], from: 2850.7, shoe: 2921 }, { curves: ['RT'], from: 2907, shoe: 2921 }],
+}
+export const inPipe = (well: LogWell, curve: string, md: number): boolean => !!IN_PIPE[well]?.some((r) => r.curves.includes(curve) && md >= r.from && md <= r.shoe)
 
 export type { LogSeries }

@@ -1,5 +1,603 @@
 {
  "datum_rule": "header KB/DF elevation must be 54.9 +/- 0.05 m; with none stated, inferred (Equinor 54.9 m, G2) only if no ELZ/APD/EPD states another value and the file's own data support it (an end within 0.45 m of a pick of the same wellbore, or a first sample at the seabed MD 145.9 m); otherwise unknown, not exported; 15/9-19 exploration wells: unknown, not exported",
+ "dlis_files": [
+  {
+   "bytes": 1285000,
+   "created": "2009-02-18T14:31:44",
+   "curve_gz_bytes": {
+    "GR": 79378,
+    "NPHI": 15348,
+    "RD": 21528,
+    "RHOB": 16811,
+    "RT": 51895
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.653, against 0.486 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.652,
+     "correlation_0_9_m_away": 0.486,
+     "correlation_best": 0.653
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-14.DEPTH-input.2bcdd150ebdaddda.bin.gz",
+    "gz_bytes": 78472
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {
+    "GR": [
+     {
+      "from_md_m": 2758.5924,
+      "n_samples": 128,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 2777.9472,
+      "value": 27.591999
+     }
+    ],
+    "RT": [
+     {
+      "from_md_m": 2758.5924,
+      "n_samples": 169,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 2784.1956,
+      "value": 5.011
+     }
+    ]
+   },
+   "first_nonnull_depth_m": 172.51680000000002,
+   "kind": "input",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-14",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-14",
+   "last_nonnull_depth_m": 3740.0484,
+   "n_curves": 10,
+   "n_samples": 23474,
+   "null_counts": {
+    "DRHO": 17169,
+    "DT": 6552,
+    "DTS": 17380,
+    "GR": 194,
+    "NPHI": 17188,
+    "PEF": 17169,
+    "RD": 17179,
+    "RHOB": 17169,
+    "RS": 17179,
+    "RT": 5933
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_INPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "3454ec45727f3d81547d41a8063cffee6fb62b9f6a7a79ec3dc47a025b69d76d",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 23474,
+   "wellbore": "15/9-F-14",
+   "wrap": null
+  },
+  {
+   "bytes": 908852,
+   "created": "2009-02-18T14:32:44",
+   "curve_gz_bytes": {
+    "KLOGH": 17883,
+    "VSH": 16654
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.653, against 0.486 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.652,
+     "correlation_0_9_m_away": 0.486,
+     "correlation_best": 0.653
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-14.DEPTH-output.2bcdd150ebdaddda.bin.gz",
+    "gz_bytes": 78472
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 2868.4728,
+   "kind": "output",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-14",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-14",
+   "last_nonnull_depth_m": 3749.802,
+   "n_curves": 6,
+   "n_samples": 23474,
+   "null_counts": {
+    "BVW": 17781,
+    "CARB_FLAG": 17690,
+    "COAL_FLAG": 17781,
+    "KLOGH": 17781,
+    "SAND_FLAG": 17773,
+    "VSH": 17781
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "7425c154dc7200360196f169c464b0397af064377c1162d8be246c6af6988e71",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 23474,
+   "wellbore": "15/9-F-14",
+   "wrap": null
+  },
+  {
+   "bytes": 1017010,
+   "created": "2009-02-18T14:26:33",
+   "curve_gz_bytes": {
+    "GR": 51025,
+    "NPHI": 13904,
+    "RD": 17025,
+    "RHOB": 13585,
+    "RT": 29600
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.720, against 0.516 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.719,
+     "correlation_0_9_m_away": 0.516,
+     "correlation_best": 0.72
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-4.DEPTH-input.cf19ba6b911ff93a.bin.gz",
+    "gz_bytes": 73140
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {
+    "GR": [
+     {
+      "from_md_m": 200.2536,
+      "n_samples": 212,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 232.41,
+      "value": 1.0
+     },
+     {
+      "from_md_m": 3499.2564,
+      "n_samples": 176,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3525.9264,
+      "value": 1.0
+     }
+    ]
+   },
+   "first_nonnull_depth_m": 232.56240000000003,
+   "kind": "input",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-4",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-4",
+   "last_nonnull_depth_m": 3499.1040000000003,
+   "n_curves": 8,
+   "n_samples": 21823,
+   "null_counts": {
+    "DT": 17008,
+    "DTS": 17576,
+    "GR": 388,
+    "NPHI": 16877,
+    "RD": 16869,
+    "RHOB": 16859,
+    "RS": 16869,
+    "RT": 12609
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/WLC_PETRO_COMPUTED_INPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "ea47aaec916a05a7c49436de9c1a09a6181602aa4daf8a4e225d5e8e050b1503",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 21718,
+   "wellbore": "15/9-F-4",
+   "wrap": null
+  },
+  {
+   "bytes": 1017326,
+   "created": "2009-02-18T14:27:49",
+   "curve_gz_bytes": {
+    "KLOGH": 6357,
+    "PHIF": 7741,
+    "SW": 6197,
+    "VSH": 44421
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.720, against 0.516 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.719,
+     "correlation_0_9_m_away": 0.516,
+     "correlation_best": 0.72
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-4.DEPTH-output.cf19ba6b911ff93a.bin.gz",
+    "gz_bytes": 73140
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {
+    "VSH": [
+     {
+      "from_md_m": 230.124,
+      "n_samples": 20,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 233.0196,
+      "value": 0.0507
+     },
+     {
+      "from_md_m": 3499.104,
+      "n_samples": 177,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3525.9264,
+      "value": 0.4102
+     }
+    ]
+   },
+   "first_nonnull_depth_m": 233.17200000000003,
+   "kind": "output",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-4",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-4",
+   "last_nonnull_depth_m": 3498.9516000000003,
+   "n_curves": 8,
+   "n_samples": 21823,
+   "null_counts": {
+    "BVW": 19230,
+    "CARB_FLAG": 19220,
+    "COAL_FLAG": 19238,
+    "KLOGH": 19238,
+    "PHIF": 19238,
+    "SAND_FLAG": 19230,
+    "SW": 19230,
+    "VSH": 393
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-4/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "1cde69df90b9dcb5dff5807941c8b816d1db337140b3f654d14d5b8a975dbba7",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 21718,
+   "wellbore": "15/9-F-4",
+   "wrap": null
+  },
+  {
+   "bytes": 1120684,
+   "created": "2009-02-18T14:44:38",
+   "curve_gz_bytes": {
+    "CALI": 5448,
+    "GR": 30792,
+    "NPHI": 16743,
+    "RD": 11190,
+    "RHOB": 10110,
+    "RT": 34289
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.651, against 0.554 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.65,
+     "correlation_0_9_m_away": 0.554,
+     "correlation_best": 0.651
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-5.DEPTH-input.c3d4ab12cf595558.bin.gz",
+    "gz_bytes": 74076
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {
+    "GR": [
+     {
+      "from_md_m": 421.2336,
+      "n_samples": 5988,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 1333.6524,
+      "value": 11.04
+     },
+     {
+      "from_md_m": 3782.2632,
+      "n_samples": 66,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3792.1692,
+      "value": 60.063
+     }
+    ],
+    "NPHI": [
+     {
+      "from_md_m": 2829.6108,
+      "n_samples": 140,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 2850.7944,
+      "value": 0.4581
+     },
+     {
+      "from_md_m": 3778.9104,
+      "n_samples": 88,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3792.1692,
+      "value": 0.1368
+     }
+    ],
+    "RHOB": [
+     {
+      "from_md_m": 2829.6108,
+      "n_samples": 139,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 2850.642,
+      "value": 2.11
+     },
+     {
+      "from_md_m": 3781.1964,
+      "n_samples": 73,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3792.1692,
+      "value": 2.37
+     }
+    ],
+    "RT": [
+     {
+      "from_md_m": 421.2336,
+      "n_samples": 3537,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 960.12,
+      "value": 0.29
+     },
+     {
+      "from_md_m": 3779.52,
+      "n_samples": 84,
+      "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+      "to_md_m": 3792.1692,
+      "value": 2.125
+     }
+    ]
+   },
+   "first_nonnull_depth_m": 421.2336,
+   "kind": "input",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-5",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-5",
+   "last_nonnull_depth_m": 3792.1692000000003,
+   "n_curves": 9,
+   "n_samples": 22120,
+   "null_counts": {
+    "CALI": 18617,
+    "DRHO": 15803,
+    "DT": 16554,
+    "GR": 6054,
+    "NPHI": 16031,
+    "RD": 18626,
+    "RHOB": 16015,
+    "RS": 0,
+    "RT": 3621
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/WLC_PETRO_COMPUTED_INPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "7bcb530d13d451bada9706ff09b1ce8a3718e48a2f65e7aa55344ad96e664126",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 22118,
+   "wellbore": "15/9-F-5",
+   "wrap": null
+  },
+  {
+   "bytes": 1120800,
+   "created": "2009-02-18T14:45:38",
+   "curve_gz_bytes": {
+    "KLOGH": 7475,
+    "PHIF": 8040,
+    "SW": 6932,
+    "VSH": 11093
+   },
+   "datum_gate": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.651, against 0.554 at 0.9 m)",
+    "header_key": null,
+    "match": {
+     "best_shift_m": -0.05,
+     "correlation_0": 0.65,
+     "correlation_0_9_m_away": 0.554,
+     "correlation_best": 0.651
+    },
+    "other_header": {
+     "ELZ": 0.0,
+     "PDAT": "MSL"
+    },
+    "pass": true,
+    "reason": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth_array": {
+    "file": "logs/15_9-F-5.DEPTH-output.c3d4ab12cf595558.bin.gz",
+    "gz_bytes": 74076
+   },
+   "depth_converted_from_feet": false,
+   "depth_monotonic_increasing": true,
+   "depth_unit_header": "0.1 in",
+   "fill_nulled": {},
+   "first_nonnull_depth_m": 3247.4916000000003,
+   "kind": "output",
+   "las_version": "RP 66 V1",
+   "las_well": "15/9-F-5",
+   "las_well_matches_folder": true,
+   "las_well_normalised": "15/9-F-5",
+   "last_nonnull_depth_m": 3792.0168000000003,
+   "n_curves": 9,
+   "n_samples": 22120,
+   "null_counts": {
+    "BVW": 18789,
+    "CARB_FLAG": 18546,
+    "COAL_FLAG": 18546,
+    "KLOGH": 18789,
+    "PHID": 18771,
+    "PHIF": 18789,
+    "SAND_FLAG": 18546,
+    "SW": 18789,
+    "VSH": 18610
+   },
+   "null_header": -999.25,
+   "path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-5/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+   "producer": "CROCKER DATA PROCESSING",
+   "sha256": "68e36fe12ebbc7046552194f9ce1f0f6cbffa5dd751610534127d06de4e506b7",
+   "sha256_approved": true,
+   "step_header_m": 0.1524,
+   "step_irregular_header_zero": false,
+   "step_max_abs_deviation_from_header_m": 0.0,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "step_preserved": true,
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory_nonnull_samples": 22118,
+   "wellbore": "15/9-F-5",
+   "wrap": null
+  }
+ ],
  "export_rule": "the seven wells of the lab are exported (F-12 and F-4 with every curve; the five added at M2d with the curves a track draws); other wellbores are audited only",
  "files": [
   {
@@ -2655,9 +3253,29 @@
    "sha256": "44bd8835e30ac0d8a225ad561c8382767ebda14cc63d8d24a942cbed2edfe11e"
   },
   {
+   "bytes": 78472,
+   "file": "logs/15_9-F-14.DEPTH-input.2bcdd150ebdaddda.bin.gz",
+   "sha256": "2bcdd150ebdadddad15be057ee34ecac575e706bdcb593950f64a01d01c52e7a"
+  },
+  {
    "bytes": 4280,
    "file": "logs/15_9-F-14.DEPTH-klogh.e3bbc0e182b75561.bin.gz",
    "sha256": "e3bbc0e182b755614b078dc41aa407bc5d560a6007d0157ea99052a9a50e03b4"
+  },
+  {
+   "bytes": 78472,
+   "file": "logs/15_9-F-14.DEPTH-output.2bcdd150ebdaddda.bin.gz",
+   "sha256": "2bcdd150ebdadddad15be057ee34ecac575e706bdcb593950f64a01d01c52e7a"
+  },
+  {
+   "bytes": 79378,
+   "file": "logs/15_9-F-14.GR.412191d3b9bbfc63.bin.gz",
+   "sha256": "412191d3b9bbfc633b15d5e32941a75e3b2eda1b78ab2404b65f0a0b6aeff6e8"
+  },
+  {
+   "bytes": 17883,
+   "file": "logs/15_9-F-14.KLOGH.c764a5f0e8460430.bin.gz",
+   "sha256": "c764a5f0e8460430f5c4b38ae696a40b080140a6b2e59893923c53305dc896ff"
   },
   {
    "bytes": 4829,
@@ -2665,9 +3283,34 @@
    "sha256": "fb02748466493a4d0460074630435e10c29b9737c3dcbca9710838c3d7876009"
   },
   {
-   "bytes": 5696,
-   "file": "logs/15_9-F-14.meta.c17dab9035687a33.json",
-   "sha256": "c17dab9035687a33ebb5530070f2abdd3e8249b21d8d6e7440d4c5c54f21fbe7"
+   "bytes": 15348,
+   "file": "logs/15_9-F-14.NPHI.ccfd708dd4e2d171.bin.gz",
+   "sha256": "ccfd708dd4e2d1710879e34638d40bb72ca257321c327f4a7d227101b91927b1"
+  },
+  {
+   "bytes": 21528,
+   "file": "logs/15_9-F-14.RD.22601acebac85d69.bin.gz",
+   "sha256": "22601acebac85d6911ee37d6da06eb26c198660765e05284aca6bbf3ef1075a0"
+  },
+  {
+   "bytes": 16811,
+   "file": "logs/15_9-F-14.RHOB.a346d9d981d11bb1.bin.gz",
+   "sha256": "a346d9d981d11bb1ac66cf6b16e640beb43da229362eb84ed097f4cbf4f011f9"
+  },
+  {
+   "bytes": 51895,
+   "file": "logs/15_9-F-14.RT.c0332ed24c439a44.bin.gz",
+   "sha256": "c0332ed24c439a44fe853b88c2a5e8126cbf554c77844aa304374f7d1ece7727"
+  },
+  {
+   "bytes": 16654,
+   "file": "logs/15_9-F-14.VSH.f9e9b04805b4454f.bin.gz",
+   "sha256": "f9e9b04805b4454f9c8daf42e773b57203b6f9ea58dfafc1dc798882a324ce6a"
+  },
+  {
+   "bytes": 19409,
+   "file": "logs/15_9-F-14.meta.f3fe312b60552976.json",
+   "sha256": "f3fe312b605529761267ab90a6aaef786ecfa34cc26b052ebeff2f98443ebdda"
   },
   {
    "bytes": 253,
@@ -2820,9 +3463,29 @@
    "sha256": "6f66c01562df9955bd79eaac41e6061d25a39ad12e30806549161972f9cebfc2"
   },
   {
+   "bytes": 73140,
+   "file": "logs/15_9-F-4.DEPTH-input.cf19ba6b911ff93a.bin.gz",
+   "sha256": "cf19ba6b911ff93a0c166258e996be701b1c2ad4089b58a7863bcbb0e7134869"
+  },
+  {
    "bytes": 3637,
    "file": "logs/15_9-F-4.DEPTH-klogh.746133da706f9e88.bin.gz",
    "sha256": "746133da706f9e885e7dd887463bfc6355a39446da14ad88cba1e03f7aa05847"
+  },
+  {
+   "bytes": 73140,
+   "file": "logs/15_9-F-4.DEPTH-output.cf19ba6b911ff93a.bin.gz",
+   "sha256": "cf19ba6b911ff93a0c166258e996be701b1c2ad4089b58a7863bcbb0e7134869"
+  },
+  {
+   "bytes": 51025,
+   "file": "logs/15_9-F-4.GR.73ba63592e6800bd.bin.gz",
+   "sha256": "73ba63592e6800bdcf00b067da2944fa45e745aa3f96f5df91d1df4875772ff5"
+  },
+  {
+   "bytes": 6357,
+   "file": "logs/15_9-F-4.KLOGH.a45de0919eb4aeff.bin.gz",
+   "sha256": "a45de0919eb4aeff1ebb2f493bb738e4ee606d17ae1cd43f51172131b3be37c2"
   },
   {
    "bytes": 4179,
@@ -2830,9 +3493,54 @@
    "sha256": "cfe3a280f14a8e8256acfd2af9e57e2866d40658b10f30843638dec6e81da512"
   },
   {
-   "bytes": 5694,
-   "file": "logs/15_9-F-4.meta.60279fcc161cad24.json",
-   "sha256": "60279fcc161cad2489a35fef151800351fd29d06d5f3f46df2a7579693162679"
+   "bytes": 13904,
+   "file": "logs/15_9-F-4.NPHI.2267324bafa6b5c3.bin.gz",
+   "sha256": "2267324bafa6b5c32a8443c910c16ac3cb0e0c5f4d361a06d689df6f49427f23"
+  },
+  {
+   "bytes": 7741,
+   "file": "logs/15_9-F-4.PHIF.88db2e9b314b87e7.bin.gz",
+   "sha256": "88db2e9b314b87e72ee3e46b4de79cbb1a14d6f69b48f29840e5b21dde5fffe4"
+  },
+  {
+   "bytes": 17025,
+   "file": "logs/15_9-F-4.RD.28d489bd2856a9e4.bin.gz",
+   "sha256": "28d489bd2856a9e4f72bec522833bb6d109a722e0c93201d9c869e4dfbf822ea"
+  },
+  {
+   "bytes": 13585,
+   "file": "logs/15_9-F-4.RHOB.abe42ee6f51a58a1.bin.gz",
+   "sha256": "abe42ee6f51a58a1e9d3ed9c62e6572332450cd74019b4e5e369cb3b0841b8c9"
+  },
+  {
+   "bytes": 29600,
+   "file": "logs/15_9-F-4.RT.ac5a155675709353.bin.gz",
+   "sha256": "ac5a1556757093535af68d77cc940ddea90f7a12242d2b848a4ed7a9e181212e"
+  },
+  {
+   "bytes": 6197,
+   "file": "logs/15_9-F-4.SW.aa5c95cd64d75ce3.bin.gz",
+   "sha256": "aa5c95cd64d75ce3f0c6e3f7dabdbaa3ad15f4ffe883ea156b3fd1f8b58a2b17"
+  },
+  {
+   "bytes": 44421,
+   "file": "logs/15_9-F-4.VSH.2e59d31dc269f01f.bin.gz",
+   "sha256": "2e59d31dc269f01f71794864ebb29e015e462a77d190bf1ada83985eb0d31298"
+  },
+  {
+   "bytes": 21397,
+   "file": "logs/15_9-F-4.meta.64b1aae68aec868c.json",
+   "sha256": "64b1aae68aec868c7afc721f52cdbecaea74be3d8ddfd2406334034a7e518406"
+  },
+  {
+   "bytes": 5448,
+   "file": "logs/15_9-F-5.CALI.335bc878febb3a93.bin.gz",
+   "sha256": "335bc878febb3a93671632958ad9169325879f7ce9296a42f2e1040a4b273403"
+  },
+  {
+   "bytes": 74076,
+   "file": "logs/15_9-F-5.DEPTH-input.c3d4ab12cf595558.bin.gz",
+   "sha256": "c3d4ab12cf595558a65fad3036aecf25e3f9618006156495ab0d378f537dc6c3"
   },
   {
    "bytes": 5020,
@@ -2840,14 +3548,64 @@
    "sha256": "4f45e89fd170696c1e24b9b9efc2de6be6ee3d37084b5009bc49f80b150f33d4"
   },
   {
+   "bytes": 74076,
+   "file": "logs/15_9-F-5.DEPTH-output.c3d4ab12cf595558.bin.gz",
+   "sha256": "c3d4ab12cf595558a65fad3036aecf25e3f9618006156495ab0d378f537dc6c3"
+  },
+  {
+   "bytes": 30792,
+   "file": "logs/15_9-F-5.GR.cedd57d418a6d268.bin.gz",
+   "sha256": "cedd57d418a6d2683aede25ea42e8945059adea731165f25267e2b26d1130a45"
+  },
+  {
+   "bytes": 7475,
+   "file": "logs/15_9-F-5.KLOGH.ba7fdebce206ff9d.bin.gz",
+   "sha256": "ba7fdebce206ff9d485de74244debb62182812a80409d7c1c4e0e366f576e9bb"
+  },
+  {
    "bytes": 5777,
    "file": "logs/15_9-F-5.KLOGH_NEW.7cb57b33dda00f9c.bin.gz",
    "sha256": "7cb57b33dda00f9c0f74592b58251f8060d74174c331f6f19015d42fdeae9e70"
   },
   {
-   "bytes": 5677,
-   "file": "logs/15_9-F-5.meta.9b616354869d5797.json",
-   "sha256": "9b616354869d57970b33607f145a0fb0e7b260440bd485b6cefff0e965560055"
+   "bytes": 16743,
+   "file": "logs/15_9-F-5.NPHI.6727b9993863f7e4.bin.gz",
+   "sha256": "6727b9993863f7e49394b600f28ca7ae7375a006d80fa4bdac57a791cddc0991"
+  },
+  {
+   "bytes": 8040,
+   "file": "logs/15_9-F-5.PHIF.8ec25bec13f95030.bin.gz",
+   "sha256": "8ec25bec13f950307f98ce2f51405e91aaf7ab1dac96ff8c926c4d0716555f38"
+  },
+  {
+   "bytes": 11190,
+   "file": "logs/15_9-F-5.RD.81c00b2664c5610a.bin.gz",
+   "sha256": "81c00b2664c5610ab2d22f5750a65208632eb720a43148d06050062b9172ab72"
+  },
+  {
+   "bytes": 10110,
+   "file": "logs/15_9-F-5.RHOB.8b72ed44fb026277.bin.gz",
+   "sha256": "8b72ed44fb0262770e733752bbfe03085f8428c487d928689d10b9b66d7ff6c4"
+  },
+  {
+   "bytes": 34289,
+   "file": "logs/15_9-F-5.RT.8662fe221d3b8c3a.bin.gz",
+   "sha256": "8662fe221d3b8c3aa429bd13d71fb627a95eff4175e2c8698918fe4e29d8044c"
+  },
+  {
+   "bytes": 6932,
+   "file": "logs/15_9-F-5.SW.9bd2e875b17db6fd.bin.gz",
+   "sha256": "9bd2e875b17db6fdb914803060c248a64ea59f4a7d9cf130b1f5eeaa28c28893"
+  },
+  {
+   "bytes": 11093,
+   "file": "logs/15_9-F-5.VSH.2221625655b165ab.bin.gz",
+   "sha256": "2221625655b165abcc8b8c8bedc317668bdfb952dfecc565c35e6835d7bd62f6"
+  },
+  {
+   "bytes": 23153,
+   "file": "logs/15_9-F-5.meta.ac001e3bf5ea7fa1.json",
+   "sha256": "ac001e3bf5ea7fa1afb3f51243424d55c7611a3ba88aff85329579b67eb19da7"
   }
  ],
  "reader": "lasio 0.34 (MIT), engine='normal'",
@@ -2861,6 +3619,9 @@
   "datum_header": 13,
   "datum_inferred": 7,
   "datum_unknown": 11,
+  "dlis_datum_matched": 6,
+  "dlis_files": 6,
+  "dlis_flat_runs_nulled": 14,
   "exported_wellbores": [
    "15/9-F-1 C",
    "15/9-F-11 B",
@@ -2871,7 +3632,7 @@
    "15/9-F-5"
   ],
   "files": 31,
-  "files_written": 75,
+  "files_written": 107,
   "fills_nulled": [
    {
     "curve": "CALI",
@@ -2895,7 +3656,7 @@
   "mnemonics_missing_from_table": [],
   "tie_pass_applicable": 3,
   "tie_pass_ok": 3,
-  "total_bytes": 2838209,
+  "total_bytes": 3887941,
   "unmapped_mnemonics": [
    "ROP5_RM",
    "RS"
@@ -3217,33 +3978,45 @@
     "budget": {
      "budget_bytes": 400000,
      "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
-     "meta_gz_bytes": 2229,
+     "meta_gz_bytes": 4598,
      "pass": true,
      "states": {
       "all_curves_opt_in": {
        "budgeted": false,
-       "bytes": 11338,
-       "files": 3,
+       "bytes": 390148,
+       "files": 12,
        "pass": null
+      },
+      "layer_3d_gr": {
+       "budgeted": true,
+       "bytes": 162448,
+       "files": 3,
+       "pass": true
       },
       "panel_default": {
        "budgeted": true,
-       "bytes": 11338,
-       "files": 3,
+       "bytes": 257574,
+       "files": 5,
+       "pass": true
+      },
+      "panel_default_plus_3d": {
+       "budgeted": true,
+       "bytes": 257574,
+       "files": 5,
        "pass": true
       }
      },
      "unit": "bytes, decimal (400 KB)"
     },
     "curves": [
-     "KLOGH_NEW"
-    ],
-    "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
+     "GR",
+     "VSH"
+    ]
    },
    "excluded_files": [],
-   "meta": "logs/15_9-F-14.meta.c17dab9035687a33.json",
-   "n_curves": 1,
-   "n_files": 1,
+   "meta": "logs/15_9-F-14.meta.f3fe312b60552976.json",
+   "n_curves": 8,
+   "n_files": 3,
    "survey": true,
    "well_id": "15_9-F-14",
    "wellbore": "15/9-F-14"
@@ -3346,33 +4119,45 @@
     "budget": {
      "budget_bytes": 400000,
      "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
-     "meta_gz_bytes": 2235,
+     "meta_gz_bytes": 4948,
      "pass": true,
      "states": {
       "all_curves_opt_in": {
        "budgeted": false,
-       "bytes": 10051,
-       "files": 3,
+       "bytes": 348899,
+       "files": 14,
        "pass": null
+      },
+      "layer_3d_gr": {
+       "budgeted": true,
+       "bytes": 129113,
+       "files": 3,
+       "pass": true
       },
       "panel_default": {
        "budgeted": true,
-       "bytes": 10051,
-       "files": 3,
+       "bytes": 209994,
+       "files": 5,
+       "pass": true
+      },
+      "panel_default_plus_3d": {
+       "budgeted": true,
+       "bytes": 209994,
+       "files": 5,
        "pass": true
       }
      },
      "unit": "bytes, decimal (400 KB)"
     },
     "curves": [
-     "KLOGH_NEW"
-    ],
-    "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
+     "GR",
+     "PHIF"
+    ]
    },
    "excluded_files": [],
-   "meta": "logs/15_9-F-4.meta.60279fcc161cad24.json",
-   "n_curves": 1,
-   "n_files": 1,
+   "meta": "logs/15_9-F-4.meta.64b1aae68aec868c.json",
+   "n_curves": 10,
+   "n_files": 3,
    "survey": true,
    "well_id": "15_9-F-4",
    "wellbore": "15/9-F-4"
@@ -3382,33 +4167,45 @@
     "budget": {
      "budget_bytes": 400000,
      "counted_as": "served .bin.gz arrays + the meta JSON at gzip level 9",
-     "meta_gz_bytes": 2225,
+     "meta_gz_bytes": 5190,
      "pass": true,
      "states": {
       "all_curves_opt_in": {
        "budgeted": false,
-       "bytes": 13022,
-       "files": 3,
+       "bytes": 306251,
+       "files": 15,
        "pass": null
+      },
+      "layer_3d_gr": {
+       "budgeted": true,
+       "bytes": 110058,
+       "files": 3,
+       "pass": true
       },
       "panel_default": {
        "budgeted": true,
-       "bytes": 13022,
-       "files": 3,
+       "bytes": 192174,
+       "files": 5,
+       "pass": true
+      },
+      "panel_default_plus_3d": {
+       "budgeted": true,
+       "bytes": 192174,
+       "files": 5,
        "pass": true
       }
      },
      "unit": "bytes, decimal (400 KB)"
     },
     "curves": [
-     "KLOGH_NEW"
-    ],
-    "note": "no GR in this wellbore's files; default layer is the interpreted curve only"
+     "GR",
+     "PHIF"
+    ]
    },
    "excluded_files": [],
-   "meta": "logs/15_9-F-5.meta.9b616354869d5797.json",
-   "n_curves": 1,
-   "n_files": 1,
+   "meta": "logs/15_9-F-5.meta.ac001e3bf5ea7fa1.json",
+   "n_curves": 11,
+   "n_files": 3,
    "survey": true,
    "well_id": "15_9-F-5",
    "wellbore": "15/9-F-5"

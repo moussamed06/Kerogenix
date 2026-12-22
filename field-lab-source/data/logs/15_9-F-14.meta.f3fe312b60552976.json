@@ -1,0 +1,933 @@
+{
+ "attribution": "Contains data from the Volve field data set, made available by Equinor and the former Volve licence partners",
+ "curves": [
+  {
+   "alias": "GR",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.GR.412191d3b9bbfc63.bin.gz",
+    "gz_bytes": 79378,
+    "gz_sha256": "412191d3b9bbfc633b15d5e32941a75e3b2eda1b78ab2404b65f0a0b6aeff6e8",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "81bfcec477421c33aa17e57d6bbcaaa8291ad473384984443b1ed04cf3b8b7e5"
+   },
+   "depth_range_m": [
+    172.51680000000002,
+    3740.0484
+   ],
+   "file": "input",
+   "fill_nulled": [
+    {
+     "from_md_m": 2758.5924,
+     "n_samples": 128,
+     "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+     "to_md_m": 2777.9472,
+     "value": 27.591999
+    }
+   ],
+   "id": "GR",
+   "interpreter": null,
+   "n": 23474,
+   "null_count": 194,
+   "source_description": "GR:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "GR",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "API",
+   "valid_count": 23280
+  },
+  {
+   "alias": "NPHI",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.NPHI.ccfd708dd4e2d171.bin.gz",
+    "gz_bytes": 15348,
+    "gz_sha256": "ccfd708dd4e2d1710879e34638d40bb72ca257321c327f4a7d227101b91927b1",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "27890ab35771b3209b154172c8af2130f5f09aed9fb19661eb4fd7eca279e470"
+   },
+   "depth_range_m": [
+    2777.9472,
+    3735.9336000000003
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "NPHI",
+   "interpreter": null,
+   "n": 23474,
+   "null_count": 17188,
+   "source_description": "NPHI:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "NPHI",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 6286
+  },
+  {
+   "alias": "RD",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.RD.22601acebac85d69.bin.gz",
+    "gz_bytes": 21528,
+    "gz_sha256": "22601acebac85d6911ee37d6da06eb26c198660765e05284aca6bbf3ef1075a0",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "ed7e789360cf43585847dc9ae269839d462cceb92bdcbd0909c305bfa4b2fc00"
+   },
+   "depth_range_m": [
+    2777.9472,
+    3737.1528000000003
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RD",
+   "interpreter": null,
+   "n": 23474,
+   "null_count": 17179,
+   "source_description": "RD:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "RD",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 6295
+  },
+  {
+   "alias": "RHOB",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.RHOB.a346d9d981d11bb1.bin.gz",
+    "gz_bytes": 16811,
+    "gz_sha256": "a346d9d981d11bb1ac66cf6b16e640beb43da229362eb84ed097f4cbf4f011f9",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "de44466b43e8444992fbea8648ddceb9b0f4afa3acf643f3137131a5e661a270"
+   },
+   "depth_range_m": [
+    2777.9472,
+    3738.6768
+   ],
+   "file": "input",
+   "fill_nulled": null,
+   "id": "RHOB",
+   "interpreter": null,
+   "n": 23474,
+   "null_count": 17169,
+   "source_description": "RHOB:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "RHOB",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "g/cm3",
+   "valid_count": 6305
+  },
+  {
+   "alias": "RT",
+   "class": "measured",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.RT.c0332ed24c439a44.bin.gz",
+    "gz_bytes": 51895,
+    "gz_sha256": "c0332ed24c439a44fe853b88c2a5e8126cbf554c77844aa304374f7d1ece7727",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "1d7fb50b9db60c67f2f16fcb99aa2e0d0c2f312469a82aa6db90d16d25909381"
+   },
+   "depth_range_m": [
+    1038.1488000000002,
+    3737.1528000000003
+   ],
+   "file": "input",
+   "fill_nulled": [
+    {
+     "from_md_m": 2758.5924,
+     "n_samples": 169,
+     "rule": "100 or more identical values in a row, or 20 or more at an end of the curve: padding, set to NaN",
+     "to_md_m": 2784.1956,
+     "value": 5.011
+    }
+   ],
+   "id": "RT",
+   "interpreter": null,
+   "n": 23474,
+   "null_count": 5933,
+   "source_description": "RT:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "RT",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "ohm.m",
+   "valid_count": 17541
+  },
+  {
+   "alias": "KLOGH",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.KLOGH.c764a5f0e8460430.bin.gz",
+    "gz_bytes": 17883,
+    "gz_sha256": "c764a5f0e8460430f5c4b38ae696a40b080140a6b2e59893923c53305dc896ff",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "ddb6d9ce0a783354ef9ea2e1e0a4f198e94d10b2103716ae259d48da86d8fdd1"
+   },
+   "depth_range_m": [
+    2868.4728,
+    3735.9336000000003
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "KLOGH",
+   "interpreter": "Equinor",
+   "n": 23474,
+   "null_count": 17781,
+   "source_description": "KLOGH:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "KLOGH",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "mD",
+   "valid_count": 5693
+  },
+  {
+   "alias": "VSH",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.VSH.f9e9b04805b4454f.bin.gz",
+    "gz_bytes": 16654,
+    "gz_sha256": "f9e9b04805b4454f9c8daf42e773b57203b6f9ea58dfafc1dc798882a324ce6a",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "efe3120bb52b54804dd6616cda4487c1b80860ad87a5e0588ea5372a6e5e6d20"
+   },
+   "depth_range_m": [
+    2868.4728,
+    3735.9336000000003
+   ],
+   "file": "output",
+   "fill_nulled": null,
+   "id": "VSH",
+   "interpreter": "Equinor",
+   "n": 23474,
+   "null_count": 17781,
+   "source_description": "VSH:UNKNOWN:rC:NONE:v1",
+   "source_mnemonic": "VSH",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "v/v_decimal",
+   "valid_count": 5693
+  },
+  {
+   "alias": "KLOGH_NEW",
+   "class": "interpreted",
+   "data": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.KLOGH_NEW.fb02748466493a4d.bin.gz",
+    "gz_bytes": 4829,
+    "gz_sha256": "fb02748466493a4d0460074630435e10c29b9737c3dcbca9710838c3d7876009",
+    "n": 1364,
+    "raw_bytes": 5456,
+    "raw_sha256": "3fe3e866aff92aa873ddde66572e0f6efaa5cc87393c32f694c8cb819375bacd"
+   },
+   "depth_range_m": [
+    3000.4814,
+    3208.2026
+   ],
+   "file": "klogh",
+   "fill_nulled": null,
+   "id": "KLOGH_NEW",
+   "interpreter": "Equinor",
+   "n": 1364,
+   "null_count": 0,
+   "source_description": "v1",
+   "source_mnemonic": "KLOGH_NEW",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "unit": "UNKNOWN",
+   "valid_count": 1364
+  }
+ ],
+ "curves_not_exported": {
+  "curves": [
+   "BVW",
+   "CARB_FLAG",
+   "COAL_FLAG",
+   "DRHO",
+   "DT",
+   "DTS",
+   "PEF",
+   "RS",
+   "SAND_FLAG"
+  ],
+  "reason": "no track draws them; audited in logs-checks.json"
+ },
+ "default_layer": {
+  "curves": [
+   "GR",
+   "VSH"
+  ]
+ },
+ "depth": "MD in metres, RKB (Equinor datum 54.9 m above MSL)",
+ "excluded_files": [],
+ "files": [
+  {
+   "bytes": 1285000,
+   "datum": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.653, against 0.486 at 0.9 m)",
+    "header_key": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.DEPTH-input.2bcdd150ebdaddda.bin.gz",
+    "gz_bytes": 78472,
+    "gz_sha256": "2bcdd150ebdadddad15be057ee34ecac575e706bdcb593950f64a01d01c52e7a",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "a5e3c01193be9019f632bd776f51eb19a9fc67bd23adc04ff3eaa973f5d5e64b",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "0.1 in",
+   "first_nonnull_depth_m": 172.51680000000002,
+   "kind": "input",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_INPUT_1.DLIS",
+   "las_well": "15/9-F-14",
+   "last_nonnull_depth_m": 3740.0484,
+   "sha256": "3454ec45727f3d81547d41a8063cffee6fb62b9f6a7a79ec3dc47a025b69d76d",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "input",
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      172.5168,
+      117.617,
+      2.495,
+      1.131
+     ],
+     [
+      321.564,
+      266.642,
+      4.589,
+      -0.052
+     ],
+     [
+      470.6112,
+      415.44,
+      12.573,
+      -1.419
+     ],
+     [
+      619.6584,
+      564.323,
+      17.066,
+      -5.323
+     ],
+     [
+      768.7056,
+      713.366,
+      17.745,
+      -5.584
+     ],
+     [
+      917.7528,
+      862.413,
+      18.272,
+      -4.81
+     ],
+     [
+      1066.8,
+      1011.46,
+      18.397,
+      -4.162
+     ],
+     [
+      1215.8472,
+      1160.507,
+      18.203,
+      -3.624
+     ],
+     [
+      1364.8944,
+      1309.554,
+      18.298,
+      -3.163
+     ],
+     [
+      1513.9416,
+      1458.592,
+      18.683,
+      -2.894
+     ],
+     [
+      1662.9888,
+      1607.639,
+      18.878,
+      -2.584
+     ],
+     [
+      1812.036,
+      1756.686,
+      18.535,
+      -2.235
+     ],
+     [
+      1961.0832,
+      1905.733,
+      18.094,
+      -2.063
+     ],
+     [
+      2110.2828,
+      2054.933,
+      17.725,
+      -2.224
+     ],
+     [
+      2259.33,
+      2203.244,
+      21.781,
+      -14.547
+     ],
+     [
+      2408.3772,
+      2349.683,
+      33.192,
+      -39.225
+     ],
+     [
+      2557.4244,
+      2489.991,
+      64.983,
+      -76.246
+     ],
+     [
+      2706.4716,
+      2614.321,
+      131.645,
+      -123.052
+     ],
+     [
+      2855.5188,
+      2725.832,
+      213.582,
+      -177.996
+     ],
+     [
+      3004.566,
+      2807.097,
+      320.196,
+      -241.287
+     ],
+     [
+      3153.6132,
+      2858.42,
+      451.269,
+      -288.539
+     ],
+     [
+      3302.6604,
+      2887.272,
+      595.439,
+      -310.812
+     ],
+     [
+      3451.7076,
+      2933.393,
+      736.53,
+      -320.965
+     ],
+     [
+      3600.7548,
+      3007.528,
+      865.158,
+      -320.355
+     ],
+     [
+      3749.802,
+      3103.623,
+      978.848,
+      -313.04
+     ]
+    ],
+    "note": "path of data/field.json (EDM definitive survey, checked at G5); TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the well points of field.json, linear in MD",
+    "surveyed_md_range_m": [
+     145.9,
+     3750.0
+    ]
+   }
+  },
+  {
+   "bytes": 908852,
+   "datum": {
+    "datum": "matched: same depths as the KLOGH_NEW file, Equinor 54.9 m (G2)",
+    "evidence": "the header gives no drill-floor elevation; KLOGH agrees best with the accepted KLOGH_NEW at a shift of -0.05 m (correlation 0.653, against 0.486 at 0.9 m)",
+    "header_key": null,
+    "status": "matched",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.DEPTH-output.2bcdd150ebdaddda.bin.gz",
+    "gz_bytes": 78472,
+    "gz_sha256": "2bcdd150ebdadddad15be057ee34ecac575e706bdcb593950f64a01d01c52e7a",
+    "n": 23474,
+    "raw_bytes": 93896,
+    "raw_sha256": "a5e3c01193be9019f632bd776f51eb19a9fc67bd23adc04ff3eaa973f5d5e64b",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "0.1 in",
+   "first_nonnull_depth_m": 2868.4728,
+   "kind": "output",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+   "las_well": "15/9-F-14",
+   "last_nonnull_depth_m": 3749.802,
+   "sha256": "7425c154dc7200360196f169c464b0397af064377c1162d8be246c6af6988e71",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "output",
+   "tie": {
+    "applies": false,
+    "pass": null,
+    "source": null,
+    "status": "not used: the depths are checked against KLOGH_NEW"
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      172.5168,
+      117.617,
+      2.495,
+      1.131
+     ],
+     [
+      321.564,
+      266.642,
+      4.589,
+      -0.052
+     ],
+     [
+      470.6112,
+      415.44,
+      12.573,
+      -1.419
+     ],
+     [
+      619.6584,
+      564.323,
+      17.066,
+      -5.323
+     ],
+     [
+      768.7056,
+      713.366,
+      17.745,
+      -5.584
+     ],
+     [
+      917.7528,
+      862.413,
+      18.272,
+      -4.81
+     ],
+     [
+      1066.8,
+      1011.46,
+      18.397,
+      -4.162
+     ],
+     [
+      1215.8472,
+      1160.507,
+      18.203,
+      -3.624
+     ],
+     [
+      1364.8944,
+      1309.554,
+      18.298,
+      -3.163
+     ],
+     [
+      1513.9416,
+      1458.592,
+      18.683,
+      -2.894
+     ],
+     [
+      1662.9888,
+      1607.639,
+      18.878,
+      -2.584
+     ],
+     [
+      1812.036,
+      1756.686,
+      18.535,
+      -2.235
+     ],
+     [
+      1961.0832,
+      1905.733,
+      18.094,
+      -2.063
+     ],
+     [
+      2110.2828,
+      2054.933,
+      17.725,
+      -2.224
+     ],
+     [
+      2259.33,
+      2203.244,
+      21.781,
+      -14.547
+     ],
+     [
+      2408.3772,
+      2349.683,
+      33.192,
+      -39.225
+     ],
+     [
+      2557.4244,
+      2489.991,
+      64.983,
+      -76.246
+     ],
+     [
+      2706.4716,
+      2614.321,
+      131.645,
+      -123.052
+     ],
+     [
+      2855.5188,
+      2725.832,
+      213.582,
+      -177.996
+     ],
+     [
+      3004.566,
+      2807.097,
+      320.196,
+      -241.287
+     ],
+     [
+      3153.6132,
+      2858.42,
+      451.269,
+      -288.539
+     ],
+     [
+      3302.6604,
+      2887.272,
+      595.439,
+      -310.812
+     ],
+     [
+      3451.7076,
+      2933.393,
+      736.53,
+      -320.965
+     ],
+     [
+      3600.7548,
+      3007.528,
+      865.158,
+      -320.355
+     ],
+     [
+      3749.802,
+      3103.623,
+      978.848,
+      -313.04
+     ]
+    ],
+    "note": "path of data/field.json (EDM definitive survey, checked at G5); TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the well points of field.json, linear in MD",
+    "surveyed_md_range_m": [
+     145.9,
+     3750.0
+    ]
+   }
+  },
+  {
+   "bytes": 42241,
+   "datum": {
+    "datum": "inferred: Equinor 54.9 m (G2)",
+    "evidence": "no kelly-bushing / drill-floor elevation in the header; first sample -0.119 m from Hugin Fm. VOLVE Top (3000.6 m MD RKB, Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json))",
+    "header_key": null,
+    "status": "inferred",
+    "value_m": 54.9
+   },
+   "depth": {
+    "dtype": "float32-le",
+    "encoding": "gzip",
+    "file": "logs/15_9-F-14.DEPTH-klogh.e3bbc0e182b75561.bin.gz",
+    "gz_bytes": 4280,
+    "gz_sha256": "e3bbc0e182b755614b078dc41aa407bc5d560a6007d0157ea99052a9a50e03b4",
+    "n": 1364,
+    "raw_bytes": 5456,
+    "raw_sha256": "b42fe428ba4d54ae86557bb7a6f511412bf168a920e43b6878ce5a552f7d6d78",
+    "role": "depth (MD RKB, metres) shared by the curves of this file"
+   },
+   "depth_unit_source": "M",
+   "first_nonnull_depth_m": 3000.4814,
+   "kind": "klogh",
+   "las_path": "Well_logs/05.PETROPHYSICAL INTERPRETATION/15_9-F-14/geomod09/NO_15_9-F-14_KLOGH_NEW.las",
+   "las_well": "NO_15/9-F-14",
+   "last_nonnull_depth_m": 3208.2026,
+   "sha256": "06edfb89996834e0bfc67ccf45c52fbd57a37bba25edea43edd718c45d9fbe8d",
+   "step_header_m": 0.1524,
+   "step_irregular": false,
+   "step_observed_m": {
+    "max": 0.1524,
+    "median": 0.1524,
+    "min": 0.1524
+   },
+   "tag": "klogh",
+   "tie": {
+    "applies": false,
+    "first": {
+     "delta_md_m": -0.119,
+     "delta_tvdss_m": -0.049,
+     "depth_m": 3000.4814,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3000.6
+    },
+    "last": {
+     "delta_md_m": 207.603,
+     "delta_tvdss_m": 65.213,
+     "depth_m": 3208.2026,
+     "pick": "Hugin Fm. VOLVE Top",
+     "pick_md_rkb_m": 3000.6
+    },
+    "n_unflagged_picks": 1,
+    "pass": null,
+    "source": "Well_picks_Volve_v1.dat (Hugin Top/Base; hugin_picks_md.json)",
+    "status": "tied",
+    "tol_m": 1.5,
+    "within_tol_at_one_end": true
+   },
+   "trajectory": {
+    "check_columns": [
+     "md_rkb_m",
+     "tvdss_m",
+     "scene_x_m",
+     "scene_z_m"
+    ],
+    "check_points": [
+     [
+      3000.4814,
+      2805.408,
+      316.895,
+      -239.576
+     ],
+     [
+      3009.1682,
+      2808.999,
+      323.914,
+      -243.215
+     ],
+     [
+      3017.855,
+      2812.591,
+      330.933,
+      -246.854
+     ],
+     [
+      3026.3894,
+      2816.12,
+      337.829,
+      -250.429
+     ],
+     [
+      3035.0762,
+      2819.587,
+      345.008,
+      -253.844
+     ],
+     [
+      3043.763,
+      2822.805,
+      352.506,
+      -256.814
+     ],
+     [
+      3052.4498,
+      2826.024,
+      360.004,
+      -259.785
+     ],
+     [
+      3061.1366,
+      2829.242,
+      367.502,
+      -262.755
+     ],
+     [
+      3069.671,
+      2832.404,
+      374.868,
+      -265.673
+     ],
+     [
+      3078.3578,
+      2835.391,
+      382.575,
+      -268.317
+     ],
+     [
+      3087.0446,
+      2838.248,
+      390.398,
+      -270.777
+     ],
+     [
+      3095.7314,
+      2841.105,
+      398.222,
+      -273.238
+     ],
+     [
+      3104.4182,
+      2843.962,
+      406.045,
+      -275.698
+     ],
+     [
+      3112.9526,
+      2846.747,
+      413.743,
+      -278.102
+     ],
+     [
+      3121.6394,
+      2849.242,
+      421.76,
+      -280.332
+     ],
+     [
+      3130.3262,
+      2851.736,
+      429.776,
+      -282.562
+     ],
+     [
+      3139.013,
+      2854.231,
+      437.793,
+      -284.793
+     ],
+     [
+      3147.5474,
+      2856.682,
+      445.669,
+      -286.984
+     ],
+     [
+      3156.2342,
+      2859.044,
+      453.745,
+      -289.124
+     ],
+     [
+      3164.921,
+      2861.114,
+      461.954,
+      -291.063
+     ],
+     [
+      3173.6078,
+      2863.183,
+      470.162,
+      -293.003
+     ],
+     [
+      3182.2946,
+      2865.252,
+      478.371,
+      -294.942
+     ],
+     [
+      3190.829,
+      2867.286,
+      486.435,
+      -296.848
+     ],
+     [
+      3199.5158,
+      2869.051,
+      494.778,
+      -298.457
+     ],
+     [
+      3208.2026,
+      2870.67,
+      503.186,
+      -299.907
+     ]
+    ],
+    "note": "path of data/field.json (EDM definitive survey, checked at G5); TVDSS positive down; scene_x east, scene_z south from the scene origin",
+    "status": "not exported per sample: the browser interpolates the well points of field.json, linear in MD",
+    "surveyed_md_range_m": [
+     145.9,
+     3750.0
+    ]
+   }
+  }
+ ],
+ "id": "logs_15_9-F-14",
+ "licence": "Equinor Open Data Licence (Volve)",
+ "schema": 1,
+ "survey": null,
+ "url": "https://www.equinor.com/energy/volve-data-sharing",
+ "well_id": "15_9-F-14",
+ "wellbore": "15/9-F-14"
+}

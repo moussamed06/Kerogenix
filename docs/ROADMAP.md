@@ -73,7 +73,7 @@ First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2
 
 - **Casing drawings:** built, 22 Dec, for all seven wells: [`field-lab/m2/M2b-casing-report.md`](field-lab/m2/M2b-casing-report.md). Approved 22 Dec.
 - **Completion drawings:** built, 22 Dec, for all seven wells: tubing, valves, packers, gauges, perforations with dates, later plugs: [`field-lab/m2/M2c-completion-report.md`](field-lab/m2/M2c-completion-report.md). Approved 22 Dec.
-- **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Waiting for approval. F-14, F-4 and F-5 have one curve only; the rest needs six DLIS files (decision M2d-D1).
+- **Log tracks:** built, 22 Dec, for all seven wells, with the 3D perforations brought into line: [`field-lab/m2/M2d-log-tracks-report.md`](field-lab/m2/M2d-log-tracks-report.md). Approved 22 Dec, with six more files (DLIS) that give F-14, F-4 and F-5 full tracks too: built the same day.
 - **Formation tops per well** in the well panel: built, 22 Dec. More guided tours: open.
 - **Depends on:** the M1 data pipeline and the G4.5c datum gate.
 
@@ -127,5 +127,5 @@ What I will do in M4:
 | Simulation budgets after the pilot | Decided 21 Dec (G45d-D3) |
 | Location map (D-M1) | Default only, approved in advance 21 Dec |
 | G5 scope amendment (D-G5) | Approved in advance 21 Dec |
-| DLIS reader | M2 |
+| DLIS reader | Decided 22 Dec (M2d-D1): own reader, no LGPL code |
 | Accounts and backend; seismic compute cost | M4 |
