@@ -245,10 +245,11 @@ PP.lang=function(){
  rel=rel.replace(new RegExp('^('+codes.join('|')+')/'),'');
  var cur=PP.LANGS.filter(function(x){return x.l===LANG})[0]||PP.LANGS[1],id='lang-col';
  var w=document.createElement('div');w.className='lang-sw';w.setAttribute('dir','ltr');
+ var only=r.getAttribute('data-langs');only=only&&only.split(' '); /* data-langs="en" on <html>: a page not translated yet */
  var items=PP.LANGS.map(function(x){
   var me=x.l===LANG,href=me?'#':base+(x.l==='en'?'':x.l+'/')+rel+location.hash;
   var inner=PP.rockIcon(x.l)+'<b class="lc-code">'+x.code+'</b><span class="lc-txt"><span class="lc-name">'+x.name+'</span><span class="lc-rock">'+x.rock+'</span></span>';
-  if(!x.on)return '<li class="lc-off" lang="'+x.l+'"><span class="lc-row" aria-disabled="true">'+inner+'<i class="lc-soon">'+PP.t.soon+'</i></span></li>';
+  if(!x.on||only&&only.indexOf(x.l)<0)return '<li class="lc-off" lang="'+x.l+'"><span class="lc-row" aria-disabled="true">'+inner+'<i class="lc-soon">'+PP.t.soon+'</i></span></li>';
   return '<li lang="'+x.l+'"><a class="lc-row" href="'+href+'" hreflang="'+x.l+'" data-l="'+x.l+'"'+(me?' aria-current="true"':'')+'>'+inner+'</a></li>'}).join('');
  w.innerHTML='<button type="button" class="lang-btn" aria-expanded="false" aria-controls="'+id+'" title="'+cur.name+': '+cur.rock+'">'+PP.rockIcon(cur.l)+'<span'+(cur.l==='ar'?' lang="ar"':'')+'>'+cur.code+'</span><span class="vh">'+PP.t.lang+': '+cur.name+'</span><i class="lang-caret" aria-hidden="true"></i></button>'+
   '<div class="lang-pop" id="'+id+'" hidden><p class="lang-k mono">'+PP.t.lang+'</p><ul class="lang-col" aria-label="'+PP.t.lang+'">'+items+'</ul></div>';
@@ -292,6 +293,8 @@ PP.searchIndex=function(){
  /* Sheet 11.1 (flashcards) has no menu item, so it is listed here */
  add('page',PP.pick({en:'Glossary flashcards',fr:'Fiches de révision du glossaire',de:'Lernkarten zum Glossar',es:'Tarjetas del glosario',ar:'البطاقات التعليمية للمسرد'}),
   PP.pick({en:'Study with flashcards',fr:'Réviser avec les fiches',de:'Mit Lernkarten üben',es:'Estudiar con tarjetas',ar:'ادرس بالبطاقات التعليمية'}),'flashcards spaced repetition',pre+'flashcards.html');
+ /* Sheet 09.1 (the CO2 scenes) is in English only and has no menu item */
+ if(L==='en')add('page','CO2 injection and the risks of oil','Three interactive scenes','EOR CCS carbon storage spill flare methane earthquakes groundwater',pre+'co2-and-oil.html');
  var sp=D('data/specialties.json'),spName={};
  ((sp&&sp.specialties)||[]).forEach(function(s){spName[s.id]=s.name;add('spec',s.name,s.summary,(s.what_you_do||[]).join(' '),pre+'specialties/'+s.id+'.html')});
  var to=D('data/tools.json');

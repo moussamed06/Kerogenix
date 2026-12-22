@@ -3,6 +3,7 @@
   <url><loc>https://kerogenix.vercel.app/ai.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/book.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/calculators.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/co2-and-oil.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/countries.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/flashcards.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/future.html</loc></url>
@@ -204,4 +205,13 @@
   <url><loc>https://kerogenix.vercel.app/ar/book/index.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/field-lab/index.html</loc></url>
   <url><loc>https://kerogenix.vercel.app/journey/index.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/field-key.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/field.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/index.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/logs-key.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/logs.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/shoot-key.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/shoot.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/well-key.html</loc></url>
+  <url><loc>https://kerogenix.vercel.app/lessons/well.html</loc></url>
 </urlset>

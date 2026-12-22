@@ -26,6 +26,7 @@ import { LocationPanel, useLocationData } from './location'
 import { LogsPanel } from './logs'
 import { FieldLegend, PlanSheet, ProductionPanel, TimeControl, useField, WellFacts, WellSelect } from './field'
 import { CardsPanel, CheckPanel, SourcesPanel, Tour, TOURS, type Stage, type TourAt } from './learn'
+import { CallPanel, type Choice } from './call'
 import { FieldWells, wellColour } from '../scene/Wells'
 import { DEFAULT_MONTH, drawn, wellState, type WellId } from '../data/field'
 
@@ -185,6 +186,17 @@ export function App() {
   const [well, setWell] = useState<WellId>('F-12')
   const [who, setWho] = useState<WellId | 'field'>('field')
   const [open, setOpen] = useState<Record<'production' | 'cards' | 'check' | 'sources', boolean>>(() => ({ production: params.get('production') === '1', cards: params.get('cards') === '1', check: params.get('check') === '1', sources: params.get('sources') === '1' }))
+  const [callOpen, setCallOpen] = useState(() => ['1', '2'].includes(params.get('call') ?? ''))
+  const callKept = useRef<Choice | null>(null) // the choice survives closing the panel
+  useEffect(() => { // Opening the exercise goes to its heading. The lab above may still be loading and change height, so the heading is held in place until two seconds after the exercise is there, or until the visitor scrolls or acts.
+    const h = callOpen ? document.getElementById('call-h') : null; if (!h) return
+    let t = 0
+    const go = () => { h.scrollIntoView({ block: 'start', behavior: 'instant' }); if (!t && document.querySelector('[data-call-equinor], #call-panel [role=alert]')) t = window.setTimeout(stop, 2000) }
+    const stop = () => { ro.disconnect(); clearTimeout(t); for (const e of ACTS) removeEventListener(e, stop) }
+    const ro = new ResizeObserver(go), ACTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+    go(); h.focus({ preventScroll: true }); ro.observe(document.body); for (const e of ACTS) addEventListener(e, stop, { passive: true })
+    return stop
+  }, [callOpen])
   const [card, setCard] = useState('reservoir')
   const [step, setStep] = useState<TourAt | null>(() => { const t = TOURS.find((x) => x.id === (params.get('tour') ?? 'field')), s = Number(params.get('step')); return t && Number.isInteger(s) && s >= 1 && s <= t.steps.length ? { tour: t.id, at: s - 1 } : null })
   const stage = step ? TOURS.find((t) => t.id === step.tour)!.steps[step.at].stage : null
@@ -251,7 +263,7 @@ export function App() {
 
   const logsPanel = <LogsPanel scenePicks={scene?.picks.value ?? null} wells={field?.value.wells ?? null} completion={shotData.status === 'ready' ? shotData.data.value.wells : null} start={stage?.log?.well ?? well} shotsFailed={shotData.status === 'error'} stage={stage?.log} />
 
-  return (
+  return (<>
     <div className={'fl-grid' + (logsOpen || simChartOpen || open.production ? ' logs-open' : '')}>
       {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} plan={field && <PlanSheet f={field.value} month={mi} well={well} />} /> : (
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-probing={probing} data-tier={tier} tabIndex={0} role="group"
@@ -314,6 +326,8 @@ export function App() {
       <aside className="fl-side" aria-label="Field lab controls and inspector">
         {step === null ? <div className="fl-tours" role="group" aria-label="Guided tours">
           {TOURS.map((t, i) => <button key={t.id} type="button" id={`tour-start${i ? '-' + t.id : ''}`} className={'btn fl-drawbtn' + (i ? '' : ' p')} onClick={() => setStep({ tour: t.id, at: 0 })}>Tour: {t.name[0].toLowerCase() + t.name.slice(1)}</button>)}
+          <button type="button" id="call-start" className="btn fl-drawbtn" aria-expanded={callOpen} aria-controls="call-panel" onClick={() => setCallOpen((o) => !o)}>{callOpen ? 'Close the exercise (F-12)' : 'You make the call: where would you shoot?'}</button>
+          <a className="btn fl-drawbtn" id="lessons-link" href="../lessons/index.html">For teachers: lesson sheets</a>
         </div>
           : <Tour tour={step.tour} at={step.at} wells={field?.value.wells} go={(i) => setStep({ tour: step.tour, at: i })} shown={!draw}
               close={() => { const id = `tour-start${step.tour === 'field' ? '' : '-' + step.tour}`; setStep(null); setTimeout(() => document.getElementById(id)?.focus(), 0) }}>{stage?.log && logsPanel}</Tour>}
@@ -396,5 +410,6 @@ export function App() {
         <p className="mono fl-note">Scene date {sceneDate} · ED50 / UTM 31N · metres · tube widths not to scale</p>
       </aside>
     </div>
-  )
+    {callOpen && <CallPanel field={fieldData} shots={shotData} kept={callKept.current} keep={(c) => { callKept.current = c }} close={() => { setCallOpen(false); setTimeout(() => document.getElementById(step ? 'tour-h' : 'call-start')?.focus(), 0) }} />}
+    </>)
 }

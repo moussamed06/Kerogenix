@@ -1,8 +1,9 @@
 # PetroBowl practice: how to write questions
 
-For the Academic Author. The page is `petrobowl.html` (Sheet 13B) in all five languages. It has two games:
+For the Academic Author. The page is `petrobowl.html` (Sheet 13B) in all five languages. It has three games:
 
 - **Toss-up round** (`#pb-app`): the question is revealed word by word, the student buzzes, says the answer aloud, sees the model answer and marks "I got it" (+10) or "I missed it" (−5). No buzz is 0.
+- **Two teams** (`#pb-teams`): a match on one device, with the same toss-ups. The first team to buzz answers; then the other team has 5 s to buzz with a different answer; then the model answer is shown. +10 or −5 for each team, and sudden death after a tie. The questions left over after the chosen number are kept for sudden death, so a match on all questions can end in a draw. Checked by `tools/test-petrobowl.js`.
 - **Extra practice** (`#pb-extra`): bonus and calculation questions. No buzzer; the whole question shows at once with a timer, then the student marks the answer. No penalty.
 
 There is no multiple choice. The format below is the one in the Academic Author's first set (`petrobowl/petrobowl.json`, 11 Dec 2026), so its `questions` array can be pasted in as it is.
