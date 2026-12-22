@@ -1,6 +1,6 @@
 // Drawing mode (plan section 6): a static, true-scale section through well F-12, used only when
 // WebGL2 is missing, the context is lost twice, the start-up frame-rate probe fails, or the user asks.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Grid } from '../data/scene'
 import type { LabelledScene } from '../data/access'
 
@@ -55,7 +55,7 @@ export function spread(ds: number[], gap: number, max: number): number[] {
   return y
 }
 
-export function Drawing({ scene, reason, onRetry }: { scene: LabelledScene | null; reason: DrawReason; onRetry: (() => void) | null }) {
+export function Drawing({ scene, reason, onRetry, plan }: { scene: LabelledScene | null; reason: DrawReason; onRetry: (() => void) | null; plan?: ReactNode }) {
   const sec = useMemo(() => {
     if (!scene) return null
     const pts = scene.well.value.points, end = pts[pts.length - 1], len = Math.hypot(end[0], end[2])
@@ -113,6 +113,7 @@ export function Drawing({ scene, reason, onRetry }: { scene: LabelledScene | nul
           </figcaption>
         </figure>
       ) : <p className="serif">The scene data did not load, so the drawing cannot be shown.</p>}
+      {plan}
     </div>
   )
 }

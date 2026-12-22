@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-22T00:06:52.067Z",
+ "renderer": "SwiftShader (software GL)",
+ "hosts": [
+  "127.0.0.1:8841",
+  "fonts.googleapis.com",
+  "fonts.gstatic.com",
+  "www.spe.org",
+  "thumb.wikimedia.org",
+  "iadc.org",
+  "www.iogp.org",
+  "www.iwcf.org",
+  "nebosh.org.uk",
+  "worldoil.com"
+ ],
+ "js_gzip_bytes": 382414,
+ "js_budget_gzip_bytes": 460800,
+ "cost": {
+  "tour-wells": {
+   "draw_calls": 47,
+   "triangles": 122729,
+   "transfer_gzip_bytes": 1240205,
+   "errors": []
+  },
+  "tour-rock": {
+   "draw_calls": 43,
+   "triangles": 69609,
+   "transfer_gzip_bytes": 1247325,
+   "errors": []
+  },
+  "tour-model": {
+   "draw_calls": 42,
+   "triangles": 83377,
+   "transfer_gzip_bytes": 1681547,
+   "errors": []
+  },
+  "tour-ship": {
+   "draw_calls": 26,
+   "triangles": 92523,
+   "transfer_gzip_bytes": 1246227,
+   "errors": []
+  },
+  "wells-2008": {
+   "draw_calls": 64,
+   "triangles": 115919,
+   "transfer_gzip_bytes": 1246227,
+   "errors": []
+  },
+  "wells-2014": {
+   "draw_calls": 68,
+   "triangles": 132323,
+   "transfer_gzip_bytes": 1247325,
+   "errors": []
+  },
+  "tier1-2014": {
+   "draw_calls": 50,
+   "triangles": 120827,
+   "transfer_gzip_bytes": 1240205,
+   "errors": []
+  },
+  "phone-tour": {
+   "draw_calls": 27,
+   "triangles": 59073,
+   "transfer_gzip_bytes": 1246227,
+   "errors": []
+  },
+  "phone-2014": {
+   "draw_calls": 50,
+   "triangles": 120827,
+   "transfer_gzip_bytes": 1047081,
+   "errors": []
+  },
+  "production": {
+   "transfer_gzip_bytes": 1250759,
+   "errors": []
+  },
+  "plan": {
+   "transfer_gzip_bytes": 1241303,
+   "errors": []
+  },
+  "production-dark": {
+   "transfer_gzip_bytes": 1250759,
+   "errors": []
+  }
+ }
+}

@@ -128,6 +128,24 @@
 .fl-geo-w + .fl-geo-w { border-top: 1px dashed var(--edge); padding-top: 8px }
 .fl-unit-note { color: var(--sec) }
 .fl-bur { margin: 8px 0 0 }
+/* Location map (G4.5e) */
+.fl-loc-svg { display: block; width: 100%; height: auto; background: var(--bg); border: 1px solid var(--ink); box-sizing: border-box }
+.fl-loc-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round }
+.fl-loc-svg .land { fill: color-mix(in srgb, var(--ink) 9%, var(--bg)); stroke: var(--sec); stroke-width: .6; fill-rule: evenodd }
+.fl-loc-svg .land-name { stroke: color-mix(in srgb, var(--ink) 9%, var(--bg)) }
+.fl-loc-svg .sea { fill: var(--sec); font-style: italic }
+.fl-loc-svg .name { font-weight: 600 }
+.fl-loc-svg .dist { stroke: var(--sec); stroke-width: .9; stroke-dasharray: 3 3 }
+.fl-loc-svg .end { fill: var(--ink) }
+.fl-loc-svg .spot { fill: var(--blue); stroke: var(--bg); stroke-width: 1.5 }
+.fl-loc-svg .field { fill: color-mix(in srgb, var(--ink) 9%, var(--bg)); stroke: var(--ink); stroke-width: 1.2; fill-rule: evenodd }
+.fl-loc-svg .block { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 5 3 }
+.fl-loc-svg .scale path, .fl-loc-svg .north path { fill: none; stroke: var(--ink); stroke-width: 1.2 }
+.fl-loc-lead { margin: 0 0 8px; font-size: 14px; line-height: 1.45 }
+.fl-loc-src { list-style: none;  margin: 8px 0 0; padding: 0; font-size: 10.5px; color: var(--pale) }
+.fl-loc-src li { text-transform: none; letter-spacing: 0; display: flex; gap: 8px; margin: 6px 0 }
+.fl-loc-src b { font-weight: 500; color: var(--ink) }
+.fl-loc-src i { margin-top: 3px }
 .fl-bur-svg { display: block; width: 100%; height: auto; background: var(--chalk) }
 .fl-bur-svg text { font-family: var(--mono, monospace); fill: var(--ink); font-size: 9px }
 .fl-bur-svg .grid { stroke: var(--edge); stroke-width: .6 }
@@ -191,9 +209,10 @@
 .fl-simov.with-ve { top: 50px }
 .fl-simov .fl-sim { margin: 0; background: var(--bg); color: var(--ink) }
 .fl-simctl { margin: 0 0 8px 28px }
-.fl-simstep { border: 0; padding: 0; margin: 0 }
-.fl-simstep legend { padding: 0 }
 .fl-simctl .fl-chk, .fl-simctl .fl-note { text-transform: none; letter-spacing: 0; margin-top: 4px }
+.fl-simd { display: block }
+.fl-simd input { display: block; width: 100%; min-height: 24px; margin: 4px 0; accent-color: var(--ink) }
+.fl-simk { display: block }
 .fl-simk select { margin-left: 6px; min-height: 44px; font: inherit; max-width: 100% }
 .fl-lg .fl-sim { margin: 6px 0 }
 .fl-simc { border-top: 1px solid var(--ink); margin-top: 12px }
@@ -218,3 +237,43 @@
 .fl-sc-svg .dot.meas { fill: var(--ink) }
 .fl-sc-svg .dot.sim { fill: var(--sim) }
 .fl-sc-well + .fl-sc-well { border-top: 1px dashed var(--edge); padding-top: 8px; margin-top: 10px }
+
+/* G5: production month, charts, tour, cards, questions, sources */
+.fl-time { border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); padding: 8px 0; margin: 8px 0 }
+.fl-time .btn, .fl-card .btn { cursor: pointer; margin: 4px 0 }
+.fl-qs { border: 0; padding: 0; margin: 6px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 10px }
+.fl-sc-svg.fl-fc { cursor: pointer }
+.fl-sc-svg .crv.scen { stroke: var(--orange); stroke-width: 2; stroke-dasharray: 6 4 }
+.fl-sc-svg .now { stroke: var(--blue); stroke-width: 1.2 }
+.fl-sc-svg .now-d { fill: var(--blue); stroke: var(--chalk); stroke-width: 1.5 }
+.fl-sc-fig figcaption b { color: var(--ink); font-weight: 500 }
+.fl-scen { border: 1px dashed var(--orange); padding: 8px 10px; margin: 8px 0 }
+.fl-scen p { margin: 0 0 4px; font-size: 13px }
+.fl-scen ul { margin: 0; padding-left: 16px }
+.fl-tour { border: 1px solid var(--ink); padding: 12px 14px; margin-bottom: 12px; background: var(--bg) }
+.fl-tour h2 { margin: 4px 0 6px; font-size: 20px; line-height: 1.2; outline-offset: 4px }
+.fl-tour .serif { font-size: 15px; line-height: 1.5; margin: 6px 0 }
+.fl-tour .btn[disabled] { opacity: .45; cursor: default }
+.fl-card h3 { margin: 10px 0 4px; font-size: 18px }
+.fl-card h4 { margin: 10px 0 2px; font-size: 11px; font-weight: 500; color: var(--sec) }
+.fl-card .serif, .fl-q .serif { font-size: 14.5px; line-height: 1.5; margin: 0 }
+.fl-q { border: 0; border-top: 1px solid var(--edge); padding: 10px 0; margin: 0 }
+.fl-q legend { padding: 10px 0 4px; font-size: 15px; float: left; width: 100% }
+.fl-q .fl-chk { clear: both }
+.fl-ans { min-height: 1.5em }
+.fl-srcs { list-style: none; margin: 6px 0; padding: 0; font-size: 12px; line-height: 1.45 }
+.fl-srcs li { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid var(--edge) }
+.fl-srcs li > i { margin-top: 3px; flex: none }
+.fl-srcs b { font-weight: 500 }
+.fl-credit { color: var(--sec) }
+.fl-plan { margin-top: 18px }
+.fl-loc-svg .pw { fill: none; stroke: var(--sec); stroke-width: 1.4 }
+.fl-loc-svg .pw.prod { stroke: var(--ink) }
+.fl-loc-svg .pw.inj { stroke: var(--blue); stroke-dasharray: 9 4 }
+.fl-loc-svg .pw.idle { stroke-dasharray: 1.5 3 }
+.fl-loc-svg .pw.sel { stroke-width: 2.6 }
+.fl-tour .serif, .fl-card .serif, .fl-q .serif, .fl-q legend, .fl-scen p { color: var(--ink) }
+#sources-panel > .serif { font-size: 14.5px; line-height: 1.5; color: var(--ink) }
+.fl-q .fl-chk input { flex: none }
+.fl-plan svg { grid-column: 1 / -1; max-width: 620px }
+#tour-start { margin-bottom: 10px }

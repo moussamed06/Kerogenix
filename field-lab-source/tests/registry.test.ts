@@ -1,10 +1,11 @@
 // G4.5-0 governance (D-G3a/b/c): the registry is the single source of classes; registry.json is generated from it.
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { CLASSES, derive, FAULTS_VERSION, THICKNESS_VERSION, labelled, lowest, REGISTRY, registryJson, SCENE_VERSION, SWATCH, type Meta } from '../src/data/meta'
+import { CLASSES, derive, FAULTS_VERSION, THICKNESS_VERSION, labelled, lowest, REGISTRY, registryJson, siteSourcesJson, SCENE_VERSION, SWATCH, type Meta } from '../src/data/meta'
 import { CATALOG } from '../src/catalog'
 
 const REG_PATH = new URL('../../docs/field-lab/registry.json', import.meta.url)
+const SITE_PATH = new URL('../../data/field-lab.json', import.meta.url)
 const entries = Object.entries(REGISTRY) as [string, Meta][]
 
 describe('registry', () => {
@@ -13,6 +14,9 @@ describe('registry', () => {
     const want = JSON.stringify(registryJson(asOf), null, 1) + '\n'
     if (process.env.UPDATE_REGISTRY) writeFileSync(REG_PATH, want)
     expect(readFileSync(REG_PATH, 'utf8')).toBe(want)
+    const site = JSON.stringify(siteSourcesJson(asOf), null, 1) + '\n'
+    if (process.env.UPDATE_REGISTRY) writeFileSync(SITE_PATH, site)
+    expect(readFileSync(SITE_PATH, 'utf8')).toBe(site)
   })
   it('every inspector object has a registry entry and takes its class from it', () => {
     for (const e of Object.values(CATALOG)) {

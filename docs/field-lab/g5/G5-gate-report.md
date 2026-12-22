@@ -1,0 +1,84 @@
+# G5 gate report: integration of Milestone 1
+
+22 December 2026. Branch `claude/zealous-cannon-gpvczi`. Work approved in advance by the owner on 21 December 2026. **Merging to `main` is not part of that approval** and has not been done.
+
+**Verdict: the build is complete. Three things need people or devices we do not have here:** a screen reader by hand, a timing on a real phone, and the sign-off of a petroleum engineer (section 6).
+
+## 1. What was built
+
+| Scope item (phase 1 plan, as amended) | What there is now |
+|---|---|
+| All Milestone 1 wells | Seven wells on their survey paths. Each appears when completed and goes when plugged |
+| Base Hugin, faults | From G4.5b, unchanged |
+| Risers and flowlines, with the label | Schematic pipes to the rig and a line to the storage vessel; flow arrows with the agreed "visual representation" label |
+| About 12 component cards | 13, each with what, why, how, the case at Volve, its source, its data classes and glossary links |
+| Dashboard with measured series and one synthetic scenario | 10 quantities, for the field or one well, marked "allocated" where they are; one decline scenario on F-12, dashed and boxed, "not Volve data" |
+| Tour "From reservoir to tanker" | 10 steps. Three of them open the thickness map, the logs and the model |
+| Three check questions | Three, each with the reason |
+| Drawing mode | The F-12 section, now with a plan of the seven wells. All panels work without 3D |
+| Time playback | One production month moves the wells, arrows, charts and dates. The model keeps its own dates |
+| Well selection and names | A picker, clicks in the scene, and a table of the names in each source |
+| Sources | A panel in the lab, and a section on `sources.html` in five languages. Both are written from the registry |
+| Site link and `sitemap.xml` | Field Lab in the menu of 132 pages and in the sitemap; the lab's own page is no longer hidden from search engines. **On this branch only** |
+
+**Changes from the plan:** charts are drawn as SVG and not with uPlot. The G4.5 charts already worked that way, SVG text can be read by a screen reader, and it saves a library. Close-up models of a wellhead and a separator were not made; both have a card.
+
+## 2. Data checks
+
+| Check | Result |
+|---|---|
+| Oil per year against the regulator | 2008: −0.09%. 2009: −1.13%. Other years: about 0 |
+| Gas per year against the regulator | **2008: +13.7%.** 2009: −1.15%, 2014: −0.6%, 2016: −0.1%. Shown in the panel; the cause of 2008 is not known |
+| Injected water over oil and water produced, June 2014 | 1.09. Surface volumes, so it overstates the reservoir ratio; the chart says so |
+| A flowing well is always drawn | Tested for every well and month |
+| Perforations | All on their paths. The file has none for F-15 D and F-1 C, and one F-4 interval has no base |
+| Hugin picks | Unflagged picks only. All five of F-1 C are flagged as fault-cut, so it shows none |
+| Names in the model deck | Each is found in the G4.5d results |
+
+Tests: `tests/field.test.ts`, 12 new; 225 viewer tests pass. Pipeline: 100 pass with all raw files present; CI has no raw files and skips the tests that need them.
+
+## 3. Viewer cost
+
+Software rendering, reduced motion (`viewer-measurements.json`, pictures in `shots/`):
+
+| View | Triangles | Draw calls | Limit |
+|---|---|---|---|
+| Overview, June 2014, desktop | 132,323 | 68 | 600,000 and 150 |
+| Same, tier 1 and phone | 120,827 | 50 | 300,000 and 100 |
+| Tour, model step, desktop | 83,377 | 42 | 600,000 and 150 |
+
+- **JavaScript:** 382,414 B gzipped (limit 460,800); it was 367,139 before G5.
+- **First load:** 1.25 MB with everything the page asks for (limit 3 MB). The well history adds one file of its own.
+- **Frame time was not measured here.** CI compares it with the approved build.
+
+## 4. Accessibility
+
+`scripts/a11y.mjs`, 38 page states (9 new), light and dark, desktop and phone: **0 violations in the lab.** Lowest text contrast 5.93:1 (well logs); the new charts 14.76:1.
+
+By keyboard alone: all 10 tour steps move the focus to the new heading, Finish and Escape return it to the start button, and the month, the well, a card and a question all work. This is now part of the check that must pass in CI.
+
+With reduced motion the arrows stand still and point the way the fluid goes (the static-chevron item from G4).
+
+## 5. Provenance
+
+Every object, layer and quantity has a registry entry with class and source: 51 entries. The tests fail if a card, a tour step or an object names an entry that does not exist. The storage line's route and the ship's position are illustrative (assumption A12); the rig's hull size is still not confirmed (A11).
+
+## 6. Still open
+
+| Item | Why | Who |
+|---|---|---|
+| VoiceOver and NVDA by hand | Needs a Mac or iPhone, and Windows | Owner or a colleague |
+| Timing on a real phone | Software rendering here says nothing about a phone's speed | Owner: open the preview on a phone |
+| Petroleum-engineering sign-off of cards, tour and calculations | The plan asks for a human reviewer (A14) | Owner or a named colleague |
+| Translations of the menu label and the sources section | Written by us, not read by native speakers | Owner |
+| Phase 0 acceptance criteria 1–13 | Their text is not in the repository. The scope list above stands in for it | Owner, if a copy exists |
+| Dependabot for the lab | Works only once the lab is on `main` | After merge |
+| Length of the CI benchmark | About 80 minutes per run | Later |
+
+## 7. Independent review
+
+REVIEW_G5
+
+## 8. CI
+
+CI_G5

@@ -14,8 +14,10 @@
 | G4.5a inventory | **Approved** (18 Dec): D1–D4 and the 74-file download list. Copy done: 74/74 files hashed in the owner's volume `kerogenix_g45a` |
 | G4.5b thickness, faults, geology context | **Approved** (18 Dec), with D1–D4 as proposed. Report: `g4.5b/G4.5b-gate-report.md` |
 | G4.5c well logs | **Approved** (19 Dec) with D1–D6 as proposed; CI green on 9fa6c59 (bench −0.9%). Report: `g4.5c/G4.5c-gate-report.md` |
-| G4.5d pilot | **Awaiting owner approval** of G45d-D1 to D6. Pilot built and independently reviewed; CI green on 89e1301 (bench −0.4%). VD-7 (model top vs Top Hugin) is not met; D2 proposes accepting it with conditions. Report: `g4.5d/G4.5d-pilot-report.md` |
-| G4.5e | Not started |
+| G4.5d pilot | **Approved** (21 Dec): D1 to D6 as proposed. Report: `g4.5d/G4.5d-pilot-report.md` |
+| G4.5d conversion | **Built**, approved in advance (21 Dec). Whole model, 3 properties, 29 dates. Report: `g4.5d/G4.5d-conversion-report.md` |
+| G4.5e, G5 | Approved in advance (21 Dec): "you have my complete approval for every step so work without a stop until you finshes G5". Each still gets its report and independent review. Merging to `main` still needs the owner's explicit ask |
+| Journey "From the drill to the car" | Requested 21 Dec; starts after G5. Brief: `../journey-brief.md` |
 
 ## Open owner decisions
 
@@ -44,7 +46,8 @@
 1. Done: G4.5-0, CI2 and G4.5a approved; the 3×3 bench passed on 0df65eb; G45-0-BP declined by the owner (check `git log` on the bench files instead).
 2. Done 18 Dec: G4.5b approved (D1–D4).
 3. G4.5c well logs approved 19 Dec with D1–D6 as proposed (datum rule, ties, export scope F-12/F-4, 3D thinning, VC-11 bytes, fill rule).
-4. Next: the G4.5d Eclipse pilot (1 property, 3 report steps, 3 wells).
+4. G4.5d pilot approved 21 Dec and the conversion built.
+5. Next: G4.5e location map, then G5, then the journey (`docs/journey-brief.md`).
 
 ## Databricks connection (optional, read-only)
 

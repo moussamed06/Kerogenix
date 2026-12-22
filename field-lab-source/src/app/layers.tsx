@@ -1,7 +1,7 @@
 // Layer controls and legends for the G4.5b display layers (thickness map, fault traces). Layers load their data on first use
 // through the data-access module, and are off by default (registry flag: defaultOn).
-import { useEffect, useState, type ReactNode } from 'react'
-import { loadFaults, loadGrPath, loadSimGeometry, loadSimPilotMeta, loadSimPressure, loadThickness, type GrPathData, type LabelledFaults, type SimGeometry, type SimPilotMeta } from '../data/access'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { loadFaults, loadGrPath, loadSimGeometry, loadSimMeta, loadSimSeries, loadSimValues, loadThickness, SIM_PROPS, SIM_REG, simScopeBytes, simScopeCells, type GrPathData, type LabelledFaults, type SimGeometry, type SimMeta, type SimProp, type SimSeriesDoc } from '../data/access'
 import { fillText } from '../data/logs'
 import { CLASS_TEXT, FAULT_LABEL, NEGATIVE_BAND_NOTE, REGISTRY, swatchFor, type PropertyId } from '../data/meta'
 import type { SceneData, ThicknessGrid } from '../data/scene'
@@ -9,7 +9,7 @@ import type { Labelled } from '../data/meta'
 import { NEGATIVE_COLOUR, scaleGradientCss } from '../scene/thickness'
 import { BASE_FAULT_COLOUR, TOP_FAULT_COLOUR } from '../scene/Layers'
 import { GR_RADIUS_M, GR_SCALE, GR_STEP_M, grGradientCss, grRuns } from '../scene/grpath'
-import { kLayers, simGradientCss, simRange } from '../scene/simpressure'
+import { SIM_RANGES, simGradientCss, simStats, sliceList, type SimAxis, type SimSlice } from '../scene/simcells'
 import { PilotBanner } from './SimBanner'
 
 export type LayerId = 'thickness' | 'faults' | 'gr' | 'sim'
@@ -19,10 +19,10 @@ export const LAYERS: readonly LayerDef[] = [
   { id: 'thickness', reg: 'hugin_thickness_gross', text: 'Thickness map on Top Hugin (TVT)', defaultOn: false },
   { id: 'faults', reg: 'fault_traces_top_hugin', text: 'Fault traces (Top and Base Hugin)', defaultOn: false },
   { id: 'gr', reg: 'gr_well_path_f12', text: 'GR along the F-12 well path', defaultOn: false },
-  { id: 'sim', reg: 'sim_pressure_pilot', text: 'Model pressure (pilot)', defaultOn: false },
+  { id: 'sim', reg: 'sim_grid', text: 'Reservoir model (simulated)', defaultOn: false },
 ]
 
-/** Initial layer state: each layer's registry default, plus ?layers=thickness,faults (also used by screenshots and tests). ?sim=1 turns the model pressure layer on (G4.5d). */
+/** Initial layer state: each layer's registry default, plus ?layers=thickness,faults (also used by screenshots and tests). ?sim=1 turns the reservoir model layer on (G4.5d). */
 export function initialLayers(search: string): Record<LayerId, boolean> {
   const q = new URLSearchParams(search), asked = new Set((q.get('layers') ?? '').split(',').map((s) => s.trim()))
   if (q.get('sim') === '1') asked.add('sim')
@@ -30,14 +30,14 @@ export function initialLayers(search: string): Record<LayerId, boolean> {
 }
 
 export type Lazy<T> = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: T }
-/** Loads on first switch-on and keeps the result; switching off frees nothing here (the scene layer disposes its GPU resources). */
+/** Loads on first switch-on and keeps the result. Switched off while loading, it stops and starts again next time; after an error, switching off and on tries again. Switching off frees nothing here (the scene layer disposes its GPU resources). */
 export function useLazy<T>(on: boolean, load: (o: { signal: AbortSignal }) => Promise<T>): Lazy<T> {
   const [st, setSt] = useState<Lazy<T>>({ status: 'idle' })
   useEffect(() => {
-    if (!on || st.status !== 'idle') return
+    if (!on || st.status === 'ready') return
     const ac = new AbortController(); setSt({ status: 'loading' })
     load({ signal: ac.signal }).then((data) => setSt({ status: 'ready', data }), (e) => { if (!ac.signal.aborted) setSt({ status: 'error', message: e instanceof Error ? e.message : String(e) }) })
-    return () => ac.abort()
+    return () => { ac.abort(); setSt((s) => (s.status === 'loading' ? { status: 'idle' } : s)) }
   }, [on]) // eslint-disable-line react-hooks/exhaustive-deps
   return st
 }
@@ -117,80 +117,95 @@ export function GrLegend({ data }: { data: GrPathData }) {
   )
 }
 
-// ---- model pressure (G4.5d) ---------------------------------------------------------------------------------------
+// ---- reservoir model (G4.5d) --------------------------------------------------------------------------------------
 export const SIM_DEFAULT_STEP = 333
-/** ?simstep=177 (a report step of the meta), ?simk=10 (one layer; absent means all layers). */
-export function initialSim(search: string, steps: readonly number[] = [0, 177, 333]): { step: number; k: number | null } {
-  const q = new URLSearchParams(search), st = Number(q.get('simstep')), k = Number(q.get('simk'))
-  return { step: steps.includes(st) && q.get('simstep') !== null ? st : SIM_DEFAULT_STEP, k: q.get('simk') !== null && Number.isInteger(k) && k >= 1 && k <= 255 ? k : null }
+export interface SimView { prop: SimProp; scope: number; step: number; axis: SimAxis | null; index: number | null }
+/** ?simprop=SWAT, ?simscope=0..2, ?simstep=177 (a report step), and one of ?simi= ?simj= ?simk= for a slice (absent: all cells). */
+export function initialSim(search: string): SimView {
+  const q = new URLSearchParams(search), int = (k: string, hi: number) => { const s = q.get(k), v = Number(s); return s !== null && s !== '' && Number.isInteger(v) && v >= 0 && v <= hi ? v : null }
+  const axis = (['simi', 'simj', 'simk'] as const).findIndex((k) => (int(k, 255) ?? 0) > 0)
+  return { prop: SIM_PROPS.find((p) => p === q.get('simprop')) ?? 'PRESSURE', scope: int('simscope', 2) ?? 0, step: int('simstep', 9999) ?? SIM_DEFAULT_STEP,
+    axis: axis < 0 ? null : (axis as SimAxis), index: axis < 0 ? null : int(['simi', 'simj', 'simk'][axis], 255) }
 }
-export const useSimMeta = (on: boolean) => useLazy<SimPilotMeta>(on, loadSimPilotMeta)
+/** The report step to load: the one asked for if the meta has it, else the last. */
+export const simStepOf = (meta: Pick<SimMeta, 'steps'>, seq: number): number => (meta.steps.some((s) => s.seq === seq) ? seq : meta.steps[meta.steps.length - 1].seq)
+export const useSimMeta = (on: boolean) => useLazy<SimMeta>(on, loadSimMeta)
+export const useSimSeries = (on: boolean) => useLazy<SimSeriesDoc>(on, loadSimSeries)
 
-export interface SimData {
-  geometry: Lazy<Labelled<SimGeometry>>
-  /** The pressure on screen: the last report step that arrived (kept while the next one loads). */
-  shown: { seq: number; values: Labelled<Float32Array> } | null
-  /** Status of the requested step. */
-  pressure: Lazy<unknown>
-}
-/** Loads the geometry once the meta is there and the layer is on, and the pressure of the requested report step on demand (cached by the loader). */
-export function useSimData(on: boolean, meta: Lazy<SimPilotMeta>, seq: number): SimData {
-  const m = meta.status === 'ready' ? meta.data : null
-  const [geometry, setGeometry] = useState<Lazy<Labelled<SimGeometry>>>({ status: 'idle' })
-  const [shown, setShown] = useState<SimData['shown']>(null)
-  const [pressure, setPressure] = useState<Lazy<unknown>>({ status: 'idle' })
+/** What is on screen: geometry and values always belong together (same scope), and stay until the next set has arrived whole. */
+export interface SimShown { prop: SimProp; scope: number; seq: number; geometry: Labelled<SimGeometry>; values: Labelled<Float32Array> }
+export function useSimData(on: boolean, meta: SimMeta | null, v: SimView): { shown: SimShown | null; status: Lazy<unknown>; retry: () => void } {
+  const [shown, setShown] = useState<SimShown | null>(null)
+  const [status, setStatus] = useState<Lazy<unknown>>({ status: 'idle' })
+  const [attempt, setAttempt] = useState(0)
+  const { prop, scope } = v, seq = meta ? simStepOf(meta, v.step) : 0
   useEffect(() => {
-    if (!on || !m) return
-    const ac = new AbortController(); setGeometry((g) => (g.status === 'ready' ? g : { status: 'loading' }))
-    loadSimGeometry(m, { signal: ac.signal }).then((data) => setGeometry({ status: 'ready', data }), (e) => { if (!ac.signal.aborted) setGeometry({ status: 'error', message: e instanceof Error ? e.message : String(e) }) })
-    return () => ac.abort()
-  }, [on, m])
-  useEffect(() => {
-    if (!on || !m) return
-    const ac = new AbortController(); setPressure({ status: 'loading' })
-    loadSimPressure(m, seq, { signal: ac.signal }).then((values) => { setShown({ seq, values }); setPressure({ status: 'ready', data: null }) }, (e) => { if (!ac.signal.aborted) setPressure({ status: 'error', message: e instanceof Error ? e.message : String(e) }) })
-    return () => ac.abort()
-  }, [on, m, seq])
-  return { geometry, shown, pressure }
+    if (!on || !meta) return
+    let live = true; setStatus({ status: 'loading' })
+    Promise.all([loadSimGeometry(meta, scope), loadSimValues(meta, prop, seq, scope)]).then(
+      ([geometry, values]) => { if (live) { setShown({ prop, scope, seq, geometry, values }); setStatus({ status: 'ready', data: null }) } },
+      (e) => { if (live) setStatus({ status: 'error', message: e instanceof Error ? e.message : String(e) }) })
+    return () => { live = false }
+  }, [on, meta, prop, scope, seq, attempt])
+  return { shown, status, retry: () => setAttempt((a) => a + 1) }
 }
 
-/** Report step (three radio buttons) and layer (all layers, or one K) of the model pressure layer. On the phone preset the layer is always one K. */
-export function SimControls({ meta, step, onStep, layers, k, onK, phone, loading }: {
-  meta: SimPilotMeta; step: number; onStep: (s: number) => void; layers: { k: number; cells: number }[] | null; k: number | null; onK: (k: number | null) => void; phone: boolean; loading: boolean
+const AXES = [{ axis: 2, all: 'One layer (constant K)', one: 'Layer K' }, { axis: 1, all: 'One section (constant J)', one: 'Section J' }, { axis: 0, all: 'One section (constant I)', one: 'Section I' }] as const
+const axisName = (a: SimAxis) => AXES.find((x) => x.axis === a)!.one
+const mb = (b: number) => `${(b / 1e6).toFixed(1)} MB`
+const PLAY_MS = 900
+
+/** Property, cells, date and slice of the reservoir model layer. `sliceOnly` (phone, or the whole model at a lower picture quality) leaves out the view of all cells at once. */
+export function SimControls({ meta, view, set, shown, slice, sliceOnly, loading, failed, retry }: {
+  meta: SimMeta; view: SimView; set: (v: Partial<SimView>) => void; shown: SimShown | null; slice: SimSlice | null; sliceOnly: boolean; loading: boolean; failed: boolean; retry: () => void
 }) {
+  const [playing, setPlaying] = useState(false)
+  const seq = simStepOf(meta, view.step), at = meta.steps.findIndex((s) => s.seq === seq), last = meta.steps.length - 1
+  useEffect(() => { // the next date is asked for only after this one is on screen
+    if (!playing || loading) return
+    if (failed || at >= last) { setPlaying(false); return }
+    const t = setTimeout(() => set({ step: meta.steps[at + 1].seq }), PLAY_MS)
+    return () => clearTimeout(t)
+  }, [playing, loading, failed, at]) // eslint-disable-line react-hooks/exhaustive-deps
+  const list = slice && shown ? sliceList(shown.geometry.value, slice.axis) : null
   return (
     <div className="fl-simctl">
-      <fieldset className="fl-simstep">
-        <legend className="mono fl-note">Report step</legend>
-        {meta.steps.map((s) => (
-          <label key={s.seq} className="fl-chk mono"><input type="radio" name="sim-step" value={s.seq} checked={step === s.seq} onChange={() => onStep(s.seq)} />{s.date} (report {s.seq})</label>))}
-      </fieldset>
-      {layers && (
-        <label className="mono fl-note fl-simk">Layer <select value={k === null ? 'all' : String(k)} onChange={(ev) => onK(ev.target.value === 'all' ? null : Number(ev.target.value))}>
-          {!phone && <option value="all">All layers</option>}
-          {layers.map((l) => <option key={l.k} value={l.k}>K {l.k} ({l.cells} cells)</option>)}
-        </select></label>)}
-      {phone && <p className="mono fl-note">Phone setting: one layer at a time, so the picture stays light.</p>}
-      {loading && <p className="mono fl-note" role="status">Loading the report step…</p>}
+      <label className="mono fl-note fl-simk">Property <select value={view.prop} onChange={(ev) => set({ prop: ev.target.value as SimProp })}>
+        {SIM_PROPS.map((p) => <option key={p} value={p}>{meta.properties[p].label}</option>)}</select></label>
+      <label className="mono fl-note fl-simk">Cells <select value={view.scope} onChange={(ev) => set({ scope: Number(ev.target.value) })}>
+        {meta.parts.map((p, i) => <option key={p.id} value={i}>{p.scope} ({n(simScopeCells(meta, i))} cells, {mb(simScopeBytes(meta, i))})</option>)}</select></label>
+      <label className="mono fl-note fl-simd">Model date <b>{meta.steps[at].date}</b> (report {seq})
+        <input type="range" min={0} max={last} step={1} value={at} aria-valuetext={`${meta.steps[at].date}, report ${seq}`} onChange={(ev) => { setPlaying(false); set({ step: meta.steps[Number(ev.target.value)].seq }) }} /></label>
+      <button type="button" className="btn fl-simplay" onClick={() => { if (failed) retry(); if (!playing && at >= last) set({ step: meta.steps[0].seq }); setPlaying((p) => !p) }}>{playing ? 'Pause' : 'Play dates'}</button>
+      <label className="mono fl-note fl-simk">Show <select value={slice ? slice.axis : 'all'} onChange={(ev) => set(ev.target.value === 'all' ? { axis: null, index: null } : { axis: Number(ev.target.value) as SimAxis, index: null })}>
+        {!sliceOnly && <option value="all">All cells (outside faces)</option>}
+        {AXES.map((a) => <option key={a.axis} value={a.axis}>{a.all}</option>)}</select></label>
+      {slice && list && <label className="mono fl-note fl-simk">{axisName(slice.axis)} <select value={slice.index} onChange={(ev) => set({ axis: slice.axis, index: Number(ev.target.value) })}>
+        {list.map((l) => <option key={l.index} value={l.index}>{l.index} ({n(l.cells)} cells)</option>)}</select></label>}
+      {sliceOnly && <p className="mono fl-note">One slice at a time at this picture quality, so the view stays smooth. Every value is unchanged.</p>}
+      {loading && <p className="mono fl-note" role="status">Loading the model data…</p>}
+      {failed && <button type="button" className="btn fl-simplay" onClick={retry}>Try again</button>}
     </div>
   )
 }
 
-/** Legend of the model pressure layer: class, property and unit, the fixed colour bar with its end values, the step shown, the fixed banner, and what is and is not drawn. */
-export function SimLegend({ meta, seq, k, faces }: { meta: SimPilotMeta; seq: number; k: number | null; faces: number | null }) {
-  const m = REGISTRY.sim_pressure_pilot, r = simRange(meta), f = meta.files[`pilot-pressure-${String(seq).padStart(3, '0')}`], st = meta.steps.find((x) => x.seq === seq)
+/** Legend of the reservoir model layer: class, property and unit, the fixed colour bar, the model date (apart from the scene date), the fixed banner, what lies outside the scale, and what is and is not drawn. */
+export function SimLegend({ meta, shown, slice, sceneDate }: { meta: SimMeta; shown: SimShown; slice: SimSlice | null; sceneDate: string }) {
+  const m = REGISTRY[SIM_REG[shown.prop]], p = meta.properties[shown.prop], r = SIM_RANGES[shown.prop], st = meta.steps.find((x) => x.seq === shown.seq)
+  const s = useMemo(() => simStats(shown.values.value, r), [shown.values, r]), v = (x: number) => minus(x.toFixed(shown.prop === 'PRESSURE' ? 1 : 3)), cells = shown.geometry.value.cells
   return (
-    <section className="fl-lg" aria-label="Model pressure legend">
+    <section className="fl-lg" aria-label="Reservoir model legend">
       <p className="mono fl-cls"><i className={swatchFor(m)} aria-hidden="true" />{CLASS_TEXT[m.class]}</p>
       <PilotBanner meta={meta} />
-      <p className="fl-lg-t">{meta.property.label} ({meta.property.unit})</p>
+      <p className="fl-lg-t">{p.label} ({p.unit})</p>
       <div className="fl-ramp" style={{ background: simGradientCss() }} aria-hidden="true" />
-      <p className="fl-ramp-l mono"><span>{n(r.min)} {meta.property.unit}</span><span>{n(r.max)} {meta.property.unit}</span></p>
-      <p className="mono fl-note" data-sim-step={seq}>Report step {seq}, {st?.date}. Values at this step run {m1(f.min!)} to {m1(f.max!)} {meta.property.unit}. The same scale is used for all three steps, so they can be compared.</p>
-      <p className="mono fl-note">{k === null ? `All layers: the outside faces of ${n(meta.files['pilot-geometry'].cells!)} cells${faces !== null ? ` (${n(faces)} faces)` : ''}; faces shared by two matching cells are not drawn, faces across a fault are.` : `Layer K ${k}: every face of that layer’s cells.`}</p>
-      <p className="mono fl-note">Only the cells in the file are drawn; gaps between cells (pinch-outs) are left empty. Faces are shaded for shape (side faces up to 11% and bottom faces up to 22% darker than top faces), so read colour from top faces.</p>
-      <p className="mono fl-note">The top of the operator’s model grid is not Top Hugin: in this block it differs from the official Top Hugin surface by a median of 15 m, and by up to 84 m shallower and 146 m deeper. The two are not drawn together, so the Top Hugin surface is hidden while this layer is on.</p>
-      <p className="mono fl-note">Lines through the completion cell centres mark P-F-12, P-F-14 and I-F-4 (deck names; wellbores 15/9-F-12, 15/9-F-14 and 15/9-F-4).</p>
+      <p className="fl-ramp-l mono"><span>{r.min}</span><span>{r.max}{shown.prop === 'PRESSURE' ? ' bar' : ''}</span></p>
+      <p className="mono fl-note" data-sim-step={shown.seq} data-sim-prop={shown.prop} data-sim-scope={shown.scope}><b>Model date {st?.date}</b> (report step {shown.seq}). The rig, vessel and wells are shown at the scene date, {sceneDate}. The colour scale is the same at every model date.</p>
+      <p className="mono fl-note">Values in the {n(cells)} loaded cells run {v(s.min)} to {v(s.max)}. {s.below + s.above === 0 ? 'All are inside the colour scale.' : `${n(s.below)} below and ${n(s.above)} above the colour scale${r.tol ? ` (by more than ${r.tol})` : ''} take its end colours.`}{shown.prop === 'SWAT' && s.below + s.above > 0 ? ' Saturations below 0 or above 1 are in the delivered model output; they are shown as delivered, not corrected.' : ''}</p>
+      <p className="mono fl-note">{slice === null ? 'All cells: the outside faces; faces shared by two matching cells are not drawn, faces across a fault are.' : `${axisName(slice.axis)} ${slice.index}: every face of that slice’s cells.`}</p>
+      <p className="mono fl-note">Only active cells are drawn; gaps between cells (pinch-outs) are left empty. Faces are shaded for shape (side faces up to 11% and bottom faces up to 22% darker than top faces), so read colour from top faces.</p>
+      <p className="mono fl-note">The top of the operator’s model grid is not Top Hugin: in the scene block it differs from the official Top Hugin surface by a median of 15 m, and by up to 84 m shallower and 146 m deeper. The two are not drawn together, so the Top Hugin surface, its orange line on the block’s sides and its label are hidden while this layer is on.</p>
+      <p className="mono fl-note">Dots mark the cells where the model’s wells are open to the reservoir at some time (deck names, wellbore in brackets). They are not the well path.</p>
       <p className="mono fl-note">{m.processing[0].step}. Source: Equinor Volve Eclipse model {meta.source.case}; {m.attribution}</p>
     </section>
   )

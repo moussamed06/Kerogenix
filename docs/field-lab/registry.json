@@ -1,6 +1,6 @@
 {
  "version": 2,
- "as_of": "2026-12-19",
+ "as_of": "2026-12-21",
  "generated_from": "field-lab-source/src/data/meta.ts (do not edit by hand)",
  "classes": [
   "measured",
@@ -47,11 +47,16 @@
    "source": [
     {
      "dataset": "Volve production data.xlsx",
-     "path": "Monthly"
+     "path": "Daily"
     }
    ],
-   "processing": [],
-   "datasetVersion": "not-exported",
+   "processing": [
+    {
+     "step": "daily rows summed by month; pressures and choke averaged over the days on stream",
+     "script": "field-lab-source/pipeline/build_field.py"
+    }
+   ],
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -68,7 +73,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
   },
@@ -132,7 +137,7 @@
      "script": "docs/field-lab/g2/scripts/g2_verify.py"
     }
    ],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -173,11 +178,16 @@
      "dataset": "Well_perforations_Volve.dat"
     }
    ],
-   "processing": [],
-   "datasetVersion": "not-exported",
+   "processing": [
+    {
+     "step": "placed on the well path by measured depth",
+     "script": "field-lab-source/pipeline/build_field.py"
+    }
+   ],
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
-   "note": "As reported; F-4 interval 2 has a top only."
+   "note": "As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C."
   },
   {
    "id": "top_hugin_surface",
@@ -393,7 +403,7 @@
      "step": "computed by Kerogenix: Qw / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -414,7 +424,7 @@
      "step": "computed by Kerogenix: Qg / Qo"
     }
    ],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
@@ -435,7 +445,7 @@
      "step": "computed by Kerogenix: Qwi / (Qo + Qw), surface volumes"
     }
    ],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
    "note": "A surface-volume ratio, not reservoir voidage."
@@ -455,7 +465,7 @@
     }
    ],
    "processing": [],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
    "assumptions": [
     "Assumptions are listed beside the forecast wherever it is shown."
    ],
@@ -481,6 +491,91 @@
     "Skagerrak Fm left out: no cited age."
    ],
    "attribution": "Cited from the NW European Stratigraphic Lexicon and the ICS International Chronostratigraphic Chart; not Volve measurements."
+  },
+  {
+   "id": "location_coast",
+   "class": "interpreted",
+   "interpreter": "Natural Earth contributors",
+   "name": "Coastline of the location map",
+   "units": "km",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Natural Earth 1:10m land 5.1.1",
+     "path": "ne_10m_land.zip",
+     "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
+    }
+   ],
+   "processing": [
+    {
+     "step": "cropped, projected to WGS 84 / UTM 31N, lines simplified to 0.6 km, islands under 4 km² left out",
+     "script": "field-lab-source/pipeline/build_location.py"
+    }
+   ],
+   "datasetVersion": "sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6",
+   "assumptions": [
+    "Drawn for orientation at a small size; not for navigation."
+   ],
+   "attribution": "Made with Natural Earth (public domain)."
+  },
+  {
+   "id": "location_field_outline",
+   "class": "interpreted",
+   "interpreter": "Norwegian Offshore Directorate",
+   "name": "Outline of the Volve field",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "location_inputs.json",
+     "path": "field"
+    }
+   ],
+   "processing": [
+    {
+     "step": "outline as served in ED50 / UTM 31N, moved to the scene frame",
+     "script": "field-lab-source/pipeline/build_location.py"
+    }
+   ],
+   "datasetVersion": "sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6",
+   "assumptions": [
+    "The outline is the sum of the outlines of the discoveries in the field, as the regulator draws it."
+   ],
+   "attribution": "Norwegian Licence for Open Government Data (NLOD 2.0). Norwegian Offshore Directorate."
+  },
+  {
+   "id": "location_positions",
+   "class": "computed",
+   "kind": "geometry",
+   "method": "ED50 / UTM 31N to WGS 84 with EPSG:1133; distances on the WGS 84 ellipsoid to the full-resolution coastline",
+   "name": "Positions and distances on the location map",
+   "units": "degrees; km",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "scene.json",
+     "path": "frame"
+    },
+    {
+     "dataset": "location_inputs.json",
+     "path": "wellheads"
+    },
+    {
+     "dataset": "Natural Earth 1:10m land 5.1.1"
+    }
+   ],
+   "processing": [
+    {
+     "step": "datum change and geodesic distances",
+     "script": "field-lab-source/pipeline/build_location.py"
+    }
+   ],
+   "datasetVersion": "sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6",
+   "assumptions": [
+    "The transform has a stated accuracy of 10 m.",
+    "Nearest land includes islands, as mapped at 1:10 million."
+   ],
+   "attribution": "Inputs: regulator positions (NLOD 2.0) and Natural Earth (public domain)."
   },
   {
    "id": "plate_position",
@@ -722,12 +817,10 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
-   "id": "sim_pressure_pilot",
+   "id": "sim_grid",
    "class": "simulated",
    "model": "operator",
-   "reportStep": "report steps 0, 177, 333 (2007-12-31, 2012-08-07, 2016-08-06)",
-   "name": "Oil-phase pressure in the pilot cells (Equinor reservoir model)",
-   "units": "bar",
+   "reportStep": "29 report steps, 0 to 333 (2007-12-31 to 2016-08-06)",
    "unitStatus": "documented",
    "source": [
     {
@@ -737,28 +830,123 @@
    "processing": [
     {
      "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
-     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+     "script": "field-lab-source/pipeline/build_sim.py"
     },
     {
-     "step": "15,258 active cells around P-F-12, P-F-14 and I-F-4, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
-     "script": "field-lab-source/src/scene/simpressure.ts"
+     "step": "all 183,545 active cells, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
+     "script": "field-lab-source/src/scene/simcells.ts"
     }
    ],
-   "datasetVersion": "sha256:50b1dd5e90e7233657cf881e59c7c8764912e83ff4648f00b1877b31ebde84f3",
+   "datasetVersion": "sha256:5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973",
    "assumptions": [
-    "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
-    "Cells not in the pilot file are not drawn; gaps between cells (pinch-outs) are left empty.",
-    "One fixed colour scale for the three report steps, so the steps can be compared."
+    "The grid is an input of Equinor’s model, drawn as delivered; it is not Kerogenix geometry and its top is not Top Hugin.",
+    "Inactive cells are not drawn; gaps between cells (pinch-outs) are left empty."
    ],
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
-   "note": "Shown at three report steps; the model’s dates are those of the report steps."
+   "note": "The model’s dates are those of its report steps, not the scene date.",
+   "name": "Cells of Equinor’s reservoir model (corner-point grid)",
+   "units": "m"
+  },
+  {
+   "id": "sim_pressure",
+   "class": "simulated",
+   "model": "operator",
+   "reportStep": "29 report steps, 0 to 333 (2007-12-31 to 2016-08-06)",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
+     "script": "field-lab-source/pipeline/build_sim.py"
+    },
+    {
+     "step": "all 183,545 active cells, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
+     "script": "field-lab-source/src/scene/simcells.ts"
+    }
+   ],
+   "datasetVersion": "sha256:5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973",
+   "assumptions": [
+    "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
+    "Values are as delivered: not clipped, smoothed or coarsened. One fixed colour scale for each property at every report step."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "The model’s dates are those of its report steps, not the scene date.",
+   "name": "Oil-phase pressure in Equinor’s reservoir model",
+   "units": "bar"
+  },
+  {
+   "id": "sim_swat",
+   "class": "simulated",
+   "model": "operator",
+   "reportStep": "29 report steps, 0 to 333 (2007-12-31 to 2016-08-06)",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
+     "script": "field-lab-source/pipeline/build_sim.py"
+    },
+    {
+     "step": "all 183,545 active cells, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
+     "script": "field-lab-source/src/scene/simcells.ts"
+    }
+   ],
+   "datasetVersion": "sha256:5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973",
+   "assumptions": [
+    "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
+    "Values are as delivered: not clipped, smoothed or coarsened. One fixed colour scale for each property at every report step.",
+    "The delivered output has some cells slightly outside 0 to 1 (lowest −0.018, highest 1.049). They are kept in the data and drawn in the end colours; the legend counts them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "The model’s dates are those of its report steps, not the scene date.",
+   "name": "Water saturation in Equinor’s reservoir model",
+   "units": "fraction of pore space"
+  },
+  {
+   "id": "sim_sgas",
+   "class": "simulated",
+   "model": "operator",
+   "reportStep": "29 report steps, 0 to 333 (2007-12-31 to 2016-08-06)",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Equinor Volve Eclipse model VOLVE_2016 (VOLVE_2016.GRID, .INIT, .UNRST)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
+     "script": "field-lab-source/pipeline/build_sim.py"
+    },
+    {
+     "step": "all 183,545 active cells, corner-point geometry in the scene frame; internal faces between matching cells are not drawn, faces across a fault are",
+     "script": "field-lab-source/src/scene/simcells.ts"
+    }
+   ],
+   "datasetVersion": "sha256:5f535dc97b853697e44c43374ce0e035cc07f7c0e3e3c34c64d898ef59ba6973",
+   "assumptions": [
+    "Model output, not measurement: Equinor’s model as delivered, not re-run, history-matched or adjusted by Kerogenix.",
+    "Values are as delivered: not clipped, smoothed or coarsened. One fixed colour scale for each property at every report step."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "The model’s dates are those of its report steps, not the scene date.",
+   "name": "Gas saturation in Equinor’s reservoir model",
+   "units": "fraction of pore space"
   },
   {
    "id": "sim_series_model",
    "class": "simulated",
    "model": "operator",
    "reportStep": "monthly, report steps 0 to 333 (2007-12 to 2016-10)",
-   "name": "Model water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14",
+   "name": "Model water cut, gas-oil ratio and bottom-hole pressure, five producers",
    "units": "fraction, Sm3/Sm3, bar",
    "unitStatus": "documented",
    "source": [
@@ -769,14 +957,14 @@
    "processing": [
     {
      "step": "Equinor’s Eclipse 100 run as delivered; read by this project’s own readers (pipeline/eclbin.py, simgrid.py); not re-run or adjusted",
-     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+     "script": "field-lab-source/pipeline/build_sim.py"
     },
     {
      "step": "monthly: the rate vectors WOPR, WWPR, WGPR integrated over the month’s time steps; WBHP time-weighted over steps with oil flowing",
-     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+     "script": "field-lab-source/pipeline/build_sim.py"
     }
    ],
-   "datasetVersion": "sha256:50b1dd5e90e7233657cf881e59c7c8764912e83ff4648f00b1877b31ebde84f3",
+   "datasetVersion": "sha256:effe99ed6c494a48d57ae7bc31c6531d05c54bc24a301eddc927894e69eff3c3",
    "assumptions": [
     "Oil rate is close to the history by construction (the producers are given the measured reservoir-voidage rate, WHISTCTL RESV), so it is not compared.",
     "A month with no model value is a gap, never zero."
@@ -788,7 +976,7 @@
    "id": "sim_series_measured",
    "class": "measured",
    "allocated": true,
-   "name": "Measured monthly water cut, gas-oil ratio and bottom-hole pressure, P-F-12 and P-F-14 (comparison with the model)",
+   "name": "Measured monthly water cut, gas-oil ratio and bottom-hole pressure, five producers (comparison with the model)",
    "units": "fraction, Sm3/Sm3, bar",
    "unitStatus": "inferred",
    "unitEvidence": "Fraction and Sm3/Sm3 follow from the documented volume units; bar for the downhole pressure is inferred from values consistent with the PDO (G1 report), as for the daily production file.",
@@ -800,11 +988,11 @@
    ],
    "processing": [
     {
-     "step": "monthly from daily allocated volumes and the mean downhole pressure on producing days (pipeline/build_sim_pilot.py)",
-     "script": "field-lab-source/pipeline/build_sim_pilot.py"
+     "step": "monthly from daily allocated volumes and the mean downhole pressure on producing days (pipeline/build_sim.py)",
+     "script": "field-lab-source/pipeline/build_sim.py"
     }
    ],
-   "datasetVersion": "sha256:50b1dd5e90e7233657cf881e59c7c8764912e83ff4648f00b1877b31ebde84f3",
+   "datasetVersion": "sha256:effe99ed6c494a48d57ae7bc31c6531d05c54bc24a301eddc927894e69eff3c3",
    "assumptions": [
     "Per-well volumes are allocated, not metered per well.",
     "A month with no measured value is a gap, never zero."
@@ -904,6 +1092,72 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "field_wells",
+   "class": "computed",
+   "kind": "geometry",
+   "name": "Paths of the seven Volve wells",
+   "method": "tubes along the minimum-curvature paths, drawn 8 m wide",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "trajectory_xyz"
+    },
+    {
+     "dataset": "wellbore_registry"
+    }
+   ],
+   "processing": [
+    {
+     "step": "EDM definitive surveys to the scene frame",
+     "script": "field-lab-source/pipeline/build_field.py"
+    }
+   ],
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "assumptions": [
+    "The tube width is not to scale.",
+    "A well is drawn from its completion, or its first hours on stream if earlier, until it was plugged."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "field_picks",
+   "class": "interpreted",
+   "interpreter": "Equinor",
+   "name": "Top and Base Hugin picks in the seven wells",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Well_picks_Volve_v1.dat"
+    }
+   ],
+   "processing": [
+    {
+     "step": "ED50 / UTM 31N to scene frame",
+     "script": "field-lab-source/pipeline/build_field.py"
+    }
+   ],
+   "datasetVersion": "sha256:d6b627a4ba6fd9e6c0704565c289cf7170d18950f1def8e6f2bf0a47a6f486aa",
+   "assumptions": [],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Qualifiers FP and NR are shown as reported."
+  },
+  {
+   "id": "pipes_schematic",
+   "class": "illustrative",
+   "name": "Pipes above the seabed and the line to the storage vessel",
+   "units": "none",
+   "unitStatus": "documented",
+   "source": [],
+   "processing": [],
+   "datasetVersion": "code:src/scene/Wells.tsx",
+   "assumptions": [
+    "Vertical pipes stand at the measured wellhead positions. The route and equipment of the oil line are not known to us (assumption A12)."
+   ],
+   "attribution": "None (not data)."
+  },
+  {
    "id": "seabed",
    "class": "computed",
    "kind": "geometry",
@@ -939,7 +1193,7 @@
    "unitStatus": "documented",
    "source": [],
    "processing": [],
-   "datasetVersion": "not-exported",
+   "datasetVersion": "code:src/scene/Wells.tsx",
    "assumptions": [],
    "attribution": "None (not data).",
    "note": "Visual representation of reported daily volumes. Not a fluid-flow simulation; speed and spacing are illustrative."

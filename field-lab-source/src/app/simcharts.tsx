@@ -1,7 +1,7 @@
-// G4.5d "Model vs measured" panel: for P-F-12 and P-F-14, monthly water cut, gas-oil ratio and bottom-hole pressure, model (simulated, dashed) against measured (solid).
+// G4.5d "Model vs measured" panel: for the five producers in both data sets, monthly water cut, gas-oil ratio and bottom-hole pressure, model (simulated, dashed) against measured (solid).
 // Gaps are months without a value: the line stops and starts again, never drawn to zero. The fixed simulation banner is part of the panel and cannot be hidden by props.
 import { CLASS_TEXT, REGISTRY, swatchFor } from '../data/meta'
-import type { SimPilotMeta } from '../data/access'
+import type { SimSeriesDoc, SimSeriesRow } from '../data/access'
 import { niceTicks } from '../data/logs'
 import { monthNumber, NOT_COMPARED_NOTE, runsPath, SERIES, seriesRuns, seriesStat, SIM_WELLS, yRange, type SeriesDef } from '../data/simseries'
 import { PilotBanner } from './SimBanner'
@@ -12,7 +12,7 @@ const AXIS = { wct: 'Water cut', gor: 'GOR', bhp: 'BHP' } as const // short y-ax
 const num = (v: number, d = 2) => minus(v.toLocaleString('en-US', { maximumFractionDigits: d }))
 
 /** One chart: x is the month, y the quantity. Everything it draws comes from the rows it is given. */
-export function SimChart({ well, def, rows }: { well: string; def: SeriesDef; rows: SimPilotMeta['series']['wells'][string] }) {
+export function SimChart({ well, def, rows }: { well: string; def: SeriesDef; rows: SimSeriesRow[] }) {
   const months = rows.map((r) => monthNumber(r.month)), m0 = Math.min(...months), m1 = Math.max(...months)
   const [y0, y1] = yRange(def, rows)
   const x = (m: number) => ML + ((m - m0) / (m1 - m0 || 1)) * (W - ML - MR), y = (v: number) => MT + (1 - (v - y0) / (y1 - y0)) * (H - MT - MB)
@@ -50,18 +50,19 @@ function Legend() {
 }
 
 /** The charts of one well, presentational: `meta` supplies every value shown. */
-export function SimChartsView({ meta }: { meta: SimPilotMeta }) {
+export function SimChartsView({ meta }: { meta: SimSeriesDoc }) {
   return (
     <div className="fl-sc-w">
       <PilotBanner meta={meta} />
       <Legend />
       <p className="mono fl-note">{NOT_COMPARED_NOTE}</p>
-      <p className="mono fl-note">Gaps are months with no value: the line stops and starts again, and is never drawn to zero. {meta.series.note}</p>
-      {SIM_WELLS.filter((w) => meta.series.wells[w]).map((w) => {
-        const rows = meta.series.wells[w]
+      <p className="mono fl-note">Gaps are months with no value: the line stops and starts again, and is never drawn to zero. {meta.note}</p>
+      {SIM_WELLS.filter((w) => meta.wells[w]).map((w) => {
+        const { rows, wellbore, ref_depth_m: ref } = meta.wells[w]
         return (
           <section key={w} className="fl-sc-well" data-well={w} aria-label={`${w} model versus measured`}>
-            <h3 className="mono fl-h4">{w} ({meta.wells[w]?.wellbore ?? 'wellbore not stated'})</h3>
+            <h3 className="mono fl-h4">{w} ({wellbore})</h3>
+            {ref !== null && <p className="mono fl-note">Model pressure is at {num(ref, 1)} m, the well’s reference depth in the model.</p>}
             {SERIES.map((def) => <figure key={def.id} className="fl-sc-fig"><figcaption className="mono">{def.title} ({def.unit})</figcaption><SimChart well={w} def={def} rows={rows} /></figure>)}
             <details className="fl-log-text">
               <summary className="mono">Text version of the {w} charts (table)</summary>
@@ -81,10 +82,10 @@ export function SimChartsView({ meta }: { meta: SimPilotMeta }) {
   )
 }
 
-export function SimChartsPanel({ state }: { state: Lazy<SimPilotMeta> }) {
+export function SimChartsPanel({ state }: { state: Lazy<SimSeriesDoc> }) {
   return (
     <section className="fl-simc" id="simchart-panel" aria-labelledby="simchart-h">
-      <h2 id="simchart-h" className="mono fl-h">Model vs measured (P-F-12, P-F-14)</h2>
+      <h2 id="simchart-h" className="mono fl-h">Model vs measured (five producers)</h2>
       {state.status === 'loading' || state.status === 'idle' ? <p className="mono fl-note" role="status">Loading the model series…</p> : null}
       {state.status === 'error' && <p className="mono fl-note fl-err" role="alert">The model series did not load ({state.message}).</p>}
       {state.status === 'ready' && <SimChartsView meta={state.data} />}

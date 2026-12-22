@@ -45,7 +45,7 @@ function grainTexture(): THREE.DataTexture {
 
 export interface BlockColours { rockTop: string; rockDeep: string; below: string; hugin: string; water: string; base: string }
 
-export function Block({ seabed, surface, ve, colours, onSelect, detail = true }: { seabed: Labelled<Grid>; surface: Labelled<Grid>; ve: number; colours: BlockColours; onSelect: (id: string) => void; detail?: boolean }) {
+export function Block({ seabed, surface, ve, colours, onSelect, detail = true, topLine = true }: { seabed: Labelled<Grid>; surface: Labelled<Grid>; ve: number; colours: BlockColours; onSelect: (id: string) => void; detail?: boolean; topLine?: boolean }) {
   const geo = useMemo(() => {
     const sea = gridSampler(seabed.value), top = gridSampler(surface.value)
     const bottom = exaggerate(BLOCK.bottom, ve)
@@ -101,9 +101,9 @@ export function Block({ seabed, surface, ve, colours, onSelect, detail = true }:
         {detail ? <meshStandardMaterial vertexColors map={grain} roughness={0.95} metalness={0} side={THREE.DoubleSide} transparent depthWrite={false} />
           : <meshLambertMaterial vertexColors map={grain} side={THREE.FrontSide} transparent depthWrite={false} />}
       </mesh>
-      <mesh geometry={geo.line} onClick={(e) => { e.stopPropagation(); onSelect('surface') }}>
+      {topLine && <mesh geometry={geo.line} onClick={(e) => { e.stopPropagation(); onSelect('surface') }}>
         <meshBasicMaterial color={colours.hugin} side={THREE.DoubleSide} toneMapped={false} />
-      </mesh>
+      </mesh>}
       <mesh geometry={geo.water} renderOrder={3} onClick={(e) => { e.stopPropagation(); onSelect('ocean') }}>
         <meshLambertMaterial color={colours.water} transparent opacity={0.42} depthWrite={false} side={detail ? THREE.DoubleSide : THREE.FrontSide} />
       </mesh>

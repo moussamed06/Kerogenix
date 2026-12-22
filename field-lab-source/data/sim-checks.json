@@ -72,41 +72,32 @@
    "geometry_per_chunk_gz": 3000000,
    "property_per_step_per_chunk_gz": 1000000
   },
-  "note": "owner decision: confirm or revise the revised-architecture section 5 budgets",
-  "pass": null,
-  "sizes_bytes": {
-   "chunk_cells": 15258,
-   "chunk_columns": 280,
-   "full_grid_active_cells": 183545,
-   "full_grid_geometry": {
-    "cells": 183545,
-    "gz": 6647375,
-    "layout": "the pilot geometry layout, measured on every active cell (not written out)",
-    "raw": 18170955
+  "files": 265,
+  "geometry_gz": {
+   "geometry-block": 2883455,
+   "geometry-outer-1": 1906669,
+   "geometry-outer-2": 1595464,
+   "geometry-wells": 370849
+  },
+  "largest_property_file_gz": 297566,
+  "pass": true,
+  "total_gz": 31556217,
+  "whole_grid_property_per_step_gz": {
+   "PRESSURE": {
+    "all_steps": 17046433,
+    "max": 592057,
+    "min": 577257
    },
-   "full_grid_pressure_per_step": [
-    {
-     "gz": 590631,
-     "raw": 734180,
-     "seq": 0
-    },
-    {
-     "gz": 599403,
-     "raw": 734180,
-     "seq": 177
-    },
-    {
-     "gz": 599843,
-     "raw": 734180,
-     "seq": 333
-    }
-   ],
-   "geometry_gz": 367073,
-   "pressure_gz_per_step": [
-    46323,
-    49233,
-    48354
-   ]
+   "SGAS": {
+    "all_steps": 1122979,
+    "max": 42880,
+    "min": 816
+   },
+   "SWAT": {
+    "all_steps": 6630368,
+    "max": 230584,
+    "min": 194374
+   }
   }
  },
  "VD-2": {
@@ -133,10 +124,27 @@
  "VD-3": {
   "deck_ACTNUM_include_active": 386892,
   "deck_active_not_run_active": {
+   "both": 160333,
    "cells": 203347,
+   "converse": {
+    "active_cells_below_minpv": 0,
+    "active_cells_thinner_than_pinch": 3309
+   },
+   "deck_pore_volume_below_minpv_50rm3": 203347,
+   "edit_porv_factors": {
+    "multiply_boxes": 16,
+    "multireg": 2
+   },
    "mean_thickness_below_pinch_0_3m": 160333,
-   "not_attributed": 43014,
-   "why_not_minpv": "INIT PORV is zero for every inactive cell, whatever deactivated it, so MINPV cannot be tested from it; that needs pore volume from the deck's own property files"
+   "method": "pore volume = deck porosity (PHIF_NW, then the deck's EQUALS PORO boxes) x corner-point cell volume x the EDIT section's PORV factors (MULTIREG by FLUXNUM, then MULTIPLY boxes); no net-to-gross, as the deck says",
+   "method_check_active_cells": {
+    "deck_over_init_porv_median": 1.0,
+    "p01": 0.999806,
+    "p99": 1.000193
+   },
+   "not_attributed": 0,
+   "of_which_deck_porosity_zero": 183370,
+   "poro_boxes": 8
   },
   "grid_active": 183545,
   "init_intehead_nactive": 183545,
@@ -150,7 +158,7 @@
    "TAB": 266909,
    "TRANNNC": 29301
   },
-  "note": "Reinterpretation for the owner to confirm: the plan's rule compares with the deck's ACTNUM, which marks more cells active than the run kept. The active count is taken from the run's own GRID, INIT and restarts, which agree. Of the dropped cells, those thinner than PINCH 0.3 m are counted; the rest are not attributed here (MINPV, zero porosity or net-to-gross are the likely causes, not checked).",
+  "note": "Reference is the run's own GRID, INIT and restarts, which agree (owner decision G45d-D6). The deck's ACTNUM marks more cells active; deck_active_not_run_active says why they were dropped.",
   "pass": true,
   "porv_length": 680400,
   "restart_pressure_lengths": [
@@ -211,7 +219,7 @@
    "P-F-12": 56,
    "P-F-14": 123
   },
-  "outside_grid_rule": "pending owner decision G45d-D4: a top outside the grid by less than the height of the nearest cell of its column counts on that cell",
+  "outside_grid_rule": "owner decision G45d-D4: a top outside the grid by less than the height of the nearest cell of its column counts on that cell",
   "pass": true,
   "pass_subject_to_D4": true,
   "pass_without_outside_points": false,
@@ -796,46 +804,106 @@
   "production_file_cum_oil_sm3": 10037080.6
  },
  "comparison": {
+  "P-F-11B": {
+   "bhp_bias_bar": 12.2028,
+   "bhp_rms_bar": [
+    34.1715,
+    39
+   ],
+   "gor_bias_sm3_sm3": -25.7851,
+   "gor_rms_sm3_sm3": [
+    26.3266,
+    39
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.0006,
+   "wct_rms": [
+    0.0505,
+    39
+   ]
+  },
   "P-F-12": {
+   "bhp_bias_bar": 12.917,
    "bhp_rms_bar": [
     17.4158,
     33
    ],
+   "gor_bias_sm3_sm3": -3.0907,
    "gor_rms_sm3_sm3": [
     10.3688,
     102
    ],
    "months": 107,
    "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": 0.0132,
    "wct_rms": [
     0.075,
     102
    ]
   },
   "P-F-14": {
+   "bhp_bias_bar": 13.1411,
    "bhp_rms_bar": [
     17.397,
     97
    ],
+   "gor_bias_sm3_sm3": -7.8468,
    "gor_rms_sm3_sm3": [
     12.8178,
     97
    ],
    "months": 107,
    "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.0218,
    "wct_rms": [
     0.0296,
     97
    ]
   },
-  "note": "RMS over months where both exist. Model BHP is time-weighted over steps with oil flowing; measured BHP is the mean daily downhole gauge pressure on days with on-stream hours. Not a pass/fail check: shown for the owner and the G5 chart."
+  "P-F-15D": {
+   "bhp_bias_bar": 40.8283,
+   "bhp_rms_bar": [
+    52.6338,
+    30
+   ],
+   "gor_bias_sm3_sm3": -23.868,
+   "gor_rms_sm3_sm3": [
+    27.1673,
+    30
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": -0.0,
+   "wct_bias": 0.137,
+   "wct_rms": [
+    0.1812,
+    30
+   ]
+  },
+  "P-F-1C": {
+   "bhp_bias_bar": 81.0446,
+   "bhp_rms_bar": [
+    81.4651,
+    24
+   ],
+   "gor_bias_sm3_sm3": -2.1704,
+   "gor_rms_sm3_sm3": [
+    6.1188,
+    24
+   ],
+   "months": 107,
+   "oil_rate_integral_minus_WOPT_sm3": 0.0,
+   "wct_bias": -0.1627,
+   "wct_rms": [
+    0.2133,
+    24
+   ]
+  },
+  "note": "RMS and mean bias (model minus measured) over months where both exist. Model BHP is time-weighted over steps with oil flowing; measured BHP is the mean daily downhole gauge pressure on days with on-stream hours. Not a pass/fail check: shown for the owner and the G5 chart."
  },
  "exports": {
-  "meta": "sim-pilot-meta.50b1dd5e90e72336.json",
-  "pilot-geometry": "pilot-geometry.4ce72925ec967faa.bin.gz",
-  "pilot-pressure-000": "pilot-pressure-000.245fc5af0115a92f.bin.gz",
-  "pilot-pressure-177": "pilot-pressure-177.e5f8165fef61f4f8.bin.gz",
-  "pilot-pressure-333": "pilot-pressure-333.628206bec4b9e00e.bin.gz"
+  "meta": "sim-meta.5f535dc97b853697.json",
+  "series": "sim-series.effe99ed6c494a48.json"
  },
  "inputs": {
   "VOLVE_2016.DATA": {
@@ -863,11 +931,41 @@
    "sha256": "f0027ff014161fa1a759bcbaef993ac962729619fe60a1e7845e2b5dc6e7ea05"
   }
  },
+ "parts": {
+  "block": 75045,
+  "outer": 93242,
+  "wells": 15258
+ },
  "readers": "eclbin.py, simgrid.py, ecldeck.py (MIT, this repository); openpyxl 3.1.5 (MIT) for the production file",
+ "saturation_range": {
+  "SGAS": {
+   "cell_steps_above_1": 0,
+   "cell_steps_below_0": 0,
+   "max": 0.52413,
+   "min": -2e-05,
+   "restarts_affected": 0
+  },
+  "SUM": {
+   "cell_steps_above_1": 1227,
+   "cell_steps_below_0": 5,
+   "max": 1.05118,
+   "min": -0.01765,
+   "restarts_affected": 28
+  },
+  "SWAT": {
+   "cell_steps_above_1": 1181,
+   "cell_steps_below_0": 5,
+   "max": 1.04863,
+   "min": -0.01765,
+   "restarts_affected": 28
+  },
+  "note": "reported as delivered; nothing is clipped in the files. Cell counts are over all 29 restarts of 183,545 cells.",
+  "tolerance": 0.001
+ },
  "summary": {
   "VD-1": true,
   "VD-10": true,
-  "VD-14": null,
+  "VD-14": true,
   "VD-2": true,
   "VD-3": true,
   "VD-4": true,

@@ -17,7 +17,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_sim_pilot as bp  # noqa: E402
+import build_sim as bp  # noqa: E402
 import ecldeck  # noqa: E402
 import eclbin  # noqa: E402
 import simgrid  # noqa: E402
@@ -47,7 +47,7 @@ def kw(name: str, kind: str, data) -> bytes:
 
 def checks():
     p = DATA / "sim-checks.json"
-    assert p.exists(), "run pipeline/build_sim_pilot.py first"
+    assert p.exists(), "run pipeline/build_sim.py first"
     return json.loads(p.read_text())
 
 
@@ -167,40 +167,71 @@ def test_checks_pass_or_are_reported():
     c = checks()
     for k in ("VD-1", "VD-2", "VD-3", "VD-4", "VD-5", "VD-6", "VD-8", "VD-10"):
         assert c[k]["pass"] is True, k
-    assert "pass" in c["VD-7"] and c["VD-14"]["pass"] is None, "VD-7 and VD-14 are owner decisions in the pilot"
+    assert c["VD-7"]["pass"] is False and c["VD-14"]["pass"] is True, "VD-7 is not met and accepted with conditions (G45d-D2)"
     assert c["VD-9"]["difference_pct"] is not None
 
 
-def test_exports_match_their_hashes_and_meta():
-    meta_path = next(DATA.glob("sim/sim-pilot-meta.*.json"))
-    raw = meta_path.read_bytes()
-    assert meta_path.name == f"sim-pilot-meta.{hashlib.sha256(raw).hexdigest()[:16]}.json"
-    m = json.loads(raw)
+def model():
+    p = next(DATA.glob("sim/sim-meta.*.json"))
+    raw = p.read_bytes()
+    assert p.name == f"sim-meta.{hashlib.sha256(raw).hexdigest()[:16]}.json"
+    return json.loads(raw)
+
+
+def body(stem, f):
+    gz = (DATA / "sim" / f"{stem}.{f['sha256'][:16]}.bin.gz").read_bytes()
+    assert hashlib.sha256(gz).hexdigest() == f["sha256"] and len(gz) == f["gz_bytes"], stem
+    return gzip.decompress(gz)
+
+
+def geometry(m):
+    """Corners and ijk of every part, in the order of the parts."""
+    c, ijk = [], []
+    for p in m["parts"]:
+        for f in p["geometry"]:
+            b, n = body(f["stem"], f), f["cells"]
+            assert len(b) == n * 99
+            c.append(np.frombuffer(b[:n * 96], "<f4").reshape(n, 8, 3))
+            ijk.append(np.frombuffer(b[n * 96:], np.uint8).reshape(n, 3))
+    return np.concatenate(c), np.concatenate(ijk)
+
+
+def test_every_export_matches_the_meta():
+    m = model()
     assert m["class"] == "simulated" and m["model"] == "operator" and m["banner"] == "Simulation model output — not measurement"
-    cells = m["files"]["pilot-geometry"]["cells"]
-    for stem, f in m["files"].items():
-        gz = (DATA / "sim" / f["file"]).read_bytes()
-        assert f["file"].split(".")[1] == hashlib.sha256(gz).hexdigest()[:16], stem
-        body = gzip.decompress(gz)
-        assert hashlib.sha256(body).hexdigest() == f["raw_sha256"] and len(body) == f["raw_bytes"]
-        if stem.startswith("pilot-pressure"):
-            assert len(body) == cells * 4
-            v = np.frombuffer(body, "<f4")
-            assert np.isfinite(v).all() and v.min() == pytest.approx(f["min"], abs=1e-3) and v.max() == pytest.approx(f["max"], abs=1e-3)
-    assert [s["seq"] for s in m["steps"]] == [0, 177, 333]
+    assert len(m["steps"]) == 29 and [m["steps"][0]["seq"], m["steps"][-1]["seq"]] == [0, 333]
+    n_files = sum(len(p["geometry"]) for p in m["parts"])
+    for prop in m["properties"].values():
+        for s, row in zip(m["steps"], prop["steps"]):
+            for p, f in zip(m["parts"], row):
+                v = np.frombuffer(body(f"{prop['stem']}-{p['id']}-{s['seq']:03d}", f), "<f4")
+                assert len(v) == p["cells"] and np.isfinite(v).all()
+                assert v.min() == pytest.approx(f["min"], abs=1e-3) and v.max() == pytest.approx(f["max"], abs=1e-3)
+                n_files += 1
+    assert n_files == len(list(DATA.glob("sim/*.bin.gz"))) == checks()["VD-14"]["files"]
 
 
-def test_geometry_has_only_active_cells_with_volume():
-    """VD-12: only active cells are exported (so inactive cells are never drawn) and none is flat."""
-    m = json.loads(next(DATA.glob("sim/sim-pilot-meta.*.json")).read_text())
-    f = m["files"]["pilot-geometry"]
-    body = gzip.decompress((DATA / "sim" / f["file"]).read_bytes())
-    n = f["cells"]
-    c = np.frombuffer(body[:n * 96], "<f4").reshape(n, 8, 3)
-    thick = (c[:, :4, 1] - c[:, 4:, 1]).max(axis=1)  # y = -depth, so top minus bottom
-    assert (thick > 0).all()
-    ijk = np.frombuffer(body[n * 96:], np.uint8).reshape(n, 3)
-    assert ijk.min() >= 1 and ijk[:, 2].max() <= 63
+def test_geometry_holds_every_active_cell_once_and_none_is_flat():
+    """VD-12: only active cells are exported (so inactive cells are never drawn)."""
+    c, ijk = geometry(model())
+    assert len(c) == 183545 and len(np.unique(ijk, axis=0)) == 183545
+    assert ((c[:, :4, 1] - c[:, 4:, 1]).max(axis=1) > 0).all()  # y = -depth, so top minus bottom
+
+
+def test_cell_volume():
+    x, y, z = np.meshgrid([0.0, 10.0], [0.0, 20.0], [0.0, 3.0], indexing="ij")
+    box = np.array([[x[i, j, k], y[i, j, k], z[i, j, k]] for k in (0, 1) for j in (0, 1) for i in (0, 1)])
+    wedge = box.copy()
+    wedge[[1, 3], 2] = 3.0  # the top closes onto the bottom on one side: half the volume
+    assert bp.cell_volumes(np.stack([box, wedge])) == pytest.approx([600.0, 300.0])
+
+
+def test_deck_values_repeat_counts(tmp_path):
+    p = tmp_path / "P"
+    p.write_text("-- a comment\nPORO\n 2*0.25 0.1 -- note\n 3*0 /\n")
+    assert bp.deck_values(p, "PORO", 6).tolist() == [0.25, 0.25, 0.1, 0, 0, 0]
+    with pytest.raises(SystemExit):
+        bp.deck_values(p, "PORO", 7)
 
 
 # ---- raw files ----------------------------------------------------------------------------------------------------
@@ -209,3 +240,28 @@ def test_raw_grid_counts():
     g = simgrid.load(str(Path(ECL, "VOLVE_2016.GRID")))
     assert g.dims == (108, 100, 63) and int(g.active.sum()) == 183545 and g.handedness() == "left"
     assert int(eclbin.first(str(Path(ECL, "VOLVE_2016.INIT")), "INTEHEAD")[11]) == 183545
+
+
+@needs_ecl
+def test_exports_equal_the_raw_run():
+    """Read back three report steps and all geometry, and compare with the run's own files cell by cell (matched by I, J, K)."""
+    m = model()
+    c, ijk = geometry(m)
+    g = simgrid.load(str(Path(ECL, "VOLVE_2016.GRID")))
+    rank = np.full(g.dims, -1, dtype=int)
+    act = g.ijk[g.active]
+    rank[act[:, 0] - 1, act[:, 1] - 1, act[:, 2] - 1] = np.arange(len(act))
+    order = rank[ijk[:, 0].astype(int) - 1, ijk[:, 1].astype(int) - 1, ijk[:, 2].astype(int) - 1]
+    depth = -(c[:, :, 1] + m["grid"]["origin"][1])
+    assert np.abs(depth - g.corners[g.active][order][:, :, 2]).max() < 1e-3
+    path = str(Path(ECL, "VOLVE_2016.UNRST"))
+    seqs = [s["seq"] for s in m["steps"]]
+    found = {}
+    with open(path, "rb") as f:
+        for e in eclbin.entries(f):
+            found.setdefault(e.name.strip(), []).append(e)
+        for name, prop in m["properties"].items():
+            for i in (0, 14, 28):
+                raw = eclbin.read(f, found[name][i]).astype("<f4")
+                got = np.concatenate([np.frombuffer(body(f"{prop['stem']}-{p['id']}-{seqs[i]:03d}", x), "<f4") for p, x in zip(m["parts"], prop["steps"][i])])
+                assert np.array_equal(got, raw[order]), (name, seqs[i])

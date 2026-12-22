@@ -120,7 +120,7 @@ describe('loaders', () => {
     const bomb = clone(meta); bomb.curves.find((c) => c.id === 'GR')!.data.raw_bytes = 100
     await expect(loadCurve(bomb, 'GR')).rejects.toThrow(DataError)
     const fail = (w: string): never => { throw new DataError(w) }
-    await expect(gunzip(gzipSync(Buffer.alloc(1000)).buffer.slice(0) as ArrayBuffer, 100, fail)).rejects.toThrow(/longer than/)
+    await expect(gunzip(new Uint8Array(gzipSync(Buffer.alloc(1000))).buffer as ArrayBuffer, 100, fail)).rejects.toThrow(/longer than/)
     await expect(gunzip(new Uint8Array([1, 2, 3, 4]).buffer, 100, fail)).rejects.toThrow(/could not be decompressed/)
   })
   it('stop on a meta this build does not know (version) and on a meta whose name lacks its hash', async () => {

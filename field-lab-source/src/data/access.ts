@@ -1,13 +1,16 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_GEOMETRY_VERSION, SIM_PILOT_VERSION, SIM_PRESSURE_VERSIONS, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled } from './meta'
+import { FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { WELL_IDS, type FieldDoc } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
 export interface ManifestFile { path: string; sha256: string; bytes: number }
 export interface Manifest { version: number; files: Record<string, ManifestFile> }
 
 export const TIMEOUT_MS = 20000
+/** Time allowed for a large file: the usual 20 s, plus the time its bytes take at 20 kB/s (the parts of the whole model load side by side, so each gets a share of the line). */
+export const timeoutFor = (bytes: number): number => TIMEOUT_MS + bytes / 20
 const BASE = './data/'
 
 export class DataError extends Error {}
@@ -370,6 +373,79 @@ export async function loadGeology(opts: LoadOpts = {}): Promise<GeologyBundle> {
   }
 }
 
+// ---- the seven wells and their history (G5) ------------------------------------------------------------------------------
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/** Throws DataError unless the export holds the seven wells, a value or a gap for every month, and one fitted scenario. */
+export function labelField(d: unknown): Labelled<FieldDoc> {
+  const f = d as Record<string, any>, date = (v: unknown) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+  const bad = (what: string): never => { throw new DataError(`field data: ${what}`) }
+  if (!f || typeof f !== 'object' || f.version !== 1) bad('version')
+  if (f.frame?.origin_e !== FRAME.originE || f.frame?.origin_n !== FRAME.originN) bad('frame')
+  const n = f.months?.length
+  if (!n || !f.months.every((m: unknown) => typeof m === 'string' && /^\d{4}-\d{2}$/.test(m)) || f.days?.length !== n || !f.days.every((v: unknown) => fin(v) && v >= 28 && v <= 31)) bad('months')
+  if (!Array.isArray(f.wells) || f.wells.map((w: any) => w?.id).join() !== WELL_IDS.join()) bad('wells')
+  for (const w of f.wells) {
+    if ((w.role !== 'producer' && w.role !== 'injector') || ![w.entry, w.completed, w.plugged].every(date)) bad(`${w.id} role or dates`)
+    if (!Array.isArray(w.points) || w.points.length < 2 || !w.points.every((p: unknown, i: number) => Array.isArray(p) && p.length === 4 && p.every(fin) && (i === 0 || p[3] > w.points[i - 1][3]))) bad(`${w.id} path`)
+    if (!Array.isArray(w.picks) || !w.picks.every((p: any) => (p.surface === 'top' || p.surface === 'base') && [p.md_rkb_m, p.x, p.y, p.z].every(fin))) bad(`${w.id} picks`)
+    if (!Array.isArray(w.perforations) || !w.perforations.every((p: any) => fin(p.top_md_rkb_m) && (p.base_md_rkb_m === null || p.base_md_rkb_m > p.top_md_rkb_m))) bad(`${w.id} perforations`)
+    const h = f.history?.[w.id]
+    if (!h || !Object.values(h).every((s) => Array.isArray(s) && s.length === n && s.every((v) => v === null || fin(v)))) bad(`${w.id} history`)
+  }
+  if (!Array.isArray(f.regulator_by_year) || !f.regulator_by_year.length || !f.regulator_by_year.every((r: any) => [r.year, r.oil_file_sm3, r.oil_regulator_sm3, r.gas_file_sm3, r.gas_regulator_sm3].every(fin))) bad('regulator totals')
+  const s = f.scenario
+  if (!s || !WELL_IDS.includes(s.well) || ![s.qi_sm3_d, s.di_per_month, s.b, s.rms_ln, s.months_fitted].every(fin) || !Array.isArray(s.months) || s.months.length !== s.rate_sm3_d?.length || !s.rate_sm3_d.every(fin) || !s.months.includes(s.forecast_from)) bad('scenario')
+  return labelled('field_wells', f as unknown as FieldDoc)
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+export async function loadField(opts: LoadOpts = {}): Promise<Labelled<FieldDoc>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'field', ms, opts.signal)
+  checkVersion(l.file, FIELD_VERSION, 'wells and history')
+  return labelField(parseJson(l.buf, 'wells and history'))
+}
+
+// ---- location map (G4.5e) ------------------------------------------------------------------------------------------------
+type XY = [number, number]
+interface Coord { e: number; n: number; lon: number; lat: number }
+interface CoastPoint { km: number; lon: number; lat: number; map: XY }
+export interface LocationMap {
+  window_km: [number, number, number, number]
+  /** Rings of land, km in WGS 84 / UTM 31N. */
+  land: XY[][]
+  template: Coord & { map: XY }
+  block: { corners: (Coord & { id: string })[] }
+  /** Rings in the scene frame: metres east (x) and south (z) of the template. */
+  field: { name: string; status: string; updated: string; page: string; rings: XY[][] }
+  coast: { norway: CoastPoint; united_kingdom: CoastPoint }
+  check: { transform: string; wellheads: number; max_offset_m: number }
+}
+
+/** Throws DataError unless the export is the location map this build expects, around the same origin and block as the scene. */
+export function labelLocation(d: unknown): Labelled<LocationMap> {
+  const m = d as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+  const bad = (what: string): never => { throw new DataError(`location data: ${what}`) }
+  const xy = (p: unknown): p is XY => Array.isArray(p) && p.length === 2 && p.every(fin)
+  const rings = (r: unknown) => Array.isArray(r) && r.length > 0 && r.every((q) => Array.isArray(q) && q.length >= 3 && q.every(xy))
+  const coord = (c: any) => c && [c.e, c.n, c.lon, c.lat].every(fin) && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180 // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (!m || typeof m !== 'object' || m.version !== 1) bad('version')
+  if (!Array.isArray(m.window_km) || m.window_km.length !== 4 || !m.window_km.every(fin) || !rings(m.land)) bad('coastline')
+  if (!coord(m.template) || !xy(m.template.map) || m.template.e !== FRAME.originE || m.template.n !== FRAME.originN) bad('template position')
+  const c = m.block?.corners
+  if (!Array.isArray(c) || c.length !== 4 || !c.every((q) => coord(q) && str(q.id))) bad('block corners')
+  for (const k of ['x0', 'x1', 'z0', 'z1'] as const) if (m.block[k] !== BLOCK[k]) bad('block differs from the scene')
+  if (!str(m.field?.name) || !str(m.field.updated) || !str(m.field.page) || !rings(m.field.rings)) bad('field outline')
+  for (const k of ['norway', 'united_kingdom']) if (!fin(m.coast?.[k]?.km) || m.coast[k].km <= 0 || !xy(m.coast[k].map)) bad(`distance to ${k}`)
+  if (!str(m.check?.transform) || !fin(m.check.wellheads) || !fin(m.check.max_offset_m)) bad('check')
+  return labelled('location_positions', m as unknown as LocationMap)
+}
+export async function loadLocation(opts: LoadOpts = {}): Promise<Labelled<LocationMap>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'location', ms, opts.signal)
+  checkVersion(l.file, LOCATION_VERSION, 'location map')
+  return labelLocation(parseJson(l.buf, 'location map'))
+}
+
 // ---- well logs (G4.5c) ---------------------------------------------------------------------------------------------------
 // data/logs/<well>.meta.<hash16>.json names every array of a wellbore (curves, and the depth of each source file) with its served-.gz and raw hashes.
 // There are no trajectory arrays: the position of a sample is interpolated from the scene's F-12 well points (interpolatePath); the meta carries check points to test that against.
@@ -546,124 +622,162 @@ export async function loadGrPath(opts: LoadOpts & { scene?: SceneData } = {}): P
   return { series, input: { depth: series.value.depth, gr: series.value.values, tvdss: pos.tvdss, x: pos.x, z: pos.z } }
 }
 
-// ---- simulation pilot (G4.5d) --------------------------------------------------------------------------------------
-// Equinor's Eclipse model output for 15,258 active cells around P-F-12, P-F-14 and I-F-4 (class simulated). The meta names the geometry file and one pressure file per
-// report step; every file is checked against the manifest (served .gz hash) and against the meta (length, raw SHA-256). Any mismatch throws: nothing is drawn from a file that failed.
+// ---- simulation model (G4.5d) --------------------------------------------------------------------------------------
+// Equinor's Eclipse model output for every active cell (class simulated). The meta (pinned by SIM_MODEL_VERSION) names, with SHA-256 and size, every geometry file and one file per
+// property, report step and part. Parts: 0 the cells around F-12, F-14 and F-4, 1 the rest of the scene block, 2 the rest of the model. A scope n is parts 0 to n, in that order.
+// Any mismatch throws: nothing is drawn from a file that failed.
 export interface SimStep { seq: number; date: string }
-export interface SimSeriesRow { month: string; model_wct?: number | null; model_gor?: number | null; model_bhp_bar?: number | null; meas_wct?: number | null; meas_gor?: number | null; meas_bhp_bar?: number | null }
 export interface SimWell { wellbore: string; completion_cells: [number, number, number][] }
-export interface SimFileMeta { file: string; raw_bytes: number; raw_sha256: string; gz_bytes: number; cells?: number; layout?: string; report_step?: number; date?: string; unit?: string; min?: number; max?: number }
-export interface SimPilotMeta {
-  id: 'sim_pilot'; class: 'simulated'; model: 'operator'; banner: string
+export const SIM_PROPS = ['PRESSURE', 'SWAT', 'SGAS'] as const
+export type SimProp = (typeof SIM_PROPS)[number]
+export const SIM_REG = { PRESSURE: 'sim_pressure', SWAT: 'sim_swat', SGAS: 'sim_sgas' } as const satisfies Record<SimProp, PropertyId>
+interface SimFile { sha256: string; gz_bytes: number }
+export interface SimPart { id: string; scope: string; cells: number; geometry: (SimFile & { stem: string; cells: number })[] }
+interface SimSource { case: string; licence: string; producer: string }
+export interface SimMeta {
+  id: 'sim_model'; class: 'simulated'; model: 'operator'; banner: string
   grid: { origin: [number, number, number]; dims: [number, number, number]; frame: string; crs: string; active_cells: number }
-  property: { name: string; label: string; unit: string }
   steps: SimStep[]
+  parts: SimPart[]
+  /** steps[i][p]: the file of report step i and part p. */
+  properties: Record<SimProp, { label: string; unit: string; stem: string; steps: (SimFile & { min: number; max: number })[][] }>
   wells: Record<string, SimWell>
-  files: Record<string, SimFileMeta>
-  series: { note: string; wells: Record<string, SimSeriesRow[]> }
-  source: { case: string; licence: string; producer: string }
+  source: SimSource
 }
+export interface SimSeriesRow { month: string; model_wct?: number | null; model_gor?: number | null; model_bhp_bar?: number | null; meas_wct?: number | null; meas_gor?: number | null; meas_bhp_bar?: number | null }
+export interface SimSeriesDoc { id: 'sim_series'; class: 'simulated'; model: 'operator'; banner: string; note: string; source: SimSource; wells: Record<string, { wellbore: string; ref_depth_m: number | null; rows: SimSeriesRow[] }> }
 /** Decoded geometry: corners in scene metres (the grid origin added back; y = -depth, unexaggerated), 8 per cell, Eclipse corner order; ijk are the 1-based indices. */
 export interface SimGeometry { cells: number; corners: Float32Array; ijk: Uint8Array }
 function sfail(what: string): never { throw new DataError(`simulation data: ${what}`) }
-const SIM_KEY = (k: string) => 'sim/' + k
-const SIM_FILE_RE = /^[\w.-]+\.bin\.gz$/
+const isSimFile = (f: SimFile | undefined): f is SimFile => !!f && /^[0-9a-f]{64}$/.test(f.sha256) && Number.isInteger(f.gz_bytes) && f.gz_bytes > 0
 
-/** Throws DataError unless the pilot meta has the shape and the identity this build expects (class simulated, the fixed banner, three report steps with their files). */
-export function validateSimMeta(d: unknown): SimPilotMeta {
-  const m = d as SimPilotMeta
-  if (!m || typeof m !== 'object') sfail('meta is not an object')
-  if (m.class !== 'simulated') sfail(`meta class is "${String(m.class)}", not simulated`)
-  if (m.model !== 'operator') sfail('meta model is not the operator’s')
-  if (m.id !== 'sim_pilot') sfail('meta id')
-  if (m.banner !== SIMULATED_BANNER) sfail('meta banner is not the fixed simulation banner')
+function checkSimHead(m: { class: string; model: string; banner: string } | null, what: string): void {
+  if (!m || typeof m !== 'object') sfail(`${what} is not an object`)
+  if (m.class !== 'simulated') sfail(`${what} class is "${String(m.class)}", not simulated`)
+  if (m.model !== 'operator') sfail(`${what} model is not the operator’s`)
+  if (m.banner !== SIMULATED_BANNER) sfail(`${what} banner is not the fixed simulation banner`)
+}
+/** Throws DataError unless the model meta has the shape and the identity this build expects. */
+export function validateSimMeta(d: unknown): SimMeta {
+  const m = d as SimMeta
+  checkSimHead(m, 'meta')
+  if (m.id !== 'sim_model') sfail('meta id')
   const g = m.grid
   if (!g || !Array.isArray(g.origin) || g.origin.length !== 3 || !g.origin.every(fin)) sfail('grid origin')
   if (!Array.isArray(g.dims) || g.dims.length !== 3 || !g.dims.every((v) => Number.isInteger(v) && v > 0 && v < 256)) sfail('grid dims')
-  if (!m.property || m.property.unit !== 'bar' || typeof m.property.label !== 'string' || !m.property.label) sfail('property')
-  if (!Array.isArray(m.steps) || m.steps.length === 0 || !m.steps.every((x) => Number.isInteger(x.seq) && /^\d{4}-\d{2}-\d{2}$/.test(x.date))) sfail('steps')
-  const geo = m.files?.['pilot-geometry']
-  if (!geo || !Number.isInteger(geo.cells) || geo.cells! <= 0 || !SIM_FILE_RE.test(geo.file) || !Number.isInteger(geo.raw_bytes) || !/^[0-9a-f]{64}$/.test(geo.raw_sha256)) sfail('geometry file entry')
-  if (geo.raw_bytes !== geo.cells! * 99) sfail(`geometry raw size ${geo.raw_bytes} is not 99 bytes for each of ${geo.cells} cells`)
-  for (const st of m.steps) {
-    const f = m.files[`pilot-pressure-${String(st.seq).padStart(3, '0')}`]
-    if (!f || !SIM_FILE_RE.test(f.file) || f.report_step !== st.seq || f.date !== st.date || !fin(f.min) || !fin(f.max) || f.min! > f.max!) sfail(`pressure file entry for report step ${st.seq}`)
-    if (f.raw_bytes !== geo.cells! * 4 || !/^[0-9a-f]{64}$/.test(f.raw_sha256)) sfail(`pressure file entry for report step ${st.seq}: size or checksum`)
+  if (!Array.isArray(m.steps) || !m.steps.length || !m.steps.every((x, i) => Number.isInteger(x.seq) && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && (!i || x.seq > m.steps[i - 1].seq))) sfail('steps')
+  if (!Array.isArray(m.parts) || m.parts.length !== 3) sfail('parts')
+  for (const p of m.parts) {
+    if (typeof p.scope !== 'string' || !Array.isArray(p.geometry) || !p.geometry.length || !p.geometry.every((f) => isSimFile(f) && /^[\w-]+$/.test(f.stem) && Number.isInteger(f.cells) && f.cells > 0)) sfail(`part ${p.id}: geometry entries`)
+    if (p.geometry.reduce((n, f) => n + f.cells, 0) !== p.cells) sfail(`part ${p.id}: the geometry files do not hold its ${p.cells} cells`)
+  }
+  if (m.parts.reduce((n, p) => n + p.cells, 0) !== g.active_cells) sfail('the parts do not add up to the active cells')
+  for (const id of SIM_PROPS) {
+    const p = m.properties?.[id]
+    if (!p || !p.label || !p.unit || !/^\w+$/.test(p.stem) || !Array.isArray(p.steps) || p.steps.length !== m.steps.length) sfail(`property ${id}`)
+    if (p.unit !== REGISTRY[SIM_REG[id]].units) sfail(`property ${id}: unit ${p.unit} is not the registry’s`)
+    p.steps.forEach((r, i) => { if (!Array.isArray(r) || r.length !== m.parts.length || !r.every((f) => isSimFile(f) && fin(f.min) && fin(f.max) && f.min <= f.max)) sfail(`property ${id}: file entries of report step ${m.steps[i].seq}`) })
   }
   const w = m.wells
   if (!w || !Object.keys(w).length || !Object.values(w).every((x) => typeof x.wellbore === 'string' && Array.isArray(x.completion_cells) && x.completion_cells.every((c) => Array.isArray(c) && c.length === 3 && c.every(Number.isInteger)))) sfail('wells')
-  if (!m.series || typeof m.series.note !== 'string' || !m.series.wells || !Object.values(m.series.wells).every((r) => Array.isArray(r) && r.every((x) => /^\d{4}-\d{2}$/.test(x.month)))) sfail('series')
-  for (const r of Object.values(m.series.wells)) for (const x of r) for (const [k, v] of Object.entries(x)) if (k !== 'month' && v != null && !fin(v)) sfail(`series value ${k} is not a number`)
-  if (REGISTRY.sim_pressure_pilot.class !== 'simulated') sfail('registry entry is not simulated')
+  return m
+}
+export function validateSimSeries(d: unknown): SimSeriesDoc {
+  const m = d as SimSeriesDoc
+  checkSimHead(m, 'series')
+  if (m.id !== 'sim_series' || typeof m.note !== 'string') sfail('series id')
+  if (!m.wells || !Object.keys(m.wells).length || !Object.values(m.wells).every((w) => typeof w.wellbore === 'string' && Array.isArray(w.rows) && w.rows.every((x) => /^\d{4}-\d{2}$/.test(x.month)))) sfail('series')
+  for (const w of Object.values(m.wells)) for (const x of w.rows) for (const [k, v] of Object.entries(x)) if (k !== 'month' && v != null && !fin(v)) sfail(`series value ${k} is not a number`)
   return m
 }
 
-const simManifests = new WeakMap<SimPilotMeta, Manifest>()
-type SimCache = { geometry?: Promise<Labelled<SimGeometry>>; pressure: Map<number, Promise<Labelled<Float32Array>>> }
-const simCaches = new WeakMap<SimPilotMeta, SimCache>()
-const simCache = (m: SimPilotMeta): SimCache => { let c = simCaches.get(m); if (!c) { c = { pressure: new Map() }; simCaches.set(m, c) } return c }
-
-export async function loadSimPilotMeta(opts: LoadOpts = {}): Promise<SimPilotMeta> {
+export async function loadSimMeta(opts: LoadOpts = {}): Promise<SimMeta> {
   const ms = opts.timeoutMs ?? TIMEOUT_MS
-  const man = await readManifest(ms, opts.signal)
-  const { buf, file } = await fetchExport(man, 'sim_pilot_meta', ms, opts.signal)
-  checkVersion(file, SIM_PILOT_VERSION, 'simulation pilot meta')
-  const meta = validateSimMeta(parseJson(buf, 'simulation pilot meta'))
-  simManifests.set(meta, man); simCaches.set(meta, { pressure: new Map() })
-  return meta
+  const { buf, file } = await fetchExport(await readManifest(ms, opts.signal), 'sim_model_meta', ms, opts.signal)
+  checkVersion(file, SIM_MODEL_VERSION, 'simulation model meta')
+  return validateSimMeta(parseJson(buf, 'simulation model meta'))
+}
+export async function loadSimSeries(opts: LoadOpts = {}): Promise<SimSeriesDoc> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const { buf, file } = await fetchExport(await readManifest(ms, opts.signal), 'sim_series', ms, opts.signal)
+  checkVersion(file, SIM_SERIES_VERSION, 'simulation series')
+  return validateSimSeries(parseJson(buf, 'simulation series'))
 }
 
-/** Fetches one data file named by the meta: served bytes against the manifest and the meta, then gunzip, length and raw SHA-256. */
-async function simRaw(meta: SimPilotMeta, key: string, version: string, opts: LoadOpts): Promise<ArrayBuffer> {
-  const ms = opts.timeoutMs ?? TIMEOUT_MS, ref = meta.files[key]
-  if (!ref) sfail(`the meta has no file entry ${key}`)
-  const man = simManifests.get(meta) ?? await readManifest(ms, opts.signal); simManifests.set(meta, man)
-  const { buf, file } = await fetchExport(man, SIM_KEY(key), ms, opts.signal)
-  checkVersion(file, version, key)
-  if (file.path !== ref.file || file.bytes !== ref.gz_bytes) sfail(`${key}: the manifest describes a different file than the meta`)
-  const raw = await gunzip(buf, ref.raw_bytes, sfail)
-  if (raw.byteLength !== ref.raw_bytes) sfail(`${key}: decompressed to ${raw.byteLength} bytes, meta says ${ref.raw_bytes}`)
-  if (await sha256Hex(raw) !== ref.raw_sha256) sfail(`${key}: decompressed data does not match the checksum in the meta`)
+/** Fetches one file named by the meta: served bytes against the size and SHA-256 in the meta, then gunzip to exactly the expected length. */
+async function simRaw(stem: string, f: SimFile, rawBytes: number, opts: LoadOpts): Promise<ArrayBuffer> {
+  const path = `${stem}.${f.sha256.slice(0, 16)}.bin.gz`
+  const buf = await fetchBytes(BASE + path, opts.timeoutMs ?? timeoutFor(f.gz_bytes), opts.signal)
+  await verify(buf, { path, sha256: f.sha256, bytes: f.gz_bytes })
+  const raw = await gunzip(buf, rawBytes, sfail)
+  if (raw.byteLength !== rawBytes) sfail(`${stem}: decompressed to ${raw.byteLength} bytes, expected ${rawBytes}`)
   return raw
 }
-
-/** Decodes the geometry bytes: Float32 LE corners[m][8][3] minus the grid origin, then Uint8 ijk[m][3]. Exported for tests. */
-export function decodeSimGeometry(raw: ArrayBuffer, meta: SimPilotMeta): SimGeometry {
-  const n = meta.files['pilot-geometry'].cells!
+/** Decodes geometry bytes: Float32 LE corners[m][8][3] minus the grid origin, then Uint8 ijk[m][3]. Exported for tests. */
+export function decodeSimGeometry(raw: ArrayBuffer, n: number, grid: SimMeta['grid']): SimGeometry {
   if (raw.byteLength !== n * 99) sfail(`geometry has ${raw.byteLength} bytes, ${n} cells need ${n * 99}`)
-  const dv = new DataView(raw), corners = new Float32Array(n * 24), o = meta.grid.origin
+  const dv = new DataView(raw), corners = new Float32Array(n * 24), o = grid.origin
   for (let i = 0; i < n * 24; i++) {
     const v = dv.getFloat32(i * 4, true)
     if (!Number.isFinite(v)) sfail('a corner is not a finite number')
     corners[i] = v + o[i % 3]
   }
-  const ijk = new Uint8Array(raw.slice(n * 96, n * 99)), d = meta.grid.dims
+  const ijk = new Uint8Array(raw.slice(n * 96, n * 99)), d = grid.dims
   for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) if (ijk[i * 3 + a] < 1 || ijk[i * 3 + a] > d[a]) sfail(`cell ${i} has an index outside the grid`)
   return { cells: n, corners, ijk }
 }
-export async function loadSimGeometry(meta: SimPilotMeta, opts: LoadOpts = {}): Promise<Labelled<SimGeometry>> {
-  const c = simCache(meta); if (c.geometry) return c.geometry
-  const p = simRaw(meta, 'pilot-geometry', SIM_GEOMETRY_VERSION, opts).then((raw) => labelled('sim_pressure_pilot', decodeSimGeometry(raw, meta)))
-  c.geometry = p; p.catch(() => { if (c.geometry === p) c.geometry = undefined })
-  return p
-}
-
-/** Decodes one pressure file (Float32 LE, one value per geometry cell, bar) and checks it against the range the meta states. Exported for tests. */
-export function decodeSimPressure(raw: ArrayBuffer, meta: SimPilotMeta, seq: number): Float32Array {
-  const ref = meta.files[`pilot-pressure-${String(seq).padStart(3, '0')}`], n = meta.files['pilot-geometry'].cells!
-  if (!ref) sfail(`the meta has no pressure file for report step ${seq}`)
-  if (raw.byteLength !== n * 4) sfail(`pressure has ${raw.byteLength} bytes, ${n} cells need ${n * 4}`)
+/** Decodes property bytes (Float32 LE, one value per cell) and checks them against the range the meta states. Exported for tests. */
+export function decodeSimValues(raw: ArrayBuffer, n: number, f: { min: number; max: number }): Float32Array {
+  if (raw.byteLength !== n * 4) sfail(`property has ${raw.byteLength} bytes, ${n} cells need ${n * 4}`)
   const dv = new DataView(raw), out = new Float32Array(n)
   let lo = Infinity, hi = -Infinity
-  for (let i = 0; i < n; i++) { const v = dv.getFloat32(i * 4, true); if (!Number.isFinite(v)) sfail(`pressure of cell ${i} is not a finite number`); out[i] = v; if (v < lo) lo = v; if (v > hi) hi = v }
-  if (Math.abs(lo - ref.min!) > 0.001 || Math.abs(hi - ref.max!) > 0.001) sfail(`report step ${seq}: the values run ${lo} to ${hi} bar, the meta says ${ref.min} to ${ref.max}`)
+  for (let i = 0; i < n; i++) { const v = dv.getFloat32(i * 4, true); if (!Number.isFinite(v)) sfail(`the value of cell ${i} is not a finite number`); out[i] = v; if (v < lo) lo = v; if (v > hi) hi = v }
+  if (Math.abs(lo - f.min) > 0.001 || Math.abs(hi - f.max) > 0.001) sfail(`the values run ${lo} to ${hi}, the meta says ${f.min} to ${f.max}`)
   return out
 }
-export async function loadSimPressure(meta: SimPilotMeta, seq: number, opts: LoadOpts = {}): Promise<Labelled<Float32Array>> {
-  const version = SIM_PRESSURE_VERSIONS[seq]
-  if (!version || !meta.steps.some((s) => s.seq === seq)) sfail(`no pressure file for report step ${seq}`)
-  const c = simCache(meta), hit = c.pressure.get(seq); if (hit) return hit
-  const p = simRaw(meta, `pilot-pressure-${String(seq).padStart(3, '0')}`, version, opts).then((raw) => labelled('sim_pressure_pilot', decodeSimPressure(raw, meta, seq)))
-  c.pressure.set(seq, p); p.catch(() => { if (c.pressure.get(seq) === p) c.pressure.delete(seq) })
+
+/** Property files kept in memory (one per property, report step and part); the least recently used is dropped first. */
+export const SIM_VALUES_KEPT = 60
+type SimCache = { parts: Map<number, Promise<SimGeometry>>; scopes: Map<number, Promise<Labelled<SimGeometry>>>; values: Map<string, Promise<Float32Array>> }
+const simCaches = new WeakMap<SimMeta, SimCache>()
+const simCache = (m: SimMeta): SimCache => { let c = simCaches.get(m); if (!c) { c = { parts: new Map(), scopes: new Map(), values: new Map() }; simCaches.set(m, c) } return c }
+/** Returns the cached promise, or makes and keeps one; a promise that fails is dropped, so the next call tries again. */
+function keep<K, T>(map: Map<K, Promise<T>>, k: K, make: () => Promise<T>, max = Infinity): Promise<T> {
+  let p = map.get(k)
+  if (p) { map.delete(k); map.set(k, p); return p }
+  p = make(); map.set(k, p)
+  p.catch(() => { if (map.get(k) === p) map.delete(k) })
+  if (map.size > max) map.delete(map.keys().next().value as K)
   return p
 }
+function joinGeometry(g: SimGeometry[]): SimGeometry {
+  if (g.length === 1) return g[0]
+  const cells = g.reduce((n, x) => n + x.cells, 0), corners = new Float32Array(cells * 24), ijk = new Uint8Array(cells * 3)
+  let at = 0
+  for (const x of g) { corners.set(x.corners, at * 24); ijk.set(x.ijk, at * 3); at += x.cells }
+  return { cells, corners, ijk }
+}
+const scopeParts = (meta: SimMeta, scope: number): number[] => { if (!meta.parts[scope]) sfail(`no scope ${scope}`); return meta.parts.slice(0, scope + 1).map((_, i) => i) }
+// The files are shared through the cache, so a caller that goes away must not cancel them: opts.signal is not passed to the shared fetches.
+/** Geometry of parts 0 to `scope`. */
+export async function loadSimGeometry(meta: SimMeta, scope: number, opts: LoadOpts = {}): Promise<Labelled<SimGeometry>> {
+  const c = simCache(meta), parts = scopeParts(meta, scope), o = { timeoutMs: opts.timeoutMs }
+  const part = (i: number) => keep(c.parts, i, async () =>
+    joinGeometry(await Promise.all(meta.parts[i].geometry.map(async (f) => decodeSimGeometry(await simRaw(f.stem, f, f.cells * 99, o), f.cells, meta.grid)))))
+  return keep(c.scopes, scope, async () => labelled('sim_grid', joinGeometry(await Promise.all(parts.map(part)))), 1) // one joined scope is kept; the parts stay
+}
+/** Values of one property at one report step for the cells of loadSimGeometry(meta, scope), in the same order. */
+export async function loadSimValues(meta: SimMeta, prop: SimProp, seq: number, scope: number, opts: LoadOpts = {}): Promise<Labelled<Float32Array>> {
+  const c = simCache(meta), parts = scopeParts(meta, scope), P = meta.properties[prop], s = meta.steps.findIndex((x) => x.seq === seq)
+  if (s < 0) sfail(`no ${prop} file for report step ${seq}`)
+  const v = await Promise.all(parts.map((i) => keep(c.values, `${prop}-${i}-${seq}`, async () => {
+    const f = P.steps[s][i], n = meta.parts[i].cells
+    return decodeSimValues(await simRaw(`${P.stem}-${meta.parts[i].id}-${String(seq).padStart(3, '0')}`, f, n * 4, { timeoutMs: opts.timeoutMs }), n, f)
+  }, SIM_VALUES_KEPT)))
+  const out = new Float32Array(v.reduce((n, x) => n + x.length, 0)); let at = 0
+  for (const x of v) { out.set(x, at); at += x.length }
+  return labelled(SIM_REG[prop], out)
+}
+/** Bytes fetched for the geometry of a scope, for the scope selector. */
+export const simScopeBytes = (meta: SimMeta, scope: number): number => scopeParts(meta, scope).reduce((n, i) => n + meta.parts[i].geometry.reduce((k, f) => k + f.gz_bytes, 0), 0)
+export const simScopeCells = (meta: SimMeta, scope: number): number => scopeParts(meta, scope).reduce((n, i) => n + meta.parts[i].cells, 0)

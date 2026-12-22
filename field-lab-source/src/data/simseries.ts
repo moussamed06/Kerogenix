@@ -9,7 +9,8 @@ export const SERIES: readonly SeriesDef[] = [
   { id: 'bhp', title: 'Bottom-hole pressure', unit: 'bar', model: 'model_bhp_bar', meas: 'meas_bhp_bar' },
 ]
 export const NOT_COMPARED_NOTE = 'Oil rate is close to the history by construction (the producers are given the measured reservoir-voidage rate, WHISTCTL RESV), so it is not compared.'
-export const SIM_WELLS = ['P-F-12', 'P-F-14'] as const
+/** The producers that are in both the model and the production file. (P-F-5 produced on 129 days from April to August 2016 and is left out: too few months to compare; the production file has no downhole pressure for the injectors.) */
+export const SIM_WELLS = ['P-F-12', 'P-F-14', 'P-F-11B', 'P-F-15D', 'P-F-1C'] as const
 
 /** 'YYYY-MM' to a month number (year * 12 + month - 1). */
 export const monthNumber = (m: string): number => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7)) - 1

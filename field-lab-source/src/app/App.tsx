@@ -16,20 +16,27 @@ import { Adaptive, dprFor, isPhone, TIER_TEXT, type Tier } from './quality'
 import { Drawing, type DrawReason } from './Drawing'
 import { handleKey } from './keys'
 import { Bench, type BenchResult } from './bench'
-import { FaultLegend, GrLegend, initialLayers, initialSim, LayerControls, SimControls, SimLegend, ThicknessLegend, useFaultData, useGrData, useSimData, useSimMeta, useThicknessData, type LayerId } from './layers'
-import { FaultLines, GrPathLayer, SimPressureLayer, SimWellLines, ThicknessLayer } from '../scene/Layers'
-import { kLayers, kWithMostCells, simRange, wellAnchor, wellCentres, wellLabel } from '../scene/simpressure'
+import { FaultLegend, GrLegend, initialLayers, initialSim, LayerControls, SimControls, SimLegend, ThicknessLegend, useFaultData, useGrData, useSimData, useSimMeta, useSimSeries, useThicknessData, type LayerId } from './layers'
+import { FaultLines, GrPathLayer, SimCellLayer, SimWellDots, ThicknessLayer } from '../scene/Layers'
+import { resolveSlice, SIM_RANGES, wellAnchor, wellCentres, wellLabel } from '../scene/simcells'
 import { PilotBanner } from './SimBanner'
 import { SimChartsPanel } from './simcharts'
 import { GeologyPanel, useGeologyData } from './geology'
+import { LocationPanel, useLocationData } from './location'
 import { LogsPanel } from './logs'
+import { FieldLegend, PlanSheet, ProductionPanel, TimeControl, useField, WellFacts, WellSelect } from './field'
+import { CardsPanel, CheckPanel, SourcesPanel, Tour, TOUR, type Stage } from './learn'
+import { FieldWells, wellColour } from '../scene/Wells'
+import { DEFAULT_MONTH, drawn, wellState, type WellId } from '../data/field'
 
-type View = 'overview' | 'surface' | 'subsurface' | 'apart'
+type View = Stage['view'] | 'apart'
 const VIEWS: Record<View, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
   overview: { pos: new THREE.Vector3(4700, 900, 5600), target: new THREE.Vector3(50, -1650, 300) },
   surface: { pos: new THREE.Vector3(240, 120, 210), target: new THREE.Vector3(-10, 30, -45) },
   apart: { pos: new THREE.Vector3(360, 190, 330), target: new THREE.Vector3(0, 70, -30) },
   subsurface: { pos: new THREE.Vector3(1900, -1300, 2300), target: new THREE.Vector3(0, -2750, 250) },
+  reservoir: { pos: new THREE.Vector3(1500, -1750, 2100), target: new THREE.Vector3(0, -2880, 250) },
+  ship: { pos: new THREE.Vector3(-330, 130, -230), target: new THREE.Vector3(-620, 10, -610) },
 }
 const params = new URLSearchParams(location.search)
 const BENCH = params.get('bench') === '1'
@@ -65,7 +72,8 @@ function EnvLight() {
 }
 
 type V3 = [number, number, number]
-interface LabelItem { key: string; text: string; at: () => V3; sel?: string; part?: boolean }
+interface LabelItem { key: string; text: string; at: () => V3; sel?: string; part?: boolean; well?: WellId }
+const monthLong = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 /** Projects label anchors to screen each frame and moves the overlay elements (no per-label React roots). */
 function LabelSync({ items, els }: { items: LabelItem[]; els: React.RefObject<Map<string, HTMLElement>> }) {
@@ -130,6 +138,10 @@ function FaultInspector({ faults, fault, hover, setFault }: { faults: LabelledFa
   )
 }
 
+function PanelButton({ id, on, set, name }: { id: string; on: boolean; set: (v: boolean) => void; name: string }) {
+  return <button type="button" className="btn fl-drawbtn" aria-expanded={on} aria-controls={id} onClick={() => set(!on)}>{on ? `Hide ${name[0].toLowerCase()}${name.slice(1)}` : name}</button>
+}
+
 export function App() {
   const [scene, setScene] = useState<LabelledScene | null>(null)
   const data = scene?.data ?? null
@@ -153,20 +165,41 @@ export function App() {
   const [hoverFault, setHoverFault] = useState<string | null>(null)
   const [geoOpen, setGeoOpen] = useState(() => params.get('geology') === '1')
   const geo = useGeologyData(geoOpen)
+  const [locOpen, setLocOpen] = useState(() => params.get('location') === '1')
+  const loc = useLocationData(locOpen)
   const [logsOpen, setLogsOpen] = useState(() => params.get('logs') === '1')
   const grData = useGrData(layers.gr, data)
   const [simChartOpen, setSimChartOpen] = useState(() => params.get('simchart') === '1')
-  const [sim0] = useState(() => initialSim(location.search))
-  const [simStep, setSimStep] = useState(sim0.step)
-  const [simK, setSimK] = useState<number | null>(sim0.k)
-  const simMeta = useSimMeta(layers.sim || simChartOpen)
-  const simData = useSimData(layers.sim, simMeta, simStep)
-  const simM = simMeta.status === 'ready' ? simMeta.data : null, simGeo = simData.geometry.status === 'ready' ? simData.geometry.data : null
-  const simLayers = useMemo(() => (simGeo ? kLayers(simGeo.value) : null), [simGeo])
-  const simKEff = PHONE ? (simK ?? (simGeo ? kWithMostCells(simGeo.value) : null)) : simK // phone preset: a slice, never all layers
-  const simRng = useMemo(() => (simM ? simRange(simM) : null), [simM])
-  const simWells = useMemo(() => (simM && simGeo ? wellCentres(simM, simGeo.value) : null), [simM, simGeo])
+  const [simView, setSimView] = useState(() => initialSim(location.search))
+  const simMeta = useSimMeta(layers.sim), simSeries = useSimSeries(simChartOpen)
+  const simM = simMeta.status === 'ready' ? simMeta.data : null
+  const simData = useSimData(layers.sim, simM, simView), simShown = simData.shown
+  const simSliceOnly = PHONE || (tier > 0 && simShown?.scope === 2) // the whole model's outside faces are over the triangle budget of the lower picture settings
+  const simSlice = useMemo(() => (simShown && (simView.axis !== null || simSliceOnly) ? resolveSlice(simShown.geometry.value, { axis: simView.axis ?? 2, index: simView.index }) : null), [simShown?.geometry, simView.axis, simView.index, simSliceOnly])
+  const simWells = useMemo(() => (simM && simShown ? wellCentres(simM, simShown.geometry.value) : null), [simM, simShown?.geometry])
   const thick = useThicknessData(layers.thickness), faultData = useFaultData(layers.faults)
+  const fieldData = useField(), field = fieldData.status === 'ready' ? fieldData.data : null
+  const [month, setMonth] = useState<number | null>(null)
+  const [flow, setFlow] = useState(() => params.get('flow') !== '0')
+  const [well, setWell] = useState<WellId>('F-12')
+  const [who, setWho] = useState<WellId | 'field'>('field')
+  const [open, setOpen] = useState<Record<'production' | 'cards' | 'check' | 'sources', boolean>>(() => ({ production: params.get('production') === '1', cards: params.get('cards') === '1', check: params.get('check') === '1', sources: params.get('sources') === '1' }))
+  const [card, setCard] = useState('reservoir')
+  const [step, setStep] = useState<number | null>(() => { const s = Number(params.get('step')); return s >= 1 && s <= TOUR.length ? s - 1 : null })
+  const months = field?.value.months ?? [], asked = months.indexOf(params.get('month') ?? ''), mi = month ?? (asked >= 0 ? asked : months.indexOf(DEFAULT_MONTH))
+  const sceneDate = field ? field.value.months[mi] : (data?.scene_date ?? '2014-06-30')
+  const f12On = !field || drawn(wellState(field.value, field.value.wells[0], mi))
+  const shipOn = !field || field.value.months[mi] <= '2016-10' // Navion Saga left the field in October 2016
+  const pickWell = (id: WellId) => { setWell(id); setSel(id === 'F-12' ? 'well' : 'fieldwells') }
+  useEffect(() => { // a tour step sets the whole stage; whatever it does not name goes back to its default
+    if (step === null || !field) return
+    const s = TOUR[step].stage
+    setApart(false); setPart(null); setVe(s.ve ?? 1); setSel(s.sel); setView(s.view)
+    setLayers((l) => Object.fromEntries(Object.keys(l).map((k) => [k, !!s.layers?.includes(k as LayerId)])) as typeof l)
+    setWell(s.well ?? 'F-12'); setWho(s.well && s.well !== 'F-12' ? s.well : 'field'); setMonth(field.value.months.indexOf(s.month ?? DEFAULT_MONTH))
+    setLogsOpen(s.panel === 'logs'); setOpen((o) => ({ ...o, production: s.panel === 'production' }))
+  }, [step, !!field]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = document.getElementById('tb-date'); if (el && field) el.textContent = monthLong(field.value.months[mi]) }, [mi, !!field]) // eslint-disable-line react-hooks/exhaustive-deps
   const palette = PALETTE
   const explode = useRef(0)
   const labelEls = useRef(new Map<string, HTMLElement>())
@@ -174,13 +207,14 @@ export function App() {
     ? RIG_PARTS.map((p) => ({ key: 'p-' + p.id, text: p.name, part: true, at: () => [p.anchor[0] + p.offset[0] * explode.current, p.anchor[1] + p.offset[1] * explode.current, p.anchor[2] + p.offset[2] * explode.current] as V3 }))
     : [
       { key: 'rig', text: 'Mærsk Inspirer', sel: 'rig', at: () => [0, 130, -45] },
-      { key: 'vessel', text: 'Navion Saga', sel: 'vessel', at: () => [-640, 45, -620] },
+      ...(shipOn ? [{ key: 'vessel', text: 'Navion Saga', sel: 'vessel', at: () => [-640, 45, -620] as V3 }] : []),
       { key: 'sea', text: 'Sea level 0 m', sel: 'ocean', at: () => [BLOCK.x0, 0, BLOCK.z1] },
       { key: 'seabed', text: 'Seabed −91 m', sel: 'seabed', at: () => [BLOCK.x1, -91, BLOCK.z0] },
-      { key: 'hugin', text: 'Top Hugin (reservoir)', sel: 'surface', at: () => [BLOCK.x1, exaggerate(-2818, ve), BLOCK.z1] },
-      { key: 'well', text: 'Well F-12', sel: 'well', at: () => [-420, exaggerate(-3053, ve) - 40, 360] },
-      ...(layers.sim && simWells ? simWells.flatMap((w) => { const a = wellAnchor(w); return a ? [{ key: 'sim-' + w.name, text: wellLabel(w), sel: 'simpilot', at: () => [a[0], exaggerate(a[1], ve) + 25, a[2]] as V3 }] : [] }) : []),
-    ], [apart, ve, layers.sim, simWells])
+      ...(layers.sim && simShown ? [] : [{ key: 'hugin', text: 'Top Hugin (reservoir)', sel: 'surface', at: () => [BLOCK.x1, exaggerate(-2818, ve), BLOCK.z1] as V3 }]),
+      ...(f12On ? [{ key: 'well', text: 'Well F-12', sel: 'well', at: () => [-420, exaggerate(-3053, ve) - 40, 360] as V3 }] : []),
+      ...(field && !layers.sim ? field.value.wells.filter((w) => w.id !== 'F-12' && drawn(wellState(field.value, w, mi))).map((w) => { const e = w.points[w.points.length - 1]; return { key: 'w-' + w.id, text: w.id, sel: 'fieldwells', well: w.id, at: () => [e[0], exaggerate(e[1], ve) + 30, e[2]] as V3 } }) : []),
+      ...(layers.sim && simWells ? simWells.flatMap((w) => { const a = wellAnchor(w); return a ? [{ key: 'sim-' + w.name, text: wellLabel(w), sel: 'simmodel', at: () => [a[0], exaggerate(a[1], ve) + 25, a[2]] as V3 }] : [] }) : []),
+    ], [apart, ve, layers.sim, simWells, !!simShown, field, mi, shipOn, f12On])
   const controls = useRef<OrbitImpl | null>(null)
   const box = useRef<HTMLDivElement | null>(null)
   const lost = useRef({ retried: false, timer: 0 })
@@ -188,7 +222,7 @@ export function App() {
   const setReduced = (v: boolean) => { setReducedState(v); try { localStorage.setItem(MOTION_KEY, v ? 'reduce' : 'full') } catch { /* storage blocked */ } }
 
   useEffect(() => { loadScene().then((d) => { setReadyAt(performance.now()); setScene(d) }).catch((e) => setErr(e instanceof Error ? e.message : String(e))) }, [])
-  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', sim_layer: layers.sim && !!simData.shown && !!simGeo, load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
+  useEffect(() => { if (bench) (window as unknown as { __BENCH__: unknown }).__BENCH__ = { ...bench, tier, adaptive: ADAPT, preset: PHONE ? 'phone' : 'desktop', sim_layer: layers.sim && !!simShown, load: LOAD_M1 ? 'm1' : 'g3', reduced_motion: reduced } }, [bench])
   useEffect(() => { if (!data) return; const t = setTimeout(() => setProbing(false), 9000); return () => clearTimeout(t) }, [canvasKey, data])
   useEffect(() => { // stop drawing while the 3D view is scrolled out of sight
     const el = box.current; if (!el || !('IntersectionObserver' in window)) return
@@ -214,8 +248,8 @@ export function App() {
   const detail = tier === 0
 
   return (
-    <div className={'fl-grid' + (logsOpen || simChartOpen ? ' logs-open' : '')}>
-      {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} /> : (
+    <div className={'fl-grid' + (logsOpen || simChartOpen || open.production ? ' logs-open' : '')}>
+      {draw ? <Drawing scene={scene} reason={draw} onRetry={draw === 'nowebgl' ? null : retry3D} plan={field && <PlanSheet f={field.value} month={mi} well={well} />} /> : (
       <div className="fl-canvas" ref={box} data-ready={data ? 'true' : 'false'} data-tier={tier} tabIndex={0} role="group"
         aria-label="3D view of the Volve field" aria-describedby="fl-keys"
         onKeyDown={(ev) => { if (handleKey(ev, controls.current, resetView)) ev.preventDefault() }}>
@@ -231,23 +265,24 @@ export function App() {
             <directionalLight position={[-900, 300, -400]} intensity={0.6} color={'#9fb6ff'} />
             <Ocean palette={palette} still={reduced} onSelect={setSel} segments={tier === 2 ? 48 : 160} />
             <Rig exploded={apart} focus={part} still={reduced} amountOut={explode} onSelect={setSel} onPart={(id) => { setSel('rig'); setPart(id) }} />
-            <Vessel onSelect={setSel} />
+            {shipOn && <Vessel onSelect={setSel} />}
             {scene && <>
-              <Block seabed={scene.seabed} surface={scene.surface} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} />
+              <Block seabed={scene.seabed} surface={scene.surface} ve={ve} colours={BLOCK_COLOURS} onSelect={setSel} detail={detail} topLine={!(layers.sim && !!simShown)} />
               <Seabed grid={scene.seabed} palette={palette} onSelect={setSel} wire={detail} />
-              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={(layers.thickness && thick.status === 'ready') || (layers.sim && !!simGeo && !!simData.shown)} />
-              <Well well={scene.well} ve={ve} palette={palette} onSelect={setSel} />
+              <TopHugin grid={scene.surface} ve={ve} palette={palette} onSelect={setSel} wire={detail} covered={(layers.thickness && thick.status === 'ready') || (layers.sim && !!simShown)} />
+              {f12On && <Well well={scene.well} ve={ve} palette={field ? { ...palette, ink: wellColour(wellState(field.value, field.value.wells[0], mi), sel === 'well' || (sel === 'fieldwells' && well === 'F-12')) } : palette} onSelect={(id) => { setWell('F-12'); setSel(id) }} />}
+              {field && <FieldWells field={field} month={mi} ve={ve} selected={sel === 'fieldwells' ? well : null} still={reduced} flow={flow} onSelect={pickWell} />}
               {layers.thickness && thick.status === 'ready' && <ThicknessLayer grid={thick.data} ve={ve} onSelect={setSel} />}
               {layers.faults && faultData.status === 'ready' && <>
                 <FaultLines traces={faultData.data.top} ve={ve} horizon="top" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
                 <FaultLines traces={faultData.data.base} ve={ve} horizon="base" onSelect={(n) => { setSel('faults'); setFault(n) }} onHover={setHoverFault} />
               </>}
               {layers.gr && grData.status === 'ready' && <GrPathLayer input={grData.data.input} ve={ve} onSelect={setSel} />}
-              {layers.sim && simGeo && simData.shown && simRng && (!PHONE || simKEff !== null) && <>
-                <SimPressureLayer geometry={simGeo} pressure={simData.shown.values.value} range={simRng} k={simKEff} ve={ve} onSelect={setSel} />
-                {simWells && <SimWellLines wells={simWells} ve={ve} />}
+              {layers.sim && simShown && <>
+                <SimCellLayer geometry={simShown.geometry} values={simShown.values.value} range={SIM_RANGES[simShown.prop]} slice={simSlice} ve={ve} onSelect={setSel} />
+                {simWells && <SimWellDots wells={simWells} ve={ve} />}
               </>}
-              <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />
+              {f12On && <Picks picks={scene.picks} ve={ve} palette={palette} onSelect={setSel} />}
               {LOAD_M1 && <PlaceholderLoad data={scene.data} ve={ve} palette={palette} wire={detail} />}
             </>}
           </Suspense>
@@ -258,7 +293,7 @@ export function App() {
         </Canvas>
         {!BENCH && data && <div className="fl-lbls" aria-hidden="true">
           {labels.map((l) => <span key={l.key} className={'fl-lbl' + (l.part ? ' part' : '')} ref={(el) => { if (el) labelEls.current.set(l.key, el); else labelEls.current.delete(l.key) }}
-            onClick={l.sel ? () => setSel(l.sel!) : undefined} style={{ visibility: 'hidden' }}>{l.text}</span>)}
+            onClick={l.sel ? () => { if (l.well) setWell(l.well); setSel(l.sel!) } : undefined} style={{ visibility: 'hidden' }}>{l.text}</span>)}
         </div>}
         <p id="fl-keys" className="fl-keys mono">Drag or use arrow keys to turn · Shift + arrows to move · + and − to zoom · Home to reset</p>
         {LOAD_M1 && <p className="fl-load mono" role="note">Load test: grey and orange shapes are placeholders at Milestone 1 scale, not Volve data.</p>}
@@ -273,26 +308,41 @@ export function App() {
       </div>)}
 
       <aside className="fl-side" aria-label="Field lab controls and inspector">
+        {step === null ? <button type="button" id="tour-start" className="btn p fl-drawbtn" onClick={() => setStep(0)}>Tour: reservoir to tanker</button>
+          : <Tour at={step} go={setStep} close={() => { setStep(null); setTimeout(() => document.getElementById('tour-start')?.focus(), 0) }} shown={!draw} />}
         {!draw && <>
           <div className="fl-ctl" role="group" aria-label="View">
             {(['overview', 'surface', 'subsurface'] as const).map((v) => (
               <button key={v} type="button" className={'btn' + (view === v ? ' p' : '')} aria-pressed={view === v} onClick={() => setView(v)}>{v === 'overview' ? 'Overview' : v === 'surface' ? 'Rig' : 'Subsurface'}</button>))}
           </div>
+          {field && <TimeControl f={field.value} month={mi} setMonth={setMonth} flow={flow} setFlow={setFlow} still={reduced} />}
+          {fieldData.status === 'error' && <p className="mono fl-note fl-err" role="alert">The seven wells and their history did not load ({fieldData.message}).</p>}
           <label className="fl-ve-ctl mono">Vertical exaggeration <b>{ve}×</b>
             <input type="range" min={1} max={5} step={1} value={ve} onChange={(ev) => setVe(Number(ev.target.value))} aria-valuetext={`${ve} times below the seabed`} />
           </label>
           <label className="fl-chk mono"><input type="checkbox" checked={reduced} onChange={(ev) => setReduced(ev.target.checked)} /> Reduced motion</label>
           <p className="mono fl-note">Picture quality: {TIER_TEXT[tier]}{FORCE_TIER === null ? (PHONE ? ' (phone setting: lighter detail, no shadows; lowered further if needed)' : ' (set automatically to keep movement smooth)') : ''}</p>
-          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData, gr: grData, sim: simMeta.status === 'ready' && simData.geometry.status !== 'idle' ? simData.geometry : simMeta }}
-            extra={{ sim: simM && <SimControls meta={simM} step={simStep} onStep={setSimStep} layers={simLayers} k={simKEff} onK={setSimK} phone={PHONE} loading={simData.pressure.status === 'loading'} /> }} />
+          <LayerControls on={layers} set={(id: LayerId, v) => setLayers((l) => ({ ...l, [id]: v }))} status={{ thickness: thick, faults: faultData, gr: grData, sim: simM ? simData.status : simMeta }}
+            extra={{ sim: simM && <SimControls meta={simM} view={simView} set={(v) => setSimView((o) => ({ ...o, ...v }))} shown={simShown} slice={simSlice} sliceOnly={simSliceOnly} loading={simData.status.status === 'loading'} failed={simData.status.status === 'error'} retry={simData.retry} /> }} />
           <button type="button" className="btn fl-drawbtn" onClick={() => setDraw('user')}>Show as a drawing</button>
         </>}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={locOpen} aria-controls="loc-panel" onClick={() => setLocOpen((o) => !o)}>{locOpen ? 'Hide location map' : 'Location map'}</button>
+        {locOpen && <LocationPanel state={loc} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={geoOpen} aria-controls="geo-panel" onClick={() => setGeoOpen((o) => !o)}>{geoOpen ? 'Hide geology context (F-12 and F-4)' : 'Geology context (F-12 and F-4)'}</button>
         {geoOpen && <GeologyPanel state={geo} />}
         <button type="button" className="btn fl-drawbtn" aria-expanded={logsOpen} aria-controls="logs-panel" onClick={() => setLogsOpen((o) => !o)}>{logsOpen ? 'Hide well logs (F-12, F-4)' : 'Well logs (F-12, F-4)'}</button>
         {logsOpen && <LogsPanel scenePicks={scene?.picks.value ?? null} />}
-        <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (P-F-12, P-F-14)' : 'Model vs measured (P-F-12, P-F-14)'}</button>
-        {simChartOpen && <SimChartsPanel state={simMeta} />}
+        <button type="button" className="btn fl-drawbtn" aria-expanded={simChartOpen} aria-controls="simchart-panel" onClick={() => setSimChartOpen((o) => !o)}>{simChartOpen ? 'Hide model vs measured (five producers)' : 'Model vs measured (five producers)'}</button>
+        {simChartOpen && <SimChartsPanel state={simSeries} />}
+        <PanelButton id="prod-panel" on={open.production} set={(v) => setOpen((o) => ({ ...o, production: v }))} name="Production history" />
+        {draw && open.production && field && <TimeControl f={field.value} month={mi} setMonth={setMonth} flow={false} still={reduced} />}
+        {open.production && <ProductionPanel state={fieldData} month={mi} setMonth={setMonth} who={who} setWho={setWho} />}
+        <PanelButton id="cards-panel" on={open.cards} set={(v) => setOpen((o) => ({ ...o, cards: v }))} name="Parts of the system" />
+        {open.cards && <CardsPanel card={card} setCard={setCard} select={(s) => { if (s === 'fieldwells') setWell(card === 'injector' ? 'F-4' : 'F-14'); setSel(s) }} />}
+        <PanelButton id="check-panel" on={open.check} set={(v) => setOpen((o) => ({ ...o, check: v }))} name="Check yourself" />
+        {open.check && <CheckPanel />}
+        <PanelButton id="sources-panel" on={open.sources} set={(v) => setOpen((o) => ({ ...o, sources: v }))} name="Sources and classes" />
+        {open.sources && <SourcesPanel />}
 
         <h2 className="mono fl-h">Objects</h2>
         <ul className="fl-objs">
@@ -315,6 +365,7 @@ export function App() {
             </ol>}
             {apart && part && (() => { const p = RIG_PARTS.find((q) => q.id === part)!; return <p className="serif fl-partinfo"><b>{p.name}.</b> {p.what}</p> })()}
           </div>}
+          {(e.id === 'fieldwells' || e.id === 'perfs') && field && <><WellSelect well={well} setWell={setWell} /><WellFacts w={field.value.wells.find((w) => w.id === well)!} f={field.value} month={mi} /></>}
           {e.id === 'faults' && <FaultInspector faults={layers.faults && faultData.status === 'ready' ? faultData.data : null} fault={fault} hover={hoverFault} setFault={setFault} />}
           <dl>
             <dt className="mono">Source</dt><dd>{e.source}</dd>
@@ -329,11 +380,12 @@ export function App() {
             <li key={k}><i className={SWATCH[k]} aria-hidden="true" />{CLASS_TEXT[k]}</li>
           ))}
         </ul>
+        {!draw && field && <FieldLegend flow={flow} />}
         {!draw && layers.thickness && thick.status === 'ready' && <ThicknessLegend grid={thick.data} />}
         {!draw && layers.faults && faultData.status === 'ready' && <FaultLegend faults={faultData.data} />}
         {!draw && layers.gr && grData.status === 'ready' && <GrLegend data={grData.data} />}
-        {!draw && layers.sim && simM && simData.shown && <SimLegend meta={simM} seq={simData.shown.seq} k={simKEff} faces={null} />}
-        <p className="mono fl-note">Scene date {data?.scene_date ?? '2014-06-30'} · ED50 / UTM 31N · metres · tube widths not to scale</p>
+        {!draw && layers.sim && simM && simShown && <SimLegend meta={simM} shown={simShown} slice={simSlice} sceneDate={sceneDate} />}
+        <p className="mono fl-note">Scene date {sceneDate} · ED50 / UTM 31N · metres · tube widths not to scale</p>
       </aside>
     </div>
   )

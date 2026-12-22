@@ -13,9 +13,16 @@ The attribution texts below follow the terms checked in Phase 0 and G1 (plan sec
 
 ### Norwegian Offshore Directorate (regulator)
 
-> Contains data under the [Norwegian licence for Open Government data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0) distributed by the Norwegian Offshore Directorate ([FactPages](https://factpages.sodir.no)). Changes made by Kerogenix: values rounded for display; yearly production totals summed.
+> Contains data under the [Norwegian licence for Open Government data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0) distributed by the Norwegian Offshore Directorate ([FactPages](https://factpages.sodir.no)). Changes made by Kerogenix: values rounded for display; yearly production totals summed; on the location map, the field outline moved to the scene frame and rounded to 1 m.
 
-- Shown in the lab: water depth at the rig and total oil produced. Wellbore identifiers, dates and yearly totals were used for the G1 and G2 checks.
+- Shown in the lab: water depth at the rig, total oil produced, and, on the location map, the outline of the Volve field (from the regulator's FactMaps data service, retrieved 21 December 2026). The F wellhead positions from the same service were used to check the map. Wellbore identifiers, dates and yearly totals were used for the G1 and G2 checks.
+
+### Natural Earth (coastline of the location map)
+
+> Made with Natural Earth. Free vector and raster map data @ [naturalearthdata.com](https://www.naturalearthdata.com).
+
+- Layer: 1:10m land, version 5.1.1, in the public domain; credit is not required and is given anyway.
+- Changes made by Kerogenix: cropped; projected to WGS 84 / UTM 31N; lines simplified; islands under 4 km² left out of the drawing.
 
 ### EMODnet Bathymetry
 

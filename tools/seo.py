@@ -338,6 +338,8 @@ def main():
             stale.append(rel)
             if not check:
                 p.write_text(new, encoding="utf-8")
+    if (ROOT / "field-lab/index.html").exists():  # built by Vite from field-lab-source/, which holds its own head tags
+        urls.append(SITE + "/field-lab/index.html")
     for name, content in (("sitemap.xml", sitemap(urls)), ("robots.txt", ROBOTS)):
         f = ROOT / name
         if not f.exists() or f.read_text(encoding="utf-8") != content:

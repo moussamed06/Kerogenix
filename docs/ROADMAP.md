@@ -51,11 +51,19 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set five
 | G4.5a | Inventory of Eclipse and log folders; 74 files copied and hashed inside Databricks | Approved 18 Dec |
 | **G4.5b** | Reservoir thickness (Top and Base Hugin, negatives shown), fault traces, formation ages, burial history at F-12 and F-4 (scenario, minimum burial), regional source rock, plate position. Maturity and migration were left out: no primary source | **Approved** 18 Dec |
 | G4.5c | Well logs: log tracks and one curve along the well in 3D (pulled forward from M2). Datum gate first | Approved 19 Dec (D1–D6) |
-| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Pilot awaiting approval (D1–D6) |
-| G4.5e | Location map inset | Any time; owner decision on Google tiles |
+| G4.5d | Simulation: Equinor's model results beside the measurements; pilot first (1 property, 3 steps, 3 wells), then the full conversion | Pilot approved 21 Dec (D1–D6); conversion built, approved in advance |
+| G4.5e | Location map inset | Next; approved in advance 21 Dec, without Google tiles |
 | **G5** | **Integration**: tour, inspector, dashboard, well and property selection, time playback, Sources panel and `sources.html`, accessibility (VoiceOver and NVDA), phone timing; then merge to `main` | After G4.5b–d |
 
 **Milestone 1 ends** when G5 is approved and the lab is merged and live.
+
+### Journey: "From the drill to the car" (requested 21 Dec 2026)
+
+An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). It starts after G5, in the brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
+
+### University PDF (requested 21 Dec 2026)
+
+A technical, high-end document for engineers and professors: what Kerogenix has built and where it is heading. Made last, once G5 and the journey are done. Brief: [`portfolio-pdf-brief.md`](portfolio-pdf-brief.md).
 
 ### Milestone 2: wells in depth
 
@@ -111,8 +119,8 @@ What I will do in M4:
 |---|---|
 | Colour of negative thickness; tolerance VB-7 | Decided 18 Dec (G4.5b: pink #ff2d8a; ±7.5 m) |
 | Log thresholds VC-2 and VC-8 | M1 (G4.5c) |
-| Simulation budgets after the pilot | M1 (G4.5d) |
-| Location map: default only, or with Google tiles (D-M1) | M1 (G4.5e) |
-| G5 scope amendment (D-G5) | M1 |
+| Simulation budgets after the pilot | Decided 21 Dec (G45d-D3) |
+| Location map (D-M1) | Default only, approved in advance 21 Dec |
+| G5 scope amendment (D-G5) | Approved in advance 21 Dec |
 | DLIS reader | M2 |
 | Accounts and backend; seismic compute cost | M4 |
