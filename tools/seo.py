@@ -342,6 +342,8 @@ def main():
         urls.append(SITE + "/field-lab/index.html")
     if (ROOT / "journey/index.html").exists():  # written by journey-source/scripts/site.mjs with its own head tags
         urls.append(SITE + "/journey/index.html")
+    for p in sorted((ROOT / "lessons").glob("*.html")):  # written by field-lab-source/scripts/lessons.py with their own head tags
+        urls.append(f"{SITE}/lessons/{p.name}")
     for name, content in (("sitemap.xml", sitemap(urls)), ("robots.txt", ROBOTS)):
         f = ROOT / name
         if not f.exists() or f.read_text(encoding="utf-8") != content:

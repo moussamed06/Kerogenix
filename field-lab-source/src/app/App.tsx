@@ -327,6 +327,7 @@ export function App() {
         {step === null ? <div className="fl-tours" role="group" aria-label="Guided tours">
           {TOURS.map((t, i) => <button key={t.id} type="button" id={`tour-start${i ? '-' + t.id : ''}`} className={'btn fl-drawbtn' + (i ? '' : ' p')} onClick={() => setStep({ tour: t.id, at: 0 })}>Tour: {t.name[0].toLowerCase() + t.name.slice(1)}</button>)}
           <button type="button" id="call-start" className="btn fl-drawbtn" aria-expanded={callOpen} aria-controls="call-panel" onClick={() => setCallOpen((o) => !o)}>{callOpen ? 'Close the exercise (F-12)' : 'You make the call: where would you shoot?'}</button>
+          <a className="btn fl-drawbtn" id="lessons-link" href="../lessons/index.html">For teachers: lesson sheets</a>
         </div>
           : <Tour tour={step.tour} at={step.at} wells={field?.value.wells} go={(i) => setStep({ tour: step.tour, at: i })} shown={!draw}
               close={() => { const id = `tour-start${step.tour === 'field' ? '' : '-' + step.tour}`; setStep(null); setTimeout(() => document.getElementById(id)?.focus(), 0) }}>{stage?.log && logsPanel}</Tour>}

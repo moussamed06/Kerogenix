@@ -4,13 +4,13 @@ name: Field Lab
 # and runs the G4 release checks (plan section 8): vulnerabilities, licences, accessibility.
 on:
   pull_request:
-    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
+    paths: ['field-lab-source/**', 'field-lab/**', 'lessons/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
   # The repository is private, so every minute is billed. A pull request already tests its branch: pushes to work
   # branches no longer start a second, identical run. A branch without a pull request can be tested by hand.
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['field-lab-source/**', 'field-lab/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
+    paths: ['field-lab-source/**', 'field-lab/**', 'lessons/**', 'docs/field-lab/**', 'docs/bench/**', '.github/workflows/field-lab.yml', '.github/CODEOWNERS']
 
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
         run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test
+      - name: Lesson sheets match the data
+        run: python3 scripts/lessons.py --check
       - run: npm run build
       - name: Committed build is up to date
         run: git diff --exit-code -- ../field-lab || (echo "field-lab/ is stale; run npm run build in field-lab-source and commit" && exit 1)
