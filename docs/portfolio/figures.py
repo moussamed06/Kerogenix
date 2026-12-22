@@ -235,7 +235,7 @@ def flow():
 def recall():
     """The flashcard levels, drawn as a casing scheme: one string per level, days until the card returns below it."""
     lv = [('Surface', 0), ('30 in conductor', 1), ('20 in surface', 3), ('13 3/8 in casing', 7), ('9 5/8 in casing', 16), ('7 in liner', 35), ('Pay zone', 90)]
-    W, H, top, k = 174, 62, 9, .42; b = L(0, top, W, top, INK, .25)
+    W, H, top, k = 174, 56, 9, .42; b = L(0, top, W, top, INK, .25)
     for i, (n, d) in enumerate(lv):
         x = 2 + i * 25.2; y = top + d * k; last = i == 6; b += T(x, 5.5, n, c=INK, w=600)
         if d: b += R(x, top, 9, y - top, R1 if last else B1) + L(x, top, x, y, INK, .35) + L(x + 9, top, x + 9, y, INK, .35) + P([(x, y), (x - 1.2, y), (x, y - 1.8)], INK, .1, INK, True) + P([(x + 9, y), (x + 10.2, y), (x + 9, y - 1.8)], INK, .1, INK, True)
