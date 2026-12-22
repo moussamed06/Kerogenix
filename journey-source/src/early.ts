@@ -16,7 +16,7 @@ export class Early {
   private wall1!: THREE.Mesh; private wall2!: THREE.Mesh; private floor1!: THREE.Mesh; private string!: THREE.Mesh; private joints!: THREE.InstancedMesh; private above!: THREE.Mesh; private aboveJoints!: THREE.InstancedMesh; private fluid!: THREE.Mesh; private plug!: THREE.Mesh
   private cas1!: THREE.Mesh; private cem1!: THREE.Mesh; private cas2!: THREE.Mesh; private cem2!: THREE.Mesh; private tub!: THREE.Mesh; private pack!: THREE.Group; private drops!: THREE.InstancedMesh; private seeds: number[][] = []
   private F = { uD: U.uD, uT: U.uT, uBit: { value: 0 }, uBase: { value: 0.6 }, uState: { value: new THREE.Vector4() }, uRise: { value: -30 }, uIn: { value: 0 } }
-  private steel!: THREE.MeshStandardMaterial; private m!: Record<'white' | 'blue' | 'dark' | 'zinc' | 'sand' | 'red' | 'rubber' | 'pipe' | 'concrete' | 'deck', THREE.MeshStandardMaterial>
+  steel!: THREE.MeshStandardMaterial; m!: Record<'white' | 'blue' | 'dark' | 'zinc' | 'sand' | 'red' | 'rubber' | 'pipe' | 'concrete' | 'deck', THREE.MeshStandardMaterial>
 
   constructor(private shell: Add) {
     const paint = (c: number, rough = 0.62, metal = 0.1) => shell(shade(new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal }), {}, '', ' float n=fbm(P*2.6),e=fbm(P*11.); diffuseColor.rgb*=.86+.2*n; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.29,.2),smoothstep(.5,.75,n)*.22*smoothstep(3.,.0,P.y)); rgh=.8+.5*e;'))

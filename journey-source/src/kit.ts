@@ -10,17 +10,17 @@ float vn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return .5*vn(p)+.25*vn(p*2.03+7.1)+.125*vn(p*4.1+3.7)+.0625*vn(p*8.3+1.9)+.03; }
 `
-/** Adds world-space colour, relief and roughness to a standard material. The body may change diffuseColor, `hgt` and `rgh`. */
-export function shade<M extends THREE.MeshStandardMaterial>(m: M, uniforms: Uniforms, head: string, body: string): M {
+/** Adds colour, relief and roughness computed from the place in the world (or, for things that move, in the object) to a standard material. The body may change diffuseColor, `hgt` and `rgh`. */
+export function shade<M extends THREE.MeshStandardMaterial>(m: M, uniforms: Uniforms, head: string, body: string, local = false): M {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms)
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWP=(modelMatrix*wq).xyz;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWP=' + (local ? 'wq.xyz;' : '(modelMatrix*wq).xyz;'))
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP;${NOISE}${head}`)
       .replace('#include <color_fragment>', `#include <color_fragment>\nfloat hgt=0.,rgh=1.; vec3 P=vWP;\n${body}`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*rgh,.04,1.);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(hgt)*r1+dFdy(hgt)*r2); normal=normalize(abs(dt)*normal-gr); }')
   }
-  m.customProgramCacheKey = () => head + body
+  m.customProgramCacheKey = () => head + body + local
   return m
 }
 
@@ -52,6 +52,13 @@ export class Batch {
     const rot: V3 = axis === 'x' ? [0, 0, Math.PI / 2] : axis === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0]; this.cyl(m, r, h, p, rot, 28)
     for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + 0.2, c = Math.cos(a) * r * 0.82, s = Math.sin(a) * r * 0.82, q: V3 = axis === 'y' ? [p[0] + c, p[1], p[2] + s] : axis === 'x' ? [p[0], p[1] + c, p[2] + s] : [p[0] + c, p[1] + s, p[2]]; this.cyl(bolts, r * 0.09, h * 1.7, q, rot, 6) }
     return this
+  }
+  /** Back half of a closed vessel, cut along the page through its axis. The cut wall shows as a band in `cut`. Upright, or lying along x. */
+  vessel(m: THREE.Material, cut: THREE.Material, r: number, L: number, t: number, head: number, p: V3, lying = false) {
+    const side = (q: number, hl: number, hd: number) => { const o: THREE.Vector2[] = [], n = 9; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI / 2; o.push(new THREE.Vector2(q * Math.sin(a), -hl - hd * Math.cos(a))) } return [...o, ...o.map((v) => new THREE.Vector2(v.x, -v.y)).reverse()] }
+    const out = side(r, L / 2, Math.max(head, 0.001)), inn = side(r - t, L / 2 - (head ? 0 : t), Math.max(head - t, 0.001)), rot: V3 = lying ? [0, 0, -Math.PI / 2] : [0, 0, 0]
+    this.put(new THREE.LatheGeometry(out, 30, Math.PI / 2, Math.PI), m, p, rot); this.put(new THREE.LatheGeometry([...inn].reverse(), 30, Math.PI / 2, Math.PI), m, p, rot)
+    const loop = (l: THREE.Vector2[]) => [...l, ...l.slice(1, -1).map((v) => new THREE.Vector2(-v.x, v.y)).reverse()], s = new THREE.Shape(loop(out)); s.holes.push(new THREE.Path(loop(inn))); return this.put(new THREE.ShapeGeometry(s), cut, p, rot)
   }
   flush(to: THREE.Object3D, shadow = true) { for (const [m, l] of this.parts) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = shadow; o.receiveShadow = true; to.add(o) } this.parts.clear() }
 }

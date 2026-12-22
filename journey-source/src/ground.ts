@@ -48,6 +48,6 @@ const TUNNEL = `
  float tn=tunnel(P); if(tn>0.){ c=mix(${col(0x3a2a20)},${col(0x5a3014)}*(1.+.5*sin(abs(P.x)*14.+uT*5.)),uFlow)*(.5+.5*tn); rel=-sqrt(1.-(1.-tn)*(1.-tn))*.08; rgh=mix(1.,.3,uFlow); }`
 /** The ground with the borehole taken out, and the lining of that hole. */
 export function groundMaterials(): { rock: THREE.MeshStandardMaterial; wall: THREE.MeshStandardMaterial } {
-  const mk = (cut: boolean) => shade(new THREE.MeshStandardMaterial({ roughness: 0.96, side: cut ? THREE.FrontSide : THREE.BackSide }), U, HEAD, `${cut ? ' if(P.z>-1.&&length(P.xz)<bore(P.y)) discard;' : ''}${layers}${cut ? TUNNEL : ' c*=.62; rel+=.012*sin(P.y*34.);'} diffuseColor.rgb=c; hgt=rel;`)
+  const mk = (cut: boolean) => shade(new THREE.MeshStandardMaterial({ roughness: 0.96, side: cut ? THREE.FrontSide : THREE.BackSide }), U, HEAD, `${cut ? ' if(P.z>-1.&&length(P.xz)<bore(P.y)) discard; if(P.x>222.9&&P.x<229.2&&P.y<-.55&&P.y>-3.4&&P.z>-1.) discard;' : ''}${layers}${cut ? TUNNEL : ' c*=.62; rel+=.012*sin(P.y*34.);'} diffuseColor.rgb=c; hgt=rel;`)
   return { rock: mk(true), wall: mk(false) }
 }
