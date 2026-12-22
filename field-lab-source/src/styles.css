@@ -255,6 +255,15 @@
 .fl-cas .lead { fill: none; stroke: var(--sec); stroke-width: .7 }
 .fl-cas .sea { stroke: var(--blue); stroke-width: 1.2 }
 .fl-cas .hug { stroke: var(--orange); stroke-width: 1.6 }
+.fl-com .old line { stroke: var(--sec); stroke-width: 1.2 }
+.fl-com .tub { fill: var(--blue); fill-opacity: .14 }
+.fl-com .tub-w { stroke: var(--blue); stroke-width: 2 }
+.fl-com .pk rect, .fl-com .vl circle, .fl-com .gg, .fl-com .jt rect, .fl-com .mn { fill: var(--chalk); stroke: var(--ink); stroke-width: 1.5 }
+.fl-com .pk path, .fl-com .vl line { stroke: var(--ink); stroke-width: 1.3; fill: none }
+.fl-com .mn, .fl-com .gg, .fl-com .plug { fill: var(--ink) }
+.fl-com .unsure * { stroke-dasharray: 2 2 }
+.fl-com .sh { fill: var(--orange); stroke: var(--orange); stroke-width: 1 }
+.fl-com .sh.shut { fill: var(--chalk) }
 .fl-cas-t { overflow-x: auto }
 .fl-cas-t:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
 .fl-cas-t table { min-width: 560px }

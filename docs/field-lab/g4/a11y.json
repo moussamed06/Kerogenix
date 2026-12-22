@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17T07:08:31.559Z",
+ "date": "2026-12-22T17:05:25.997Z",
  "axe_core": "4.14.1",
  "tags": [
   "wcag2a",
@@ -12,51 +12,25 @@
  "states": {
   "desktop-light-3d": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 23
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
     }
    ]
   },
   "desktop-dark-3d": {
    "passes": 51,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 23
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
     }
    ]
   },
@@ -72,6 +46,10 @@
        "in_field_lab": false
       },
       {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      },
+      {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
@@ -81,36 +59,21 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 23
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
     }
    ]
   },
   "desktop-light-drawing": {
    "passes": 47,
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      {
-       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
-       "in_field_lab": false
-      },
-      {
-       "target": ".sb-i[href$=\"kpmg.com\"][target=\"_blank\"]:nth-child(13) > .tint[data-m=\"KP\"]",
-       "in_field_lab": false
-      }
-     ]
-    }
-   ],
+   "violations": [],
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 31
+     "nodes": 40,
+     "in_field_lab": 39,
+     "outside_field_lab": 1
     }
    ]
   },
@@ -128,9 +91,36 @@
       {
        "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 40,
+     "in_field_lab": 39,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-3d-thickness-faults": {
+   "passes": 51,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
       },
       {
-       "target": ".sb-i[href$=\"kpmg.com\"][target=\"_blank\"]:nth-child(13) > .tint[data-m=\"KP\"]",
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
        "in_field_lab": false
       }
      ]
@@ -139,7 +129,377 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 31
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-location": {
+   "passes": 56,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 39,
+     "in_field_lab": 38,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 4,
+     "in_field_lab": 4,
+     "outside_field_lab": 0
+    }
+   ]
+  },
+  "desktop-dark-location": {
+   "passes": 56,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 39,
+     "in_field_lab": 38,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 4,
+     "in_field_lab": 4,
+     "outside_field_lab": 0
+    }
+   ]
+  },
+  "phone-light-location": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 39,
+     "in_field_lab": 38,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-geology": {
+   "passes": 56,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 58,
+     "in_field_lab": 57,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-geology": {
+   "passes": 56,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 58,
+     "in_field_lab": 57,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-3d-gr": {
+   "passes": 51,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-3d-gr": {
+   "passes": 51,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 3,
+     "in_field_lab": 3,
+     "outside_field_lab": 0
+    }
+   ]
+  },
+  "desktop-light-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 57,
+     "in_field_lab": 56,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 57,
+     "in_field_lab": 56,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-logs-all-tracks": {
+   "passes": 53,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 70,
+     "in_field_lab": 69,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-logs-all-tracks": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 70,
+     "in_field_lab": 69,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 44,
+     "in_field_lab": 43,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-dark-logs": {
+   "passes": 53,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 44,
+     "in_field_lab": 43,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-3d-gr": {
+   "passes": 50,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 15,
+     "in_field_lab": 14,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-3d-sim": {
+   "passes": 52,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 25,
+     "in_field_lab": 24,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-3d-sim": {
+   "passes": 52,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 25,
+     "in_field_lab": 24,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-3d-sim": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 13,
+     "in_field_lab": 12,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-simchart": {
+   "passes": 52,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 275,
+     "in_field_lab": 274,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-simchart": {
+   "passes": 52,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 275,
+     "in_field_lab": 274,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 9,
+     "in_field_lab": 9,
+     "outside_field_lab": 0
+    }
+   ]
+  },
+  "phone-light-simchart": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 262,
+     "in_field_lab": 261,
+     "outside_field_lab": 1
     }
    ]
   },
@@ -149,7 +509,21 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 9
+     "nodes": 15,
+     "in_field_lab": 14,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-drawing-geology": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 58,
+     "in_field_lab": 57,
+     "outside_field_lab": 1
     }
    ]
   },
@@ -159,7 +533,264 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "nodes": 19
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-tour": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 77,
+     "in_field_lab": 76,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-tour": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 77,
+     "in_field_lab": 76,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-tour": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 87,
+     "in_field_lab": 86,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-production": {
+   "passes": 52,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 99,
+     "in_field_lab": 98,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-production": {
+   "passes": 52,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 99,
+     "in_field_lab": 98,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-dark-production": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 87,
+     "in_field_lab": 86,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-learn": {
+   "passes": 52,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 40,
+     "in_field_lab": 39,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-learn": {
+   "passes": 52,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 40,
+     "in_field_lab": 39,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-learn": {
+   "passes": 51,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 28,
+     "in_field_lab": 27,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-light-casing": {
+   "passes": 57,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"www.dnv.com\"][target=\"_blank\"]:nth-child(11) > .tint[data-m=\"DN\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 72,
+     "in_field_lab": 71,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-casing": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 60,
+     "in_field_lab": 59,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-casing": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 47,
+     "in_field_lab": 46,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 3,
+     "in_field_lab": 3,
+     "outside_field_lab": 0
+    }
+   ]
+  },
+  "desktop-light-completion": {
+   "passes": 57,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 91,
+     "in_field_lab": 90,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "desktop-dark-completion": {
+   "passes": 58,
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      {
+       "target": ".sb-i[href$=\"www.iea.org\"][target=\"_blank\"]:nth-child(3) > .tint[data-m=\"IE\"]",
+       "in_field_lab": false
+      },
+      {
+       "target": ".sb-i[href$=\"seg.org\"][target=\"_blank\"]:nth-child(6) > .tint[data-m=\"SE\"]",
+       "in_field_lab": false
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 79,
+     "in_field_lab": 78,
+     "outside_field_lab": 1
+    }
+   ]
+  },
+  "phone-light-completion": {
+   "passes": 58,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": 66,
+     "in_field_lab": 65,
+     "outside_field_lab": 1
+    },
+    {
+     "id": "heading-order",
+     "nodes": 3,
+     "in_field_lab": 3,
+     "outside_field_lab": 0
     }
    ]
   }
@@ -245,6 +876,51 @@
     "text": "500 m",
     "rendered_px": 17,
     "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
    }
   ],
   "desktop-dark-drawing": [
@@ -327,6 +1003,305 @@
     "text": "500 m",
     "rendered_px": 17,
     "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   }
+  ],
+  "phone-light-location": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   }
+  ],
+  "phone-light-drawing-geology": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
    }
   ],
   "phone-dark-drawing": [
@@ -409,6 +1384,8787 @@
     "text": "500 m",
     "rendered_px": 17,
     "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   }
+  ],
+  "phone-light-tour": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-light-production": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-dark-production": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   }
+  ],
+  "phone-dark-production": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   }
+  ],
+  "desktop-light-learn": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-dark-learn": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 8.04
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   }
+  ],
+  "phone-light-learn": [
+   {
+    "text": "1",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "3",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "7",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "9",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "11",
+    "rendered_px": 17,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "1,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "2,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "3,000 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 17,
+    "worst_ratio": 6.15
+   },
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   }
+  ]
+ },
+ "burial_labels": {
+  "desktop-light-geology": [
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f12",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 15.3
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 6.15
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 6.15
+   }
+  ],
+  "desktop-dark-geology": [
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f12",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 13.91
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f12",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "1,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "2,500",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "3,000",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "tick",
+    "text": "170",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "lbl",
+    "text": "Top Hugin",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Age (Ma, old on the left)",
+    "rendered_px": 11,
+    "worst_ratio": 8.04
+   },
+   {
+    "well": "burial_f4",
+    "kind": "axis",
+    "text": "Depth below sea floor (m)",
+    "rendered_px": 130.6,
+    "worst_ratio": 8.04
+   }
+  ]
+ },
+ "log_labels": {
+  "desktop-light-logs": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 6.15
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.93
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "resistivity",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.93
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 5.93
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   }
+  ],
+  "desktop-dark-logs": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 8.04
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.86
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "resistivity",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.86
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "msg",
+    "text": "Not loaded",
+    "rendered_px": 11,
+    "worst_ratio": 7.86
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   }
+  ],
+  "desktop-light-logs-all-tracks": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 6.15
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 16.32
+   }
+  ],
+  "desktop-dark-logs-all-tracks": [
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,060",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,080",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,100",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,120",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,140",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,160",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,180",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,200",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,220",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,240",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,260",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,280",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,300",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,320",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "tick",
+    "text": "3,340",
+    "rendered_px": 11,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "depth",
+    "kind": "axis",
+    "text": "MD RKB (m), Equinor datum 54.9 m above MSL",
+    "rendered_px": 226.8,
+    "worst_ratio": 8.04
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "gr",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "rhob-nphi",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "resistivity",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "interpreted",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Top 3,126",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   },
+   {
+    "track": "klogh",
+    "kind": "pick-l",
+    "text": "Hugin Base 3,280.3",
+    "rendered_px": 12,
+    "worst_ratio": 14.76
+   }
+  ]
+ },
+ "sim_chart_labels": {
+  "desktop-light-simchart": [
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "320",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "180",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 6.15
+   }
+  ],
+  "desktop-dark-simchart": [
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "320",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "180",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 192.2,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 124.9,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 20,
+    "worst_ratio": 8.04
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 86.5,
+    "worst_ratio": 8.04
+   }
+  ],
+  "phone-light-simchart": [
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 16.31
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 94.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "320",
+    "rendered_px": 10,
+    "worst_ratio": 16.29
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-12/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 16.31
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 94.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-14/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 16.31
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 94.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-11B/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 16.31
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 94.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "180",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "220",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "240",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "260",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "280",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-15D/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 16.31
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/wct",
+    "kind": "axis",
+    "text": "Water cut (fraction)",
+    "rendered_px": 94.9,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/gor",
+    "kind": "axis",
+    "text": "GOR (Sm3/Sm3)",
+    "rendered_px": 61.7,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "200",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "250",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "300",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2009",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2011",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2013",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2015",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "tick",
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 16.32
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "Month (tick at January)",
+    "rendered_px": 10,
+    "worst_ratio": 6.15
+   },
+   {
+    "chart": "P-F-1C/bhp",
+    "kind": "axis",
+    "text": "BHP (bar)",
+    "rendered_px": 42.7,
+    "worst_ratio": 6.15
+   }
+  ]
+ },
+ "production_labels": {
+  "desktop-light-production": [
+   {
+    "text": "F-12",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "N",
+    "rendered_px": 14,
+    "worst_ratio": 18.88
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "5,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "10,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "15,000",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "0.5",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "1.5",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 16.32
+   }
+  ],
+  "phone-dark-production": [
+   {
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "15,000",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.2",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.4",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.6",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.8",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "50",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "100",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "150",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.5",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1.5",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 10,
+    "worst_ratio": 14.76
+   }
+  ],
+  "desktop-dark-production": [
+   {
+    "text": "F-12",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-14",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-11 B",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-15 D",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-1 C",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-4",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "F-5",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "500 m",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "N",
+    "rendered_px": 14,
+    "worst_ratio": 16.85
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "4,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "6,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "8,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "5,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "10,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "15,000",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.4",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.6",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.8",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "50",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "100",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "150",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "0.5",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "1.5",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2008",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2010",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2012",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2014",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   },
+   {
+    "text": "2016",
+    "rendered_px": 20,
+    "worst_ratio": 14.76
+   }
+  ]
+ },
+ "location_labels": {
+  "phone-light-location": [
+   {
+    "map": "pl-t pl-d",
+    "text": "F-12",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-14",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-11 B",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-15 D",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-1 C",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-4",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-5",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "500 m",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "N",
+    "rendered_px": 8,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 13,
+    "worst_ratio": 7.11
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 13,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 13,
+    "worst_ratio": 18.88
+   }
+  ],
+  "desktop-dark-location": [
+   {
+    "map": "pl-t pl-d",
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 11,
+    "worst_ratio": 9.18
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 11,
+    "worst_ratio": 13.75
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 16.85
+   }
+  ],
+  "desktop-light-location": [
+   {
+    "map": "pl-t pl-d",
+    "text": "F-12",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-14",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-11 B",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-15 D",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-1 C",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-4",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "F-5",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "500 m",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "pl-t pl-d",
+    "text": "N",
+    "rendered_px": 18,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Norway",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Scotland",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Denmark",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "North Sea",
+    "rendered_px": 11,
+    "worst_ratio": 7.11
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "Volve",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "200 km",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-r-t loc-r-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Platform",
+    "rendered_px": 11,
+    "worst_ratio": 15.7
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "Block",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "1 km",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   },
+   {
+    "map": "loc-f-t loc-f-d",
+    "text": "N",
+    "rendered_px": 11,
+    "worst_ratio": 18.88
+   }
+  ]
+ },
+ "sim_banner": {
+  "desktop-light-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-dark-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "phone-light-3d-sim": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   },
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-light-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "desktop-dark-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
+   }
+  ],
+  "phone-light-simchart": [
+   {
+    "text": "Simulation model output — not measurement",
+    "visible": true
    }
   ]
  },
@@ -418,8 +10174,92 @@
   "arrows_change_view": true,
   "home_restores_view": true
  },
+ "keyboard_geology": {
+  "reached_by_tab": true,
+  "tab_presses": 20,
+  "button_text_when_focused": "Geology context (F-12 and F-4)",
+  "focus_visible": true,
+  "focus_outline": {
+   "style": "solid",
+   "width": "2px",
+   "colour": "rgb(0, 7, 203)"
+  },
+  "aria_expanded_before": "false",
+  "panel_in_dom_before": false,
+  "aria_expanded_after_enter": "true",
+  "panel_visible_after_enter": true,
+  "enter_opens_panel": true
+ },
+ "keyboard_logs": {
+  "reached_by_tab": true,
+  "tab_presses": 25,
+  "button_text_when_focused": "Well logs (F-12, F-4)",
+  "focus_visible": true,
+  "focus_outline": {
+   "style": "solid",
+   "width": "2px",
+   "colour": "rgb(0, 7, 203)"
+  },
+  "aria_expanded_before": "false",
+  "panel_in_dom_before": false,
+  "aria_expanded_after_enter": "true",
+  "panel_visible_after_enter": true,
+  "enter_opens_panel": true,
+  "load_box_reached_by_tab": true,
+  "rhob_drawn_before_load": false,
+  "rhob_drawn_after_space": true
+ },
+ "keyboard_sim": {
+  "checkbox_reached_by_tab": true,
+  "tab_presses": 21,
+  "layer_off_before_space": true,
+  "layer_on_after_space": true,
+  "property_select_reached_by_tab": true,
+  "date_slider_reached_by_tab": true,
+  "step_before": "2016-08-06, report 333",
+  "step_after_arrow": "2016-05-08, report 324",
+  "step_changed_by_arrow": true,
+  "play_button_reached_by_tab": true,
+  "slice_select_reached_by_tab": true
+ },
+ "keyboard_simchart": {
+  "reached_by_tab": true,
+  "tab_presses": 23,
+  "button_text_when_focused": "Model vs measured (five producers)",
+  "focus_visible": true,
+  "focus_outline": {
+   "style": "solid",
+   "width": "2px"
+  },
+  "aria_expanded_before": "false",
+  "aria_expanded_after_enter": "true",
+  "charts_drawn": 15,
+  "enter_opens_panel": true
+ },
  "persistence": {
   "initial": false,
   "after_reload": true
+ },
+ "keyboard_sim_operated": {
+  "slice_view_by_typing": true,
+  "slice_index_changed_by_arrow": true,
+  "cells_select": true,
+  "cells_changed_by_arrow": true,
+  "property_changed_by_typing": true,
+  "play_pressed_by_space": true,
+  "dates_advance": true
+ },
+ "reopen_while_loading": {
+  "maps_drawn": true
+ },
+ "keyboard_g5": {
+  "tour_steps_with_focus_on_heading": 10,
+  "tour_different_headings": 10,
+  "tour_finish_returns_focus": true,
+  "tour_escape_closes": true,
+  "month_changed_by_arrow": true,
+  "well_chosen_by_typing": true,
+  "card_changed_by_arrow": true,
+  "question_answered_by_space": true
  }
 }

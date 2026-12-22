@@ -218,6 +218,65 @@
    "note": "One top was seen on a cement log (F-11 B, 9 5/8 inch). The others are the operator’s reported or theoretical tops, often the target of the job, and say so."
   },
   {
+   "id": "completion_parts",
+   "class": "measured",
+   "name": "Tubing, valves, packers and gauges",
+   "units": "m, inch, lb/ft",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Final well reports (PDF)",
+     "path": "Completion schematic"
+    },
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "read by hand; document and page, or daily report, kept for each depth; daily entries found again by script",
+     "script": "field-lab-source/pipeline/build_completion.py"
+    }
+   ],
+   "datasetVersion": "sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "assumptions": [
+    "F-15 D: the parts come from a drawing made before the tubing went in.",
+    "F-12: no record gives the depth of the packer or of the chemical injection port; both follow from the parts next to them."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "As reported. For F-15 D the parts are planned depths, and the drawing says so. Each depth says which kind of record it comes from."
+  },
+  {
+   "id": "perforation_shots",
+   "class": "measured",
+   "name": "Perforated intervals with dates, and later plugs",
+   "units": "m",
+   "unitStatus": "documented",
+   "source": [
+    {
+     "dataset": "Daily drilling reports, WITSML (996 files)"
+    },
+    {
+     "dataset": "Well_perforations_Volve.dat"
+    },
+    {
+     "dataset": "Final well reports (PDF)"
+    }
+   ],
+   "processing": [
+    {
+     "step": "each interval found in the daily report of its day (the five F-12 intervals of 2008 only as one span), then compared with the perforation file and the final well report",
+     "script": "field-lab-source/pipeline/build_completion.py"
+    }
+   ],
+   "datasetVersion": "sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "assumptions": [
+    "A plug is taken to shut off every interval below it."
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners.",
+   "note": "Depths of the guns as placed on the cable, as reported. Where records differ, the table notes say which was used."
+  },
+  {
    "id": "perforations",
    "class": "interpreted",
    "interpreter": "Equinor",

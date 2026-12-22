@@ -78,7 +78,7 @@ export function CasingView({ data, w }: { data: Labelled<CasingDoc>; w: FieldWel
         {bores.length > 0 && <li>{w.id} was drilled as a side branch. Its upper pipes were set in {bores.join(' and ')}.</li>}
         {notes.map((t) => <li key={t}>{t}</li>)}
         <li>The records are all the operator’s own. That they agree shows careful copying, not separate measurements.</li>
-        <li>The pipes between the seabed and the platform, and the production tubing, are not drawn.</li>
+        <li>The pipes between the seabed and the platform are not drawn. The production tubing is in the completion drawing.</li>
       </ul>
       <p className="mono fl-note">Source: daily drilling reports, final well reports and the well database (EDM), Equinor, Volve data.</p>
     </>)

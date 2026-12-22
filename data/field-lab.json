@@ -107,6 +107,27 @@
    "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
   },
   {
+   "id": "completion_parts",
+   "name": "Tubing, valves, packers and gauges",
+   "class": "measured",
+   "source": [
+    "Final well reports (PDF)",
+    "Daily drilling reports, WITSML (996 files)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
+   "id": "perforation_shots",
+   "name": "Perforated intervals with dates, and later plugs",
+   "class": "measured",
+   "source": [
+    "Daily drilling reports, WITSML (996 files)",
+    "Well_perforations_Volve.dat",
+    "Final well reports (PDF)"
+   ],
+   "attribution": "Equinor Open Data Licence (Volve). Data © Equinor and the Volve licence partners."
+  },
+  {
    "id": "perforations",
    "name": "Perforation intervals",
    "class": "interpreted",

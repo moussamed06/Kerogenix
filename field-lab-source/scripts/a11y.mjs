@@ -40,6 +40,11 @@ async function open(opts, theme, query, b = browser) {
     await page.locator('.fl-simk select').first().selectOption('F-11 B'); await page.locator('[data-well-casing="F-11 B"] > summary').evaluate((e) => e.click())
     await page.waitForSelector('[data-casing="F-11 B"]', { timeout: 30000 }); await page.locator('[data-well-casing] details > summary').evaluate((e) => e.click())
   }
+  if (query.includes('completion=1')) { // M2c: opened by its button in the same way (F-11 B has straddles, and the most intervals with notes)
+    await page.getByRole('button', { name: 'The seven wells' }).evaluate((e) => e.click()); await page.waitForSelector('[data-well-completion]', { timeout: 30000 })
+    await page.locator('.fl-simk select').first().selectOption('F-11 B'); await page.locator('[data-well-completion="F-11 B"] > summary').evaluate((e) => e.click())
+    await page.waitForSelector('[data-shots="F-11 B"]', { timeout: 30000 })
+  }
   if (query.includes('geology=1')) await page.waitForSelector('#geo-panel [data-section="left-out"]', { timeout: 30000 })
   if (query.includes('layers=')) await page.waitForSelector('.fl-lg', { timeout: 30000 }) // the layers have loaded and their legend is drawn
   if (query.includes('sim=1')) await page.waitForSelector('[aria-label="Reservoir model legend"]', { timeout: 60000 }) // G4.5d: the reservoir model layer has loaded and its legend is drawn
@@ -138,6 +143,7 @@ try {
     ['desktop-light-production', DESK, 'light', '?mode=drawing&production=1'], ['desktop-dark-production', DESK, 'dark', '?mode=drawing&production=1'], ['phone-dark-production', PHONE, 'dark', '?mode=drawing&production=1'],
     ['desktop-light-learn', DESK, 'light', '?mode=drawing&cards=1&check=1&sources=1'], ['desktop-dark-learn', DESK, 'dark', '?mode=drawing&cards=1&check=1&sources=1'], ['phone-light-learn', PHONE, 'light', '?mode=drawing&cards=1&check=1&sources=1'],
     ['desktop-light-casing', DESK, 'light', '?shot=1&casing=1&motion=reduce'], ['desktop-dark-casing', DESK, 'dark', '?shot=1&casing=1&motion=reduce'], ['phone-light-casing', PHONE, 'light', '?shot=1&casing=1&motion=reduce'],
+    ['desktop-light-completion', DESK, 'light', '?shot=1&completion=1&motion=reduce'], ['desktop-dark-completion', DESK, 'dark', '?shot=1&completion=1&motion=reduce'], ['phone-light-completion', PHONE, 'light', '?shot=1&completion=1&motion=reduce'],
   ]
   // Up to three states at a time (one on a two-core CI machine, which three software-rendered pages overload), each lane in its own browser process: pages that share one browser disturb each other's full-page screenshots.
   const queue = [...states]

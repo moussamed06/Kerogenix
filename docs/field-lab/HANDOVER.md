@@ -19,7 +19,8 @@
 | G4.5e, G5 | **Built and reviewed**; approved in advance (21 Dec). Reports: `g4.5e/G4.5e-gate-report.md`, `g5/G5-gate-report.md`. **Merged to `main` and live** (22 Dec, 498e777) |
 | Journey "From the drill to the car" | All nine stops built in `journey-source/`; page live (22 Dec). Brief: `../journey-brief.md` |
 | Milestone 2, M2a inventory | Report `m2/M2a-inventory-report.md`: list approved 22 Dec, 1,027 files in the Databricks volume `kerogenix_m2`. Formation tops are built |
-| Milestone 2, M2b casing drawings | Built for seven wells. Report `m2/M2b-casing-report.md`: waits for the owner's approval |
+| Milestone 2, M2b casing drawings | Built for seven wells. Report `m2/M2b-casing-report.md`: approved 22 Dec |
+| Milestone 2, M2c completion drawings | Built for seven wells. Report `m2/M2c-completion-report.md`: reviewed, waiting for approval. Next: log tracks |
 
 ## Open owner decisions
 

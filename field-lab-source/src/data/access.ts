@@ -1,8 +1,9 @@
 // Data access (G4.5-0, revised architecture section 3): the only module that fetches data. It reads
 // data/manifest.json, fetches the content-hashed export with a timeout, checks its SHA-256 against the
 // manifest, validates the shape and returns labelled values. Components never fetch or parse.
-import { CASING_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
+import { CASING_VERSION, COMPLETION_VERSION, FIELD_VERSION, LOCATION_VERSION, BURIAL_F4_VERSION, BURIAL_VERSION, FAULT_LABEL, FAULTS_VERSION, GEOLOGY_VERSION, labelled, LOGS_F12_VERSION, LOGS_F4_VERSION, REGISTRY, SCENARIO_BANNER, SIM_MODEL_VERSION, SIM_SERIES_VERSION, SIMULATED_BANNER, SOURCE_ROCK_SCOPE, THICKNESS_VERSION, type Labelled, type PropertyId } from './meta'
 import { shoe, topOf, type CasingDoc } from './casing'
+import { COMPLETION_BASIS, PART_TEXT, type CompletionDoc } from './completion'
 import { QUALIFIERS, WELL_IDS, type FieldDoc } from './field'
 import { BLOCK, FRAME, interpolatePath, type FaultTrace, type Grid, type Pick, type SceneData, type ThicknessGrid, type XYZ } from './scene'
 
@@ -431,6 +432,30 @@ export async function loadCasing(opts: LoadOpts = {}): Promise<Labelled<CasingDo
   checkVersion(l.file, CASING_VERSION, 'casing data')
   const d = parseJson(l.buf, 'casing data'); validateCasing(d)
   return labelled('casing_strings', d)
+}
+
+// ---- completion (M2c) ----------------------------------------------------------------------------------------------------
+/** Throws DataError unless the export holds the seven wells, each with its tubing, a safety valve, a packer and dated perforations below the tubing. */
+export function validateCompletion(d: unknown): asserts d is CompletionDoc {
+  const c = d as CompletionDoc, bad = (t: string): never => { throw new DataError(`completion data: ${t}`) }, date = /^\d{4}-\d{2}-\d{2}$/
+  if (!c || c.version !== 1 || !COMPLETION_BASIS.every((b) => typeof c.basis?.[b] === 'string')) bad('header')
+  if (!Array.isArray(c.wells) || c.wells.map((w) => w.id).join() !== WELL_IDS.join()) bad('wells')
+  for (const w of c.wells) {
+    const t = w.tubing, sourced = (s: { basis: string; document?: string; report?: string }) => (COMPLETION_BASIS as readonly string[]).includes(s.basis) && !!(s.document || s.report)
+    if (!t || !fin(t.od_in) || !fin(t.end) || !date.test(t.landed) || !sourced(t)) bad(`${w.id} tubing`)
+    if (!Array.isArray(w.parts) || !['valve', 'packer'].every((k) => w.parts.some((p) => p.kind === k))) bad(`${w.id} parts`)
+    if (!w.parts.every((p, i) => p.kind in PART_TEXT && fin(p.top) && fin(p.base) && p.base >= p.top && p.base <= t.end && (!i || p.top >= w.parts[i - 1].top) && sourced(p))) bad(`${w.id} parts`)
+    if (!Array.isArray(w.shots) || !w.shots.length || !w.shots.every((s, i) => fin(s.top) && fin(s.base) && s.base > s.top && s.top > t.end && (!i || s.top >= w.shots[i - 1].top) && date.test(s.date) && s.date >= t.landed && !!s.report && Array.isArray(s.records) && s.records.length > 0)) bad(`${w.id} perforations`)
+    if (!Array.isArray(w.barriers) || !w.barriers.every((b) => ['plug', 'straddle'].includes(b.kind) && fin(b.top) && fin(b.base) && b.base >= b.top && b.top > t.end && date.test(b.date))) bad(`${w.id} plugs`)
+    if (!Array.isArray(w.notes)) bad(`${w.id} notes`)
+  }
+}
+export async function loadCompletion(opts: LoadOpts = {}): Promise<Labelled<CompletionDoc>> {
+  const ms = opts.timeoutMs ?? TIMEOUT_MS
+  const l = await fetchExport(await readManifest(ms, opts.signal), 'completion', ms, opts.signal)
+  checkVersion(l.file, COMPLETION_VERSION, 'completion data')
+  const d = parseJson(l.buf, 'completion data'); validateCompletion(d)
+  return labelled('completion_parts', d)
 }
 
 // ---- location map (G4.5e) ------------------------------------------------------------------------------------------------

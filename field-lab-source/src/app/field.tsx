@@ -7,6 +7,7 @@ import { niceTicks } from '../data/logs'
 import { CLASS_TEXT, REGISTRY, swatchFor, type Labelled, type PropertyId } from '../data/meta'
 import { COLOURS } from '../scene/Wells'
 import { CasingPanel } from './casing'
+import { CompletionPanel } from './completion'
 import { minus, useLazy, type Lazy } from './layers'
 
 export const useField = (): Lazy<Labelled<FieldDoc>> => useLazy<Labelled<FieldDoc>>(true, loadField)
@@ -74,13 +75,14 @@ export function WellFacts({ w, f, month }: { w: FieldWell; f: FieldDoc; month: n
           <tr><th scope="row">Plugged</th><td>{day(w.plugged)}</td></tr>
           <tr><th scope="row">Length along the well</th><td>{num(w.td_md_rkb_m)} m</td></tr>
           <tr><th scope="row">First Top Hugin pick</th><td>{(() => { const p = w.picks.find((q) => q.surface === 'top'); return p ? `${num(p.md_rkb_m, 1)} m along the well${p.qlf ? ` (marked ${p.qlf})` : ''}` : 'none' })()}</td></tr>
-          <tr><th scope="row">Perforated intervals</th><td>{w.perforations.length || 'none in the file'}</td></tr>
+          <tr><th scope="row">Perforated intervals in the perforation file (3D view)</th><td>{w.perforations.length || 'none'}</td></tr>
           {w.role === 'producer' || (v.oil ?? 0) > 0 ? <><tr><th scope="row">Oil</th><td>{rate(v.oil)}</td></tr><tr><th scope="row">Water</th><td>{rate(v.water)}</td></tr></> : null}
           {w.role === 'injector' && <tr><th scope="row">Water injected</th><td>{rate(v.wi)}</td></tr>}
         </tbody>
       </table>
       <p className="mono fl-note">Rates are the month’s allocated volume divided by its days.</p>
       <CasingPanel w={w} />
+      <CompletionPanel w={w} />
       <WellTops w={w} />
     </div>
   )

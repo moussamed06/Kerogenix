@@ -36,6 +36,11 @@
    "sha256": "1e3c42e2c653d2d1072130eb39d10beeb2e9d4963953a45964694820a89cab9a",
    "bytes": 26988
   },
+  "completion": {
+   "path": "completion.f652846219538939.json",
+   "sha256": "f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3",
+   "bytes": 22681
+  },
   "thickness": {
    "path": "thickness.0406c411bb301172.bin.gz",
    "sha256": "0406c411bb3011720d008b6ed47b0f884a438b80460612fec3ebf5a56b9d4c23",

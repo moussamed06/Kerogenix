@@ -52,6 +52,8 @@ export const BURIAL_F4_VERSION = 'sha256:7183d54c82cb70d64194472b0d599de17bb12ec
 export const FIELD_VERSION = 'sha256:34c83d9d853356f0464a69a525133c4ef89b4915608c57b27c9e909536fcdcc0'
 /** SHA-256 of the casing export (M2b, data/casing.json): checked against data/manifest.json by the loader and tests. */
 export const CASING_VERSION = 'sha256:1e3c42e2c653d2d1072130eb39d10beeb2e9d4963953a45964694820a89cab9a'
+/** SHA-256 of the completion export (M2c, data/completion.json): checked against data/manifest.json by the loader and tests. */
+export const COMPLETION_VERSION = 'sha256:f652846219538939c8b8afe8f662769f5c77b714509d9b3a817bed7d1b2b77c3'
 /** SHA-256 of the location map export (G4.5e, data/location.json): checked against data/manifest.json by the loader and tests. */
 export const LOCATION_VERSION = 'sha256:760073be3d394b35a70d91b8b3d7afd26ca16baa5bd323faa6a7ca57312932c6'
 /** SHA-256 of the well-log meta exports (G4.5c, data/logs/<well>.meta.<hash16>.json): each meta names every curve and depth array with its own hashes (no trajectory arrays: positions are interpolated from the scene's well points). Checked against data/manifest.json by the loader and tests. */
@@ -117,6 +119,12 @@ export const REGISTRY = {
   cement_tops: meta({ class: 'interpreted', interpreter: 'Equinor', name: 'Cement tops behind casing', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Final well reports (PDF)', path: 'Casing/Liner cementing' }], processing: [{ step: 'read by hand; document and page kept for each value', script: 'field-lab-source/pipeline/casing_reports.json' }], datasetVersion: CASING_VERSION, assumptions: [], attribution: EQ,
     note: 'One top was seen on a cement log (F-11 B, 9 5/8 inch). The others are the operator’s reported or theoretical tops, often the target of the job, and say so.' }),
+  completion_parts: meta({ class: 'measured', name: 'Tubing, valves, packers and gauges', units: 'm, inch, lb/ft', unitStatus: 'documented',
+    source: [{ dataset: 'Final well reports (PDF)', path: 'Completion schematic' }, { dataset: 'Daily drilling reports, WITSML (996 files)' }], processing: [{ step: 'read by hand; document and page, or daily report, kept for each depth; daily entries found again by script', script: 'field-lab-source/pipeline/build_completion.py' }],
+    datasetVersion: COMPLETION_VERSION, assumptions: ['F-15 D: the parts come from a drawing made before the tubing went in.', 'F-12: no record gives the depth of the packer or of the chemical injection port; both follow from the parts next to them.'], attribution: EQ, note: 'As reported. For F-15 D the parts are planned depths, and the drawing says so. Each depth says which kind of record it comes from.' }),
+  perforation_shots: meta({ class: 'measured', name: 'Perforated intervals with dates, and later plugs', units: 'm', unitStatus: 'documented',
+    source: [{ dataset: 'Daily drilling reports, WITSML (996 files)' }, { dataset: 'Well_perforations_Volve.dat' }, { dataset: 'Final well reports (PDF)' }], processing: [{ step: 'each interval found in the daily report of its day (the five F-12 intervals of 2008 only as one span), then compared with the perforation file and the final well report', script: 'field-lab-source/pipeline/build_completion.py' }],
+    datasetVersion: COMPLETION_VERSION, assumptions: ['A plug is taken to shut off every interval below it.'], attribution: EQ, note: 'Depths of the guns as placed on the cable, as reported. Where records differ, the table notes say which was used.' }),
   perforations: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Perforation intervals', units: 'm', unitStatus: 'documented',
     source: [{ dataset: 'Well_perforations_Volve.dat' }], processing: [{ step: 'placed on the well path by measured depth', script: 'field-lab-source/pipeline/build_field.py' }], datasetVersion: FIELD_VERSION, assumptions: [], attribution: EQ, note: 'As reported; F-4 interval 2 has a top only. The file has none for F-15 D and F-1 C.' }),
   top_hugin_surface: meta({ class: 'interpreted', interpreter: 'Equinor', legacyClass: 'interpreted', name: 'Top of the Hugin Formation (depth)', units: 'm', unitStatus: 'inferred',

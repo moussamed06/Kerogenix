@@ -1,6 +1,6 @@
 # M2b report: casing drawings of the seven wells
 
-**Status (2026-12-22):** built; see section 7 for the review. Waits for the owner's approval.
+**Status (2026-12-22):** approved by the owner on 22 Dec 2026.
 **Scope:** second step of Milestone 2 (owner's order M2a-D2: casing, then completions, then logs).
 **Data:** the 1,027 files the owner approved on 22 Dec 2026 (M2a-DL1, M2a-DL2). All are copied to the Databricks volume `kerogenix_m2`, with SHA-256 in `inventory/hashes.csv`. No other file was downloaded.
 
