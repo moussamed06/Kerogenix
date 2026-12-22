@@ -28,8 +28,16 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; padding: 6px 10px; background
 #scrub { flex: 1; height: 44px; accent-color: var(--oil); margin: 0; cursor: pointer }
 #note { margin: 6px 0 0; font-size: 13px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #06181f }
 #tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
-#tags b { position: absolute; left: 0; top: 0; font-weight: 500; font-size: 13.5px; line-height: 1.2; padding: 4px 8px; border-radius: 5px; background: var(--panel); white-space: nowrap; will-change: transform }
-#tags b.oil { color: var(--label) } #tags b.water { color: var(--water) }
+#tags b, #tags button { position: absolute; left: 0; top: 0; font-weight: 500; font-size: 13.5px; line-height: 1.2; padding: 4px 8px; border-radius: 5px; background: var(--panel); white-space: nowrap; will-change: transform }
+#tags .oil { color: var(--label) } #tags .water { color: var(--water) }
+#tags button { font-family: inherit; color: #fff; border: 0; cursor: pointer; pointer-events: auto; text-align: left; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .55); text-decoration-thickness: 1px; text-underline-offset: 3px }
+#tags button::after { content: ''; position: absolute; inset: -9px -4px }
+#tags button:hover { background: #06181f }
+#card { position: absolute; right: 16px; top: 72px; width: 330px; max-height: calc(100% - 96px); overflow: auto; background: rgba(6, 24, 33, .9); border-radius: 10px; padding: 14px 16px 16px; font-size: 15px }
+#card h2 { font-size: 18px; margin: 0 40px 6px 0; outline: none } #card p { margin: 0 0 10px } #card a { color: #fff; text-underline-offset: 3px }
+#card dl { margin: 0 0 6px; padding: 9px 0 0; border-top: 1px solid rgba(255, 255, 255, .28) } #card dt { font-size: 13.5px } #card dd { margin: 0; font-size: 18px; font-weight: 600 }
+#source { font-size: 13px } #lesson { display: inline-block; padding: 10px 0 0 }
+#close { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; font-size: 24px; line-height: 1; color: #fff; background: none; border: 0; border-radius: 6px; cursor: pointer }
 #fail { position: absolute; left: 16px; right: 16px; top: 90px; max-width: 560px; background: var(--panel); padding: 12px 14px; border-radius: 8px }
-@media (max-width: 640px) { #bar { flex-wrap: wrap; padding: 0 10px } #speed { margin-left: auto; margin-right: 0 } #scrub { flex: 1 0 100% } h1 { display: none } #views button { padding: 0 11px } #stops { width: 100%; justify-content: space-between } #stops button { min-width: 0; padding: 0 5px; flex: 1 } #stops .now span { display: none } #note { font-size: 13px } #auto { top: 72px } #tags b { font-size: 13px } }
+@media (max-width: 640px) { #bar { flex-wrap: wrap; padding: 0 10px } #speed { margin-left: auto; margin-right: 0 } #scrub { flex: 1 0 100% } h1 { display: none } #views button { padding: 0 11px } #stops { width: 100%; justify-content: space-between } #stops button { min-width: 0; padding: 0 5px; flex: 1 } #stops .now span { display: none } #note { font-size: 13px } #auto { top: 72px } #tags b, #tags button { font-size: 13px } }
 @media (max-height: 460px) { #bar { flex-wrap: nowrap } #scrub { flex: 1 } #note { display: none } #cap { font-size: 16px; margin-bottom: 6px } }

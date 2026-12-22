@@ -1,23 +1,25 @@
-// Blockout of the whole route: shapes, places, proportions and flat colours. Materials, light and detail come in stage 2.
+// The whole route. Stops 1 to 3 are finished (early.ts, ground.ts); stops 4 to 9 are still the blockout: shapes, places, proportions and flat colours.
 // Every mesh has a role. 'shell' turns to dim glass in the X-ray view; 'inside' stays lit.
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { arch, clamp01, CREST, PORE, RES_THICK, SHIP_A, shipX, smooth, truckX, carDx, TRUCK_A, CAR_X, type V3 } from './route'
+import { Early } from './early'
+import { clamp01, SHIP_A, shipX, smooth, truckX, carDx, TRUCK_A, CAR_X, type V3 } from './route'
 
 type Role = 'shell' | 'inside'
 // Desert coast: pale sand, dusty rock, muted blue-green sea, painted steel. Bright orange belongs to the followed oil alone.
 const G = { ground: 0xa58c6e, rock1: 0xb8a58a, cap: 0x5f6b72, res: 0xdcc08a, src: 0x39343a, base: 0x8d8072, sea: 0x4f8f96, land: 0xe0d2b4, sand: 0xcbb994, steel: 0xe4e8ea, mid: 0x93a4ae, dark: 0x43525c, road: 0x53585c, blue: 0x4a7488, hull: 0x34495a, red: 0x93504a, brick: 0xb7a48f, water: 0x5fa3bd, crude: 0x4a3426, fuel: 0xc0a468 }
-const SKY = 0xd3dee0
+const SKY = 0xe9e3d6, ZENITH = 0x86aec0, NIGHT = 0x0b1a21
 /** Gas, kerosene, diesel, residue: one amber-to-dark-brown scale (the brief), so height in the column reads as weight. */
 const STREAMS = [0xe8c98c, 0xb98a4a, 0x7d5630, 0x35231a]
+const SUN = new THREE.Vector3(-62, 74, 70)
 const V = (p: V3) => new THREE.Vector3(...p)
 
 export class World {
   scene = new THREE.Scene()
   shells: THREE.MeshStandardMaterial[] = []
   parcel = new THREE.Group()
-  private rig = new THREE.Group(); private string = new THREE.Group(); private hole!: THREE.Mesh; private casing!: THREE.Mesh; private cement!: THREE.Mesh; private tubing!: THREE.Mesh; private tree = new THREE.Group()
-  private perfs = new THREE.Group(); private mud!: THREE.InstancedMesh; private ship = new THREE.Group(); private truck = new THREE.Group(); private car = new THREE.Group(); private piston = new THREE.Group(); private flash!: THREE.Mesh; private rod!: THREE.Mesh
+  early: Early; private sky!: THREE.ShaderMaterial; private hemi!: THREE.HemisphereLight
+  private ship = new THREE.Group(); private truck = new THREE.Group(); private car = new THREE.Group(); private piston = new THREE.Group(); private flash!: THREE.Mesh; private rod!: THREE.Mesh
   private cuts: { m: THREE.Mesh; path: V3[] }[] = []
   private mats = new Map<string, THREE.MeshStandardMaterial>()
   private at: THREE.Object3D = this.scene
@@ -40,45 +42,18 @@ export class World {
   private group(g: THREE.Group, f: () => void) { const was = this.at; was.add(g); this.at = g; f(); this.at = was }
 
   constructor() {
-    this.scene.background = new THREE.Color(SKY); this.scene.fog = new THREE.Fog(SKY, 60, 520)
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8a84, 1.5))
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-40, 60, 50); this.scene.add(sun, sun.target); this.sun = sun
-    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const s = sun.shadow.camera; s.left = -45; s.right = 45; s.top = 45; s.bottom = -45; s.far = 220; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05
-    this.ground(); this.well(); this.separator(); this.transport(); this.refinery(); this.conversion(); this.distribution(); this.theCar(); this.oil()
+    this.scene.fog = new THREE.Fog(SKY, 55, 560)
+    this.sky = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { lo: { value: new THREE.Color(SKY) }, hi: { value: new THREE.Color(ZENITH) } }, vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.); gl_Position=p.xyww; }', fragmentShader: `uniform vec3 lo,hi; varying vec3 d; void main(){ float h=normalize(d).y; gl_FragColor=vec4(mix(lo,hi,pow(clamp(h,0.,1.),.55)),1.);
+#include <colorspace_fragment>
+}` })
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), this.sky); dome.frustumCulled = false; dome.renderOrder = -1; this.scene.add(dome)
+    this.hemi = new THREE.HemisphereLight(0xe6eef2, 0xb09a78, 1.05); this.scene.add(this.hemi)
+    const sun = new THREE.DirectionalLight(0xffe9cc, 3.4); sun.position.set(-40, 60, 50); this.scene.add(sun, sun.target); this.sun = sun
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const s = sun.shadow.camera; s.left = -45; s.right = 45; s.top = 45; s.bottom = -45; s.far = 260; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03
+    this.early = new Early((m) => { this.shells.push(m); return m }); this.scene.add(this.early.root); this.separator(); this.transport(); this.refinery(); this.conversion(); this.distribution(); this.theCar(); this.oil()
   }
   sun: THREE.DirectionalLight
 
-  /** The sliced ground: strips between two depth curves, with the cut face at z = 0. */
-  private slab(x0: number, x1: number, top: (x: number) => number, bottom: (x: number) => number, depth: number, c: number) {
-    const s = new THREE.Shape(), n = 90; s.moveTo(x0, bottom(x0)); for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; s.lineTo(x, top(x)) } for (let i = n; i >= 0; i--) { const x = x0 + ((x1 - x0) * i) / n; s.lineTo(x, bottom(x)) }
-    return this.add(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }).translate(0, 0, -depth), c, 'shell')
-  }
-  private ground() {
-    const X0 = -45, X1 = 290, D = 34, land = (x: number) => (x < 78 ? 0 : x < 86 ? -((x - 78) / 8) * 6 : x < 128 ? -6 : x < 134 ? -6 + ((x - 128) / 6) * 6 : 0)
-    const cap = (x: number) => arch(x, CREST + 2.6), res = (x: number) => arch(x, CREST), low = (x: number) => arch(x, CREST - RES_THICK)
-    const skin = (x: number) => land(x) - 0.45
-    this.slab(X0, X1, skin, () => -12, D, G.ground); this.slab(X0, 78, land, skin, D, G.land); this.slab(78, 134, land, skin, D, G.sand); this.slab(134, X1, land, skin, D, G.land); this.slab(X0, X1, () => -12, cap, D, G.rock1); this.slab(X0, X1, cap, res, D, G.cap); this.slab(X0, X1, res, low, D, G.res); this.slab(X0, X1, low, (x) => arch(x, CREST - 7.6), D, G.base); this.slab(X0, X1, (x) => arch(x, CREST - 7.6), () => -36, D, G.src)
-    const sea = new THREE.Mesh(new THREE.BoxGeometry(55.2, 5.7, D - 0.1).translate(105.9, -3.15, -D / 2), new THREE.MeshStandardMaterial({ color: G.sea, roughness: 0.4, transparent: true, opacity: 0.62, depthWrite: false })); this.scene.add(sea)
-    // the pores: a close-packed patch of sand grains on the cut face, seen only when the camera is near
-    const r = 0.19, list: V3[] = []; let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5)
-    for (let k = 0; k < 3; k++) for (let j = -5; j <= 5; j++) for (let i = -9; i <= 9; i++) { const p: V3 = [PORE[0] + i * r * 2.06 + (j & 1 ? r : 0) + rnd() * 0.05, PORE[1] + j * r * 1.8 + rnd() * 0.05, 0.08 + k * r * 1.5]; if (Math.hypot(p[0] - PORE[0], p[1] - PORE[1]) > 0.2 || k === 0) { if (Math.abs(p[0]) > 0.62) list.push(p) } }
-    const grains = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 2), this.mat(0xe3cfa0, 'shell'), list.length), m = new THREE.Matrix4(); list.forEach((p, i) => grains.setMatrixAt(i, m.makeScale(0.9 + rnd() * 0.24, 0.9 + rnd() * 0.24, 0.9).setPosition(...p))); grains.receiveShadow = true; this.scene.add(grains)
-  }
-  private well() {
-    const deep = 24.6, z = 0.42
-    this.hole = this.cyl(0.46, 1, [0, 0, 0.1], G.dark, 'inside'); this.cement = this.open(0.43, 1, [0, 0, z], G.mid); this.casing = this.open(0.33, 1, [0, 0, z], G.steel); this.tubing = this.open(0.14, deep, [0, -deep / 2 + 0.6, z], G.steel)
-    this.group(this.rig, () => {
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) this.pipe([[sx * 1.7, 1.6, z + sz * 1.7], [sx * 0.45, 12, z + sz * 0.45]], 0.1, G.blue)
-      for (const y of [4, 6.4, 8.8]) { const w = 1.7 - ((y - 1.6) / 10.4) * 1.25; this.pipe([[-w, y, z + w], [w, y, z + w], [w, y, z - w], [-w, y, z - w], [-w, y, z + w]], 0.06, G.blue) }
-      this.box(5.4, 0.35, 4.4, [0, 1.45, z - 0.4]); this.box(1.1, 0.4, 1.1, [0, 12.1, z], G.dark); for (const sx of [-2.3, 2.3]) for (const sz of [-1.9, 1]) this.box(0.3, 1.3, 0.3, [sx, 0.65, z - 0.2 + sz], G.dark)
-      this.box(3, 1.4, 1.8, [-6, 0.7, -2.6], G.brick); this.box(2.4, 1, 1.4, [-9.4, 0.5, -2.6], G.blue); this.pipe([[-4.6, 0.8, -2.6], [-2.6, 1.2, -1.4], [-0.6, 3.4, z], [-0.1, 5, z]], 0.09)
-    })
-    this.group(this.string, () => { this.cyl(0.1, 34, [0, 17.4, 0], G.steel, 'inside', 14); this.cyl(0.2, 0.9, [0, 0.75, 0], G.mid, 'inside', 14); const b = this.add(new THREE.ConeGeometry(0.4, 0.55, 9).rotateX(Math.PI), G.dark, 'inside', [0, 0.1, 0]); b.name = 'bit' })
-    this.string.position.z = z
-    this.mud = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), new THREE.MeshStandardMaterial({ color: 0x8fd6ff, roughness: 0.8 }), 160); this.mud.frustumCulled = false; this.scene.add(this.mud)
-    this.group(this.tree, () => { this.cyl(0.42, 0.5, [0, 0.25, z], G.dark); this.cyl(0.2, 1.7, [0, 1.2, z]); this.box(0.5, 0.42, 0.5, [0, 0.75, z], G.red); this.box(0.5, 0.42, 0.5, [0, 1.3, z], G.red); this.box(0.44, 0.36, 0.44, [0, 1.95, z], G.red); this.pipe([[0, 1.3, z], [0.9, 1.3, 0.3], [2.2, 0.45, -0.6], [12.6, 0.45, -2.6], [12.6, 2.9, -2.6], [14.2, 2.9, -2.6]], 0.13); for (const y of [0.75, 1.3]) this.add(new THREE.TorusGeometry(0.2, 0.04, 8, 20), G.dark, 'shell', [0, y, z + 0.36]) })
-    this.group(this.perfs, () => { for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const m = this.add(new THREE.ConeGeometry(0.07, 0.6, 8).rotateZ((s * Math.PI) / 2), 0x3c3b3a, 'inside', [s * 0.6, -22.4 - i * 0.4, z]); m.castShadow = false } })
-  }
   private separator() {
     const [x0, x1, y, z, r] = [14.2, 21.4, 2.1, -2.6, 1.25], L = x1 - x0
     this.add(new THREE.CylinderGeometry(r, r, L, 40, 1, true, Math.PI * 0.33, Math.PI * 1.34).rotateZ(Math.PI / 2), G.steel, 'shell', [(x0 + x1) / 2, y, z], true)
@@ -159,26 +134,23 @@ export class World {
   }
 
   /** Put every moving thing where the story has it at u. t is a clock for small motions (0 when motion is reduced). */
-  update(u: number, t: number, camera: THREE.Camera, p: V3) {
-    const depth = 0.4 + 24.2 * smooth(1.3, 1.8, u), gone = smooth(1.92, 2.08, u), pull = smooth(1.8, 1.88, u), cased = smooth(1.8, 1.92, u), Z = 0.42
-    this.rig.visible = u > 0.95 && gone < 1; this.rig.position.set(-26 * gone, 0, -16 * gone); this.string.visible = u > 1 && u < 1.9; this.string.position.y = -depth + pull * 30; this.string.rotation.y = u < 1.8 ? t * 5 : 0
-    const h = u < 1.05 ? 0.001 : depth; this.hole.visible = u > 1.05; this.hole.scale.y = h; this.hole.position.y = -h / 2
-    const ch = Math.max(0.001, 24.4 * cased); for (const m of [this.casing, this.cement]) { m.visible = cased > 0; m.scale.y = ch; m.position.y = -ch / 2 } this.casing.position.z = this.cement.position.z = Z
-    this.tubing.visible = u > 2.06; this.tree.visible = gone > 0.5; this.perfs.visible = u > 2.16
-    const drilling = u > 1.3 && u < 1.8; this.mud.visible = drilling || (u > 1.2 && u < 1.3)
-    if (this.mud.visible) { const m = new THREE.Matrix4(), n = this.mud.count; for (let i = 0; i < n; i++) { const up = i % 2 === 0, k = (i / n + t * 0.05) % 1, y = up ? -depth * (1 - k) : -depth * k, a = i * 2.4, r = up ? 0.27 + 0.08 * Math.sin(i) : 0.02; m.makeScale(up ? 1.2 : 0.9, up ? 1.2 : 0.9, 1).setPosition(r * Math.cos(a), y, Z + (up ? Math.abs(r * Math.sin(a)) : 0.12)); this.mud.setMatrixAt(i, m) } this.mud.instanceMatrix.needsUpdate = true }
+  update(u: number, t: number, camera: THREE.Camera, p: V3, look: THREE.Vector3) {
+    this.early.update(u, t)
     this.ship.position.x = shipX(u); this.truck.position.x = truckX(u); this.car.position.x = CAR_X + carDx(u)
     // four strokes would take a second look: stage 1 shows only the power stroke, once, then the engine runs
     const run = u > 8.8 ? t * 14 : smooth(8.62, 8.78, u) * Math.PI, y = 0.74 + 0.11 * Math.cos(run); this.piston.position.set(1.75, y, -0.35); this.rod.scale.y = y - 0.34; this.rod.position.y = (y + 0.34) / 2
     ;(this.flash.material as THREE.MeshBasicMaterial).opacity = u > 8.58 && u < 8.8 ? 0.9 * Math.sin(Math.PI * clamp01((u - 8.58) / 0.2)) : 0
     for (const c of this.cuts) { const k = clamp01((u - 5.56) / 0.42); c.m.visible = k > 0 && k < 1; if (c.m.visible) c.m.position.set(...along(c.path, k)) }
-    this.parcel.position.set(...p); const d = camera.position.distanceTo(this.parcel.position); this.parcel.scale.setScalar(Math.max(u > 8 ? 0.028 : 0.09, d * 0.0085)); this.parcel.visible = u < 8.6
-    this.sun.target.position.set(camera.position.x, Math.max(-12, Math.min(2, p[1])), -4); this.sun.position.copy(this.sun.target.position).add(new THREE.Vector3(-38, 62, 56))
+    this.parcel.position.set(...p); const d = camera.position.distanceTo(this.parcel.position); this.parcel.scale.setScalar(Math.max(u > 8 ? 0.028 : 0.02, d * 0.0085)); this.parcel.visible = u < 8.6
+    // the shadow map covers what the camera looks at, in steps, so close views get fine shadows
+    const far = camera.position.distanceTo(look), half = Math.pow(1.4, Math.ceil(Math.log(Math.max(6, Math.min(70, far * 0.85))) / Math.log(1.4))), c = this.sun.shadow.camera, q = (v: number) => Math.round(v / (half / 8)) * (half / 8)
+    if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); this.sun.shadow.normalBias = half * 0.0011 }
+    this.sun.target.position.set(q(look.x), q(look.y), q(Math.min(0, look.z) - Math.min(4, half * 0.2))); this.sun.position.copy(this.sun.target.position).add(SUN)
   }
   /** 0 normal, 1 X-ray: shells become dim glass and the air turns dark. */
   xray(k: number) {
     for (const m of this.shells) { m.transparent = k > 0.01; m.opacity = 1 - 0.86 * k; m.depthWrite = k < 0.5 }
-    const c = new THREE.Color(SKY).lerp(new THREE.Color(0x0b1a21), k); (this.scene.background as THREE.Color).copy(c); (this.scene.fog as THREE.Fog).color.copy(c)
+    const n = new THREE.Color(NIGHT); this.sky.uniforms.lo.value.set(SKY).lerp(n, k); this.sky.uniforms.hi.value.set(ZENITH).lerp(n, k); (this.scene.fog as THREE.Fog).color.copy(this.sky.uniforms.lo.value)
   }
 }
 function along(p: V3[], k: number): V3 { const l = p.slice(1).map((q, i) => Math.hypot(...q.map((v, j) => v - p[i][j]))), total = l.reduce((a, b) => a + b, 0); let s = k * total; for (let i = 0; i < l.length; i++) { if (s <= l[i]) return p[i].map((v, j) => v + ((p[i + 1][j] - v) * s) / l[i]) as V3; s -= l[i] } return p[p.length - 1] }

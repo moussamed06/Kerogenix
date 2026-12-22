@@ -1,7 +1,9 @@
 import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { cameraAt, captionAt, clamp01, followAt, parcelAt, secondsAt, STILLS, STOPS, TAGS, TOTAL, uAt, type V3 } from './route'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { cameraAt, captionAt, clamp01, followAt, parcelAt, secondsAt, PARTS, STILLS, STOPS, TAGS, TOTAL, uAt, type V3 } from './route'
+import { NOTES, SITE } from './notes'
 import { World } from './world'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -23,17 +25,30 @@ for (const n of SPEEDS) { const b = document.createElement('button'); b.type = '
 function setSpeed(n: number) { speed = n; [...$('speed').children].forEach((b, i) => b.setAttribute('aria-pressed', String(SPEEDS[i] === n))) }
 setSpeed(speed)
 
+function shut() { resume = false; $('card').hidden = true }
 function setView(v: View) { view = v; backToAuto(); for (const b of $('views').querySelectorAll('button')) { const on = b.dataset.view === v; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1 } }
-function goStop(i: number) { const k = Math.max(0, Math.min(8, i)); s = secondsAt(still ? STILLS[k] : k + 0.001); backToAuto() }
+function goStop(i: number) { shut(); const k = Math.max(0, Math.min(8, i)); s = secondsAt(still ? STILLS[k] : k + 0.001); backToAuto() }
 function setPlay(p: boolean) { playing = p && !still; if (playing && s >= TOTAL) s = 0; playBtn.textContent = playing ? 'Pause' : s >= TOTAL ? 'Replay' : 'Play' }
 function backToAuto() { auto = true; autoBtn.hidden = true }
-playBtn.onclick = () => setPlay(!playing); autoBtn.onclick = () => { backToAuto(); canvas.focus() }
+playBtn.onclick = () => { shut(); setPlay(!playing) }; autoBtn.onclick = () => { backToAuto(); canvas.focus() }
 $('prev').onclick = () => goStop(Math.floor(uAt(s) - (still ? 0 : 0.12)) - (still ? 1 : 0)); $('next').onclick = () => goStop(Math.min(8, Math.floor(uAt(s))) + 1)
-scrub.oninput = () => { s = (Number(scrub.value) / 1000) * TOTAL; if (still) s = secondsAt(STILLS[Math.min(8, Math.floor(uAt(s)))]); setPlay(false); backToAuto() }
+scrub.oninput = () => { shut(); s = (Number(scrub.value) / 1000) * TOTAL; if (still) s = secondsAt(STILLS[Math.min(8, Math.floor(uAt(s)))]); setPlay(false); backToAuto() }
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('input,button') && (e.key === ' ' || e.key.startsWith('Arrow'))) return
+  if (e.key === 'Escape') return closeNote()
   if (e.key === ' ') { e.preventDefault(); setPlay(!playing) } else if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click(); else if (/^[1-9]$/.test(e.key)) goStop(Number(e.key) - 1); else if (!still && (e.key === '+' || e.key === '=')) setSpeed(Math.min(3, speed + 1)); else if (!still && e.key === '-') setSpeed(Math.max(1, speed - 1))
 })
+// ---- equipment notes: opening one stops the story, closing it goes on
+let back: HTMLElement | null = null, resume = false
+function openNote(id: string, from: HTMLElement) {
+  const n = NOTES[id]; if (!n) return; if ($('card').hidden) resume = playing; setPlay(false); back = from
+  $('cardname').textContent = n.name; $('what').textContent = n.what; $('value').hidden = !n.value; $('value').firstElementChild!.textContent = n.value?.[0] ?? ''; $('value').lastElementChild!.textContent = n.value?.[1] ?? ''
+  const src = $('source'); src.hidden = !n.source; src.textContent = ''; if (n.source) { const a = document.createElement('a'); a.href = n.source[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.source[0]; src.append('Source: ', a) }
+  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = `Lesson: ${n.lesson[0]}`; l.href = SITE + n.lesson[1] }
+  $('card').hidden = false; $('cardname').focus()
+}
+function closeNote() { if ($('card').hidden) return; $('card').hidden = true; (back?.isConnected && back.style.display !== 'none' ? back : canvas).focus(); if (resume) setPlay(true); resume = false }
+$('close').onclick = closeNote
 const motion = () => { still = reduce.matches || q.get('motion') === 'reduce'; playBtn.hidden = $('speed').hidden = still; if (still) { setPlay(false); goStop(Math.min(8, Math.floor(uAt(s)))) } }
 reduce.onchange = motion
 
@@ -46,14 +61,20 @@ const words = (u: number) => {
 }
 
 if (renderer) {
-  const r = renderer, world = new World(), cam = new THREE.PerspectiveCamera(38, 1, 0.08, 900), ctl = new OrbitControls(cam, canvas)
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.95
+  const r = renderer, world = new World(), cam = new THREE.PerspectiveCamera(38, 1, 0.05, 1400), ctl = new OrbitControls(cam, canvas)
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.62
+  const pm = new THREE.PMREMGenerator(r); world.scene.environment = pm.fromScene(new RoomEnvironment(), 0.05).texture; world.scene.environmentIntensity = 0.28; pm.dispose()
   ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 1; ctl.maxDistance = 400; ctl.enabled = true
-  ctl.addEventListener('start', () => { auto = false; autoBtn.hidden = false })
+  let grab = false; ctl.addEventListener('start', () => { grab = true }); ctl.addEventListener('end', () => { grab = false }); ctl.addEventListener('change', () => { if (grab && auto) { auto = false; autoBtn.hidden = false } })
   let ratio = Math.min(devicePixelRatio, 2), slow = 0, fast = 0, x = view === 'xray' ? 1 : 0, f = view === 'follow' ? 1 : 0, last = performance.now(), first = true
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; r.setPixelRatio(ratio); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(h * 0.1), w, h) }
   const ro = new ResizeObserver(size); ro.observe(canvas)
-  const pool = TAGS.map((t) => { const b = document.createElement('b'); b.textContent = t.text; if (t.water) b.className = 'water'; b.style.display = 'none'; tagBox.append(b); return b }), mine = document.createElement('b'); mine.className = 'oil'; mine.textContent = 'Your oil'; tagBox.append(mine)
+  const pool = TAGS.map((t) => { const b = document.createElement(t.note ? 'button' : 'b'); b.textContent = t.text; if (t.water) b.className = 'water'; if (t.note) { const n = t.note; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => openNote(n, b) } b.style.display = 'none'; tagBox.append(b); return b }), mine = document.createElement('b'); mine.className = 'oil'; mine.textContent = 'Your oil'; tagBox.append(mine)
+  // clicking the equipment itself opens the same note as its tag
+  const ray = new THREE.Raycaster(), box = new THREE.Box3(), hit = new THREE.Vector3(); let down: [number, number] | null = null
+  const under = (e: PointerEvent) => { const c = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - c.left) / c.width) * 2 - 1, 1 - ((e.clientY - c.top) / c.height) * 2), cam); let best = 1e9, id = ''; const u = uAt(s); for (const [n, a, b, from, to] of PARTS) { if (u < from || u > to) continue; box.min.set(...a); box.max.set(...b); if (ray.ray.intersectBox(box, hit)) { const d = hit.distanceTo(ray.ray.origin); if (d < best) { best = d; id = n } } } return id }
+  canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY] }); canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const id = under(e); if (id) { backToAuto(); openNote(id, canvas) } })
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = under(e) ? 'pointer' : '' })
   let floor = 0
   const v = new THREE.Vector3(), pos = new THREE.Vector3(), look = new THREE.Vector3(), rects: number[][] = []
   /** Tags stay in the picture, off the controls and off each other. */
@@ -78,7 +99,7 @@ if (renderer) {
       const portrait = Math.max(1, Math.min(1.9, 1.25 / cam.aspect)); pos.multiplyScalar(portrait).applyAxisAngle(THREE.Object3D.DEFAULT_UP, sway).add(look)
       const k = first || still ? 1 : 1 - Math.exp((-dt * rate) / 0.16); cam.position.lerp(pos, k); ctl.target.lerp(look, k); cam.lookAt(ctl.target)
     } else ctl.update()
-    first = false; world.xray(x); world.update(u, clock, cam, p); r.render(world.scene, cam)
+    first = false; world.xray(x); world.update(u, clock, cam, p, ctl.target); r.render(world.scene, cam)
     words(u); rects.length = 0; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; if (u < 8.6) place(mine, p, 16, -34); else mine.style.display = 'none'
     TAGS.forEach((t, i) => { if (u >= t.from && u <= t.to) place(pool[i], t.at, 14, -12); else pool[i].style.display = 'none' })
     // resolution follows the frame time: down when it drops, back up slowly
