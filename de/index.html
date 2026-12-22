@@ -16,15 +16,17 @@
 <link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/petropath.css">
 <link rel="stylesheet" href="../assets/css/logos.css">
 <link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../assets/css/trip.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
 <script src="../assets/js/data.js" defer></script>
 <script src="../assets/js/data-de.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
-<script src="../assets/js/home.js" defer></script>
+<script src="../assets/js/fields.js" defer></script>
+<script src="../assets/js/trip.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://kerogenix.vercel.app/de/">
 <meta property="og:type" content="website">
@@ -55,241 +57,127 @@
 </nav>
 
 <main id="main">
-<section class="drill" id="drill" aria-label="Die Bohrung wird niedergebracht">
- <div class="stick">
-  <div class="stick-in">
-   <div class="readout" aria-hidden="true">
-    <p class="mono">Gemessene Tiefe</p>
-    <p class="depth"><b id="depth">0</b><span>m</span></p>
-    <p class="stage mono" id="stage">Oberfläche</p>
+<section class="trip" id="trip" aria-label="Eine Reise in die Bohrung">
+ <div class="stage" id="stage">
+  <div class="art" aria-hidden="true">
+   <div class="sc" id="s1">
+    <img class="fr" data-l="s1-sky" alt=""><p class="word" id="word">Kerogenix</p><img class="fr" data-l="s1-mid" alt=""><img class="sp" data-s="rig-base" alt="">
    </div>
-   <div class="well" id="well" role="img" aria-label="Maßstäbliches Bohrungsschema, das sich beim Scrollen selbst zeichnet: fünf Casing-Strings vom 30-Zoll-Standrohr bis zum 7-Zoll-Liner, eine Produktionszone zwischen 3100 und 3260 Metern sowie daneben Gamma-Ray- und Resistivity-Logspuren."></div>
-   <div class="tb" aria-hidden="true">
-    <div><span>Projekt</span><b>Kerogenix</b></div>
-    <div><span>Blatt</span><b>00 Start</b></div>
-    <div><span>Titel</span><b>Typische Bohrung</b></div>
-    <div><span>Maßstab</span><b>1 : 3500 m</b></div>
+   <div class="sc" id="floor0"><img class="sp" data-s="deck" alt=""><i id="pit"></i></div>
+   <div class="sc" id="s2">
+    <div class="col" id="rock"><img class="fr" data-l="s2-soil" alt=""><img class="fr" data-l="s3-water" alt=""><img class="fr" data-l="s4-shale" alt=""><img class="fr" data-l="s5-deep" alt=""><img class="fr" data-l="s7-rock" alt=""><img class="fr" data-l="s6-base" alt=""></div>
+    <img class="fr" data-l="s2-near" alt=""><img class="fr" data-l="s4-near" alt=""><img class="fr" data-l="s7-near" alt="">
+    <img class="sp" data-s="fossil" alt="">
+    <div class="col" id="logc"></div>
+    <div class="col" id="well"></div>
+    <div class="col" id="tool"><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt=""></div>
+    <div class="col" id="shots"></div><div class="col" id="lin"></div><div class="col" id="jets"></div>
    </div>
+   <div class="sc" id="floor"><img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><img class="sp" data-s="rig-mast" alt=""></div>
+   <img class="fr" id="near1" data-l="s1-near" alt="">
   </div>
- </div>
-
- <div class="track">
-  <article class="ch hero" data-dev="kin">
-   <span class="mk" data-d="0"></span>
-   <div class="card">
-    <p class="mono">Blatt 00 · Oberfläche · 0 m</p>
-    <h1><span class="kw">Beim Scrollen wird gebohrt.</span> <span class="pale kw">Jeder Casing-String bringt dir einen Teil des Berufs bei.</span></h1>
-    <p class="serif">Kerogenix ist ein kostenloser Leitfaden für Studierende der Erdöl- und Erdgastechnik. Scroll weiter: Der Meißel geht in die Tiefe, die Verrohrung wird eingebaut, die Messkurve zeichnet sich selbst, und jedes Kapitel beginnt an einem echten Casing-Schuh, dem unteren Ende eines Rohrstrangs.</p>
-    <p class="mono cue"><i aria-hidden="true"></i>Scrollen zum Bohren</p>
-   </div>
+  <article class="say" id="t1">
+   <h1><span class="vh">Kerogenix. </span>Beim Scrollen wird gebohrt.</h1>
+   <div class="go"><button class="act" type="button" id="start">Bohren starten</button><a href="quiz.html">Karriere-Quiz starten</a></div>
   </article>
-
-  <article class="ch" id="c1" data-dev="wipe">
-   <span class="mk" data-d="80"></span>
-   <div class="card">
-    <p class="mono">Blatt 01 · 30&Prime; Standrohr (Conductor) · Schuh 80 m</p>
-    <h2>Was ist Erdöl- und Erdgastechnik? <span class="pale">Energie sicher aus dem Gestein holen.</span></h2>
-    <p class="serif">Das Standrohr ist das erste, weiteste Rohr, in den weichen Boden getrieben, damit das Loch nicht einstürzt. Die Aufgabe beginnt ebenso einfach: Erdöl und Erdgas aus Gestein in Tausenden Metern Tiefe finden, erbohren und fördern, und heute auch CO₂ speichern und Erdwärme nutzen.</p>
-    <a class="btn p" href="what-is.html">Blatt 01 öffnen</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c2" data-dev="kin">
-   <span class="mk" data-d="600"></span>
-   <div class="card">
-    <p class="mono">Blatt 02 · 20&Prime; Ankerrohrtour (Surface Casing) · Schuh 600 m</p>
-    <h2><span class="kw">Sieben Fachgebiete,</span> <span class="pale kw">eine Bohrung.</span></h2>
-    <p class="serif">Die Ankerrohrtour schützt das Grundwasser und trägt den Blowout-Preventer (BOP), das wichtigste Sicherheitsventil. Geowissenschaften, Lagerstätte, Bohren, Komplettierung, Förderung, Midstream und HSE (Gesundheit, Sicherheit, Umwelt) verantworten jeweils einen anderen Teil der Arbeit.</p>
-    <a class="btn p" href="specialties/index.html">Blatt 02 öffnen</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c3" data-dev="count">
-   <span class="mk" data-d="1800"></span>
-   <div class="card">
-    <p class="mono">Blatt 03 · 13&#8540;&Prime; Zwischenverrohrung · Schuh 1800 m</p>
-    <h2>Werkzeuge. <span class="pale">Die Software hinter jeder Linie.</span></h2>
-    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">Werkzeuge nach Fachgebiet katalogisiert</span></p>
-    <p class="serif">Die Zwischenverrohrung dichtet schwaches Gestein ab, damit die Bohrung tiefer gehen kann. Ingenieur/innen tun mit Software dasselbe: ein Programm pro Aufgabe, von der Seismikinterpretation über die Bohrungsplanung bis zu Förderprognosen.</p>
-    <a class="btn p" href="tools.html">Blatt 03 öffnen</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c4" data-dev="par">
-   <span class="mk" data-d="2900"></span>
-   <div class="card">
-    <span class="px" aria-hidden="true">2900</span>
-    <div class="fg">
-     <p class="mono">Blatt 04 · 9&#8541;&Prime; Produktionsverrohrung · Schuh 2900 m</p>
-     <h2>Chancen. <span class="pale">Ein Platz für dich in dieser Branche.</span></h2>
-     <p class="serif">Die Produktionsverrohrung ist das langfristige Rückgrat der Bohrung und wird knapp über dem Ziel gesetzt. Karrieren, Praktika, Trainee-Programme, aufzubauende Fähigkeiten, studentische Gruppen der SPE (Society of Petroleum Engineers) und Stipendien: wo du anfangen kannst.</p>
-     <a class="btn p" href="opportunities.html">Blatt 04 öffnen</a>
-    </div>
-   </div>
-  </article>
-
-  <article class="ch peak" id="peak" data-dev="stag">
-   <span class="mk" data-d="3100" style="top:22%"></span>
-   <span class="mk" data-d="3260" style="top:78%"></span>
-   <div class="card">
-    <p class="mono or">Lagerstätte · Produktionszone 3100&ndash;3260 m</p>
-    <h2>Die Lagerstätte. <span class="pale">Deshalb gibt es die Bohrung.</span></h2>
-    <p class="serif">Die Produktionszone (Pay Zone) ist das Gestein, das Erdöl oder Erdgas enthält. Sieben Fachgebiete haben die Bohrung bis hierher gebracht. Wähle eines.</p>
-    <ol class="sp">
-     <li style="--i:0"><a href="specialties/geoscience.html"><b>Geowissenschaften</b><span>Findet das Ziel im Gestein</span></a></li>
-     <li style="--i:1"><a href="specialties/reservoir.html"><b>Lagerstätte</b><span>Prognostiziert, wie viel und wie schnell</span></a></li>
-     <li style="--i:2"><a href="specialties/drilling.html"><b>Bohren</b><span>Baut das Bohrloch sicher</span></a></li>
-     <li style="--i:3"><a href="specialties/completions.html"><b>Komplettierung</b><span>Verbindet das Gestein mit dem Rohr</span></a></li>
-     <li style="--i:4"><a href="specialties/production.html"><b>Förderung</b><span>Hält die Bohrung am Fließen</span></a></li>
-     <li style="--i:5"><a href="specialties/midstream.html"><b>Midstream</b><span>Transportiert und bereitet die Fluide auf</span></a></li>
-     <li style="--i:6"><a href="specialties/hse.html"><b>HSE</b><span>Schützt Menschen und Umwelt</span></a></li>
+  <div class="col" id="words">
+   <article class="say" id="t2">
+    <h2>Was ist Erdöl- und Erdgas­technik?</h2>
+    <p>Zuerst kommt das 30″-Standrohr bis 80 Meter, damit weicher Boden nicht einstürzt. Die Aufgabe beginnt ebenso einfach: Energie sicher aus dem Gestein holen.</p>
+    <a class="more" href="what-is.html">Mit den Grundlagen beginnen</a>
+   </article>
+   <article class="say" id="t3">
+    <h2>Sieben Fachgebiete, eine Bohrung.</h2>
+    <p>Die 20″-Ankerrohrtour dichtet das Grundwasser bis 600 Meter ab. Darunter teilen sich sieben Fachrichtungen die Arbeit.</p>
+    <a class="more" href="specialties/index.html">Fachgebiete ansehen</a>
+   </article>
+   <article class="say" id="t4">
+    <h2>Die Software hinter jeder Linie.</h2>
+    <p>Schwacher Tonstein bricht nach, deshalb hält ihn die 13⅜″-Verrohrung bis 1800 Meter zurück. Genauso stützt Software die Arbeit: ein Programm pro Aufgabe.</p>
+    <a class="more" href="tools.html">Werkzeuge durchsuchen</a>
+   </article>
+   <article class="say" id="t5">
+    <h2>Ein Platz für dich in dieser Branche.</h2>
+    <p>Die 9⅝″-Produktionsverrohrung sitzt bei 2900 Metern, knapp über dem Ziel. Praktika, Trainee-Programme und Stipendien sind der Einstieg.</p>
+    <a class="more" href="opportunities.html">Chancen finden</a>
+   </article>
+   <article class="say" id="t7">
+    <h2>Die Lagerstätte</h2>
+    <p>Deshalb gibt es die Bohrung. Zwischen 3100 und 3260 Metern enthält der Sandstein Öl.</p>
+   </article>
+   <article class="say" id="t6">
+    <h2>Wer Bohrungen im großen Maßstab baut.</h2>
+    <p>Endteufe 3480 Meter, der 7″-Liner sitzt bei 3400. Weltweit teilen sich einige wenige Arten von Unternehmen diese Arbeit.</p>
+    <a class="more" href="leaders.html">Branchenführer kennenlernen</a>
+   </article>
+  </div>
+  <div class="sc" id="s8">
+   <img class="fr" data-l="pore-oil" alt="">
+   <article class="say" id="t8">
+    <div class="mid"><h2>Sieben Fachgebiete haben die Bohrung bis hierher gebracht.</h2>
+    <p>Wähle eines.</p></div>
+    <ol class="grains">
+     <li><a href="specialties/geoscience.html"><img data-s="g1" alt=""><span><b>Geowissen­schaften</b> <small>Finden das Ziel im Gestein</small></span></a></li>
+     <li><a href="specialties/reservoir.html"><img data-s="g2" alt=""><span><b>Lagerstätte</b> <small>Prognostiziert, wie viel und wie schnell</small></span></a></li>
+     <li><a href="specialties/drilling.html"><img data-s="g3" alt=""><span><b>Bohren</b> <small>Baut das Bohrloch sicher</small></span></a></li>
+     <li><a href="specialties/completions.html"><img data-s="g4" alt=""><span><b>Komplettie­rung</b> <small>Verbindet Gestein und Rohr</small></span></a></li>
+     <li><a href="specialties/production.html"><img data-s="g5" alt=""><span><b>Förderung</b> <small>Hält die Bohrung am Fließen</small></span></a></li>
+     <li><a href="specialties/midstream.html"><img data-s="g6" alt=""><span><b>Midstream</b> <small>Transportiert und bereitet Fluide auf</small></span></a></li>
+     <li><a href="specialties/hse.html"><img data-s="g7" alt=""><span><b>HSE</b> <small>Schützt Menschen und Umwelt</small></span></a></li>
     </ol>
-   </div>
-  </article>
-
-  <article class="ch" id="c5" data-dev="pan">
-   <span class="mk" data-d="3400"></span>
-   <div class="card">
-    <p class="mono">Blatt 05 · 7&Prime; Liner · Schuh 3400 m</p>
-    <h2>Branchenführer. <span class="pale">Wer Bohrungen im großen Maßstab baut.</span></h2>
-    <p class="serif">Ein Liner hängt am darüberliegenden Rohrstrang und reicht durch die Lagerstätte. Weltweit teilen sich einige wenige Arten von Unternehmen die Arbeit.</p>
-    <div class="panbox" aria-hidden="true"><div class="strip"><i>Nationale Ölgesellschaften</i><i>Internationale Ölmajors</i><i>Ölfeld-Services</i><i>Bohrunternehmen</i><i>Midstream</i><i>Geowissenschaftliche Dienstleister</i></div></div>
-    <a class="btn p" href="leaders.html">Blatt 05 öffnen</a>
-   </div>
-  </article>
-
-  <article class="ch end">
-   <span class="mk" data-d="3480"></span>
-   <div class="card">
-    <p class="mono">Endteufe · 3480 m</p>
-    <h2>Die Bohrung ist niedergebracht. <span class="pale">Jetzt schau von ihr aus nach oben.</span></h2>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="world" aria-label="Die weitere Welt">
- <div class="wrap">
-  <p class="mono">Nach der Bohrung · Blätter 06 bis 10</p>
-  <article class="wch" id="c6" data-dev="count">
-   <div class="card">
-    <p class="mono">Blatt 06</p>
-    <h2>Länder. <span class="pale">Woher die Fässer kommen.</span></h2>
-    <p class="big"><b data-count="10" id="ctrycount">10</b><span class="mono">führende Ölproduzenten im Ranking, mit Reserven und Gas</span></p>
-    <p class="serif">Förderung und Reserven konzentrieren sich auf eine Handvoll Länder, und das Ranking verschiebt sich mit Technologie und Politik. Die Diagramme tragen Quellen und Datum.</p>
-    <a class="btn p" href="countries.html">Blatt 06 öffnen</a>
-   </div>
-  </article>
-  <article class="wch" id="c7" data-dev="kin">
-   <div class="card">
-    <p class="mono">Blatt 07</p>
-    <h2><span class="kw">Die Zukunft.</span> <span class="pale kw">Ein Beruf, der sich wandelt, nicht endet.</span></h2>
-    <p class="serif">Wissen über Untergrund und Bohrungen lässt sich auf CO₂-Speicherung, Erdwärme, Wasserstoff im Untergrund und digitale Betriebsführung übertragen. Sieh, was der Ausblick sagt und welche Fähigkeiten mitwandern.</p>
-    <a class="btn p" href="future.html">Blatt 07 öffnen</a>
-   </div>
-  </article>
-  <article class="wch" id="c8" data-dev="par">
-   <div class="card">
-    <span class="px" aria-hidden="true">GLOBUS</span>
-    <div class="fg">
-     <p class="mono">Blatt 08</p>
-     <h2>Globaler Einfluss. <span class="pale">Energie prägt Wirtschaft und Politik.</span></h2>
-     <p class="serif">Öl und Gas berühren Handel, öffentliche Haushalte, Energiesicherheit und Diplomatie. Wer diesen Zusammenhang versteht, wird ein/e bessere/r Ingenieur/in.</p>
-     <a class="btn p" href="influence.html">Blatt 08 öffnen</a>
-    </div>
-   </div>
-  </article>
-  <article class="wch" id="c9" data-dev="wipe">
-   <div class="card">
-    <p class="mono">Blatt 09</p>
-    <h2>Nachhaltigkeit. <span class="pale">Emissionen von innen heraus senken.</span></h2>
-    <p class="serif">Methankontrolle, weniger Abfackeln, CO₂-Abscheidung und -Speicherung, Geothermie und Wasserstoff. Die Szenarien der IEA (Internationale Energieagentur) stehen nebeneinander, und die Rolle der Branche in der Energiewende wird fair dargestellt.</p>
-    <a class="btn p" href="sustainability.html">Blatt 09 öffnen</a>
-   </div>
-  </article>
-  <article class="wch" id="c10" data-dev="pan">
-   <div class="card">
-    <p class="mono">Blatt 10</p>
-    <h2>KI. <span class="pale">Neue Werkzeuge, dasselbe ingenieurtechnische Urteil.</span></h2>
-    <p class="serif">Maschinelles Lernen hilft bereits bei der Interpretation von Bohrlochmessungen, der Bohroptimierung und Wartungsprognosen. Lerne, wo es hilft, wo es scheitert und warum am Ende doch Ingenieur/innen unterschreiben.</p>
-    <div class="panbox" aria-hidden="true"><div class="strip"><i>Log-Interpretation</i><i>Bohroptimierung</i><i>Vorausschauende Wartung</i><i>Förderprognosen</i><i>Seismische Abbildung</i></div></div>
-    <a class="btn p" href="ai.html">Blatt 10 öffnen</a>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="field-band" id="leaders-field">
- <div class="wrap">
-  <p class="mono">Branchenführer</p>
-  <h2>Die Unternehmen, <span class="pale">die die Bohrungen niederbringen.</span></h2>
-  <p class="serif">Nationale Ölgesellschaften, Majors, Servicefirmen, Bohrunternehmen und Midstream-Betreiber. Jede Kachel öffnet die Website des Unternehmens.</p>
-  <div id="co-field" class="ff" role="list" aria-label="Führende Unternehmen der Branche"></div>
- </div>
-</section>
-<section class="field-band warm" id="tools-field">
- <div class="wrap">
-  <p class="mono">Werkzeuge des Fachs</p>
-  <h2>Die Software <span class="pale">auf jedem Schreibtisch.</span></h2>
-  <p class="serif">Jede Kachel öffnet die Seite des Werkzeugs. <a href="tools.html">Die vollständige Tabelle nach Fachgebiet ansehen</a>.</p>
-  <div id="tl-field" class="ff" role="list" aria-label="Ingenieurwerkzeuge"></div>
- </div>
-</section>
-<section class="field-band" id="start-learning">
- <div class="wrap">
-  <p class="mono">Mit dem Lernen starten</p>
-  <h2>Finde dein Fachgebiet, <span class="pale">und lerne es dann kostenlos.</span></h2>
-  <p class="serif">Mach das <a href="quiz.html">Karriere-Quiz</a> mit acht Fragen, folge dem kostenlosen <a href="roadmap.html">Lernpfad</a> für dein Fachgebiet und schlage jedes Wort im <a href="glossary.html">Glossar</a> nach und übe das Rechnen mit zehn <a href="calculators.html">Rechnern für die Erdöl- und Erdgastechnik</a>.</p>
-  <div class="acts"><a class="btn p" href="quiz.html">Karriere-Quiz starten</a> <a class="btn s" href="roadmap.html">Lernpfad öffnen</a> <a class="btn s" href="glossary.html">Glossar öffnen</a> <a class="btn s" href="calculators.html">Rechner nutzen</a></div>
- </div>
-</section>
-<section class="field-band warm" id="promo">
- <div class="wrap vgrid">
-  <div>
-  <p class="mono">Kerogenix in 44 Sekunden</p>
-  <h2>Teile es mit deinem Kurs. <span class="pale">Das Video darfst du frei verbreiten.</span></h2>
-  <p class="serif">Ein Kurzfilm für YouTube, Facebook oder einen Gruppenchat deines Kurses. Er endet mit der Adresse und einem QR-Code, sodass jeder die Seite daraus öffnen kann.</p>
-  <div class="acts"><a class="btn s" href="../assets/video/kerogenix-promo.mp4" download>Video herunterladen (MP4, 7,6 MB)</a></div>
+   </article>
+   <img class="fr" data-l="pore-near" alt="">
   </div>
-  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Kerogenix-Werbevideo, 44 Sekunden">
-   <source src="../assets/video/kerogenix-promo.mp4" type="video/mp4">
-  </video>
+  <img class="sp" id="throat" data-s="throat" aria-hidden="true" alt="">
+  <div class="art" aria-hidden="true">
+   <div class="sc" id="s9">
+    <img class="fr" data-l="n-sky" data-n alt=""><i class="ring" style="--r:var(--r1)"></i><i class="ring" style="--r:var(--r2)"></i><i class="ring" style="--r:var(--r3)"></i><i class="ring" style="--r:var(--r4)"></i><i class="ring" style="--r:var(--r5)"></i><i class="ring" style="--r:var(--r6)"></i><img class="sp globe" data-s="globe" data-n alt=""><i id="dot"></i><img class="fr" data-l="s1-mid" data-k="n-mid" data-n alt=""><img class="sp" data-s="rig-mast" data-n alt=""><img class="sp" data-s="rig-base" data-n alt=""><img class="sp" data-s="bop" data-n alt=""><img class="fr" data-l="s1-near" data-k="n-near" data-n alt="">
+   </div>
+   <div class="sc" id="ride"><div class="col" id="tb"><i id="line"></i><img class="fr" data-l="tube-end" alt=""></div></div>
+  </div>
+  <article class="say" id="t9">
+   <h2>Eine Bohrung und die Welt um sie herum.</h2>
+   <p>Folge dem Barrel von hier aus.</p>
+   <ul class="far"><li><a href="countries.html">Länder</a></li><li><a href="future.html">Die Zukunft</a></li><li><a href="influence.html">Globaler Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li></ul>
+  </article>
+  <article class="say" id="t10">
+   <h2>Die Bohrung steht. Jetzt du.</h2>
+   <div class="go"><a class="act" href="quiz.html">Karriere-Quiz starten</a></div>
+   <ul class="far"><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="book.html">Buch</a></li></ul>
+  </article>
+  <nav class="gauge" id="gauge" aria-label="Tiefe">
+   <ol>
+    <li><a href="#trip" data-go="t1"><span>Oberfläche</span></a></li>
+    <li><a href="#t2" data-go="t2"><span>30″ 80 m</span></a></li>
+    <li><a href="#t3" data-go="t3"><span>20″ 600 m</span></a></li>
+    <li><a href="#t4" data-go="t4"><span>13⅜″ 1800 m</span></a></li>
+    <li><a href="#t5" data-go="t5"><span>9⅝″ 2900 m</span></a></li>
+    <li><a href="#t6" data-go="t6"><span>7″ 3400 m</span></a></li>
+    <li><a href="#t7" data-go="t7"><span>Lagerstätte 3100 m</span></a></li>
+    <li><a href="#t8" data-go="t8"><span>In einer Pore</span></a></li>
+    <li><a href="#t9" data-go="t9"><span>Nacht an der Oberfläche</span></a></li>
+    <li><a href="#t10" data-go="t10"><span>Jetzt du</span></a></li>
+   </ol><i id="mark"></i>
+  </nav>
+  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Stopp" data-off="Auto-Bohren">Auto-Bohren</button><button type="button" id="snd" aria-pressed="false" aria-label="Ton" title="Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></div>
  </div>
 </section>
+
+<section class="after"><div class="wrap">
+ <div class="part"><h2>Die Unternehmen, die bohren</h2><p>Jeder Name öffnet die Website des Unternehmens.</p><div id="co-field" class="ff" role="list" aria-label="Führende Unternehmen der Branche"></div></div>
+ <div class="part"><h2>Die Software auf jedem Schreibtisch</h2><p><b id="toolcount">58</b> Werkzeuge. Jeder Name öffnet die Seite des Werkzeugs, oder <a href="tools.html">sieh dir die vollständige Tabelle nach Fachgebiet an</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Ingenieurwerkzeuge"></div></div>
+ <div class="film" id="promo">
+  <div><h2>Kerogenix in 44 Sekunden</h2><p>Das Video darfst du frei verbreiten. Teile es mit deinem Kurs.</p><a href="../assets/video/kerogenix-promo.mp4" download>Video herunterladen (MP4, 7,6 MB)</a></div>
+  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Kerogenix-Werbevideo, 44 Sekunden"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
+ </div>
+</div></section>
 </main>
 
-<footer class="site home-foot" id="index">
- <div class="wrap">
-  <div class="fl">
-   <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg>
-   <p>Kostenlos für alle Studierenden der Erdöl- und Erdgastechnik. Die Fakten stammen aus den Quellen, die auf jedem Blatt aufgeführt sind.</p>
-  </div>
-  <p class="mono">Die vierzehn Blätter</p>
-  <ol class="sheets">
-   <li><a href="what-is.html"><span>01</span>Was ist PE</a></li>
-   <li><a href="specialties/index.html"><span>02</span>Fachgebiete</a></li>
-   <li><a href="tools.html"><span>03</span>Werkzeuge</a></li>
-   <li><a href="opportunities.html"><span>04</span>Chancen</a></li>
-   <li><a href="leaders.html"><span>05</span>Branchenführer</a></li>
-   <li><a href="countries.html"><span>06</span>Länder</a></li>
-   <li><a href="future.html"><span>07</span>Zukunft</a></li>
-   <li><a href="influence.html"><span>08</span>Einfluss</a></li>
-   <li><a href="sustainability.html"><span>09</span>Nachhaltigkeit</a></li>
-   <li><a href="ai.html"><span>10</span>KI</a></li>
-   <li><a href="glossary.html"><span>11</span>Glossar</a></li>
-   <li><a href="roadmap.html"><span>12</span>Lernpfad</a></li>
-   <li><a href="quiz.html"><span>13</span>Karriere-Quiz</a></li>
-   <li><a href="calculators.html"><span>14</span>Rechner</a></li>
-  </ol>
-  <div class="tb five" role="group" aria-label="Schriftfeld">
-   <div><span>Projekt</span><b>Kerogenix</b></div>
-   <div><span>Blatt</span><b>00 von 14</b></div>
-   <div><span>Titel</span><b>Start</b></div>
-   <div><span>Revision</span><b>A</b></div>
-   <div><span>Datum</span><b>5. Dezember 2026</b></div>
-  </div>
- </div>
-</footer>
+<footer class="site foot" id="index"><div class="wrap">
+ <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg>
+ <p>Kostenlos für alle Studierenden der Erdöl- und Erdgastechnik. Die Fakten stammen aus den Quellen auf jeder Seite. Danke fürs Lesen und Weitersagen.</p>
+ <nav aria-label="Alle Seiten"><ul><li><a href="index.html">Startseite</a></li><li><a href="what-is.html">Was ist PE</a></li><li><a href="specialties/index.html">Fachgebiete</a></li><li><a href="tools.html">Werkzeuge</a></li><li><a href="opportunities.html">Chancen</a></li><li><a href="leaders.html">Branchenführer</a></li><li><a href="countries.html">Länder</a></li><li><a href="future.html">Zukunft</a></li><li><a href="influence.html">Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="../journey/index.html" hreflang="en">Reise des Öls</a></li><li><a href="book.html">Buch</a></li><li><a href="sources.html">Quellen</a></li></ul></nav>
+</div></footer>
 <script>
 (function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
 v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';

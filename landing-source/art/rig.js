@@ -28,7 +28,6 @@ ART['rig-mast']={sizes:{1:1300},box:[900,1560],q:.86,paint(P,C,{night}){
   /* monkeyboard and its rail */
   P.fill(rect(cx-150,mb,196,9),C.rig);for(let i=0;i<8;i++)P.fill(rect(cx-150+i*14,mb-34,2.6,36),C.rig);P.fill(rect(cx-150,mb-36,104,3.4),C.rig);
   P.fill(poly([[cx-150,mb+9],[cx-X(mb)-4,mb+9],[cx-X(mb+56)-4,mb+56]]),C.rig);
-  person(P,cx-92,mb,.92,C.rig);
   /* crown: water table, sheaves, rail, light */
   P.fill(rect(cx-66,ty-10,132,17),C.rig);for(let i=0;i<9;i++)P.fill(rect(cx-64+i*15.6,ty-44,2.6,36),C.rig);P.fill(rect(cx-64,ty-46,128,3.4),C.rig);
   for(const d of [-17,0,17]){P.fill(disc(cx+d,ty-20,15),C.rig);P.line(disc(cx+d,ty-20,8),hex(C.rim,.55),1.6)}
@@ -38,16 +37,13 @@ ART['rig-mast']={sizes:{1:1300},box:[900,1560],q:.86,paint(P,C,{night}){
   P.fill(poly([[62,1392],[214,1380],[214,by],[70,by],[70,1396]]),C.rig);P.fill(rect(88,1420,46,38),night?C.paper:C.rim);P.fill(rect(109,1420,4,38),C.rig);P.fill(rect(150,1424,40,by-1424),C.rigB);P.fill(rect(158,1434,24,30),night?C.paper:C.rim);
   P.fill(poly([[668,1452],[838,1462],[838,1470],[828,1470],[828,by],[676,by],[676,1462]]),C.rig);for(let i=0;i<5;i++)P.fill(rect(692+i*26,1484,16,4),C.rigB),P.fill(rect(692+i*26,1494,16,4),C.rigB);
   for(let x=222;x<676;x+=32)if(x<cx-70||x>cx+64)P.fill(rect(x,by-36,3,36),C.rig);P.fill(rect(214,by-37,166,3.4),C.rig);P.fill(rect(516,by-37,160,3.4),C.rig);
-  person(P,cx-44,by,1,C.rig);person(P,cx+52,by,.98,C.rig,1);
 }};
-function person(P,x,y,k,c,arm=0){const g=P.g;g.save();g.translate(x,y);g.scale(k,k);P.fill(poly([[-8,0],[-3,0],[0,-24],[3,0],[8,0],[7,-28],[-7,-28]]),c);P.fill(poly([[-9,-26],[9,-26],[10,-46],[5,-49],[-5,-49],[-10,-46]]),c);P.fill(disc(0,-53,5),c);P.fill(poly([[-8,-54],[8,-54],[6,-59],[-5,-60]]),c);
-  P.line(poly(arm?[[-8,-44],[-22,-36],[-34,-40]]:[[8,-44],[22,-38],[32,-44]],false),c,4);g.restore()}
 ART['rig-base']={sizes:{1:2600},box:[2300,430],q:.86,paint(P,C,{night}){
   const cx=1150,gy=372;
   /* shadow pooled on the sand */
   const sp=new Path2D();sp.ellipse(cx,gy+14,1090,34,0,0,7);P.shade(sp,C.rig,{l:[0,gy-10,0,gy+48]},[[0,.75],[1,.2]]);
   /* substructure */
-  const box=(k,c,w,dx)=>{for(const x of [-262,-96,96,262])P.fill(rect(cx+dx+x*k-w,20,w*2,gy-20),c);for(const s of [-1,1]){seg(P,[[cx+dx+s*262*k,gy-8],[cx+dx+s*96*k,40]],c,w*.8);seg(P,[[cx+dx+s*96*k,gy-8],[cx+dx+s*262*k,40]],c,w*.8)}};
+  const box=(k,c,w,dx)=>{for(const x of [-352,-120,120,352])P.fill(rect(cx+dx+x*k-w,20,w*2,gy-20),c);for(const s of [-1,1]){seg(P,[[cx+dx+s*352*k,gy-8],[cx+dx+s*120*k,40]],c,w*.8);seg(P,[[cx+dx+s*120*k,gy-8],[cx+dx+s*352*k,40]],c,w*.8)}};
   box(.86,C.rigB,6,8);
   /* wellhead and blowout preventer stack under the rotary: annular on top, then pipe, blind and shear rams */
   const f=(y,w,h,c=C.rig)=>P.fill(rect(cx-w,y,w*2,h),c);f(28,13,44);f(70,32,8);
@@ -56,12 +52,12 @@ ART['rig-base']={sizes:{1:2600},box:[2300,430],q:.86,paint(P,C,{night}){
   f(288,22,34);f(300,58,12);P.fill(disc(cx-64,306,10),C.rig);P.fill(disc(cx+64,306,10),C.rig);f(322,40,10);f(332,28,gy-332);
   box(1,C.rig,8,0);
   /* floor beam */
-  P.fill(rect(cx-300,0,600,26),C.rig);P.fill(rect(cx-300,3,600,3),C.rim);P.fill(rect(cx-300,18,600,2.4),C.rigB);
+  P.fill(rect(cx-404,0,808,30),C.rig);P.fill(rect(cx-404,3,808,3),C.rim);P.fill(rect(cx-404,20,808,2.4),C.rigB);for(let x=-380;x<400;x+=40)P.fill(rect(cx+x,8,3,12),C.rigB);
   /* stairs left, ramp and catwalk right */
-  P.fill(poly([[cx-300,12],[cx-300,30],[cx-560,gy],[cx-588,gy]]),C.rig);for(let i=0;i<9;i++){const t=(i+.5)/9,x=lerp(cx-300,cx-574,t),y=lerp(12,gy,t);P.fill(rect(x-2,y-34,3,36),C.rig)}seg(P,[[cx-300,-24],[cx-574,gy-36]],C.rig,3.4);
-  P.fill(poly([[cx+296,8],[cx+296,34],[cx+560,250],[cx+580,238]]),C.rig);P.fill(rect(cx+552,232,470,18),C.rig);P.fill(rect(cx+552,234,470,2.6),C.rim);
+  P.fill(poly([[cx-400,12],[cx-400,30],[cx-556,gy],[cx-584,gy]]),C.rig);for(let i=0;i<9;i++){const t=(i+.5)/9,x=lerp(cx-400,cx-570,t),y=lerp(12,gy,t);P.fill(rect(x-2,y-34,3,36),C.rig)}seg(P,[[cx-400,-24],[cx-570,gy-36]],C.rig,3.4);
+  P.fill(poly([[cx+400,8],[cx+400,34],[cx+566,250],[cx+590,238]]),C.rig);P.fill(rect(cx+552,232,470,18),C.rig);P.fill(rect(cx+552,234,470,2.6),C.rim);
   for(const x of [570,700,830,960,1004])P.fill(rect(cx+x,246,9,gy-246),C.rig);
-  seg(P,[[cx+330,46],[cx+566,236]],C.steelL,7); /* a joint of pipe coming up the ramp */
+  seg(P,[[cx+418,30],[cx+572,232]],C.steelL,7); /* a joint of pipe coming up the ramp */
   /* pipe racks: ends of the casing to run, biggest at the bottom */
   const rk=(x,y,n,r)=>{for(let j=0;j<3;j++)for(let i=0;i<n-j;i++){const X=x+i*r*2.1+j*r*1.05,Y=y-r-j*r*1.82;P.fill(disc(X,Y,r),C.rig);P.fill(disc(X,Y,r*.62),C.rigB);P.fill(disc(X-r*.1,Y+r*.1,r*.5),C.rig)}};rk(cx+650,gy,7,21);
   for(let i=0;i<9;i++)P.fill(rect(cx+590,216-i*0,360,0),C.rig);for(let i=0;i<4;i++)P.fill(rect(cx+600,222-i*8,330,6),i%2?C.rigB:C.rig);
@@ -72,7 +68,6 @@ ART['rig-base']={sizes:{1:2600},box:[2300,430],q:.86,paint(P,C,{night}){
   /* silos and a pickup */
   for(const x of [18,58]){P.fill(rect(x,190,32,120),C.rig);P.fill(poly([[x,310],[x+32,310],[x+20,340],[x+12,340]]),C.rig);P.fill(disc(x+16,192,16),C.rig);for(const d of [2,28])P.fill(rect(x+d-1,320,3,gy-320),C.rig);P.fill(rect(x+5,196,3,106),hex(C.rim,.6))}
   {const x=2060,y=gy;P.fill(poly([[x,y-14],[x,y-40],[x+60,y-42],[x+74,y-68],[x+116,y-68],[x+130,y-42],[x+160,y-36],[x+162,y-14]]),C.rig);P.fill(poly([[x+82,y-62],[x+112,y-62],[x+122,y-44],[x+74,y-44]]),night?C.steel:C.rim);P.fill(rect(x+96,y-62,3.4,20),C.rig);for(const d of [30,130]){P.fill(disc(x+d,y-10,14),C.rig);P.fill(disc(x+d,y-10,6),C.rigB)}}
-  person(P,1990,gy,1,C.rig,1);person(P,cx-430,gy,1,C.rig);
   if(night)for(const [x,y] of [[cx-280,40],[cx+280,40],[340,232],[cx+1000,214],[110,236]]){P.fill(disc(x,y,5),C.paper);P.shade(disc(x,y,70),C.paper,{r:[x,y,5,70]},[[0,.6],[1,0]],{bb:[x-72,Math.max(0,y-72),144,144]})}
 }};
 /* drill floor in plan: 640 x 560 units */
@@ -92,9 +87,11 @@ ART['deck']={sizes:{1:1900},box:[640,560],q:.6,paint(P,C,{w,h,night}){
   /* driller's console, mousehole and rathole */
   P.fill(rect(530,206,76,96),C.dk);P.fill(rect(536,212,64,84),C.rigB);for(const [x,y,q] of [[552,230,9],[580,230,9],[566,258,12]]){P.fill(disc(x,y,q),C.paper);P.line(poly([[x,y],[x+q*.6,y-q*.5]],false),C.dk,1.4)}
   for(const [x,y,q] of [[430,424,12],[228,430,13]]){P.fill(disc(x,y,q+4),C.steelD);P.fill(disc(x,y,q),C.hole)}
+  /* the opening is real, so the ground shows through it */
+  const g=P.g;g.save();g.globalCompositeOperation='destination-out';g.fill(disc(cx,cy,36));g.restore();
 }};
 /* rotary table in plan; the opening is real transparency. Box 400, opening radius 74 */
-ART['table']={sizes:{1:1800},box:[400,400],q:.7,paint(P,C,{night}){
+ART['table']={sizes:{1:2000},box:[400,400],q:.6,paint(P,C,{night}){
   const c=200,ring=(a,b)=>{const p=new Path2D();p.arc(c,c,b,0,2*Math.PI);p.arc(c,c,a,0,2*Math.PI,true);return p},H=74;
   P.fill(ring(H,196),C.dk);P.fill(ring(H,190),C.steelD);P.shade(ring(150,190),C.iron,{l:[60,60,340,340]},[[0,0],[1,.95]]);P.shade(ring(150,190),C.steel,{l:[70,70,230,230]},[[0,.8],[1,0]]);
   for(let i=0;i<24;i++){const a=i/24*6.2832,x=c+Math.cos(a)*172,y=c+Math.sin(a)*172;P.fill(disc(x+1,y+1.4,6),C.iron);P.fill(disc(x,y,5.4),C.steel);P.fill(disc(x-1,y-1,2.6),C.steelL)}

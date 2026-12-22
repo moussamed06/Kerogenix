@@ -16,15 +16,17 @@
 <link rel="alternate" hreflang="x-default" href="https://kerogenix.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/petropath.css">
 <link rel="stylesheet" href="../assets/css/logos.css">
 <link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../assets/css/trip.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
 <script src="../assets/js/data.js" defer></script>
 <script src="../assets/js/data-fr.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
-<script src="../assets/js/home.js" defer></script>
+<script src="../assets/js/fields.js" defer></script>
+<script src="../assets/js/trip.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://kerogenix.vercel.app/fr/">
 <meta property="og:type" content="website">
@@ -55,241 +57,127 @@
 </nav>
 
 <main id="main">
-<section class="drill" id="drill" aria-label="Forage du puits">
- <div class="stick">
-  <div class="stick-in">
-   <div class="readout" aria-hidden="true">
-    <p class="mono">Profondeur mesurée (MD)</p>
-    <p class="depth"><b id="depth">0</b><span>m</span></p>
-    <p class="stage mono" id="stage">Surface</p>
+<section class="trip" id="trip" aria-label="Un voyage au fond du puits">
+ <div class="stage" id="stage">
+  <div class="art" aria-hidden="true">
+   <div class="sc" id="s1">
+    <img class="fr" data-l="s1-sky" alt=""><p class="word" id="word">Kerogenix</p><img class="fr" data-l="s1-mid" alt=""><img class="sp" data-s="rig-base" alt="">
    </div>
-   <div class="well" id="well" role="img" aria-label="Schéma de puits à l’échelle qui se dessine au fil du défilement : cinq colonnes de tubage, du tube conducteur de 30 pouces au liner de 7 pouces, une zone productrice entre 3 100 et 3 260 mètres, et les pistes de diagraphie gamma ray et de résistivité à côté."></div>
-   <div class="tb" aria-hidden="true">
-    <div><span>Projet</span><b>Kerogenix</b></div>
-    <div><span>Planche</span><b>00 Accueil</b></div>
-    <div><span>Titre</span><b>Puits type</b></div>
-    <div><span>Échelle</span><b>1 : 3500 m</b></div>
+   <div class="sc" id="floor0"><img class="sp" data-s="deck" alt=""><i id="pit"></i></div>
+   <div class="sc" id="s2">
+    <div class="col" id="rock"><img class="fr" data-l="s2-soil" alt=""><img class="fr" data-l="s3-water" alt=""><img class="fr" data-l="s4-shale" alt=""><img class="fr" data-l="s5-deep" alt=""><img class="fr" data-l="s7-rock" alt=""><img class="fr" data-l="s6-base" alt=""></div>
+    <img class="fr" data-l="s2-near" alt=""><img class="fr" data-l="s4-near" alt=""><img class="fr" data-l="s7-near" alt="">
+    <img class="sp" data-s="fossil" alt="">
+    <div class="col" id="logc"></div>
+    <div class="col" id="well"></div>
+    <div class="col" id="tool"><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="pipe" alt=""><img class="sp" data-s="bit26" alt=""></div>
+    <div class="col" id="shots"></div><div class="col" id="lin"></div><div class="col" id="jets"></div>
    </div>
+   <div class="sc" id="floor"><img class="sp" data-s="bore" alt=""><img class="sp" data-s="table" alt=""><img class="sp" data-s="rig-mast" alt=""></div>
+   <img class="fr" id="near1" data-l="s1-near" alt="">
   </div>
- </div>
-
- <div class="track">
-  <article class="ch hero" data-dev="kin">
-   <span class="mk" data-d="0"></span>
-   <div class="card">
-    <p class="mono">Planche 00 · Surface · 0 m</p>
-    <h1><span class="kw">Faire défiler, c’est forer le puits.</span> <span class="pale kw">Chaque colonne de tubage vous enseigne une partie du métier.</span></h1>
-    <p class="serif">Kerogenix est un guide gratuit pour les étudiants en ingénierie pétrolière. Continuez à faire défiler : l’outil de forage descend, le tubage (casing) est mis en place, la diagraphie se dessine d’elle-même, et chaque chapitre s’ouvre à un vrai sabot de tubage, l’extrémité basse d’une colonne de tubes.</p>
-    <p class="mono cue"><i aria-hidden="true"></i>Faites défiler pour forer</p>
-   </div>
+  <article class="say" id="t1">
+   <h1><span class="vh">Kerogenix. </span>Faire défiler, c’est forer le puits.</h1>
+   <div class="go"><button class="act" type="button" id="start">Commencer à forer</button><a href="quiz.html">Faire le quiz d’orientation</a></div>
   </article>
-
-  <article class="ch" id="c1" data-dev="wipe">
-   <span class="mk" data-d="80"></span>
-   <div class="card">
-    <p class="mono">Planche 01 · conducteur 30&Prime; · sabot à 80 m</p>
-    <h2>Qu’est-ce que l’ingénierie pétrolière ? <span class="pale">Extraire l’énergie de la roche, en toute sécurité.</span></h2>
-    <p class="serif">Le tube conducteur (conductor) est le premier tube, le plus large, enfoncé dans le sol meuble pour que le trou ne s’effondre pas. Le métier commence aussi simplement : trouver, forer et produire du pétrole et du gaz dans une roche située à des milliers de mètres de profondeur, et désormais aussi stocker du carbone et exploiter la chaleur du sous-sol.</p>
-    <a class="btn p" href="what-is.html">Ouvrir la planche 01</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c2" data-dev="kin">
-   <span class="mk" data-d="600"></span>
-   <div class="card">
-    <p class="mono">Planche 02 · tubage de surface 20&Prime; · sabot à 600 m</p>
-    <h2><span class="kw">Sept spécialités,</span> <span class="pale kw">un seul puits.</span></h2>
-    <p class="serif">Le tubage de surface protège les nappes phréatiques et porte l’obturateur anti-éruption (BOP), la principale vanne de sécurité. Les géosciences, le réservoir, le forage, la complétion, la production, le midstream (transport et stockage) et la HSE (hygiène, sécurité, environnement) ont chacun une part différente du travail.</p>
-    <a class="btn p" href="specialties/index.html">Ouvrir la planche 02</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c3" data-dev="count">
-   <span class="mk" data-d="1800"></span>
-   <div class="card">
-    <p class="mono">Planche 03 · tubage intermédiaire 13&#8540;&Prime; · sabot à 1 800 m</p>
-    <h2>Outils. <span class="pale">Les logiciels derrière chaque ligne.</span></h2>
-    <p class="big"><b data-count="58" id="toolcount">58</b><span class="mono">outils classés par spécialité</span></p>
-    <p class="serif">Le tubage intermédiaire isole les roches fragiles pour que le puits puisse aller plus profond. Les ingénieurs font de même avec les logiciels : un programme par tâche, de l’interprétation sismique à la conception du puits, jusqu’aux prévisions de production.</p>
-    <a class="btn p" href="tools.html">Ouvrir la planche 03</a>
-   </div>
-  </article>
-
-  <article class="ch" id="c4" data-dev="par">
-   <span class="mk" data-d="2900"></span>
-   <div class="card">
-    <span class="px" aria-hidden="true">2900</span>
-    <div class="fg">
-     <p class="mono">Planche 04 · tubage de production 9&#8541;&Prime; · sabot à 2 900 m</p>
-     <h2>Opportunités. <span class="pale">Une place pour vous dans ce métier.</span></h2>
-     <p class="serif">Le tubage de production est l’épine dorsale du puits à long terme, posé juste au-dessus de la cible. Carrières, stages, programmes pour jeunes diplômés, compétences à développer, sections étudiantes de la SPE (Society of Petroleum Engineers) et bourses : par où commencer.</p>
-     <a class="btn p" href="opportunities.html">Ouvrir la planche 04</a>
-    </div>
-   </div>
-  </article>
-
-  <article class="ch peak" id="peak" data-dev="stag">
-   <span class="mk" data-d="3100" style="top:22%"></span>
-   <span class="mk" data-d="3260" style="top:78%"></span>
-   <div class="card">
-    <p class="mono or">Réservoir · zone productrice 3 100&ndash;3 260 m</p>
-    <h2>Le réservoir. <span class="pale">C’est la raison d’être du puits.</span></h2>
-    <p class="serif">La zone productrice est la roche qui contient le pétrole ou le gaz. Sept spécialités ont mené le puits jusqu’ici. Choisissez-en une.</p>
-    <ol class="sp">
-     <li style="--i:0"><a href="specialties/geoscience.html"><b>Géosciences</b><span>Repèrent la cible dans la roche</span></a></li>
-     <li style="--i:1"><a href="specialties/reservoir.html"><b>Réservoir</b><span>Prévoit combien, et à quel rythme</span></a></li>
-     <li style="--i:2"><a href="specialties/drilling.html"><b>Forage</b><span>Construit le trou en toute sécurité</span></a></li>
-     <li style="--i:3"><a href="specialties/completions.html"><b>Complétion</b><span>Relie la roche au tubage</span></a></li>
-     <li style="--i:4"><a href="specialties/production.html"><b>Production</b><span>Maintient l’écoulement du puits</span></a></li>
-     <li style="--i:5"><a href="specialties/midstream.html"><b>Midstream</b><span>Transporte et traite les fluides</span></a></li>
-     <li style="--i:6"><a href="specialties/hse.html"><b>HSE</b><span>Protège les personnes et les lieux</span></a></li>
+  <div class="col" id="words">
+   <article class="say" id="t2">
+    <h2>Qu’est-ce que l’ingénierie pétrolière ?</h2>
+    <p>Le tube conducteur 30″ descend en premier, à 80 mètres, pour que le sol meuble ne s’effondre pas. Le métier commence aussi simplement : extraire l’énergie de la roche, en toute sécurité.</p>
+    <a class="more" href="what-is.html">Commencer par les bases</a>
+   </article>
+   <article class="say" id="t3">
+    <h2>Sept spécialités, un seul puits.</h2>
+    <p>Le tubage de surface 20″ isole les nappes phréatiques jusqu’à 600 mètres. Plus bas, sept types d’ingénieurs se partagent le travail.</p>
+    <a class="more" href="specialties/index.html">Voir les spécialités</a>
+   </article>
+   <article class="say" id="t4">
+    <h2>Les logiciels derrière chaque ligne.</h2>
+    <p>L’argile fragile s’effondre : le tubage 13⅜″ la retient jusqu’à 1 800 mètres. Les ingénieurs s’appuient de même sur les logiciels, un programme par tâche.</p>
+    <a class="more" href="tools.html">Parcourir les outils</a>
+   </article>
+   <article class="say" id="t5">
+    <h2>Une place pour vous dans ce métier.</h2>
+    <p>Le tubage de production 9⅝″ est posé à 2 900 mètres, juste au-dessus de la cible. Stages, programmes jeunes diplômés et bourses ouvrent la porte.</p>
+    <a class="more" href="opportunities.html">Trouver des opportunités</a>
+   </article>
+   <article class="say" id="t7">
+    <h2>Le réservoir</h2>
+    <p>C’est la raison d’être du puits. Entre 3 100 et 3 260 mètres, le sable contient du pétrole.</p>
+   </article>
+   <article class="say" id="t6">
+    <h2>Qui construit des puits à grande échelle.</h2>
+    <p>Profondeur finale : 3 480 mètres, avec le liner 7″ posé à 3 400. Dans le monde entier, quelques types d’entreprises se partagent ce travail.</p>
+    <a class="more" href="leaders.html">Découvrir les acteurs majeurs</a>
+   </article>
+  </div>
+  <div class="sc" id="s8">
+   <img class="fr" data-l="pore-oil" alt="">
+   <article class="say" id="t8">
+    <div class="mid"><h2>Sept spécialités ont mené le puits jusqu’ici.</h2>
+    <p>Choisissez-en une.</p></div>
+    <ol class="grains">
+     <li><a href="specialties/geoscience.html"><img data-s="g1" alt=""><span><b>Géosciences</b> <small>Repèrent la cible dans la roche</small></span></a></li>
+     <li><a href="specialties/reservoir.html"><img data-s="g2" alt=""><span><b>Réservoir</b> <small>Prévoit combien, et à quel rythme</small></span></a></li>
+     <li><a href="specialties/drilling.html"><img data-s="g3" alt=""><span><b>Forage</b> <small>Construit le trou en toute sécurité</small></span></a></li>
+     <li><a href="specialties/completions.html"><img data-s="g4" alt=""><span><b>Complétion</b> <small>Relie la roche au tubage</small></span></a></li>
+     <li><a href="specialties/production.html"><img data-s="g5" alt=""><span><b>Production</b> <small>Maintient l’écoulement du puits</small></span></a></li>
+     <li><a href="specialties/midstream.html"><img data-s="g6" alt=""><span><b>Midstream</b> <small>Transporte et traite les fluides</small></span></a></li>
+     <li><a href="specialties/hse.html"><img data-s="g7" alt=""><span><b>HSE</b> <small>Protège les personnes et les lieux</small></span></a></li>
     </ol>
-   </div>
-  </article>
-
-  <article class="ch" id="c5" data-dev="pan">
-   <span class="mk" data-d="3400"></span>
-   <div class="card">
-    <p class="mono">Planche 05 · liner 7&Prime; · sabot à 3 400 m</p>
-    <h2>Acteurs majeurs. <span class="pale">Qui construit des puits à grande échelle.</span></h2>
-    <p class="serif">Le liner est suspendu à la colonne située au-dessus et traverse le réservoir. Dans le monde entier, le travail est réparti entre quelques types d’entreprises.</p>
-    <div class="panbox" aria-hidden="true"><div class="strip"><i>Compagnies pétrolières nationales</i><i>Majors internationales</i><i>Services pétroliers</i><i>Entreprises de forage</i><i>Midstream</i><i>Services géoscientifiques</i></div></div>
-    <a class="btn p" href="leaders.html">Ouvrir la planche 05</a>
-   </div>
-  </article>
-
-  <article class="ch end">
-   <span class="mk" data-d="3480"></span>
-   <div class="card">
-    <p class="mono">Profondeur finale · 3 480 m</p>
-    <h2>Le puits est foré. <span class="pale">Levez maintenant les yeux.</span></h2>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="world" aria-label="Le monde au sens large">
- <div class="wrap">
-  <p class="mono">Après le puits · planches 06 à 10</p>
-  <article class="wch" id="c6" data-dev="count">
-   <div class="card">
-    <p class="mono">Planche 06</p>
-    <h2>Pays. <span class="pale">D’où viennent les barils.</span></h2>
-    <p class="big"><b data-count="10" id="ctrycount">10</b><span class="mono">premiers pays producteurs de pétrole classés, avec réserves et gaz</span></p>
-    <p class="serif">La production et les réserves se concentrent dans une poignée de pays, et le classement évolue avec la technologie et la politique. Les graphiques indiquent leurs sources et leurs dates.</p>
-    <a class="btn p" href="countries.html">Ouvrir la planche 06</a>
-   </div>
-  </article>
-  <article class="wch" id="c7" data-dev="kin">
-   <div class="card">
-    <p class="mono">Planche 07</p>
-    <h2><span class="kw">L’avenir.</span> <span class="pale kw">Un métier qui change, mais ne disparaît pas.</span></h2>
-    <p class="serif">Les compétences en sous-sol et en puits se transposent au stockage du carbone, à la géothermie, à l’hydrogène souterrain et aux opérations numériques. Découvrez ce que disent les perspectives et quelles compétences se transfèrent.</p>
-    <a class="btn p" href="future.html">Ouvrir la planche 07</a>
-   </div>
-  </article>
-  <article class="wch" id="c8" data-dev="par">
-   <div class="card">
-    <span class="px" aria-hidden="true">GLOBE</span>
-    <div class="fg">
-     <p class="mono">Planche 08</p>
-     <h2>Influence mondiale. <span class="pale">L’énergie façonne les économies et la politique.</span></h2>
-     <p class="serif">Le pétrole et le gaz touchent au commerce, aux budgets publics, à la sécurité énergétique et à la diplomatie. Comprendre ce contexte fait de vous un meilleur ingénieur.</p>
-     <a class="btn p" href="influence.html">Ouvrir la planche 08</a>
-    </div>
-   </div>
-  </article>
-  <article class="wch" id="c9" data-dev="wipe">
-   <div class="card">
-    <p class="mono">Planche 09</p>
-    <h2>Durabilité. <span class="pale">Réduire les émissions de l’intérieur.</span></h2>
-    <p class="serif">Maîtrise du méthane, moins de torchage, captage et stockage du carbone (CSC/CCS), géothermie et hydrogène. Les scénarios de l’AIE (Agence internationale de l’énergie) sont présentés côte à côte, et le rôle de l’industrie dans la transition est traité avec équité.</p>
-    <a class="btn p" href="sustainability.html">Ouvrir la planche 09</a>
-   </div>
-  </article>
-  <article class="wch" id="c10" data-dev="pan">
-   <div class="card">
-    <p class="mono">Planche 10</p>
-    <h2>IA. <span class="pale">De nouveaux outils, le même jugement d’ingénieur.</span></h2>
-    <p class="serif">L’apprentissage automatique (machine learning) aide déjà à interpréter les diagraphies, à optimiser le forage et à prévoir la maintenance. Apprenez où il aide, où il échoue et pourquoi les ingénieurs valident toujours.</p>
-    <div class="panbox" aria-hidden="true"><div class="strip"><i>Interprétation des diagraphies</i><i>Optimisation du forage</i><i>Maintenance prédictive</i><i>Prévision de production</i><i>Imagerie sismique</i></div></div>
-    <a class="btn p" href="ai.html">Ouvrir la planche 10</a>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="field-band" id="leaders-field">
- <div class="wrap">
-  <p class="mono">Acteurs du secteur</p>
-  <h2>Les entreprises <span class="pale">qui forent les puits.</span></h2>
-  <p class="serif">Compagnies pétrolières nationales, majors, sociétés de services, entreprises de forage et opérateurs du midstream. Chaque vignette ouvre le site de l’entreprise.</p>
-  <div id="co-field" class="ff" role="list" aria-label="Entreprises leaders du secteur"></div>
- </div>
-</section>
-<section class="field-band warm" id="tools-field">
- <div class="wrap">
-  <p class="mono">Les outils du métier</p>
-  <h2>Les logiciels <span class="pale">sur chaque bureau.</span></h2>
-  <p class="serif">Chaque vignette ouvre la page de l’outil. <a href="tools.html">Voir le tableau complet par spécialité</a>.</p>
-  <div id="tl-field" class="ff" role="list" aria-label="Outils d’ingénierie"></div>
- </div>
-</section>
-<section class="field-band" id="start-learning">
- <div class="wrap">
-  <p class="mono">Commencer à apprendre</p>
-  <h2>Trouvez votre spécialité, <span class="pale">puis apprenez-la gratuitement.</span></h2>
-  <p class="serif">Faites le <a href="quiz.html">quiz d’orientation</a> en huit questions, suivez le <a href="roadmap.html">parcours d’apprentissage</a> gratuit de votre spécialité et cherchez n’importe quel mot dans le <a href="glossary.html">glossaire</a> et exercez-vous au calcul avec dix <a href="calculators.html">calculateurs d’ingénierie</a>.</p>
-  <div class="acts"><a class="btn p" href="quiz.html">Faire le quiz d’orientation</a> <a class="btn s" href="roadmap.html">Ouvrir le parcours</a> <a class="btn s" href="glossary.html">Ouvrir le glossaire</a> <a class="btn s" href="calculators.html">Utiliser les calculateurs</a></div>
- </div>
-</section>
-<section class="field-band warm" id="promo">
- <div class="wrap vgrid">
-  <div>
-  <p class="mono">Kerogenix en 44 secondes</p>
-  <h2>Partagez-le avec votre promotion. <span class="pale">La vidéo peut être publiée librement.</span></h2>
-  <p class="serif">Un court film pour YouTube, Facebook ou le groupe de discussion de la classe. Il se termine sur l’adresse du site et un code QR, pour que chacun puisse ouvrir le site.</p>
-  <div class="acts"><a class="btn s" href="../assets/video/kerogenix-promo.mp4" download>Télécharger la vidéo (MP4, 7,6 Mo)</a></div>
+   </article>
+   <img class="fr" data-l="pore-near" alt="">
   </div>
-  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Vidéo promotionnelle Kerogenix, 44 secondes">
-   <source src="../assets/video/kerogenix-promo.mp4" type="video/mp4">
-  </video>
+  <img class="sp" id="throat" data-s="throat" aria-hidden="true" alt="">
+  <div class="art" aria-hidden="true">
+   <div class="sc" id="s9">
+    <img class="fr" data-l="n-sky" data-n alt=""><i class="ring" style="--r:var(--r1)"></i><i class="ring" style="--r:var(--r2)"></i><i class="ring" style="--r:var(--r3)"></i><i class="ring" style="--r:var(--r4)"></i><i class="ring" style="--r:var(--r5)"></i><i class="ring" style="--r:var(--r6)"></i><img class="sp globe" data-s="globe" data-n alt=""><i id="dot"></i><img class="fr" data-l="s1-mid" data-k="n-mid" data-n alt=""><img class="sp" data-s="rig-mast" data-n alt=""><img class="sp" data-s="rig-base" data-n alt=""><img class="sp" data-s="bop" data-n alt=""><img class="fr" data-l="s1-near" data-k="n-near" data-n alt="">
+   </div>
+   <div class="sc" id="ride"><div class="col" id="tb"><i id="line"></i><img class="fr" data-l="tube-end" alt=""></div></div>
+  </div>
+  <article class="say" id="t9">
+   <h2>Un puits, et le monde autour.</h2>
+   <p>Suivez le baril à partir d’ici.</p>
+   <ul class="far"><li><a href="countries.html">Pays</a></li><li><a href="future.html">L’avenir</a></li><li><a href="influence.html">Influence mondiale</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li></ul>
+  </article>
+  <article class="say" id="t10">
+   <h2>Le puits est foré. À vous.</h2>
+   <div class="go"><a class="act" href="quiz.html">Faire le quiz d’orientation</a></div>
+   <ul class="far"><li><a href="roadmap.html">Parcours d’apprentissage</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="../field-lab/index.html" hreflang="en">Labo 3D</a></li><li><a href="book.html">Livre</a></li></ul>
+  </article>
+  <nav class="gauge" id="gauge" aria-label="Profondeur">
+   <ol>
+    <li><a href="#trip" data-go="t1"><span>Surface</span></a></li>
+    <li><a href="#t2" data-go="t2"><span>30″ 80 m</span></a></li>
+    <li><a href="#t3" data-go="t3"><span>20″ 600 m</span></a></li>
+    <li><a href="#t4" data-go="t4"><span>13⅜″ 1800 m</span></a></li>
+    <li><a href="#t5" data-go="t5"><span>9⅝″ 2900 m</span></a></li>
+    <li><a href="#t6" data-go="t6"><span>7″ 3 400 m</span></a></li>
+    <li><a href="#t7" data-go="t7"><span>Réservoir 3 100 m</span></a></li>
+    <li><a href="#t8" data-go="t8"><span>Dans un pore</span></a></li>
+    <li><a href="#t9" data-go="t9"><span>La nuit en surface</span></a></li>
+    <li><a href="#t10" data-go="t10"><span>À vous</span></a></li>
+   </ol><i id="mark"></i>
+  </nav>
+  <div class="ctl" id="ctl"><output class="m" id="depth" aria-live="off">0 m</output><button type="button" id="auto" aria-pressed="false" data-on="Arrêter" data-off="Forage auto">Forage auto</button><button type="button" id="snd" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="wv" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button></div>
  </div>
 </section>
+
+<section class="after"><div class="wrap">
+ <div class="part"><h2>Les entreprises qui forent les puits</h2><p>Chaque nom ouvre le site de l’entreprise.</p><div id="co-field" class="ff" role="list" aria-label="Entreprises leaders du secteur"></div></div>
+ <div class="part"><h2>Les logiciels sur chaque bureau</h2><p><b id="toolcount">58</b> outils. Chaque nom ouvre la page de l’outil, ou <a href="tools.html">voir le tableau complet par spécialité</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Outils d’ingénierie"></div></div>
+ <div class="film" id="promo">
+  <div><h2>Kerogenix en 44 secondes</h2><p>La vidéo peut être publiée librement. Partagez-la avec votre promotion.</p><a href="../assets/video/kerogenix-promo.mp4" download>Télécharger la vidéo (MP4, 7,6 Mo)</a></div>
+  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Vidéo de présentation de Kerogenix, 44 secondes"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
+ </div>
+</div></section>
 </main>
 
-<footer class="site home-foot" id="index">
- <div class="wrap">
-  <div class="fl">
-   <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg>
-   <p>Gratuit pour tous les étudiants en ingénierie pétrolière. Les faits proviennent des sources indiquées sur chaque planche.</p>
-  </div>
-  <p class="mono">Les quatorze planches</p>
-  <ol class="sheets">
-   <li><a href="what-is.html"><span>01</span>L’ingénierie pétrolière</a></li>
-   <li><a href="specialties/index.html"><span>02</span>Spécialités</a></li>
-   <li><a href="tools.html"><span>03</span>Outils</a></li>
-   <li><a href="opportunities.html"><span>04</span>Débouchés</a></li>
-   <li><a href="leaders.html"><span>05</span>Acteurs majeurs</a></li>
-   <li><a href="countries.html"><span>06</span>Pays</a></li>
-   <li><a href="future.html"><span>07</span>Avenir</a></li>
-   <li><a href="influence.html"><span>08</span>Influence</a></li>
-   <li><a href="sustainability.html"><span>09</span>Durabilité</a></li>
-   <li><a href="ai.html"><span>10</span>IA</a></li>
-   <li><a href="glossary.html"><span>11</span>Glossaire</a></li>
-   <li><a href="roadmap.html"><span>12</span>Feuille de route</a></li>
-   <li><a href="quiz.html"><span>13</span>Quiz d’orientation</a></li>
-   <li><a href="calculators.html"><span>14</span>Calculateurs</a></li>
-  </ol>
-  <div class="tb five" role="group" aria-label="Cartouche">
-   <div><span>Projet</span><b>Kerogenix</b></div>
-   <div><span>Planche</span><b>00 sur 14</b></div>
-   <div><span>Titre</span><b>Accueil</b></div>
-   <div><span>Révision</span><b>A</b></div>
-   <div><span>Date</span><b>5 décembre 2026</b></div>
-  </div>
- </div>
-</footer>
+<footer class="site foot" id="index"><div class="wrap">
+ <svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg>
+ <p>Gratuit pour tous les étudiants en ingénierie pétrolière. Les faits proviennent des sources indiquées sur chaque page. Merci de votre lecture, et merci de le partager.</p>
+ <nav aria-label="Toutes les pages"><ul><li><a href="index.html">Accueil</a></li><li><a href="what-is.html">L’ingénierie pétrolière</a></li><li><a href="specialties/index.html">Spécialités</a></li><li><a href="tools.html">Outils</a></li><li><a href="opportunities.html">Débouchés</a></li><li><a href="leaders.html">Acteurs majeurs</a></li><li><a href="countries.html">Pays</a></li><li><a href="future.html">Avenir</a></li><li><a href="influence.html">Influence</a></li><li><a href="sustainability.html">Durabilité</a></li><li><a href="ai.html">IA</a></li><li><a href="roadmap.html">Feuille de route</a></li><li><a href="glossary.html">Glossaire</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Calculateurs</a></li><li><a href="../field-lab/index.html" hreflang="en">Labo 3D</a></li><li><a href="../journey/index.html" hreflang="en">Voyage du pétrole</a></li><li><a href="book.html">Livre</a></li><li><a href="sources.html">Sources</a></li></ul></nav>
+</div></footer>
 <script>
 (function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
 v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
