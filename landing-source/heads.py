@@ -181,6 +181,24 @@ W = {
   'es': dict(lift='Plan de izaje|prevenir', relief='Válvula|prevenir', insp='Inspección|prevenir', gasd='Detección de gas|recuperar', shut='Parada|recuperar', spill='Kit antiderrames|recuperar')},
 }
 # the surface location and the target seen from above: 40 degrees east of north
+# the index of the seven: every label opens a page. Discs carry the sheet's number; stages are the old drawing's.
+PAGES['specialties'] = dict(ph=1560, file='index', sec='index', L=[('1', (253, 790, 0), (110, 590, 0), ''), ('2', (390, 1165, 0), (130, 1290, 0), ''), ('3', (620, 870, 0), (372, 800, 1), ''),
+    ('4', (985, 830, 0), (556, 1085, 1), ''), ('5', (1230, 990, 0), (700, 880, 0), ''), ('6', (1640, 330, 1), (985, 262, 1), ''), ('7', (760, 666, 0), (600, 462, 0), 'water')])
+LINKS = dict(zip('1234567', ('geoscience', 'reservoir', 'drilling', 'completions', 'production', 'midstream', 'hse')))
+def seven(names, find, build, move, every): return {str(i + 1): f'{n}|{t}' for i, (n, t) in enumerate(zip([*names.split(','), 'HSE'], (find, find, build, build, move, move, every)))}
+W['specialties'] = {
+ '': seven('Geoscience,Reservoir,Drilling,Completions,Production,Midstream', 'Find', 'Build the well', 'Produce and move', 'At every stage'),
+ 'fr': seven('Géosciences,Réservoir,Forage,Complétion,Production,Midstream', 'Explorer', 'Construire le puits', 'Produire et transporter', 'À toutes les étapes'),
+ 'ar': seven('علوم الأرض,المكمن,الحفر,الإكمال,الإنتاج,القطاع الأوسط', 'الاستكشاف', 'بناء البئر', 'الإنتاج والنقل', 'عبر جميع المراحل'),
+ 'de': seven('Geowiss.,Lagerstätte,Bohren,Komplettierung,Förderung,Midstream', 'Finden', 'Bohrung bauen', 'Fördern und transportieren', 'In allen Stufen'),
+ 'es': seven('Geociencias,Yacimiento,Perforación,Terminación,Producción,Midstream', 'Encontrar', 'Construir el pozo', 'Producir y transportar', 'En todas las etapas')}
+ALT = {
+ '': 'One landscape from left to right: a seismic truck, a mapped oil reservoir underground, a drilling rig, a completed well, a pumping unit and a processing plant. A blue safety fence runs along all of it.',
+ 'fr': 'Un seul paysage de gauche à droite : un camion sismique, un réservoir de pétrole maillé sous terre, un appareil de forage, un puits complété, une unité de pompage et une usine de traitement. Une clôture de sécurité bleue longe l’ensemble.',
+ 'ar': 'مشهد واحد من اليمين إلى اليسار: شاحنة مسح زلزالي، ومكمن نفط مقسّم إلى شبكة تحت الأرض، وجهاز حفر، وبئر مكتملة، ووحدة ضخ، ومصنع معالجة. ويمتد سياج سلامة أزرق على طول المشهد كله.',
+ 'de': 'Eine Landschaft von links nach rechts: ein seismisches Messfahrzeug, eine gerasterte Öllagerstätte unter der Erde, eine Bohranlage, eine komplettierte Bohrung, eine Pumpeinheit und eine Aufbereitungsanlage. Ein blauer Sicherheitszaun verläuft an allem entlang.',
+ 'es': 'Un solo paisaje de izquierda a derecha: un camión sísmico, un yacimiento de petróleo dividido en malla bajo tierra, un equipo de perforación, un pozo terminado, una unidad de bombeo y una planta de procesamiento. Una valla de seguridad azul recorre todo el conjunto.'}
+
 PLAN = '<svg class="hd-plan" viewBox="0 0 300 270" aria-hidden="true"><g fill="none" stroke="#b08a66" stroke-width="1.5" opacity=".7">' + ''.join(f'<ellipse cx="196" cy="84" rx="{26+i*32}" ry="{19+i*23}" transform="rotate(-24 196 84)"/>' for i in range(6)) + '</g><path d="M75 0V270M150 0V270M225 0V270M0 67H300M0 135H300M0 202H300" stroke="#111" opacity=".13"/><path d="M80 222 196 84" stroke="#111" stroke-width="4.5"/><path d="M71 213h18v18h-18z"/><circle cx="196" cy="84" r="10" fill="#ff5600"/><circle cx="196" cy="84" r="18" fill="none" stroke="#ff5600" stroke-width="4"/><path d="M34 100V46" stroke="#111" stroke-width="3"/><path d="M34 28 25 50h18z"/><text x="50" y="52" font-family="Inter,sans-serif" font-size="24" font-weight="500">N</text><path d="M1.500 1.500H298.500V268.500H1.500z" fill="none" stroke="#111" stroke-width="3"/></svg>'
 
 def specialty(name, lang, old):
@@ -201,6 +219,8 @@ def specialty(name, lang, old):
     else:
         note = re.search(r'<p class="note">(.*?)</p>', old).group(1); alt = (re.search(r'role="img" aria-label="([^"]*)"></div>', old) or ['', ''])[1]
         m = re.search(r'<div class="draw">.*?(?=\s*</div><!-- draw -->)', old, re.S); sheet = m[0] if m else ''
+    if name == 'specialties': alt = ALT[lang]
+    acts = re.search(r'<div class="acts">.*?</div>', old); acts = f'\n  {acts[0]}' if acts else ''
     labels = ''
     for key, d, p, dot in P['L']:
         b, _, sm = words[key].partition('|'); cls = []
@@ -213,7 +233,8 @@ def specialty(name, lang, old):
             if bp: cls.append('back'); st += ';--st:50px' if P.get('staff') else ''
         else: cls.append('nop')
         if dot: cls.append(dot)
-        labels += f'\n   <li{chr(32) + "class=" + chr(34) + " ".join(cls) + chr(34) if cls else ""} style="{st}"><div><i></i><span><b>{b}</b>{f"<small>{sm}</small>" if sm else ""}</span></div></li>'
+        tag = f'<a href="{LINKS[key]}.html"><i>' if name == 'specialties' else '<div><i>'
+        labels += f'\n   <li{chr(32) + "class=" + chr(34) + " ".join(cls) + chr(34) if cls else ""} style="{st}">{tag}{key if name == "specialties" else ""}</i><span><b>{b}</b>{f"<small>{sm}</small>" if sm else ""}</span></{"a" if name == "specialties" else "div"}></li>'
     ticks = ''
     if P.get('staff'):
         for m in range(0, 3001, 500):
@@ -227,7 +248,7 @@ def specialty(name, lang, old):
 <header class="hd hd-{name}"{f' style="--phone:1080/{ph}"' if ph != 1850 else ''}>
  <div class="wrap hd-copy">
   <h1>{h1.group(1)} <span class="pale">{h1.group(2)}</span></h1>
-  <p class="serif">{intro}</p>
+  <p class="serif">{intro}</p>{acts}
  </div>
  <div class="hd-pic">
   <div class="hd-art{' keep' if P.get('keep') else ''}" {art}></div>{ticks}
@@ -240,13 +261,14 @@ def specialty(name, lang, old):
 """
 
 def specialties():
-    for name in PAGES:
+    for name, P in PAGES.items():
+        sec = P.get('sec', 'content')
         for lang in T:
-            f = ROOT / lang / 'specialties' / f'{name}.html'; s = f.read_text(encoding='utf8')
+            f = ROOT / lang / 'specialties' / f'{P.get("file", name)}.html'; s = f.read_text(encoding='utf8')
             if '<!-- head:start' in s: a, b = s.index('<!-- head:start'), s.index('<!-- head:end -->') + len('<!-- head:end -->\n')
-            else: a = s.index('<main id="main">') + len('<main id="main">\n'); b = s.index('<section class="band warm" id="content"')
+            else: a = s.index('<main id="main">') + len('<main id="main">\n'); b = s.index(f'<section class="band warm" id="{sec}"')
             s = s[:a] + specialty(name, lang, s[a:b]) + s[b:]
-            s = s.replace('id="content" style="margin-top:48px"', 'id="content"')
+            s = s.replace(f'id="{sec}" style="margin-top:48px"', f'id="{sec}"')
             css = f'<link rel="stylesheet" href="{"../../" if lang else "../"}assets/css/'
             if 'css/heads.css' not in s:
                 line = css + 'petropath.css">\n'; assert s.count(line) == 1, (name, lang)
