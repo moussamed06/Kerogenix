@@ -1,14 +1,15 @@
+import { tx } from './i18n'
 // The one dataset model used by every module. A missing value is NaN, never 0. Data are never changed silently:
 // each reader and each edit adds a line to `notes`.
 export type DataClass = 'measured' | 'interpreted' | 'computed' | 'estimated' | 'simulated' | 'illustrative' | 'unstated'
 export const CLASS_TEXT: Record<DataClass, { label: string; text: string }> = {
-  measured: { label: 'Measured', text: 'An instrument or accounting record.' },
-  interpreted: { label: 'Interpreted', text: 'Worked out by the data owner’s specialists from measurements.' },
-  computed: { label: 'Calculated', text: 'Worked out here with a stated equation and the parameters you chose.' },
-  estimated: { label: 'Estimated', text: 'From a correlation or a rule of thumb. Can be wrong by a factor of ten.' },
-  simulated: { label: 'Simulated', text: 'Output of a numerical model, not a measurement.' },
-  illustrative: { label: 'Synthetic', text: 'Made up for teaching. Not data.' },
-  unstated: { label: 'Not stated', text: 'The file does not say how this was obtained.' },
+  measured: { label: tx`Measured`, text: tx`An instrument or accounting record.` },
+  interpreted: { label: tx`Interpreted`, text: tx`Worked out by the data owner’s specialists from measurements.` },
+  computed: { label: tx`Calculated`, text: tx`Worked out here with a stated equation and the parameters you chose.` },
+  estimated: { label: tx`Estimated`, text: tx`From a correlation or a rule of thumb. Can be wrong by a factor of ten.` },
+  simulated: { label: tx`Simulated`, text: tx`Output of a numerical model, not a measurement.` },
+  illustrative: { label: tx`Synthetic`, text: tx`Made up for teaching. Not data.` },
+  unstated: { label: tx`Not stated`, text: tx`The file does not say how this was obtained.` },
 }
 export interface Curve { id: string; unit: string; desc: string; cls: DataClass; data: Float64Array; method?: string }
 export type DatasetKind = 'log' | 'production' | 'core' | 'summary' | 'table'
@@ -69,7 +70,7 @@ export function tvdAt(path: [number, number][], md: number): number {
 /** Rows in rising order of the index; of rows with the same index the first one stays. */
 export function sorted(d: Dataset): Dataset {
   const x = d.index.data, o = Array.from(x.keys()).filter((i) => Number.isFinite(x[i])).sort((a, b) => x[a] - x[b] || a - b).filter((i, k, a) => !k || x[i] !== x[a[k - 1]]), cut = (c: Curve): Curve => ({ ...c, data: Float64Array.from(o, (i) => c.data[i]) })
-  return { ...d, index: cut(d.index), curves: d.curves.map(cut), notes: [...d.notes, `Sorted by ${d.index.id} at your request; ${x.length - o.length} rows with a repeated or missing ${d.index.id} were left out.`] }
+  return { ...d, index: cut(d.index), curves: d.curves.map(cut), notes: [...d.notes, tx`Sorted by ${d.index.id} at your request; ${x.length - o.length} rows with a repeated or missing ${d.index.id} were left out.`] }
 }
 /** Rows whose index lies in [from, to]. */
 export function slice(d: Dataset, from: number, to: number): Dataset {

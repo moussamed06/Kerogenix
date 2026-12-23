@@ -10,7 +10,7 @@ const fx = (f) => resolve(import.meta.dirname, '../reference/fixtures', f), tmp 
 const s = await serve(), kind = process.env.BROWSER ?? 'chromium', b = await pw[kind].launch(); let fail = 0, n = 0
 const buf = new AsyncLocalStorage(), say = (...a) => buf.getStore()?.push(a.join(' '))
 const ok = (c, t) => { n++; if (!c) fail++; say(`${c ? 'ok  ' : 'FAIL'} ${t}`) }
-const open = async (o = {}) => { const c = await b.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: !!o.axe, acceptDownloads: true, ...o.ctx }), p = await c.newPage(), errs = [], out = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/fonts\.g|ERR_|Failed to load resource/.test(m.text()) && errs.push(m.text())); p.on('request', (r) => { if (r.method() !== 'GET') out.push(r.url()) }); await p.goto(s.url); return { c, p, errs, out } }
+const open = async (o = {}) => { const c = await b.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: !!o.axe, acceptDownloads: true, ...o.ctx }), p = await c.newPage(), errs = [], out = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/fonts\.g|ERR_|Failed to load resource/.test(m.text()) && errs.push(m.text())); p.on('request', (r) => { if (r.method() !== 'GET') out.push(r.url()) }); if (o.dict) await p.route(/\/assets\/[a-z]{2}-[^/]*\.json$/, (r) => r.fulfill({ contentType: 'application/json', body: o.dict })); await p.goto(o.lang ? s.url.replace('/engineering/', `/${o.lang}/engineering/`) : s.url); return { c, p, errs, out } }
 const tab = (p, t) => p.getByRole('tab', { name: t, exact: true }).click()
 const load = async (p, v) => { await p.getByLabel('Ready-made example').selectOption(v); await p.getByRole('button', { name: 'Load the example' }).click(); await p.locator('.sets li.on').waitFor({ timeout: 30000 }) }
 const save = async (p, name) => { const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name }).first().click()]); const f = resolve(tmp, d.suggestedFilename()); await d.saveAs(f); return f }
@@ -44,6 +44,12 @@ t('own files', async () => {
   const f = w('big.las', big + rows.join('\n')), t0 = Date.now(); await file.setInputFiles(f); await p.getByRole('heading', { name: 'Big' }).waitFor({ timeout: 60000 }); say(`     200,000 rows, ${(readFileSync(f).length / 1e6).toFixed(1)} MB, open in ${Date.now() - t0} ms`); ok(Date.now() - t0 < 15000, 'a large file opens')
   ok(errs.length === 0, `no script errors ${errs.slice(0, 2).join(' | ')}`); await c.close()
 })
+for (const theme of ['light', 'dark']) t(`pore picture, ${theme}`, async () => {
+  const { p, c } = await open({ ctx: { colorScheme: theme } }); await p.evaluate((q) => document.documentElement.setAttribute('data-theme', q), theme); await load(p, 'log:F-12'); await tab(p, 'Rock'); await p.waitForTimeout(500)
+  const r = await p.evaluate(() => { const e = document.querySelector('.pore canvas'), d = e.getContext('2d').getImageData(0, 0, e.width, e.height).data, m = {}; for (let i = 0; i < d.length; i += 4) { const k = `rgb(${d[i]}, ${d[i + 1]}, ${d[i + 2]})`; m[k] = (m[k] ?? 0) + 4 / d.length } return { key: [...document.querySelectorAll('.pore .key rect')].map((q) => m[getComputedStyle(q).fill] ?? 0), n: Object.keys(m).length, text: document.querySelector('.pore .cn').textContent } })
+  const [phi, sw, vsh] = [...r.text.matchAll(/\(([\d.]+)%\)/g)].map((q) => q[1] / 100), [grain, clay, water, oil] = r.key
+  ok(r.n === 4 && Math.abs(water + oil - phi) < 0.01 && Math.abs(water / (water + oil) - sw) < 0.02 && Math.abs(clay / (clay + grain) - vsh) < 0.02, `the picture has the colours of its key in the stated shares: pore ${(water + oil).toFixed(3)} of ${phi}, water ${(water / (water + oil)).toFixed(3)} of ${sw}, clay ${(clay / (clay + grain)).toFixed(3)} of ${vsh}`); await c.close()
+})
 t('phone', async () => {
   const { p, errs, c } = await open({ ctx: { viewport: { width: 390, height: 844 } } }); await load(p, 'log:F-12')
   for (const q of (await p.getByRole('tab').allTextContents())) { await tab(p, q); await p.waitForTimeout(400); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(o <= 0, `${q}: no sideways scrolling of the page (${o})`) }
@@ -54,7 +60,7 @@ for (const theme of ['light', 'dark']) t(`accessibility, ${theme}`, async () => 
   for (const q of (await p.getByRole('tab').allTextContents())) { await tab(p, q); await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('#app details').forEach((d) => { d.open = true })); const r = await p.evaluate(() => axe.run('#app', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); ok(r.violations.length === 0, `${q}: ${r.violations.map((v) => `${v.id} ×${v.nodes.length} ${v.nodes[0].target} ${v.nodes[0].failureSummary?.slice(0, 160)}`).join('; ') || 'no WCAG A or AA violations'}`) }
   await c.close()
 })
-const extra = resolve(import.meta.dirname, 'browser-flow.mjs'); try { const m = await import(extra); m.default({ t, ok, open, load, tab, save, tmp, axe }) } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }
+for (const f of ['browser-flow.mjs', 'browser-lang.mjs']) (await import(resolve(import.meta.dirname, f))).default({ t, ok, open, load, tab, save, tmp, axe })
 // The groups do not depend on each other, so they run at the same time, each in its own browser context.
 await Promise.all(T.filter(([q]) => !process.env.ONLY || q.includes(process.env.ONLY)).map(([name, f]) => buf.run([], async () => { try { await f() } catch (e) { fail++; say('FAIL', name, String(e.message).slice(0, 600)) } console.log([`# ${name}`, ...buf.getStore()].join('\n')) })))
 await b.close(); s.close(); console.log(`${n - fail} of ${n} checks passed in ${kind}`); process.exit(fail ? 1 : 0)

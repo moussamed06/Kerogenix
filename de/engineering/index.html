@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de" data-root="../../">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q1eKAqpCWP3giBJqE+9K2HI3PEDWjkt4wlZo1205hSc=' 'unsafe-hashes' 'sha256-dw3jEiTELR+NokNxQTxlhVV2laUqehFQ/u+yuPHF+Wo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="stylesheet" href="../../assets/css/petropath.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Engineering-Arbeitsplatz: Logs, Lagerstätte und Wirtschaftlichkeit | Kerogenix</title>
+<meta name="description" content="Lade Bohrlochlogs, bestimme die Nettomächtigkeit, flute ein kleines Lagerstättenmodell und prüfe, ob sich eine Erschließung lohnt. Jede Methode zeigt Gleichung, Quelle und Grenzen. Für Studierende der Erdöl- und Erdgastechnik.">
+<link rel="canonical" href="https://www.kerogenix.site/de/engineering/index.html">
+<link rel="alternate" hreflang="en" href="https://www.kerogenix.site/engineering/index.html">
+<link rel="alternate" hreflang="fr" href="https://www.kerogenix.site/fr/engineering/index.html">
+<link rel="alternate" hreflang="de" href="https://www.kerogenix.site/de/engineering/index.html">
+<link rel="alternate" hreflang="es" href="https://www.kerogenix.site/es/engineering/index.html">
+<link rel="alternate" hreflang="ar" href="https://www.kerogenix.site/ar/engineering/index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.kerogenix.site/engineering/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerogenix">
+<meta property="og:title" content="Engineering-Arbeitsplatz: Logs, Lagerstätte und Wirtschaftlichkeit | Kerogenix">
+<meta property="og:description" content="Von Bohrlochlogs zur Nettomächtigkeit, zum Wasserfluten und zu seiner Wirtschaftlichkeit, mit jeder Gleichung sichtbar.">
+<meta property="og:url" content="https://www.kerogenix.site/de/engineering/index.html">
+<meta property="og:image" content="https://www.kerogenix.site/assets/og/og-default-de.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="../../engineering/assets/index-Byd7ueqx.js"></script>
+  <link rel="modulepreload" crossorigin href="../../engineering/assets/jsx-runtime-B5qFhkLg.js">
+  <link rel="stylesheet" crossorigin href="../../engineering/assets/index-BeKEIbxb.css">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../assets/js/data.js" defer></script>
+  <script src="../../assets/js/data-de.js" defer></script>
+  <script src="../../assets/js/petropath.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptnavigation">
+ <a class="brand" href="../index.html" aria-label="Kerogenix, Startseite"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><i aria-hidden="true"></i>Menü</button>
+ <ul class="links" id="site-links"><li><a href="../index.html" class="home-l">Startseite</a></li><li><a href="../what-is.html">Was ist PE</a></li><li><a href="../specialties/index.html">Fachgebiete</a></li><li><a href="../tools.html">Werkzeuge</a></li><li><a href="../opportunities.html">Chancen</a></li><li><a href="../leaders.html">Branchenführer</a></li><li><a href="../countries.html">Länder</a></li><li><a href="../future.html">Zukunft</a></li><li><a href="../influence.html">Einfluss</a></li><li><a href="../sustainability.html">Nachhaltigkeit</a></li><li><a href="../ai.html">KI</a></li><li><a href="../roadmap.html">Lernpfad</a></li><li><a href="../glossary.html">Glossar</a></li><li><a href="../quiz.html">Quiz</a></li><li><a href="../calculators.html">Rechner</a></li><li><a href="../../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="../../journey/index.html" hreflang="en">Reise des Öls</a></li><li><a href="index.html" aria-current="page">Engineering</a></li><li><a href="../book.html">Buch</a></li></ul>
+</nav>
+<main id="main">
+<div class="wrap">
+ <div class="sheet">
+  <div class="zones t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="zones b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <header class="inner eng-head">
+   <div class="copy">
+    <p class="mono" style="margin:0">Engineering-Arbeitsplatz · Zum Lernen</p>
+    <h1>Vom Bohrlochlog zur Entscheidung, <span class="pale">mit jeder Gleichung sichtbar.</span></h1>
+    <p class="serif">Lade eine Bohrung, bestimme, wie viel ölführendes Gestein sie gefunden hat, flute die Lagerstätte mit Wasser und vergleiche Pläne. Dateien, die du öffnest, bleiben in diesem Browser.</p>
+   </div>
+  </header>
+  <div id="app"></div>
+  <noscript><p class="serif">Der Arbeitsplatz braucht JavaScript.</p></noscript>
+ </div>
+</div>
+</main>
+<footer class="site">
+ <div class="wrap">
+  <div class="tb five" role="group" aria-label="Schriftfeld">
+   <div><span>Projekt</span><b>Kerogenix</b></div>
+   <div><span>Blatt</span><b>Engineering</b></div>
+   <div><span>Titel</span><b>ARBEITSPLATZ</b></div>
+   <div><span>Rev</span><b>A</b></div>
+   <div><span>Nutzung</span><b>Nur zum Lernen</b></div>
+  </div>
+  <div class="attr">
+  <p>Die Volve-Beispiele enthalten Daten aus dem Datensatz des Volve-Felds, bereitgestellt von Equinor und den ehemaligen Volve-Lizenzpartnern (ExxonMobil Exploration &amp; Production Norway AS und Bayerngas Norge AS) unter der <a href="https://www.equinor.com/energy/volve-data-sharing">Equinor Open Data Licence</a>. Von Kerogenix angepasst: Null-Codes entfernt, interpretierte Kurven der nächsten Log-Tiefe zugeordnet, Monatsvolumen durch die Tage des Monats geteilt. Kerogenix ist mit Equinor und den ehemaligen Volve-Lizenzpartnern nicht verbunden und wird von ihnen weder gesponsert noch unterstützt.</p>
+  <p>Die Modelle hier dienen zum Lernen. Sie lassen vieles weg, was eine echte Studie braucht, und dürfen nicht für Entscheidungen über eine echte Bohrung oder ein echtes Feld verwendet werden.</p>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

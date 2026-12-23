@@ -3,6 +3,7 @@
 // and water are the stored quantities and move only by flows between cells and wells, so they are conserved to rounding.
 // Pressure is found by Newton steps on the volume balance: oil + water must fill the pore space of every cell.
 // Not included: gas, gravity, capillary pressure, layers, wellbore storage. Invalid below the bubble point: the run says so.
+import { tx } from '../core/i18n'
 import { DARCY } from './ipr'
 import { dfw, type Kr, kro, krw } from './bl'
 import { register } from '../core/registry'
@@ -19,23 +20,24 @@ export interface GridOut { steps: Step[]; sw: Float32Array[]; pr: Float32Array[]
 export const LIMITS = { cells: 3600, minN: 1, steps: 60000 }
 
 export function problems(g: GridIn): string[] {
-  const e: string[] = [], need = (ok: boolean, t: string) => { if (!ok) e.push(t) }, pos = (v: number, lo: number, hi: number, t: string) => need(v >= lo && v <= hi, `${t} must be between ${lo} and ${hi}.`)
-  need(Number.isInteger(g.nx) && Number.isInteger(g.ny) && g.nx >= 1 && g.ny >= 1 && g.nx * g.ny <= LIMITS.cells && g.nx * g.ny >= 2, `The grid can have 2 to ${LIMITS.cells} cells.`)
-  pos(g.dx, 0.01, 1000, 'Cell length (m)'); pos(g.dy, 0.01, 1000, 'Cell width (m)'); pos(g.h, 0.01, 500, 'Thickness (m)'); pos(g.phi, 0.01, 0.5, 'Porosity')
-  need(g.perm.length === g.nx * g.ny, 'Permeability is missing for some cells.'); need([...g.perm].every((k) => k > 0 && k <= 1e5), 'Permeability must be above 0 and at most 100,000 mD.')
-  pos(g.kr.swc, 0, 0.8, 'Connate water'); pos(g.kr.sor, 0, 0.8, 'Residual oil'); need(1 - g.kr.swc - g.kr.sor > 0.05, 'Connate water and residual oil leave no room for flow.')
-  pos(g.kr.nw, 1, 8, 'Corey exponent of water'); pos(g.kr.no, 1, 8, 'Corey exponent of oil'); pos(g.kr.krw, 0.001, 1, 'End point of water'); pos(g.kr.kro, 0.001, 1, 'End point of oil')
-  for (const [q, t] of [[g.oil, 'oil'], [g.water, 'water']] as const) { pos(q.b, 0.5, 5, `Formation volume factor of ${t}`); pos(q.c, 1e-8, 0.01, `Compressibility of ${t} (1/bar)`); pos(q.mu, 0.05, 10000, `Viscosity of ${t} (mPa·s)`) }
-  pos(g.cf, 0, 0.01, 'Pore compressibility (1/bar)'); pos(g.p0, 1, 2000, 'Initial pressure (bar)'); pos(g.sw0, g.kr.swc, 1, 'Initial water saturation'); need(g.p0 >= g.pb, 'The reservoir starts below the bubble point: free gas would be present, which this model does not have.')
-  pos(g.days, 0.0001, 40000, 'Duration (days)'); need(g.every > 0 && g.days / g.every <= 1000, 'Too many report times.')
-  need(g.wells.length > 0 && g.wells.length <= 40, 'Place 1 to 40 wells.')
+  const e: string[] = [], need = (ok: boolean, t: string) => { if (!ok) e.push(t) }, pos = (v: number, lo: number, hi: number, t: string) => need(v >= lo && v <= hi, tx`${t} must be between ${lo} and ${hi}.`)
+  need(Number.isInteger(g.nx) && Number.isInteger(g.ny) && g.nx >= 1 && g.ny >= 1 && g.nx * g.ny <= LIMITS.cells && g.nx * g.ny >= 2, tx`The grid can have 2 to ${LIMITS.cells} cells.`)
+  pos(g.dx, 0.01, 1000, tx`Cell length (m)`); pos(g.dy, 0.01, 1000, tx`Cell width (m)`); pos(g.h, 0.01, 500, tx`Thickness (m)`); pos(g.phi, 0.01, 0.5, tx`Porosity`)
+  need(g.perm.length === g.nx * g.ny, tx`Permeability is missing for some cells.`); need([...g.perm].every((k) => k > 0 && k <= 1e5), tx`Permeability must be above 0 and at most 100,000 mD.`)
+  pos(g.kr.swc, 0, 0.8, tx`Connate water`); pos(g.kr.sor, 0, 0.8, tx`Residual oil`); need(1 - g.kr.swc - g.kr.sor > 0.05, tx`Connate water and residual oil leave no room for flow.`)
+  pos(g.kr.nw, 1, 8, tx`Corey exponent of water`); pos(g.kr.no, 1, 8, tx`Corey exponent of oil`); pos(g.kr.krw, 0.001, 1, tx`End point of water`); pos(g.kr.kro, 0.001, 1, tx`End point of oil`)
+  pos(g.oil.b, 0.5, 5, tx`Formation volume factor of oil`); pos(g.oil.c, 1e-8, 0.01, tx`Compressibility of oil (1/bar)`); pos(g.oil.mu, 0.05, 10000, tx`Viscosity of oil (mPa·s)`)
+  pos(g.water.b, 0.5, 5, tx`Formation volume factor of water`); pos(g.water.c, 1e-8, 0.01, tx`Compressibility of water (1/bar)`); pos(g.water.mu, 0.05, 10000, tx`Viscosity of water (mPa·s)`)
+  pos(g.cf, 0, 0.01, tx`Pore compressibility (1/bar)`); pos(g.p0, 1, 2000, tx`Initial pressure (bar)`); pos(g.sw0, g.kr.swc, 1, tx`Initial water saturation`); need(g.p0 >= g.pb, tx`The reservoir starts below the bubble point: free gas would be present, which this model does not have.`)
+  pos(g.days, 0.0001, 40000, tx`Duration (days)`); need(g.every > 0 && g.days / g.every <= 1000, tx`Too many report times.`)
+  need(g.wells.length > 0 && g.wells.length <= 40, tx`Place 1 to 40 wells.`)
   const at = new Set<number>()
   for (const w of g.wells) {
-    need(Number.isInteger(w.i) && Number.isInteger(w.j) && w.i >= 0 && w.i < g.nx && w.j >= 0 && w.j < g.ny, `${w.name} lies outside the grid.`)
-    if (at.has(w.j * g.nx + w.i)) e.push(`${w.name} shares a cell with another well.`); at.add(w.j * g.nx + w.i)
-    need(w.rate >= 0 && w.rate <= 1e5 && w.bhp > 0 && w.bhp <= 2000, `${w.name}: rate or pressure limit out of range.`)
-    need(w.rw > 0 && 0.14 * Math.hypot(g.dx, g.dy) > w.rw, `${w.name}: the cell is too small for the well radius.`); need(w.skin >= -5 && w.skin <= 100 && Math.log((0.14 * Math.hypot(g.dx, g.dy)) / w.rw) + w.skin > 0.1, `${w.name}: skin too negative for this cell size.`)
-    need(w.kind === 'inj' ? w.bhp > g.p0 : w.bhp < g.p0, w.kind === 'inj' ? `${w.name}: the pressure limit of an injector must be above the reservoir pressure.` : `${w.name}: the pressure limit of a producer must be below the reservoir pressure.`)
+    need(Number.isInteger(w.i) && Number.isInteger(w.j) && w.i >= 0 && w.i < g.nx && w.j >= 0 && w.j < g.ny, tx`${w.name} lies outside the grid.`)
+    if (at.has(w.j * g.nx + w.i)) e.push(tx`${w.name} shares a cell with another well.`); at.add(w.j * g.nx + w.i)
+    need(w.rate >= 0 && w.rate <= 1e5 && w.bhp > 0 && w.bhp <= 2000, tx`${w.name}: rate or pressure limit out of range.`)
+    need(w.rw > 0 && 0.14 * Math.hypot(g.dx, g.dy) > w.rw, tx`${w.name}: the cell is too small for the well radius.`); need(w.skin >= -5 && w.skin <= 100 && Math.log((0.14 * Math.hypot(g.dx, g.dy)) / w.rw) + w.skin > 0.1, tx`${w.name}: skin too negative for this cell size.`)
+    need(w.kind === 'inj' ? w.bhp > g.p0 : w.bhp < g.p0, w.kind === 'inj' ? tx`${w.name}: the pressure limit of an injector must be above the reservoir pressure.` : tx`${w.name}: the pressure limit of a producer must be below the reservoir pressure.`)
   }
   return e
 }
@@ -124,8 +126,8 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
   const starts = [...new Set(W.map((w) => w.from ?? 0).filter((v) => v > 0 && v < g.days))].sort((a, b) => a - b)
   while (t < g.days * (1 - 1e-12)) {
     const ev = starts.find((s) => s > t * (1 + 1e-12)) ?? Infinity, stop = Math.min(next, g.days, ev), left = stop - t; let d = left <= dt ? left : left < 2 * dt ? left / 2 : dt, tries = 0
-    while (!step(d)) { d = Math.min(d / 2, cfl < d ? cfl * 0.95 : d); if (++tries > 40) throw new Error(`The model could not take a stable step at day ${t.toFixed(1)}. Check the rates and the permeability.`) }
-    po.set(p); dt0 = d; p.set(pn); mw.set(mwn); mo.set(mon); t = d === left ? stop : t + d; if (++out.nsteps > LIMITS.steps) throw new Error('This case needs too many time steps. Use larger cells, lower rates or a shorter time.')
+    while (!step(d)) { d = Math.min(d / 2, cfl < d ? cfl * 0.95 : d); if (++tries > 40) throw new Error(tx`The model could not take a stable step at day ${t.toFixed(1)}. Check the rates and the permeability.`) }
+    po.set(p); dt0 = d; p.set(pn); mw.set(mwn); mo.set(mon); t = d === left ? stop : t + d; if (++out.nsteps > LIMITS.steps) throw new Error(tx`This case needs too many time steps. Use larger cells, lower rates or a shorter time.`)
     for (let c = 0; c < n; c++) { const s = mw[c] / invB(water, p[c], pref) / (pv0 * pore(g.cf, p[c], pref)); sw[c] = s; if (s < out.swRange[0]) out.swRange[0] = s; if (s > out.swRange[1]) out.swRange[1] = s; if (out.belowPb === null && p[c] < g.pb) out.belowPb = t }
     if (out.gasAtWell === null && W.some((w) => w.on && w.kind === 'prod' && w.qo > 0 && w.now < g.pb)) out.gasAtWell = t
     for (const w of W) if (w.kind === 'inj') wi -= w.qw * d; else { np += w.qo * d; wp += w.qw * d }
@@ -136,4 +138,4 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
   out.errO = Math.abs(sum(mo) + np - O0) / O0; out.errW = Math.abs(sum(mw) + wp - wi - W0) / Math.max(W0, wi, 1e-9); out.ms = performance.now() - t0
   return out
 }
-register({ id: 'grid.impes', name: 'Educational flow model: oil and water on a flat grid', equation: '∂(φ Sα/Bα)/∂t = ∇·(k krα/(μα Bα) ∇p) + qα for oil and water, So + Sw = 1; finite volumes, pressure implicit and saturation explicit (IMPES), upstream weighting; wells: q = WI (p − pwf), r0 = 0.14 √(Δx² + Δy²)', inputs: [{ sym: 'k', name: 'permeability', kind: 'perm', lo: 0.1, hi: 20000 }, { sym: 'φ', name: 'porosity', kind: 'fraction', lo: 0.01, hi: 0.5 }], output: 'pressure, saturation, rates', cls: 'simulated', reference: 'Aziz and Settari (1979), Petroleum Reservoir Simulation; well model: Peaceman (1978), SPE J. 18, 183', limits: 'One layer, no gas, no gravity, no capillary pressure, even porosity. The front is smeared over a few cells, more on a coarse grid. Not valid below the bubble point.', status: 'approximation' })
+register({ id: 'grid.impes', name: tx`Educational flow model: oil and water on a flat grid`, equation: tx`∂(φ Sα/Bα)/∂t = ∇·(k krα/(μα Bα) ∇p) + qα for oil and water, So + Sw = 1; finite volumes, pressure implicit and saturation explicit (IMPES), upstream weighting; wells: q = WI (p − pwf), r0 = 0.14 √(Δx² + Δy²)`, inputs: [{ sym: 'k', name: tx`permeability`, kind: 'perm', lo: 0.1, hi: 20000 }, { sym: 'φ', name: tx`porosity`, kind: 'fraction', lo: 0.01, hi: 0.5 }], output: tx`pressure, saturation, rates`, cls: 'simulated', reference: tx`Aziz and Settari (1979), Petroleum Reservoir Simulation; well model: Peaceman (1978), SPE J. 18, 183`, limits: tx`One layer, no gas, no gravity, no capillary pressure, even porosity. The front is smeared over a few cells, more on a coarse grid. Not valid below the bubble point.`, status: 'approximation' })

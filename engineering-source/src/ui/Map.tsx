@@ -1,3 +1,4 @@
+import { tx } from '../core/i18n'
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { fmt } from '../core/units'
 import type { Spot } from '../res/plan'
@@ -18,11 +19,11 @@ export function AreaMap({ title, nx, ny, lx, ly, v, lo, hi, log, ramp, unit, sho
   const nm = names(wells), S = Math.max(lx, ly), c = at && [Math.floor(at[0] * nx), Math.floor(at[1] * ny)], mean = Array.from(v).reduce((a, b) => a + b, 0) / v.length
   return <figure className="chart map"><figcaption><b>{title}</b></figcaption>
     <div className="mapbox" style={{ aspectRatio: `${lx} / ${ly}`, maxWidth: `min(100%, ${(520 * lx) / S}px)` }}><canvas ref={ref} width={nx} height={ny} aria-hidden="true" />
-      <svg viewBox={`0 0 ${(500 * lx) / S} ${(500 * ly) / S}`} role="img" tabIndex={0} aria-label={`${title}: ${nx} by ${ny} cells, mean ${fmt(show(mean))} ${unit}. Use the arrow keys to read each cell${pick ? ' and Enter to put the chosen well there' : ''}.`} onPointerMove={(e) => setAt(pos(e))} onPointerLeave={() => setAt(null)} onClick={pick ? (e) => { const q = pos(e as unknown as PointerEvent<SVGSVGElement>); pick(q[0], q[1]) } : undefined} onKeyDown={key}>
+      <svg viewBox={`0 0 ${(500 * lx) / S} ${(500 * ly) / S}`} role="img" tabIndex={0} aria-label={tx`${title}: ${nx} by ${ny} cells, mean ${fmt(show(mean))} ${unit}. Use the arrow keys to read each cell${pick ? tx` and Enter to put the chosen well there` : ''}.`} onPointerMove={(e) => setAt(pos(e))} onPointerLeave={() => setAt(null)} onClick={pick ? (e) => { const q = pos(e as unknown as PointerEvent<SVGSVGElement>); pick(q[0], q[1]) } : undefined} onKeyDown={key}>
         {c && <rect className="cell" x={(c[0] / nx) * (500 * lx) / S} y={(1 - (c[1] + 1) / ny) * (500 * ly) / S} width={(500 * lx) / S / nx} height={(500 * ly) / S / ny} />}
         {wells.map((w, i) => { const x = Math.min(0.97, Math.max(0.03, w.x)) * (500 * lx) / S, y = (1 - Math.min(0.97, Math.max(0.03, w.y))) * (500 * ly) / S; return <g key={i} className={`well${sel === i ? ' on' : ''}`}>{w.kind === 'prod' ? <circle cx={x} cy={y} r="8" /> : <path d={`M${x} ${y - 10}L${x + 10} ${y + 8}H${x - 10}Z`} />}<text x={x + (w.x > 0.85 ? -13 : 13)} y={y + (w.y > 0.9 ? 12 : 5)} textAnchor={w.x > 0.85 ? 'end' : 'start'}>{nm[i]}</text></g> })}
       </svg></div>
     <p className="read" aria-live="polite">{c ? `${fmt(show(v[c[1] * nx + c[0]]), 4)} ${unit}` : ' '}</p>
-    <div className="ramp"><span>{fmt(show(lo))}</span><i style={{ background: `linear-gradient(90deg, ${RAMP[ramp].join(',')})` }} /><span>{fmt(show(hi))} {unit}{log && ' (log scale)'}</span></div>
+    <div className="ramp"><span>{fmt(show(lo))}</span><i style={{ background: `linear-gradient(90deg, ${RAMP[ramp].join(',')})` }} /><span>{fmt(show(hi))} {unit}{log && tx` (log scale)`}</span></div>
     {children}</figure>
 }

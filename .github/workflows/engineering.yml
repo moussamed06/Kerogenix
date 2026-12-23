@@ -3,11 +3,11 @@ name: Engineering workspace
 # Builds and tests the engineering workspace and checks that the committed engineering/ build matches its source.
 on:
   pull_request:
-    paths: ['engineering-source/**', 'engineering/**', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
+    paths: ['engineering-source/**', 'engineering/**', '[a-z][a-z]/engineering/**', '[a-z][a-z]/calculators.html', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['engineering-source/**', 'engineering/**', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
+    paths: ['engineering-source/**', 'engineering/**', '[a-z][a-z]/engineering/**', '[a-z][a-z]/calculators.html', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
 
 permissions:
   contents: read
@@ -39,7 +39,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Committed build is up to date
-        run: git diff --exit-code -- ../engineering || (echo "engineering/ is stale; run npm run build in engineering-source and commit" && exit 1)
+        run: git diff --exit-code -- ../engineering ../fr/engineering ../de/engineering ../es/engineering ../ar/engineering || (echo "the built pages are stale; run npm run build in engineering-source and commit" && exit 1)
       # Test tools only, never added to package.json: axe-core is MPL-2.0.
       - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1
       - run: npx playwright install --with-deps chromium

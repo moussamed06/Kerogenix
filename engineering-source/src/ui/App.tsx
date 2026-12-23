@@ -1,3 +1,4 @@
+import { plural, tx } from '../core/i18n'
 import { useEffect, useRef, useState } from 'react'
 import type { Dataset } from '../core/dataset'
 import { clean, FORMAT, parseStudy, VERSION } from '../core/scenario'
@@ -35,22 +36,22 @@ export function App() {
     try {
       const o = parseStudy(await f.text()), dropped: string[] = [], w = (Array.isArray(o.wells) ? o.wells.slice(0, 200) : []).filter((q): q is Record<string, unknown> => typeof q === 'object' && q !== null), used = new Set<unknown>()
       let n = 0; const next = { ...petro }
-      for (const s of wells) { const k = tag(s), h = w.find((q) => q.name === k.name && q.source === k.source && q.from === k.from && q.to === k.to); if (!h) continue; used.add(h); next[s.id] = clean(petro[s.id] ?? DEFAULTS, h.rock, PETRO_ALLOWED, dropped, `${s.name}: `); n++ }
+      for (const s of wells) { const k = tag(s), h = w.find((q) => q.name === k.name && q.from === k.from && q.to === k.to); if (!h) continue; used.add(h); next[s.id] = clean(petro[s.id] ?? DEFAULTS, h.rock, PETRO_ALLOWED, dropped, `${s.name}: `); n++ }
       setPetro(next); if (o.units === 'metric' || o.units === 'field') setSys(o.units)
       let extra = ''
-      if (o.flow) { setFlow(readFlow(o.flow, dropped)); const s = cleanWells(o.spots, dropped); if (s.length) setSpots(s); setFrom(''); extra = 'Flow and money inputs were read. Results are not in the file: run the model again.' }
+      if (o.flow) { setFlow(readFlow(o.flow, dropped)); const s = cleanWells(o.spots, dropped); if (s.length) setSpots(s); setFrom(''); extra = tx`Flow and money inputs were read. Results are not in the file: run the model again.` }
       if (o.econ) setEcon(within(clean(ECON, o.econ, {}, dropped, 'money: '), ECON, ECON_BOUNDS, dropped, 'money: '))
-      if (Array.isArray(o.plans)) setPlans(o.plans.slice(0, MAXP).flatMap((q: unknown, id) => { const r = (typeof q === 'object' && q !== null ? q : {}) as Record<string, unknown>, s = cleanWells(r.wells, dropped); return s.length ? [{ id: newId(), name: typeof r.name === 'string' ? r.name.slice(0, 60) : `Plan ${id + 1}`, flow: readFlow(r.flow, dropped), wells: s }] : [] }))
+      if (Array.isArray(o.plans)) setPlans(o.plans.slice(0, MAXP).flatMap((q: unknown, id) => { const r = (typeof q === 'object' && q !== null ? q : {}) as Record<string, unknown>, s = cleanWells(r.wells, dropped); return s.length ? [{ id: newId(), name: typeof r.name === 'string' ? r.name.slice(0, 60) : tx`Plan ${id + 1}`, flow: readFlow(r.flow, dropped), wells: s }] : [] }))
       const miss = w.filter((q) => !used.has(q)).slice(0, 5).map((q) => String(q.name))
-      setMsg([`Study opened: rock parameters set for ${n} well${n === 1 ? '' : 's'}.`, extra, miss.length ? `Load the data of ${miss.map((m) => m.slice(0, 60)).join(', ')} first, then open the study again to use its parameters.` : '', dropped.length ? `${dropped.length} entries were not valid and were left out.` : ''].filter(Boolean).join(' '))
+      setMsg([plural(n, tx`Study opened: rock parameters set for 1 well.`, tx`Study opened: rock parameters set for ${n} wells.`), extra, miss.length ? tx`Load the data of ${miss.map((m) => m.slice(0, 60)).join(', ')} first, then open the study again to use its parameters.` : '', dropped.length ? tx`${dropped.length} entries were not valid and were left out.` : ''].filter(Boolean).join(' '))
     } catch (e) { setMsg((e as Error).message) }
   }
   return <>
     <div className="bar">
-      <div role="tablist" aria-label="Parts of the workspace" className="tabs" onKeyDown={(e) => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; const i = (TABS.findIndex(([q]) => q === tab) + k + TABS.length) % TABS.length; location.hash = TABS[i][0]; document.getElementById(`tab-${TABS[i][0]}`)?.focus() }}>
+      <div role="tablist" aria-label={tx`Parts of the workspace`} className="tabs" onKeyDown={(e) => { const k = (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0) * (document.documentElement.dir === 'rtl' ? -1 : 1); if (!k) return; const i = (TABS.findIndex(([q]) => q === tab) + k + TABS.length) % TABS.length; location.hash = TABS[i][0]; document.getElementById(`tab-${TABS[i][0]}`)?.focus() }}>
         {TABS.map(([k, t]) => <a key={k} id={`tab-${k}`} role="tab" href={`#${k}`} aria-selected={tab === k} aria-controls="panel" tabIndex={tab === k ? 0 : -1}>{t}</a>)}
       </div>
-      <div className="tools"><label>Units <select value={sys} onChange={(e) => setSys(e.target.value as System)}><option value="metric">Metric</option><option value="field">Field</option></select></label><button type="button" className="mini" onClick={save}>Save study</button><button type="button" className="mini" onClick={() => file.current?.click()}>Open study</button><input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { void open(e.target.files?.[0]); e.target.value = '' }} /></div>
+      <div className="tools"><label>{tx`Units`}{' '}<select value={sys} onChange={(e) => setSys(e.target.value as System)}><option value="metric">{tx`Metric`}</option><option value="field">{tx`Field`}</option></select></label><button type="button" className="mini" onClick={save}>{tx`Save study`}</button><button type="button" className="mini" onClick={() => file.current?.click()}>{tx`Open study`}</button><input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { void open(e.target.files?.[0]); e.target.value = '' }} /></div>
     </div>
     <p className="status msg" role="status">{msg}</p>
     <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { writePages } from './scripts/pages.mjs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -44,21 +45,21 @@ export const cspFor = (html: string, handlers: string[] = []): string => {
     "form-action 'self'",
   ].join('; ')
 }
-const csp = (): Plugin => ({
-  name: 'kerogenix-csp',
+const withCsp = (html: string): string => {
+  const handlers = siteHandlers(readFileSync(new URL('../assets/js/petropath.js', import.meta.url), 'utf8'))
+  return html.replace('<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="${cspFor(html, handlers)}">`)
+}
+const csp = (): Plugin => ({ name: 'kerogenix-csp', apply: 'build', transformIndexHtml: { order: 'post', handler: withCsp } })
+// After the build, the same page in French, German, Spanish and Arabic.
+const languages = (): Plugin => ({
+  name: 'kerogenix-languages',
   apply: 'build',
-  transformIndexHtml: {
-    order: 'post',
-    handler: (html) => {
-      const handlers = siteHandlers(readFileSync(new URL('../assets/js/petropath.js', import.meta.url), 'utf8'))
-      return html.replace('<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="${cspFor(html, handlers)}">`)
-    },
-  },
+  closeBundle: () => writePages(readFileSync(new URL('../engineering/index.html', import.meta.url), 'utf8'), withCsp),
 })
 
 export default defineConfig({
   base: './',
-  plugins: [react(), kerogenixChrome(), csp()],
+  plugins: [react(), kerogenixChrome(), csp(), languages()],
   build: { outDir: '../engineering', emptyOutDir: true, cssTarget: ['chrome123', 'firefox120', 'safari17.5'] },
   worker: { format: 'es' },
   server: { fs: { allow: ['..'] } },

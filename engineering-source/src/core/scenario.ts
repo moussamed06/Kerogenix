@@ -1,3 +1,4 @@
+import { tx } from './i18n'
 // A study file: the parameters and saved scenarios, as JSON. It holds no log or production data, only the names of the
 // datasets used. A file from outside is untrusted: only known keys with the right type and an allowed value are kept.
 export const FORMAT = 'kerogenix-engineering-study', VERSION = 1
@@ -17,10 +18,10 @@ export function clean<T extends object>(defaults: T, raw: unknown, allowed: Allo
   return out as T
 }
 export function parseStudy(text: string): Record<string, unknown> {
-  if (text.length > 5e6) throw new Error('The study file is larger than 5 MB.')
-  let j: unknown; try { j = JSON.parse(text) } catch { throw new Error('This is not a study file: it is not valid JSON.') }
+  if (text.length > 5e6) throw new Error(tx`The study file is larger than 5 MB.`)
+  let j: unknown; try { j = JSON.parse(text) } catch { throw new Error(tx`This is not a study file: it is not valid JSON.`) }
   const o = j as Record<string, unknown>
-  if (typeof j !== 'object' || j === null || o.format !== FORMAT) throw new Error('This is not a Kerogenix study file.')
-  if (typeof o.version !== 'number' || o.version > VERSION) throw new Error('This study file was made by a newer version of the page.')
+  if (typeof j !== 'object' || j === null || o.format !== FORMAT) throw new Error(tx`This is not a Kerogenix study file.`)
+  if (typeof o.version !== 'number' || o.version > VERSION) throw new Error(tx`This study file was made by a newer version of the page.`)
   return o
 }

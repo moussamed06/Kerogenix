@@ -1,4 +1,5 @@
 // Relative permeability (Corey) and one-dimensional displacement (Buckley-Leverett with Welge's construction).
+import { tx } from '../core/i18n'
 import { register } from '../core/registry'
 export interface Kr { swc: number; sor: number; krw: number; kro: number; nw: number; no: number }
 export const sn = (k: Kr, s: number): number => { const v = (s - k.swc) / (1 - k.swc - k.sor); return v < 0 ? 0 : v > 1 ? 1 : v }
@@ -40,6 +41,6 @@ export function profile(k: Kr, muw: number, muo: number, pv: number, n = 200, sw
 }
 /** End-point mobility ratio, water behind over oil ahead. */
 export const mobility = (k: Kr, muw: number, muo: number): number => (k.krw / muw) / (k.kro / muo)
-const KR = [{ sym: 'Swc', name: 'connate water', kind: 'fraction' as const, lo: 0, hi: 0.6 }, { sym: 'Sor', name: 'residual oil', kind: 'fraction' as const, lo: 0, hi: 0.6 }, { sym: 'nw, no', name: 'Corey exponents', kind: 'none' as const, lo: 1, hi: 6 }]
-register({ id: 'bl.corey', name: 'Relative permeability, Corey', equation: 'krw = krw′ Sn^nw, kro = kro′ (1 − Sn)^no, Sn = (Sw − Swc) / (1 − Swc − Sor)', inputs: KR, output: 'krw, kro', cls: 'estimated', reference: 'Corey (1954); power-law form of Brooks and Corey (1964)', limits: 'A smooth curve standing in for a laboratory test. The exponents and end points decide the result.', status: 'approximation' })
-register({ id: 'bl.welge', name: 'Displacement along a line, Buckley-Leverett and Welge', equation: 'x/L = Wi fw′(Sw); front where fw′(Swf) = (fw(Swf) − fw(Swi)) / (Swf − Swi)', inputs: KR, output: 'water front, water cut and recovery', cls: 'computed', reference: 'Buckley and Leverett (1942), Trans. AIME 146, 107; Welge (1952), Trans. AIME 195, 91', limits: 'One dimension, no capillary pressure, no gravity, incompressible, even rock. A real field sweeps less: treat this as an upper limit.', status: 'standard' })
+const KR = [{ sym: 'Swc', name: tx`connate water`, kind: 'fraction' as const, lo: 0, hi: 0.6 }, { sym: 'Sor', name: tx`residual oil`, kind: 'fraction' as const, lo: 0, hi: 0.6 }, { sym: 'nw, no', name: tx`Corey exponents`, kind: 'none' as const, lo: 1, hi: 6 }]
+register({ id: 'bl.corey', name: tx`Relative permeability, Corey`, equation: tx`krw = krw′ Sn^nw, kro = kro′ (1 − Sn)^no, Sn = (Sw − Swc) / (1 − Swc − Sor)`, inputs: KR, output: tx`krw, kro`, cls: 'estimated', reference: tx`Corey (1954); power-law form of Brooks and Corey (1964)`, limits: tx`A smooth curve standing in for a laboratory test. The exponents and end points decide the result.`, status: 'approximation' })
+register({ id: 'bl.welge', name: tx`Displacement along a line, Buckley-Leverett and Welge`, equation: tx`x/L = Wi fw′(Sw); front where fw′(Swf) = (fw(Swf) − fw(Swi)) / (Swf − Swi)`, inputs: KR, output: tx`water front, water cut and recovery`, cls: 'computed', reference: tx`Buckley and Leverett (1942), Trans. AIME 146, 107; Welge (1952), Trans. AIME 195, 91`, limits: tx`One dimension, no capillary pressure, no gravity, incompressible, even rock. A real field sweeps less: treat this as an upper limit.`, status: 'standard' })

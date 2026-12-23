@@ -1,5 +1,6 @@
 // Well logs in tracks: depth downwards, one or two curves per track, each with its own printed scale (the usual layout of
 // a log print). Thinned to the smallest and largest value per pixel, so no spike disappears.
+import { tx } from '../core/i18n'
 import { type PointerEvent, useState } from 'react'
 import { type Curve, step, type Top } from '../core/dataset'
 import { fmt, type System, toDisplay, unitName } from '../core/units'
@@ -16,11 +17,11 @@ export function LogPlot({ depth, tracks, from, to, tops = [], flags = [], sys, h
   const x = depth.subarray(a, b); let at = -1
   if (y !== null && x.length) { const d = sd.inv(y); let lo = 0, hi = x.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (x[m] <= d) lo = m; else hi = m } at = Math.abs(x[lo] - d) < Math.abs(x[hi] - d) ? lo : hi }
   const move = (e: PointerEvent<SVGSVGElement>) => { const r = e.currentTarget.getBoundingClientRect(), p = ((e.clientY - r.top) * H) / r.height; setY(p > HH ? p : null) }
-  const read = at >= 0 ? [`Depth ${fmt(toDisplay('length', x[at], sys), 5)} ${unitName('length', sys)}`, ...tracks.flatMap((t) => t.curves.map((c) => `${c.name ?? c.curve.id} ${fmt(c.curve.data[a + at])}`)), ...flags.map((f) => f.at(a + at)?.name).filter(Boolean)].join(' · ') : ''
+  const read = at >= 0 ? [tx`Depth ${fmt(toDisplay('length', x[at], sys), 5)} ${unitName('length', sys)}`, ...tracks.flatMap((t) => t.curves.map((c) => `${c.name ?? c.curve.id} ${fmt(c.curve.data[a + at])}`)), ...flags.map((f) => f.at(a + at)?.name).filter(Boolean)].join(' · ') : ''
   const st = step(x), shown = tops.filter((t) => t.md >= from && t.md <= to); let last = -99
   return <figure className="chart logs" ref={ref}>
-    <div className="lw" tabIndex={0} role="region" aria-label="Well logs. Scrolls sideways on a narrow screen.">
-      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" tabIndex={0} aria-label={`Well logs from ${fmt(toDisplay('length', from, sys), 5)} to ${fmt(toDisplay('length', to, sys), 5)} ${unitName('length', sys)}: ${tracks.map((t) => t.curves.map((c) => c.name ?? c.curve.id).join(' and ')).join('; ')}. Up and down arrows read the values.`} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setY(null)} onKeyDown={(e) => { const k = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (k) { e.preventDefault(); setY(Math.min(H - 6, Math.max(HH, (y ?? HH) + k * (e.shiftKey ? 25 : 2)))) } }}>
+    <div className="lw" tabIndex={0} role="region" aria-label={tx`Well logs. Scrolls sideways on a narrow screen.`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" tabIndex={0} aria-label={tx`Well logs from ${fmt(toDisplay('length', from, sys), 5)} to ${fmt(toDisplay('length', to, sys), 5)} ${unitName('length', sys)}: ${tracks.map((t) => t.curves.map((c) => c.name ?? c.curve.id).join(', ')).join('; ')}. Up and down arrows read the values.`} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setY(null)} onKeyDown={(e) => { const k = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (k) { e.preventDefault(); setY(Math.min(H - 6, Math.max(HH, (y ?? HH) + k * (e.shiftKey ? 25 : 2)))) } }}>
         {dd.ticks.map((t) => <g key={t}><path className="grid" d={`M${DW} ${dd(t)}H${W}`} /><text className="tk" x={DW - 6} y={dd(t) + 4} textAnchor="end">{t.toLocaleString('en')}</text></g>)}
         <text className="al" x={4} y={HH - 8}>{sys === 'field' ? 'MD, ft' : 'MD, m'}</text>
         {tracks.map((t, k) => { const X0 = DW + k * tw, X1 = X0 + tw - 6; return <g key={k}>
@@ -36,6 +37,6 @@ export function LogPlot({ depth, tracks, from, to, tops = [], flags = [], sys, h
       </svg>
     </div>
     {flags.map((f, i) => <ul className="key" key={i}><li><b>{f.title}</b></li>{f.key.map((q) => <li key={q.name}><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" fill={q.fill} className="sw" /></svg>{q.name}</li>)}</ul>)}
-    <p className="read" aria-live="polite">{read || 'Point at the logs, or use the arrow keys, to read values.'}</p>
+    <p className="read" aria-live="polite">{read || tx`Point at the logs, or use the arrow keys, to read values.`}</p>
   </figure>
 }

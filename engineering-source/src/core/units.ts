@@ -1,3 +1,4 @@
+import { signed, tx } from './i18n'
 // Units (ADR-E5). Everything is stored and computed in the metric unit of its kind; field units exist only for
 // display and input. value_field = value_metric * k + c. Factors: 1 ft = 0.3048 m, 1 lb = 0.45359237 kg and
 // 1 psi = 6894.757293168 Pa (exact or by definition), 1 bbl = 0.158987294928 m3.
@@ -22,11 +23,11 @@ export const UNITS: Record<Kind, U> = {
   compr: { m: '1/bar', f: '1/psi', k: 1 / PSI },
   fraction: { m: 'v/v', f: 'v/v', k: 1 },
   none: { m: '', f: '', k: 1 },
-  time: { m: 'days', f: 'days', k: 1 },
+  time: { m: tx`days`, f: tx`days`, k: 1 },
   gr: { m: 'API', f: 'API', k: 1 },
   res: { m: 'ohm·m', f: 'ohm·m', k: 1 },
   pi: { m: 'm³/d/bar', f: 'bbl/d/psi', k: BBL / PSI },
-  musd: { m: 'million USD', f: 'million USD', k: 1 },
+  musd: { m: tx`million USD`, f: tx`million USD`, k: 1 },
   bblcost: { m: 'USD/bbl', f: 'USD/bbl', k: 1 },
   money: { m: 'USD', f: 'USD', k: 1 },
   pct: { m: '%', f: '%', k: 1 },
@@ -45,10 +46,12 @@ export const fromField = (k: Kind, v: number): number => fromDisplay(k, v, 'fiel
 
 /** A number for people: enough digits to be useful, never more than the value deserves. */
 export function fmt(v: number | null | undefined, digits = 3): string {
-  if (v === null || v === undefined || !Number.isFinite(v)) return 'no value'
+  if (v === null || v === undefined || !Number.isFinite(v)) return tx`no value`
   if (v === 0) return '0'
   const a = Math.abs(v)
-  if (a >= 1e6 && a < 1e12) { const b = a >= 1e9; return (v / (b ? 1e9 : 1e6)).toLocaleString('en', { maximumSignificantDigits: digits + 1 }) + (b ? ' billion' : ' million') }
-  if (a < 1e-3 || a >= 1e12) return v.toExponential(digits - 1)
-  return v.toLocaleString('en', a >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: digits + (a >= 100 ? 1 : 0) })
+  if (a >= 1e6 && a < 1e12) { const b = a >= 1e9; return signed((v / (b ? 1e9 : 1e6)).toLocaleString('en', { maximumSignificantDigits: digits + 1 })) + (b ? tx` billion` : tx` million`) }
+  if (a < 1e-3 || a >= 1e12) return signed(v.toExponential(digits - 1))
+  return signed(v.toLocaleString('en', a >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: digits + (a >= 100 ? 1 : 0) }))
 }
+/** The name of an axis or column with its unit. */
+export const withUnit = (label: string, unit?: string): string => (unit ? tx`${label}, ${unit}` : label)

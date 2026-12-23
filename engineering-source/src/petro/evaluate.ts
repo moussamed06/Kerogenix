@@ -1,4 +1,5 @@
 // Formation evaluation of one well: the chain gamma ray → shale → porosity → saturation → permeability → net pay.
+import { tx } from '../core/i18n'
 import { type Curve, type Dataset, curve, step, tvdAt, withCurves } from '../core/dataset'
 import { gammaIndex, type KModel, limit01, type Lith, lithology, permeability, phiDensity, type PhiModel, porosity, rhoMaa, shaleCorrect, swRaw, type SwModel, VSH, type VshModel } from './methods'
 import { method } from '../core/registry'
@@ -19,14 +20,14 @@ export const DEFAULTS: PetroParams = { gr: 'GR', rhob: 'RHOB', nphi: 'NPHI', rt:
 
 export function validate(p: PetroParams): string[] {
   const e: string[] = [], need = (ok: boolean, t: string) => { if (!ok) e.push(t) }
-  need(p.base > p.top, 'The base of the interval must be deeper than its top.')
-  need(p.grShale > p.grClean, 'The shale line must read higher than the clean line.')
-  need(p.rhoMa > p.rhoFl && p.rhoMa >= 2 && p.rhoMa <= 3.2 && p.rhoFl > 0 && p.rhoFl <= 1.4, 'Matrix density must be 2 to 3.2 g/cm³ and fluid density above 0 to 1.4 g/cm³.')
-  need(p.rw > 0 && p.rw < 100, 'Water resistivity must be above 0.')
-  need(p.a > 0 && p.m >= 1 && p.m <= 5 && p.n >= 1 && p.n <= 5, 'a must be above 0; m and n must be 1 to 5.')
-  need(p.sw === 'archie' || p.rsh > 0, 'Shale resistivity must be above 0.')
-  need([p.cutVsh, p.cutPhi, p.cutSw].every((v) => v >= 0 && v <= 1), 'Cutoffs are fractions between 0 and 1.')
-  for (const [k, v] of Object.entries(p)) if (typeof v === 'number' && !Number.isFinite(v)) { e.push(`"${k}" is not a number.`) }
+  need(p.base > p.top, tx`The base of the interval must be deeper than its top.`)
+  need(p.grShale > p.grClean, tx`The shale line must read higher than the clean line.`)
+  need(p.rhoMa > p.rhoFl && p.rhoMa >= 2 && p.rhoMa <= 3.2 && p.rhoFl > 0 && p.rhoFl <= 1.4, tx`Matrix density must be 2 to 3.2 g/cm³ and fluid density above 0 to 1.4 g/cm³.`)
+  need(p.rw > 0 && p.rw < 100, tx`Water resistivity must be above 0.`)
+  need(p.a > 0 && p.m >= 1 && p.m <= 5 && p.n >= 1 && p.n <= 5, tx`a must be above 0; m and n must be 1 to 5.`)
+  need(p.sw === 'archie' || p.rsh > 0, tx`Shale resistivity must be above 0.`)
+  need([p.cutVsh, p.cutPhi, p.cutSw].every((v) => v >= 0 && v <= 1), tx`Cutoffs are fractions between 0 and 1.`)
+  for (const [k, v] of Object.entries(p)) if (typeof v === 'number' && !Number.isFinite(v)) { e.push(tx`"${k}" is not a number.`) }
   return e
 }
 export interface Pay {
@@ -48,11 +49,11 @@ export function weights(x: Float64Array, top: number, base: number): Float64Arra
 }
 export function evaluate(d: Dataset, p: PetroParams): Evaluation {
   const bad = validate(p); if (bad.length) throw new Error(bad.join(' '))
-  if (d.indexKind !== 'depth') throw new Error('Formation evaluation needs a dataset with depths.')
+  if (d.indexKind !== 'depth') throw new Error(tx`Formation evaluation needs a dataset with depths.`)
   const x = d.index.data, n = x.length, g = curve(d, p.gr), r = curve(d, p.rhob), nn = curve(d, p.nphi), t = curve(d, p.rt)
-  if (!g) throw new Error('Choose a gamma-ray curve.')
-  for (let i = 1; i < n; i++) if (!(x[i] > x[i - 1])) throw new Error('The depths do not increase from row to row, so thickness cannot be worked out. Under Data, use "Sort by depth".')
-  for (const c of [r, nn]) { const k = c && conversion(c, summary(c.data).p50); if (k) throw new Error(`${c.id} needs a unit conversion first (${k.why}). Use the button in the checks under Data.`) }
+  if (!g) throw new Error(tx`Choose a gamma-ray curve.`)
+  for (let i = 1; i < n; i++) if (!(x[i] > x[i - 1])) throw new Error(tx`The depths do not increase from row to row, so thickness cannot be worked out. Under Data, use "Sort by depth".`)
+  for (const c of [r, nn]) { const k = c && conversion(c, summary(c.data).p50); if (k) throw new Error(tx`${c.id} needs a unit conversion first (${k.why}). Use the button in the checks under Data.`) }
   const w = weights(x, p.top, p.base); let refused = 0
   const ok = (v: number, lo: number, hi: number) => { if (v >= lo && v <= hi) return v; if (Number.isFinite(v)) refused++; return NaN }
   const N = () => new Float64Array(n).fill(NaN)
@@ -73,9 +74,9 @@ export function evaluate(d: Dataset, p: PetroParams): Evaluation {
   }
   const c = (id: string, unit: string, desc: string, m: string, data: Float64Array): Curve => ({ id, unit, desc, cls: method(m).cls, method: method(m).name, data })
   const out = withCurves(d, [
-    c('VSH_calc', 'v/v', 'Shale volume', `vsh.${p.vsh}`, vsh), c('PHI_calc', 'v/v', 'Porosity', `phi.${p.phi}`, phi), c('SW_calc', 'v/v', 'Water saturation', `sw.${p.sw}`, sw),
-    c('K_calc', 'mD', 'Permeability', `k.${p.k}`, k), { ...c('BVW_calc', 'v/v', 'Bulk volume of water, φ × Sw', `sw.${p.sw}`, bvw) }, c('RHOMAA_calc', 'g/cm3', 'Apparent grain density', 'lith.cutoff', maa),
-  ], 'Curves ending in _calc were calculated in this workspace.')
+    c('VSH_calc', 'v/v', tx`Shale volume`, `vsh.${p.vsh}`, vsh), c('PHI_calc', 'v/v', tx`Porosity`, `phi.${p.phi}`, phi), c('SW_calc', 'v/v', tx`Water saturation`, `sw.${p.sw}`, sw),
+    c('K_calc', 'mD', tx`Permeability`, `k.${p.k}`, k), { ...c('BVW_calc', 'v/v', tx`Bulk volume of water, φ × Sw`, `sw.${p.sw}`, bvw) }, c('RHOMAA_calc', 'g/cm3', tx`Apparent grain density`, 'lith.cutoff', maa),
+  ], tx`Curves ending in _calc were calculated in this workspace.`)
   return { data: out, lith, pay: netPay(d, p, { vsh, phi, sw, k, net }), swAbove1: above, swSamples: nsw, refused, net }
 }
 function netPay(d: Dataset, p: PetroParams, q: { vsh: Float64Array; phi: Float64Array; sw: Float64Array; k: Float64Array; net: Uint8Array }): Pay {

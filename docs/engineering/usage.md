@@ -1,6 +1,6 @@
 # Engineering workspace: how to use it
 
-The page is `engineering/index.html`. It works in the browser, without an account. Files you open are not uploaded.
+The page is `engineering/index.html`; the language button leads to the French, German, Spanish and Arabic versions. Numbers keep the decimal point in every language. It works in the browser, without an account. Files you open are not uploaded.
 
 ## A first study in five steps
 
@@ -26,12 +26,15 @@ A LAS or CSV file may be up to 80 MB, with up to 400 columns; a summary pair up 
 cd engineering-source
 npm ci
 npm test                 # calculations
-npm run build            # writes ../engineering
+npm run build            # writes ../engineering and ../fr, ../de, ../es and ../ar/engineering
+node scripts/i18n.mjs fr # what the French dictionary misses or no longer needs; also de, es, ar
 npm i --no-save axe-core@4.14.1
 npm i -g playwright@1.63.0 && npx playwright install chromium   # once per machine
 npm run browser          # the built page, in Chromium; BROWSER=firefox for others
 ```
 
 `reference/*.py` make the reference values with lasio, scipy, CoolProp, numpy-financial and OPM Flow. They are needed only to make the values again. OPM Flow is a GPL program: it is run as a tool, and none of its code is in this repository.
+
+Every text on the page is written in English in the code, as ``tx`Oil price ${x}` ``. Its translations are in `src/i18n/fr.json`, `de.json`, `es.json` and `ar.json`, under the English text with `{0}` for each value. A new or changed text needs a line in all four files; a test fails until it has one. To correct a translation, change the line and build again.
 
 A new method goes into `src/petro`, `src/res` or `src/econ` as a pure function, with a `register` call that names its equation, source and limits, and a test against an outside answer.

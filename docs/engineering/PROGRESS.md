@@ -1,7 +1,8 @@
 # Progress: engineering workspace
 
 - **Done:** milestones 1 to 7. See [`closing-report.md`](closing-report.md).
-- **Next step:** the owner's decisions listed at the end of that report.
+- **Decided by the owner on 23 December 2026:** open a pull request, add the menu link, publish in all five languages, and let a petroleum engineer check it before it is published.
+- **Next step:** the engineer's check ([`engineer-check.md`](engineer-check.md)), then the merge by the owner.
 - **Known problems:** none open. Limits are listed in `closing-report.md`.
 
 ## Milestone 2, done 23 December 2026
