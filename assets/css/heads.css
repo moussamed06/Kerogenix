@@ -5,10 +5,11 @@
 .hd-pic{position:relative;aspect-ratio:1920/1360;margin-top:calc(-1*(100vw*520/1920 - 110px));z-index:-1}
 .hd-art,.hd-route{position:absolute;inset:0;width:100%;height:100%}
 .hd-art{background:center/100% 100% no-repeat}
-[dir=rtl] :is(.hd-art,.hd-route){transform:scaleX(-1)} /* Arabic reads from the right, so the title keeps the open sky */
+[dir=rtl] :is(.hd-art:not(.keep),.hd-route){transform:scaleX(-1)} /* Arabic reads from the right, so the title keeps the open sky */
 .hd-copy{position:relative;padding-top:clamp(28px,3.4vw,60px);padding-bottom:28px;min-height:calc(100vw*520/1920 - 110px)}
 .hd h1{max-width:min(660px,52vw);font-size:clamp(32px,3.9vw,60px);line-height:1.04}
 .hd h1 span{display:block;margin-top:.45em;font-size:.5em;line-height:1.2;letter-spacing:-.02em}
+.hd h1 .pale{color:inherit}
 .hd .serif{max-width:min(600px,50vw);margin:18px 0 22px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;font-weight:400;color:inherit}
 .hd .btn.s{color:inherit;border-color:currentColor}
 .hd+.wrap{padding-bottom:36px}
@@ -20,9 +21,13 @@
 /* numbered labels: the disc sits on the thing itself */
 .hd-labels{list-style:none;margin:0;padding:0}
 .hd-labels li{position:absolute;inset-inline-start:var(--x);top:var(--y)}
-.hd-labels a{position:absolute;inset-inline-start:-14px;top:0;transform:translateY(-50%);display:flex;align-items:center;min-height:44px;color:#111;text-decoration:none;white-space:nowrap}
+.hd-labels :is(a,div){position:absolute;inset-inline-start:-14px;top:0;transform:translateY(-50%);display:flex;align-items:center;min-height:44px;color:#111;text-decoration:none;white-space:nowrap}
 .hd-labels i{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111;color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:500 14px/1 Inter,sans-serif}
 .hd-labels span{margin-inline-start:-14px;padding-block:5px 6px;padding-inline:23px 12px;background:var(--paper)}
+.hd-labels div{inset-inline-start:-8px;min-height:0}
+.hd-labels div i{width:16px;height:16px}.hd-labels div span{margin-inline-start:-8px;padding-inline-start:16px}
+.hd-labels .bd :is(a,div){inset-inline:auto -8px;flex-direction:row-reverse}.hd-labels .bd span{margin-inline:0 -8px;padding-inline:12px 16px}
+.hd-labels .water i{background:#0007cb}
 .hd-labels b{display:block;font:500 15px/1.2 Inter,sans-serif}
 .hd-labels small{display:block;font:400 13px/1.25 Inter,sans-serif;color:#4a4541}
 .hd-labels .oil i{background:#ff5600;color:#111}
@@ -35,32 +40,113 @@
 .hd-route.p{display:none}
 @media (prefers-reduced-motion:no-preference){.hd-route path{animation:hd-rise 4.5s linear .6s}@keyframes hd-rise{to{stroke-dashoffset:-220}}}
 
+/* the drilling page's map: drawn here and not in the picture, so north and east stay true when Arabic mirrors the art */
+.hd-plan{position:absolute;left:81.2%;top:74.6%;width:15.6%;background:#f6efe2;box-shadow:5px 6px 0 #11111173}
+[dir=rtl] .hd-plan{left:auto;right:81.2%}
+.hd+.wrap+.wrap .sheet{margin-top:0}
+
 /* the row a label points to */
 tr[id^=p]{scroll-margin-top:24px}
 tr[id^=p]:target>*{background:var(--pay)}
-
-.hd-what-is .hd-art{background-image:url(../heads/what-is-2048.webp)}
-:root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}}
-@media (min-width:1100px) and (min-resolution:1.5dppx),(min-width:2100px){
- .hd-what-is .hd-art{background-image:url(../heads/what-is-2880.webp)}
- :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
-}
-@media (min-width:1100px) and (min-resolution:1.5dppx) and (prefers-color-scheme:dark),(min-width:2100px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}}
 
 @media (max-width:1100px){.hd-labels small{display:none}.hd-labels span{padding-block:4px}}
 @media (max-width:800px){
  .hd{--sky:22.7%}
  .hd-copy{min-height:0;padding-bottom:12px}
  .hd h1,.hd .serif{max-width:none}
- .hd-pic{aspect-ratio:1080/1850;margin-top:0}
+ .hd-pic{aspect-ratio:var(--phone,1080/1850);margin-top:0}
  .hd-depth{width:46px;font-size:11px}.hd-depth span{right:6px;top:var(--py)}
  .hd-labels li{inset-inline-start:var(--px);top:var(--py)}
- .hd-labels .back a{inset-inline:auto -14px;flex-direction:row-reverse}.hd-labels .back span{margin-inline:0 -14px;padding-inline:12px 23px}
+ .hd-labels .bd:not(.back) :is(a,div){inset-inline:-8px auto;flex-direction:row}.hd-labels .bd:not(.back) span{margin-inline:-8px 0;padding-inline:16px 12px}
+ .hd-labels .back div{inset-inline:auto -8px;flex-direction:row-reverse}.hd-labels .back div span{margin-inline:0 -8px;padding-inline:12px 16px}
+ .hd-labels .nop{display:none}
+ .hd-labels .back a{inset-inline:auto -14px;flex-direction:row-reverse}.hd-labels .back a span{margin-inline:0 -14px;padding-inline:12px 23px}
  .hd-labels b{font-size:14px}
- .hd-labels span{white-space:normal;width:max-content;max-width:calc(var(--n) - 6px)}
+ .hd-labels span{white-space:normal;width:max-content;max-width:calc(var(--n) - 6px - var(--st,0px))}
+ .hd-plan{left:68.5%;top:75.6%;width:27.8%}[dir=rtl] .hd-plan{right:68.5%}
  .hd-owc,.hd-route.d{display:none}.hd-route.p{display:block}
- .hd-what-is .hd-art{background-image:url(../heads/what-is-p.webp)}
- :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
 }
-@media (max-width:800px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}}
+
+/* pictures: written by landing-source/heads.py */
+.hd-what-is .hd-art{background-image:url(../heads/what-is-2048.webp)}
+.hd-geoscience .hd-art{background-image:url(../heads/geoscience-2048.webp)}
+.hd-reservoir .hd-art{background-image:url(../heads/reservoir-2048.webp)}
+.hd-drilling .hd-art{background-image:url(../heads/drilling-2048.webp)}
+.hd-completions .hd-art{background-image:url(../heads/completions-2048.webp)}
+.hd-production .hd-art{background-image:url(../heads/production-2048.webp)}
+.hd-midstream .hd-art{background-image:url(../heads/midstream-2048.webp)}
+.hd-hse .hd-art{background-image:url(../heads/hse-2048.webp)}
+:root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
+:root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2048.webp)}
+:root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2048.webp)}
+:root[data-theme=dark] .hd-drilling .hd-art{background-image:url(../heads/drilling-night-2048.webp)}
+:root[data-theme=dark] .hd-completions .hd-art{background-image:url(../heads/completions-night-2048.webp)}
+:root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-2048.webp)}
+:root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2048.webp)}
+:root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-2048.webp)}
+@media screen and (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
+:root:not([data-theme=light]) .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2048.webp)}
+:root:not([data-theme=light]) .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2048.webp)}
+:root:not([data-theme=light]) .hd-drilling .hd-art{background-image:url(../heads/drilling-night-2048.webp)}
+:root:not([data-theme=light]) .hd-completions .hd-art{background-image:url(../heads/completions-night-2048.webp)}
+:root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-2048.webp)}
+:root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2048.webp)}
+:root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-2048.webp)}
+}
+@media (min-width:1100px) and (min-resolution:1.5dppx),(min-width:2100px){
+.hd-what-is .hd-art{background-image:url(../heads/what-is-2880.webp)}
+.hd-geoscience .hd-art{background-image:url(../heads/geoscience-2880.webp)}
+.hd-reservoir .hd-art{background-image:url(../heads/reservoir-2880.webp)}
+.hd-drilling .hd-art{background-image:url(../heads/drilling-2880.webp)}
+.hd-completions .hd-art{background-image:url(../heads/completions-2880.webp)}
+.hd-production .hd-art{background-image:url(../heads/production-2880.webp)}
+.hd-midstream .hd-art{background-image:url(../heads/midstream-2880.webp)}
+.hd-hse .hd-art{background-image:url(../heads/hse-2880.webp)}
+:root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
+:root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2880.webp)}
+:root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2880.webp)}
+:root[data-theme=dark] .hd-drilling .hd-art{background-image:url(../heads/drilling-night-2880.webp)}
+:root[data-theme=dark] .hd-completions .hd-art{background-image:url(../heads/completions-night-2880.webp)}
+:root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-2880.webp)}
+:root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2880.webp)}
+:root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-2880.webp)}
+}
+@media (min-width:1100px) and (min-resolution:1.5dppx) and (prefers-color-scheme:dark),(min-width:2100px) and (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
+:root:not([data-theme=light]) .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2880.webp)}
+:root:not([data-theme=light]) .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2880.webp)}
+:root:not([data-theme=light]) .hd-drilling .hd-art{background-image:url(../heads/drilling-night-2880.webp)}
+:root:not([data-theme=light]) .hd-completions .hd-art{background-image:url(../heads/completions-night-2880.webp)}
+:root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-2880.webp)}
+:root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2880.webp)}
+:root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-2880.webp)}
+}
+@media (max-width:800px){
+.hd-what-is .hd-art{background-image:url(../heads/what-is-p.webp)}
+.hd-geoscience .hd-art{background-image:url(../heads/geoscience-p.webp)}
+.hd-reservoir .hd-art{background-image:url(../heads/reservoir-p.webp)}
+.hd-drilling .hd-art{background-image:url(../heads/drilling-p.webp)}
+.hd-completions .hd-art{background-image:url(../heads/completions-p.webp)}
+.hd-production .hd-art{background-image:url(../heads/production-p.webp)}
+.hd-midstream .hd-art{background-image:url(../heads/midstream-p.webp)}
+.hd-hse .hd-art{background-image:url(../heads/hse-p.webp)}
+:root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
+:root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-p.webp)}
+:root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-p.webp)}
+:root[data-theme=dark] .hd-drilling .hd-art{background-image:url(../heads/drilling-night-p.webp)}
+:root[data-theme=dark] .hd-completions .hd-art{background-image:url(../heads/completions-night-p.webp)}
+:root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-p.webp)}
+:root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-p.webp)}
+:root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-p.webp)}
+}
+@media (max-width:800px) and (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
+:root:not([data-theme=light]) .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-p.webp)}
+:root:not([data-theme=light]) .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-p.webp)}
+:root:not([data-theme=light]) .hd-drilling .hd-art{background-image:url(../heads/drilling-night-p.webp)}
+:root:not([data-theme=light]) .hd-completions .hd-art{background-image:url(../heads/completions-night-p.webp)}
+:root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-p.webp)}
+:root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-p.webp)}
+:root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-p.webp)}
+}
