@@ -1,6 +1,6 @@
 // One chart for the whole workspace: lines, dots or steps on one pair of axes. Never two y axes: other units get their
 // own chart. Every chart can be read with a pointer, with the arrow keys, and as a table.
-import { type KeyboardEvent, type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react'
 import { fmt } from '../core/units'
 import { path, scale, thin, tickText } from './scale'
 export interface Series { name: string; x: ArrayLike<number>; y: ArrayLike<number>; kind?: 'line' | 'dots'; color?: number; dash?: boolean }
@@ -17,11 +17,13 @@ function extent(a: ArrayLike<number>[], log?: boolean): [number, number] {
   for (const s of a) for (let i = 0; i < s.length; i++) { const v = s[i]; if (Number.isFinite(v) && (!log || v > 0)) { if (v < lo) lo = v; if (v > hi) hi = v } }
   return [lo, hi]
 }
+/** Keeps a value until one of its inputs changes; the number of inputs may change too, which useMemo does not allow. */
+function useKeep<T>(f: () => T, deps: unknown[]): T { const r = useRef<{ d: unknown[]; v: T } | null>(null); if (!r.current || r.current.d.length !== deps.length || deps.some((q, i) => !Object.is(q, r.current!.d[i]))) r.current = { d: deps, v: f() }; return r.current.v }
 export function Chart({ title, x, y, series, height = 300, marks = [], note, zero }: { title: string; x: Axis; y: Axis; series: Series[]; height?: number; marks?: Mark[]; note?: string; zero?: boolean }) {
   const [ref, W] = useWidth<HTMLDivElement>(), id = useId(), [hov, setHov] = useState<{ s: number; i: number } | null>(null), [table, setTable] = useState(false)
   const H = height, L = 58, R = 14, T = 10, B = 44
   const live = series.filter((s) => s.x.length)
-  const g = useMemo(() => {
+  const g = useKeep(() => {
     let [x0, x1] = extent(live.map((s) => s.x), x.log), [y0, y1] = extent(live.map((s) => s.y), y.log)
     if (!Number.isFinite(x0) || !Number.isFinite(y0)) return null
     if (zero && !y.log) { y0 = Math.min(0, y0); y1 = Math.max(0, y1) }
@@ -35,7 +37,7 @@ export function Chart({ title, x, y, series, height = 300, marks = [], note, zer
       return { d: path(thin(s.x, s.y, (v) => sx(v)), sy), thinned: '' }
     })
     return { sx, sy, shapes }
-  }, [live.map((s) => s.y), W, H, x.log, y.log, x.lo, x.hi, y.lo, y.hi, zero].flat()) // eslint-disable-line
+  }, [...live.flatMap((s) => [s.x, s.y, s.kind]), W, H, x.log, y.log, x.lo, x.hi, y.lo, y.hi, x.reverse, y.reverse, x.text, zero])
   const uy = y.unit ? ` ${y.unit}` : '', ux = x.unit ? ` ${x.unit}` : '', xt = x.text ?? ((v: number) => fmt(v, 4))
   const col = (s: Series, i: number) => `var(--s${((s.color ?? i) % 8) + 1})`
   const near = (e: PointerEvent<SVGSVGElement>) => {
@@ -61,7 +63,7 @@ export function Chart({ title, x, y, series, height = 300, marks = [], note, zer
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" tabIndex={0} aria-label={`${title}. ${y.label}${y.unit ? ` in ${y.unit}` : ''} against ${x.label}${x.unit ? ` in ${x.unit}` : ''}. Use the arrow keys to read values, or the Table button.`} aria-describedby={`${id}r`} onPointerMove={near} onPointerDown={near} onPointerLeave={() => setHov(null)} onKeyDown={key}>
           <defs><clipPath id={`${id}c`}><rect x={L} y={T} width={W - L - R} height={H - T - B} /></clipPath></defs>
           {g.sy.ticks.map((t) => <g key={t}><path className="grid" d={`M${L} ${g.sy(t)}H${W - R}`} /><text className="tk" x={L - 7} y={g.sy(t) + 4} textAnchor="end">{tickText(t)}</text></g>)}
-          {g.sx.ticks.map((t) => <g key={t}><path className="grid v" d={`M${g.sx(t)} ${T}V${H - B}`} /><text className="tk" x={g.sx(t)} y={H - B + 16} textAnchor="middle">{x.text ? x.text(t) : tickText(t)}</text></g>)}
+          {g.sx.ticks.map((t) => <g key={t}><path className="grid v" d={`M${g.sx(t)} ${T}V${H - B}`} /><text className="tk" x={g.sx(t)} y={H - B + 16} textAnchor={x.text && g.sx(t) > W - 34 ? 'end' : 'middle'}>{x.text ? x.text(t) : tickText(t)}</text></g>)}
           <path className="ax" d={`M${L} ${T}V${H - B}H${W - R}`} />
           <text className="al" x={(L + W - R) / 2} y={H - 8} textAnchor="middle">{x.label}{x.unit && `, ${x.unit}`}</text>
           <text className="al" transform={`translate(12 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle">{y.label}{y.unit && `, ${y.unit}`}</text>

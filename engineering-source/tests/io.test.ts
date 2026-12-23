@@ -43,8 +43,8 @@ describe('Eclipse summary against resfo, on files written by OPM Flow', () => {
   const want = json<{ cases: { bhp: { labels: string[]; params: number[][] } } }>('opm.json').cases.bhp
   const S = () => bytes(ref('fixtures/OPM.SMSPEC')), U = () => bytes(ref('fixtures/OPM.UNSMRY'))
   it('reads every vector and value', () => {
-    const d = readSummary(S(), U(), 'OPM'); expect(d.start).toBe('2025-01-01'); expect(d.index.data.length).toBe(want.params.length)
-    for (const l of want.labels.filter((q) => q !== 'YEARS')) { const j = want.labels.indexOf(l), c = l === 'TIME' ? d.index : curve(d, l)!; expect(c, l).toBeTruthy(); want.params.forEach((r, i) => expect(Math.abs(c.data[i] - r[j])).toBeLessThanOrEqual(1e-6 * Math.abs(r[j]) + 1e-12)) }
+    const d = readSummary(S(), U(), 'OPM'); expect(d.start).toBe('2025-01-01'); const every = [...d.index.data.keys()].filter((i) => Math.round(d.index.data[i]) % 30 === 0); expect(every.length).toBe(want.params.length) /* opm.json keeps every 15th report */
+    for (const l of want.labels.filter((q) => q !== 'YEARS')) { const j = want.labels.indexOf(l), c = l === 'TIME' ? d.index : curve(d, l)!; expect(c, l).toBeTruthy(); want.params.forEach((r, i) => expect(Math.abs(c.data[every[i]] - r[j])).toBeLessThanOrEqual(1e-6 * Math.abs(r[j]) + 1e-12)) }
     expect(d.curves.every((c) => c.cls === 'simulated')).toBe(true); expect(curve(d, 'WBHP:INJ')!.unit).toBe('BARSA')
   })
   it('refuses damaged or foreign files', () => { expect(() => readSummary(S(), U().slice(0, 700), 'x')).toThrow(/cut short|damaged/); expect(() => readSummary(new TextEncoder().encode('not eclipse at all, just text').buffer as ArrayBuffer, U(), 'x')).toThrow(/not an Eclipse/); expect(() => readSummary(U(), S(), 'x')).toThrow(/list of vectors/) })

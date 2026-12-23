@@ -66,6 +66,11 @@ export function tvdAt(path: [number, number][], md: number): number {
   const [a, ta] = path[lo], [b, tb] = path[hi]
   return b === a ? ta : ta + ((tb - ta) * (md - a)) / (b - a)
 }
+/** Rows in rising order of the index; of rows with the same index the first one stays. */
+export function sorted(d: Dataset): Dataset {
+  const x = d.index.data, o = Array.from(x.keys()).filter((i) => Number.isFinite(x[i])).sort((a, b) => x[a] - x[b] || a - b).filter((i, k, a) => !k || x[i] !== x[a[k - 1]]), cut = (c: Curve): Curve => ({ ...c, data: Float64Array.from(o, (i) => c.data[i]) })
+  return { ...d, index: cut(d.index), curves: d.curves.map(cut), notes: [...d.notes, `Sorted by ${d.index.id} at your request; ${x.length - o.length} rows with a repeated or missing ${d.index.id} were left out.`] }
+}
 /** Rows whose index lies in [from, to]. */
 export function slice(d: Dataset, from: number, to: number): Dataset {
   const keep: number[] = []

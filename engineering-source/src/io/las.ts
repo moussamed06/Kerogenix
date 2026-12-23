@@ -52,7 +52,7 @@ export function readLas(text: string, fileName = 'file.las'): Dataset {
   if (Number.isNaN(nullV)) notes.push('The file declares no NULL value, so nothing was treated as missing.')
 
   const nc = C.length, cols: number[][] = C.map(() => [])
-  let badRows = 0, badVals = 0, wrapBuf: number[] = []
+  let badRows = 0, badVals = 0, wrapBuf: number[] = [], lastDepth = NaN, skipping = false, stepV = num(W.get('STEP')?.value ?? ''); if (stepV === 0) stepV = NaN
   const split = (l: string): string[] => {
     const t = l.trim()
     const p = dlm === 'COMMA' ? t.split(',').map((s) => s.trim()) : dlm === 'TAB' ? l.split('\t').map((s) => s.trim()) : t.split(/[\s,]+/)
@@ -65,7 +65,19 @@ export function readLas(text: string, fileName = 'file.las'): Dataset {
     const l = lines[i]; const t = l.trim(); if (!t || t[0] === '#') continue
     if (t[0] === '~') break
     const p = split(l)
-    if (wrap) { for (const s of p) wrapBuf.push(val(s)); while (wrapBuf.length >= nc) { push(wrapBuf.slice(0, nc)); wrapBuf = wrapBuf.slice(nc) } continue }
+    if (wrap) {
+      // In a wrapped file the depth stands alone on its line. A lone number that is the next depth starts a new record,
+      // so one missing value spoils one record and not all that follow.
+      const from = wrapBuf.length ? wrapBuf[0] : lastDepth, r = p.length === 1 ? (num(p[0]) - from) / stepV : NaN
+      const next = skipping ? r > 0.5 && Math.abs(r - Math.round(r)) < 0.02 : Math.abs(r - 1) < 0.02
+      if (skipping && !next && Number.isFinite(stepV)) continue
+      if (wrapBuf.length && next) { badRows++; lastDepth = wrapBuf[0]; wrapBuf = [] }
+      skipping = false
+      for (const s of p) wrapBuf.push(val(s))
+      if (wrapBuf.length === nc) { if (cols[0].length && Number.isNaN(stepV)) stepV = wrapBuf[0] - cols[0][cols[0].length - 1]; push(wrapBuf); lastDepth = wrapBuf[0]; wrapBuf = [] }
+      else if (wrapBuf.length > nc) { badRows++; lastDepth = wrapBuf[0]; wrapBuf = []; skipping = true }
+      continue
+    }
     if (p.length !== nc) { badRows++; continue }
     push(p.map(val))
   }
@@ -80,6 +92,7 @@ export function readLas(text: string, fileName = 'file.las'): Dataset {
   const names = C.map((h) => { const k = (count.get(h.mnem) ?? 0) + 1; count.set(h.mnem, k); return k > 1 ? `${h.mnem}:${k}` : h.mnem })
   const dep = Float64Array.from(cols[0])
   let du = (C[0].unit || W.get('STRT')?.unit || '').toUpperCase()
+  const wu = (W.get('STRT')?.unit ?? '').toUpperCase(); if (wu && du && wu[0] !== du[0]) notes.push(`The header gives the start depth in "${wu}" and the depth column in "${du}". The depth column was followed: check the depths.`)
   const isTime = /^(TIME|ETIM|DATE)/i.test(C[0].mnem) || /^(S|SEC|MIN|HR|H)$/.test(du)
   if (isTime) throw new ReadError('The first column is time, not depth. Time-based LAS files are not supported yet.')
   if (/^(F|FT|FEET|FOOT)$/.test(du)) { for (let k = 0; k < n; k++) dep[k] *= 0.3048; notes.push('Depths were in feet and are converted to metres (1 ft = 0.3048 m).'); du = 'M' }

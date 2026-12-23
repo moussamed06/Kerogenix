@@ -32,12 +32,13 @@ export function separator(text: string): string {
 const MISSING = /^(|-|nan|na|n\/a|null|none|missing)$/i
 type DateOrder = 'ymd' | 'dmy' | 'mdy'
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
-export function dateParts(s: string): [number, number, number] | undefined {
-  const m = /^(\d{1,4})[-/.\s](\d{1,2}|[A-Za-z]{3,9})[-/.\s](\d{1,4})(?:[T\s]\d.*)?$/.exec(s.trim()); if (!m) return undefined
+/** Day, month and year as written, and the time of day as a fraction. */
+export function dateParts(s: string): [number, number, number, number] | undefined {
+  const m = /^(\d{1,4})[-/.\s](\d{1,2}|[A-Za-z]{3,9})[-/.\s](\d{1,4})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(?:Z|AM|PM)?)?$/i.exec(s.trim()); if (!m) return undefined
   const mon = /^[A-Za-z]/.test(m[2]) ? MON.indexOf(m[2].slice(0, 3).toLowerCase()) + 101 : Number(m[2])
-  return mon === 100 ? undefined : [Number(m[1]), mon, Number(m[3])]
+  return mon === 100 ? undefined : [Number(m[1]), mon, Number(m[3]), m[4] ? (((Number(m[4]) % 12) + (/PM$/i.test(s.trim()) || (Number(m[4]) >= 12 && !/AM$/i.test(s.trim())) ? 12 : 0)) / 24 + Number(m[5]) / 1440 + Number(m[6] ?? 0) / 86400) : 0]
 }
-function dayNumber(p: [number, number, number], o: DateOrder): number {
+function dayNumber(p: [number, number, number, number], o: DateOrder): number {
   let [a, b, c] = p, y: number, m: number, d: number
   if (b > 100) { b -= 100; if (a > 31) [y, m, d] = [a, b, c]; else [d, m, y] = [a, b, c] }
   else if (o === 'ymd') [y, m, d] = [a, b, c]
@@ -45,7 +46,7 @@ function dayNumber(p: [number, number, number], o: DateOrder): number {
   else [m, d, y] = [a, b, c]
   if (y < 100) y += y < 50 ? 2000 : 1900
   const t = Date.UTC(y, m - 1, d), q = new Date(t)
-  return q.getUTCFullYear() === y && q.getUTCMonth() === m - 1 && q.getUTCDate() === d ? t / 864e5 : NaN
+  return q.getUTCFullYear() === y && q.getUTCMonth() === m - 1 && q.getUTCDate() === d ? t / 864e5 + p[3] : NaN
 }
 /** "Porosity (%)", "GR [API]" → name and unit. */
 export const nameUnit = (h: string): { name: string; unit: string } => { const m = /^(.*?)\s*[[(]([^\])]*)[\])]\s*$/.exec(h.trim()); return m && m[1] ? { name: m[1].trim(), unit: m[2].trim() } : { name: h.trim(), unit: '' } }
@@ -53,19 +54,20 @@ export const nameUnit = (h: string): { name: string; unit: string } => { const m
 export function readCsv(text: string, fileName = 'file.csv', kind?: DatasetKind): Dataset {
   if (text.length > MAX_BYTES) throw new ReadError(`The file is larger than ${MAX_BYTES / 1e6} MB.`)
   if (text.includes('\u0000')) throw new ReadError('This is a binary file, not CSV text. Save an Excel sheet as CSV first.')
-  const src = text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).filter((l) => !l.startsWith('#')).join('\n')
+  const src = text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).filter((l) => !/^"?#/.test(l)).join('\n')
   if (!src.trim()) throw new ReadError('The file is empty.')
   const sep = separator(src), rows = parse(src, sep), notes: string[] = []
   const nc = rows[0].length
   if (nc > MAX_CURVES) throw new ReadError(`The file has ${nc} columns; the limit is ${MAX_CURVES}.`)
   // decimal comma: only possible when the comma is not the separator
   const body = rows.slice(1).flat()
-  const comma = sep !== ',' && body.filter((s) => /^\s*[+-]?\d+,\d+\s*$/.test(s)).length > body.filter((s) => /^\s*[+-]?\d+\.\d+\s*$/.test(s)).length
+  const comma = body.some((s) => /^\s*[+-]?0,\d+\s*$/.test(s) || /^\s*[+-]?\d+,(\d{1,2}|\d{4,})\s*$/.test(s)) && !body.some((s) => /^\s*[+-]?\d+\.\d+\s*$/.test(s)) || sep !== ',' && body.filter((s) => /^\s*[+-]?\d+,\d+\s*$/.test(s)).length > body.filter((s) => /^\s*[+-]?\d+\.\d+\s*$/.test(s)).length
   if (comma) notes.push('Numbers use a decimal comma and were read that way.')
+  let thousands = false
   const num = (s: string): number => {
     let t = s.trim(); if (MISSING.test(t)) return NaN
     if (comma) t = t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')
-    else if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '')
+    else if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) { t = t.replace(/,/g, ''); thousands = true }
     return /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t) ? Number(t) : NaN
   }
   const isNum = (s: string) => Number.isFinite(num(s))
@@ -81,7 +83,7 @@ export function readCsv(text: string, fileName = 'file.csv', kind?: DatasetKind)
   const depthCol = head.findIndex((h) => /^(dept|depth|md|measured_?\s?depth|tiefe|profondeur)\b/i.test(h.name))
   const dayCol = head.findIndex((h) => /^(days?|time)$/i.test(h.name) && !dateParts(good[0][head.indexOf(h)]))
   let index: Curve, indexKind: Dataset['indexKind'], start: string | undefined, skip = -1
-  const k = kind ?? (dateCol >= 0 || dayCol >= 0 ? 'production' : depthCol >= 0 ? 'log' : 'table')
+  const k = kind ?? (depthCol >= 0 ? 'log' : dateCol >= 0 || dayCol >= 0 ? 'production' : 'table')
   if (depthCol >= 0 && k !== 'production') {
     skip = depthCol; const x = Float64Array.from(col(depthCol), num), u = head[depthCol].unit
     if (/^(f|ft|feet)$/i.test(u)) { x.forEach((v, i) => { x[i] = v * 0.3048 }); notes.push('Depths were in feet and are converted to metres (1 ft = 0.3048 m).') }
@@ -89,17 +91,19 @@ export function readCsv(text: string, fileName = 'file.csv', kind?: DatasetKind)
     index = { id: head[depthCol].name, unit: 'm', desc: 'Depth', cls: 'unstated', data: x }; indexKind = 'depth'
   } else if (dateCol >= 0) {
     skip = dateCol; const p = col(dateCol).map(dateParts)
-    let o: DateOrder = 'dmy'; const f = p.filter((q): q is [number, number, number] => !!q && q[1] <= 100)
+    let o: DateOrder = 'dmy'; const f = p.filter((q): q is [number, number, number, number] => !!q && q[1] <= 100)
     if (f.some((q) => q[0] > 31)) o = 'ymd'
     else if (f.some((q) => q[0] > 12)) o = 'dmy'
     else if (f.some((q) => q[1] > 12)) o = 'mdy'
     else if (f.length) notes.push('Dates such as 03/04/2020 can be read two ways: they were read as day/month/year. Use 2020-04-03 to be sure.')
-    const d = p.map((q) => (q ? dayNumber(q, o) : NaN)), d0 = d.reduce((a, b) => (b < a ? b : a), Infinity)
+    const d = p.map((q) => (q ? dayNumber(q, o) : NaN)), d0 = Math.floor(d.reduce((a, b) => (b < a ? b : a), Infinity))
     if (!Number.isFinite(d0)) throw new ReadError(`The dates in "${head[dateCol].name}" could not be read.`)
     start = new Date(d0 * 864e5).toISOString().slice(0, 10)
     index = { id: head[dateCol].name, unit: 'days', desc: `Days since ${start}`, cls: 'unstated', data: Float64Array.from(d, (v) => v - d0) }; indexKind = 'time'
   } else if (dayCol >= 0) {
-    skip = dayCol; index = { id: head[dayCol].name, unit: 'days', desc: 'Days', cls: 'unstated', data: Float64Array.from(col(dayCol), num) }; indexKind = 'time'
+    skip = dayCol; const u = head[dayCol].unit, by = /^h(ou)?rs?$|^h$/i.test(u) ? 24 : /^min(ute)?s?$/i.test(u) ? 1440 : /^s(ec(ond)?s?)?$/i.test(u) ? 86400 : 1
+    if (by > 1) notes.push(`Time was in "${u}" and is converted to days.`); else if (!/^d(ays?)?$/i.test(u) && !/^days?$/i.test(head[dayCol].name)) notes.push(`The time unit is ${u ? `"${u}"` : 'not stated'}: the times were read as days.`)
+    index = { id: head[dayCol].name, unit: 'days', desc: 'Days', cls: 'unstated', data: Float64Array.from(col(dayCol), (v) => num(v) / by) }; indexKind = 'time'
   } else { index = { id: 'ROW', unit: '', desc: 'Row number', cls: 'computed', data: Float64Array.from(good, (_, i) => i + 1) }; indexKind = 'row'; notes.push('No depth or date column was found: rows are numbered.') }
   const curves: Curve[] = []; let text0 = 0
   const count = new Map<string, number>()
@@ -114,6 +118,7 @@ export function readCsv(text: string, fileName = 'file.csv', kind?: DatasetKind)
     const id = c > 1 ? `${nm}:${c}` : nm, f = family({ id })
     curves.push({ id, unit: h.unit, desc: f ? FAMILIES[f].what : '', cls: k === 'core' ? 'measured' : 'unstated', data: v })
   })
+  if (thousands) notes.push('Commas inside numbers, as in 1,200, were read as thousands separators.')
   if (text0) notes.push(`${text0} text column${text0 > 1 ? 's' : ''} left out.`)
   if (!curves.length) throw new ReadError('No column of numbers was found besides the index.')
   // keep the index rising

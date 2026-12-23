@@ -8,7 +8,7 @@ import { Chart } from './chart'
 import { MethodCard, Num, Panel, Pick } from './kit'
 const frac = (d: Dataset): { d: Dataset; note?: string } => { const c = d.curves.find((q) => family(q) === 'PHI'); return c && /%|pu/i.test(c.unit) ? { d, note: 'The core porosity is in per cent. Convert it under Data first.' } : { d } }
 export function CorePanel({ sets, e, sys, p, add }: { sets: Dataset[]; e: Evaluation; sys: System; p: PetroParams; add: (d: Dataset) => void }) {
-  const cores = sets.filter((s) => s.indexKind === 'depth' && (s.kind === 'core' || s.id.startsWith('synthetic-core'))), [id, setId] = useState(''), [s, setS] = useState(0)
+  const cores = sets.filter((s) => s.indexKind === 'depth' && (s.id.startsWith('synthetic-core') ? s.id === `synthetic-core-${e.data.id}` : s.kind === 'core')), [id, setId] = useState(''), [s, setS] = useState(0)
   const core = cores.find((c) => c.id === id) ?? cores[cores.length - 1], por = core?.curves.find((c) => family(c) === 'PHI'), per = core?.curves.find((c) => family(c) === 'K'), L = e.data, src = curve(L, 'PHIF') ? 'PHIF' : 'PHI_calc'
   const scan = useMemo(() => { if (!core || !por) return null; try { return { r: scanShift(core, por.id, L, 'PHI_calc') } } catch (x) { return { bad: (x as Error).message } } }, [core, por, L])
   const make = () => { try { const c = syntheticCore(L, src, p.top, p.base); add(c); setId(c.id); setS(0) } catch { /* the button is disabled when there is no porosity */ } }

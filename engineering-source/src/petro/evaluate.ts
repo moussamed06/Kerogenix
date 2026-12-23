@@ -2,6 +2,8 @@
 import { type Curve, type Dataset, curve, step, tvdAt, withCurves } from '../core/dataset'
 import { gammaIndex, type KModel, limit01, type Lith, lithology, permeability, phiDensity, type PhiModel, porosity, rhoMaa, shaleCorrect, swRaw, type SwModel, VSH, type VshModel } from './methods'
 import { method } from '../core/registry'
+import { conversion } from '../core/families'
+import { summary } from '../core/stats'
 
 export interface PetroParams {
   gr: string; rhob: string; nphi: string; rt: string
@@ -33,7 +35,7 @@ export interface Pay {
   phi: number; sw: number; k: number; vsh: number
   hcpt: number; vertical: boolean; missing: number
 }
-export interface Evaluation { data: Dataset; lith: Lith[]; pay: Pay; swAbove1: number; swSamples: number; net: Uint8Array }
+export interface Evaluation { data: Dataset; lith: Lith[]; pay: Pay; swAbove1: number; swSamples: number; /** input readings outside what rock can give, treated as missing */ refused: number; /** 0 no, 1 net sand but too wet, 2 net pay, 3 net sand with unknown water saturation */ net: Uint8Array }
 
 /** Thickness each sample stands for: half the distance to each neighbour, never across a gap of more than 3 steps. */
 export function weights(x: Float64Array, top: number, base: number): Float64Array {
@@ -49,28 +51,32 @@ export function evaluate(d: Dataset, p: PetroParams): Evaluation {
   if (d.indexKind !== 'depth') throw new Error('Formation evaluation needs a dataset with depths.')
   const x = d.index.data, n = x.length, g = curve(d, p.gr), r = curve(d, p.rhob), nn = curve(d, p.nphi), t = curve(d, p.rt)
   if (!g) throw new Error('Choose a gamma-ray curve.')
+  for (let i = 1; i < n; i++) if (!(x[i] > x[i - 1])) throw new Error('The depths do not increase from row to row, so thickness cannot be worked out. Under Data, use "Sort by depth".')
+  for (const c of [r, nn]) { const k = c && conversion(c, summary(c.data).p50); if (k) throw new Error(`${c.id} needs a unit conversion first (${k.why}). Use the button in the checks under Data.`) }
+  const w = weights(x, p.top, p.base); let refused = 0
+  const ok = (v: number, lo: number, hi: number) => { if (v >= lo && v <= hi) return v; if (Number.isFinite(v)) refused++; return NaN }
   const N = () => new Float64Array(n).fill(NaN)
   const vsh = N(), phi = N(), sw = N(), k = N(), bvw = N(), maa = N(), net = new Uint8Array(n), lith: Lith[] = new Array<Lith>(n).fill('none')
   let above = 0, nsw = 0
   for (let i = 0; i < n; i++) {
-    if (!(x[i] >= p.top && x[i] <= p.base)) continue
-    const v = Number.isFinite(g.data[i]) ? VSH[p.vsh](gammaIndex(g.data[i], p.grClean, p.grShale)) : NaN; vsh[i] = v
-    const dn = r ? phiDensity(r.data[i], p.rhoMa, p.rhoFl) : NaN, ne = nn ? nn.data[i] : NaN
+    if (!(w[i] > 0)) continue
+    const v = VSH[p.vsh](gammaIndex(ok(g.data[i], 0, 3000), p.grClean, p.grShale)); vsh[i] = v
+    const rb = r ? ok(r.data[i], 1, 3.3) : NaN, dn = phiDensity(rb, p.rhoMa, p.rhoFl), ne = nn ? ok(nn.data[i], -0.15, 1) : NaN, res = t ? ok(t.data[i], 1e-3, 1e6) : NaN
     const cd = p.correct ? shaleCorrect(dn, v, p.phiShD) : dn, cn = p.correct ? shaleCorrect(ne, v, p.phiShN) : ne
-    phi[i] = porosity(p.phi, cd, cn, p.volveA, p.volveB)
-    if (r) maa[i] = rhoMaa(r.data[i], Math.max(0, (dn + ne) / 2), p.rhoFl)
+    phi[i] = ok(porosity(p.phi, cd, cn, p.volveA, p.volveB), 0, 0.6)
+    maa[i] = ne < 0.6 ? rhoMaa(rb, Math.max(0, ne), p.rhoFl) : NaN
     lith[i] = lithology(v, maa[i])
-    const s = t ? swRaw(p.sw, { rt: t.data[i], phi: phi[i], rw: p.rw, a: p.a, m: p.m, n: p.n, vsh: v, rsh: p.rsh }) : NaN
+    const s = phi[i] === 0 && res > 0 ? 1 /* no pores, no oil */ : t ? swRaw(p.sw, { rt: res, phi: phi[i], rw: p.rw, a: p.a, m: p.m, n: p.n, vsh: v, rsh: p.rsh }) : NaN
     if (Number.isFinite(s)) { nsw++; if (s > 1) above++; sw[i] = limit01(s); bvw[i] = sw[i] * phi[i] }
     k[i] = permeability(p.k, phi[i], sw[i], v)
-    net[i] = v <= p.cutVsh && phi[i] >= p.cutPhi ? (sw[i] <= p.cutSw ? 2 : 1) : 0
+    net[i] = v <= p.cutVsh && phi[i] >= p.cutPhi ? (sw[i] <= p.cutSw ? 2 : Number.isNaN(sw[i]) ? 3 : 1) : 0
   }
   const c = (id: string, unit: string, desc: string, m: string, data: Float64Array): Curve => ({ id, unit, desc, cls: method(m).cls, method: method(m).name, data })
   const out = withCurves(d, [
     c('VSH_calc', 'v/v', 'Shale volume', `vsh.${p.vsh}`, vsh), c('PHI_calc', 'v/v', 'Porosity', `phi.${p.phi}`, phi), c('SW_calc', 'v/v', 'Water saturation', `sw.${p.sw}`, sw),
     c('K_calc', 'mD', 'Permeability', `k.${p.k}`, k), { ...c('BVW_calc', 'v/v', 'Bulk volume of water, φ × Sw', `sw.${p.sw}`, bvw) }, c('RHOMAA_calc', 'g/cm3', 'Apparent grain density', 'lith.cutoff', maa),
   ], 'Curves ending in _calc were calculated in this workspace.')
-  return { data: out, lith, pay: netPay(d, p, { vsh, phi, sw, k, net }), swAbove1: above, swSamples: nsw, net }
+  return { data: out, lith, pay: netPay(d, p, { vsh, phi, sw, k, net }), swAbove1: above, swSamples: nsw, refused, net }
 }
 function netPay(d: Dataset, p: PetroParams, q: { vsh: Float64Array; phi: Float64Array; sw: Float64Array; k: Float64Array; net: Uint8Array }): Pay {
   const x = d.index.data, w = weights(x, p.top, p.base), path = d.path

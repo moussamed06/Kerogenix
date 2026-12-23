@@ -1,7 +1,7 @@
 // Well logs in tracks: depth downwards, one or two curves per track, each with its own printed scale (the usual layout of
 // a log print). Thinned to the smallest and largest value per pixel, so no spike disappears.
 import { type PointerEvent, useState } from 'react'
-import type { Curve, Top } from '../core/dataset'
+import { type Curve, step, type Top } from '../core/dataset'
 import { fmt, type System, toDisplay, unitName } from '../core/units'
 import { useWidth } from './chart'
 import { clampScale, path, scale, thin } from './scale'
@@ -17,7 +17,7 @@ export function LogPlot({ depth, tracks, from, to, tops = [], flags = [], sys, h
   if (y !== null && x.length) { const d = sd.inv(y); let lo = 0, hi = x.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (x[m] <= d) lo = m; else hi = m } at = Math.abs(x[lo] - d) < Math.abs(x[hi] - d) ? lo : hi }
   const move = (e: PointerEvent<SVGSVGElement>) => { const r = e.currentTarget.getBoundingClientRect(), p = ((e.clientY - r.top) * H) / r.height; setY(p > HH ? p : null) }
   const read = at >= 0 ? [`Depth ${fmt(toDisplay('length', x[at], sys), 5)} ${unitName('length', sys)}`, ...tracks.flatMap((t) => t.curves.map((c) => `${c.name ?? c.curve.id} ${fmt(c.curve.data[a + at])}`)), ...flags.map((f) => f.at(a + at)?.name).filter(Boolean)].join(' · ') : ''
-  const shown = tops.filter((t) => t.md >= from && t.md <= to); let last = -99
+  const st = step(x), shown = tops.filter((t) => t.md >= from && t.md <= to); let last = -99
   return <figure className="chart logs" ref={ref}>
     <div className="lw" tabIndex={0} role="region" aria-label="Well logs. Scrolls sideways on a narrow screen.">
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" tabIndex={0} aria-label={`Well logs from ${fmt(toDisplay('length', from, sys), 5)} to ${fmt(toDisplay('length', to, sys), 5)} ${unitName('length', sys)}: ${tracks.map((t) => t.curves.map((c) => c.name ?? c.curve.id).join(' and ')).join('; ')}. Up and down arrows read the values.`} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setY(null)} onKeyDown={(e) => { const k = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (k) { e.preventDefault(); setY(Math.min(H - 6, Math.max(HH, (y ?? HH) + k * (e.shiftKey ? 25 : 2)))) } }}>
@@ -30,7 +30,7 @@ export function LogPlot({ depth, tracks, from, to, tops = [], flags = [], sys, h
             <text className="ts" x={X0} y={yy + 17}>{c.lo}</text><text className="ts" x={(X0 + X1) / 2} y={yy + 17} textAnchor="middle">{c.curve.unit.replace(/_decimal$/, '').slice(0, 7)}</text><text className="ts" x={X1} y={yy + 17} textAnchor="end">{c.hi}</text>
             <path className="lg" d={path(thin(x, c.curve.data.subarray(a, b), (v) => sd(v)), cs, true)} stroke={`var(--s${c.color})`} strokeDasharray={c.dash ? '5 3' : undefined} /></g> })}
         </g> })}
-        {flags.map((f, k) => { const X0 = W - 4 - (flags.length - k) * FW, r: { y0: number; y1: number; fill: string }[] = []; for (let i = 0; i < x.length; i++) { const v = f.at(a + i); if (!v) continue; const p = sd(x[i]), q = i + 1 < x.length ? sd(x[i + 1]) : p + 1, l = r[r.length - 1]; if (l && l.fill === v.fill && p - l.y1 < 1) l.y1 = q; else r.push({ y0: p, y1: q, fill: v.fill }) } return <g key={k}><text className="ts" transform={`translate(${X0 + FW / 2 + 3} ${HH - 5}) rotate(-90)`}>{f.title}</text><rect className="tr" x={X0} y={HH} width={FW - 4} height={H - 6 - HH} />{r.map((q, i) => <rect key={i} x={X0} y={q.y0} width={FW - 4} height={Math.max(0.6, q.y1 - q.y0)} fill={q.fill} />)}</g> })}
+        {flags.map((f, k) => { const X0 = W - 4 - (flags.length - k) * FW, r: { y0: number; y1: number; fill: string }[] = []; for (let i = 0; i < x.length; i++) { const v = f.at(a + i); if (!v) continue; const p = sd(x[i]), q = i + 1 < x.length && x[i + 1] - x[i] <= 3 * st ? sd(x[i + 1]) : sd(x[i] + st), l = r[r.length - 1]; if (l && l.fill === v.fill && p - l.y1 < 1) l.y1 = q; else r.push({ y0: p, y1: q, fill: v.fill }) } return <g key={k}><text className="ts" transform={`translate(${X0 + FW / 2 + 3} ${HH - 5}) rotate(-90)`}>{f.title}</text><rect className="tr" x={X0} y={HH} width={FW - 4} height={H - 6 - HH} />{r.map((q, i) => <rect key={i} x={X0} y={q.y0} width={FW - 4} height={Math.max(0.6, q.y1 - q.y0)} fill={q.fill} />)}</g> })}
         {shown.map((t, i) => { const p = sd(t.md), lab = p - last > 13; if (lab) last = p; return <g key={i}><path className="mk" d={`M${DW} ${p}H${W}`} />{lab && <text className="ml" x={DW + 4} y={p - 3}>{t.name}</text>}</g> })}
         {at >= 0 && <path className="cr" d={`M${DW} ${sd(x[at])}H${W}`} />}
       </svg>

@@ -17,6 +17,7 @@ export function guess(d: Dataset): PetroParams {
   if (key) { let i = 0, j = x.length - 1; while (i < j && !Number.isFinite(key.data[i])) i++; while (j > i && !Number.isFinite(key.data[j])) j--; a = x[i]; b = x[j] }
   const top = d.tops?.find((t) => /^Hugin Fm\. VOLVE Top/.test(t.name)), base = top && d.tops?.find((t) => /^Hugin Fm\. VOLVE Base/.test(t.name) && t.md > top.md)
   if (top && base) { a = top.md; b = base.md }
+  else if (top) a = top.md
   p.top = +a.toFixed(2); p.base = +b.toFixed(2)
   const g = curve(d, p.gr)
   if (g) { const v = Float64Array.from(finite(g.data.filter((_, i) => x[i] >= a - 100 && x[i] <= b + 100))).sort(); if (v.length > 20) { p.grClean = Math.round(quantile(v, 0.05)); p.grShale = Math.max(p.grClean + 10, Math.round(quantile(v, 0.95))) } }

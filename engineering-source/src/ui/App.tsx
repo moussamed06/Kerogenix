@@ -11,6 +11,8 @@ import { guess, TABS } from './state'
 import { download } from './kit'
 const keys = (o: [string, string][]) => o.map((q) => q[0])
 export const PETRO_ALLOWED = { vsh: keys(VSH_OPT), phi: keys(PHI_OPT), sw: keys(SW_OPT), k: keys(K_OPT) }
+/** What identifies a well in a study file: the file holds no data, only these. */
+const tag = (w: Dataset) => ({ name: w.name, source: w.source, from: +w.index.data[0].toFixed(2), to: +w.index.data[w.index.data.length - 1].toFixed(2) })
 const tabOf = () => { const h = location.hash.slice(1); return TABS.some(([k]) => k === h) ? h : 'data' }
 
 export function App() {
@@ -18,15 +20,15 @@ export function App() {
   useEffect(() => { const f = () => setTab(tabOf()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const add = (d: Dataset) => { setSets((s) => [...s.filter((q) => q.id !== d.id), d]); if (!d.id.startsWith('synthetic-core')) setCur(d.id); if (d.indexKind === 'depth' && d.kind === 'log') setPetro((p) => (p[d.id] ? p : { ...p, [d.id]: guess(d) })) }
   const d = sets.find((s) => s.id === cur), wells = sets.filter((s) => s.kind === 'log'), log = d?.kind === 'log' ? d : wells[wells.length - 1], p = log && petro[log.id]
-  const save = () => download(`${safeName(log?.name ?? 'kerogenix')}-study.json`, JSON.stringify({ format: FORMAT, version: VERSION, saved: new Date().toISOString(), units: sys, wells: Object.fromEntries(wells.filter((w) => petro[w.id]).map((w) => [w.name, petro[w.id]])) }, null, 1), 'application/json')
+  const save = () => download(`${safeName(log?.name ?? 'kerogenix')}-study.json`, JSON.stringify({ format: FORMAT, version: VERSION, saved: new Date().toISOString(), units: sys, wells: wells.filter((w) => petro[w.id]).map((w) => ({ ...tag(w), rock: petro[w.id] })) }, null, 1), 'application/json')
   const open = async (f: File | undefined) => {
     if (!f) return
     try {
-      const o = parseStudy(await f.text()), dropped: string[] = [], w = typeof o.wells === 'object' && o.wells ? (o.wells as Record<string, unknown>) : {}
+      const o = parseStudy(await f.text()), dropped: string[] = [], w = (Array.isArray(o.wells) ? o.wells.slice(0, 200) : []).filter((q): q is Record<string, unknown> => typeof q === 'object' && q !== null), used = new Set<unknown>()
       let n = 0; const next = { ...petro }
-      for (const s of wells) if (Object.hasOwn(w, s.name)) { next[s.id] = clean(petro[s.id] ?? DEFAULTS, w[s.name], PETRO_ALLOWED, dropped, `${s.name}: `); n++ }
+      for (const s of wells) { const k = tag(s), h = w.find((q) => q.name === k.name && q.source === k.source && q.from === k.from && q.to === k.to); if (!h) continue; used.add(h); next[s.id] = clean(petro[s.id] ?? DEFAULTS, h.rock, PETRO_ALLOWED, dropped, `${s.name}: `); n++ }
       setPetro(next); if (o.units === 'metric' || o.units === 'field') setSys(o.units)
-      const miss = Object.keys(w).filter((k) => !wells.some((s) => s.name === k)).slice(0, 5)
+      const miss = w.filter((q) => !used.has(q)).slice(0, 5).map((q) => String(q.name))
       setMsg([`Study opened: rock parameters set for ${n} well${n === 1 ? '' : 's'}.`, miss.length ? `Load the data of ${miss.map((m) => m.slice(0, 60)).join(', ')} first, then open the study again to use its parameters.` : '', dropped.length ? `${dropped.length} entries were not valid and were left out.` : ''].filter(Boolean).join(' '))
     } catch (e) { setMsg((e as Error).message) }
   }
