@@ -32,6 +32,7 @@ describe('inflow', () => {
   it('gives the field-unit textbook index', () => { const w = { k: 100, h: 20 * 0.3048, mu: 2, bo: 1.2, re: 745 * 0.3048, rw: 0.25 * 0.3048, skin: 0 }; expect(toField('pi', pi(w))).toBeCloseTo((0.00708 * 100 * 20) / (2 * 1.2 * (Math.log(745 / 0.25) - 0.75)), 3) })
   it('tubing: static head, friction and the operating point', () => { const t = { depth: 2500, length: 3000, id: 100, rho: 0.75, mu: 0.8, whp: 20, rough: 0.045 }; expect(tubing(t, 0)).toBeCloseTo(20 + (750 * 9.80665 * 2500) / 1e5, 9); const o = operating(15, 320, 150, t); expect(tubing(t, o.q)).toBeCloseTo(o.pwf, 6); expect(inflow(15, 320, 150, o.pwf)).toBeCloseTo(o.q, 9); expect(operating(15, 150, 100, t).q).toBeNaN() })
 })
+describe('tubing friction', () => it('within 2% of the friction pressure with the Colebrook factor solved exactly (scipy)', () => { const t = { depth: 2500, length: 3000, id: 100, rho: 0.75, mu: 0.8, whp: 20, rough: 0.045 }, z = tubing(t, 0); for (const { q, p } of json<{ tubing: { q: number; p: number }[] }>('res.json').tubing) expect(Math.abs((tubing(t, q) - z) / (p - z) - 1), String(q)).toBeLessThan(0.02) }))
 describe('Buckley-Leverett', () => {
   // munaihub.com, waterflood example: Swi .22, Sor .25, kro' .85, krw' .25, no 2.5, nw 3, oil 3.0 and water 0.5 mPa.s
   const k: Kr = { swc: 0.22, sor: 0.25, kro: 0.85, krw: 0.25, no: 2.5, nw: 3 }, w = 0.5, o = 3
@@ -39,3 +40,4 @@ describe('Buckley-Leverett', () => {
   it('front is a tangent and the slope is exact', () => { const f = front(k, w, o), e = 1e-6; expect(dfw(k, w, o, f.sf)).toBeCloseTo(f.slope, 4); expect((fw(k, w, o, 0.5 + e) - fw(k, w, o, 0.5 - e)) / (2 * e)).toBeCloseTo(dfw(k, w, o, 0.5), 6) })
   it('recovery is continuous, never exceeds the movable oil and equals the area of the profile', () => { const F = front(k, w, o); expect(recovery(k, w, o, F.tbt * 1.0001).rpv).toBeCloseTo(F.tbt, 3); expect(recovery(k, w, o, 500).rf).toBeLessThan((1 - 0.25 - 0.22) / 0.78); const p = profile(k, w, o, 0.3, 4000); let a = 0; for (let i = 1; i < p.x.length; i++) a += Math.abs(p.x[i] - p.x[i - 1]) * ((p.s[i] + p.s[i - 1]) / 2 - 0.22); expect(a).toBeCloseTo(0.3, 3) })
 })
+

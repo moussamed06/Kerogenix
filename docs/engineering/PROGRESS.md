@@ -1,7 +1,7 @@
 # Progress: engineering workspace
 
-- **Done:** milestones 1 to 6.
-- **In progress:** milestone 7, closing report.
+- **Done:** milestones 1 to 7. See [`closing-report.md`](closing-report.md).
+- **Next step:** the owner's decisions listed at the end of that report.
 - **Known problems:** none open. Limits are listed in `closing-report.md`.
 
 ## Milestone 2, done 23 December 2026

@@ -18,7 +18,7 @@ The page is `engineering/index.html`. It works in the browser, without an accoun
 | CSV | One header row; a second row may hold units. Comma, semicolon or tab. Dates, days, hours, or depth. |
 | Eclipse or OPM summary | `.SMSPEC` and `.UNSMRY` of the same case, chosen together. |
 
-Files may be up to 80 MB.
+A LAS or CSV file may be up to 80 MB, with up to 400 columns; a summary pair up to 300 MB together. Summary files must be binary, with all steps in one `.UNSMRY` file.
 
 ## For developers
 
@@ -28,6 +28,7 @@ npm ci
 npm test                 # calculations
 npm run build            # writes ../engineering
 npm i --no-save axe-core@4.14.1
+npm i -g playwright@1.63.0 && npx playwright install chromium   # once per machine
 npm run browser          # the built page, in Chromium; BROWSER=firefox for others
 ```
 
