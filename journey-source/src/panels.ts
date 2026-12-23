@@ -7,7 +7,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 const link = (s: readonly [string, string], text = T('Source')) => { const a = el('a', '', text); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; a.title = s[0]; return a }
 const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang)
 export const num = (v: number) => format.format(v)
-export const amount = (r: Range, unit: string) => (r.air ? T('close to the pressure of the air') : r.one ? `${num(r.hi)} ${unit}` : r.lo === undefined ? T('up to {b} {unit}', { b: num(r.hi), unit }) : T('{a} to {b} {unit}', { a: num(r.lo), b: num(r.hi), unit }))
+export const amount = (r: Range, unit: string) => (r.air ? T('close to the pressure of the air') : r.one ? `${num(r.hi)} ${lang === 'ar' ? '\u200e' : ''}${unit}` : r.lo === undefined ? T('up to {b} {unit}', { b: num(r.hi), unit }) : T('{a} to {b} {unit}', { a: num(r.lo), b: num(r.hi), unit }))
 
 // ---- pressure and temperature: two small charts on the time axis of the story, each with its own scale -----------------
 interface Gauge { key: 'p' | 't'; name: string; unit: string; ticks: number[]; y: (v: number) => number }

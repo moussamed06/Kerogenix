@@ -87,8 +87,8 @@ let back: HTMLElement | null = null, resume = false
 function openNote(id: string, from: HTMLElement) {
   const n = NOTES[id]; if (!n) return; if ($('card').hidden) resume = kick ? kickRuns : playing; if (kick) kickRuns = false; else setPlay(false); back = from
   $('cardname').textContent = T(n.name); $('what').textContent = T(n.what); $('value').hidden = !n.value; $('value').firstElementChild!.textContent = T(n.value?.[0] ?? ''); $('value').lastElementChild!.textContent = T(n.value?.[1] ?? '')
-  const src = $('source'); src.hidden = !n.source; src.textContent = ''; if (n.source) { const a = document.createElement('a'); a.href = n.source[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.source[0]; src.append(T('Source:') + ' ', a) }
-  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = T('Lesson: {name}', { name: T(n.lesson[0]) }); l.href = (onSite ? '../' : SITE) + (lang === 'en' ? '' : lang + '/') + n.lesson[1] }
+  const src = $('source'); src.hidden = !n.source; src.textContent = ''; if (n.source) { const a = document.createElement('a'); a.href = n.source[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.source[0]; if (lang !== 'en') { a.lang = 'en'; a.dir = 'ltr' } src.append(T('Source:') + ' ', a) }
+  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = T('Lesson: {name}', { name: T(n.lesson[0]) }); l.href = (onSite ? '../' : SITE) + (lang === 'en' || (/^book/.test(n.lesson[1]) && lang !== 'fr' && lang !== 'ar') ? '' : lang + '/') + n.lesson[1] }
   $('card').hidden = false; $('cardname').focus()
 }
 function closeNote() { if ($('card').hidden) return; $('card').hidden = true; (back?.isConnected && back.style.display !== 'none' ? back : canvas).focus(); if (resume) { if (kick) kickRuns = true; else setPlay(true) } resume = false }
@@ -166,6 +166,7 @@ if (renderer) {
     if (v.z > 1 || sx < 4 || sx > w - 20 || sy < roof || sy > floor - 8) { b.style.display = 'none'; return }
     b.style.display = ''; const bw = b.offsetWidth, bh = b.offsetHeight; let X = Math.min(sx + dx, w - bw - 8), Y = sy + dy
     for (let i = 0; i < 6 && rects.some(([a, c, d, e]) => X < a + d && X + bw > a && Y < c + e && Y + bh > c); i++) Y += bh + 4
+    if (Y > sy + dy && Y + bh > floor) { b.style.display = 'none'; return }
     rects.push([X, Y, bw, bh]); b.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`
   }
   r.setAnimationLoop((now) => {
@@ -193,7 +194,7 @@ if (renderer) {
     first = false; world.xray(x); world.update(R, u, clock, cam, p, ctl.target, kick)
     const all: THREE.Object3D[] = []; if (warm) { warm = false; world.scene.traverse((o) => { if (o.frustumCulled) { all.push(o); o.frustumCulled = false } }) } // one full frame sends every shape to the graphics card
     r.render(world.scene, cam); for (const o of all) o.frustumCulled = true
-    words(u); rects.length = 0; roof = document.querySelector('header')!.offsetHeight + 14; if (innerWidth <= 640 && !$('emit').hidden) roof = $('emit').offsetTop + $('emit').offsetHeight + 4; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; const engine = R.id === 'oil' && u > 8.42; kickTags.forEach((b, i) => { const t = KICK_TAGS[i]; if (kick && t.on.includes(kick.phase)) place(b, t.at, 14, -12); else b.style.display = 'none' }); if (inside > 0.4) { for (const b of [...pool, mine]) b.style.display = 'none' } else if (u < R.ends && !kick) place(mine, p, engine ? -150 : 16, engine ? 6 : -34); else mine.style.display = 'none'
+    words(u); rects.length = 0; const edge = canvas.getBoundingClientRect(); for (const q of ['togas', 'towater', 'drill', 'what-in', 'again']) { const c = $(q).getBoundingClientRect(); if (c.width) rects.push([c.left - edge.left, c.top - edge.top, c.width, c.height]) } roof = document.querySelector('header')!.offsetHeight + 14; if (innerWidth <= 640 && !$('emit').hidden) roof = $('emit').offsetTop + $('emit').offsetHeight + 4; floor = cap.getBoundingClientRect().top - canvas.getBoundingClientRect().top; const engine = R.id === 'oil' && u > 8.42; kickTags.forEach((b, i) => { const t = KICK_TAGS[i]; if (kick && t.on.includes(kick.phase)) place(b, t.at, 14, -12); else b.style.display = 'none' }); if (inside > 0.4) { for (const b of [...pool, mine]) b.style.display = 'none' } else if (u < R.ends && !kick) place(mine, p, engine ? -150 : 16, engine ? 6 : -34); else mine.style.display = 'none'
     if (inside <= 0.4) R.tags.forEach((t, i) => { if (u >= t.from && u <= t.to && !kick) place(pool[i], t.pig ? [PIG(u), t.at[1], t.at[2]] : t.bit === undefined ? t.at : [t.at[0], t.bit - bitAt(u), t.at[2]], 14, -12); else pool[i].style.display = 'none' })
     // resolution follows the frame time: down when it drops, back up slowly
     if (raw < 400) { slow = raw > 24 ? slow + 1 : Math.max(0, slow - 1); fast = raw < 14 ? fast + 1 : 0 }

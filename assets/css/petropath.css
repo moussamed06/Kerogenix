@@ -25,6 +25,8 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:100;border-radius:4px}
 .skip:focus{left:8px}
+[dir=rtl] .skip{left:auto;right:-999px}
+[dir=rtl] .skip:focus{right:8px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 /* nav */

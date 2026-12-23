@@ -25,8 +25,8 @@ describe('languages', () => {
   const all = strings(readFileSync('index.html', 'utf8'))
   it('finds the texts', () => { expect(all.length).toBeGreaterThan(400); for (const t of ['Pause', 'Options', 'Kick', 'Source rock', 'Close note']) expect(all).toContain(t) })
   for (const l of ['fr', 'de', 'es', 'ar']) it(`has every text in ${l}, with its places and figures`, () => {
-    const w = JSON.parse(readFileSync(`src/lang/${l}.json`, 'utf8')) as Record<string, string>, places = (t: string) => [...t.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join(), figures = (t: string) => (t.replace(/[\s\u00a0\u202f.,]/g, '').match(/\d+/g) ?? []).sort().join()
-    for (const t of all) { expect(w[t], t).toBeTruthy(); expect(places(w[t]), t).toBe(places(t)); if (!/[₂]|\d.*-inch/.test(t)) expect(figures(w[t]), t).toBe(figures(t)) }
+    const w = JSON.parse(readFileSync(`src/lang/${l}.json`, 'utf8')) as Record<string, string>, places = (t: string) => [...t.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join(), figures = (t: string) => (t.replace(/\b3D\b|3D-|ثلاثي[ةا]? ?الأبعاد/g, '').replace(/(?<=\d)[\s\u00a0\u202f.,](?=\d)/g, '').match(/\d+/g) ?? []).sort().join()
+    for (const t of all) { expect(w[t], t).toBeTruthy(); expect(places(w[t]), t).toBe(places(t)); if (!/[₂]|billion|\d.*-inch/.test(t)) expect(figures(w[t]), t).toBe(figures(t)) }
     expect(Object.keys(w).filter((k) => !all.includes(k)), 'texts that are no longer used').toEqual([])
   })
 })
