@@ -63,7 +63,9 @@ An interactive 3D journey for first-year students: one parcel of oil, nine stops
 
 **Gas and water routes** (requested 22 Dec 2026): at the separator the reader can follow the gas through treatment, compression, pipeline and city gate to a kitchen flame (eight stops), or the water through cleaning to an injection well (three stops). Built and reviewed ([review](journey-gas-review.md)); live since 22 Dec 2026. The story now slows down where a caption needs more time to be read. Open: a petroleum engineer's check.
 
-The website page is **live** since 22 Dec 2026: `journey/` (3D journey, the nine stops in words, 46 equipment notes, sources), with a menu entry and a sources link in five languages. The page itself is in English, like the Field Lab.
+The website page is **live** since 22 Dec 2026: `journey/` (3D journey, the nine stops in words, equipment notes, sources), with a menu entry and a sources link in five languages. Since the eight additions below it is in five languages.
+
+**Eight additions** (requested 23 Dec 2026, "do every one of those ideas from 1 to 8"): the kick, where the reader is the driller; a ride inside the pipes; one barrel and its products, with two new routes, jet fuel to an aircraft and diesel to a ship; pressure and temperature under the story; teacher mode with a question at every stop, and a printable sheet with its key; sound, off until it is turned on; French, German, Spanish and Arabic; and the emissions at every stop. Built and reviewed ([review](journey-eight-ideas-review.md)). Open: a petroleum engineer's check, a native speaker's check of the technical words in four languages, the sound by ear, and real phones.
 
 ### University PDF (requested 21 Dec 2026)
 

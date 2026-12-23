@@ -25,7 +25,7 @@ await vite.close()
 const first = {}, home = {}
 for (const r of Object.values(ROUTES)) for (const [k, u] of [...r.tags.filter((t) => t.note).map((t) => [t.note, t.from]), ...r.parts.map((q) => [q[0], q[3]]), ...(r.id === 'oil' ? KICK_TAGS.map((t) => [t.note, KICK_U]) : [])]) if ((home[k] ??= r.id) === r.id) first[k] = Math.min(first[k] ?? 99, u)
 const missing = Object.keys(NOTES).filter((k) => !(k in first)); if (missing.length) throw new Error('notes without a place: ' + missing)
-const LANGS = ['en', 'fr', 'de', 'es', 'ar'], SITE = 'https://www.kerogenix.site/', used = new Set(strings(read('index.html'))), lost = []
+const LANGS = ['en', 'fr', 'de', 'es', 'ar'], SITE = 'https://www.kerogenix.site/', app = strings(read('index.html')), used = new Set(app), lost = []
 const on = [...new Set([...read('../assets/js/petropath.js').matchAll(/ on[a-z]+="([^"]*)"/g)].map((m) => m[1].replace(/\\'/g, "'")))]
 const seen = new Map(); for (const n of Object.values(NOTES)) if (n.source) seen.set(n.source[1], n.source[0]); for (const r of Object.values(F.STRIP)) for (const k of [...r.p, ...r.t]) if (k.source) seen.set(k.source[1], k.source[0]); for (const e of [...Object.values(F.EMISSIONS).flat(), ...Object.values(F.BEFORE), { source: F.BARREL.source }, ...Object.values(F.BEFORE).map((b) => ({ source: b.partSource }))]) if (e.source) seen.set(e.source[1], e.source[0])
 
@@ -67,7 +67,7 @@ function write(lang) {
   const sheet = (key) => { let n = 0; return Object.values(ROUTES).map((r) => `<h2>${E(TITLES[r.id])}</h2>\n` + F.QUESTIONS[r.id].map(([a, b], i) => `<div class="q"><p><b class="no">${++n}</b> ${E(a)} <span class="cap">(${E('Stop {n}: {name}', { n: i + 1, name: W(r.stops[i]) })})</span></p>${key ? `<p class="ans">${E(b)}</p>` : '<i class="line"></i><i class="line"></i>'}</div>`).join('\n')).join('\n') }
   page('site/sheet.html', 'sheet.html', { QUESTIONS: sheet(false) }); page('site/sheet-key.html', 'sheet-key.html', { QUESTIONS: sheet(true) })
 }
-if (only) { write('en'); writeFileSync('site/words.en.json', JSON.stringify([...used], null, 1) + '\n'); console.log(`${used.size} texts to translate`) } else {
+if (only) { write('en'); writeFileSync('site/words.en.json', JSON.stringify({ journey: app, page: [...used].slice(app.length) }, null, 1) + '\n'); console.log(`${used.size} texts to translate`) } else {
   for (const l of LANGS) if (l === 'en' || existsSync(`site/words.${l}.json`)) write(l); else console.log(`no words for ${l} yet`)
   if (lost.length) throw new Error(`${lost.length} texts without a translation:\n` + lost.slice(0, 20).join('\n'))
   for (const f of ['page.css', 'page.js', 'share.jpg']) copyFileSync('site/' + f, out + f)
