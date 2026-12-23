@@ -14,7 +14,7 @@ jobs:
   no-placeholders:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: No placeholder or unverified questions
         run: python3 tools/check-petrobowl.py
       - name: Scoring of the two-team match
