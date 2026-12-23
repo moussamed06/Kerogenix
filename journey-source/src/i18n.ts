@@ -5,7 +5,7 @@ const asked = typeof location === 'undefined' ? 'en' : new URLSearchParams(locat
 export const lang: Lang = LANGS.find((l) => l === asked) ?? 'en'
 let words: Record<string, string> = {}
 const FILES = import.meta.glob<{ default: Record<string, string> }>('./lang/*.json')
-export async function load() { if (lang !== 'en') words = (await FILES[`./lang/${lang}.json`]?.())?.default ?? {} }
+export async function load() { if (lang !== 'en') try { words = (await FILES[`./lang/${lang}.json`]?.())?.default ?? {} } catch { /* the page stays in English */ } }
 /** A text in the reader's language, with {places} filled in. */
 export function T(text: string, fill?: Record<string, string | number>): string { const t = words[text] ?? text; return fill ? t.replace(/\{(\w+)\}/g, (_, k: string) => String(fill[k])) : t }
 /** Translates what is already written in the page. */
