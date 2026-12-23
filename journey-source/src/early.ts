@@ -42,7 +42,7 @@ export class Early {
 
   // ---- ground --------------------------------------------------------------------------------------------------
   private ground() {
-    const X0 = -152, X1 = 290, D = 34, land = (x: number) => (x < 78 ? 0 : x < 86 ? -(x - 78) * 0.75 : x < 128 ? -6 : x < 134 ? x - 134 : 0), { rock, wall } = groundMaterials(); this.shell(rock)
+    const X0 = -152, X1 = 400, D = 34, land = (x: number) => (x < 78 ? 0 : x < 86 ? -(x - 78) * 0.75 : x < 128 ? -6 : x < 134 ? x - 134 : 0), { rock, wall } = groundMaterials(); this.shell(rock)
     const s = new THREE.Shape(); s.moveTo(X0, -36); s.lineTo(X0, 0); for (const x of [78, 86, 128, 134, X1]) s.lineTo(x, land(x)); s.lineTo(X1, -36); s.closePath()
     const g = this.mesh(new THREE.ExtrudeGeometry(s, { depth: D, bevelEnabled: false }).translate(0, 0, -D), rock); g.castShadow = false
     const half = (r: number) => this.mesh(new THREE.CylinderGeometry(r, r, 1, 40, 1, true, Math.PI / 2, Math.PI).translate(0, -0.5, 0), wall)

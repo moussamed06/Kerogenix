@@ -21,7 +21,7 @@ if (onSite) document.body.classList.add(embed ? 'embed' : 'alone')
 if (onSite && !embed) { const a = document.createElement('a'); a.href = './index.html'; a.id = 'home'; a.textContent = T('Back to the page'); document.querySelector('header')!.append(a) }
 let still = reduce.matches || q.get('motion') === 'reduce'
 type View = 'journey' | 'follow' | 'xray'
-const VIEWS: [View, string][] = [['journey', 'Journey'], ['follow', 'Close to the oil'], ['xray', 'X-ray']], PATHS: [RouteId, string][] = [['oil', 'Oil'], ['gas', 'Gas'], ['water', 'Water']]
+const VIEWS: [View, string][] = [['journey', 'Journey'], ['follow', 'Close to the oil'], ['xray', 'X-ray']], PATHS: [RouteId, string][] = [['oil', 'Oil'], ['gas', 'Gas'], ['water', 'Water'], ['jet', 'Jet fuel'], ['diesel', 'Diesel']]
 let R = ROUTES[PATHS.find(([k]) => k === q.get('route'))?.[0] ?? 'oil']
 let view: View = (VIEWS.find(([v]) => v === q.get('view'))?.[0]) ?? 'journey', s = R.secondsAt(Math.max(0, Math.min(R.n, Number(q.get('u') ?? 0) || 0))), playing = !still && !q.has('u'), auto = true, clock = 0
 if (still && !q.has('u')) s = R.secondsAt(R.stills[0])
@@ -35,9 +35,10 @@ const mark = (box: HTMLElement, v: string) => { for (const b of box.querySelecto
 radios($('views'), VIEWS, () => view, setView); radios($('routes'), PATHS, () => R.id, (id) => goRoute(id))
 /** Everything on the page that depends on the route: stops, labels, colour. The 3D part adds its own labels. */
 let onRoute = () => {}
+const NEAR: Record<RouteId, string> = { oil: 'Close to the oil', gas: 'Close to the gas', water: 'Close to the water', jet: 'Close to the fuel', diesel: 'Close to the fuel' }, MINE: Record<RouteId, string> = { oil: 'Your oil', gas: 'Your gas', water: 'Your water', jet: 'Your jet fuel', diesel: 'Your diesel' }
 function dress() {
-  document.querySelector('h1')!.textContent = document.title = T({ oil: 'From the drill to the car', gas: 'From the drill to the flame', water: 'The water goes back down' }[R.id])
-  document.body.dataset.route = R.id; mark($('routes'), R.id); $('views').children[1].textContent = T(`Close to the ${R.id}`); stops.textContent = ''; delete stops.dataset.n
+  document.querySelector('h1')!.textContent = document.title = T({ oil: 'From the drill to the car', gas: 'From the drill to the flame', water: 'The water goes back down', jet: 'From the drill to the sky', diesel: 'From the drill to the ship' }[R.id])
+  document.body.dataset.route = R.id; mark($('routes'), R.id); $('views').children[1].textContent = T(NEAR[R.id]); stops.textContent = ''; delete stops.dataset.n
   R.stops.forEach((name, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T('Stop {n}: {name}', { n: i + 1, name: T(name) })); b.innerHTML = '<i></i><span></span>'; b.querySelector('span')!.textContent = T(name); b.onclick = () => goStop(i); li.append(b); stops.append(li) }); onRoute()
 }
 function goRoute(id: RouteId, stop = 0) { if (id !== R.id) { R = ROUTES[id]; jump = true; dress() } goStop(stop) }
@@ -117,7 +118,7 @@ if (renderer) {
   const tag = (t: Tag) => { const b = document.createElement(t.note ? 'button' : 'b'); b.textContent = T(t.text); if (t.water) b.className = 'water'; if (t.note) { const n = t.note; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => openNote(n, b) } b.style.display = 'none'; tagBox.append(b); return b }
   onRoute = () => {
     tagBox.textContent = ''; pool = R.tags.map((t) => tag(t))
-    mine = document.createElement('b'); mine.className = 'mine'; mine.textContent = T(`Your ${R.id}`); tagBox.append(mine); kickTags = R.id === 'oil' ? KICK_TAGS.map((t) => tag(t)) : []
+    mine = document.createElement('b'); mine.className = 'mine'; mine.textContent = T(MINE[R.id]); tagBox.append(mine); kickTags = R.id === 'oil' ? KICK_TAGS.map((t) => tag(t)) : []
   }
   // clicking the equipment itself opens the same note as its tag
   const ray = new THREE.Raycaster(), box = new THREE.Box3(), hit = new THREE.Vector3(); let down: [number, number] | null = null
