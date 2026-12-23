@@ -1,0 +1,25 @@
+{
+  "name": "kerogenix-engineering",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Kerogenix engineering workspace. Source for the built page in ../engineering/.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "licenses": "node scripts/licenses.mjs",
+    "browser": "NODE_PATH=$(npm root -g) node scripts/browser.mjs"
+  },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
