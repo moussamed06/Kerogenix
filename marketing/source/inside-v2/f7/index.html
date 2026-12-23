@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 07 · Sustainability</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 7: CO2 storage. Soft 3D toy diorama on 76 bpm (bar 3.158 s). */
+#root { background: #F2E4CC; }
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.co2 { white-space: nowrap; }
+.co2 sub { font-size: .56em; vertical-align: baseline; position: relative; top: .2em; letter-spacing: 0; margin-left: .02em; }
+.hl { position: absolute; left: 120px; width: 780px; font-weight: 800; letter-spacing: -0.045em; line-height: .98; color: var(--ink); }
+.hl .w { transform-origin: 50% 60%; }
+#hook { top: 372px; font-size: 138px; line-height: .92; }
+#t1, #t2, #t3 { top: 372px; font-size: 74px; }
+#t2b { top: 372px; font-size: 74px; }
+#lead { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#lead g { opacity: 0; }
+.hl .bl { color: var(--blue); }
+.hl .mono { font-family: 'Kx Mono', monospace; font-weight: 500; letter-spacing: -0.02em; }
+.lab { position: absolute; left: 0; top: 0; }
+.lab .in { display: flex; align-items: center; gap: 18px; background: var(--paper); border-radius: 24px; padding: 8px 26px 8px 8px; transform-origin: 0 50%; opacity: 0; }
+.lab .num { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--blue); color: var(--paper); font: 500 32px 'Kx Mono', monospace; display: flex; align-items: center; justify-content: center; }
+.lab .lt { font-weight: 800; font-size: 32px; letter-spacing: .01em; line-height: 1.05; white-space: nowrap; }
+.lab .ls { font-weight: 600; font-size: 28px; color: var(--mute); line-height: 1.15; white-space: nowrap; margin-top: 2px; }
+#lab3 .ls { white-space: normal; width: 250px; }
+#ending .endline .co2 sub { font-size: .56em; }
+.lab .co2 sub { font-size: .88em; top: .16em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div class="kicker" id="kick">07 / 07 · SUSTAINABILITY</div>
+
+  <!-- 0 · hook (0 - 2.4 s) -->
+  <div id="hook" class="hl"><span class="w">Where</span> <span class="w">can</span><br><span class="w"><span class="co2">CO<sub>2</sub></span></span> <span class="w bl">go?</span></div>
+
+  <!-- 1 · capture, pipe, inject -->
+  <div id="t1" class="hl"><span class="w p1">Capture</span> <span class="w p1"><span class="co2">CO<sub>2</sub>,</span></span> <span class="w p2">pipe</span> <span class="w p2">it,</span><br><span class="w p3">inject</span> <span class="w p3">it</span> <span class="w p3">into</span> <span class="w p3">rock</span><br><span class="w p3">deep</span> <span class="w p3 bl">underground.</span></div>
+
+  <!-- 2 · the seal -->
+  <div id="t2" class="hl"><span class="w">Under</span> <span class="w">a</span> <span class="w">tight</span> <span class="w">caprock,</span><br><span class="w">the</span> <span class="w"><span class="co2">CO<sub>2</sub></span></span> <span class="w">cannot</span> <span class="w">rise.</span></div>
+  <div id="t2b" class="hl"><span class="w">It</span> <span class="w">spreads</span><br><span class="w">under</span> <span class="w">the</span> <span class="w bl">seal.</span></div>
+
+  <!-- 3 · offshore -->
+  <div id="t3" class="hl"><span class="w">Sleipner,</span> <span class="w">offshore</span><br><span class="w">Norway,</span> <span class="w">has</span> <span class="w">stored</span><br><span class="w"><span class="co2">CO<sub>2</sub></span></span> <span class="w">this</span> <span class="w">way</span><br><span class="w">since</span> <span class="w bl"><span class="mono">1996</span>.</span></div>
+
+  <svg id="lead" viewBox="0 0 1080 1920"><g id="ld1"><line id="leadL1" x1="0" y1="0" x2="0" y2="0" stroke="#111111" stroke-width="3" stroke-linecap="round"/><circle id="leadC1" cx="0" cy="0" r="7" fill="#111111"/></g><g id="ld2"><line id="leadL2" x1="0" y1="0" x2="0" y2="0" stroke="#F4EEE3" stroke-width="3" stroke-linecap="round"/><circle id="leadC2" cx="0" cy="0" r="7" fill="#111111" stroke="#F4EEE3" stroke-width="3"/></g><g id="ld3"><line id="leadL3" x1="0" y1="0" x2="0" y2="0" stroke="#111111" stroke-width="3" stroke-linecap="round"/><circle id="leadC3" cx="0" cy="0" r="7" fill="#111111"/></g><g id="ld4"><line id="leadL" x1="0" y1="0" x2="0" y2="0" stroke="#0007CB" stroke-width="5" stroke-linecap="round"/><circle id="leadC" cx="0" cy="0" r="11" fill="#0007CB"/></g></svg>
+  <!-- numbered labels from the site's drawing; placed on their layers every frame -->
+  <div class="lab" id="lab1"><div class="in"><div class="num">1</div><div><div class="lt">OVERBURDEN</div><div class="ls">layers above the store</div></div></div></div>
+  <div class="lab" id="lab2"><div class="in"><div class="num">2</div><div><div class="lt">CAPROCK</div><div class="ls">tight seal</div></div></div></div>
+  <div class="lab" id="lab3"><div class="in"><div class="num">3</div><div><div class="lt">SALINE AQUIFER</div><div class="ls">porous rock full of salty water</div></div></div></div>
+  <div class="lab" id="lab4"><div class="in"><div class="num">4</div><div><div class="lt"><span class="co2">CO<sub>2</sub></span> PLUME</div><div class="ls">spreads under the seal</div></div></div></div>
+</div>
+</div>
+<script type="module">
+import { THREE, stage, M, COL, rbox, cyl, ball, tube, ground, camPath, squash, clamp, lerp, ease, easeOut, easeInOut, backOut, seg } from './assets/kit/kx3d.js';
+const { $, $$, grid, buildEnding, playEnding, grain } = KX;
+const G = grid(76), b = G.b, B = G.B;          // bar = 3.158 s
+const BODY = 2.4, END = 26.0;
+const root = $('#root');
+buildEnding(root, 'How engineers keep\nCO<sub>2</sub> under a seal.');
+$$('#ending .endline .w').forEach(w => { if (w.innerHTML.includes('<sub>')) w.classList.add('co2'); });
+grain(root);
+
+// ---------------------------------------------------------------- 3D world
+const S = stage(document.getElementById('gl'), { fov: 34, fogNear: 60, fogFar: 160, shadowSize: 9, key: 2.5, fill: 1.05 });
+const { scene, cam } = S;
+S.key.shadow.normalBias = 0.05; S.key.shadow.bias = -0.0008;   // steadier shadow edges on the block's side faces
+S.key.position.set(-7, 13, 11);
+ground(scene, COL.sand, 400, -5.05);
+
+const W = 7.6, D = 3.6, BEV = 0.06;
+S.key.color.set('#ffe4c4'); // a touch less warm, so earth colours stay clear of the oil orange
+const cool = (hex, k = 0.3) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; return '#' + c.map(v => Math.round(v + (l - v) * k).toString(16).padStart(2, '0')).join(''); };
+const dome = x => Math.exp(-Math.pow((x - 1.6) / 1.8, 2));       // gentle anticline, crest at x = 1.6
+const L = {
+  grass: x => 0, soil: x => -0.2,
+  o1: x => -0.98 + 0.25 * dome(x),                                 // between the two overburden layers
+  capTop: x => -1.85 + 0.5 * dome(x), capBot: x => -2.35 + 0.5 * dome(x),
+  aqBot: x => -4.0 + 0.25 * dome(x), base: x => -4.5,
+};
+const WX = 0.6;                    // the injection well
+const YCWC = -2.2;                 // level of the CO2-water contact once the dome is full
+
+// a canvas texture of pores holding salty water (deterministic dots)
+function poreTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = cool(COL.res, 0.45); g.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < 22; k++) {
+    let h = (k * 2654435761) >>> 0; const x = (h % 256); h = (h * 1597334677) >>> 0; const y = (h % 256); h = (h * 362437) >>> 0; const r = 6 + (h % 7);
+    g.fillStyle = cool('#C7A06A', 0.45); g.beginPath(); g.arc(x, y, r + 3, 0, 7); g.fill();
+    g.fillStyle = COL.water; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.9, 0.9); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function layer(top, bot, color, map) {
+  // the bevel grows the outline by BS; inset top and bottom by a hair more so neighbouring layers meet without overlapping (no z-fighting on the side faces)
+  const n = 56, sh = new THREE.Shape(), BS = BEV * 0.7, IN = BS + 0.004;
+  for (let k = 0; k <= n; k++) { const x = -W / 2 + W * k / n; k ? sh.lineTo(x, bot(x) + IN) : sh.moveTo(x, bot(x) + IN); }
+  for (let k = n; k >= 0; k--) { const x = -W / 2 + W * k / n; sh.lineTo(x, top(x) - IN); }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: D - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BS, bevelSegments: 3, steps: 1 });
+  const mat = new THREE.MeshStandardMaterial({ color: map ? '#ffffff' : color, roughness: 0.82, metalness: 0, map: map || null });
+  const m = new THREE.Mesh(g, mat); m.position.z = -(D - BEV); m.castShadow = false; m.receiveShadow = true; scene.add(m); return m;
+}
+const block = new THREE.Group(); scene.add(block);
+const grassLayer = layer(L.grass, L.soil, COL.grass);
+layer(L.soil, L.o1, cool(COL.soil, 0.55));
+layer(L.o1, L.capTop, COL.lime);
+layer(L.capTop, L.capBot, COL.seal);
+layer(L.capBot, L.aqBot, COL.res, poreTex());
+layer(L.aqBot, L.base, cool(COL.clay, 0.6));
+// the layers do not shadow each other (their bevels made jagged lines on the side faces); one hidden box, inset a little, casts the block's shadow
+const caster = new THREE.Mesh(new THREE.BoxGeometry(W - 0.1, 4.4, D - 0.1), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+caster.position.set(0, -2.25, -D / 2); caster.castShadow = true; caster.receiveShadow = false; scene.add(caster);
+const plinth = rbox(W + 0.7, 0.5, D + 0.7, COL.white, 0.2); plinth.position.set(0, -4.78, -D / 2); scene.add(plinth);
+
+// --- the capture plant on the surface (no logos, no faces)
+const PS = 0.78, plant = new THREE.Group(); plant.position.set(-1.7, 0.02, -1.9); scene.add(plant);
+const hall = rbox(1.5, 0.8, 1.1, COL.white, 0.16); hall.position.set(-0.35, 0.4, 0); plant.add(hall);
+const roof = rbox(1.6, 0.14, 1.2, COL.sand, 0.07); roof.position.set(-0.35, 0.84, 0); plant.add(roof);
+const stack = cyl(0.15, 0.19, 1.2, COL.steelLight, 32); stack.position.set(-0.8, 0.6, -0.25); plant.add(stack);
+const stackCap = cyl(0.19, 0.19, 0.12, COL.steel, 32); stackCap.position.set(-0.8, 1.22, -0.25); plant.add(stackCap);
+const column = new THREE.Group(); column.position.set(0.75, 0, 0.15); plant.add(column);   // the capture column
+const colBody = cyl(0.3, 0.32, 1.1, COL.sand, 40); colBody.position.y = 0.55; column.add(colBody);
+const colTop = ball(0.3, COL.sand); colTop.scale.set(1, 0.55, 1); colTop.position.y = 1.1; column.add(colTop);
+const colBand = cyl(0.33, 0.33, 0.1, COL.blue, 40, M.satin(COL.blue)); colBand.position.y = 0.78; column.add(colBand);
+const duct = tube([[-0.8, 0.95, -0.25], [-0.2, 1.08, -0.1], [0.5, 1.02, 0.15]], 0.07, COL.steelLight); plant.add(duct);
+// pipe: from the column foot to the wellhead at the front edge
+const PIPE = new THREE.CatmullRomCurve3([[-1.0, 0.14, -1.72], [-0.3, 0.14, -1.6], [0.35, 0.16, -0.9], [0.6, 0.16, -0.35], [0.6, 0.42, -0.02]].map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.2);
+const pipe = new THREE.Mesh(new THREE.TubeGeometry(PIPE, 96, 0.075, 16, false), M.satin(COL.steelLight)); pipe.castShadow = pipe.receiveShadow = true; scene.add(pipe);
+const pipeIdx = pipe.geometry.index.count;
+const whead = new THREE.Group(); whead.position.set(WX, 0, 0); scene.add(whead);
+const wh1 = cyl(0.17, 0.2, 0.36, COL.steel, 32); wh1.position.y = 0.18; whead.add(wh1);
+const wh2 = cyl(0.12, 0.12, 0.3, COL.steelLight, 32); wh2.position.y = 0.5; whead.add(wh2);
+const wh3 = ball(0.13, COL.steel); wh3.position.y = 0.68; whead.add(wh3);
+
+// --- the well: casing, cement sheath through the overburden and the caprock, perforated liner in the aquifer
+function downCyl(r, len, color, mat) { const m = cyl(r, r, len, color, 32, mat); m.geometry.translate(0, -len / 2, 0); return m; }
+const capBotW = L.capBot(WX), WBOT = -3.55;
+const cement = downCyl(0.17, -(capBotW - 0.12), COL.cement); cement.position.set(WX, 0, 0); scene.add(cement);
+const casing = downCyl(0.105, -WBOT, COL.steelLight, M.metal(COL.steelLight)); casing.position.set(WX, 0, 0); scene.add(casing);
+const perfs = [];
+for (let k = 0; k < 4; k++) { const p = cyl(0.13, 0.13, 0.05, COL.steel, 24); p.position.set(WX, -2.9 - k * 0.17, 0); scene.add(p); perfs.push(p); }
+const bit = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.32, 24), M.satin(COL.orange)); bit.rotation.x = Math.PI; scene.add(bit);
+
+// --- CO2: pale grey-blue soft blobs
+const co2Mat = new THREE.MeshStandardMaterial({ color: COL.co2, roughness: 0.42, metalness: 0, transparent: true, opacity: 0.93 });
+const co2MatSoft = new THREE.MeshStandardMaterial({ color: COL.co2, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.82, depthWrite: false });
+const sph = new THREE.SphereGeometry(1, 32, 20);
+const mk = (mat, shadow = true) => { const m = new THREE.Mesh(sph, mat); m.castShadow = shadow; m.receiveShadow = true; m.visible = false; scene.add(m); return m; };
+const puffs = Array.from({ length: 11 }, () => mk(co2MatSoft, false));      // what leaves the stack in the hook
+const packets = Array.from({ length: 10 }, () => mk(co2Mat));              // CO2 travelling down the pipe and the well
+const risers = Array.from({ length: 8 }, () => mk(co2Mat));                // blobs rising through the aquifer
+const PLX = []; for (let x = -0.3; x <= 3.1001; x += 0.12) PLX.push(x);
+const plume = PLX.map(() => mk(co2Mat));                                   // the plume under the seal
+
+// --- offshore: sea on top and a simple rounded platform
+const sea = rbox(W + 0.06, 1.25, D + 0.06, COL.water, 0.1, new THREE.MeshStandardMaterial({ color: COL.water, roughness: 0.35, metalness: 0.02, emissive: COL.water, emissiveIntensity: 0.12 }));
+sea.geometry.translate(0, 1.25 / 2, 0); sea.position.set(0, 0.0, -D / 2 + 0.03); sea.scale.y = 0.001; sea.visible = false; scene.add(sea);
+const plat = new THREE.Group(); plat.position.set(WX, 0, -0.62); scene.add(plat); plat.visible = false;
+[[-0.62, 0.57], [0.62, 0.57], [-0.62, -0.5], [0.62, -0.5]].forEach(([x, z]) => { const l = cyl(0.1, 0.12, 2.05, COL.steelLight, 24); l.position.set(x, 1.02, z); plat.add(l); });
+[[0, 0.6], [0, 1.2]].forEach(([x, y]) => { const r = rbox(1.36, 0.08, 0.08, COL.steelLight, 0.03); r.position.set(x, y, 0.57); plat.add(r); });
+const deck = rbox(1.8, 0.24, 1.55, COL.cement, 0.08); deck.position.y = 2.1; plat.add(deck);
+const modA = rbox(0.8, 0.5, 0.75, COL.white, 0.1); modA.position.set(-0.4, 2.46, -0.25); plat.add(modA);
+const modB = rbox(0.55, 0.36, 0.6, COL.sand, 0.08); modB.position.set(0.45, 2.4, -0.3); plat.add(modB);
+const tower = cyl(0.07, 0.2, 1.0, COL.steelLight, 20); tower.position.set(0.45, 2.98, 0.25); plat.add(tower);
+const helideck = cyl(0.42, 0.42, 0.07, COL.blue, 36, M.satin(COL.blue)); helideck.position.set(-0.45, 2.75, -0.25); plat.add(helideck);
+const riser = downCyl(0.105, 2.1, COL.steelLight, M.metal(COL.steelLight)); riser.position.set(0, 2.1, 0.62); plat.add(riser);
+
+const GRASS_SEA = new THREE.Color(cool(COL.aq, 0.3));
+// ---------------------------------------------------------------- timing
+const T_CAPTURE = BODY, T_PIPE = B(1), T_DRILL = B(1) + b(1), T_DRILL_END = 5.6;
+const T_LAB = [B(2) + b(0.4), B(2) + b(1.4), B(2) + b(2.4), B(4) + b(1)];
+const T_INJ = 8.45, T_HIT = B(3);             // first blob reaches the seal on the bar line
+const T_OFF = 17.2, T_SEA = 17.6, T_LAND = B(6);
+const PATH_A = 1.25, PATH_B = 1.9;            // seconds along the pipe, then down the well
+const DOWN_TOP = 0.42, DOWN_BOT = -3.05;
+
+const hash = k => { let h = (k * 2654435761) >>> 0; h ^= h >>> 15; h = (h * 2246822519) >>> 0; h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+const V = new THREE.Vector3();
+const set = (m, x, y, z, sx, sy = sx, sz = sx) => { if (sx <= 0.002) { m.visible = false; return; } m.visible = true; m.position.set(x, y, z); m.scale.set(sx, sy, sz); };
+
+let curDD = 0;
+const drillDepth = t => -WBOT * easeInOut(seg(t, T_DRILL, T_DRILL_END));
+function plumeFill(t) { return easeInOut(seg(t, T_HIT, 15.6)); }
+
+// a packet of CO2 at time u after it left the column; onshore path = pipe then well, offshore path = riser then well
+function packetAt(m, u, off, k) {
+  const r = 0.135 * (off ? 1 : 1);
+  if (!off) {
+    if (u < PATH_A) { PIPE.getPointAt(clamp(u / PATH_A), V); const s = easeOut(seg(u, 0, 0.2)); set(m, V.x, V.y, V.z, r * s); return; }
+    u -= PATH_A;
+  } else {
+    const top = 2.1 - 0.15; if (u < 0.7) { const y = lerp(top, 0.0, u / 0.7); const s = easeOut(seg(u, 0, 0.2)); set(m, WX, y, 0, r * s); return; } u -= 0.7;
+  }
+  if (u < PATH_B) {
+    const y = lerp(off ? 0.0 : DOWN_TOP, DOWN_BOT, easeInOut(u / PATH_B) * 0.25 + (u / PATH_B) * 0.75);
+    if (-y > curDD + 0.05) { m.visible = false; return; }
+    const s = 1 - easeInOut(seg(u, PATH_B - 0.25, PATH_B)) * 0.7;
+    set(m, WX, y, 0, r * s, r * s * 1.12, r * s); return;
+  }
+  m.visible = false;
+}
+
+function renderAt(t) {
+  if (t > END + 0.75) return;                  // the ending card covers the frame
+
+  // ---- camera: orbit and push in, then pull back for the offshore view
+  camPath(cam, [
+    [0.0, [10.8, 5.2, 23.4], [0.4, -0.35, -1.6]],
+    [2.4, [9.8, 4.6, 22.8], [0.4, -0.45, -1.5]],
+    [6.3, [5.0, 2.4, 21.6], [0.2, -1.45, -1.2]],
+    [9.47, [3.8, 1.8, 20.6], [0.35, -1.72, -1.0]],
+    [15.8, [2.6, 1.4, 20.3], [0.55, -1.78, -0.9]],
+    [17.4, [2.4, 1.5, 20.4], [0.55, -1.7, -0.9]],
+    [19.6, [-8.6, 6.6, 24.2], [0.5, 0.55, -1.6]],
+    [26.0, [-4.4, 5.6, 24.6], [0.6, 0.45, -1.6]],
+  ], t);
+  S.key.target.position.set(0, -2, -1.6);
+  // during the labels (6-17 s) the block slides right on screen so the labels leave the well and the plume clear
+  const vo = SHIFT * (easeInOut(seg(t, 6.0, 7.2)) - easeInOut(seg(t, 16.9, 17.9)));
+  if (vo > 0.5) cam.setViewOffset(1080, 1920, -vo, 0, 1080, 1920); else cam.clearViewOffset();
+
+  // ---- plant (gulps the puffs at 2.4-3.0, sinks away for the offshore view)
+  const gone = easeInOut(seg(t, T_OFF, T_OFF + 0.7));
+  const lift = Math.sin(Math.PI * seg(t, T_OFF - 0.15, T_OFF + 0.2)) * 0.08;
+  const [gy, gx] = squash(t, 3.0, 0.22, 0.5);
+  column.scale.set(gx, gy, gx);
+  plant.visible = gone < 0.999; plant.scale.set(PS * (1 - gone * 0.4 + lift), PS * (Math.max(0.001, 1 - gone) + lift), PS * (1 - gone * 0.4 + lift));
+  whead.visible = gone < 0.999; whead.scale.setScalar(Math.max(0.001, 1 - gone));
+
+  // pipe grows from the column to the wellhead, retracts for the offshore view
+  const pg = easeInOut(seg(t, T_PIPE, T_PIPE + 0.75)) * (1 - easeInOut(seg(t, T_OFF - 0.1, T_OFF + 0.5)));
+  pipe.visible = pg > 0.002; pipe.geometry.setDrawRange(0, Math.floor(pg * 96) * 16 * 6);
+
+  // well drills down: orange bit at the tip while drilling
+  const dd = drillDepth(t); curDD = dd;
+  casing.visible = dd > 0.01; casing.scale.y = Math.max(0.001, dd / -WBOT);
+  const cl = -(capBotW - 0.12); cement.visible = dd > 0.3; cement.scale.y = Math.max(0.001, Math.min(dd - 0.15, cl) / cl);
+  perfs.forEach((p, k) => { const on = easeOut(seg(dd, 2.95 + k * 0.17, 3.1 + k * 0.17)); p.visible = on > 0.01; p.scale.set(on, 1, on); });
+  const bitOn = seg(t, T_DRILL - 0.1, T_DRILL + 0.1) * (1 - seg(t, T_DRILL_END, T_DRILL_END + 0.3));
+  bit.visible = bitOn > 0.01; bit.scale.setScalar(Math.max(0.01, bitOn)); bit.position.set(WX, -dd - 0.1, 0); bit.rotation.y = t * 9;
+
+  // ---- puffs leaving the stack (hook) and getting pulled into the capture column (2.4 - 3.0)
+  const stackTop = new THREE.Vector3(-1.7 - 0.8 * PS, 1.32 * PS, -1.9 - 0.25 * PS), inlet = new THREE.Vector3(-1.7 + 0.75 * PS, 1.2 * PS, -1.9 + 0.15 * PS);
+  puffs.forEach((m, k) => {
+    // puff k left the stack at s; it rises, drifts and grows; at 2.4 it stops and is drawn into the column
+    const s = -3.0 + k * 0.5, u = Math.max(0, Math.min(t, T_CAPTURE) - s);
+    if (Math.min(t, T_CAPTURE) < s) { m.visible = false; return; }
+    const x = stackTop.x + 1.0 * u + 0.08 * Math.sin(u * 2.4 + k), y = stackTop.y + 0.42 * u + 0.05 * Math.sin(u * 3 + k), z = stackTop.z + 0.5 * u;
+    const r = (0.09 + 0.12 * Math.sqrt(u)) * (1 - easeInOut(seg(u, 1.9, 2.8))) * easeOut(seg(u, 0, 0.3));
+    const pull = easeInOut(seg(t, T_CAPTURE + k * 0.035, T_CAPTURE + 0.55 + k * 0.035));
+    const shrink = 1 - easeInOut(seg(pull, 0.6, 1));
+    set(m, lerp(x, inlet.x, pull), lerp(y, inlet.y, pull), lerp(z, inlet.z, pull), r * shrink * (1 - 0.3 * pull), r * shrink * (1 - 0.3 * pull) * 0.86, r * shrink * (1 - 0.3 * pull));
+  });
+
+  // ---- packets: onshore stream 3.4 - 16.9, offshore stream 19.3 - 25.6 (one every 0.62 s)
+  packets.forEach((m, j) => {
+    m.visible = false;
+    for (let k = j; k < 80; k += packets.length) {
+      const sOn = 3.45 + k * 0.62, sOff = 19.35 + k * 0.62;
+      if (sOn < 16.7 && t >= sOn && t < sOn + PATH_A + PATH_B) { packetAt(m, t - sOn, false, k); if (t > T_OFF - 0.1) m.visible = false; break; }
+      if (sOff < 25.6 && t >= sOff && t < sOff + 0.7 + PATH_B) { packetAt(m, t - sOff, true, k); break; }
+    }
+  });
+
+  // ---- blobs rising from the perforations to the seal, then sliding up-dip to the crest
+  const yPerf = -3.25, xHit = WX;
+  risers.forEach((m, j) => {
+    m.visible = false;
+    for (let k = j; k < 64; k += risers.length) {
+      const s = T_INJ + k * 0.46; if (s > 25.4) break;
+      const u = t - s; if (u < 0 || u > 2.6) continue;
+      const rise = 1.0, r0 = 0.15 + 0.05 * hash(k);
+      const yHit = L.capBot(xHit) - r0 * 0.75;
+      if (u < rise) {
+        const v = easeInOut(u / rise) * 0.35 + (u / rise) * 0.65;
+        const side = (k % 2 ? 1 : -1) * 0.27, y = lerp(yPerf, yHit, v), x = xHit + side * (0.6 + 0.4 * v) + 0.06 * Math.sin(u * 7 + k);
+        const g = easeOut(seg(u, 0, 0.25));
+        set(m, x, y, 0.05, r0 * g * 0.92, r0 * g * 1.14, r0 * g * 0.8);
+      } else {
+        const w = u - rise, xt = 1.0 + 1.9 * hash(k + 7);
+        const [qy, qx] = squash(w, 0, 0.32, 0.45);
+        const x0 = xHit + (k % 2 ? 1 : -1) * 0.27, v = easeInOut(seg(w, 0.1, 1.5)), x = lerp(x0, xt, v);
+        const sh = 1 - easeInOut(seg(w, 0.9, 1.6));
+        const ry = r0 * 0.62 * qy * sh, rx = r0 * 1.25 * qx * sh;
+        set(m, x, L.capBot(x) - ry * 0.95, 0.03, rx, ry, r0 * 0.8 * sh);
+      }
+      break;
+    }
+  });
+
+  // ---- the plume under the seal: fills the dome down to a level contact, with a thin tongue beyond
+  const fill = plumeFill(t);
+  plume.forEach((m, j) => {
+    const x = PLX[j], top = L.capBot(x);
+    if (top < YCWC + 0.03) { m.visible = false; return; }   // outside the dome's closure: no CO2 there
+    const dist = x >= xHit ? (x - xHit) * 0.75 : (xHit - x) * 1.6;
+    const on = backOut(seg(t, T_HIT + 0.35 + dist * 1.05, T_HIT + 1.35 + dist * 1.05), 1.4);
+    if (on <= 0.001) { m.visible = false; return; }
+    const full = Math.max(0.09, top - YCWC);
+    const thick = lerp(0.09, full, fill) * Math.min(1, on);
+    const ry = thick * 0.5 + 0.03, rx = 0.42 * on;
+    set(m, x, top - ry + 0.02, -0.02, rx, ry, 0.12 * Math.min(1, on));
+  });
+
+  // the green band turns to seabed sand as the sea comes up
+  grassLayer.material.color.set(COL.grass).lerp(GRASS_SEA, easeInOut(seg(t, T_SEA, T_SEA + 0.8)));
+
+  // ---- offshore: the sea rises over the block, the platform drops in and settles on the bar line
+  const sr = seg(t, T_SEA, T_SEA + 1.1);
+  sea.visible = sr > 0.001; sea.scale.y = Math.max(0.001, backOut(sr, 1.2));
+  const drop = seg(t, T_LAND - 0.85, T_LAND);
+  plat.visible = drop > 0;
+  const [py, px] = squash(t, T_LAND, 0.16, 0.6);
+  plat.position.y = (1 - drop * drop) * 4.6; plat.scale.set(px, drop < 1 ? 1.06 : py, px);
+
+  S.render();
+
+  // ---- labels follow their layers on screen
+  // the four labels make one column that must end above 1248 px: each sits on its layer where it can
+  const els = [1, 2, 3, 4].map(n => LAB[n] || (LAB[n] = document.getElementById('lab' + n)));
+  const hs = els.map(e => e.offsetHeight || 74), GAP = 6;
+  const max = [0, 0, 0, 1248 - hs[3]]; for (let k = 2; k >= 0; k--) max[k] = max[k + 1] - GAP - hs[k];
+  const ideal = [(L.soil(-3.35) + L.capTop(-3.35)) / 2, (L.capTop(-3.35) + L.capBot(-3.35)) / 2, L.capBot(-3.35) - 0.45].map((y, k) => projY(-3.35, y) - hs[k] / 2);
+  const ys = []; ys[0] = clamp(ideal[0], 300, max[0]);
+  ys[1] = clamp(ideal[1], ys[0] + hs[0] + GAP, max[1]);
+  ys[2] = clamp(ideal[2], ys[1] + hs[1] + GAP, max[2]);
+  ys[3] = Math.min(ys[2] + hs[2] + GAP, max[3]);
+  els.forEach((e, k) => { e.style.left = '120px'; e.style.top = ys[k].toFixed(1) + 'px'; });
+  const l4 = els[3], y4 = ys[3];
+  V.set(1.5, L.capBot(1.5) - 0.32, 0.25).project(cam);
+  const ex = (V.x + 1) / 2 * 1080, ey = (1 - V.y) / 2 * 1920, sx4 = 120 + (l4.offsetWidth || 400) - 6, sy4 = y4 + (l4.offsetHeight || 74) / 2;
+  const LL = document.getElementById('leadL'), LC = document.getElementById('leadC');
+  LL.setAttribute('x1', sx4.toFixed(1)); LL.setAttribute('y1', sy4.toFixed(1)); LL.setAttribute('x2', ex.toFixed(1)); LL.setAttribute('y2', ey.toFixed(1));
+  LC.setAttribute('cx', ex.toFixed(1)); LC.setAttribute('cy', ey.toFixed(1));
+  // leaders for labels 1-3: from each panel's right edge to its own layer
+  const lyY = [x => (L.soil(x) + L.capTop(x)) / 2, x => (L.capTop(x) + L.capBot(x)) / 2, x => L.capBot(x) - 0.5];
+  for (let k = 0; k < 3; k++) {
+    const px = 120 + (els[k].offsetWidth || 400) - 6, py = ys[k] + hs[k] / 2;
+    // start at x = -1.0 on the layer; slide right along it until the dot clears the panel (never past x = 0.15, left of the well)
+    let xw = -1.0; for (; xw < 0.15; xw += 0.05) { V.set(xw, lyY[k](xw), 0.25).project(cam); if ((V.x + 1) / 2 * 1080 >= px + 46) break; }
+    V.set(Math.min(xw, 0.15), lyY[k](Math.min(xw, 0.15)), 0.25).project(cam);
+    const qx = (V.x + 1) / 2 * 1080, qy = (1 - V.y) / 2 * 1920;
+    const ln = LEAD[k] || (LEAD[k] = [document.getElementById('leadL' + (k + 1)), document.getElementById('leadC' + (k + 1))]);
+    ln[0].setAttribute('x1', px.toFixed(1)); ln[0].setAttribute('y1', py.toFixed(1)); ln[0].setAttribute('x2', qx.toFixed(1)); ln[0].setAttribute('y2', qy.toFixed(1));
+    ln[1].setAttribute('cx', qx.toFixed(1)); ln[1].setAttribute('cy', qy.toFixed(1));
+  }
+}
+const LEAD = [];
+const LAB = {};
+const SHIFT = 100;
+function projY(x, y) { V.set(x, y, 0.1).project(cam); return (1 - V.y) / 2 * 1920; }
+// ---------------------------------------------------------------- words (GSAP, same clock)
+const tl = gsap.timeline({ paused: true });
+const wIn = (sel, t, st = 0.09) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)', y: 14 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.42, ease: 'power3.out', stagger: st }, t);
+const wOut = (sel, t) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.24, ease: 'power2.in', stagger: 0.03 }, t);
+
+// hook: on screen at frame 0, already landed
+tl.set('#hook .w', { opacity: 1 }, 0);
+wOut('#hook .w', 2.05);
+// 1 · each phrase lands with its action
+wIn('#t1 .p1', T_CAPTURE + 0.02);
+wIn('#t1 .p2', T_PIPE - 0.05);
+wIn('#t1 .p3', T_DRILL - 0.05, 0.11);
+wOut('#t1 .w', 6.85);
+// labels 1-3, one per beat
+[1, 2, 3].forEach((n, k) => tl.fromTo(`#lab${n} .in`, { opacity: 0, scale: 0.6, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 0.55, ease: 'back.out(1.8)' }, T_LAB[k]));
+// 2 · the seal
+wIn('#t2 .w', T_HIT + 0.12, 0.1);
+wOut('#t2 .w', B(4) - 0.3);
+wIn('#t2b .w', B(4) - 0.02, 0.1);
+tl.fromTo('#lab4 .in', { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.8)' }, T_LAB[3]);
+wOut('#t2b .w', 16.75);
+tl.fromTo('#ld4', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, T_LAB[3] + 0.2);
+tl.to('#ld4', { opacity: 0, duration: 0.25 }, 16.9);
+[1, 2, 3].forEach((n, k) => tl.fromTo(`#ld${n}`, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, T_LAB[k] + 0.2));
+tl.to(['#ld1', '#ld2', '#ld3'], { opacity: 0, duration: 0.25 }, 16.85);
+tl.to(['#lab1 .in', '#lab2 .in', '#lab3 .in', '#lab4 .in'], { opacity: 0, scale: 0.85, duration: 0.3, ease: 'power2.in', stagger: 0.05 }, 16.85);
+// the platform drops through the kicker's corner: step the kicker aside
+tl.to('#kick', { opacity: 0, duration: 0.2, ease: 'power2.in' }, 18.1);
+tl.to('#kick', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 18.9);
+// 3 · offshore
+wIn('#t3 .w', 19.45, 0.11);
+wOut('#t3 .w', 25.55);
+tl.to('#kick', { opacity: 0, duration: 0.3 }, END - 0.1);
+// ending
+playEnding(tl, END, { snap: false });
+tl.set({}, {}, 30);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+
+window.addEventListener('hf-seek', e => renderAt(e.detail.time));
+renderAt(0);
+</script>
+</body>
+</html>

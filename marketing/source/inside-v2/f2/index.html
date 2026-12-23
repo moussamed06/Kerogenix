@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 02 · The geology book</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 2: the free geology textbook. Flex motion design on 116 bpm. */
+.h { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: .86; white-space: nowrap; }
+#dot { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); left: 727px; top: 1049px; transform: scale(0); }
+.ticker { position: absolute; left: 0; white-space: nowrap; font-weight: 800; font-size: 96px; letter-spacing: -0.04em; color: var(--paper); opacity: .13; }
+#n21 { position: absolute; left: 96px; top: 330px; font-weight: 800; font-size: 760px; letter-spacing: -0.07em; line-height: .8; color: var(--paper); transform-origin: 0 0; }
+#chap { position: absolute; left: 112px; top: 950px; font-weight: 800; font-size: 150px; letter-spacing: -0.045em; color: var(--paper); transform-origin: 0 0; }
+#list { position: absolute; left: 120px; top: 600px; width: 800px; height: 700px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 620px, transparent 700px); }
+#rows { position: absolute; left: 0; top: 0; width: 800px; }
+.row { height: 80px; display: flex; align-items: baseline; gap: 22px; color: var(--paper); border-bottom: 2px solid rgba(244,238,227,.22); }
+.row .n { font: 500 32px 'Kx Mono', monospace; width: 54px; opacity: .8; }
+.row .t { font-weight: 700; font-size: 36px; letter-spacing: -0.025em; }
+.big { position: absolute; left: 96px; font-weight: 800; letter-spacing: -0.07em; line-height: .8; }
+.unit { position: absolute; left: 116px; font-weight: 800; font-size: 150px; letter-spacing: -0.045em; }
+.monoline { position: absolute; left: 120px; top: 1212px; font: 500 38px 'Kx Mono', monospace; }
+#spread { position: absolute; left: 160px; top: 1010px; width: 700px; height: 340px; perspective: 1800px; }
+#spread .base { position: absolute; inset: 0; }
+#spread .base i { position: absolute; top: 0; width: 350px; height: 340px; background: var(--paper); }
+#spread .base i:first-child { left: 0; } #spread .base i:last-child { right: 0; border-left: 4px solid var(--ink); }
+.page { position: absolute; left: 350px; top: 0; width: 350px; height: 340px; transform-origin: 0 50%; background: #FBF7EF; border-left: 4px solid var(--ink);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 38px, rgba(17,17,17,.16) 38px 44px); background-size: 270px 100%; background-repeat: no-repeat; background-position: 40px 40px; }
+.sq { position: absolute; width: 34px; height: 34px; background: var(--blue); border-radius: 6px; }
+.tb { position: absolute; width: 44px; height: 18px; border: 3px solid var(--paper); border-radius: 3px; }
+#sheet { position: absolute; left: 160px; top: 850px; width: 720px; height: 540px; background: #FBF7EF; border: 5px solid var(--ink); border-radius: 22px; padding: 46px 50px; }
+#sheet .q { font: 500 34px 'Kx Mono', monospace; margin-bottom: 26px; }
+#sheet .opt { display: flex; align-items: center; gap: 24px; height: 84px; font-weight: 700; font-size: 44px; }
+#sheet .box { width: 52px; height: 52px; border: 5px solid var(--ink); border-radius: 10px; position: relative; }
+#sheet svg { position: absolute; left: -6px; top: -14px; }
+.chip { position: absolute; top: 820px; width: 330px; height: 280px; border: 8px solid var(--paper); border-radius: 36px; color: var(--paper);
+  font: 500 170px 'Kx Mono', monospace; display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em; }
+#swap { position: absolute; left: 0; width: 1080px; top: 1150px; text-align: center; font: 500 110px 'Kx Mono', monospace; color: var(--paper); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on" data-motion-blur-events="on">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+
+  <!-- 0 · hook, one bar: one phrase per beat -->
+  <section id="s0" class="scene bg-paper">
+    <div class="kicker">02 / 07 · THE GEOLOGY BOOK</div>
+    <div id="h0" class="h" style="top:400px;font-size:160px">A full</div>
+    <div id="h1" class="h" style="top:556px;font-size:160px">geology</div>
+    <div id="h2" class="h" style="top:712px;font-size:160px">textbook.</div>
+    <div id="h3" class="h blue" style="top:880px;font-size:300px">Free.</div>
+    <div id="dot"></div>
+  </section>
+
+  <!-- 1 · 21 chapters -->
+  <section id="s1" class="scene bg-blue">
+    <div id="tk1" class="ticker" style="top:250px"></div>
+    <div id="tk2" class="ticker" style="top:1560px"></div>
+    <div id="n21">21</div>
+    <div id="chap">chapters</div>
+    <div id="list"><div id="rows"></div></div>
+  </section>
+
+  <!-- 2 · pages, figures, tables -->
+  <section id="s2a" class="scene bg-ink">
+    <div id="n509" class="big on-ink" style="top:330px;font-size:480px">0</div>
+    <div class="unit on-ink" style="top:740px" id="u509">pages</div>
+    <div id="spread"><div class="base"><i></i><i></i></div></div>
+  </section>
+  <section id="s2b" class="scene bg-paper">
+    <div id="n76" class="big ink" style="top:320px;font-size:600px">0</div>
+    <div class="unit ink" style="top:830px" id="u76">figures</div>
+    <div id="squares" class="abs" style="left:120px;top:1040px;width:800px;height:240px"></div>
+  </section>
+  <section id="s2c" class="scene bg-blue">
+    <div id="n150" class="big on-ink" style="top:330px;font-size:480px">0</div>
+    <div class="unit on-ink" style="top:740px" id="u150">tables</div>
+    <div id="tables" class="abs" style="left:120px;top:930px;width:800px;height:260px"></div>
+    <div id="sum" class="monoline on-ink">509 pages, 76 figures, 150 tables.</div>
+  </section>
+
+  <!-- 3 · exercises with answer keys -->
+  <section id="s3" class="scene bg-paper">
+    <div id="e0" class="h" style="top:330px;font-size:128px">Exercises</div>
+    <div id="e1" class="h" style="top:454px;font-size:128px">with answer</div>
+    <div id="e2" class="h blue" style="top:578px;font-size:128px">keys.</div>
+    <div id="sheet">
+      <div class="q">ANSWER KEY</div>
+      <div class="opt"><div class="box"></div><span>A</span></div>
+      <div class="opt"><div class="box"><svg width="80" height="80" viewBox="0 0 80 80"><path id="tick" d="M12 42 L28 58 L58 14" fill="none" stroke="#0007CB" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>B</span></div>
+      <div class="opt"><div class="box"></div><span>C</span></div>
+      <div class="opt"><div class="box"></div><span>D</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · English–French glossary -->
+  <section id="s4" class="scene bg-blue">
+    <div id="g0" class="h on-ink" style="top:330px;font-size:124px">An English–</div>
+    <div id="g1" class="h on-ink" style="top:456px;font-size:124px">French</div>
+    <div id="g2" class="h on-ink" style="top:582px;font-size:124px">glossary.</div>
+    <div id="en" class="chip" style="left:120px">EN</div>
+    <div id="fr" class="chip" style="left:560px">FR</div>
+  </section>
+
+  <!-- 5 · free -->
+  <section id="s5" class="scene bg-ink">
+    <div id="f0" class="h on-ink" style="top:400px;font-size:160px">The whole</div>
+    <div id="f1" class="h on-ink" style="top:556px;font-size:160px">textbook.</div>
+    <div id="f2" class="h on-ink" style="top:760px;font-size:320px">Free.</div>
+  </section>
+</div>
+</div>
+<script>
+const { $, $$, grid, camera, beats, slam, rise, out, cut, count, wipe, words, letters, buildEnding, playEnding, register, grain } = KX;
+const G = grid(116), b = G.b, B = G.B, END = B(13);
+const root = $('#root');
+buildEnding(root, 'From source rock\nto reservoir,\nchapter by chapter.');
+grain(root);
+
+const CH = [['01', 'Introduction to Petroleum Geology'], ['02', 'Sedimentary Basins and Tectonics'], ['03', 'Origin and Maturation of Hydrocarbons'],
+  ['04', 'The Petroleum System and Events Chart'], ['05', 'Sedimentary Rocks and Reservoirs'], ['06', 'Depositional Environments and Facies'],
+  ['07', 'Stratigraphy and Correlation'], ['08', 'Structural Geology and Traps'], ['09', 'Migration and Accumulation'], ['10', 'Petroleum Geochemistry'],
+  ['11', 'The Exploration Workflow'], ['12', 'Seismic Data and Interpretation'], ['13', 'Prospect Evaluation'], ['14', 'Geological Preparation of a Well'],
+  ['15', 'Drilling Fundamentals for Geologists'], ['16', 'Mud Logging and Wellsite Monitoring'], ['17', 'Sampling and Description'], ['18', 'Well Logs and Integration'],
+  ['19', 'Reports and Data'], ['20', 'HSE and Responsibilities'], ['21', 'Case Studies']];
+$('#rows').innerHTML = CH.map(([n, t]) => `<div class="row"><span class="n">${n}</span><span class="t">${t}</span></div>`).join('');
+const tick1 = CH.slice(0, 11).map(c => c[1]).join('  ·  '), tick2 = CH.slice(10).map(c => c[1]).join('  ·  ');
+$('#tk1').textContent = tick1 + '  ·  ' + tick1; $('#tk2').textContent = tick2 + '  ·  ' + tick2;
+// page flips, 76 squares, 150 table marks
+for (let k = 0; k < 8; k++) { const p = document.createElement('div'); p.className = 'page'; p.style.zIndex = 20 - k; $('#spread').appendChild(p); }
+for (let k = 0; k < 76; k++) { const s = document.createElement('div'); s.className = 'sq'; s.style.left = (k % 19) * 42 + 'px'; s.style.top = Math.floor(k / 19) * 42 + 'px'; $('#squares').appendChild(s); }
+for (let k = 0; k < 150; k++) { const s = document.createElement('div'); s.className = 'tb'; s.style.left = (k % 15) * 52 + 'px'; s.style.top = Math.floor(k / 15) * 26 + 'px'; $('#tables').appendChild(s); }
+
+const tl = gsap.timeline({ paused: true });
+const punches = [], shakes = [];
+
+// ---- 0 · hook (bar 0) ----
+cut(tl, '#s0', 0, B(1));
+tl.fromTo('#h0', { scale: 1.12, transformOrigin: '0% 80%' }, { scale: 1, duration: b(1), ease: 'power2.out' }, 0);
+gsap.set(['#h1', '#h2', '#h3'], { opacity: 0.4 });
+[b(0.5), b(1), b(2) - 0.06].forEach((t, k) => { const s = ['#h1', '#h2', '#h3'][k]; tl.fromTo(s, { opacity: 0.4, scale: k === 2 ? 1.6 : 1.3, rotation: k % 2 ? 4 : -4, transformOrigin: '0% 80%' }, { opacity: 1, scale: 1, rotation: 0, duration: 0.24, ease: 'back.out(2.4)', immediateRender: false }, t); shakes.push([t + 0.12, k === 2 ? 22 : 12]); });
+tl.to(['#h0', '#h1', '#h2'], { x: -40, duration: b(4), ease: 'none' }, 0);
+tl.fromTo('#dot', { scale: 0 }, { scale: 50, duration: 0.25, ease: 'expo.in', immediateRender: false }, B(1) - 0.25);
+
+// ---- 1 · 21 chapters (bars 1-3) ----
+cut(tl, '#s1', B(1), B(4));
+slam(tl, '#n21', B(1), { from: 3.2, rot: -8, d: 0.28, ease: 'back.out(1.8)' });
+shakes.push([B(1) + 0.1, 30]);
+rise(tl, letters($('#chap')), b(5) - 0.04, { stagger: 0.028, d: 0.3 });
+tl.fromTo('#tk1', { x: 0 }, { x: -2600, duration: B(3), ease: 'none' }, B(1));
+tl.fromTo('#tk2', { x: -2600 }, { x: 0, duration: B(3), ease: 'none' }, B(1));
+tl.to(['#tk1', '#tk2'], { opacity: 0, duration: 0.25 }, B(2) - 0.2);
+// bar 2: the number flies up into a corner, the list of chapters rolls
+tl.to('#n21', { scale: 0.34, x: 2, y: -60, duration: 0.36, ease: 'expo.inOut' }, B(2) - 0.18);
+tl.to('#chap', { scale: 0.62, x: 276, y: -560, duration: 0.36, ease: 'expo.inOut' }, B(2) - 0.18);
+rise(tl, '.row', B(2) + 0.1, { stagger: 0.035, d: 0.4, from: 140 });
+tl.fromTo('#rows', { y: 70 }, { y: -(21 * 80 - 640), duration: B(2) - 0.6, ease: 'power1.inOut' }, B(2) + 0.45);
+
+// ---- 2 · 509 pages, 76 figures, 150 tables (bars 4-6) ----
+cut(tl, '#s2a', B(4), B(5));
+slam(tl, '#n509', B(4), { from: 2.6, rot: 6 }); count(tl, $('#n509'), 0, 509, B(4), b(1.6), v => Math.round(v), 'power4.out');
+rise(tl, letters($('#u509')), B(4) + b(1), { stagger: 0.03 });
+shakes.push([B(4) + 0.08, 26]);
+$$('.page').forEach((p, k) => tl.fromTo(p, { rotationY: 0 }, { rotationY: -178, duration: 0.42, ease: 'power2.inOut' }, B(4) + b(0.5) * k));
+tl.fromTo('#spread', { y: 300, rotation: -6 }, { y: 0, rotation: 0, duration: 0.4, ease: 'back.out(1.7)' }, B(4) + 0.02);
+
+cut(tl, '#s2b', B(5), B(6));
+slam(tl, '#n76', B(5), { from: 2.8, rot: -7 }); count(tl, $('#n76'), 0, 76, B(5), b(1.4), v => Math.round(v), 'power4.out');
+rise(tl, letters($('#u76')), B(5) + b(1), { stagger: 0.03 });
+shakes.push([B(5) + 0.08, 26]);
+tl.fromTo('.sq', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.25, ease: 'back.out(3)', stagger: 0.016 }, B(5) + b(1));
+
+cut(tl, '#s2c', B(6), B(7));
+slam(tl, '#n150', B(6), { from: 2.8, rot: 7 }); count(tl, $('#n150'), 0, 150, B(6), b(1.4), v => Math.round(v), 'power4.out');
+rise(tl, letters($('#u150')), B(6) + b(1), { stagger: 0.03 });
+shakes.push([B(6) + 0.08, 26]);
+tl.fromTo('.tb', { scale: 0 }, { scale: 1, duration: 0.2, ease: 'back.out(3)', stagger: 0.0075 }, B(6) + b(1));
+rise(tl, '#sum', B(6), { from: 120, d: 0.22 });
+
+// ---- 3 · exercises with answer keys (bars 7-8) ----
+cut(tl, '#s3', B(7), B(9));
+['#e0', '#e1', '#e2'].forEach((s, k) => { slam(tl, s, B(7) + b(k), { from: 2.3, rot: k % 2 ? 4 : -4 }); shakes.push([B(7) + b(k) + 0.1, 12]); });
+gsap.set('#sheet', { y: 1300 });
+tl.fromTo('#sheet', { y: 1300, rotation: 9 }, { y: 0, rotation: -2, duration: 0.5, ease: 'back.out(1.5)', immediateRender: false }, B(7) + b(2.5));
+tl.to('#sheet', { rotation: 0, duration: B(1.4), ease: 'sine.inOut' }, B(7) + b(3));
+tl.fromTo('#tick', { strokeDasharray: 110, strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.28, ease: 'power3.out' }, B(8));
+tl.fromTo('#sheet .opt:nth-child(3) .box', { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, B(8));
+shakes.push([B(8) + 0.05, 14]);
+
+// ---- 4 · English–French glossary (bars 9-10) ----
+cut(tl, '#s4', B(9), B(11));
+['#g0', '#g1', '#g2'].forEach((s, k) => { slam(tl, s, B(9) + b(k), { from: 2.2, rot: k % 2 ? 4 : -4 }); shakes.push([B(9) + b(k) + 0.1, 12]); });
+tl.fromTo('#en', { x: -700 }, { x: 0, duration: 0.45, ease: 'expo.out' }, B(9) + b(3));
+tl.fromTo('#fr', { x: 700 }, { x: 0, duration: 0.45, ease: 'expo.out' }, B(9) + b(3));
+for (let k = 0; k < 3; k++) { // the two chips swap places on the beat, one way then back
+  const t = B(10) + b(1 + k), dx = k % 2 ? 0 : 440;
+  tl.to('#en', { x: dx, y: k % 2 ? 0 : -60, duration: 0.3, ease: 'expo.inOut' }, t - 0.15);
+  tl.to('#fr', { x: -dx, y: k % 2 ? 0 : 60, duration: 0.3, ease: 'expo.inOut' }, t - 0.15);
+}
+
+// ---- 5 · the whole textbook, free (bars 11-12) ----
+cut(tl, '#s5', B(11), END + 0.4);
+slam(tl, '#f0', B(11), { rot: -4 }); slam(tl, '#f1', B(11) + b(1), { rot: 4 });
+slam(tl, '#f2', B(12), { from: 3.4, rot: -9, d: 0.3, ease: 'back.out(1.6)' });
+shakes.push([B(11) + 0.1, 14], [B(11) + b(1) + 0.1, 14], [B(12) + 0.1, 34]);
+
+// ---- ending on the downbeat of bar 13 ----
+playEnding(tl, END, { snap: true });
+shakes.push([END + 0.05, 12]);
+
+// the camera: a punch on every kick, a bigger one on each downbeat, shakes on the landings
+beats(G, B(1), END).forEach((t, k) => punches.push([t, k % 4 === 0 ? 0.034 : 0.012]));
+punches.push([END, 0.03]);
+camera(tl, '#stage', { punches, shakes, dur: 30 });
+tl.set({}, {}, 30);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

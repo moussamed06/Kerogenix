@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 03 · Calculators</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 3: the calculators. Flex motion design on 128 bpm. Kx Mono advance is exactly 0.6 em, so mono layouts are computed. */
+.h { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: .86; white-space: nowrap; }
+.m { position: absolute; left: 120px; font-family: 'Kx Mono', monospace; font-weight: 500; line-height: 1; white-space: pre; letter-spacing: 0; }
+.lab { position: absolute; left: 120px; font: 500 32px 'Kx Mono', monospace; letter-spacing: .06em; line-height: 1; white-space: nowrap; }
+#qm { position: relative; display: inline-block; }
+#dot { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); left: 34px; top: 104px; }
+/* formula tokens: stacked at 200 px, then flown into one 54 px line */
+#fx { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.tk { position: absolute; font: 500 200px 'Kx Mono', monospace; line-height: 1; white-space: pre; color: var(--paper); transform-origin: 0 0; }
+.tk > span { display: inline-block; transform-origin: 50% 60%; }
+#fxrule { position: absolute; left: 120px; top: 1250px; width: 600px; height: 10px; background: var(--paper); transform-origin: 0 50%; }
+/* well and depth ruler in the left margin */
+#well { position: absolute; left: 0; top: 0; width: 120px; height: 1920px; }
+#surf { position: absolute; left: 0; top: 424px; width: 118px; height: 6px; background: var(--ink); }
+#pipe { position: absolute; left: 40px; top: 430px; width: 16px; height: 800px; background: var(--ink); transform-origin: 50% 0; }
+#bit { position: absolute; left: 26px; top: 422px; width: 44px; height: 48px; }
+.tick { position: absolute; left: 72px; height: 4px; background: var(--ink); }
+.ghost { position: absolute; font-family: 'Kx Mono', monospace; font-weight: 500; line-height: .8; white-space: nowrap; }
+#flood { position: absolute; inset: -160px; background: var(--blue); transform-origin: 50% 100%; }
+#m4rule { position: absolute; left: 120px; top: 852px; width: 720px; height: 10px; background: var(--paper); transform-origin: 0 50%; }
+#box { position: absolute; left: 120px; top: 588px; width: 690px; height: 236px; background: var(--blue); border-radius: 28px; transform-origin: 30% 50%; }
+.ticker { position: absolute; left: 0; white-space: nowrap; font-weight: 800; font-size: 96px; letter-spacing: -0.04em; color: var(--paper); opacity: .13; }
+#rows { position: absolute; left: 120px; top: 596px; width: 760px; }
+.row { position: relative; height: 64px; display: flex; align-items: center; gap: 20px; color: var(--paper); margin-left: -16px; padding-left: 16px; width: 690px; border-radius: 12px; background-color: rgba(244,238,227,0); border-bottom: 2px solid rgba(244,238,227,.25); }
+.row .n { font: 500 30px 'Kx Mono', monospace; width: 46px; }
+.row .t { font-weight: 700; font-size: 34px; letter-spacing: -0.02em; white-space: nowrap; }
+#hl { position: absolute; left: 104px; top: 596px; width: 690px; height: 62px; background: var(--paper); border-radius: 12px; transform-origin: 0 50%; }
+#ctr { position: absolute; right: 204px; top: 318px; font: 500 96px 'Kx Mono', monospace; line-height: 1; color: var(--paper); transform-origin: 100% 50%; }
+.ex { position: absolute; left: 124px; font: 500 40px 'Kx Mono', monospace; line-height: 1; color: var(--water); white-space: pre; }
+
+.uline { position: absolute; left: 124px; width: 520px; height: 8px; background: var(--blue); transform-origin: 0 50%; border-radius: 4px; }
+#plot { position: absolute; left: 120px; top: 990px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on" data-motion-blur-events="on">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+
+  <!-- 0 · hook, one bar: one phrase per beat -->
+  <section id="s0" class="scene bg-paper">
+    <div id="g0" data-layout-ignore class="ghost" style="left:-40px;top:1330px;font-size:430px;color:var(--sand)">10,000</div>
+    <div class="kicker">03 / 07 · CALCULATORS</div>
+    <div id="h0" class="h" style="left:150px;top:420px;font-size:150px">How much</div>
+    <div id="h1" class="h" style="left:150px;top:570px;font-size:136px">pressure at</div>
+    <div id="h2" class="m" style="top:750px;font-size:180px">10,000</div>
+    <div id="h3" class="h blue" style="top:960px;font-size:210px">ft<span id="qm">?<i id="dot"></i></span></div>
+  </section>
+
+  <!-- 1 · the formula, symbol by symbol (ink) -->
+  <section id="s1" class="scene bg-ink">
+    <div id="g1" data-layout-ignore class="ghost" style="left:60px;top:1330px;font-size:300px;color:var(--paper);opacity:.07">psi · ppg · ft</div>
+  </section>
+
+  <!-- 2 · the inputs, the well drills to 10,000 ft (paper) -->
+  <section id="s2" class="scene bg-paper">
+    <div id="g2" data-layout-ignore class="ghost" style="left:300px;top:1300px;font-size:520px;color:var(--sand)">ft</div>
+    <div id="well">
+      <div id="surf"></div>
+      <div id="ticks"></div>
+      <div id="pipe"></div>
+      <svg id="bit" viewBox="0 0 44 48"><path d="M4 2 H40 V14 L22 46 L4 14 Z" fill="#FF5600"/><path d="M10 14 H34" stroke="#111111" stroke-width="3"/></svg>
+    </div>
+    <div id="mwL" class="lab" style="left:150px;top:448px;color:var(--mute)">MUD WEIGHT</div>
+    <div id="mw" class="m" style="left:150px;top:490px;font-size:250px">10.5</div>
+    <div id="ppg" class="m blue" style="left:150px;top:752px;font-size:80px">ppg</div>
+    <div id="tvdL" class="lab" style="left:150px;top:880px;color:var(--mute)">TRUE VERTICAL DEPTH</div>
+    <div id="tvd" class="m" style="left:150px;top:925px;font-size:170px">0</div>
+    <div id="ft" class="m blue" style="left:150px;top:1110px;font-size:80px">ft</div>
+  </section>
+
+  <!-- 3 · the multiplication, 5,460 psi (ink, flooded blue) -->
+  <section id="s3" class="scene bg-ink">
+    <div id="flood"></div>
+    <div id="m1" class="m on-ink" style="top:330px;font-size:150px">0.052</div>
+    <div id="m2" class="m on-ink" style="top:500px;font-size:150px">× 10.5</div>
+    <div id="m3" class="m on-ink" style="top:670px;font-size:150px">× 10,000</div>
+    <div id="m4rule"></div>
+    <div id="res" class="m on-ink" style="top:885px;font-size:220px">0</div>
+    <div id="psi" class="m on-ink" style="top:1118px;font-size:100px">psi</div>
+    <div id="hyd" class="lab on-ink" style="left:340px;top:1150px">HYDROSTATIC PRESSURE</div>
+  </section>
+
+  <!-- 4 · the gradient (paper) -->
+  <section id="s4" class="scene bg-paper">
+    <div id="grL" class="lab" style="top:420px;color:var(--mute)">GRADIENT</div>
+    <div id="gr" class="m" style="top:466px;font-size:250px">0.000</div>
+    <div id="grU" class="m blue" style="top:735px;font-size:120px">psi/ft</div>
+    <div id="grEq" class="m" style="top:895px;font-size:44px">0.052 × 10.5 = 0.546</div>
+    <svg id="plot" width="660" height="250" viewBox="0 0 660 250">
+      <path id="axY" d="M6 8 V244" stroke="#111111" stroke-width="6" fill="none"/>
+      <path id="axX" d="M6 8 H650" stroke="#111111" stroke-width="6" fill="none"/>
+      <path id="line" d="M6 8 L600 236" stroke="#0007CB" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <text x="420" y="54" font-family="Kx Mono" font-size="30" fill="#6E6A78">pressure</text>
+      <text x="28" y="236" font-family="Kx Mono" font-size="30" fill="#6E6A78">depth</text>
+    </svg>
+  </section>
+
+  <!-- 5 · learn 0.052 by heart (ink) -->
+  <section id="s5" class="scene bg-ink">
+    <div id="l0" class="h on-ink" style="top:372px;font-size:210px">Learn</div>
+    <div id="box"></div>
+    <div id="l1" class="m on-ink" style="left:150px;top:600px;font-size:210px">0.052</div>
+    <div id="l2" class="h on-ink" style="top:896px;font-size:150px">by heart.</div>
+  </section>
+
+  <!-- 6 · ten calculators (blue) -->
+  <section id="s6" class="scene bg-blue">
+    <div id="tk1" data-layout-ignore class="ticker" style="top:120px"></div>
+    <div id="tk2" data-layout-ignore class="ticker" style="top:1590px"></div>
+    <div id="c0" class="h on-ink" style="top:316px;font-size:150px">Ten</div>
+    <div id="c1" class="h on-ink" style="top:452px;font-size:112px">calculators.</div>
+    <div id="ctr">1/10</div>
+    <div id="hl"></div>
+    <div id="rows"></div>
+  </section>
+
+  <!-- 7 · formula, units, field tip (ink) -->
+  <section id="s7" class="scene bg-ink">
+    <div id="e0" class="h" style="top:320px;font-size:60px;font-weight:700;letter-spacing:-0.03em;color:var(--sand)">Each one shows:</div>
+    <div id="e1" class="h on-ink" style="top:420px;font-size:120px">Formula.</div>
+    <div id="x1" class="ex" style="top:548px">P = 0.052 × MW × TVD</div>
+    <div id="e2" class="h on-ink" style="top:650px;font-size:120px">Units.</div>
+    <div id="x2" class="ex" style="top:778px">ppg · ft · psi</div>
+    <div id="e3" class="h on-ink" style="top:880px;font-size:120px">Field tip.</div>
+    <div id="x3" class="ex" style="top:1008px">Learn 0.052 by heart.</div>
+    <div id="u1" class="uline" style="top:600px;width:480px"></div><div id="u2" class="uline" style="top:830px;width:340px"></div><div id="u3" class="uline" style="top:1060px;width:504px"></div>
+  </section>
+
+  <!-- the formula overlay, alive from bar 1 to bar 4 -->
+  <div id="fx">
+    <div id="t0" class="tk" style="left:120px;top:330px"><span>P</span></div>
+    <div id="t1" class="tk" style="left:360px;top:330px"><span>=</span></div>
+    <div id="t2" class="tk" style="left:120px;top:560px"><span>0.052</span></div>
+    <div id="t3" class="tk" style="left:120px;top:790px"><span>×</span></div>
+    <div id="t4" class="tk" style="left:360px;top:790px"><span>MW</span></div>
+    <div id="t5" class="tk" style="left:120px;top:1020px"><span>×</span></div>
+    <div id="t6" class="tk" style="left:360px;top:1020px"><span>TVD</span></div>
+    <div id="fxrule"></div>
+  </div>
+</div>
+</div>
+<script>
+const { $, $$, grid, camera, beats, slam, rise, out, cut, count, wipe, words, letters, buildEnding, playEnding, grain } = KX;
+const G = grid(128), b = G.b, B = G.B, END = B(14), e = b(0.5);
+const root = $('#root');
+buildEnding(root, 'Ten calculators.\nFormula, units\nand a field tip.');
+grain(root);
+
+const NAMES = ['Hydrostatic pressure', 'Mud weight from pore pressure', 'Equivalent circulating density', 'Kill mud weight & kill sheet',
+  'Annular velocity', 'Oil in place', 'Gas in place', 'Radial flow to a well', 'Arps decline curve', 'API gravity'];
+$('#rows').innerHTML = NAMES.map((t, k) => `<div class="row"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="t">${t.replace('&', '&amp;')}</span></div>`).join('');
+const tick1 = NAMES.slice(0, 5).join('  ·  '), tick2 = NAMES.slice(5).join('  ·  ');
+$('#tk1').textContent = tick1 + '  ·  ' + tick1; $('#tk2').textContent = tick2 + '  ·  ' + tick2;
+// depth ruler: 0 ft at 430 px, 10,000 ft at 1230 px, a tick every 1,000 ft
+for (let k = 0; k <= 10; k++) { const d = document.createElement('div'); d.className = 'tick'; d.style.top = (428 + k * 80) + 'px'; d.style.width = (k % 5 === 0 ? 40 : 20) + 'px'; $('#ticks').appendChild(d); }
+
+const tl = gsap.timeline({ paused: true });
+const punches = [], shakes = [];
+
+// ---- 0 · hook (bar 0): How much / pressure at / 10,000 ft? ----
+cut(tl, '#s0', 0, B(1));
+tl.fromTo('#h0', { scale: 1.1, transformOrigin: '0% 80%' }, { scale: 1, duration: b(1), ease: 'power2.out' }, 0);
+// frame 0 carries the whole question: later words wait faint, then fill in with a scale pop on their beat
+gsap.set(['#h1', '#h2', '#h3'], { opacity: 0.4 });
+[['#h1', b(1) - 0.04, 1.3, 4, 12], ['#h2', b(2) - 0.04, 1.45, -5, 20], ['#h3', b(2) + 0.08, 1.35, 5, 0]].forEach(([s, t, sc, rot, amp]) => {
+  tl.fromTo(s, { opacity: 0.4 }, { opacity: 1, duration: 0.06, ease: 'none', immediateRender: false }, t);
+  tl.fromTo(s, { scale: sc, rotation: rot }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2.6)', immediateRender: false }, t);
+  if (amp) shakes.push([t + 0.12, amp]);
+});
+tl.fromTo('#qm', { rotation: 0 }, { keyframes: { rotation: [-16, 10, -5, 0] }, duration: 0.4, ease: 'power2.out' }, b(3));
+shakes.push([b(3) + 0.04, 10]);
+tl.fromTo('#g0', { x: 0 }, { x: -260, duration: B(1), ease: 'none' }, 0);
+tl.to(['#h0', '#h1'], { x: -36, duration: B(1), ease: 'none' }, 0);
+// match cut: the dot of the question mark grows into the ink of the next frame
+tl.fromTo('#dot', { scale: 0 }, { scale: 70, duration: 0.25, ease: 'expo.in', immediateRender: false }, B(1) - 0.25);
+gsap.set('#dot', { scale: 0 });
+
+// ---- 1 · the formula assembles on eighth notes (bar 1) ----
+cut(tl, '#s1', B(1), B(2));
+cut(tl, '#fx', B(1), B(4));
+const TK = $$('.tk > span');
+TK.forEach((s, k) => { slam(tl, s, B(1) + e * k, { from: k === 2 || k === 6 ? 3 : 2.4, rot: k % 2 ? 7 : -7, d: 0.2, ease: 'back.out(2.6)' }); shakes.push([B(1) + e * k + 0.06, k === 0 ? 30 : 9]); });
+tl.fromTo('#fxrule', { scaleX: 0 }, { scaleX: 1, duration: 0.15, ease: 'expo.out' }, B(1) + e * 7);
+tl.to('#fxrule', { scaleX: 0, transformOrigin: '100% 50%', duration: 0.12, ease: 'power2.in' }, B(2) - 0.05);
+tl.fromTo('#g1', { x: 0 }, { x: -500, duration: B(1), ease: 'none' }, B(1));
+// fly every token into one 54 px line at the top: P = 0.052 × MW × TVD
+const COLS = [0, 2, 4, 10, 12, 15, 17], LEFT = [120, 360, 120, 120, 360, 120, 360], TOP = [330, 330, 560, 790, 790, 1020, 1020], SC = 54 / 200;
+$$('.tk').forEach((el, k) => tl.fromTo(el, { x: 0, y: 0, scale: 1 }, { x: 120 + COLS[k] * 0.6 * 54 - LEFT[k], y: 300 - TOP[k], scale: SC, duration: 0.42, ease: 'expo.inOut' }, B(2) - 0.22 + k * 0.012));
+tl.set('.tk', { color: '#111111' }, B(2));
+tl.set(['#t4', '#t6'], { color: '#111111' }, B(2));
+tl.to('#fx', { opacity: 0, duration: 0.14, ease: 'power2.in' }, B(4) - 0.16);
+
+// ---- 2 · inputs: MW 10.5 ppg (bar 2), TVD 10,000 ft drilled (bar 3) ----
+cut(tl, '#s2', B(2), B(4));
+tl.fromTo('#surf', { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.3, ease: 'expo.out' }, B(2));
+tl.fromTo('.tick', { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.22, ease: 'back.out(2)', stagger: 0.03 }, B(2) + 0.05);
+tl.fromTo('#bit', { y: -80 }, { y: 0, duration: 0.3, ease: 'back.out(2)' }, B(2) + b(0.5));
+rise(tl, letters($('#mwL')), B(2) + 0.08, { stagger: 0.015, d: 0.25 });
+slam(tl, '#mw', B(2) + b(1) - 0.04, { from: 2.8, rot: -6 }); shakes.push([B(2) + b(1) + 0.08, 26]);
+slam(tl, '#ppg', B(2) + b(2) - 0.04, { from: 2.4, rot: 6 }); shakes.push([B(2) + b(2) + 0.08, 10]);
+tl.set('#t4', { color: '#0007CB' }, B(2) + b(3));
+tl.fromTo('#t4 > span', { scale: 1.6 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, B(2) + b(3));
+rise(tl, letters($('#tvdL')), B(3), { stagger: 0.012, d: 0.25 });
+slam(tl, '#tvd', B(3) - 0.04, { from: 2, rot: -4, d: 0.2 });
+const DRILL = b(2.5);
+count(tl, $('#tvd'), 0, 10000, B(3) + b(0.5), DRILL, v => (Math.round(v / 10) * 10).toLocaleString('en-US'), 'power2.inOut');
+tl.fromTo('#pipe', { scaleY: 0 }, { scaleY: 1, duration: DRILL, ease: 'power2.inOut' }, B(3) + b(0.5));
+tl.fromTo('#bit', { y: 0 }, { y: 800, duration: DRILL, ease: 'power2.inOut', immediateRender: false }, B(3) + b(0.5));
+tl.fromTo('#bit', { rotation: 0 }, { keyframes: { rotation: [0, -8, 8, -8, 8, -8, 8, -8, 8, 0] }, duration: DRILL, ease: 'none', immediateRender: false }, B(3) + b(0.5));
+tl.fromTo('#g2', { x: 0 }, { x: -240, duration: B(2), ease: 'none' }, B(2));
+tl.fromTo('#tvd', { scale: 1.18 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, B(4) - b(1));
+slam(tl, '#ft', B(4) - b(1) - 0.02, { from: 2.4, rot: 6 }); shakes.push([B(4) - b(1) + 0.06, 30]);
+tl.set('#t6', { color: '#0007CB' }, B(4) - b(1));
+tl.fromTo('#t6 > span', { scale: 1.6 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, B(4) - b(1));
+
+// ---- 3 · 0.052 × 10.5 × 10,000 = 5,460 psi (bars 4-5) ----
+cut(tl, '#s3', B(4), B(6));
+slam(tl, '#m1', B(4), { from: 2.6, rot: -6 }); shakes.push([B(4) + 0.08, 18]);
+slam(tl, '#m2', B(4) + b(1) - 0.03, { from: 2.4, rot: 6, x: 200 }); shakes.push([B(4) + b(1) + 0.08, 12]);
+slam(tl, '#m3', B(4) + b(2) - 0.03, { from: 2.4, rot: -6, x: -200 }); shakes.push([B(4) + b(2) + 0.08, 12]);
+tl.fromTo('#m4rule', { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: 'expo.out' }, B(4) + b(2.5));
+tl.fromTo('#flood', { scaleY: 0 }, { scaleY: 1, duration: b(1.5), ease: 'power2.in' }, B(4) + b(2.5));
+tl.fromTo('#res', { opacity: 0 }, { opacity: 1, duration: 0.08 }, B(4) + b(2.5));
+count(tl, $('#res'), 0, 5460, B(4) + b(2.5), b(1.5), v => Math.round(v).toLocaleString('en-US'), 'power2.in');
+tl.fromTo('#res', { scale: 1.45, rotation: -5, transformOrigin: '30% 60%' }, { scale: 1, rotation: 0, duration: 0.42, ease: 'back.out(2.6)', immediateRender: false }, B(5));
+shakes.push([B(5) + 0.02, 46]);
+tl.to(['#m1', '#m2', '#m3'], { opacity: 0.4, duration: 0.25, ease: 'power2.out' }, B(5) + b(1));
+slam(tl, '#psi', B(5) + b(1) - 0.03, { from: 2.6, rot: 7 }); shakes.push([B(5) + b(1) + 0.08, 16]);
+rise(tl, letters($('#hyd')), B(5) + b(1) + 0.1, { stagger: 0.012, d: 0.25 });
+
+// ---- 4 · gradient 0.546 psi/ft (bar 6) ----
+cut(tl, '#s4', B(6), B(7));
+rise(tl, letters($('#grL')), B(6), { stagger: 0.02, d: 0.25 });
+slam(tl, '#gr', B(6) - 0.02, { from: 2.4, rot: -5, d: 0.2 });
+count(tl, $('#gr'), 0, 0.546, B(6), b(1), v => v.toFixed(3), 'power3.out');
+tl.fromTo('#gr', { scale: 1.16 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, B(6) + b(1));
+shakes.push([B(6) + 0.05, 20], [B(6) + b(1) + 0.04, 18]);
+slam(tl, '#grU', B(6) + b(1) - 0.03, { from: 2.4, rot: 6 });
+rise(tl, '#grEq', B(6) + b(0.5), { from: 100, d: 0.3 });
+tl.fromTo(['#axY', '#axX'], { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.3, ease: 'expo.out' }, B(6) + b(1.4));
+tl.fromTo('#line', { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: b(1.3), ease: 'power2.inOut' }, B(6) + b(1.8));
+tl.fromTo('#plot text', { opacity: 0 }, { opacity: 1, duration: 0.2 }, B(6) + b(1.6));
+
+// ---- 5 · Learn 0.052 by heart. (bar 7) ----
+cut(tl, '#s5', B(7), B(8));
+slam(tl, '#l0', B(7), { from: 2.6, rot: -6 }); shakes.push([B(7) + 0.08, 16]);
+tl.fromTo('#box', { scaleX: 0, rotation: -4 }, { scaleX: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.8)' }, B(7) + b(0.5) - 0.05);
+slam(tl, '#l1', B(7) + b(0.5), { from: 2.4, rot: 6, d: 0.22 }); shakes.push([B(7) + b(0.5) + 0.08, 22]);
+slam(tl, '#l2', B(7) + b(1), { from: 2.2, rot: -4 }); shakes.push([B(7) + b(1) + 0.08, 12]);
+
+// ---- 6 · Ten calculators, one name per beat (bars 8-11) ----
+cut(tl, '#s6', B(8), B(12));
+slam(tl, '#c0', B(8), { from: 3, rot: -8, d: 0.26 }); shakes.push([B(8) + 0.08, 28]);
+slam(tl, '#c1', B(8) + b(1) - 0.03, { from: 2.2, rot: 5 }); shakes.push([B(8) + b(1) + 0.08, 12]);
+tl.fromTo('#tk1', { x: 0 }, { x: -2400, duration: B(4), ease: 'none' }, B(8));
+tl.fromTo('#tk2', { x: -2400 }, { x: 0, duration: B(4), ease: 'none' }, B(8));
+const T0 = B(8) + b(2), rowsEl = $$('.row');
+tl.fromTo('#ctr', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.26, ease: 'expo.out' }, T0 - 0.04);
+const ctr = { v: 0 };
+tl.fromTo(ctr, { v: 0 }, { v: 10, duration: b(10), ease: 'none', onUpdate: () => { $('#ctr').textContent = Math.min(10, Math.floor(ctr.v + 1e-6) + 1) + '/10'; } }, T0);
+gsap.set('#hl', { display: 'none' });
+rowsEl.forEach((r, k) => {
+  const t = T0 + b(k);
+  tl.fromTo(r, { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: 'expo.out' }, t - 0.14);
+  tl.set(r, { backgroundColor: '#F4EEE3', color: '#0007CB' }, t - 0.05);
+  tl.set(r, { backgroundColor: 'rgba(244,238,227,0)', color: '#F4EEE3' }, k === 9 ? T0 + b(10) - 0.05 : t + b(1) - 0.05);
+  tl.fromTo('#ctr', { scale: 1.22 }, { scale: 1, duration: 0.22, ease: 'back.out(3)', immediateRender: false }, t);
+  shakes.push([t + 0.05, k === 9 ? 16 : 6]);
+});
+
+tl.fromTo('#ctr', { scale: 1.6, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2.6)', immediateRender: false }, B(11));
+shakes.push([B(11) + 0.03, 34]);
+tl.fromTo('#rows', { y: 0 }, { keyframes: { y: [0, -14, 0] }, duration: 0.3, ease: 'power2.out' }, B(11));
+
+// ---- 7 · Formula. Units. Field tip. (bars 12-13) ----
+cut(tl, '#s7', B(12), END + 0.4);
+slam(tl, words($('#e0')), B(12), { from: 2.2, rot: -4, stagger: 0.04 });
+shakes.push([B(12) + 0.06, 22]);
+slam(tl, '#e1', B(12) + b(1) - 0.03, { from: 2.4, rot: -5 }); shakes.push([B(12) + b(1) + 0.08, 14]);
+slam(tl, '#e2', B(12) + b(2) - 0.03, { from: 2.4, rot: 5 }); shakes.push([B(12) + b(2) + 0.08, 14]);
+slam(tl, '#e3', B(12) + b(3) - 0.03, { from: 2.4, rot: -5 }); shakes.push([B(12) + b(3) + 0.08, 18]);
+['#x1', '#x2', '#x3'].forEach((s, k) => {
+  tl.fromTo(s, { opacity: 0, x: -60, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.26, ease: 'expo.out' }, B(12) + b(k + 1.5) - 0.02);
+  tl.fromTo('#u' + (k + 1), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'expo.out' }, B(13) + b(k));
+  tl.fromTo(s, { color: '#8E95CF' }, { color: '#F4EEE3', duration: 0.12, immediateRender: false }, B(13) + b(k));
+  shakes.push([B(13) + b(k) + 0.04, 8]);
+});
+
+// ---- ending on the downbeat of bar 14 ----
+playEnding(tl, END, { snap: true });
+shakes.push([END + 0.05, 12]);
+
+// the camera: a punch on every kick, a bigger one on each downbeat, shakes on the landings
+beats(G, B(1), END).forEach((t, k) => punches.push([t, k % 4 === 0 && !(t >= B(8) - 0.01 && t < B(11) + 0.01) ? 0.034 : 0.012]));
+punches.push([B(5), 0.05], [END, 0.03]);
+camera(tl, '#stage', { punches, shakes, dur: 30 });
+tl.set({}, {}, 30);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

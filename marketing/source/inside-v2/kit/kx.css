@@ -1,0 +1,36 @@
+/* Kerogenix v2 films: shared look. 1080 x 1920, 60 fps. */
+@font-face { font-family: 'Kx Inter'; font-weight: 400; src: url('fonts/inter-latin-400-normal.ttf'); }
+@font-face { font-family: 'Kx Inter'; font-weight: 600; src: url('fonts/inter-latin-600-normal.ttf'); }
+@font-face { font-family: 'Kx Inter'; font-weight: 700; src: url('fonts/inter-latin-700-normal.ttf'); }
+@font-face { font-family: 'Kx Inter'; font-weight: 800; src: url('fonts/inter-latin-800-normal.ttf'); }
+@font-face { font-family: 'Kx Mono'; font-weight: 500; src: url('fonts/ibm-plex-mono-latin-500-normal.ttf'); }
+:root {
+  --ink: #111111; --orange: #FF5600; --blue: #0007CB; --paper: #F4EEE3; --sand: #EADFCB;
+  --mute: #6E6A78; --water: #8E95CF; --line: rgba(17,17,17,.14);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: 'Kx Inter', Inter, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.abs { position: absolute; }
+.full { position: absolute; inset: 0; }
+.mono { font-family: 'Kx Mono', 'IBM Plex Mono', monospace; font-weight: 500; }
+.k800 { font-weight: 800; letter-spacing: -0.045em; line-height: .9; }
+.k700 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+.k600 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
+.ink { color: var(--ink); } .on-ink { color: var(--paper); } .blue { color: var(--blue); } .orange { color: var(--orange); }
+.bg-ink { background: var(--ink); } .bg-blue { background: var(--blue); } .bg-paper { background: var(--paper); } .bg-sand { background: var(--sand); }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+/* overscan: the camera shake must never show the paper behind a coloured scene */
+.scene.bg-ink { box-shadow: 0 0 0 160px var(--ink); } .scene.bg-blue { box-shadow: 0 0 0 160px var(--blue); } .scene.bg-paper { box-shadow: 0 0 0 160px var(--paper); } .scene.bg-sand { box-shadow: 0 0 0 160px var(--sand); }
+.w { display: inline-block; will-change: transform; transform-origin: 50% 70%; }
+.kicker { position: absolute; left: 120px; top: 300px; font: 500 30px 'Kx Mono', monospace; letter-spacing: .06em; }
+/* the grain sits on top of everything, very light */
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: multiply; }
+/* ending card, shared by all seven films */
+#ending { position: absolute; inset: 0; visibility: hidden; background: var(--paper); }
+#ending .logo { position: absolute; left: 120px; top: 470px; }
+#ending .endline { position: absolute; left: 120px; top: 640px; width: 780px; font-weight: 700; font-size: 70px; letter-spacing: -0.03em; line-height: 1.05; white-space: pre-line; }
+#ending .free { position: absolute; left: 120px; top: 930px; width: 800px; font-weight: 600; font-size: 36px; line-height: 1.2; color: var(--mute); }
+#ending .rule { position: absolute; left: 120px; top: 1060px; width: 768px; height: 4px; background: var(--ink); transform-origin: 0 50%; }
+#ending .url { position: absolute; left: 120px; top: 1110px; font: 500 54px 'Kx Mono', monospace; color: var(--ink); background: var(--orange); padding: 14px 26px 16px; border-radius: 16px; letter-spacing: -0.01em; }

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 06 · Countries</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 6: who produces the most oil. Flex motion design on 124 bpm. */
+.h { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: .86; white-space: nowrap; transform-origin: 0% 80%; }
+#s0 .h { color: var(--ink); }
+#drop { position: absolute; left: 812px; top: 1046px; width: 84px; height: 112px; transform-origin: 50% 100%; }
+/* data label */
+#y2024 { position: absolute; left: 104px; top: 420px; font: 500 360px 'Kx Mono', monospace; letter-spacing: -0.04em; line-height: 1; color: var(--paper); transform-origin: 0 0; }
+.lab { position: absolute; left: 120px; font-weight: 800; font-size: 124px; letter-spacing: -0.05em; line-height: .9; color: var(--paper); white-space: nowrap; transform-origin: 0 50%; }
+#lab3 { position: absolute; left: 120px; top: 1062px; font: 500 44px 'Kx Mono', monospace; color: var(--paper); white-space: nowrap; }
+/* the caption that stays on through the countdown and the chart */
+#cap { position: absolute; inset: 0; visibility: hidden; z-index: 40; pointer-events: none; }
+#cap .kicker { color: inherit; }
+#cap .cl { position: absolute; left: 120px; font: 500 30px 'Kx Mono', monospace; white-space: nowrap; }
+/* one country */
+.cty { position: absolute; inset: 0; visibility: hidden; }
+/* overscan for the country pages too (they are not .scene), so a shake never shows the paper behind */
+.cty.bg-ink { box-shadow: 0 0 0 160px var(--ink); } .cty.bg-paper { box-shadow: 0 0 0 160px var(--paper); }
+.cty .rk { position: absolute; left: 92px; top: 440px; font-weight: 800; font-size: 450px; letter-spacing: -0.07em; line-height: .8; transform-origin: 10% 80%; }
+.cty .nm { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; transform-origin: 0 0; }
+.cty .val { position: absolute; left: 112px; top: 930px; font: 500 170px 'Kx Mono', monospace; letter-spacing: -0.03em; line-height: 1; transform-origin: 0 0; white-space: nowrap; }
+.cty .unit { position: absolute; top: 970px; font: 500 30px 'Kx Mono', monospace; line-height: 1.3; }
+.track { position: absolute; left: 120px; top: 1120px; width: 768px; height: 48px; }
+.track .rail { position: absolute; left: 0; top: 23px; width: 768px; height: 2px; }
+.track .bar { position: absolute; left: 0; top: 0; height: 48px; background: var(--orange); transform-origin: 0 0; }
+.track .tk { position: absolute; top: 56px; width: 2px; height: 12px; }
+.track .tl { position: absolute; top: 72px; font: 500 28px 'Kx Mono', monospace; transform: translateX(-50%); }
+.on-paper .rk { color: var(--blue); } .on-paper { color: var(--ink); } .on-paper .rail, .on-paper .tk { background: rgba(17,17,17,.25); } .on-paper .tl { color: var(--mute); }
+.on-dark .rk { color: var(--sand); } .on-dark { color: var(--paper); } .on-dark .rail, .on-dark .tk { background: rgba(244,238,227,.3); } .on-dark .tl { color: #A9A4B3; }
+#c1 .rk { left: auto; right: -120px; top: 250px; font-size: 1380px; color: var(--blue); transform-origin: 70% 60%; }
+#dip { position: absolute; inset: -160px; background: #000; opacity: 0; z-index: 30; pointer-events: none; }
+/* the chart of all ten */
+.row { position: absolute; left: 120px; width: 768px; height: 80px; }
+.row .rn { position: absolute; left: 0; top: 4px; font: 500 30px 'Kx Mono', monospace; color: #A9A4B3; }
+.row .rnm { position: absolute; left: 60px; top: 0; font-weight: 700; font-size: 36px; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; color: var(--paper); }
+.row .rv { position: absolute; right: 14px; top: 0; font: 500 36px 'Kx Mono', monospace; line-height: 1; color: var(--paper); }
+.row .rb { position: absolute; left: 0; top: 46px; height: 22px; background: var(--orange); transform-origin: 0 0; }
+/* closing lines */
+.ln { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: .9; white-space: nowrap; transform-origin: 0% 70%; }
+#neq { position: absolute; left: 600px; top: 1040px; width: 520px; height: 520px; transform-origin: 50% 50%; }
+#strata { position: absolute; left: 0; top: 1270px; width: 1080px; height: 650px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on" data-motion-blur-events="on">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+
+  <!-- 0 · hook, one bar: one phrase per beat; the whole question is already there (faint) at frame 0 -->
+  <section id="s0" class="scene bg-paper" style="visibility:visible">
+    <div class="kicker">06 / 07 · COUNTRIES</div>
+    <div id="h0" class="h" style="top:400px;font-size:176px">Who</div>
+    <div id="h1" class="h" style="top:566px;font-size:176px">produces</div>
+    <div id="h2" class="h" style="top:732px;font-size:176px">the most</div>
+    <div id="h3" class="h" style="top:900px;font-size:300px">oil?</div>
+    <svg id="drop" viewBox="0 0 84 112"><path d="M42 0 C42 0 4 52 4 74 A38 38 0 0 0 80 74 C80 52 42 0 42 0 Z" fill="#FF5600"/></svg>
+  </section>
+
+  <!-- 1 · the data label (drop) -->
+  <section id="s1" class="scene bg-ink">
+    <div id="y2024">2024</div>
+    <div id="lab1" class="lab" style="top:808px">crude and</div>
+    <div id="lab2" class="lab" style="top:920px">liquids,</div>
+    <div id="lab3">in million barrels a day.</div>
+  </section>
+
+  <!-- 2 · countdown 10 → 1 (built by script into #cd) -->
+  <div id="cd" class="full"></div>
+  <div id="dip"></div>
+
+  <!-- 3 · two lines -->
+  <section id="l1" class="scene bg-paper">
+    <svg id="neq" viewBox="0 0 520 520"><g fill="#EADFCB"><rect x="40" y="150" width="440" height="70" rx="8"/><rect x="40" y="300" width="440" height="70" rx="8"/><rect x="225" y="20" width="70" height="480" rx="8" transform="rotate(28 260 260)"/></g></svg>
+    <div id="p0" class="ln" style="top:420px;font-size:132px">Producers</div>
+    <div id="p1" class="ln" style="top:540px;font-size:132px">and reserve</div>
+    <div id="p2" class="ln" style="top:660px;font-size:132px">holders</div>
+    <div id="p3" class="ln" style="top:780px;font-size:132px">are not</div>
+    <div id="p4" class="ln blue" style="top:900px;font-size:132px">the same list.</div>
+  </section>
+  <section id="l2" class="scene bg-blue">
+    <svg id="strata" viewBox="0 0 1080 650"></svg>
+    <div id="q0" class="ln on-ink" style="top:380px;font-size:112px">Then see</div>
+    <div id="q1" class="ln on-ink" style="top:482px;font-size:112px">who leads</div>
+    <div id="q2" class="ln on-ink" style="top:584px;font-size:112px">in gas,</div>
+    <div id="q3" class="ln on-ink" style="top:686px;font-size:112px">and in what</div>
+    <div id="q4" class="ln on-ink" style="top:788px;font-size:112px">is still in</div>
+    <div id="q5" class="ln on-ink" style="top:890px;font-size:112px">the ground.</div>
+  </section>
+
+  <!-- caption overlay: kicker + the data label, small, through the countdown and the chart -->
+  <div id="cap">
+    <div class="kicker">06 / 07 · COUNTRIES</div>
+    <div id="cl0" class="cl" style="top:350px">2024 crude and liquids,</div>
+    <div id="cl1" class="cl" style="top:390px">in million barrels a day.</div>
+  </div>
+</div>
+</div>
+<script>
+const { $, $$, grid, camera, beats, slam, rise, out, cut, count, words, letters, buildEnding, playEnding, grain } = KX;
+// local wipe: same as KX.wipe but with every inset value in % on both ends, so GSAP can interpolate the
+// left / down / right directions too (the kit's end value 'inset(0% 0 0 0)' mixes units and those wipes jump)
+function wipe(tl, el, t, dir = 'up', d = 0.3, ease = 'expo.inOut') {
+  const from = { up: 'inset(100% -15% -9% -15%)', down: 'inset(-9% -15% 100% -15%)', left: 'inset(-9% -15% -9% 100%)', right: 'inset(-9% 100% -9% -15%)' }[dir];
+  tl.set(el, { visibility: 'visible' }, t);
+  tl.fromTo(el, { clipPath: from }, { clipPath: 'inset(-9% -15% -9% -15%)', duration: d, ease, immediateRender: false }, t);
+}
+const G = grid(124), b = G.b, B = G.B, END = B(13);
+const root = $('#root');
+buildEnding(root, 'Oil, gas and reserves,\nby country.');
+grain(root);
+
+// ---- the data: 2024 crude and liquids, million barrels a day ----
+const TOP = [[1, 'United States', 20.1], [2, 'Saudi Arabia', 10.9], [3, 'Russia', 10.8], [4, 'Canada', 5.9], [5, 'Iran', 5.1],
+  [6, 'Iraq', 4.4], [7, 'China', 4.3], [8, 'United Arab Emirates', 4.0], [9, 'Brazil', 3.5], [10, 'Kuwait', 2.7]];
+const PX = 38;                      // 1 million barrels a day = 38 px, the same scale everywhere (20.1 -> 763.8 px)
+const f1 = v => v.toFixed(1);
+// name layout: one line at 104 px, the long one on two lines
+const NAME = { 'United Arab Emirates': ['United Arab<br>Emirates', 86, 2, 340] };
+const BARTOP = 1120, VALTOP = 930;
+
+// countdown scenes, 10 down to 1, built in order so later ones paint on top
+const cd = $('#cd');
+const ticks = [0, 5, 10, 15, 20].map(v => `<i class="tk" style="left:${v * PX - 1}px"></i><span class="tl" style="left:${v * PX}px">${v}</span>`).join('');
+TOP.slice().reverse().forEach(([r, name, v]) => {
+  const [html, fs, nl, rks] = NAME[name] || [name, 104, 1, 0];
+  const nmTop = VALTOP - 14 - nl * fs;
+  const dark = r % 2 === 1;
+  const s = document.createElement('section');
+  s.className = 'cty ' + (dark ? 'bg-ink on-dark' : 'bg-paper on-paper'); s.id = 'c' + r;
+  const valW = f1(v).length * 0.6 * 170 * 0.97;
+  s.innerHTML = `<div class="rk" data-layout-allow-overlap${rks ? ` style="font-size:${rks}px"` : ''}>${r}</div>
+    <div class="nm" style="top:${nmTop}px;font-size:${fs}px">${html}</div>
+    <div class="val">${f1(0)}</div>
+    <div class="unit" style="left:${Math.round(112 + valW + 28)}px">million<br>barrels a day</div>
+    <div class="track"><i class="rail"></i>${ticks}<i class="bar" style="width:${(v * PX).toFixed(1)}px"></i></div>`;
+  cd.appendChild(s);
+});
+// the chart of all ten, inside the #1 scene (rows 2-10; row 1 is the #1 hero itself, morphed)
+const c1 = $('#c1');
+TOP.forEach(([r, name, v]) => {
+  const d = document.createElement('div'); d.className = 'row'; d.id = 'row' + r; d.style.top = (440 + (r - 1) * 80) + 'px';
+  d.innerHTML = r === 1 ? `<span class="rn">01</span>` :
+    `<span class="rn">${String(r).padStart(2, '0')}</span><span class="rnm">${name}</span><span class="rv">${f1(v)}</span><i class="rb" style="width:${(v * PX).toFixed(1)}px"></i>`;
+  c1.appendChild(d);
+});
+
+// strata under the last line: an anticline trap, seal over reservoir, gas over oil over water (contacts flat)
+(function strata() {
+  const W = 1080, N = 54, crest = x => Math.exp(-Math.pow((x - 540) / 330, 2));
+  const bnd = [[24, 0], [86, 10], [160, 40], [240, 90], [320, 110], [420, 110], [650, 0]]; // [base y, anticline height]
+  const yb = (k, x) => bnd[k][0] - bnd[k][1] * crest(x);
+  const pts = k => Array.from({ length: N + 1 }, (_, i) => { const x = i * W / N; return [x, yb(k, x)]; });
+  const band = (k, fill) => { const a = pts(k), c = pts(k + 1).reverse(); return `<path d="M${a.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} L${c.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} Z" fill="${fill}"/>`; };
+  const fills = ['#B8B27A', '#D8C3A0', '#B9805A', '#4A4556', '#D9B27A', '#6E6A78'];
+  // grass/soil, aquifer, clay, seal (cap rock), reservoir, source shale
+  let svg = fills.map((f, k) => band(k, f)).join('');
+  const resA = pts(4), resB = pts(5).reverse();
+  const resPath = `M${resA.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} L${resB.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} Z`;
+  svg = `<defs><clipPath id="res"><path d="${resPath}"/></clipPath></defs>` + svg +
+    `<g clip-path="url(#res)"><rect x="0" y="0" width="1080" height="244" fill="#ECE6EE"/><rect x="0" y="244" width="1080" height="46" fill="#FF5600"/><rect x="0" y="290" width="1080" height="200" fill="#8E95CF" opacity=".6"/></g>`;
+  $('#strata').innerHTML = svg;
+})();
+
+const tl = gsap.timeline({ paused: true });
+const punches = [], shakes = [];
+
+// ---- 0 · hook (bar 0): words go from faint to ink, one per beat ----
+cut(tl, '#s0', 0, B(1) + 0.02);
+gsap.set(['#h1', '#h2', '#h3'], { opacity: 0.4 });
+tl.fromTo('#h0', { scale: 1.1 }, { scale: 1, duration: b(1), ease: 'power2.out' }, 0);
+['#h1', '#h2', '#h3'].forEach((s, k) => {
+  tl.fromTo(s, { opacity: 0.4, scale: 1 }, { opacity: 1, duration: 0.05, ease: 'none', immediateRender: false }, b(k + 1) - 0.03);
+  tl.fromTo(s, { scale: k === 2 ? 1.5 : 1.28, rotation: k % 2 ? 3 : -3 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2.6)', immediateRender: false }, b(k + 1) - 0.03);
+  shakes.push([b(k + 1) + 0.04, k === 2 ? 20 : 10]);
+});
+tl.to(['#h0', '#h1', '#h2'], { x: -36, duration: B(1), ease: 'none' }, 0);
+// the oil drop falls onto the last beat, squashes, then opens the next scene
+tl.fromTo('#drop', { y: -1400, scaleY: 1.35, scaleX: 0.8 }, { y: 0, duration: b(0.9), ease: 'power2.in' }, b(2.1));
+tl.to('#drop', { keyframes: [{ scaleY: 0.62, scaleX: 1.32, duration: 0.07 }, { scaleY: 1.12, scaleX: 0.92, duration: 0.12 }, { scaleY: 1, scaleX: 1, duration: 0.16 }], ease: 'power2.out' }, b(3));
+// iris from the drop into the ink scene, landing on the drop (B1)
+tl.set('#s1', { visibility: 'visible' }, B(1) - 0.3);
+tl.fromTo('#s1', { clipPath: 'circle(0px at 854px 1118px)' }, { clipPath: 'circle(2300px at 854px 1118px)', duration: 0.3, ease: 'power3.in', immediateRender: false }, B(1) - 0.3);
+
+// ---- 1 · data label slams on the drop, then condenses into the caption ----
+const T10 = B(1) + b(2);
+cut(tl, '#s1', B(1) - 0.3, T10 + 0.2);
+slam(tl, '#y2024', B(1), { from: 2.6, rot: -6, d: 0.28, ease: 'back.out(1.8)' });
+shakes.push([B(1) + 0.06, 34]);
+slam(tl, ['#lab1', '#lab2'], B(1) + 0.08, { from: 1.8, rot: 3, stagger: 0.07 });
+rise(tl, '#lab3', B(1) + 0.26, { from: 120, d: 0.3 });
+// condense: the big label shrinks up into the caption position as the countdown wipes in
+tl.to('#y2024', { scale: 30 / 360, x: 16, y: -62, duration: 0.24, ease: 'power3.in' }, T10 - 0.2);
+tl.to(['#lab1', '#lab2', '#lab3'], { scale: 0.25, y: -560, opacity: 0, duration: 0.22, ease: 'power3.in', stagger: 0.02 }, T10 - 0.2);
+cut(tl, '#cap', T10 - 0.02, B(9));
+rise(tl, ['#cl0', '#cl1'], T10 - 0.02, { from: 80, d: 0.25, stagger: 0.05 });
+
+// ---- 2 · countdown: two beats per country, 10 -> 2, then #1 on the downbeat of bar 6 ----
+const dirs = ['up', 'left', 'down', 'right'];
+TOP.slice(1).reverse().forEach(([r, name, v], i) => {
+  const T = T10 + b(2 * i), sel = '#c' + r, s = $(sel), dark = r % 2 === 1;
+  const next = r === 2 ? B(6) : T + b(2);
+  wipe(tl, sel, T - 0.16, dirs[i % 4], 0.3);
+  tl.set(sel, { clipPath: 'none' }, T + 0.15);   // drop the wipe's clip once it is done, so the overscan shows under shakes
+  tl.set(sel, { visibility: 'hidden' }, r === 2 ? next : next + 0.15);
+  tl.set('#cap', { color: dark ? '#F4EEE3' : '#111111' }, T - 0.02);
+  slam(tl, s.querySelector('.rk'), T, { from: 2.4, rot: i % 2 ? 8 : -8, d: 0.26, ease: 'back.out(1.9)' });
+  tl.fromTo(s.querySelector('.rk'), { x: 0 }, { x: -46, duration: b(2) + 0.2, ease: 'none' }, T);
+  shakes.push([T + 0.06, 16]);
+  rise(tl, words(s.querySelector('.nm')), T + 0.05, { from: 100, d: 0.28, stagger: 0.05 });
+  slam(tl, s.querySelector('.val'), T + 0.08, { from: 1.5, rot: 0, d: 0.22 });
+  count(tl, s.querySelector('.val'), 0, v, T + 0.08, 0.3, f1, 'power3.out');
+  tl.fromTo(s.querySelector('.bar'), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'expo.out' }, T + 0.08);
+  tl.fromTo(s.querySelector('.unit'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: 'power3.out' }, T + 0.2);
+  tl.fromTo(s.querySelectorAll('.tl, .tk, .rail'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, T + 0.04);
+});
+// Saudi Arabia -> a dip, then a hard cut to #1 on the downbeat
+tl.fromTo('#dip', { opacity: 0 }, { opacity: 0.45, duration: 0.05, immediateRender: false }, B(6) - 0.06);
+tl.set('#dip', { opacity: 0 }, B(6));
+
+// ---- #1 United States (bar 6) ----
+const s1 = $('#c1');
+cut(tl, '#c1', B(6), B(9) + 0.3);
+tl.set('#cap', { color: '#F4EEE3' }, B(6));
+slam(tl, '#c1 .rk', B(6), { from: 4.2, rot: -14, d: 0.34, ease: 'back.out(1.5)' });
+tl.fromTo('#c1 .rk', { x: 0 }, { x: -60, duration: B(1), ease: 'none' }, B(6));
+shakes.push([B(6) + 0.06, 46]);
+const usW = words(s1.querySelector('.nm'));
+slam(tl, usW, B(6) + 0.04, { from: 2.2, rot: -5, d: 0.26, stagger: b(1) });
+shakes.push([B(6) + b(1) + 0.08, 14]);
+tl.fromTo('#c1 .val', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.26, ease: 'back.out(2.2)' }, B(6) + b(2));
+count(tl, s1.querySelector('.val'), 0, 20.1, B(6) + b(2), 0.75, f1, 'power4.out');
+tl.fromTo('#c1 .bar', { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: 'expo.out' }, B(6) + b(2));
+tl.fromTo('#c1 .unit', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: 'power3.out' }, B(6) + b(2) + 0.12);
+tl.fromTo('#c1 .tl, #c1 .tk, #c1 .rail', { opacity: 0 }, { opacity: 1, duration: 0.2 }, B(6) + b(2));
+shakes.push([B(6) + b(2) + 0.06, 22]);
+
+// ---- bars 7-8: everything morphs into one ranked chart of all ten ----
+const M = B(7) - 0.22, MD = 0.5;
+// hero name -> row 1 name, hero value -> row 1 value (right aligned), hero bar -> row 1 bar (same width: same scale)
+tl.to('#c1 .nm', { scale: 36 / 104, x: 60, y: 440 - (VALTOP - 14 - 104), duration: MD, ease: 'expo.inOut' }, M);
+tl.to('#c1 .val', { scale: 36 / 170, x: (874 - 4 * 0.6 * 36) - 112 - 2, y: 440 - VALTOP, duration: MD, ease: 'expo.inOut' }, M);
+tl.to('#c1 .bar', { y: 486 - BARTOP, scaleY: 22 / 48, duration: MD, ease: 'expo.inOut' }, M);
+tl.to('#c1 .rail', { y: 486 - BARTOP, opacity: 0, duration: MD, ease: 'expo.inOut' }, M);
+tl.to('#c1 .tl, #c1 .tk, #c1 .unit', { opacity: 0, duration: 0.16, ease: 'power2.in' }, M);
+tl.to('#c1 .rk', { scale: 0.5, x: 520, opacity: 0, duration: 0.4, ease: 'power3.in' }, M);
+tl.fromTo('#row1 .rn', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, M + MD - 0.1);
+shakes.push([B(7) + 0.1, 18]);
+for (let r = 2; r <= 10; r++) {
+  const t = B(7) + 0.06 + (r - 2) * 0.075, row = '#row' + r;
+  tl.fromTo(`${row} .rn, ${row} .rnm`, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.36, ease: 'expo.out' }, t);
+  tl.fromTo(`${row} .rb`, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'expo.out' }, t + 0.04);
+  tl.fromTo(`${row} .rv`, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + 0.1);
+  count(tl, $(`${row} .rv`), 0, TOP[r - 1][2], t + 0.04, 0.6, f1, 'expo.out');
+}
+
+// ---- bars 9-10: producers and reserve holders ----
+wipe(tl, '#l1', B(9) - 0.16, 'up', 0.3);
+tl.set('#l1', { clipPath: 'none' }, B(9) + 0.15);
+tl.set('#l1', { visibility: 'hidden' }, B(10) + b(3) + 0.2);
+const P = [['#p0', B(9)], ['#p1', B(9) + b(1)], ['#p2', B(9) + b(2)], ['#p3', B(9) + b(3)], ['#p4', B(10)]];
+P.forEach(([s, t], k) => { slam(tl, s, t, { from: k === 4 ? 2.6 : 2.0, rot: k % 2 ? 4 : -4, d: 0.26 }); shakes.push([t + 0.06, k === 4 ? 26 : 10]); });
+tl.fromTo('#neq', { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(1.6)' }, B(10));
+tl.to('#neq', { rotation: 8, duration: b(3), ease: 'none' }, B(10) + 0.5);
+
+// ---- bars 11-12: gas and what is still in the ground ----
+const Q0 = B(10) + b(3);
+wipe(tl, '#l2', Q0 - 0.16, 'left', 0.3);
+tl.set('#l2', { clipPath: 'none' }, Q0 + 0.15);
+tl.set('#l2', { visibility: 'hidden' }, END + 0.3);
+const Q = [['#q0', Q0], ['#q1', B(11)], ['#q2', B(11) + b(1)], ['#q3', B(11) + b(2)], ['#q4', B(11) + b(3)], ['#q5', B(12)]];
+Q.forEach(([s, t], k) => { slam(tl, s, t, { from: k === 5 ? 2.4 : 1.9, rot: k % 2 ? 4 : -4, d: 0.26 }); shakes.push([t + 0.06, k === 5 ? 24 : 9]); });
+tl.fromTo('#strata', { y: 700 }, { y: 0, duration: 0.7, ease: 'expo.out' }, B(12) - 0.06);
+tl.fromTo('#strata', { scale: 1 }, { scale: 1.04, transformOrigin: '50% 100%', duration: B(1) - 0.6, ease: 'none', immediateRender: false }, B(12) + 0.64);
+
+// ---- ending on the downbeat of bar 13 ----
+playEnding(tl, END, { snap: true });
+shakes.push([END + 0.05, 12]);
+
+// camera: a punch on every kick, bigger on each downbeat, shakes on the landings
+beats(G, B(1), END).forEach((t, k) => punches.push([t, k % 4 === 0 ? 0.034 : 0.012]));
+punches.push([END, 0.03]);
+camera(tl, '#stage', { punches, shakes, dur: 30 });
+tl.set({}, {}, 30);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
