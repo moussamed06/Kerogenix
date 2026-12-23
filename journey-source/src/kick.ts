@@ -61,10 +61,10 @@ export class Kick {
       case 'choose': return 'More mud comes out than goes in. What do you do?'
       case 'wait': return this.top > BOTTOM * 0.5 ? 'The gas climbs. Less mud lies above it, so the pressure falls and the gas expands.' : 'It takes more and more room. The mud left in the well weighs less, so more gas comes in.'
       case 'blowout': return 'Gas reaches the rig floor: a blowout. One spark can light it. A real crew never waits.'
-      case 'shut': return t < 4.6 ? 'You lift the bit, stop the pumps and close the preventer around the pipe.' : 'The flow stops. The gauges now show how hard the rock pushes, and the crew writes it down.'
+      case 'shut': return t < 4.6 ? 'You lift the bit, stop the pumps and close the preventer around the pipe.' : 'The flow stops. The gauges show how much harder the rock pushes than the mud.'
       case 'kill': return 'The gas is pumped out slowly through the choke, a valve that keeps pressure on the well.'
       case 'heavy': return 'Heavier mud then fills the well. Its weight alone holds the gas back again.'
-      case 'safe': return 'The well is safe. The preventer opens, and drilling can go on.'
+      case 'safe': return 'The gauges read zero, so the well is safe. The preventer opens, and drilling can go on.'
     }
   }
   /** Where the camera stands. */
@@ -85,6 +85,6 @@ export const KICK_TAGS: (Tag & { on: Phase[] })[] = [
   { text: 'Mud tanks', at: [-6.6, 1.35, -2.5], from: 0, to: 9, water: true, note: 'pitgain', on: ['enter', 'choose', 'wait', 'blowout'] },
   { text: 'Blowout preventer', at: [0.6, 0.9, 0.1], from: 0, to: 9, note: 'bop', on: ['choose', 'blowout'] },
   { text: 'Annular preventer', at: [0.5, 1.4, 0.1], from: 0, to: 9, note: 'annular', on: ['shut', 'kill', 'heavy', 'safe'] },
-  { text: 'Pipe rams, a second barrier', at: [1.0, 0.55, 0.1], from: 0, to: 9, note: 'bop', on: ['shut', 'heavy'] },
+  { text: 'Pipe rams, in reserve', at: [1.0, 0.55, 0.1], from: 0, to: 9, note: 'bop', on: ['shut', 'heavy'] },
   { text: 'Choke line', at: [1.35, 0.76, 0.1], from: 0, to: 9, note: 'chokeline', on: ['kill', 'heavy'] },
 ]

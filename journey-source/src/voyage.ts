@@ -25,7 +25,7 @@ export class Voyage {
   private air = new THREE.Group(); private sea = new THREE.Group(); private plane = new THREE.Group(); private ship = new THREE.Group(); private hose = new THREE.Group(); private prop = new THREE.Group(); private pistons: THREE.Group[] = []; private rods: THREE.Group[] = []; private fires: THREE.Mesh[] = []; private wake!: THREE.Mesh; private links = new THREE.Group()
   private spin = { uRun: { value: 1 } }
 
-  constructor(private L: Late) { this.root.add(this.air, this.sea); this.airport(); this.aircraft(); this.jetEngine(); this.hydrotreater(); this.harbour(); this.cargo(); this.shipEngine() }
+  constructor(private L: Late) { this.root.add(this.air, this.sea); this.airport(); this.aircraft(); this.jetEngine(); this.hydrotreater(); this.harbour(); this.roof(); this.cargo(); this.shipEngine() }
 
   // ---- airport -------------------------------------------------------------------------------------------------------
   private airport() {
@@ -89,9 +89,11 @@ export class Voyage {
  if(bed){ vec2 k=pellet(vec2(P.x,y)*13.); c=mix(D*.9,mix(vec3(.30,.33,.35),vec3(.55,.57,.56),k.y),1.-smoothstep(.3,.46,k.x)); float w=fbm(vec3(P.x*9.,y*2.6+uT*.9,1.)); c=mix(c,D*1.7,smoothstep(.45,.62,w)*.55); }
  else { float f=dots(vec2(P.x*13.,y*7.+uT*2.6),.3); if(f<.4&&y>1.5) c=vec3(.13,.15,.16); else c=D*(1.1+.5*fbm(vec3(P.x*4.,y*4.+uT*.2,2.))); } diffuseColor.rgb=c;`, false, false, this.sea)
   }
+  /** Jet fuel stands under a fixed roof: rain must stay out. */
+  private roof() { const b = new Batch(), { white, zinc } = this.L.m; b.cyl(white, [0.12, 2.06], 0.42, [162.4, 2.62, -15.6], undefined, 44); b.cyl(white, 2.07, 0.05, [162.4, 2.4, -15.6], undefined, 44); b.cyl(zinc, 0.12, 0.16, [162.4, 2.9, -15.6]); b.flush(this.root) }
   private harbour() {
     const b = new Batch(), { zinc, dark, red } = this.L.m; b.cyl(zinc, 0.09, 1.0, [118.3, 1.4, -3.1]); b.flange(zinc, dark, 0.18, 0.06, [118.3, 0.95, -3.1]); b.flush(this.sea)
-    const h = new Batch(); h.pipe(dark, [[118.3, 1.85, -3.1], [117.8, 2.45, -3.3], [116.2, 2.7, -3.8], [114.7, 2.3, -4.4], [114.0, 1.9, -4.9]], 0.075, 0.5); h.rod(red, [116.4, 2.76, -3.75], [116.4, 5, -3.75], 0.012, 5); h.flush(this.hose); this.sea.add(this.hose)
+    const h = new Batch(); h.pipe(dark, [[118.3, 1.85, -3.1], [117.8, 2.45, -3.3], [116.2, 2.7, -3.8], [114.7, 2.3, -4.4], [114.0, 1.9, -4.9]], 0.075, 0.5); h.rod(red, [116.4, 2.76, -3.75], [116.4, 5, -3.75], 0.012, 5); h.rod(zinc, [118.9, 0.95, -2.3], [118.9, 4.1, -2.3], 0.09, 10); h.rod(zinc, [118.9, 3.9, -2.3], [116.3, 5.06, -3.8], 0.05, 8); h.flush(this.hose); this.sea.add(this.hose)
   }
   /** A ship cut open at its engine room; the lower hull and the water in front stay whole. */
   private cargo() {
@@ -120,7 +122,7 @@ export class Voyage {
     // frame: bedplate, columns between the cylinders, cylinder block with liners, covers with exhaust valves
     b.box(blue, w + 0.2, 0.2, 1.3, [mid, 0, z - 0.6]); b.box(dark, w, 2.7, 0.05, [mid, 1.35, z - 0.75]); b.box(cutm, w + 0.04, 0.09, 0.5, [mid, 1.66, z - 0.26])
     for (let i = 0; i <= 5; i++) { const x = x0 + 0.095 + i * 0.85 - (i === 5 ? 0.0 : 0); b.box(blue, 0.12, 1.55, 0.62, [Math.min(x1 - 0.06, x), 0.85, z - 0.34]) }
-    for (const x of S.cyl) { b.put(halfTube(S.bore, S.bore + 0.055, 1.28, 28), steel, [x, S.top, z]); for (const s of [-1, 1]) { b.box(cutm, 0.055, 1.28, 0.012, [x + s * (S.bore + 0.0275), S.top - 0.64, z + 0.004]); b.box(zinc, 0.02, 1.0, 0.1, [x + s * 0.13, 1.1, z - 0.2]); b.put(new THREE.CylinderGeometry(0.014, 0.02, 0.26, 10), red, [x + s * 0.2, S.top + 0.05, z + 0.03], [0, 0, -s * 0.6]) } b.put(halfTube(0.1, S.bore + 0.055, 0.12, 28), zinc, [x, S.top + 0.12, z]); b.cyl(zinc, 0.08, 0.34, [x, S.top + 0.3, z - 0.02], undefined, 16); b.cyl(steel, 0.095, 0.03, [x, S.top + 0.0, z], undefined, 18) }
+    for (const x of S.cyl) { b.put(halfTube(S.bore, S.bore + 0.055, 1.28, 28), steel, [x, S.top, z]); for (const s of [-1, 1]) { b.box(cutm, 0.055, 1.28, 0.012, [x + s * (S.bore + 0.0275), S.top - 0.64, z + 0.004]); b.box(zinc, 0.02, 1.0, 0.1, [x + s * 0.13, 1.1, z - 0.2]); b.put(new THREE.CylinderGeometry(0.014, 0.02, 0.26, 10), red, [x + s * 0.2, S.top + 0.05, z + 0.03], [0, 0, -s * 0.6]) } b.put(halfTube(0.1, S.bore + 0.055, 0.12, 28), zinc, [x, S.top + 0.12, z]); b.cyl(zinc, 0.08, 0.34, [x, S.top + 0.3, z - 0.02], undefined, 16); b.cyl(steel, 0.095, 0.03, [x, S.top + 0.0, z], undefined, 18); for (let i = 1; i < 8; i++) { const a = (i * Math.PI) / 8; b.box(dark, 0.05, 0.1, 0.03, [x + Math.cos(a) * (S.bore - 0.005), 2.38, z - Math.sin(a) * (S.bore - 0.005)], [0, H - a, 0]) } }
     b.cyl(zinc, 0.2, w, [mid, S.top + 0.42, z - 0.62], [0, 0, H], 22); for (const x of S.cyl) b.pipe(zinc, [[x, S.top + 0.24, z - 0.05], [x, S.top + 0.38, z - 0.3], [x, S.top + 0.42, z - 0.6]], 0.075, 0.12); b.pipe(this.L.i.diesel, [[104.2, 0.0, z + 0.05], [104.5, 0.0, z + 0.05], [104.5, S.top + 0.32, z + 0.05], [S.cyl[4] + 0.3, S.top + 0.32, z + 0.05]], 0.022, 0.08); for (const x of S.cyl) b.rod(this.L.i.diesel, [x - 0.3, S.top + 0.32, z + 0.05], [x - 0.27, S.top + 0.14, z + 0.04], 0.014, 6)
     b.box(zinc, 0.3, 0.3, 0.3, [104.42, 0.02, z - 0.1]); b.flush(this.ship)
     const sh = new Batch(); for (let i = 0; i <= 5; i++) sh.cyl(steel, 0.085, 0.2, [Math.min(x1, x0 + i * 0.85 + 0.06), S.crank, z], [0, 0, H], 18); sh.flush(this.ship)
