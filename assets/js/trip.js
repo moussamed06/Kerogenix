@@ -21,6 +21,8 @@ var S={},F={},P={};
 ['s1','s2','s8','s9','ride','floor','floor0'].forEach(function(i){S[i]=document.getElementById(i)});
 $$('[data-l]',trip).forEach(function(e){F[e.dataset.k||e.dataset.l]=e});
 $$('[data-s]',trip).forEach(function(e){(P[e.dataset.s]=P[e.dataset.s]||[]).push(e)});
+/* a move. On most devices each moving part is its own sheet on the graphics chip; on a phone they share one */
+var mv=function(x,y){return lean?'translate('+x+(x?'px,':',')+y+'px)':'translate3d('+x+(x?'px,':',')+y+'px,0)'};
 /* rows of perforations between 3130 and 3240 m, a pair to a row */
 var ROWS=8,shots=[],jets=[],LEN=[.86,1,.78,.95,.9,.74,1,1,.92,.8,.97,.88,.82,.94,.76,.9];
 for(var i=0;i<ROWS*2;i++){var a=new Image(),b=new Image();a.alt=b.alt='';a.dataset.s='shot';b.dataset.s='jet';$('#shots').appendChild(a);$('#jets').appendChild(b);shots.push(a);jets.push(b)}
@@ -31,17 +33,20 @@ for(i=4;i>=0;i--){var se=mk('sec',$('#well')),op=mk('open',se);SEC[i]={e:se,open
 var LSHOE,LIN=mk('sec',$('#lin')),LRUN=mk('run',LIN),LC=[0,1,2,3,4,5,6].map(function(){return im('cas7',LRUN)}),CH=[];LSHOE=im('shoe7',LRUN);
 var TB=[0,1,2,3,4,5,6].map(function(){var e=new Image();e.alt='';e.className='fr';e.dataset.l='tube';$('#tb').appendChild(e);return e}),SUN=$('#sun'),GN=1500;
 for(i=0;i<9;i++)CH.push($('#tool').insertBefore(document.createElement('i'),P.pipe[0]));
+/* A phone closes a page that holds too much memory, and few phones say how much they have. So everything held in the hand gets
+   the small pictures (landing-source/small.py), one shared drawing sheet, and only the scenes near the reader. */
+var lean=matchMedia('(pointer: coarse)').matches;
 var mq=matchMedia('(prefers-color-scheme: dark)'),night=false,tall=innerWidth<innerHeight,big;
 function isNight(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
-function url(e){var n=e.dataset.l||e.dataset.s,t=night||e.dataset.n!==undefined?'-night':'';return base+n+t+'-'+(e.dataset.s?'1':tall?'p':big?'3840':'2048')+'.webp'}
+function url(e){var n=e.dataset.l||e.dataset.s,t=night||e.dataset.n!==undefined?'-night':'';return base+n+t+'-'+(e.dataset.s?(lean?'s':'1'):tall?(lean?'ps':'p'):lean?'ls':big?'3840':'2048')+'.webp'}
 function pics(r){return r.matches('img')?[r]:$$('img',r)}
 var want=[];
 function ready(e){var u=url(e);if(e.getAttribute('src')===u)return;e.src=u;return e.decode?e.decode().catch(function(){}):0}
-/* A phone closes a page that holds too much. There, pictures are only fetched ahead of time, and each scene's are unpacked
-   shortly before it is reached and let go once it is well behind. KEEP: [pictures, from, to], in pixels of the journey. */
-var lean=matchMedia('(pointer: coarse)').matches,KEEP=[];
-function keep(s){var m=vh*2;KEEP.forEach(function(g){var r=g.at(),near=s>r[0]-m&&s<r[1]+m;
- if(near&&!g.on){g.on=true;g.list.forEach(ready)}else if(g.on&&!near&&(s<r[0]-m*1.5||s>r[1]+m*1.5)){g.on=false;g.list.forEach(function(e){e.removeAttribute('src')})}})}
+/* On a phone, pictures are only fetched ahead of time, and each scene's are unpacked shortly before it is reached and let go
+   once it is behind. KEEP: [pictures, from, to], in pixels of the journey. */
+var KEEP=[];
+function keep(s){var m=vh*1.1,off=m*1.25;KEEP.forEach(function(g){var r=g.at(),near=s>r[0]-m&&s<r[1]+m;
+ if(near&&!g.on){g.on=true;g.list.forEach(ready)}else if(g.on&&!near&&(s<r[0]-off||s>r[1]+off)){g.on=false;g.list.forEach(function(e){e.removeAttribute('src')})}})}
 function load(list){want=want.concat(list);if(lean)return Promise.all(list.map(url).filter(function(u,i,a){return a.indexOf(u)===i}).map(function(u){return fetch(u).then(function(r){return r.blob()}).catch(function(){})}));return Promise.all(list.map(function(e){var u=url(e);if(e.getAttribute('src')===u)return;e.src=u;return e.decode?e.decode().catch(function(){}):0}))}
 function reink(){night=isNight();root.toggleAttribute('data-night',night);want.forEach(function(e){var u=url(e);if(e.getAttribute('src')!==u&&(!lean||e.hasAttribute('src')))e.src=u})}
 
@@ -52,10 +57,11 @@ var BOX={bop:[160,380],fossil:[300,300],'rig-mast':[900,1560],'rig-base':[2300,4
 var NAT={bop:1500,'rig-mast':1300,'rig-base':2600,deck:1900,table:1800,bore:1800,throat:2000};
 /* what is laid in perspective is held at its own pixels, never enlarged for a dense screen first */
 var FLAT={deck:1,table:1,bore:1},dense=Math.max(1,Math.min(3,window.devicePixelRatio||1));
-function unit(n){return (NAT[n]||BOX[n][0])/BOX[n][0]/(FLAT[n]?dense:1)}
+function unit(n){return (NAT[n]?NAT[n]*(lean?.5:1):BOX[n][0])/BOX[n][0]/(FLAT[n]?dense:1)}
 var GL=[[.155,.3],[.135,.71],[.36,.835],[.64,.835],[.865,.7],[.845,.3],[.5,.165]],GS=[[.13,.47],[.37,.47],[.61,.47],[.85,.47],[.13,.81],[.37,.81],[.61,.81]],GP=[[.25,.355],[.7,.38],[.27,.53],[.72,.555],[.26,.705],[.7,.73],[.27,.88]];
 var ZR=function(d){return (d-3030)/260};
 function layout(){
+ GN=lean?750:1500;
  vw=stage.clientWidth;vh=stage.clientHeight;var t=vw<vh;if(t!==tall){tall=t;reink()}
  var ar=tall?.5:16/9;H=Math.max(vh,vw/ar)*1.04;W=H*ar;X=(vw-W)/2;Y=(vh-H)/2;diag=Math.hypot(vw,vh)/2;
  Object.keys(F).map(function(k){return F[k]}).concat(TB).forEach(function(e){e.style.width=W+'px';e.style.height=H+'px'});
@@ -89,11 +95,11 @@ function layout(){
  var low=!tall&&vh<=520,L=tall?GP:low?GS:GL,r=tall?Math.min(vw*.385,vh*.172):low?vh*.33:Math.min(vh*.305,vw*.195);ww=word.offsetWidth;
  G=$$('.grains a').map(function(e,i){e.style.width=e.style.height=r+'px';e.style.fontSize=clamp(r*.069,13.5,22)+'px';return {e:e,x:(rtl?1-L[i][0]:L[i][0])*vw,y:L[i][1]*vh,r:r}});
 }
-var OVER=$('#rigB'),RIG=RIG3D($('#rigA'),OVER),C3={};
+var OVER=$('#rigB'),RIG=RIG3D($('#rigA'),OVER,lean?1.5:2),C3={};
 var N1=1,WT=[],box=function(e,x,y,w,h){var s=e.style;s.left=x.toFixed(2)+'px';s.top=y.toFixed(2)+'px';s.width=w.toFixed(2)+'px';s.height=h.toFixed(2)+'px'};
 /* a part inherits, so it always goes when its scene goes */
 var show=function(e,v){var s=v?(e.classList.contains('sc')?'visible':'inherit'):'hidden';if(e._v!==s)e.style.visibility=e._v=s;return !!v};
-var put=function(e,x,y,sx,sy){e.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+sx.toFixed(5)+(sy===undefined||sy===sx?'':','+sy.toFixed(5))+')'};
+var put=function(e,x,y,sx,sy){e.style.transform=mv(x.toFixed(2),y.toFixed(2))+' scale('+sx.toFixed(5)+(sy===undefined||sy===sx?'':','+sy.toFixed(5))+')'};
 /* a sprite by its own units: (bx,by) in its box lands on (x,y), k px to a unit, ky for foreshortening */
 var pin=function(e,n,bx,by,x,y,k,ky){ky=ky===undefined?k:ky;var c=unit(n);put(e,x-bx*k,y-by*ky,k/c,ky/c)};
 /* a full frame scaled by k about frame point (fx,fy), which lands on (x,y) */
@@ -143,7 +149,7 @@ function render(s){
   go(ROCK,0,top);go(WELL,dx,top);
   /* boulders and ledges nearer the lens slide by a little faster */
   [['s2-near',0],['s4-near',2],['s7-near',4]].forEach(function(a){var h=cam-a[1]*H;if(show(F[a[0]],Math.abs(h)<H*1.1))go(F[a[0]],X,Y-h*1.18)});
-  var fo=P.fossil[0],fk=(tall?vw*.27:vh*.27)/300,fx0=vw*(tall?.55:.775),fw=2*H+H*(tall?.77:.44),fys=fw+top-(cam-2*H)*.12;if(show(fo,z>=1&&fys<vh+200&&fys>-300))fo.style.transform='translate3d('+(rtl?vw-fx0-300*fk:fx0).toFixed(1)+'px,'+fys.toFixed(1)+'px,0) scale('+fk.toFixed(4)+') rotate('+((cam-2*H)/vh*7).toFixed(2)+'deg)';
+  var fo=P.fossil[0],fk=(tall?vw*.27:vh*.27)/300,fx0=vw*(tall?.55:.775),fw=2*H+H*(tall?.77:.44),fys=fw+top-(cam-2*H)*.12;if(show(fo,z>=1&&fys<vh+200&&fys>-300))fo.style.transform=mv((rtl?vw-fx0-300*fk:fx0).toFixed(1),fys.toFixed(1))+' scale('+fk.toFixed(4)+') rotate('+((cam-2*H)/vh*7).toFixed(2)+'deg)';
   /* the bit, and the hole it leaves */
   var out1=smooth(seg(s,C,LINER[1]))*vh*1.15,by=vh*lerp(tall?.5:.52,tall?.6:.66,smooth(seg(s,Z,Z+vh*.4)));B=s<C?by+cam-Y:TD;by-=out1;
   var hw=HW[0];for(i=0;i<4;i++)hw=lerp(hw,HW[i+1],smooth(seg(B,SHOE[i]*H-vh*.02,SHOE[i]*H+vh*.1)));
@@ -152,17 +158,17 @@ function render(s){
   if(show(TOOL,s<LINER[1])){go(TOOL,dx,0);pin(P.bit26[0],'bit26',135,325,ax+sh,by,bk);
    var pk=bk*.92,pt=by-318*bk;for(i=0;i<3;i++)pin(P.pipe[i],'pipe',60,1500,ax,pt-i*1498*pk,pk);
    /* cuttings carried up beside the pipe, faster than the rock goes by */
-   var rg=by-280*bk;CH.forEach(function(e,n){var u=(cam*1.5+n*Math.abs(rg)/9)%Math.max(1,rg),x=(n%2?-1:1)*hw*(.27+(n*7%5)*.022);e.style.transform='translate3d('+(ax+x-4).toFixed(1)+'px,'+(rg-u).toFixed(1)+'px,0) rotate('+(u*2+n*50|0)+'deg)'})}
+   var rg=by-280*bk;CH.forEach(function(e,n){var u=(cam*1.5+n*Math.abs(rg)/9)%Math.max(1,rg),x=(n%2?-1:1)*hw*(.27+(n*7%5)*.022);e.style.transform=mv((ax+x-4).toFixed(1),(rg-u).toFixed(1))+' rotate('+(u*2+n*50|0)+'deg)'})}
   SEC.forEach(function(e,i){var bot=e.t+e.L,on=bot>cam-Y-60&&e.t<cam-Y+vh+60&&B>e.t;if(!show(e.e,on||z<1&&i===0))return;
    var c=Math.max(0,bot-(B-60*bk));if(e.c!==c){e.c=c;e.open.style.clipPath='inset(0 0 '+c.toFixed(1)+'px 0)'}
-   if(e.run){var r=out(seg(B,bot+vh*.03,bot+vh*.4));if(show(e.run,r>0))e.run.style.transform='translate3d(0,'+(-(e.L+30)*(1-r)).toFixed(1)+'px,0)'}});
+   if(e.run){var r=out(seg(B,bot+vh*.03,bot+vh*.4));if(show(e.run,r>0))e.run.style.transform=mv(0,(-(e.L+30)*(1-r)).toFixed(1))}});
   /* the liner goes in with the guns inside it, then they fire row by row */
-  var ln=out(seg(s,LINER[0],LINER[1]));if(show(LINE,ln>0)){go(LINE,0,top);LRUN.style.transform='translate3d(0,'+(-(LINL+40)*(1-ln)).toFixed(1)+'px,0)'}
+  var ln=out(seg(s,LINER[0],LINER[1]));if(show(LINE,ln>0)){go(LINE,0,top);LRUN.style.transform=mv(0,(-(LINL+40)*(1-ln)).toFixed(1))}
   var f=seg(s,FIRE[0],FIRE[1])*(ROWS+1.6),fr=show(SHOTS,f>0);show(JETS,f>0);
   if(fr){go(SHOTS,0,top);go(JETS,0,top);
    for(i=0;i<ROWS*2;i++){var r=i>>1,dir=i%2?-1:1,k1=clamp((f-r)/1.6),y=4*H+H*ZR(lerp(3134,3236,r/(ROWS-1)));
-    if(show(shots[i],k1>0))shots[i].style.transform='translate3d('+(ax+dir*wall*.9).toFixed(1)+'px,'+(y-75).toFixed(1)+'px,0) scale('+(dir*sk*LEN[i]*out(k1)).toFixed(4)+','+(sk*(.55+.45*k1)).toFixed(4)+')';
-    var j=clamp((f-r)/.9),jk=Math.sin(Math.PI*Math.pow(j,.6));if(show(jets[i],j>0&&j<1))jets[i].style.transform='translate3d('+(ax+dir*wall*.7).toFixed(1)+'px,'+(y-100).toFixed(1)+'px,0) scale('+(dir*sk*1.3*jk).toFixed(4)+','+(sk*1.3*jk).toFixed(4)+')'}}
+    if(show(shots[i],k1>0))shots[i].style.transform=mv((ax+dir*wall*.9).toFixed(1),(y-75).toFixed(1))+' scale('+(dir*sk*LEN[i]*out(k1)).toFixed(4)+','+(sk*(.55+.45*k1)).toFixed(4)+')';
+    var j=clamp((f-r)/.9),jk=Math.sin(Math.PI*Math.pow(j,.6));if(show(jets[i],j>0&&j<1))jets[i].style.transform=mv((ax+dir*wall*.7).toFixed(1),(y-100).toFixed(1))+' scale('+(dir*sk*1.3*jk).toFixed(4)+','+(sk*1.3*jk).toFixed(4)+')'}}
  }
 
  /* into the pore: the mouth is ringed with sand grains */
@@ -173,7 +179,7 @@ function render(s){
   circle(S.s8,tx,ty,d<1?pr*1.42:1e6,d<1?pr*1.42:1e6);
   var a=smooth(seg(d,.35,1)),st=seg(s,DIVE[1],T),c0=vw/2,c1=vh*(tall?.45:.5);
   frame('pore-oil',.5,tall?.45:.5,lerp(tx,c0,a),lerp(ty,c1,a),lerp(1.35,1.06,a)-st*.02);
-  G.forEach(function(g,i){var far=.8+(i*37%10)/25,n=lerp(.12,1,Math.pow(a,far)),xx=lerp(lerp(tx,c0,a)+(g.x-c0)*n,g.x,st),yy=lerp(ty,c1,a)+(g.y-c1)*n;g.e.style.transform='translate3d('+(xx-g.r/2).toFixed(1)+'px,'+(yy-g.r/2+Math.sin(st*3+i)*3*st).toFixed(1)+'px,0) scale('+lerp(.16,1,Math.pow(a,far)).toFixed(4)+')'});
+  G.forEach(function(g,i){var far=.8+(i*37%10)/25,n=lerp(.12,1,Math.pow(a,far)),xx=lerp(lerp(tx,c0,a)+(g.x-c0)*n,g.x,st),yy=lerp(ty,c1,a)+(g.y-c1)*n;g.e.style.transform=mv((xx-g.r/2).toFixed(1),(yy-g.r/2+Math.sin(st*3+i)*3*st).toFixed(1))+' scale('+lerp(.16,1,Math.pow(a,far)).toFixed(4)+')'});
   var pn=smooth(seg(d,.7,1));frame('pore-near',.5,.5,cx,vh/2,lerp(1.9,1.02,pn));
   var hd=seg(d,.86,1);T8.forEach(function(e){e.style.opacity=hd.toFixed(3)});
  }
@@ -181,7 +187,7 @@ function render(s){
  climb(s,cx,rt);
 
  /* words: the first line leaves with the rig, the rest ride with the rock */
- var o1=1-seg(s,vh*.06,vh*.26);if(SAY.t1._o!==o1){SAY.t1._o=o1;SAY.t1.style.opacity=o1;SAY.t1.style.transform='translate3d(0,'+(-(1-o1)*40).toFixed(1)+'px,0)';SAY.t1.classList.toggle('on',o1>.5)}
+ var o1=1-seg(s,vh*.06,vh*.26);if(SAY.t1._o!==o1){SAY.t1._o=o1;SAY.t1.style.opacity=o1;SAY.t1.style.transform=mv(0,(-(1-o1)*40).toFixed(1));SAY.t1.classList.toggle('on',o1>.5)}
  var wo=smooth(seg(z,.95,1))*(1-seg(d,0,.1));WORDS.style.opacity=wo;put(WORDS,0,Y-cam,1);
  WT.forEach(function(w){var y=w.y+Y-cam,on=wo>.5&&y+w.h>0&&y<vh;if(w.on!==on){w.on=on;w.e.classList.toggle('on',on)}
   /* each line is gone before it runs under the menu */
@@ -190,7 +196,7 @@ function render(s){
  var m=0;if(rt>0)m=3185*(1-UPY);else if(s>C)m=lerp(3480,3185,smooth(seg(s,BACK[0],FIRE[1])));else if(z>=1){for(i=1;i<DEPTH.length;i++)if(B<=DEPTH[i][0]||i===DEPTH.length-1){m=lerp(DEPTH[i-1][1],DEPTH[i][1],seg(B,DEPTH[i-1][0],DEPTH[i][0]));break}}else m=smooth(seg(z,.4,1))*render.m0;
  if(z>=1&&s-Z<1)render.m0=m;
  m=Math.round(m);if(m!==render.m){render.m=m;depth.textContent=(m>999?Math.floor(m/1000)+' '+('00'+m%1000).slice(-3):m)+UNIT}
- mark.style.transform='translate3d(0,'+(gh*s/T).toFixed(1)+'px,0)';
+ mark.style.transform=mv(0,(gh*s/T).toFixed(1));
  /* light ink on steel and shale, dark ink on sand */
  var mid=(cam-Y+vh*.47)/H,gc=(rt>0?s<DAWN[0]+vh*.4||night:night?d<.6:z<1?z>.45&&z<.93:mid>1.95&&mid<4.28||mid>5.12)?'#f6efe2':'#111';if(gc!==render.c){render.c=gc;stage.style.setProperty('--gc',gc)}
  if(lean)keep(s);
@@ -214,7 +220,7 @@ function climb(s,cx,rt){
  var R=Math.exp(lerp(lerp(Math.log(R0),Math.log(R1),rs),Math.log(R2),dw)),tp=lerp(lerp(t0,t1,rs),t2,dw),xx=lerp(lerp(cx,gx,rs),cx,dw),rot=-67.9*(1-rs)-67.9*dw,m=site(R,rot);
  if(show(S.s9,ot>0)){
   put(F['n-sky'],X,Y-rs*vh*.015,1);
-  if(show(P.globe[0],r>0))P.globe[0].style.transform='translate3d('+(xx-GN/2).toFixed(1)+'px,'+(tp+R-GN/2).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+(R/480*1000/GN).toFixed(4)+')';
+  if(show(P.globe[0],r>0))P.globe[0].style.transform=mv((xx-GN/2).toFixed(1),(tp+R-GN/2).toFixed(1))+' rotate('+rot.toFixed(2)+'deg) scale('+(R/480*1000/GN).toFixed(4)+')';
   var b=Math.pow(Math.max(1,v),.22),down=r*r*.6+r*.6;
   if(show(F['n-mid'],r<1))frame('n-mid',.5,(gy-Y)/H,cx,gy+down*vh*.95,b+r*.25);
   if(show(F['n-near'],r<1))dune('n-near',vh-Y+down*vh*1.5+(b-1)*vh*1.3,(tall?1:1.3)*b+r*.3);
@@ -222,7 +228,7 @@ function climb(s,cx,rt){
   if(r>0){rx=lerp(cx,xx+m[0],rs);cy=lerp(gy,tp+R+m[1],rs)-192*u0*v}
   var rig=[P['rig-base'][0],P['rig-mast'][0],P.bop[0]],ry=cy-180*u0*v;
   rig[0].style.opacity=seg(v,9,6);show(rig[0],v<9&&r<1)&&pin(rig[0],'rig-base',1150,0,rx,ry,u0*v);show(rig[1],v<9&&r<1)&&pin(rig[1],'rig-mast',450,1560,rx,ry,u0*v);show(rig[2],r<1)&&pin(rig[2],'bop',80,0,rx,ry,u0*v);
-  if(show(DOT,r>.8)){var ds=seg(r,.8,1);DOT.style.transform='translate3d('+(xx+m[0]-10).toFixed(1)+'px,'+(tp+R+m[1]-10).toFixed(1)+'px,0) scale('+(ds*(1+w*.35)).toFixed(3)+')'}
+  if(show(DOT,r>.8)){var ds=seg(r,.8,1);DOT.style.transform=mv((xx+m[0]-10).toFixed(1),(tp+R+m[1]-10).toFixed(1))+' scale('+(ds*(1+w*.35)).toFixed(3)+')'}
   /* morning comes up behind the horizon in flat rings of light */
   var sr=Math.min(vh*.2,vw*.3),sy=lerp(tp+R,t2-sr*.12,out(w)),rr=[diag*2.5,vh*.98,vh*.74,vh*.53,vh*.35,sr];
   if(show(SUN,w>0)){var g=[],in0=0;for(i=5;i>=0;i--){var gq=i===5?1:Math.pow(seg(w,.04*(4-i),.55+.09*i),1.3),R9=Math.max(in0,rr[i]*gq);if(R9>in0){g.push('var(--r'+(i+1)+') '+in0.toFixed(1)+'px '+Math.max(in0,R9-.6).toFixed(1)+'px');in0=R9}}
@@ -253,7 +259,7 @@ function tick(now){
  if(ride){pos+=T*gap/1000/TRIPTIME*pace;var end=top()+T;if(pos>=end){pos=end;scrollTo(0,pos);drive(0)}else scrollTo({top:pos,behavior:'instant'})}
  var past=scrollY>top()+T+20;if(past!==wasPast){wasPast=past;nav.classList.toggle('past',past);last=-1}
  var t=target();cur=calm||Math.abs(t-cur)<.3?t:cur+(t-cur)*(1-Math.exp(-dt/45));if(music.on)music.set(cur);
- if(cur!==last){if(cur<Z*.86&&last>=0&&RIG.pace(gap))RIG.size(vw,vh);render(cur);last=cur}
+ if(cur!==last){if(cur<Z*.86&&last>=0&&RIG.pace(gap))RIG.size(vw,vh);if(lean)RIG.rest(cur>Z+vh,vw,vh);render(cur);last=cur}
  requestAnimationFrame(tick);
 }
 ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){addEventListener(n,function(e){var own=e.target.closest&&e.target.closest('.ctl button')&&n!=='wheel'&&(n!=='keydown'||e.key==='Enter'||e.key===' ');if(ride&&!own)drive(0)},{passive:true})});
@@ -286,20 +292,28 @@ document.addEventListener('visibilitychange',function(){if(music.ctx&&music.on)d
 
 /* where each group of pictures is on screen */
 (function(){var by=function(){return [].concat.apply([],[].map.call(arguments,function(n){return F[n]||P[n]}))},k=function(l,f){KEEP.push({list:l,at:f,on:false})};
-k(by('s1-sky','s1-mid','s1-near','deck','table','bore'),function(){return [0,Z]});
-k(by('s2-soil','s2-near','cas30'),function(){return [Z*.4,Z+1.2*H]});
+k(by('s1-sky','s1-mid','s1-near','deck'),function(){return [0,Z*.86]});
+k(by('table','bore'),function(){return [0,Z]});
+k(by('s2-soil','s2-near','cas30'),function(){return [Z*.4,Z+1.1*H]});
 k(by('pipe','bit26'),function(){return [Z*.4,LINER[1]]});
 k(by('hole26'),function(){return [Z*.4,DIVE[1]]});
-k(by('s3-water','cas20'),function(){return [Z,Z+2.7*H]});
-k(by('s4-shale','s4-near','cas13','fossil'),function(){return [Z+.9*H,Z+3.7*H]});
-k(by('s5-deep','cas9','log','s7-rock','s7-near','cas7','shoe7','s6-base'),function(){return [Z+2*H,DIVE[1]]});
-k(shots.concat(jets,P.throat),function(){return [BACK[0],DIVE[1]]});
+k(by('s3-water','cas20'),function(){return [Z,Z+2.1*H]});
+k(by('s4-shale','s4-near','cas13','fossil'),function(){return [Z+.95*H,Z+3.2*H]});
+k(by('s5-deep','cas9','log'),function(){return [Z+2*H,Z+4.1*H]});
+k(by('s7-rock','s7-near'),function(){return [Z+3*H,DIVE[1]]});
+k(by('s6-base'),function(){return [Z+4*H,BACK[1]]});
+k(by('cas7','shoe7'),function(){return [LINER[0],DIVE[1]]});
+k(shots.concat(jets),function(){return [FIRE[0],DIVE[1]]});
+k(P.throat,function(){return [DIVE[0],DIVE[1]]});
 k(pics(S.s8),function(){return [DIVE[0],RIDE[1]]});
-k(TB.concat(F['tube-end']),function(){return [RIDE[0],RISE[1]]});
-k(pics(S.s9),function(){return [OUT[0],T]})})();
+k(TB,function(){return [RIDE[0],RISE[1]]});
+k([F['tube-end']],function(){return [RIDE[0],OUT[1]]});
+k(by('n-sky'),function(){return [OUT[0],T]});
+k(by('n-mid','n-near','rig-mast','rig-base','bop'),function(){return [OUT[0],RISE[1]]});
+k(P.globe,function(){return [RISE[0],T]})})();
 function size(){layout();gh=$('#gauge').clientHeight;$$('#gauge a').forEach(function(a){a.style.top=AT[a.dataset.go]/T*100+'%'});last=-1}
 var lw=0;addEventListener('resize',function(){if(innerWidth===lw&&Math.abs(stage.clientHeight-vh)<2)return;lw=innerWidth;size()});
-big=innerWidth*Math.min(devicePixelRatio||1,2)>2100&&!matchMedia('(pointer: coarse)').matches;
+big=innerWidth*Math.min(devicePixelRatio||1,2)>2100&&!lean;
 reink();size();lw=innerWidth;cur=target();render(cur);
 new MutationObserver(function(){reink();last=-1}).observe(root,{attributes:true,attributeFilter:['data-theme']});mq.addEventListener('change',function(){reink();last=-1});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){size()});
@@ -309,5 +323,5 @@ var first=[F['s1-sky'],F['s1-mid'],F['s1-near']];
 var rest=[P.deck.concat(P.table,P.bore),by('s2-soil','s2-near','hole26','pipe','bit26','cas30'),by('s3-water','cas20'),by('s4-shale','s4-near','cas13','fossil'),by('s5-deep','cas9','log'),by('s7-rock','s7-near','cas7','shoe7','s6-base').concat(shots,jets,P.throat),pics(S.s8),TB.concat(F['tube-end']),pics(S.s9)];
 requestAnimationFrame(function(t){then=t;tick(t)});
 load(first).then(function(){root.setAttribute('data-first','');return rest.reduce(function(a,g){return a.then(function(){return load(g)})},Promise.resolve())}).then(function(){root.setAttribute('data-ready','')});
-window.TRIP={at:function(p){drive(0);cur=typeof p==='string'?AT[p]:p*T;scrollTo({top:top()+cur,behavior:'instant'});render(cur);last=cur},where:function(){return AT}};
+window.TRIP={at:function(p){drive(0);cur=typeof p==='string'?AT[p]:p*T;scrollTo({top:top()+cur,behavior:'instant'});if(lean)RIG.rest(cur>Z+vh,vw,vh);render(cur);last=cur},where:function(){return AT}};
 })();

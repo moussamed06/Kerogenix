@@ -169,7 +169,7 @@
  <div class="part"><h2>Die Software auf jedem Schreibtisch</h2><p><b id="toolcount">58</b> Werkzeuge. Jeder Name öffnet die Seite des Werkzeugs, oder <a href="tools.html">sieh dir die vollständige Tabelle nach Fachgebiet an</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Ingenieurwerkzeuge"></div></div>
  <div class="film" id="promo">
   <div><h2>Kerogenix in 44 Sekunden</h2><p>Das Video darfst du frei verbreiten. Teile es mit deinem Kurs.</p><a href="../assets/video/kerogenix-promo.mp4" download>Video herunterladen (MP4, 7,6 MB)</a></div>
-  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Kerogenix-Werbevideo, 44 Sekunden"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
+  <video controls playsinline muted loop preload="none" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Kerogenix-Werbevideo, 44 Sekunden"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
  </div>
 </div></section>
 </main>
@@ -180,9 +180,9 @@
  <nav aria-label="Alle Seiten"><ul><li><a href="index.html">Startseite</a></li><li><a href="what-is.html">Was ist PE</a></li><li><a href="specialties/index.html">Fachgebiete</a></li><li><a href="tools.html">Werkzeuge</a></li><li><a href="opportunities.html">Chancen</a></li><li><a href="leaders.html">Branchenführer</a></li><li><a href="countries.html">Länder</a></li><li><a href="future.html">Zukunft</a></li><li><a href="influence.html">Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="../journey/index.html" hreflang="en">Reise des Öls</a></li><li><a href="engineering/index.html">Engineering</a></li><li><a href="book.html">Buch</a></li><li><a href="sources.html">Quellen</a></li></ul></nav>
 </div></footer>
 <script>
-(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
-v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
-
+/* A paused video still holds about 70 MB. Nothing is loaded until it is nearly on screen, and on a phone not until it is tapped. */
+(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window)||matchMedia('(pointer: coarse)').matches)return;
+v.muted=true;v.loop=true;v.setAttribute('muted','');
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
 </script>
 </body>

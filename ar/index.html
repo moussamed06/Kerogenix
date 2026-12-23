@@ -170,7 +170,7 @@
  <div class="part"><h2>البرمجيات على كل مكتب</h2><p><b id="toolcount">58</b> أداة. كل اسم يفتح صفحة الأداة نفسها، أو <a href="tools.html">اطّلع على الجدول الكامل حسب التخصص</a>.</p><div id="tl-field" class="ff" role="list" aria-label="الأدوات الهندسية"></div></div>
  <div class="film" id="promo">
   <div><h2>Kerogenix في 44 ثانية</h2><p>الفيديو مجاني للنشر. شاركه مع زملائك.</p><a href="../assets/video/kerogenix-promo.mp4" download>نزّل الفيديو (MP4، ‏7.6 ميغابايت)</a></div>
-  <video controls playsinline muted loop preload="metadata" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="فيديو تعريفي بموقع Kerogenix، 44 ثانية"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
+  <video controls playsinline muted loop preload="none" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="فيديو تعريفي بموقع Kerogenix، 44 ثانية"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
  </div>
 </div></section>
 </main>
@@ -181,9 +181,9 @@
  <nav aria-label="كل الصفحات"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="what-is.html">ما هي هندسة البترول</a></li><li><a href="specialties/index.html">التخصصات</a></li><li><a href="tools.html">الأدوات</a></li><li><a href="opportunities.html">الفرص</a></li><li><a href="leaders.html">الشركات الرائدة</a></li><li><a href="countries.html">الدول</a></li><li><a href="future.html">المستقبل</a></li><li><a href="influence.html">التأثير</a></li><li><a href="sustainability.html">الاستدامة</a></li><li><a href="ai.html">الذكاء الاصطناعي</a></li><li><a href="roadmap.html">خارطة التعلّم</a></li><li><a href="glossary.html">المصطلحات</a></li><li><a href="quiz.html">الاختبار</a></li><li><a href="calculators.html">الحاسبات</a></li><li><a href="../field-lab/index.html" hreflang="en">مختبر ثلاثي الأبعاد</a></li><li><a href="../journey/index.html" hreflang="en">رحلة النفط</a></li><li><a href="engineering/index.html">الهندسة</a></li><li><a href="book.html">الكتاب</a></li><li><a href="sources.html">المصادر</a></li></ul></nav>
 </div></footer>
 <script>
-(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window))return;
-v.muted=true;v.loop=true;v.setAttribute('muted','');v.preload='metadata';
-
+/* A paused video still holds about 70 MB. Nothing is loaded until it is nearly on screen, and on a phone not until it is tapped. */
+(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window)||matchMedia('(pointer: coarse)').matches)return;
+v.muted=true;v.loop=true;v.setAttribute('muted','');
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
 </script>
 </body>
