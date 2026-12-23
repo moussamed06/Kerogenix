@@ -62,7 +62,7 @@ function write(lang) {
     p = once(p, '<head>', `<head>\n${policy([...inline, ...(on.length ? ["'unsafe-hashes'", ...on.map(sha)] : [])], "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self'")}`)
     if (only) return; const dir = lang === 'en' ? out : `../${lang}/journey/`; mkdirSync(dir, { recursive: true }); writeFileSync(dir + name, p)
   }
-  page('page.html', 'index.html', { ...Object.fromEntries(Object.values(ROUTES).map((r) => [r.id.toUpperCase(), list(r)])), FIGURES: figures, SOURCES: [...seen].map(([u, t]) => `<li><span>${foreign(u, t)}</span></li>`).join('\n') })
+  page('page.html', 'index.html', { ...Object.fromEntries(Object.values(ROUTES).map((r) => [r.id.toUpperCase(), list(r)])), FIGURES: figures, FILM: lang === 'en' ? read('site/film.en.html') : '', SOURCES: [...seen].map(([u, t]) => `<li><span>${foreign(u, t)}</span></li>`).join('\n') })
   // ---- the sheet for a class and its key: the questions of teacher mode, with lines to write on
   const TITLES = { oil: 'From the drill to the car', gas: 'From the drill to the flame', water: 'The water goes back down', jet: 'From the drill to the sky', diesel: 'From the drill to the ship' }
   const sheet = (key) => { let n = 0; return Object.values(ROUTES).map((r) => `<h2>${E(TITLES[r.id])}</h2>\n` + F.QUESTIONS[r.id].map(([a, b], i) => `<div class="q"><p><b class="no">${++n}</b> ${E(a)} <span class="cap">(${E('Stop {n}: {name}', { n: i + 1, name: W(r.stops[i]) })})</span></p>${key ? `<p class="ans">${E(b)}</p>` : '<i class="line"></i><i class="line"></i>'}</div>`).join('\n')).join('\n') }
