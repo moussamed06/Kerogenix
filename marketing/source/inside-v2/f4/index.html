@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 04 · Flashcards</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 4: the glossary flashcards. Soft 3D (toy diorama, no faces) on 104 bpm. */
+#root { background: #F2E4CC; }
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.h { position: absolute; left: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: .9; white-space: nowrap; color: var(--ink); }
+.h .mono { letter-spacing: -0.04em; }
+#sHook .h { font-size: 132px; }
+.cap { position: absolute; left: 120px; font-weight: 800; font-size: 72px; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; color: var(--ink); }
+#wh { position: absolute; left: 96px; top: 292px; width: 816px; padding: 24px 24px 26px 36px; background: var(--paper); border-radius: 26px; }
+#wh .t { font-weight: 800; font-size: 54px; letter-spacing: -0.04em; line-height: 1.02; white-space: nowrap; }
+.row { position: absolute; left: 96px; width: 428px; height: 90px; background: var(--paper); border-radius: 18px; padding: 10px 20px 0 40px; overflow: hidden; }
+.row .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--blue); }
+.row .nm { font-family: 'Kx Inter', 'Inter', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.025em; line-height: 1.12; white-space: nowrap; }
+.row .dy { font: 500 30px 'Kx Mono', monospace; line-height: 1.12; color: var(--blue); white-space: nowrap; }
+#n227 { position: absolute; left: 126px; top: 352px; font: 500 270px 'Kx Mono', monospace; letter-spacing: -0.05em; line-height: .86; color: var(--blue); }
+#fterms { top: 568px; font-size: 150px; }
+#facc { position: absolute; left: 120px; top: 728px; font-weight: 700; font-size: 66px; letter-spacing: -0.03em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <!-- 0 · hook: the question, a card and its deck already on screen -->
+  <section id="sHook" class="scene">
+    <div class="kicker">04 / 07 · FLASHCARDS</div>
+    <div id="h1" class="h" style="top:372px">How do you</div>
+    <div id="h2" class="h" style="top:491px">learn <span class="mono blue">227</span></div>
+    <div id="h3" class="h" style="top:610px">terms?</div>
+  </section>
+
+  <!-- 1 · say it, turn it -->
+  <section id="sFlip" class="scene">
+    <div id="c1" class="cap" style="top:330px">Say what it means.</div>
+    <div id="c2" class="cap" style="top:414px">Then turn the card.</div>
+    <div id="c3" class="h" style="top:340px;font-size:128px">Right<br>answer?</div>
+  </section>
+
+  <!-- 2 · down the casing strings -->
+  <section id="sWell" class="scene">
+    <div id="wh"><div class="t" id="wh1">A right answer sends</div><div class="t" id="wh2">the card down one</div><div class="t" id="wh3">casing string.</div></div>
+    <div id="rows"></div>
+  </section>
+
+  <!-- 3 · the whole deck -->
+  <section id="sFin" class="scene">
+    <div id="n227">0</div>
+    <div id="fterms" class="h">terms.</div>
+    <div id="facc">No account needed.</div>
+  </section>
+</div>
+</div>
+<script type="module">
+import { THREE, stage, M, COL, rbox, ball, label, clamp, lerp, easeOut, easeInOut, seg, squash, seek } from './assets/kit/kx3d.js';
+const { $, $$, grid, camera, cut, words, buildEnding, playEnding, count } = KX;
+
+await Promise.all(['800 60px "Kx Inter"', '700 60px "Kx Inter"', '600 60px "Kx Inter"', '500 60px "Kx Mono"'].map(f => document.fonts.load(f)));
+
+// ---------- the beat grid (104 bpm) and every time in the film ----------
+const G = grid(104), b = G.b, B = G.B;
+const T = {
+  antic: b(5.5), flip0: b(6), flip1: b(7),          // wind-up, flip, landing of the flip
+  defEnd: b(14), bAntic: b(15), bLeap: b(15.5), well: B(4),
+  L: [b(17), b(20), b(23), b(26), b(29), b(32), b(35)], // the card lands on each level (0 = surface)
+  pull0: b(36), pull1: b(38.6), fin: b(39), END: 26.0,
+};
+
+// ---------- 3D ----------
+const S = stage(document.getElementById('gl'), { fogNear: 80, fogFar: 260, exposure: 1.02 });
+const { scene, cam, key, r } = S;
+key.color.set('#ffe4c4'); // a touch less warm, so earth colours stay clear of the oil orange
+
+// textures (fonts are loaded): the card front through kx3d label, the back drawn the same way with wrapping
+const texFront = label('Kerogen', { w: 1360, h: 840, bg: COL.paper, font: '800 230px "Kx Inter", Inter, sans-serif' });
+function backTex() {
+  const w = 1360, h = 840, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = COL.paper; g.fillRect(0, 0, w, h);
+  g.fillStyle = COL.blue; g.font = '500 80px "Kx Mono", monospace'; g.textBaseline = 'alphabetic'; g.fillText('KEROGEN', 92, 160);
+  g.fillStyle = COL.ink; g.font = '600 76px "Kx Inter", Inter, sans-serif';
+  const txt = 'Solid organic matter in sedimentary rock. With enough heat and time, it turns into oil and gas.';
+  const lines = []; let ln = '';
+  for (const wd of txt.split(' ')) { const t2 = ln ? ln + ' ' + wd : wd; if (g.measureText(t2).width > w - 184) { lines.push(ln); ln = wd; } else ln = t2; }
+  lines.push(ln); lines.forEach((l, k) => g.fillText(l, 92, 290 + k * 96));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function blankTex(seed) { // a glossary card seen from afar: a term line and two definition lines, no words
+  const w = 680, h = 420, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = COL.paper; g.fillRect(0, 0, w, h);
+  const bar = (x, y, ww, hh, col) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, ww, hh, hh / 2); g.fill(); };
+  bar(56, 70, 250 + (seed * 53) % 170, 46, '#8C8794');
+  bar(56, 200, 520 - (seed * 37) % 120, 26, '#CFC8BC'); bar(56, 258, 380 + (seed * 71) % 150, 26, '#CFC8BC');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const texBack = backTex();
+const faceMat = map => new THREE.MeshStandardMaterial({ map, roughness: 0.86, metalness: 0, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const paperMat = new THREE.MeshStandardMaterial({ color: COL.paper, roughness: 0.86, emissive: COL.paper, emissiveIntensity: 0.32 });
+
+// a flashcard: rounded paper slab with a printed face on each side; pivot at its centre
+function card(w, h, front, back) {
+  const g = new THREE.Group(), d = Math.max(0.03, w * 0.022);
+  g.add(rbox(w, h, d, null, Math.min(0.13, w * 0.04), paperMat));
+  const pf = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.94, h * 0.92), faceMat(front)); pf.position.z = d / 2 + 0.002; g.add(pf);
+  if (back) { const pb = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.94, h * 0.92), faceMat(back)); pb.position.z = -d / 2 - 0.002; pb.rotation.y = Math.PI; g.add(pb); }
+  return g;
+}
+
+// ---- set A: the card on its table (hook, flip, finale) ----
+const setA = new THREE.Group(); scene.add(setA);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M.clay(COL.sand, 0.95)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; setA.add(floor);
+const CY = 2.7; // card centre height
+const main = card(3.4, 2.1, texFront, texBack); setA.add(main);
+const NDECK = 13, deck = [];
+const blanks = [0, 1, 2, 3].map(blankTex);
+for (let j = 0; j < NDECK; j++) { const c = card(3.4, 2.1, blanks[j % 4], null); setA.add(c); deck.push(c); }
+const PIV = CY - 4.0; // the fan's pivot sits under the cards
+
+// ---- set B: the well cut-away ----
+const AX = 70, setB = new THREE.Group(); setB.position.x = AX; scene.add(setB);
+const STEEL = COL.steel, CEM = COL.cement;
+// grey the warm earth colours a little so they never read as orange
+const cool = (hex, k = 0.3) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; return '#' + c.map(v => Math.round(v + (l - v) * k).toString(16).padStart(2, '0')).join(''); };
+// casing program: outer radius r, wall t, top, shoe; R = hole (or host casing ID) the cement fills to
+const STR = [
+  { r: 1.25, t: 0.10, top: 0.36, shoe: -3.0, R: 1.47 },   // 30" conductor
+  { r: 0.98, t: 0.085, top: 0.52, shoe: -7.0, R: 1.15 },  // 20" surface casing
+  { r: 0.76, t: 0.07, top: 0.68, shoe: -11.5, R: 0.895 }, // 13 3/8" intermediate
+  { r: 0.60, t: 0.06, top: 0.84, shoe: -16.0, R: 0.69 },  // 9 5/8" production casing
+  { r: 0.46, t: 0.05, top: -14.6, shoe: -20.0, R: 0.54 }, // 7" liner, hung inside the 9 5/8"
+];
+const OH = { r: 0.40, top: -20.0, td: -23.2 };            // open hole through the pay zone
+const LAYERS = [[0, -0.8, COL.soil], [-0.8, -3.6, COL.aq], [-3.6, -7.6, COL.clay], [-7.6, -12.2, COL.shale], [-12.2, -16.6, COL.lime],
+  [-16.6, -20.0, COL.seal], [-20.0, -23.6, COL.res], [-23.6, -27.5, COL.shale]];
+const holeR = y => y > -3.0 ? 1.47 : y > -7.0 ? 1.15 : y > -11.5 ? 0.895 : y > -16.0 ? 0.69 : y > -20.0 ? 0.54 : y > OH.td ? OH.r : 0;
+const CUTS = [0, -3.0, -7.0, -11.5, -16.0, -20.0, OH.td, -27.5];
+const XW = 8.5;
+const box = (x0, x1, y0, y1, z0, z1, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y0 - y1, z1 - z0), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = false; m.receiveShadow = true; setB.add(m); return m; };
+const rockMat = {}; LAYERS.forEach(([, , c]) => rockMat[c] = rockMat[c] || M.clay(cool(c, [COL.soil, COL.clay, COL.res].includes(c) ? 0.5 : 0.2), 0.92));
+for (const [ya, yb, c] of LAYERS) {
+  const pts = [ya, ...CUTS.filter(y => y < ya && y > yb), yb];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const y0 = pts[k], y1 = pts[k + 1], R = holeR((y0 + y1) / 2);
+    if (R === 0) box(-XW, XW, y0, y1, -6, 0, rockMat[c]);
+    else { box(-XW, -R, y0, y1, -6, 0, rockMat[c]); box(R, XW, y0, y1, -6, 0, rockMat[c]); }
+  }
+}
+// grass on top, with the well mouth open
+const grassL = rbox(XW - 1.47, 0.18, 6, COL.grass, 0.08); grassL.position.set(-(XW + 1.47) / 2, 0.07, -3); setB.add(grassL);
+const grassR = grassL.clone(); grassR.position.x = (XW + 1.47) / 2; setB.add(grassR);
+box(-1.5, 1.5, 0, -27.5, -3.2, -2.9, M.clay(COL.seal, 0.9)); // backstop behind the bore
+const pipeMat = new THREE.MeshStandardMaterial({ color: '#4E4B56', roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide });
+const steelMat = M.satin(COL.steelLight), cemMat = M.clay('#BDB7AC', 0.9);
+const shoeMats = [];
+STR.forEach((s, k) => {
+  const len = s.top - s.shoe, yc = (s.top + s.shoe) / 2, rm = s.r - s.t / 2;
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(rm, rm, len, 40, 1, true, Math.PI / 2, Math.PI), pipeMat); pipe.position.y = yc; pipe.receiveShadow = true; setB.add(pipe);
+  const sm = new THREE.MeshStandardMaterial({ color: STEEL, roughness: 0.45, metalness: 0.05 }); shoeMats.push(sm);
+  for (const sg of [-1, 1]) {
+    const wall = rbox(Math.max(s.t, 0.085), len, 0.22, null, s.t * 0.45, steelMat); wall.position.set(sg * rm, yc, -0.11); setB.add(wall);
+    const cTop = Math.min(s.top, 0), cl = cTop - s.shoe;
+    const cem = rbox(s.R - s.r, cl, 0.2, null, 0.02, cemMat); cem.position.set(sg * (s.r + s.R) / 2, (cTop + s.shoe) / 2, -0.1); setB.add(cem);
+    const shoe = rbox(s.t + 0.1, 0.2, 0.3, null, 0.06, sm); shoe.position.set(sg * rm, s.shoe + 0.1, -0.08); setB.add(shoe);
+  }
+  if (k === 4) for (const sg of [-1, 1]) { const hg = rbox(0.1, 0.2, 0.26, null, 0.04, steelMat); hg.position.set(sg * 0.5, s.top - 0.1, -0.1); setB.add(hg); } // liner hanger
+});
+// open hole in the pay zone and the oil in the reservoir rock
+const ohm = new THREE.Mesh(new THREE.CylinderGeometry(OH.r, OH.r, OH.top - OH.td, 32, 1, true, Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: cool('#B8955F', 0.4), roughness: 0.9, side: THREE.DoubleSide }));
+ohm.position.y = (OH.top + OH.td) / 2; ohm.receiveShadow = true; setB.add(ohm);
+const oilMat = M.oil(), drops = [];
+const hash = k => { let h = (k * 374761393 + 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+for (let k = 0; k < 30; k++) {
+  const sg = k % 2 ? 1 : -1, x = k < 12 ? (k % 3 === 0 ? -(0.55 + hash(k) * 0.18) : 0.5 + hash(k) * 0.45) : sg * (0.6 + hash(k) * 6.6), y = k < 12 ? -20.4 - hash(k + 50) * 2.7 : -20.35 - hash(k + 50) * 3.0, rr = 0.07 + hash(k + 99) * 0.07;
+  const d = ball(rr, null, oilMat); d.geometry = new THREE.SphereGeometry(rr, 16, 12); d.position.set(x, y, 0.0); d.castShadow = false; setB.add(d); drops.push(d);
+}
+// the small card that travels down the well (pivot at its bottom edge, for squash and stretch)
+const wc = new THREE.Group(); const wcIn = card(0.7, 0.44, texFront, null); wcIn.position.y = 0.22; wc.add(wcIn); setB.add(wc);
+wcIn.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+
+// where the card rests on each level: x (from the well axis) and the y of its bottom edge
+const LV = [[-1.85, 0.16], [0, -3.0], [0, -7.0], [0, -11.5], [0, -16.0], [0, -20.0], [0, OH.td]];
+
+// ---------- motion as pure functions of t ----------
+const p3o = u => 1 - Math.pow(1 - clamp(u), 3), p2i = u => (u = clamp(u), u * u);
+const damp = (d, a, k = 0.13, w = 13) => d < 0 ? 0 : a * Math.exp(-d / k) * Math.cos(d * w);
+
+function mainCard(t) { // flashcard on the table: [y, ry, sx, sy, rx]
+  let y = CY, ry, sx = 1, sy = 1, rx = 0;
+  if (t < T.antic) ry = lerp(-0.2, -0.04, easeInOut(seg(t, 0, T.antic)));
+  else if (t < T.flip0) { const u = easeOut(seg(t, T.antic, T.flip0)); ry = lerp(-0.04, -0.3, u); sy = 1 - 0.1 * u; sx = 1 + 0.05 * u; y = CY - 0.14 * u; }
+  else if (t < T.flip1) { const u = seg(t, T.flip0, T.flip1); ry = lerp(-0.3, Math.PI + 0.28, p3o(u)); y = lerp(CY - 0.14, CY, u) + 0.85 * Math.sin(Math.PI * u); sy = 1 + 0.07 * Math.sin(Math.PI * u); sx = 1 - 0.035 * Math.sin(Math.PI * u); }
+  else if (t < T.bAntic) { ry = Math.PI + damp(t - T.flip1, 0.28); const [a, c] = squash(t, T.flip1, 0.1, 0.45); sy = a; sx = c; }
+  else if (t < T.bLeap) { const u = easeOut(seg(t, T.bAntic, T.bLeap)); ry = Math.PI; sy = 1 - 0.13 * u; sx = 1 + 0.06 * u; y = CY - 0.16 * u; }
+  else { const u = seg(t, T.bLeap, T.well); ry = Math.PI + Math.PI * easeInOut(seg(u, 0, 0.75));
+    if (u < 0.42) { const v = Math.sin((u / 0.42) * Math.PI / 2); y = CY - 0.16 + 1.1 * v; sy = 1 + 0.12 * v; sx = 1 - 0.06 * v; }
+    else { const v = (u - 0.42) / 0.58; y = CY + 0.94 - 9 * v * v; sy = 1 + 0.3 * v; sx = 1 - 0.12 * v; rx = 0.5 * v; } }
+  return [y, ry, sx, sy, rx];
+}
+function fanAngle(j, t) { // degrees for deck card j (0..12)
+  const o = j - (NDECK - 1) / 2;
+  if (t < T.fin) { const u = p2i(seg(t, 2.4, 2.85)); return o * 3.2 * (1 - u); }
+  const u = seg(t, T.fin + 0.05 + Math.abs(o) * 0.035, T.fin + 0.6 + Math.abs(o) * 0.035);
+  const back = u <= 0 ? 0 : 1 + (1.7 + 1) * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2); // back.out
+  return o * 5.6 * back;
+}
+function wellCard(t) { // [x, yBottom, sx, sy, rz]
+  const L = T.L;
+  if (t < L[0]) { const u = seg(t, T.well, L[0]); return [LV[0][0], lerp(1.2, LV[0][1], p2i(u)), 1 - 0.1 * u, 1 + 0.2 * u, lerp(0.5, 0, u)]; }
+  let k = 0; while (k < 6 && t >= L[k + 1] - 0.72) k++;
+  if (k === 0 || t >= L[k]) { // resting on level k (or just landed)
+    const lv = t >= L[k] ? k : k - 1, [a, c] = squash(t, L[lv], 0.32, 0.42);
+    return [LV[lv][0], LV[lv][1], c, a, lv === 0 ? damp(t - L[0], 0.12, 0.1, 18) : 0];
+  }
+  // in flight from level k-1 to k: wind-up, hop, fall (stretch), land
+  const [x0, y0] = LV[k - 1], [x1, y1] = LV[k], tl0 = L[k] - 0.72, ta = L[k] - 0.52, th = L[k] - (k === 1 ? 0.34 : 0.4), H = k === 1 ? 1.45 : 0.32;
+  if (t < ta) { const u = easeOut(seg(t, tl0, ta)); return [x0, y0, 1 + 0.08 * u, 1 - 0.18 * u, 0]; }
+  if (t < th) { const u = Math.sin(seg(t, ta, th) * Math.PI / 2); return [k === 1 ? lerp(x0, x1, 0.55 * u) : x0, y0 + H * u, 1 - 0.05 * u, 1 + 0.08 * u, k === 1 ? -0.25 * u : 0]; }
+  const u = seg(t, th, L[k]);
+  return [k === 1 ? lerp(x0, x1, 0.55 + 0.45 * easeOut(u * 1.6)) : x0, lerp(y0 + H, y1, p2i(u)), 1 - 0.12 * u, 1 + 0.26 * u, k === 1 ? -0.25 * (1 - u) : 0];
+}
+function wellCam(t) { // [focusY, frame height, yaw]
+  const L = T.L, Hf = y => lerp(8.6, 6.6, clamp(-y / 23));
+  let fy, H, yaw = 0.1;
+  if (t < L[0]) { fy = -1.6; H = 13.5; }
+  else if (t < L[1] - 0.55) { const u = easeInOut(seg(t, L[0] + 0.15, L[0] + 1.05)); fy = lerp(-1.6, -0.2, u); H = lerp(13.5, Hf(0), u); }
+  else {
+    let k = 1; while (k < 6 && t >= L[k + 1] - 0.55) k++;
+    const u = easeInOut(seg(t, L[k] - 0.55, L[k] + 0.3)), ya = k === 1 ? -0.2 : LV[k - 1][1], yb = LV[k][1];
+    fy = lerp(ya, yb, u); H = lerp(Hf(ya), Hf(yb), u);
+  }
+  if (t > T.pull0) { const u = easeInOut(seg(t, T.pull0 + 0.2, T.pull1)); fy = lerp(fy, -11.6, u); H = lerp(H, 26.5, u); yaw = lerp(0.1, 0.22, u); }
+  return [fy, H, yaw];
+}
+function aim(target, H, dir, dx, dy) { // frame height H (world units at the target), lens shift in px
+  const d = H / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))), v = new THREE.Vector3(...dir).normalize();
+  cam.position.set(target[0] + v.x * d, target[1] + v.y * d, target[2] + v.z * d); cam.lookAt(...target);
+  cam.setViewOffset(1080, 1920, dx, dy, 1080, 1920); cam.updateProjectionMatrix();
+}
+function aimKey(x, y) { key.target.position.set(x, y, 0); key.position.set(x - 8, y + 14, 10); key.target.updateMatrixWorld(); }
+
+function renderAt(t) {
+  if (t >= T.END + 0.75) return; // the ending card covers the frame from here
+  const inWell = t >= T.well && t < T.fin;
+  setA.visible = !inWell; setB.visible = inWell;
+  if (!inWell) {
+    const fin = t >= T.fin;
+    if (!fin) { const [y, ry, sx, sy, rx] = mainCard(t); main.position.set(0, y, 0); main.rotation.set(rx, ry, 0); main.scale.set(sx, sy, 1); }
+    else { const [a, c] = squash(t, T.fin, 0.12, 0.4); main.position.set(0, CY + 0.75, 0.25); main.rotation.set(0, 0, 0); main.scale.set(c, a, 1); }
+    deck.forEach((c, j) => {
+      const show = fin || t < 2.86; c.visible = show; if (!show) return;
+      const a = THREE.MathUtils.degToRad(fanAngle(j, t)), o = j - (NDECK - 1) / 2, R = CY - PIV;
+      const lift = fin ? 0.75 : 0; c.position.set(Math.sin(a) * R, lift + PIV + Math.cos(a) * R, fin ? -0.07 - 0.035 * (NDECK - Math.abs(o)) : -0.75 - 0.05 * Math.abs(o));
+      c.rotation.set(0, 0, -a);
+      if (!fin) { const sh = 1 - p2i(seg(t, 2.45, 2.85)); c.scale.setScalar(Math.max(0.001, sh)); } else c.scale.setScalar(1);
+    });
+    if (!fin) { // hook drifts in, then the flip framing
+      const u = easeInOut(seg(t, 0, 3.2));
+      aim([0, CY, 0], lerp(9.4, 9.1, u), [lerp(-0.1, 0.05, u), lerp(0.2, 0.13, u), 1], 90, -100);
+      if (t > T.flip1) { const v = easeInOut(seg(t, T.flip1 + 0.3, T.defEnd)); aim([0, CY, 0], lerp(9.1, 8.7, v), [lerp(0.05, 0.13, v), lerp(0.13, 0.1, v), 1], 90, -100); }
+    } else { const v = easeInOut(seg(t, T.fin, T.END)); aim([0, CY - 0.2, 0], lerp(15.0, 14.3, v), [lerp(-0.06, 0.06, v), 0.16, 1], 0, -150); }
+    aimKey(0, 1.5);
+  } else {
+    const [x, yb, sx, sy, rz] = wellCard(t);
+    wc.position.set(x, yb, -0.14); wc.scale.set(sx, sy, 1); wc.rotation.set(0, 0, rz);
+    // the shoe of the string the card sits on turns blue; the oil wakes up when the card reaches the pay zone
+    STR.forEach((s, k) => { const on = clamp(seg(t, T.L[k + 1] - 0.02, T.L[k + 1] + 0.12)) * (1 - seg(t, T.L[k + 2] - 0.5, T.L[k + 2] - 0.2)); shoeMats[k].color.set(STEEL).lerp(new THREE.Color(COL.blue), k === 4 ? clamp(seg(t, T.L[5] - 0.02, T.L[5] + 0.12)) * (1 - seg(t, T.L[6] - 0.5, T.L[6] - 0.2)) : on); });
+    drops.forEach((d, k) => { const [a, c] = squash(t, T.L[6] + 0.04 + (k % 6) * 0.03, 0.5, 0.5); d.scale.set(c, a, c); });
+    const [fy, H, yaw] = wellCam(t);
+    aim([AX, fy + 0.2, 0], H, [yaw, 0.12, 1], -220, -30);
+    aimKey(AX + x, yb);
+  }
+  r.render(scene, cam);
+}
+seek(renderAt);
+
+// ---------- DOM overlays on the GSAP timeline ----------
+const root = $('#root');
+const ROWS = [['Surface · new', 'today'], ['30″ conductor', 'back in 1 day'], ['20″ surface casing', 'back in 3 days'], ['13⅜″ intermediate', 'back in 7 days'],
+  ['9⅝″ production casing', 'back in 16 days'], ['7″ liner', 'back in 35 days'], ['Pay zone · mastered', 'back in 90 days']];
+$('#rows').innerHTML = ROWS.map(([n, d], k) => `<div class="row" id="row${k}" style="top:${590 + k * 92}px"><div class="bar"></div><div class="nm">${n}</div><div class="dy">${d}</div></div>`).join('');
+buildEnding(root, 'Learn the glossary,\na few cards a day.');
+
+const tl = gsap.timeline({ paused: true });
+const blurIn = (sel, t, st = 0.07) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out', stagger: st }, t);
+const blurOut = (sel, t, st = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in', stagger: st }, t);
+
+// 0 · hook (already on screen at frame 0)
+cut(tl, '#sHook', 0, 2.62);
+blurOut(['#sHook .kicker', '#h1', '#h2', '#h3'], 2.22, 0.04);
+
+// 1 · say it, turn it; then "right answer?"
+cut(tl, '#sFlip', 2.4, T.well);
+blurIn(words($('#c1')), 2.56); blurIn(words($('#c2')), b(5) + 0.02);
+blurOut(['#c1 .w', '#c2 .w'], b(13) - 0.3, 0.02);
+tl.fromTo('#c3', { opacity: 0, scale: 1.25, transformOrigin: '0% 50%' }, { opacity: 1, scale: 1, duration: 0.34, ease: 'back.out(2)' }, b(13));
+tl.to('#c3', { opacity: 0, y: -40, duration: 0.18, ease: 'power2.in' }, T.well - 0.2);
+
+// 2 · the well: header, then one row per level as the card lands
+cut(tl, '#sWell', T.well, T.fin);
+tl.fromTo('#wh', { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, T.well);
+blurIn(['#wh1', '#wh2', '#wh3'].flatMap(s => words($(s))), T.well + 0.08, 0.06);
+T.L.forEach((t, k) => {
+  tl.fromTo(`#row${k}`, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: 'back.out(1.6)' }, t - 0.04);
+  if (k > 0) { tl.to(`#row${k - 1} .bar`, { backgroundColor: '#B7B0A6', duration: 0.25 }, t); tl.to(`#row${k - 1} .dy`, { color: '#6E6A78', duration: 0.25 }, t); }
+});
+
+// 3 · the whole deck: 227 terms, no account
+cut(tl, '#sFin', T.fin, T.END + 0.7);
+tl.fromTo('#n227', { scale: 1.35, opacity: 0, transformOrigin: '0% 60%' }, { scale: 1, opacity: 1, duration: 0.36, ease: 'back.out(1.8)' }, T.fin);
+count(tl, $('#n227'), 0, 227, T.fin, 0.75, v => String(Math.round(v)), 'power3.out');
+blurIn('#fterms', T.fin + b(1));
+blurIn(words($('#facc')), B(10), 0.07);
+
+// ending (3D film: soft wipe)
+playEnding(tl, T.END, { snap: false });
+
+// camera: small punches on landings, a soft shake on the flip and the deep landings
+const punches = [[T.flip1, 0.014], [T.fin, 0.02], [T.END, 0.02], ...T.L.map(t => [t, 0.01])];
+const shakes = [[T.flip1, 5], [T.L[6], 7], [T.L[0], 4]];
+camera(tl, '#stage', { punches, shakes, dur: 30 });
+tl.set({}, {}, 30);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

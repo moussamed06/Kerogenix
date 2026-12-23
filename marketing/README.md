@@ -12,6 +12,11 @@ This folder holds the promo video, the Facebook and Instagram posters, the capti
 | `captions.md` | Short post text for the video and each poster, in English and Arabic |
 | `source/video/` | `mg.html` (the animation; `render(t)` draws the frame at time t), `rend.js` (frame capture), `music2.py` (the soundtrack) |
 | `source/posters/` | `posters.html` (all 8 posters; open with `?p=1&l=en` up to `?p=4&l=ar`), `shoot.js` (export) |
+| `video/kerogenix-inside-v2/` | Seven 30 s vertical Kerogenix videos (1080x1920, 60 fps, English, with music): oil journey, geology book, calculators, flashcards, career quiz, countries, CO2 storage |
+| `video/kerogenix-inside-v2/covers/` | A cover picture for each of the seven videos, plus one sheet with all seven |
+| `video/kerogenix-inside-v2/post-text.md` | Ready-to-paste English post text for each of the seven videos |
+| `video/kerogenix-inside-v2/notes.md` | How the seven videos were made and what to check before posting |
+| `source/inside-v2/` | HyperFrames source for the seven videos (`f1` to `f7`, shared `kit/`, `music.py`); see its README to render again |
 
 The posters are numbered 1 to 4: the well, tools, specialties, and free in two languages.
 

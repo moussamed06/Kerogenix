@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kerogenix · 01 · Oil journey</title>
+<script src="assets/kit/lib/gsap.min.js"></script>
+<script src="assets/kit/kx.js"></script>
+<link rel="stylesheet" href="assets/kit/kx.css" />
+<style>
+/* film 1: the oil journey. Soft 3D toy dioramas, 112 bpm. */
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#over { position: absolute; inset: 0; }
+#hook { position: absolute; left: 120px; top: 380px; width: 768px; }
+#hook .hl { font-weight: 800; font-size: 124px; letter-spacing: -0.05em; line-height: .96; white-space: nowrap; }
+.lab { position: absolute; left: 120px; top: 372px; width: 768px; background: var(--paper); border-radius: 36px; padding: 32px 42px 40px;
+  box-shadow: 0 16px 34px rgba(17,17,17,.10); opacity: 0; transform-origin: 50% 0%; }
+.lab .num { font: 500 34px 'Kx Mono', monospace; color: var(--blue); letter-spacing: .02em; display: flex; align-items: center; gap: 22px; }
+.lab .dots { display: flex; gap: 9px; }
+.lab .dots i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--blue); display: block; }
+.lab .dots i.on { background: var(--blue); }
+.lab .t { font-weight: 800; font-size: 82px; letter-spacing: -0.045em; line-height: .96; margin-top: 16px; }
+.lab .s { font-weight: 600; font-size: 44px; letter-spacing: -0.02em; line-height: 1.18; margin-top: 20px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="0" data-volume="1"></audio>
+<div id="stage" class="full">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="over">
+    <div class="kicker">01 / 07 · OIL JOURNEY</div>
+    <div id="hook">
+      <div class="hl">Where does</div>
+      <div class="hl">a drop of</div>
+      <div class="hl">oil go?</div>
+    </div>
+    <div id="labs"></div>
+  </div>
+</div>
+</div>
+<script>
+// ---------- words and timing (shared with the 3D module through window.F1) ----------
+const { $, $$, grid, words, buildEnding, playEnding, grain } = KX;
+const G = grid(112), b = G.b, B = G.B, END = 26.0;
+// arrival of the drop at each of the nine stops, on the beat; longer sentences get longer holds
+const A = [5, 11, 18, 21, 27, 30, 35, 40, 45].map(n => b(n));
+window.F1 = { A, END, b };
+const STOPS = [
+  ['Reservoir', 'In tiny pores between sand grains, not in an underground lake.'],
+  ['Drilling', 'A rig turns a long steel pipe with a drill bit at its end.'],
+  ['Production', 'The rig moves on.'],
+  ['Separation', 'What comes up is a mix of oil, gas and water.'],
+  ['Transport', 'Pumps keep it moving.'],
+  ['Refinery', 'At the refinery, water washes the salt out.'],
+  ['Conversion and blending', 'The reformer rearranges its molecules to raise the octane.'],
+  ['Distribution', 'The road tanker drives to a filling station.'],
+  ['Car', 'Now it is in the car’s fuel tank.'],
+];
+$('#labs').innerHTML = STOPS.map(([t, s], k) => `<div class="lab" id="lab${k}"><div class="num"><span>${k + 1} / 9</span><span class="dots">${
+  Array.from({ length: 9 }, (_, j) => `<i class="${j <= k ? 'on' : ''}"></i>`).join('')}</span></div><div class="t">${t}</div><div class="s">${s}</div></div>`).join('');
+
+const root = $('#root');
+buildEnding(root, 'Follow the oil,\nthe gas or the water,\nin 3D.');
+grain(root);
+
+const tl = gsap.timeline({ paused: true });
+
+// hook: on screen at frame 0, leaves word by word with a blur just before the body
+const hw = $$('#hook .hl').flatMap(el => words(el));
+tl.to(hw, { opacity: 0, filter: 'blur(8px)', y: -18, duration: 0.18, ease: 'power2.in', stagger: 0.035 }, 2.06);
+
+// the nine stop labels: each lands as the drop lands and holds until the next stop
+STOPS.forEach((_, k) => {
+  const el = `#lab${k}`, tin = k === 0 ? 2.42 : A[k] - 0.12;
+  tl.fromTo(el, { opacity: 0, y: -26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'back.out(1.7)' }, tin);
+  tl.fromTo(el, { filter: 'blur(8px)' }, { filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, tin);
+  tl.fromTo(`${el} .s`, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power1.out' }, tin + 0.1);
+  if (k < 8) tl.to(el, { opacity: 0, y: -22, filter: 'blur(6px)', duration: 0.12, ease: 'power2.in' }, A[k + 1] - 0.24);
+});
+
+// the shared ending card
+playEnding(tl, END, { snap: false });
+// once the card has covered the frame, the words under it go
+tl.set(['.kicker', '#lab8'], { opacity: 0 }, END + 0.62);
+tl.set({}, {}, 30);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+</script>
+<script type="module">
+import { THREE, stage, M, COL, rbox, cyl, ball, drop, ground, clamp, lerp, ease, easeOut, easeInOut, backOut, seg, squash, seek } from './assets/kit/kx3d.js';
+
+const { A, END } = window.F1;
+const S = stage(document.getElementById('gl'), { shadowSize: 9, fogNear: 30, fogFar: 70, exposure: 1.05 });
+const { scene, cam, key } = S;
+ground(scene, COL.sand);
+
+// ---------- helpers ----------
+const MC = {};
+const mat = (c, kind = 'clay') => MC[kind + c] ||= (kind === 'satin' ? M.satin(c) : kind === 'metal' ? M.metal(c) : M.clay(c));
+const OIL = M.oil(); OIL.emissive = new THREE.Color(COL.orange); OIL.emissiveIntensity = 0.1;   // lifts the shadow side so oil stays orange, not red
+const OIL_LIT = OIL.clone(); OIL_LIT.emissiveIntensity = 0.55;   // oil seen in shadow (bit, well, tank) still reads orange
+const add = (g, m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); g.add(m); return m; };
+const box = (g, w, h, d, c, x, y, z, r = 0.1, kind) => add(g, rbox(w, h, d, c, r, mat(c, kind)), x, y, z);
+const UP = new THREE.Vector3(0, 1, 0);
+function beam(g, a, b2, r, c, kind = 'satin', seg2 = 12) {
+  const P = new THREE.Vector3(...a), Q = new THREE.Vector3(...b2), len = P.distanceTo(Q);
+  const m = cyl(r, r, len, c, seg2, typeof kind === 'string' ? mat(c, kind) : kind);
+  m.position.copy(P).add(Q).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(UP, Q.clone().sub(P).normalize()); g.add(m); return m;
+}
+const hash = n => { let h = Math.imul(n | 0, 374761393) ^ 0x9e3779b9; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+const SP = 10;                       // spacing of the stops along x
+const X = k => k * SP;
+const groups = [];
+function plinth(g, c = COL.white, w = 5.4, d = 4.2, h = 0.7) { box(g, w, h, d, c, 0, h / 2, 0, 0.28); return h; }
+
+// a cut-away earth block with a channel down the middle; returns the top height
+function earth(g, k) {
+  const L = [[COL.grass, 0.16], [COL.soil, 0.42], [COL.shale, 0.62], [COL.res, 0.72], [COL.seal, 0.48]];
+  const W = 5.2, D = 4.0, cw = 0.5, cz = -0.5; let top = L.reduce((s, l) => s + l[1], 0), y = top;
+  for (const [c, h] of L) {
+    const yc = y - h / 2;
+    box(g, W, h, D / 2 + cz, c, 0, yc, (-D / 2 + cz) / 2, 0.05);                         // back slab
+    const fw = W / 2 - cw, fd = D / 2 - cz;
+    box(g, fw, h, fd, c, -(cw + fw / 2), yc, cz + fd / 2, 0.05);                          // front left
+    box(g, fw, h, fd, c, (cw + fw / 2), yc, cz + fd / 2, 0.05);                           // front right
+    y -= h;
+  }
+  // oil in the pores of the reservoir layer, on the front faces
+  const ry = top - 0.16 - 0.42 - 0.62 - 0.36;
+  for (let i = 0; i < 14; i++) {
+    const side = i % 2 ? 1 : -1, u = hash(k * 100 + i), v = hash(k * 100 + i + 50);
+    add(g, ball(0.075 + 0.03 * v, COL.orange, OIL), side * (0.75 + u * 1.7), ry + (v - 0.5) * 0.46, D / 2 + 0.005);
+  }
+  return { top, resY: ry };
+}
+
+// a drilling rig standing on the surface at height y0
+function rig(y0) {
+  const g = new THREE.Group(), FH = 1.25, DH = 2.7, BL = COL.blue;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) beam(g, [sx * 0.8, y0, sz * 0.8], [sx * 0.8, y0 + FH, sz * 0.8], 0.07, COL.steel, 'satin', 10);
+  box(g, 2.0, 0.2, 2.0, COL.cement, 0, y0 + FH, 0, 0.06);
+  const yb = y0 + FH + 0.1, yt = yb + DH, w0 = 0.7, w1 = 0.2;
+  const C = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  C.forEach(([sx, sz]) => beam(g, [sx * w0, yb, sz * w0], [sx * w1, yt, sz * w1], 0.05, BL, 'satin', 8));
+  [0.33, 0.66].forEach(f => { const ww = lerp(w0, w1, f), yy = lerp(yb, yt, f);
+    C.forEach(([sx, sz], i) => { const [tx, tz] = C[(i + 1) % 4]; beam(g, [sx * ww, yy, sz * ww], [tx * ww, yy, tz * ww], 0.035, BL, 'satin', 6); }); });
+  box(g, 0.55, 0.26, 0.55, BL, 0, yt + 0.1, 0, 0.06);
+  box(g, 0.7, 0.55, 0.6, COL.white, -0.55, yb + 0.28, 0.55, 0.08);                         // doghouse
+  return g;
+}
+
+// a horizontal vessel cut open at the front, with liquid bands [[colour, y0, y1, mat?]] (y relative to the axis)
+function bandGeo(R, y0, y1, L) {
+  const s = new THREE.Shape(); s.moveTo(0, y0);
+  for (let i = 0; i <= 14; i++) { const y = y0 + (y1 - y0) * i / 14; s.lineTo(-Math.sqrt(Math.max(0, R * R - y * y)), y); }
+  s.lineTo(0, y1); s.lineTo(0, y0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: L, bevelEnabled: false, curveSegments: 4 });
+  g.translate(0, -(y0 + y1) / 2, -L / 2); g.rotateY(-Math.PI / 2); return g;
+}
+const SHELL = new THREE.MeshStandardMaterial({ color: COL.steelLight, roughness: 0.42, metalness: 0.25, side: THREE.DoubleSide });
+function vessel(g, R, L, bands, x, y, z) {
+  const v = new THREE.Group(); v.position.set(x, y, z); g.add(v);
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.05, R + 0.05, L, 36, 1, true, Math.PI / 2, Math.PI), SHELL);
+  sh.rotation.z = Math.PI / 2; sh.castShadow = sh.receiveShadow = true; v.add(sh);
+  // a paper back plate just behind the liquid bands, so the open shell never reads as a black void
+  const bp = new THREE.Mesh(new THREE.PlaneGeometry(L, 2 * R - 0.02), mat(COL.paper)); bp.position.z = -0.03; v.add(bp);
+  for (const [sx, ph] of [[1, Math.PI], [-1, 1.5 * Math.PI]]) {
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(R + 0.05, 20, 14, ph, Math.PI / 2, 0, Math.PI), SHELL);
+    hd.position.x = sx * L / 2; hd.castShadow = true; v.add(hd);
+  }
+  const out = bands.map(([c, y0, y1, m]) => { const b = new THREE.Mesh(bandGeo(R, y0, y1, L), m ?? mat(c, 'satin')); b.position.y = (y0 + y1) / 2; b.receiveShadow = true; v.add(b); return b; });
+  return { v, bands: out };
+}
+
+// ============ the nine dioramas ============
+const land = [];   // land[k](t) -> [x, y, z] world point where the drop sits at stop k
+const anim = [];   // anim[k](t) -> per-frame updates
+
+// 1 · Reservoir: rounded sand grains with oil in the pores between them
+{
+  const g = new THREE.Group(); g.position.x = X(0); scene.add(g); groups.push(g);
+  const h = plinth(g, COL.white, 5.0, 3.6, 0.5), r = 0.4, s = 0.86, nx = 5, ny = 3, nz = 3;
+  const x0 = -(nx - 1) / 2 * s, y0 = h + r, z0 = -(nz - 1) / 2 * s;
+  const core = rbox((nx - 1) * s + 0.1, (ny - 1) * s + 0.1, (nz - 1) * s + 0.1, COL.orange, 0.2, OIL); add(g, core, 0, y0 + (ny - 1) * s / 2, 0);
+  const GC = [COL.res, COL.sand, COL.aq, COL.lime];
+  let n = 0;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) {
+    if (!(k === nz - 1 || j === ny - 1 || i === 0 || i === nx - 1)) continue;   // only grains on the outside are seen
+    const u = hash(n * 7 + 1), w = hash(n * 7 + 2), q = hash(n * 7 + 3); n++;
+    const gm = new THREE.Mesh(new THREE.SphereGeometry(r * (0.94 + 0.1 * u), 22, 16), mat(GC[Math.floor(w * 4)]));
+    gm.castShadow = gm.receiveShadow = true;
+    add(g, gm, x0 + i * s + (q - 0.5) * 0.06, y0 + j * s + (u - 0.5) * 0.05, z0 + k * s + (w - 0.5) * 0.06);
+  }
+  const topY = y0 + (ny - 1) * s + r * 0.95;
+  land[0] = () => [X(0), topY, 0.0];
+  anim[0] = () => {};
+}
+
+// 2 · Drilling: a rig turns the pipe, an orange bit cuts into the reservoir
+{
+  const g = new THREE.Group(); g.position.x = X(1); scene.add(g); groups.push(g);
+  const E = earth(g, 1), y0 = E.top;
+  g.add(rig(y0));
+  // blowout preventer under the rig floor
+  add(g, cyl(0.3, 0.3, 0.9, COL.blue, 24, mat(COL.blue, 'satin')), 0, y0 + 0.45, 0);
+  const pipe = new THREE.Group(); g.add(pipe);
+  const top = y0 + 1.35 + 2.2, bitY = E.resY - 0.05;
+  add(pipe, cyl(0.06, 0.06, top - bitY, COL.steelLight, 16, mat(COL.steelLight, 'metal')), 0, (top + bitY) / 2, 0);
+  for (let y = bitY + 0.5; y < top - 0.2; y += 0.55) add(pipe, cyl(0.085, 0.085, 0.08, COL.steel, 16, mat(COL.steel, 'satin')), 0, y, 0);
+  add(pipe, rbox(0.34, 0.42, 0.34, COL.ink, 0.06, mat(COL.ink, 'satin')), 0, top, 0);          // top drive
+  add(pipe, rbox(0.6, 0.06, 0.08, COL.white, 0.02, mat(COL.white)), 0, top - 0.1, 0.2);       // a marker that shows the turning
+  const bit = cyl(0.17, 0.05, 0.22, COL.orange, 20, OIL_LIT); add(pipe, bit, 0, bitY - 0.11, 0);
+  add(pipe, ball(0.06, COL.orange, OIL_LIT), 0, bitY - 0.22, 0);
+  for (let i = 0; i < 3; i++) { const c = rbox(0.06, 0.16, 0.06, COL.orange, 0.02, OIL_LIT); c.position.set(Math.cos(i * 2.09) * 0.15, bitY - 0.05, Math.sin(i * 2.09) * 0.15); pipe.add(c); }
+  const fy = y0 + 1.35 + 0.1;
+  land[1] = () => [X(1) + 0.35, fy, 0.85];
+  anim[1] = t => { pipe.rotation.y = t * 5.0; pipe.position.y = -0.22 * ease(seg(t, A[1], A[2])); };
+}
+
+// 3 · Production: the rig moves on, the wellhead (valve tree) stays, oil rises in the well
+let rig3, oilCol, oilBase, oilTop;
+{
+  const g = new THREE.Group(); g.position.x = X(2); scene.add(g); groups.push(g);
+  const E = earth(g, 2), y0 = E.top;
+  // casing, cut open, with the oil column rising inside
+  const csg = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, y0 - E.resY, 24, 1, true, Math.PI / 2, Math.PI), SHELL);
+  add(g, csg, 0, (y0 + E.resY) / 2, 0);
+  oilBase = E.resY; oilTop = y0 + 0.02;
+  oilCol = cyl(0.1, 0.1, 1, COL.orange, 20, OIL_LIT); add(g, oilCol, 0, oilBase, 0);
+  // the valve tree
+  const T = new THREE.Group(); T.position.y = y0; g.add(T);
+  const st = mat(COL.steelLight, 'satin'), bl = mat(COL.blue, 'satin'), ik = mat(COL.ink, 'satin');
+  add(T, cyl(0.38, 0.38, 0.14, 0, 32, st), 0, 0.07, 0);
+  add(T, cyl(0.2, 0.2, 0.3, 0, 24, st), 0, 0.29, 0);
+  for (const y of [0.6, 1.08]) {
+    add(T, rbox(0.42, 0.36, 0.42, COL.blue, 0.06, bl), 0, y, 0);
+    const hw = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.032, 10, 28), ik); hw.castShadow = true; add(T, hw, 0, y, 0.33);
+    add(T, cyl(0.03, 0.03, 0.14, 0, 8, ik), 0, y, 0.25).rotation.x = Math.PI / 2;
+  }
+  add(T, cyl(0.17, 0.17, 0.16, 0, 24, st), 0, 0.84, 0);
+  add(T, rbox(0.38, 0.3, 0.38, COL.steelLight, 0.05, st), 0, 1.42, 0);                         // cross
+  beam(T, [0.18, 1.42, 0], [0.95, 1.42, 0], 0.09, COL.steelLight);                            // wing outlet
+  add(T, rbox(0.28, 0.3, 0.3, COL.blue, 0.05, bl), 0.62, 1.42, 0);
+  const hw2 = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 10, 24), ik); add(T, hw2, 0.62, 1.42, 0.24);
+  beam(T, [0.95, 1.42, 0], [0.95, 0.12, 0], 0.09, COL.steelLight);                            // flowline down
+  beam(T, [0.95, 0.12, 0], [2.7, 0.12, 0], 0.09, COL.steelLight);
+  add(T, cyl(0.14, 0.17, 0.2, 0, 24, st), 0, 1.67, 0);                                         // cap
+  rig3 = rig(y0); g.add(rig3);
+  land[2] = () => [X(2), y0 + 1.77, 0];
+  anim[2] = t => {
+    const u = seg(t, A[2] - 0.75, A[2] + 0.55);
+    rig3.position.x = 7.5 * Math.pow(u, 2.2); rig3.position.y = 0.25 * Math.sin(Math.PI * clamp(u * 1.6));
+    rig3.rotation.z = -0.06 * Math.sin(Math.PI * u); rig3.visible = u < 1;
+    const v = easeInOut(seg(t, A[2] - 0.3, A[2] + 1.2)), hh = Math.max(0.001, (oilTop - oilBase) * v);
+    oilCol.scale.y = hh; oilCol.position.y = oilBase + hh / 2;
+  };
+}
+
+// 4 · Separation: a horizontal separator; the mix settles into gas, oil and water
+{
+  const g = new THREE.Group(); g.position.x = X(3); scene.add(g); groups.push(g);
+  const h = plinth(g), R = 0.82, L = 3.4, yc = h + 0.32 + R;
+  for (const sx of [-1.05, 1.05]) box(g, 0.34, 0.5, 1.3, COL.cement, sx, h + 0.25, -0.1, 0.06);
+  const GAS = mat(COL.gas, 'satin'), WAT = mat(COL.water, 'satin');
+  const V = vessel(g, R, L, [[COL.water, -R, -0.26, WAT], [COL.orange, -0.26, 0.2, OIL], [COL.gas, 0.2, R, GAS]], 0, yc, 0);
+  // nozzles: inlet, gas out on top, oil and water out at the far end
+  beam(g, [-L / 2 - 0.9, yc + 0.3, -0.3], [-L / 2 - 0.2, yc + 0.3, -0.3], 0.1, COL.steelLight);
+  beam(g, [1.1, yc + R - 0.05, -0.35], [1.1, yc + R + 0.45, -0.35], 0.09, COL.steelLight);
+  beam(g, [L / 2 + 0.2, yc - 0.03, -0.3], [L / 2 + 0.8, yc - 0.03, -0.3], 0.08, COL.steelLight);
+  beam(g, [L / 2 - 0.3, yc - R + 0.05, -0.3], [L / 2 - 0.3, h + 0.02, -0.3], 0.08, COL.steelLight);
+  // the mixed drops that settle
+  const mix = [], GCOL = [[COL.gas, GAS, 0.5], [COL.orange, OIL, -0.03], [COL.water, WAT, -0.55]];
+  for (let i = 0; i < 21; i++) {
+    const [c, m, ty] = GCOL[i % 3], u = hash(400 + i), w = hash(500 + i);
+    const bm = ball(0.12, c, m); bm.castShadow = false; V.v.add(bm);
+    mix.push({ m: bm, x: -L / 2 + 0.25 + u * (L - 0.5), y: (w - 0.5) * 1.1, ty, d: 0.05 * (i % 7) });
+  }
+  land[3] = () => [X(3) - 0.5, yc + R + 0.05, -0.12];
+  anim[3] = t => {
+    V.bands.forEach((bd, i) => { const u = easeInOut(seg(t, A[3] + 0.15 + 0.1 * i, A[3] + 1.35)); bd.scale.y = Math.max(0.001, u); bd.visible = u > 0.002; });
+    mix.forEach(p => { const u = easeInOut(seg(t, A[3] + 0.1 + p.d, A[3] + 1.2 + p.d)); p.m.position.set(p.x, lerp(p.y, p.ty, u), 0.06); const s = 1 - u; p.m.scale.setScalar(Math.max(0.001, s)); p.m.visible = s > 0.01; });
+  };
+}
+
+// 5 · Transport: a pipeline with a pump station; the oil moves through the cut-open pipe
+{
+  const g = new THREE.Group(); g.position.x = X(4); scene.add(g); groups.push(g);
+  const h = plinth(g), py = h + 0.62, PR = 0.26, PL = 6.4;
+  const ps = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR, PL, 28, 1, true, Math.PI / 2, Math.PI), SHELL);
+  ps.rotation.z = Math.PI / 2; ps.castShadow = ps.receiveShadow = true; add(g, ps, 0, py, 0.6);
+  for (const sx of [-2.3, -1.3, 1.3, 2.3]) { box(g, 0.14, py - h - 0.2, 0.5, COL.cement, sx, h + (py - h - 0.2) / 2, 0.5, 0.04); box(g, 0.5, 0.08, 0.5, COL.cement, sx, py - PR - 0.04, 0.5, 0.03); }
+  const segs = [];
+  for (let i = 0; i < 16; i++) { const c = cyl(0.18, 0.18, 0.32, COL.orange, 16, OIL); c.rotation.z = Math.PI / 2; c.castShadow = false; add(g, c, 0, py, 0.6); segs.push(c); }
+  // pump: casing on the line, shaft back to the motor, coupling that turns
+  const bl = mat(COL.blue, 'satin');
+  add(g, cyl(0.5, 0.5, 0.62, 0, 32, bl), 0, py, 0.6).rotation.z = Math.PI / 2;
+  add(g, cyl(0.12, 0.12, 0.9, 0, 12, mat(COL.steel, 'satin')), 0, py, -0.1).rotation.x = Math.PI / 2;
+  const cpl = new THREE.Group(); cpl.position.set(0, py, -0.3); g.add(cpl);
+  add(cpl, cyl(0.28, 0.28, 0.12, 0, 28, mat(COL.white, 'satin')), 0, 0, 0).rotation.x = Math.PI / 2;
+  add(cpl, rbox(0.5, 0.08, 0.06, COL.ink, 0.02, mat(COL.ink)), 0, 0, 0.08);
+  add(g, cyl(0.36, 0.36, 0.9, 0, 28, mat(COL.steelLight, 'satin')), 0, py, -0.85).rotation.x = Math.PI / 2;
+  box(g, 0.9, 0.12, 1.4, COL.cement, 0, py - 0.42, -0.6, 0.04);
+  // the pump house
+  box(g, 1.5, 1.1, 1.1, COL.paper, -1.6, h + 0.55, -1.2, 0.12);
+  box(g, 1.7, 0.16, 1.3, COL.ink, -1.6, h + 1.18, -1.2, 0.06);
+  land[4] = () => [X(4) + 1.0, py + PR, 0.6];
+  anim[4] = t => {
+    cpl.rotation.z = -t * 7;
+    segs.forEach((c, i) => { let x = ((i * 0.4 + t * 1.3) % 6.4) - 3.2; c.position.x = x; const hide = Math.abs(x) < 0.42 || Math.abs(x) > 3.0; c.visible = !hide; });
+  };
+}
+
+// 6 · Refinery: a desalter (water washes the salt out) and distillation columns
+let salt = [];
+{
+  const g = new THREE.Group(); g.position.x = X(5); scene.add(g); groups.push(g);
+  const h = plinth(g), R = 0.6, L = 2.4, yc = h + 0.28 + R, dx = -1.0, dz = 0.75;
+  for (const sx of [-0.75, 0.75]) box(g, 0.26, 0.4, 1.0, COL.cement, dx + sx, h + 0.2, dz - 0.05, 0.05);
+  const V = vessel(g, R, L, [[COL.water, -R, -0.12, mat(COL.water, 'satin')], [COL.orange, -0.12, R, OIL]], dx, yc, dz);
+  // wash water coming in from above
+  beam(g, [dx - 0.7, yc + R, dz - 0.35], [dx - 0.7, yc + R + 0.7, dz - 0.35], 0.08, COL.blue, 'satin');
+  beam(g, [dx - 0.7, yc + R + 0.7, dz - 0.35], [dx - 2.0, yc + R + 0.7, dz - 0.35], 0.08, COL.blue, 'satin');
+  for (let i = 0; i < 7; i++) {
+    const s = rbox(0.11, 0.11, 0.11, COL.white, 0.02, mat(COL.white)); s.castShadow = false;
+    V.v.add(s); salt.push({ m: s, x: -L / 2 + 0.3 + (L - 0.6) * i / 6, y0: 0.08 + 0.3 * hash(900 + i), y1: -0.4 - 0.12 * hash(950 + i), d: 0.06 * i });
+  }
+  // columns
+  const cw = mat(COL.white, 'satin'), rs = mat(COL.steel, 'satin');
+  const col = (x, z, r, hh) => {
+    add(g, cyl(r, r, hh, 0, 32, cw), x, h + hh / 2, z);
+    add(g, ball(r, 0, cw), x, h + hh, z);
+    for (let y = h + 0.7; y < h + hh - 0.2; y += 0.75) { const tr = new THREE.Mesh(new THREE.TorusGeometry(r + 0.06, 0.035, 8, 32), rs); tr.rotation.x = Math.PI / 2; add(g, tr, x, y, z); }
+  };
+  col(1.25, -0.9, 0.46, 3.4); col(2.15, -0.1, 0.32, 2.3);
+  beam(g, [dx + L / 2 + 0.4, yc + 0.1, dz - 0.3], [1.25, yc + 0.1, -0.5], 0.08, COL.steelLight);
+  beam(g, [dx + L / 2 + 0.05, yc + 0.1, dz - 0.3], [dx + L / 2 + 0.45, yc + 0.1, dz - 0.3], 0.08, COL.steelLight);
+  land[5] = () => [X(5) + dx + 0.2, yc + R + 0.05, dz - 0.12];
+  anim[5] = t => salt.forEach(p => { const u = easeInOut(seg(t, A[5] + 0.35 + p.d, A[5] + 1.6 + p.d)); p.m.position.set(p.x, lerp(p.y0, p.y1, u), 0.07); p.m.rotation.z = u * 1.2; });
+}
+
+// 7 · Conversion and blending: reformer reactors and furnace; a chain molecule becomes a ring
+{
+  const g = new THREE.Group(); g.position.x = X(6); scene.add(g); groups.push(g);
+  const h = plinth(g), st = mat(COL.steelLight, 'satin');
+  const rx = [-1.7, -0.55, 0.6];
+  rx.forEach(x => { add(g, cyl(0.38, 0.38, 1.3, 0, 28, st), x, h + 0.65 + 0.3, -1.0); add(g, ball(0.38, 0, st), x, h + 1.6, -1.0); add(g, ball(0.38, 0, st), x, h + 0.3, -1.0); });
+  box(g, 1.3, 1.2, 1.1, COL.clay, 1.85, h + 0.6, -0.9, 0.12);
+  for (const sx of [1.5, 2.15]) add(g, cyl(0.12, 0.14, 0.9, 0, 16, mat(COL.cement, 'satin')), sx, h + 1.6, -0.9);
+  beam(g, [-1.7, h + 2.0, -1.0], [1.85, h + 2.0, -1.0], 0.07, COL.steelLight);
+  rx.forEach(x => beam(g, [x, h + 1.95, -1.0], [x, h + 2.0, -1.0], 0.07, COL.steelLight));
+  beam(g, [1.85, h + 1.22, -1.0], [1.85, h + 2.0, -1.0], 0.07, COL.steelLight);
+  // the molecule: six atoms
+  const mol = new THREE.Group(); mol.position.set(0.15, h + 2.25, 0.85); g.add(mol);
+  const atoms = [], bonds = [], BM = mat(COL.ink, 'satin');
+  for (let i = 0; i < 6; i++) { const a = ball(0.17, COL.orange, OIL); a.castShadow = false; mol.add(a); atoms.push(a); }
+  for (let i = 0; i < 6; i++) { const bm = cyl(0.045, 0.045, 1, 0, 10, BM); bm.castShadow = false; mol.add(bm); bonds.push(bm); }
+  const chain = i => new THREE.Vector3((i - 2.5) * 0.44, (i % 2 ? 0.17 : -0.17), 0);
+  const ring = i => new THREE.Vector3(Math.cos(Math.PI / 6 + i * Math.PI / 3 + Math.PI) * 0.58, Math.sin(Math.PI / 6 + i * Math.PI / 3 + Math.PI) * 0.58, 0);
+  const tmp = new THREE.Vector3();
+  land[6] = () => [X(6) - 0.9, h, 1.25];
+  anim[6] = t => {
+    const u = easeInOut(seg(t, A[6] + 0.35, A[6] + 1.45));
+    atoms.forEach((a, i) => a.position.copy(chain(i)).lerp(ring(i), u));
+    bonds.forEach((bm, i) => {
+      const P = atoms[i].position, Q = atoms[(i + 1) % 6].position, len = P.distanceTo(Q);
+      const show = i < 5 ? 1 : clamp((u - 0.85) / 0.15);
+      bm.visible = show > 0.01; bm.position.copy(P).add(Q).multiplyScalar(0.5);
+      bm.quaternion.setFromUnitVectors(UP, tmp.copy(Q).sub(P).normalize()); bm.scale.set(1, Math.max(0.001, len * show), 1);
+    });
+    mol.rotation.y = 0.35 * Math.sin(t * 0.9); mol.rotation.z = 0.25 * (t - A[6]);
+  };
+}
+
+// 8 · Distribution: a road tanker (plain cab, no face) drives to a filling station
+let truck, truckX;
+{
+  const g = new THREE.Group(); g.position.x = X(7); scene.add(g); groups.push(g);
+  const h = plinth(g, COL.white, 6.0);
+  box(g, 6.0, 0.04, 1.5, COL.steel, 0, h + 0.02, 0.95, 0.02);
+  // station: canopy on two posts, two dispensers on an island
+  const cx = 1.5;
+  box(g, 1.8, 0.16, 0.7, COL.cement, cx, h + 0.08, -0.7, 0.05);
+  for (const sx of [-0.45, 0.45]) { box(g, 0.36, 0.85, 0.3, COL.white, cx + sx, h + 0.16 + 0.42, -0.7, 0.07); box(g, 0.26, 0.22, 0.02, COL.blue, cx + sx, h + 0.75, -0.54, 0.01); }
+  for (const sx of [-0.85, 0.85]) add(g, cyl(0.07, 0.07, 1.75, 0, 12, mat(COL.steelLight, 'satin')), cx + sx, h + 0.87, -0.7);
+  box(g, 2.4, 0.18, 1.5, COL.white, cx, h + 1.8, -0.6, 0.06);
+  box(g, 2.44, 0.1, 1.54, COL.blue, cx, h + 1.72, -0.6, 0.03);
+  for (const sx of [-0.25, 0.25]) add(g, cyl(0.12, 0.12, 0.06, 0, 16, mat(COL.cement, 'satin')), cx + sx - 1.4, h + 0.05, 0.22);   // fill points
+  // the tanker
+  truck = new THREE.Group(); truck.position.set(0, h + 0.04, 0.95); g.add(truck);
+  const wr = 0.21, wheels = [];
+  box(truck, 2.9, 0.16, 0.86, COL.steel, -0.1, wr + 0.12, 0, 0.04);
+  box(truck, 0.86, 0.9, 0.92, COL.blue, 1.0, wr + 0.62, 0, 0.16, 'satin');
+  box(truck, 0.36, 0.3, 0.02, '#6E6A78', 0.98, wr + 0.82, 0.47, 0.03, 'satin');                // side window only
+  const tk = new THREE.Group(); tk.position.set(-0.55, wr + 0.62, 0); truck.add(tk);
+  const ts = mat(COL.steelLight, 'satin');
+  add(tk, cyl(0.42, 0.42, 1.5, 0, 32, ts), 0, 0, 0).rotation.z = Math.PI / 2;
+  add(tk, ball(0.42, 0, ts), -0.75, 0, 0); add(tk, ball(0.42, 0, ts), 0.75, 0, 0);
+  add(tk, cyl(0.14, 0.14, 0.1, 0, 16, mat(COL.steel, 'satin')), 0, 0.44, 0);
+  for (const x of [-1.15, -0.65, 1.05]) for (const z of [-0.42, 0.42]) {
+    const w = cyl(wr, wr, 0.16, COL.ink, 24, mat(COL.ink)); w.rotation.x = Math.PI / 2; add(truck, w, x, wr, z); wheels.push(w);
+    if (z > 0) { const hb = cyl(0.08, 0.08, 0.17, 0, 12, mat(COL.steelLight)); hb.rotation.x = Math.PI / 2; add(truck, hb, x, wr, z); }
+  }
+  const x0 = -1.2, x1 = -0.25;
+  truckX = t => { const u = seg(t, A[7] + 0.3, A[7] + 1.55); return lerp(x0, x1, backOut(easeOut(u) * 0.5 + u * 0.5, 0.9)); };
+  land[7] = t => [X(7) + truckX(t) - 0.55, h + 0.04 + wr + 0.62 + 0.49, 0.95];
+  anim[7] = t => { const x = truckX(t); truck.position.x = x; wheels.forEach(w => { w.rotation.y = -(x - x0) / wr; });
+    const sv = seg(t, A[7] + 1.3, A[7] + 1.9); truck.rotation.z = 0.025 * Math.sin(sv * Math.PI * 2) * (1 - sv); };
+}
+
+// 9 · Car: no face, no lights; the side is cut open to show the fuel tank filling
+let tankFill, tankY0;
+{
+  const g = new THREE.Group(); g.position.x = X(8); scene.add(g); groups.push(g);
+  const h = plinth(g);
+  box(g, 5.4, 0.04, 1.6, COL.steel, 0, h + 0.02, 0.8, 0.02);
+  box(g, 0.42, 1.0, 0.34, COL.white, -1.9, h + 0.5, -0.4, 0.07); box(g, 0.3, 0.26, 0.02, COL.blue, -1.9, h + 0.7, -0.22, 0.01);
+  const car = new THREE.Group(); car.position.set(0.35, h + 0.04, 0.8); g.add(car);
+  const wr = 0.27, by = wr + 0.08, bh = 0.5, BC = mat(COL.blue, 'satin'), CB = mat(COL.paper, 'satin');
+  // lower body: front full, rear only the far half (the near rear is cut away)
+  add(car, rbox(1.3, bh, 1.1, COL.blue, 0.18, BC), 0.55, by + bh / 2, 0);
+  add(car, rbox(1.0, bh, 0.55, COL.blue, 0.16, BC), -0.6, by + bh / 2, -0.275);
+  add(car, rbox(0.25, bh, 1.1, COL.blue, 0.1, BC), -1.0, by + bh / 2, 0);
+  add(car, rbox(1.12, 0.1, 1.1, COL.blue, 0.04, BC), -0.55, by + bh - 0.05, 0);
+  add(car, rbox(1.25, 0.46, 1.02, COL.paper, 0.2, CB), -0.1, by + bh + 0.21, 0);
+  for (const x of [-0.42, 0.22]) add(car, rbox(0.48, 0.24, 0.02, '#6E6A78', 0.04, mat('#6E6A78', 'satin')), x, by + bh + 0.24, 0.515);
+  for (const x of [-0.78, 0.78]) for (const z of [-0.5, 0.5]) { const w = cyl(wr, wr, 0.18, COL.ink, 24, mat(COL.ink)); w.rotation.x = Math.PI / 2; add(car, w, x, wr, z);
+    if (z > 0) { const hb = cyl(0.1, 0.1, 0.19, 0, 12, mat(COL.steelLight)); hb.rotation.x = Math.PI / 2; add(car, hb, x, wr, z); } }
+  // the fuel tank inside the cut, with its filler neck to a cap on the rear deck
+  const tw = 0.72, th = 0.34, td = 0.42, tx = -0.55, ty = by + 0.07 + th / 2, tz = 0.22;
+  add(car, rbox(tw, th, td, COL.steelLight, 0.07, mat(COL.steelLight, 'satin')), tx, ty, tz - 0.06).scale.set(1, 1, 1);
+  tankY0 = ty - th / 2 + 0.02;
+  tankFill = rbox(tw - 0.06, 1, 0.04, COL.orange, 0.015, OIL_LIT); add(car, tankFill, tx, tankY0, tz + 0.16);
+  beam(car, [tx - 0.25, ty + th / 2, tz], [-0.88, by + bh + 0.02, 0.3], 0.05, COL.steel);
+  const capY = by + bh + 0.04;
+  add(car, cyl(0.1, 0.1, 0.06, 0, 16, mat(COL.ink, 'satin')), -0.88, capY, 0.3);
+  land[8] = () => [X(8) + 0.35 - 0.88, h + 0.04 + capY + 0.03, 0.8 + 0.3];
+  anim[8] = t => { const u = easeInOut(seg(t, A[8] + 0.55, A[8] + 1.6)), hh = lerp(0.06, th - 0.07, u); tankFill.scale.y = hh; tankFill.position.y = tankY0 + hh / 2; };
+}
+
+// ---------- the oil drop ----------
+const DH = 0.62;
+const D = drop(DH, OIL); D.geometry.rotateX(Math.PI); scene.add(D);   // point up, round belly down
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+function placeDrop(p, sy, sxz, rz) {
+  D.scale.set(sxz, sy, sxz); D.rotation.set(0, 0, rz);
+  D.position.set(p[0] - Math.sin(rz) * DH / 2 * sy, p[1] + DH / 2 * sy * Math.cos(rz), p[2]);
+}
+function dropAt(t) {
+  // which stop are we leaving or sitting at
+  let k = 0; while (k < 8 && t >= A[k + 1] - 0.92) k++;
+  D.visible = true;
+  if (k > 0 && t < A[k]) {
+    const P0 = land[k - 1](A[k] - 0.92), P1 = land[k](A[k]), ta = A[k] - 0.92, tf = A[k] - 0.7;
+    if (t < tf) { const u = ease(seg(t, ta, tf)); placeDrop(P0, 1 - 0.3 * u, 1 + 0.18 * u, 0); return; }
+    const u = seg(t, tf, A[k]), c = Math.max(P0[1], P1[1]) + (k === 3 ? 0.35 : 1.0);
+    const y = (1 - u) * (1 - u) * P0[1] + 2 * u * (1 - u) * c + u * u * P1[1];
+    const p = [lerp(P0[0], P1[0], u), y, lerp(P0[2], P1[2], u)];
+    const sy = 1 + 0.3 * Math.abs(Math.cos(Math.PI * u)); placeDrop(p, sy, 1 / Math.sqrt(sy), -0.32 * Math.cos(Math.PI * u));
+    return;
+  }
+  const P = land[k](t);
+  if (k === 0) {                       // the hook: a little look-around on the beats, then a hop as the camera pulls back
+    const b = window.F1.b; let sy = 1, sx = 1, rz = 0;
+    for (const t0 of [b(1), b(2), b(3)]) { const [a, c] = squash(t, t0, 0.14, 0.4); sy *= a; sx *= c; }
+    rz = 0.12 * Math.sin(Math.PI * seg(t, b(1), b(3))) * Math.sin(seg(t, b(1), b(3)) * Math.PI * 2);
+    const hu = seg(t, 2.3, 2.9), hop = 4 * hu * (1 - hu) * 0.35;
+    const [a2, c2] = squash(t, 2.9, 0.28, 0.45); sy *= a2; sx *= c2;
+    if (t > 2.12 && t < 2.3) { const u = ease(seg(t, 2.12, 2.3)); sy *= 1 - 0.25 * u; sx *= 1 + 0.15 * u; }
+    if (hu > 0 && hu < 1) { const s = 1 + 0.25 * Math.abs(Math.cos(Math.PI * hu)); sy = s; sx = 1 / Math.sqrt(s); }
+    placeDrop([P[0], P[1] + hop, P[2]], sy, sx, rz); return;
+  }
+  let [sy, sx] = squash(t, A[k], 0.3, 0.45);
+  if (k === 7) { const [a, c] = squash(t, A[7] + 1.5, 0.18, 0.4); sy *= a; sx *= c; }
+  if (k === 8) {                       // into the filler: squash, then slip inside
+    const u = seg(t, A[8] + 0.5, A[8] + 0.9);
+    if (u >= 1) { D.visible = false; return; }
+    const s = 1 - easeInOut(u); placeDrop([P[0], P[1] - 0.3 * easeInOut(u), P[2]], Math.max(0.001, s * sy * (1 + 0.3 * u)), Math.max(0.001, s * sx), 0); return;
+  }
+  placeDrop(P, sy, sx, 0);
+}
+
+// ---------- the camera ----------
+// per stop: [camera offset x, y, z] and [look offset x, y, z] relative to the stop's x
+const CAM = [
+  [[1.4, 6.0, 15.0], [0.2, 3.0, 0]],
+  [[1.8, 9.0, 21.5], [0.2, 5.4, 0]],
+  [[1.6, 6.4, 16.0], [0.2, 3.4, 0]],
+  [[1.6, 5.4, 16.5], [0.1, 2.5, 0]],
+  [[1.6, 4.8, 13.5], [0.1, 2.3, 0]],
+  [[1.5, 6.8, 18.5], [0.0, 3.4, 0]],
+  [[1.2, 6.0, 18.0], [0.2, 2.85, 0]],
+  [[1.4, 5.6, 18.5], [0.2, 2.4, 0]],
+  [[1.3, 4.8, 14.5], [-0.1, 2.2, 0]],
+];
+const HOOK = [[0.7, 4.5, 6.4], [0.0, 3.68, 0]];
+const pose = (k, drift) => { const [p, l] = CAM[k], d = 0.45 * drift; return [[X(k) + p[0] - d, p[1], p[2] - 0.6 * drift], [X(k) + l[0] - 0.2 * drift, l[1], l[2]]]; };
+const mix = (P, Q, u) => [P[0].map((v, i) => lerp(v, Q[0][i], u)), P[1].map((v, i) => lerp(v, Q[1][i], u))];
+const LEAD = [0, 0.8, 0.8, 0.8, 0.8, 0.8, 0.7, 0.7, 0.7];   // how long before each landing the camera starts its pan
+function camAt(t) {
+  let C;
+  if (t < 2.3) { const u = seg(t, 0, 2.3); C = [[HOOK[0][0], HOOK[0][1], HOOK[0][2] - 0.35 * u], HOOK[1]]; }
+  else if (t < 3.2) { const u = easeInOut(seg(t, 2.3, 3.2)); C = mix([[HOOK[0][0], HOOK[0][1], HOOK[0][2] - 0.35], HOOK[1]], pose(0, 0), u); }
+  else {
+    let k = 0; while (k < 8 && t >= A[k + 1] - LEAD[k + 1]) k++;
+    if (k > 0 && t < A[k] + 0.1) {
+      const t0 = A[k] - LEAD[k], u = easeInOut(seg(t, t0, A[k] + 0.1));
+      const P = pose(k - 1, ease(seg(t0, k === 1 ? 3.2 : A[k - 1] + 0.1, t0))), Q = pose(k, 0);
+      C = mix(P, Q, u); const arc = Math.sin(Math.PI * u); C[0][1] += 0.8 * arc; C[0][2] += 2.0 * arc;
+    } else {
+      const ts = k === 0 ? 3.2 : A[k] + 0.1, te = k < 8 ? A[k + 1] - LEAD[k + 1] : END;
+      C = pose(k, ease(seg(t, ts, te)));
+    }
+  }
+  cam.position.set(...C[0]); cam.lookAt(...C[1]);
+  key.position.set(C[1][0] - 8, 14, 10); key.target.position.set(C[1][0], 0, 0); key.target.updateMatrixWorld();
+  groups.forEach((g, i) => { g.visible = Math.abs(X(i) - C[1][0]) < 9; });
+}
+
+function renderAt(t) {
+  if (t > END + 0.75) return;          // the ending card covers the frame
+  anim.forEach(f => f(t));
+  camAt(t); dropAt(t);
+  S.render();
+}
+seek(renderAt);
+</script>
+</body>
+</html>
