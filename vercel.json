@@ -2,12 +2,12 @@
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "redirects": [
   {
-   "source": "/:dir(fr|ar|de|es|book|journey|lessons|field-lab|specialties)",
+   "source": "/:dir(fr|ar|de|es|book|journey|lessons|field-lab|engineering|specialties)",
    "destination": "/:dir/",
    "permanent": true
   },
   {
-   "source": "/:lang(fr|ar|de|es)/:dir(book|specialties)",
+   "source": "/:lang(fr|ar|de|es)/:dir(book|engineering|specialties)",
    "destination": "/:lang/:dir/",
    "permanent": true
   },
@@ -38,7 +38,7 @@
    ]
   },
   {
-   "source": "/(field-lab|journey)/assets/(.*)",
+   "source": "/(field-lab|journey|engineering)/assets/(.*)",
    "headers": [
     {
      "key": "Cache-Control",

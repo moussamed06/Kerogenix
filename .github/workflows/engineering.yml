@@ -1,0 +1,46 @@
+name: Engineering workspace
+
+# Builds and tests the engineering workspace and checks that the committed engineering/ build matches its source.
+on:
+  pull_request:
+    paths: ['engineering-source/**', 'engineering/**', '[a-z][a-z]/engineering/**', '[a-z][a-z]/calculators.html', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['engineering-source/**', 'engineering/**', '[a-z][a-z]/engineering/**', '[a-z][a-z]/calculators.html', 'field-lab/data/**', 'assets/js/petropath.js', '.github/workflows/engineering.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: engineering-source
+
+jobs:
+  # One job: a run takes a few minutes, and the repository pays for every started minute of every job.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engineering-source/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run licenses
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Committed build is up to date
+        run: git diff --exit-code -- ../engineering ../fr/engineering ../de/engineering ../es/engineering ../ar/engineering || (echo "the built pages are stale; run npm run build in engineering-source and commit" && exit 1)
+      # Test tools only, never added to package.json: axe-core is MPL-2.0.
+      - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser.mjs
