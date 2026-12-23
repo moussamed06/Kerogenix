@@ -343,3 +343,10 @@ html[dir=rtl] .srch-pan{box-shadow:-6px 6px 0 var(--orange)}
 html[dir=rtl] .srch-q,html[lang=ar] .srch-list,html[lang=ar] .srch-msg,html[lang=ar] .srch-foot,html[lang=ar] .srch-g{letter-spacing:0}
 /* The engineering workspace is offline until a petroleum engineer has checked it. Remove this comment and the rule below to show its menu entry again. */
 li:has(>a[href$="engineering/index.html"]),li>a[href$="engineering/index.html"]{display:none!important}
+
+/* a 30 s vertical film on a topic page */
+.vfilm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,80px);align-items:center}
+.vfilm p.say{margin:16px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:var(--sec)}
+.vfilm a{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-weight:600;color:var(--ink)}
+.vfilm video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;background:#000;border:1.5px solid var(--ink);justify-self:end}
+@media(max-width:760px){.vfilm{grid-template-columns:minmax(0,1fr)}.vfilm video{justify-self:center;max-width:300px}}
