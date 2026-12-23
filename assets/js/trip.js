@@ -29,15 +29,21 @@ var CAS=[['cas30',1500,1440],['cas20',1600,1540],['cas13',1700,1640],['cas9',200
 var mk=function(c,p){var e=document.createElement('div');e.className=c;p.appendChild(e);return e},im=function(n,p){var e=new Image();e.alt='';e.dataset.s=n;p.appendChild(e);(P[n]=P[n]||[]).push(e);return e};
 for(i=4;i>=0;i--){var se=mk('sec',$('#well')),op=mk('open',se);SEC[i]={e:se,open:op,holes:(i<4?[0,1,2]:[0,1,2,3,4,5,6]).map(function(){return im('hole26',op)})};if(i<4){SEC[i].run=mk('run',se);SEC[i].cas=[0,1,2].map(function(){return im(CAS[i][0],SEC[i].run)}).reverse()}}
 var LSHOE,LIN=mk('sec',$('#lin')),LRUN=mk('run',LIN),LC=[0,1,2,3,4,5,6].map(function(){return im('cas7',LRUN)}),CH=[];LSHOE=im('shoe7',LRUN);
-var TB=[0,1,2,3,4,5,6].map(function(){var e=new Image();e.alt='';e.className='fr';e.dataset.l='tube';$('#tb').appendChild(e);return e}),RG=$$('.ring',trip),GN=1500;
+var TB=[0,1,2,3,4,5,6].map(function(){var e=new Image();e.alt='';e.className='fr';e.dataset.l='tube';$('#tb').appendChild(e);return e}),SUN=$('#sun'),GN=1500;
 for(i=0;i<9;i++)CH.push($('#tool').insertBefore(document.createElement('i'),P.pipe[0]));
 var mq=matchMedia('(prefers-color-scheme: dark)'),night=false,tall=innerWidth<innerHeight,big;
 function isNight(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
 function url(e){var n=e.dataset.l||e.dataset.s,t=night||e.dataset.n!==undefined?'-night':'';return base+n+t+'-'+(e.dataset.s?'1':tall?'p':big?'3840':'2048')+'.webp'}
 function pics(r){return r.matches('img')?[r]:$$('img',r)}
 var want=[];
-function load(list){want=want.concat(list);return Promise.all(list.map(function(e){var u=url(e);if(e.getAttribute('src')===u)return;e.src=u;return e.decode?e.decode().catch(function(){}):0}))}
-function reink(){night=isNight();root.toggleAttribute('data-night',night);want.forEach(function(e){var u=url(e);if(e.getAttribute('src')!==u)e.src=u})}
+function ready(e){var u=url(e);if(e.getAttribute('src')===u)return;e.src=u;return e.decode?e.decode().catch(function(){}):0}
+/* A phone closes a page that holds too much. There, pictures are only fetched ahead of time, and each scene's are unpacked
+   shortly before it is reached and let go once it is well behind. KEEP: [pictures, from, to], in pixels of the journey. */
+var lean=matchMedia('(pointer: coarse)').matches,KEEP=[];
+function keep(s){var m=vh*2;KEEP.forEach(function(g){var r=g.at(),near=s>r[0]-m&&s<r[1]+m;
+ if(near&&!g.on){g.on=true;g.list.forEach(ready)}else if(g.on&&!near&&(s<r[0]-m*1.5||s>r[1]+m*1.5)){g.on=false;g.list.forEach(function(e){e.removeAttribute('src')})}})}
+function load(list){want=want.concat(list);if(lean)return Promise.all(list.map(url).filter(function(u,i,a){return a.indexOf(u)===i}).map(function(u){return fetch(u).then(function(r){return r.blob()}).catch(function(){})}));return Promise.all(list.map(function(e){var u=url(e);if(e.getAttribute('src')===u)return;e.src=u;return e.decode?e.decode().catch(function(){}):0}))}
+function reink(){night=isNight();root.toggleAttribute('data-night',night);want.forEach(function(e){var u=url(e);if(e.getAttribute('src')!==u&&(!lean||e.hasAttribute('src')))e.src=u})}
 
 /* ---------- layout ---------- */
 var ww,vw,vh,W,H,X,Y,u0,q,ax,sk,wall,tip,HW=[],G=[],diag,word=$('#word'),stage=$('#stage');
@@ -78,7 +84,7 @@ function layout(){
  WT=['t2','t3','t4','t5','t6','t7'].map(function(n){return {e:SAY[n],y:SAY[n].offsetTop,h:SAY[n].offsetHeight,kids:[].map.call(SAY[n].children,function(k){return {e:k,y:SAY[n].offsetTop+k.offsetTop}})}});
  AT={t1:0,t2:Z+vh*.06,t3:Z+H*1.02,t4:Z+H*2,t5:Z+H*3,t6:C,t7:FIRE[1],t8:DIVE[1]+vh*.15,t9:RISE[1]+vh*.2,t10:T};
  var lk=(tall?vw*.5:vh*.27)/300,ly=tall?.66:.05,lh=tall?.31:.83,lx=tall?vw*.38:vw*.785;LK=[lk,ly,lh];box(LOG,rtl?vw-lx-300*lk:lx,3*H+ly*H,300*lk,lh*H);box(LOG.firstChild,0,0,300*lk,1080*lk);
- V0=W/(14*u0);var a9=344/14*W;box($('#line'),-W/2,-166/14*W,W,a9);RG.forEach(function(e){e.style.width=e.style.height='1000px'});P.globe[0].style.width=P.globe[0].style.height=GN+'px';
+ V0=W/(14*u0);var a9=344/14*W;box($('#line'),-W/2,-166/14*W,W,a9);P.globe[0].style.width=P.globe[0].style.height=GN+'px';
  var fs=tall?vw*.192:Math.min(vw*.19,vh*.38);word.style.fontSize=fs+'px';
  var low=!tall&&vh<=520,L=tall?GP:low?GS:GL,r=tall?Math.min(vw*.385,vh*.172):low?vh*.33:Math.min(vh*.305,vw*.195);ww=word.offsetWidth;
  G=$$('.grains a').map(function(e,i){e.style.width=e.style.height=r+'px';e.style.fontSize=clamp(r*.069,13.5,22)+'px';return {e:e,x:(rtl?1-L[i][0]:L[i][0])*vw,y:L[i][1]*vh,r:r}});
@@ -187,6 +193,7 @@ function render(s){
  mark.style.transform='translate3d(0,'+(gh*s/T).toFixed(1)+'px,0)';
  /* light ink on steel and shale, dark ink on sand */
  var mid=(cam-Y+vh*.47)/H,gc=(rt>0?s<DAWN[0]+vh*.4||night:night?d<.6:z<1?z>.45&&z<.93:mid>1.95&&mid<4.28||mid>5.12)?'#f6efe2':'#111';if(gc!==render.c){render.c=gc;stage.style.setProperty('--gc',gc)}
+ if(lean)keep(s);
  nav.classList.toggle('chip',s>vh*.12);ctl.classList.toggle('done',s>T-4);
  var hc=!tall||s>vh*.1&&d<.6||rt>.1&&s<RISE[0]+vh*.4;gauge.style.opacity=hc?1:0;ctl.style.opacity=hc?1:0;ctl.style.visibility=hc?'':'hidden';
 }
@@ -218,7 +225,8 @@ function climb(s,cx,rt){
   if(show(DOT,r>.8)){var ds=seg(r,.8,1);DOT.style.transform='translate3d('+(xx+m[0]-10).toFixed(1)+'px,'+(tp+R+m[1]-10).toFixed(1)+'px,0) scale('+(ds*(1+w*.35)).toFixed(3)+')'}
   /* morning comes up behind the horizon in flat rings of light */
   var sr=Math.min(vh*.2,vw*.3),sy=lerp(tp+R,t2-sr*.12,out(w)),rr=[diag*2.5,vh*.98,vh*.74,vh*.53,vh*.35,sr];
-  RG.forEach(function(e,i){var q=i===5?1:Math.pow(seg(w,.04*(4-i),.55+.09*i),1.3);if(show(e,w>0&&q>0))e.style.transform='translate3d('+(xx-500).toFixed(1)+'px,'+(sy-500).toFixed(1)+'px,0) scale('+(rr[i]*q/500).toFixed(4)+')'});
+  if(show(SUN,w>0)){var g=[],in0=0;for(i=5;i>=0;i--){var gq=i===5?1:Math.pow(seg(w,.04*(4-i),.55+.09*i),1.3),R9=Math.max(in0,rr[i]*gq);if(R9>in0){g.push('var(--r'+(i+1)+') '+in0.toFixed(1)+'px '+Math.max(in0,R9-.6).toFixed(1)+'px');in0=R9}}
+   SUN.style.background='radial-gradient(circle at '+xx.toFixed(1)+'px '+sy.toFixed(1)+'px,'+g.join()+',transparent '+in0.toFixed(1)+'px)'}
  }
  if(show(S.ride,rt>0&&r<.8)){
   var k=14*u0*v/W,yb=6*H*(rt*rt*.55+rt*.45)+ot*H*1.2,k0=Math.floor((yb-vh/2)/H);if(ot===0){k=1;cy=vh/2;rx=cx}
@@ -276,6 +284,19 @@ if(!AC)snd.hidden=true;
 snd.onclick=function(){music.go(!music.on)};
 document.addEventListener('visibilitychange',function(){if(music.ctx&&music.on)document.hidden?music.ctx.suspend():music.ctx.resume()});
 
+/* where each group of pictures is on screen */
+(function(){var by=function(){return [].concat.apply([],[].map.call(arguments,function(n){return F[n]||P[n]}))},k=function(l,f){KEEP.push({list:l,at:f,on:false})};
+k(by('s1-sky','s1-mid','s1-near','deck','table','bore'),function(){return [0,Z]});
+k(by('s2-soil','s2-near','cas30'),function(){return [Z*.4,Z+1.2*H]});
+k(by('pipe','bit26'),function(){return [Z*.4,LINER[1]]});
+k(by('hole26'),function(){return [Z*.4,DIVE[1]]});
+k(by('s3-water','cas20'),function(){return [Z,Z+2.7*H]});
+k(by('s4-shale','s4-near','cas13','fossil'),function(){return [Z+.9*H,Z+3.7*H]});
+k(by('s5-deep','cas9','log','s7-rock','s7-near','cas7','shoe7','s6-base'),function(){return [Z+2*H,DIVE[1]]});
+k(shots.concat(jets,P.throat),function(){return [BACK[0],DIVE[1]]});
+k(pics(S.s8),function(){return [DIVE[0],RIDE[1]]});
+k(TB.concat(F['tube-end']),function(){return [RIDE[0],RISE[1]]});
+k(pics(S.s9),function(){return [OUT[0],T]})})();
 function size(){layout();gh=$('#gauge').clientHeight;$$('#gauge a').forEach(function(a){a.style.top=AT[a.dataset.go]/T*100+'%'});last=-1}
 var lw=0;addEventListener('resize',function(){if(innerWidth===lw&&Math.abs(stage.clientHeight-vh)<2)return;lw=innerWidth;size()});
 big=innerWidth*Math.min(devicePixelRatio||1,2)>2100&&!matchMedia('(pointer: coarse)').matches;
