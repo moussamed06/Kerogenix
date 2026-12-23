@@ -7,6 +7,13 @@
   "range": "{name} debe estar entre {min} y {max} {u}.",
   "invalid": "Estos datos no dan una respuesta físicamente posible. Revisa los valores.",
   "years": "Tiempo, años",
+  "slide": "control deslizante",
+  "press": "Presión",
+  "bit": "Lodo: camino a la barrena, %",
+  "rock": "Roca",
+  "water": "Agua",
+  "stays": "Se queda",
+  "rec": "Recuperable",
   "mn": "millones",
   "bn": "mil millones"
  },
@@ -25,6 +32,7 @@
    "out": {"p": "Presión a la TVD", "g": "Gradiente de presión", "sg": "Gravedad específica del lodo"},
    "formula": "P = 0.052 × MW × TVD\nGradiente = 0.052 × MW",
    "where": "P en psi, MW (peso del lodo) en ppg (libras por galón), TVD en ft. El factor 0.052 convierte ppg × ft en psi. Usa la profundidad vertical verdadera, nunca la profundidad medida: solo cuenta la altura vertical de la columna.",
+   "chart": "Presión según la profundidad. Azul: tu lodo. Línea discontinua: agua dulce. El punto naranja es el fondo del pozo.",
    "tip": "El agua dulce pesa 8.33 ppg, así que su gradiente es 0.433 psi/ft. Un gradiente normal de presión de poro es cercano a 0.465 psi/ft (agua salada)."
   },
   "mwreq": {
@@ -35,6 +43,7 @@
    "out": {"emw": "Peso del lodo de equilibrio", "mw": "Peso del lodo a usar", "g": "Gradiente de presión de poro"},
    "formula": "MW equilibrio = P poro ÷ (0.052 × TVD)\nMW = MW equilibrio + margen de maniobra",
    "where": "P poro en psi, TVD en ft, MW en ppg. El margen de maniobra (trip margin, a menudo de 0.2 a 0.5 ppg) compensa la caída de presión por pistoneo (swab) al sacar la tubería.",
+   "chart": "Presión según la profundidad. El punto naranja es la presión de poro. Línea discontinua: lodo que apenas la equilibra. Azul: lodo con el margen de viaje.",
    "tip": "Demasiado pesado también es un problema: el peso del lodo debe mantenerse por debajo del gradiente de fractura o el pozo perderá lodo hacia la roca."
   },
   "ecd": {
@@ -45,6 +54,7 @@
    "out": {"ecd": "ECD", "bhcp": "Presión de fondo, bombeando", "bhp": "Presión de fondo, estática"},
    "formula": "ECD = MW + ΔP anular ÷ (0.052 × TVD)",
    "where": "ECD y MW en ppg, ΔP anular (pérdida de presión por fricción en el espacio anular por encima del punto) en psi, TVD en ft.",
+   "chart": "Presión según la profundidad. Línea discontinua: bombas apagadas. Azul: un lodo tan pesado como la ECD. El punto naranja es la presión de fondo al bombear.",
    "tip": "En ventanas estrechas entre la presión de poro y la de fractura, lo que decide si el pozo pierde retornos es la ECD, no el peso del lodo estático."
   },
   "kill": {
@@ -55,6 +65,7 @@
    "out": {"kmw": "Peso del lodo de control", "icp": "Presión inicial de circulación", "fcp": "Presión final de circulación"},
    "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = presión SCR + SIDPP\nFCP = presión SCR × KMW ÷ OMW",
    "where": "Pesos de lodo en ppg, presiones en psi, TVD en ft. La presión a caudal reducido de circulación (SCR) se mide antes de seguir perforando, con la bomba a bajo régimen.",
+   "chart": "Presión en la tubería mientras baja el lodo de matar: pasa de la presión de circulación inicial a la final (puntos naranja) y luego se mantiene. Simplificado, para un pozo vertical con un solo diámetro de tubería.",
    "tip": "Lee la SIDPP, no la presión del revestimiento: la tubería de perforación está llena de un lodo conocido, así que mide la presión de la formación con claridad."
   },
   "annvel": {
@@ -65,6 +76,7 @@
    "out": {"av": "Velocidad anular", "cap": "Capacidad anular, bbl/ft"},
    "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nCapacidad = (Dh² − Dp²) ÷ 1029.4",
    "where": "AV en ft/min, Q en gpm, Dh y Dp en pulgadas. La capacidad está en barriles por pie de espacio anular (se muestra en unidades de campo).",
+   "chart": "Velocidad anular según el caudal de bomba. La banda sombreada es la regla práctica de 100 a 200 ft/min (30 a 61 m/min) para pozos verticales. El punto naranja es tu caso.",
    "tip": "Como regla práctica, los pozos verticales suelen apuntar a 100 a 200 ft/min; los desviados necesitan más, y un valor demasiado alto puede erosionar un hoyo blando.",
    "err": {"pipeHole": "La tubería debe ser más pequeña que el hoyo."}
   },
@@ -76,6 +88,7 @@
    "out": {"n": "Petróleo original en sitio", "r": "Petróleo recuperable"},
    "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nRecuperable = N × RF",
    "where": "N en barriles normales de tanque (STB), A en acres, h en ft, φ y Sw como fracciones, Bo en barriles de yacimiento por STB. 7758 es el número de barriles en un acre-pie.",
+   "chart": "De qué está hecho el yacimiento, en volumen: roca, agua y petróleo. El área, el espesor y Bo cambian el tamaño del resultado, no estas partes.",
    "tip": "Los factores de recobro suelen ser de 5 a 15% en recuperación primaria y de 30 a 60% con inyección de agua o recuperación mejorada. Solo la parte recuperable puede convertirse en reservas."
   },
   "ogip": {
@@ -86,6 +99,7 @@
    "out": {"g": "Gas original en sitio", "r": "Gas recuperable"},
    "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nRecuperable = G × RF",
    "where": "G en pies cúbicos normales (scf), A en acres, h en ft, Bg en pies cúbicos de yacimiento por scf. 43,560 es el número de pies cuadrados en un acre.",
+   "chart": "De qué está hecho el yacimiento, en volumen: roca, agua y gas. El área, el espesor y Bg cambian el tamaño del resultado, no estas partes.",
    "tip": "Los factores de recobro de gas son altos, a menudo de 70 a 90% en un empuje por agotamiento, porque el gas fluye con mucha facilidad."
   },
   "darcy": {
@@ -96,6 +110,7 @@
    "out": {"q": "Tasa de petróleo", "j": "Índice de productividad"},
    "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
    "where": "q en STB/d, k en milidarcys, h, re y rw en ft, presiones en psi, μ en centipoise. 0.00708 = 1/141.2. El daño S es positivo en un pozo dañado y negativo después de una estimulación.",
+   "chart": "Presión de flujo según el caudal de petróleo, la curva de afluencia. Un pozo mejor tiene una línea más plana. El punto naranja es tu caso. La recta solo vale mientras no salga gas del petróleo.",
    "tip": "Prueba un daño de +5 y luego de −3 para ver por qué las acidificaciones y los fracturamientos se pagan solos.",
    "err": {"noDrawdown": "La presión de fondo fluyente debe ser menor que la presión en el borde.", "reRw": "El radio de drenaje debe ser mayor que el radio del pozo.", "skin": "Este daño es demasiado negativo para esta geometría."}
   },
@@ -119,6 +134,7 @@
    "out": {"sg": "Gravedad específica a 60 °F", "rho": "Densidad", "cls": "Clase"},
    "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
    "where": "SG es relativa al agua a 60 °F (15.6 °C). El agua es de 10 °API; todo lo que esté por debajo de 10 °API se hunde en el agua.",
+   "chart": "Las clases de crudo en la escala API. El punto naranja es tu petróleo. La línea discontinua marca el agua, 10 °API.",
    "tip": "Las clases siguen una convención común: liviano por encima de 31.1 °API, mediano de 22.3 a 31.1, pesado de 10 a 22.3 y extrapesado por debajo de 10.",
    "cls": {"light": "Crudo liviano", "medium": "Crudo mediano", "heavy": "Crudo pesado", "xheavy": "Crudo extrapesado"}
   }
