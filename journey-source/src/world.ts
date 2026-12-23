@@ -3,6 +3,8 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { Early } from './early'
+import { Driller } from './driller'
+import { BOTTOM as KICK_DEPTH, KICK_U, type Kick } from './kick'
 import { Late } from './late'
 import { Branch } from './branch'
 import type { V3 } from './route'
@@ -15,7 +17,7 @@ export class World {
   scene = new THREE.Scene()
   shells: THREE.MeshStandardMaterial[] = []
   parcel = new THREE.Group()
-  early: Early; late: Late; branch: Branch; private x = 0; private sky!: THREE.ShaderMaterial; private hemi!: THREE.HemisphereLight
+  early: Early; late: Late; branch: Branch; driller: Driller; private x = 0; private sky!: THREE.ShaderMaterial; private hemi!: THREE.HemisphereLight
 
   constructor() {
     this.scene.fog = new THREE.Fog(SKY, 55, 560)
@@ -26,7 +28,7 @@ export class World {
     this.hemi = new THREE.HemisphereLight(0xe6eef2, 0xb09a78, 1.05); this.scene.add(this.hemi)
     const sun = new THREE.DirectionalLight(0xffe9cc, 3.4); sun.position.set(-40, 60, 50); this.scene.add(sun, sun.target); this.sun = sun
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const s = sun.shadow.camera; s.left = -45; s.right = 45; s.top = 45; s.bottom = -45; s.far = 260; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03
-    const shell = (m: THREE.MeshStandardMaterial) => { this.shells.push(m); return m }; this.early = new Early(shell); this.late = new Late(shell, this.early); this.branch = new Branch(this.late); this.scene.add(this.early.root, this.late.root, this.branch.root); this.light()
+    const shell = (m: THREE.MeshStandardMaterial) => { this.shells.push(m); return m }; this.early = new Early(shell); this.late = new Late(shell, this.early); this.branch = new Branch(this.late); this.driller = new Driller(this.early); this.scene.add(this.driller.root); this.scene.add(this.early.root, this.late.root, this.branch.root); this.light()
     this.late.line.geometry = way(OIL, 2.3, 8.456, (p) => (p.x > 231.2 ? 0.008 : p.y < -10 ? 0.02 : 0.035)); this.branch.line(GAS, way(GAS, 0.6, 7.6, (p) => (p.x < -123 ? 0.006 : 0.035))); this.branch.line(WATER, way(WATER, 0.4, 3, (p) => (p.y < -10 ? 0.02 : 0.03)))
   }
   sun: THREE.DirectionalLight
@@ -39,10 +41,10 @@ export class World {
   }
 
   /** Put every moving thing where the story has it at u. t is a clock for small motions (0 when motion is reduced). */
-  update(r: Route, u: number, t: number, camera: THREE.Camera, p: V3, look: THREE.Vector3) {
-    const w = r.world(u); this.early.update(w, t); this.late.update(w, t, this.x); this.branch.update(r, u, t, this.x); if (r.id !== 'oil') this.late.line.visible = false
+  update(r: Route, u: number, t: number, camera: THREE.Camera, p: V3, look: THREE.Vector3, kick: Kick | null = null) {
+    const w = kick ? KICK_U : r.world(u); this.early.kick = kick; this.driller.update(kick, KICK_DEPTH, t); this.early.update(w, t); this.late.update(w, t, this.x); this.branch.update(r, u, t, this.x); if (r.id !== 'oil') this.late.line.visible = false
     if (this.lit !== r.colour) { this.lit = r.colour; this.core.color.set(r.colour); this.glow.color.set(r.colour) }
-    this.parcel.position.set(...p); const d = camera.position.distanceTo(this.parcel.position); this.parcel.scale.setScalar(Math.max(r.size(u), d * 0.0085)); this.parcel.visible = u < r.ends
+    this.parcel.position.set(...p); const d = camera.position.distanceTo(this.parcel.position); this.parcel.scale.setScalar(Math.max(r.size(u), d * 0.0085)); this.parcel.visible = u < r.ends && !kick
     // the shadow map covers what the camera looks at, in steps, so close views get fine shadows
     const far = camera.position.distanceTo(look), half = Math.pow(1.4, Math.ceil(Math.log(Math.max(6, Math.min(70, far * 0.85))) / Math.log(1.4))), c = this.sun.shadow.camera, q = (v: number) => Math.round(v / (half / 8)) * (half / 8)
     if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); this.sun.shadow.normalBias = half * 0.0011 }

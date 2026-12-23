@@ -18,6 +18,8 @@
  <button id="auto" type="button" hidden>Auto camera</button>
  <section id="story" aria-label="Story">
   <div id="fork" hidden><span>The flow splits here.</span><button id="togas" type="button">Follow the gas</button><button id="towater" type="button">Follow the water</button></div>
+  <div id="dare" hidden><button id="drill" type="button">Be the driller: gas enters the well</button></div>
+  <div id="driller" role="group" aria-label="You are the driller" hidden><div id="meters" aria-hidden="true"></div><div id="acts"></div></div>
   <p id="cap" aria-live="polite"></p>
   <ol id="stops"></ol>
   <div id="bar"><button id="prev" type="button" aria-label="Previous stop">‹</button><button id="play" type="button">Pause</button><button id="next" type="button" aria-label="Next stop">›</button><div id="speed" role="group" aria-label="Speed"></div><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the route"></div>
