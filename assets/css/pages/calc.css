@@ -15,9 +15,9 @@
 .c-in label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--sec)}
 .c-in .l{min-height:2.6em;display:flex;align-items:flex-end;line-height:1.3}
 .c-in .f{display:flex;align-items:stretch;border:1px solid var(--ink);border-radius:4px;background:var(--bg)}
-.c-in input{flex:1 1 auto;width:100%;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--ink);font:500 16px var(--mono);-moz-appearance:textfield;appearance:textfield}
+.c-in input[type=number]{flex:1 1 auto;min-width:0;width:100%;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--ink);font:500 16px var(--mono);-moz-appearance:textfield;appearance:textfield}
 .c-in input::-webkit-inner-spin-button,.c-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.c-in input:focus{outline:none}
+.c-in input[type=number]:focus{outline:none}
 .c-in .f:focus-within{outline:2px solid var(--blue);outline-offset:1px}
 .c-in input[aria-invalid=true]{color:var(--orange-t)}
 .c-in .f:has(input[aria-invalid=true]){border-color:var(--orange-t)}
@@ -39,13 +39,24 @@
 .c-f .tip .mono{color:var(--blue)}
 .calc .acts{margin-top:auto}
 .c-chart{margin:0}
-.c-chart svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--edge);direction:ltr}
+.c-fld{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.c-in input[type=range]{width:100%;height:32px;margin:2px 0 0;accent-color:var(--blue);cursor:pointer}
+.c-in input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.c-chart svg{width:100%;height:220px;display:block;background:var(--bg);direction:ltr}
+.c-chart svg.no{opacity:.3}
 .c-chart .ax{stroke:var(--ink);stroke-width:1}
 .c-chart .gr{stroke:var(--edge);stroke-width:1}
-.c-chart .el{stroke:var(--sec);stroke-dasharray:6 5}
+.c-chart .el{fill:none;stroke:var(--sec);stroke-dasharray:6 5}
+.c-chart .wt{stroke:var(--bg);stroke-width:2}
 .c-chart .crv{fill:none;stroke:var(--blue);stroke-width:2.2}
 .c-chart .gd{stroke:var(--orange);stroke-dasharray:3 3}
 .c-chart .tg{fill:var(--orange)}
+.c-chart .vl{font:500 13px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.c-chart .bd{fill:var(--chalk)}
+.c-chart .fr{fill:none;stroke:var(--ink)}
+.c-chart .ky{stroke:var(--ink)}
+.c-chart .k0{fill:var(--chalk)}.c-chart .kw{fill:var(--blue)}.c-chart .kr{fill:var(--orange)}
+.c-chart .k1{fill:var(--chalk)}.c-chart .k2{fill:var(--edge)}.c-chart .k3{fill:var(--sec)}.c-chart .k4{fill:var(--ink)}
 .c-chart .sm{font:400 11px var(--mono);fill:var(--sec)}
 .c-chart figcaption{margin-top:6px}
 #arps{grid-column:1/-1}

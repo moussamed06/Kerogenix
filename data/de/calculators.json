@@ -7,6 +7,13 @@
   "range": "{name} muss zwischen {min} und {max} {u} liegen.",
   "invalid": "Diese Eingaben ergeben kein physikalisch sinnvolles Ergebnis. Prüfe die Werte.",
   "years": "Zeit, Jahre",
+  "slide": "Schieberegler",
+  "press": "Druck",
+  "bit": "Spülung: Weg zum Meißel, %",
+  "rock": "Gestein",
+  "water": "Wasser",
+  "stays": "Bleibt",
+  "rec": "Gewinnbar",
   "mn": "Millionen",
   "bn": "Milliarden"
  },
@@ -25,6 +32,7 @@
    "out": {"p": "Druck bei TVD", "g": "Druckgradient", "sg": "Relative Dichte der Spülung"},
    "formula": "P = 0.052 × MW × TVD\nGradient = 0.052 × MW",
    "where": "P in psi, MW (Spülungsdichte) in ppg (Pfund pro Gallone), TVD in ft. 0.052 rechnet ppg × ft in psi um. Nimm die wahre vertikale Tiefe, nie die gemessene Tiefe: Nur die vertikale Höhe der Säule zählt.",
+   "chart": "Druck über der Tiefe. Blau: deine Spülung. Gestrichelt: Süßwasser. Der orange Punkt ist die Bohrlochsohle.",
    "tip": "Süßwasser hat 8.33 ppg, sein Gradient beträgt also 0.433 psi/ft. Ein normaler Porendruckgradient liegt nahe bei 0.465 psi/ft (Salzwasser)."
   },
   "mwreq": {
@@ -35,6 +43,7 @@
    "out": {"emw": "Ausgleichsdichte der Spülung", "mw": "Zu verwendende Spülungsdichte", "g": "Porendruckgradient"},
    "formula": "MW Ausgleich = P Poren ÷ (0.052 × TVD)\nMW = MW Ausgleich + Ziehreserve",
    "where": "P Poren in psi, TVD in ft, MW in ppg. Die Ziehreserve (oft 0.2 bis 0.5 ppg) deckt den Druckabfall durch den Swab-Effekt ab, wenn das Gestänge gezogen wird.",
+   "chart": "Druck über der Tiefe. Der orange Punkt ist der Porendruck. Gestrichelt: Spülung, die ihn gerade ausgleicht. Blau: Spülung mit Sicherheitszuschlag.",
    "tip": "Zu schwer ist ebenfalls ein Problem: Die Spülungsdichte muss unter dem Frac-Gradienten bleiben, sonst verliert die Bohrung Spülung in das Gestein."
   },
   "ecd": {
@@ -45,6 +54,7 @@
    "out": {"ecd": "ECD", "bhcp": "Bohrlochtiefstdruck, bei Zirkulation", "bhp": "Bohrlochtiefstdruck, statisch"},
    "formula": "ECD = MW + ΔP Ringraum ÷ (0.052 × TVD)",
    "where": "ECD und MW in ppg, ΔP Ringraum (Reibungsdruckverlust im Ringraum oberhalb des Punkts) in psi, TVD in ft.",
+   "chart": "Druck über der Tiefe. Gestrichelt: Pumpen aus. Blau: eine Spülung so schwer wie die ECD. Der orange Punkt ist der Sohlendruck beim Pumpen.",
    "tip": "In engen Fenstern zwischen Poren- und Frac-Druck entscheidet die ECD, nicht die statische Spülungsdichte, ob die Bohrung Spülungsrückfluss verliert."
   },
   "kill": {
@@ -55,6 +65,7 @@
    "out": {"kmw": "Kill-Spülungsdichte", "icp": "Anfänglicher Zirkulationsdruck", "fcp": "Endzirkulationsdruck"},
    "formula": "KMW = OMW + SIDPP ÷ (0.052 × TVD)\nICP = SCR Druck + SIDPP\nFCP = SCR Druck × KMW ÷ OMW",
    "where": "Spülungsdichten in ppg, Drücke in psi, TVD in ft. Der Druck bei langsamer Pumprate (SCR) wird vor dem Weiterbohren bei geringer Pumpleistung gemessen.",
+   "chart": "Druck im Bohrgestänge, während die Totpumpspülung nach unten geht: Er fällt vom anfänglichen auf den endgültigen Zirkulationsdruck (orange Punkte) und bleibt dann gleich. Vereinfacht, für eine senkrechte Bohrung mit einem Gestängedurchmesser.",
    "tip": "Lies den SIDPP ab, nicht den Casing-Druck: Der Bohrstrang ist mit bekannter Spülung gefüllt, daher misst er den Formationsdruck sauber."
   },
   "annvel": {
@@ -65,6 +76,7 @@
    "out": {"av": "Ringraumgeschwindigkeit", "cap": "Ringraumvolumen, bbl/ft"},
    "formula": "AV = 24.51 × Q ÷ (Dh² − Dp²)\nKapazität = (Dh² − Dp²) ÷ 1029.4",
    "where": "AV in ft/min, Q in gpm, Dh und Dp in Zoll. Das Volumen (Kapazität) steht in Barrel pro Fuß Ringraum (in Oilfield-Einheiten angezeigt).",
+   "chart": "Ringraumgeschwindigkeit über der Pumprate. Das schattierte Band ist die Faustregel von 100 bis 200 ft/min (30 bis 61 m/min) für senkrechte Bohrungen. Der orange Punkt ist dein Fall.",
    "tip": "Als Faustregel peilen vertikale Bohrungen oft 100 bis 200 ft/min an; abgelenkte Bohrungen brauchen mehr, und zu hohe Werte können ein weiches Bohrloch auswaschen.",
    "err": {"pipeHole": "Das Gestänge muss kleiner sein als das Bohrloch."}
   },
@@ -76,6 +88,7 @@
    "out": {"n": "Ursprünglich vorhandenes Öl", "r": "Gewinnbares Öl"},
    "formula": "N = 7758 × A × h × φ × (1 − Sw) ÷ Bo\nGewinnbar = N × RF",
    "where": "N in Stock-Tank-Barrel (STB), A in Acres, h in ft, φ und Sw als Anteile, Bo in Lagerstättenbarrel pro STB. 7758 ist die Anzahl Barrel in einem Acre-Foot.",
+   "chart": "Woraus die Lagerstätte besteht, nach Volumen: Gestein, Wasser und Öl. Fläche, Mächtigkeit und Bo ändern die Größe des Ergebnisses, nicht diese Anteile.",
    "tip": "Entölungsgrade liegen bei der Primärförderung oft bei 5 bis 15 % und mit Wasserfluten oder tertiärer Erdölgewinnung bei 30 bis 60 %. Nur der gewinnbare Teil kann zu Reserven werden."
   },
   "ogip": {
@@ -86,6 +99,7 @@
    "out": {"g": "Ursprünglich vorhandenes Gas", "r": "Gewinnbares Gas"},
    "formula": "G = 43,560 × A × h × φ × (1 − Sw) ÷ Bg\nGewinnbar = G × RF",
    "where": "G in Standardkubikfuß (scf), A in Acres, h in ft, Bg in Lagerstättenkubikfuß pro scf. 43,560 ist die Anzahl Quadratfuß in einem Acre.",
+   "chart": "Woraus die Lagerstätte besteht, nach Volumen: Gestein, Wasser und Gas. Fläche, Mächtigkeit und Bg ändern die Größe des Ergebnisses, nicht diese Anteile.",
    "tip": "Die Entgasungsgrade sind hoch, bei Druckabsenkung (Depletion Drive) oft 70 bis 90 %, weil Gas so leicht fließt."
   },
   "darcy": {
@@ -96,6 +110,7 @@
    "out": {"q": "Ölrate", "j": "Produktivitätsindex"},
    "formula": "q = 0.00708 × k × h × (Pe − Pwf) ÷ [μ × Bo × (ln(re ÷ rw) + S)]\nJ = q ÷ (Pe − Pwf)",
    "where": "q in STB/d, k in Millidarcy, h, re und rw in ft, Drücke in psi, μ in Centipoise. 0.00708 = 1/141.2. Der Skin S ist bei einer beschädigten Bohrung positiv und nach einer Stimulation negativ.",
+   "chart": "Fließdruck über der Ölrate, die Zuflusskurve. Eine bessere Bohrung hat eine flachere Linie. Der orange Punkt ist dein Fall. Die Gerade gilt nur, solange kein Gas aus dem Öl austritt.",
    "tip": "Probiere einen Skin von +5 und dann −3 aus, dann siehst du, warum sich Säuerungen und Fracs bezahlt machen.",
    "err": {"noDrawdown": "Der Fließdruck muss niedriger sein als der Druck am Rand.", "reRw": "Der Entwässerungsradius muss größer sein als der Bohrlochradius.", "skin": "Dieser Skin ist für diese Geometrie zu stark negativ."}
   },
@@ -119,6 +134,7 @@
    "out": {"sg": "Relative Dichte bei 60 °F", "rho": "Dichte", "cls": "Klasse"},
    "formula": "SG = 141.5 ÷ (°API + 131.5)\n°API = 141.5 ÷ SG − 131.5",
    "where": "SG bezieht sich auf Wasser bei 60 °F (15.6 °C). Wasser hat 10 °API; alles unter 10 °API sinkt in Wasser.",
+   "chart": "Die Rohölklassen auf der API-Skala. Der orange Punkt ist dein Öl. Die gestrichelte Linie markiert Wasser, 10 °API.",
    "tip": "Die Klassen folgen einer gängigen Konvention: leicht über 31.1 °API, mittel 22.3 bis 31.1, schwer 10 bis 22.3, extraschwer unter 10.",
    "cls": {"light": "Leichtes Rohöl", "medium": "Mittleres Rohöl", "heavy": "Schweres Rohöl", "xheavy": "Extraschweres Rohöl"}
   }
