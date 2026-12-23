@@ -1,0 +1,79 @@
+/* My progress (progress.html). The header is the site's well once more: each page read drills it a little deeper,
+   down to the oil. --d is the share of pages read, 0 to 1 (progress.js). Colours are those of the painted headers. */
+.pg-hd{position:relative;overflow:hidden;background:light-dark(#e4ccb0,#10143a);color:light-dark(#111,#f2eee4);--paper:#f6efe2;--well:27%}
+.pg-hd .wrap{position:relative}
+.pg-top{padding-top:clamp(28px,4vw,60px);padding-bottom:clamp(28px,4vw,56px)}
+.pg-top>*{max-width:calc(100% - var(--well) - 60px)}
+.pg-hd h1{font-weight:500}
+.pg-hd .serif{margin-top:16px;max-width:min(600px,calc(100% - var(--well) - 60px));color:inherit;font-weight:400}
+.pg-ground{position:relative;min-height:420px;padding:44px 0 96px}
+.pg-cut{position:absolute;inset:0}
+.pg-rock{position:absolute;inset:0;width:100%;height:100%}
+.pg-staff{position:absolute;inset-block:0;left:0;width:52px;background:#111;color:var(--paper);font:500 12px/1 var(--mono)}
+.pg-staff span{position:absolute;right:10px;top:calc(var(--n)/45*88%);transform:translateY(-50%)}
+.pg-staff span:first-child{transform:translateY(7px)}
+.pg-rig{position:absolute;bottom:100%;right:var(--well);width:104px;height:150px;transform:translateX(50%)}
+/* a drawing keeps its left-to-right direction in Arabic, so its place is turned round by hand */
+[dir=rtl] .pg-rig{right:auto;left:var(--well);transform:translateX(-50%)}
+[dir=rtl] .pg-staff{left:auto;right:0}
+[dir=rtl] .pg-rock{transform:scaleX(-1)}
+.pg-hole{position:absolute;top:0;inset-inline-end:calc(var(--well) - 8px);width:16px;height:calc(var(--d,0)*88% + 14px);background:#111;transition:height .9s cubic-bezier(.3,.7,.2,1)}
+.pg-hole i{position:absolute;inset:0 6px;background:#b9ad9c}
+.pg-hole svg{position:absolute;left:-7px;bottom:-16px;width:30px;height:26px}
+.pg-hole b{position:absolute;bottom:-14px;inset-inline-start:34px;padding:5px 10px;background:var(--paper);color:#111;font:500 16px/1 var(--mono);white-space:nowrap}
+#pg-next{position:relative;max-width:min(560px,calc(100% - var(--well) - 110px));margin-inline-start:52px;padding:20px 22px 14px;background:var(--paper);color:#111}
+#pg-next h2{font:500 20px/1.2 Inter,sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+#pg-next ul{margin:0;padding:0;list-style:none}
+#pg-next a{display:flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#pg-next li:first-child a{display:inline-flex;padding:8px 16px;margin-bottom:4px;background:#ff5600;border-radius:4px;font-weight:500;text-decoration:none}
+#pg-next li:first-child a:hover{background:#111;color:var(--paper)}
+#pg-next a>bdi{margin-inline-start:.3em}
+#pg-next :focus-visible{outline-color:#0007cb}
+@media (min-width:1360px){#pg-next{margin-inline-start:0}}
+
+.pg h2{font-weight:500}
+.pg [hidden]{display:none}
+.pg-sec{padding-block:clamp(36px,5vw,64px)}
+.pg-sec+.pg-sec{padding-top:0}
+.pg-sec .serif{margin-top:10px;max-width:62ch;font-weight:400}
+#pg-warn{margin:20px 0 0;padding:12px 16px;border-inline-start:4px solid var(--orange-t);background:var(--pay)}
+#pg-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:28px}
+.pg-book{grid-column:1/-1}
+#pg-list h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1.5px solid var(--ink);font-weight:500}
+#pg-list h3 b{font:400 14px/1 Inter,sans-serif;color:var(--sec);white-space:nowrap}
+#pg-list ul{margin:0;padding:0;list-style:none}
+.pg-book ul{columns:3;column-gap:40px}
+#pg-list li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--edge);break-inside:avoid;padding-block:2px}
+#pg-list label{display:grid;place-items:center start;width:44px;height:44px;cursor:pointer}
+#pg-list input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
+#pg-list a{display:flex;align-items:center;min-height:44px;padding-block:7px;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+#pg-list a:hover{text-decoration:underline;text-underline-offset:3px}
+#pg-list small{grid-column:2;margin-top:-7px;padding-bottom:8px;font-size:13px;color:var(--sec)}
+#pg-list small:empty{display:none}
+#pg-scores{margin:24px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+#pg-scores li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:4px 24px;align-items:center;min-height:60px;border-bottom:1px solid var(--edge)}
+#pg-scores h3{font-size:17px;font-weight:500}
+#pg-scores a{display:flex;justify-self:end;align-items:center;min-height:44px;text-underline-offset:3px}
+.pg-keep .acts{margin-top:18px}
+#pg-saved{margin-top:18px}
+#pg-conf{margin-top:14px;padding:16px;border:1.5px solid var(--ink);max-width:62ch}
+#pg-conf p{font-weight:500}
+#pg-msg{min-height:1.5em;margin-top:12px;font-weight:500}
+.pg .btn.p:hover{color:light-dark(#fff,#0f1012)}
+
+@media (max-width:1000px){#pg-list{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-book ul{columns:2}}
+@media (max-width:720px){
+ .pg-hd{--well:78px}
+ .pg-top>*{max-width:none}.pg-hd .serif{max-width:none}
+ .pg-top{padding-bottom:150px}
+ .pg-rig{width:80px;height:116px}
+ .pg-staff{width:38px}.pg-staff span{right:7px}
+ .pg-ground{min-height:0;padding:380px 0 0}
+ .pg-cut{height:380px;bottom:auto}
+ .pg-hole b{inset-inline:auto 34px}
+ #pg-next{max-width:none;margin:0 -16px;padding:22px 16px 16px;border-bottom:1.5px solid var(--ink)}
+ #pg-list{grid-template-columns:minmax(0,1fr)}.pg-book ul{columns:1}
+ #pg-scores a{justify-self:start}
+ #pg-scores li{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:14px 6px}
+}
+@media (prefers-reduced-motion:reduce){.pg-hole{transition:none}}

@@ -161,4 +161,10 @@
   if (/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname)) {
     var count = document.createElement("script"); count.defer = true; count.src = "/_vercel/insights/script.js"; document.head.appendChild(count);
   }
+
+  /* ------------------------------------------------ My progress and offline use, shared with the rest of the site */
+  if (/^http/.test(location.protocol)) {
+    var home = location.pathname.replace(/((fr|ar)\/)?book\/[^\/]*$/, "");
+    var reader = document.createElement("script"); reader.src = home + "assets/js/reader.js"; document.head.appendChild(reader);
+  }
 })();
