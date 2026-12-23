@@ -19,7 +19,7 @@
    "permanent": true
   },
   {
-   "source": "/:lang(fr|ar|de|es)/:dir(book|engineering|specialties)",
+   "source": "/:lang(fr|ar|de|es)/:dir(book|engineering|journey|specialties)",
    "destination": "/:lang/:dir/",
    "permanent": true
   },

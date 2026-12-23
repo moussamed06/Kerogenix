@@ -335,6 +335,7 @@ def index():
   <h1>Four lessons from a real oil field, <span class="pale">ready to print.</span></h1>
   <p class="serif">Each sheet goes with a part of the <a href="{LAB}">Digital Field Lab</a>. Students look, read, calculate and argue with the open data of the Volve field in the North Sea. Every sheet has an answer key with the working. Free to copy for teaching.</p></header>
  <ol class="cards">{cards}</ol>
+ <p class="serif" style="margin:28px 0">For first-year classes there is also a <a href="../journey/sheet.html">sheet for the journey “From the drill to the car”</a>, with one question for every stop, and its <a href="../journey/sheet-key.html">answer key</a>. In the 3D journey, teacher mode asks the same questions.</p>
  <section class="ih"><h2 class="head2">How to use them</h2>
   <ul class="serif">
    <li><b>Order.</b> The sheets go from easy to hard. Do sheet 3 before sheet 4, and stop its tour at step 6: step 7 shows the answer to sheet 4.</li>

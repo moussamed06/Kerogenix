@@ -88,7 +88,7 @@ function openNote(id: string, from: HTMLElement) {
   const n = NOTES[id]; if (!n) return; if ($('card').hidden) resume = kick ? kickRuns : playing; if (kick) kickRuns = false; else setPlay(false); back = from
   $('cardname').textContent = T(n.name); $('what').textContent = T(n.what); $('value').hidden = !n.value; $('value').firstElementChild!.textContent = T(n.value?.[0] ?? ''); $('value').lastElementChild!.textContent = T(n.value?.[1] ?? '')
   const src = $('source'); src.hidden = !n.source; src.textContent = ''; if (n.source) { const a = document.createElement('a'); a.href = n.source[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.source[0]; src.append(T('Source:') + ' ', a) }
-  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = T('Lesson: {name}', { name: T(n.lesson[0]) }); l.href = (onSite ? '../' : SITE) + n.lesson[1] }
+  const l = $<HTMLAnchorElement>('lesson'); l.hidden = !n.lesson; if (n.lesson) { l.textContent = T('Lesson: {name}', { name: T(n.lesson[0]) }); l.href = (onSite ? '../' : SITE) + (lang === 'en' ? '' : lang + '/') + n.lesson[1] }
   $('card').hidden = false; $('cardname').focus()
 }
 function closeNote() { if ($('card').hidden) return; $('card').hidden = true; (back?.isConnected && back.style.display !== 'none' ? back : canvas).focus(); if (resume) { if (kick) kickRuns = true; else setPlay(true) } resume = false }
