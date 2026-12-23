@@ -3,7 +3,7 @@
 **Status: open.** The owner decided on 23 December 2026 that the page goes live only after a petroleum engineer has checked **Flow** and **Decide**. So far only software and an AI reviewer have checked them.
 
 - **Who:** someone who has worked with reservoir simulation or field economics. One person can do both parts.
-- **Where:** `engineering/index.html` of this branch, tabs Flow and Decide. No account, nothing to install.
+- **Where:** `engineering/index.html` in a preview of the site (the owner sends the address), tabs Flow and Decide. No account, nothing to install.
 - **How long:** plan about two hours.
 - **What to judge:** would you let a student learn from this? The numbers do not have to suit a real field, but they must be possible, and the words must be right.
 

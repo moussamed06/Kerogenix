@@ -1,6 +1,6 @@
 # Engineering workspace: closing report
 
-23 December 2026. Branch `claude/eager-babbage-b288gm`. The workspace, its menu link and its five languages go live only when the owner merges the pull request.
+23 December 2026. Branch `claude/eager-babbage-b288gm`. Pull request 74 put the workspace, its menu link and its five languages on the live site on that day. A second pull request takes it offline until a petroleum engineer has checked it; see [How it is kept offline](#how-it-is-kept-offline).
 
 - Audit: [`audit.md`](audit.md). Roadmap: [`roadmap.md`](roadmap.md). Decisions: [`decisions/`](decisions/README.md). Use: [`usage.md`](usage.md).
 - The page: `engineering/index.html`, and in French, German, Spanish and Arabic `fr/`, `de/`, `es/` and `ar/engineering/index.html`. Its source: `engineering-source/`.
@@ -82,7 +82,15 @@ The page's own script is 382 kB, 128 kB when compressed; its two workers add 34 
 - `sitemap.xml` lists the five pages. `vercel.json` and `.vercelignore`: the new folders are served, the source is not, and a short address without a final slash leads to the page.
 - One workflow file, and one line in `docs/ROADMAP.md`.
 
-All of it reaches the live site only after a merge.
+All of it reached the live site with pull request 74.
+
+## How it is kept offline
+
+- `vercel.json`: the first two redirects send the page's addresses to the home page, on the live addresses only. Previews of a branch still show the page. The redirects are temporary, so browsers do not remember them.
+- `assets/css/petropath.css`: the last rule hides the menu entry.
+- `sitemap.xml`: the five addresses are taken out.
+
+To publish the page again, revert the pull request that did this.
 
 ## Ideas for later
 
@@ -95,4 +103,4 @@ Decided on 23 December 2026: a pull request, a menu link, all five languages, an
 1. The engineer's check of Flow and Decide: [`engineer-check.md`](engineer-check.md).
 2. Native speakers for the four translations.
 3. A run in Firefox and Safari.
-4. The merge, which publishes the page. Only the owner decides that.
+4. Publishing the page again. Only the owner decides that.
