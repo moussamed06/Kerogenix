@@ -112,4 +112,159 @@ def main():
             assert s.count(f'<tr id="p{r}">') == 1, (lang, r)
         f.write_text(s, encoding='utf8'); print(f.relative_to(ROOT))
 
-if __name__ == '__main__': main()
+
+# ---- specialty pages ----
+# label: key, desktop (x, y, text runs back?), phone (same, or None to hide it), dot colour. Units are those of the art.
+PAGES = {
+ 'geoscience': dict(ph=1850, keep=1, L=[('fault', (804, 700, 0), (455, 700, 1), ''), ('h1', (230, 600, 0), (100, 596, 0), ''), ('h2', (230, 750, 0), (100, 796, 0), ''),
+    ('h3', (230, 920, 0), (100, 1066, 0), ''), ('h4', (230, 1060, 0), (100, 1266, 0), ''), ('well', (1230, 478, 0), (640, 330, 0), ''),
+    ('gr', (1365, 640, 1), (734, 590, 1), ''), ('res', (1549, 640, 0), (878, 690, 1), 'water'), ('oil', (960, 1120, 0), (550, 1360, 1), 'oil')]),
+ 'reservoir': dict(ph=1850, L=[('inj', (330, 600, 0), (190, 560, 0), 'water'), ('prod', (1480, 600, 0), (850, 560, 1), 'oil'), ('fault', (746, 820, 0), (451, 960, 0), ''),
+    ('front', (900, 1010, 0), (590, 1290, 0), 'water'), ('cell', (1180, 800, 0), (650, 1120, 0), '')]),
+ 'drilling': dict(ph=1850, staff=1, L=[('cond', (1333, 566, 0), (752, 500, 1), ''), ('surf', (1324, 763, 0), (765, 841, 1), ''), ('int', (1265, 896, 1), (777, 1080, 1), ''),
+    ('kop', (1290, 968, 0), (800, 1192, 1), ''), ('build', (1250, 1070, 0), (772, 1315, 1), ''), ('tan', (845, 1207, 0), (437, 1611, 0), ''), ('target', (560, 1298, 0), (235, 1768, 0), 'oil'),
+    ('plan', (1575, 1296, 0), (770, 1712, 0), '')]),
+ 'completions': dict(ph=1850, L=[('hanger', (1470, 500, 1), (816, 445, 1), ''), ('tubing', (1500, 625, 1), (850, 660, 1), 'oil'), ('packer', (1480, 744, 1), (826, 925, 1), ''), ('casing', (1470, 862, 1), (816, 1110, 1), ''),
+    ('plug', (910, 1080, 0), (447, 1430, 0), ''), ('plug', (570, 1080, 0), (252, 1430, 1), ''), ('s1', (400, 945, 0), (155, 1235, 0), ''), ('s2', (740, 945, 0), (350, 1555, 0), ''), ('s3', (1080, 945, 0), (545, 1235, 0), ''),
+    ('perf', (400, 1215, 0), (155, 1665, 0), 'oil')]),
+ 'production': dict(ph=1850, draw=1, L=[('nat', (430, 740, 0), (190, 800, 0), 'oil'), ('level', (1045, 895, 0), (580, 1102, 0), ''), ('rod', (1036, 1010, 0), (568, 1400, 0), 'oil'),
+    ('esp', (1532, 1130, 1), (858, 1570, 1), 'oil'), ('rock', (660, 1210, 0), (330, 1690, 0), '')]),
+ 'midstream': dict(ph=1500, L=[('stream', (50, 830, 0), None, 'oil'), ('sep', (300, 742, 0), (110, 790, 0), ''), ('gas', (680, 676, 0), (500, 756, 0), ''), ('oil', (545, 875, 0), None, 'oil'), ('water', (90, 1084, 0), (60, 1144, 0), 'water'),
+    ('comp', (880, 822, 0), (561, 985, 0), ''), ('pipe', (1180, 1160, 0), (738, 1240, 0), ''), ('crude', (1130, 976, 0), (400, 1036, 1), 'oil'), ('dist', (1455, 220, 0), (878, 335, 1), ''),
+    ('light', (1512, 322, 0), (830, 434, 1), ''), ('mid', (1512, 546, 0), (830, 663, 1), ''), ('heavy', (1512, 770, 0), (830, 892, 1), '')]),
+ 'hse': dict(ph=1700, draw=1, L=[('lift', (1073, 455, 1), (284, 538, 1), 'water'), ('relief', (1730, 402, 1), (831, 492, 1), 'water'), ('gasd', (1490, 574, 0), (634, 634, 0), 'oil'), ('shut', (1429, 772, 0), (584, 805, 0), 'oil'),
+    ('insp', (1135, 1080, 1), (348, 1250, 1), 'water'), ('spill', (910, 865, 0), (190, 902, 0), 'oil')]),
+}
+# names, and a second line after |. Taken from each page's old line drawing, except production, whose words are new
+W = {
+ 'geoscience': {
+  '': dict(fault='Fault', h1='H1', h2='H2', h3='H3 top reservoir', h4='H4', well='Well A-1', gr='Gamma ray', res='Resistivity', oil='Oil sand'),
+  'fr': dict(fault='Faille', h1='H1', h2='H2', h3='H3 toit du réservoir', h4='H4', well='Puits A-1', gr='Rayons gamma', res='Résistivité', oil='Sable à huile'),
+  'ar': dict(fault='صدع', h1='H1', h2='H2', h3='H3 قمة المكمن', h4='H4', well='البئر A-1', gr='أشعة غاما', res='المقاومية', oil='رمل يحمل النفط'),
+  'de': dict(fault='Störung', h1='H1', h2='H2', h3='H3 Lagerstätte', h4='H4', well='Bohrung A-1', gr='Gamma Ray', res='Widerstand', oil='Sand mit Öl'),
+  'es': dict(fault='Falla', h1='H1', h2='H2', h3='H3 tope yacimiento', h4='H4', well='Pozo A-1', gr='Rayos gamma', res='Resistividad', oil='Arena con petróleo')},
+ 'reservoir': {
+  '': dict(inj='INJ-1|high pressure', prod='PROD-1|low pressure', fault='Fault', front='Water front', cell='One grid cell'),
+  'fr': dict(inj='INJ-1|pression haute', prod='PROD-1|pression basse', fault='Faille', front='Front d’eau', cell='Une maille'),
+  'ar': dict(inj='INJ-1|ضغط عالٍ', prod='PROD-1|ضغط منخفض', fault='صدع', front='جبهة المياه', cell='خلية شبكة واحدة'),
+  'de': dict(inj='INJ-1|Druck hoch', prod='PROD-1|Druck niedrig', fault='Störung', front='Wasserfront', cell='Eine Gitterzelle'),
+  'es': dict(inj='INY-1|presión alta', prod='PROD-1|presión baja', fault='Falla', front='Frente de agua', cell='Una celda de la malla')},
+ 'drilling': {
+  '': dict(cond='Conductor', surf='Surface casing shoe', int='Intermediate shoe', kop='KOP: kick-off point', build='Build', tan='Tangent', target='Target', plan='Plan view|azimuth 40°'),
+  'fr': dict(cond='Tube guide', surf='Sabot du tubage de surface', int='Sabot intermédiaire', kop='KOP : point de déviation', build='Montée', tan='Tangente', target='Cible', plan='Vue en plan|azimut 40°'),
+  'ar': dict(cond='الأنبوب الموجِّه', surf='حذاء التغليف السطحي', int='حذاء التغليف الوسيط', kop='KOP: نقطة الانحراف', build='البناء', tan='المماس', target='الهدف', plan='منظر علوي|السمت 40 درجة'),
+  'de': dict(cond='Standrohr', surf='Schuh Oberflächenverrohrung', int='Schuh Zwischenverrohrung', kop='KOP: Ablenkpunkt', build='Aufbau', tan='Tangente', target='Ziel', plan='Draufsicht|Azimut 40 Grad'),
+  'es': dict(cond='Conductor', surf='Zapata, rev. superficial', int='Zapata intermedia', kop='KOP: inicio de desvío', build='Incremento', tan='Tangente', target='Objetivo', plan='Vista en planta|acimut 40°')},
+ 'completions': {
+  '': dict(hanger='Tubing hanger / wellhead', tubing='Production tubing', packer='Production packer', casing='Production casing', plug='Plug', s1='Stage 1', s2='Stage 2', s3='Stage 3', perf='Perforations and fracture wings'),
+  'fr': dict(hanger='Suspension de tubing / tête de puits', tubing='Tubing de production', packer='Packer de production', casing='Tubage de production', plug='Bouchon', s1='Stage 1', s2='Stage 2', s3='Stage 3', perf='Perforations et ailes de fracture'),
+  'ar': dict(hanger='معلّق الأنابيب / رأس البئر', tubing='أنابيب الإنتاج', packer='عازل الإنتاج (Packer)', casing='أنابيب التغليف الإنتاجية', plug='سدادة', s1='المرحلة 1', s2='المرحلة 2', s3='المرحلة 3', perf='التثقيب وأجنحة الشقوق'),
+  'de': dict(hanger='Rohraufhänger / Bohrlochkopf', tubing='Steigrohr (Tubing)', packer='Produktions-Packer', casing='Förder-Verrohrung', plug='Plug', s1='Stufe 1', s2='Stufe 2', s3='Stufe 3', perf='Perforationen und Rissflügel'),
+  'es': dict(hanger='Colgador del tubing / cabezal', tubing='Tubería de producción', packer='Empacador de producción', casing='Revestimiento de producción', plug='Tapón', s1='Etapa 1', s2='Etapa 2', s3='Etapa 3', perf='Disparos y alas de fractura')},
+ 'production': {
+  '': dict(nat='Natural flow|the reservoir’s own pressure', level='Liquid level', rod='Rod pump|a plunger lifts the oil', esp='Electric submersible pump|a motor in the well', rock='Reservoir rock'),
+  'fr': dict(nat='Écoulement naturel|la pression du réservoir suffit', level='Niveau de liquide', rod='Pompe à tiges|un piston remonte l’huile', esp='Pompe électrique immergée|un moteur dans le puits', rock='Roche réservoir'),
+  'ar': dict(nat='تدفق طبيعي|بضغط المكمن وحده', level='مستوى السائل', rod='مضخة ذات قضبان|مكبس يرفع النفط', esp='مضخة كهربائية غاطسة|محرك داخل البئر', rock='صخر المكمن'),
+  'de': dict(nat='Eruptive Förderung|der Lagerstättendruck reicht', level='Flüssigkeitsspiegel', rod='Gestängepumpe|ein Kolben hebt das Öl', esp='Elektrische Tauchpumpe|ein Motor im Bohrloch', rock='Speichergestein'),
+  'es': dict(nat='Flujo natural|basta la presión del yacimiento', level='Nivel de líquido', rod='Bomba de varillas|un pistón sube el petróleo', esp='Bomba electrosumergible|un motor dentro del pozo', rock='Roca yacimiento')},
+ 'midstream': {
+  '': dict(stream='Wellstream', sep='Separator', gas='Gas', oil='Oil', water='Water', comp='Compressor', pipe='Pipeline|gas to market, hundreds of km', crude='Crude oil', dist='Distillation', light='Light: naphtha', mid='Middle: diesel', heavy='Heavy: residue'),
+  'fr': dict(stream='Effluent', sep='Séparateur', gas='Gaz', oil='Huile', water='Eau', comp='Compresseur', pipe='Pipeline|gaz vers le marché, des centaines de km', crude='Pétrole brut', dist='Distillation', light='Léger : naphta', mid='Moyen : gazole', heavy='Lourd : résidu'),
+  'ar': dict(stream='تيار البئر', sep='الفاصل', gas='غاز', oil='نفط', water='ماء', comp='الضاغط', pipe='خط الأنابيب|الغاز إلى السوق، مئات km', crude='نفط خام', dist='التقطير', light='خفيف: نافثا', mid='متوسط: ديزل', heavy='ثقيل: متبقٍّ'),
+  'de': dict(stream='Wellstream', sep='Separator', gas='Gas', oil='Öl', water='Wasser', comp='Verdichter', pipe='Pipeline|Gas zum Markt, Hunderte km', crude='Rohöl', dist='Destillation', light='Leicht: Naphtha', mid='Mittel: Diesel', heavy='Schwer: Rückstand'),
+  'es': dict(stream='Entrada', sep='Separador', gas='Gas', oil='Petróleo', water='Agua', comp='Compresor', pipe='Gasoducto|gas al mercado, cientos de km', crude='Crudo', dist='Destilación', light='Ligero: nafta', mid='Medio: diésel', heavy='Pesado: residuo')},
+ 'hse': {
+  '': dict(lift='Lifting plan|prevent', relief='Relief valve|prevent', insp='Inspection|prevent', gasd='Gas detection|recover', shut='Shutdown|recover', spill='Spill kit|recover'),
+  'fr': dict(lift='Plan de levage|prévenir', relief='Soupape|prévenir', insp='Inspection|prévenir', gasd='Détection de gaz|limiter', shut='Arrêt|limiter', spill='Kit antipollution|limiter'),
+  'ar': dict(lift='خطة الرفع|الوقاية', relief='صمام التنفيس|الوقاية', insp='الفحص|الوقاية', gasd='كشف الغاز|التعافي', shut='الإيقاف|التعافي', spill='معدات احتواء التسرب|التعافي'),
+  'de': dict(lift='Hebeplan|verhindern', relief='Sicherheitsventil|verhindern', insp='Inspektion|verhindern', gasd='Gaswarnung|mildern', shut='Abschaltung|mildern', spill='Ölbindemittel|mildern'),
+  'es': dict(lift='Plan de izaje|prevenir', relief='Válvula|prevenir', insp='Inspección|prevenir', gasd='Detección de gas|recuperar', shut='Parada|recuperar', spill='Kit antiderrames|recuperar')},
+}
+# the surface location and the target seen from above: 40 degrees east of north
+PLAN = '<svg class="hd-plan" viewBox="0 0 300 270" aria-hidden="true"><g fill="none" stroke="#b08a66" stroke-width="1.5" opacity=".7">' + ''.join(f'<ellipse cx="196" cy="84" rx="{26+i*32}" ry="{19+i*23}" transform="rotate(-24 196 84)"/>' for i in range(6)) + '</g><path d="M75 0V270M150 0V270M225 0V270M0 67H300M0 135H300M0 202H300" stroke="#111" opacity=".13"/><path d="M80 222 196 84" stroke="#111" stroke-width="4.5"/><path d="M71 213h18v18h-18z"/><circle cx="196" cy="84" r="10" fill="#ff5600"/><circle cx="196" cy="84" r="18" fill="none" stroke="#ff5600" stroke-width="4"/><path d="M34 100V46" stroke="#111" stroke-width="3"/><path d="M34 28 25 50h18z"/><text x="50" y="52" font-family="Inter,sans-serif" font-size="24" font-weight="500">N</text><path d="M1.500 1.500H298.500V268.500H1.500z" fill="none" stroke="#111" stroke-width="3"/></svg>'
+
+def specialty(name, lang, old):
+    P = PAGES[name]; words = W[name][lang]; ph = P['ph']; keep = P.get('keep') and lang == 'ar'
+    h1 = re.search(r'<h1>(.*?) <span class="pale">(.*?)</span></h1>', old)
+    intro = re.search(r'<p class="serif">(.*?)</p>', old).group(1)
+    svg = re.search(r'<svg viewBox="0 0 760.*?</svg>', old, re.S) if '<header class="inner"' in old else None
+    if svg:  # first run: keep what the old drawing said
+        title, desc = (re.search(rf'<{t} id="[^"]*">(.*?)</{t}>', svg[0], re.S)[1] for t in ('title', 'desc'))
+        texts = [re.sub('<[^>]+>', '', t).strip() for t in re.findall(r'<text[^>]*>(.*?)</text>', svg[0], re.S)]
+        note = re.search(r'<p class="note">(.*?)</p>', old).group(1)
+        if P.get('draw'): sheet = re.search(r'<div class="draw">.*?(?=\s*</header>)', old, re.S)[0]
+        else:
+            sheet = ''
+            extra = ' '.join(texts[-5 + 1:]) if name == 'reservoir' else texts[-1]
+            note = extra.rstrip('\u200f .') + '. ' + note
+        alt = '' if P.get('draw') else f'{title}. {desc}'
+    else:
+        note = re.search(r'<p class="note">(.*?)</p>', old).group(1); alt = (re.search(r'role="img" aria-label="([^"]*)"></div>', old) or ['', ''])[1]
+        m = re.search(r'<div class="draw">.*?(?=\s*</div><!-- draw -->)', old, re.S); sheet = m[0] if m else ''
+    labels = ''
+    for key, d, p, dot in P['L']:
+        b, _, sm = words[key].partition('|'); cls = []
+        def at(q, w, h):
+            x = w - q[0] if keep else q[0]; return f'{x / w * 100:.2f}%', f'{q[1] / h * 100:.2f}%', bool(q[2]) != bool(keep), x
+        x, y, bd, _ = at(d, 1920, 1360); st = f'--x:{x};--y:{y}'
+        if bd: cls.append('bd')
+        if p:
+            px, py, bp, ux = at(p, 1080, ph); st += f';--px:{px};--py:{py};--n:{(ux if bp else 1080 - ux) / 10.8:.1f}vw'
+            if bp: cls.append('back'); st += ';--st:50px' if P.get('staff') else ''
+        else: cls.append('nop')
+        if dot: cls.append(dot)
+        labels += f'\n   <li{chr(32) + "class=" + chr(34) + " ".join(cls) + chr(34) if cls else ""} style="{st}"><div><i></i><span><b>{b}</b>{f"<small>{sm}</small>" if sm else ""}</span></div></li>'
+    ticks = ''
+    if P.get('staff'):
+        for m in range(0, 3001, 500):
+            n = str(m) if m < 1000 else T[lang]['num'].format(m // 1000, f'{m % 1000:03d}')
+            ticks += f'<span style="--y:{(520 + m * .27) / 13.6:.2f}%;--py:{(420 + m * .468) / 18.5:.2f}%">{n if m else "0 m"}</span>'
+        ticks = f'\n  <div class="hd-depth" aria-hidden="true">{ticks}</div>\n  {PLAN}'
+    art = f'role="img" aria-label="{alt}"' if alt else 'aria-hidden="true"'
+    sheet = f'\n<div class="wrap">\n <div class="sheet"><div class="inner">\n   {sheet}\n </div><!-- draw --></div>\n</div>' if sheet else ''
+    noteline = f'<div class="wrap"><p class="note">{note}</p></div>'
+    return f"""<!-- head:start, written by landing-source/heads.py -->
+<header class="hd hd-{name}"{f' style="--phone:1080/{ph}"' if ph != 1850 else ''}>
+ <div class="wrap hd-copy">
+  <h1>{h1.group(1)} <span class="pale">{h1.group(2)}</span></h1>
+  <p class="serif">{intro}</p>
+ </div>
+ <div class="hd-pic">
+  <div class="hd-art{' keep' if P.get('keep') else ''}" {art}></div>{ticks}
+  <ol class="hd-labels">{labels}
+  </ol>
+ </div>
+</header>{sheet}
+{noteline}
+<!-- head:end -->
+"""
+
+def specialties():
+    for name in PAGES:
+        for lang in T:
+            f = ROOT / lang / 'specialties' / f'{name}.html'; s = f.read_text(encoding='utf8')
+            if '<!-- head:start' in s: a, b = s.index('<!-- head:start'), s.index('<!-- head:end -->') + len('<!-- head:end -->\n')
+            else: a = s.index('<main id="main">') + len('<main id="main">\n'); b = s.index('<section class="band warm" id="content"')
+            s = s[:a] + specialty(name, lang, s[a:b]) + s[b:]
+            s = s.replace('id="content" style="margin-top:48px"', 'id="content"')
+            css = f'<link rel="stylesheet" href="{"../../" if lang else "../"}assets/css/'
+            if 'css/heads.css' not in s:
+                line = css + 'petropath.css">\n'; assert s.count(line) == 1, (name, lang)
+                s = s.replace(line, line + css + 'heads.css">\n')
+            f.write_text(s, encoding='utf8')
+        print(name)
+
+def pictures():
+    """Which picture each page shows: day or night, phone, normal or fine screen."""
+    f = ROOT / 'assets/css/heads.css'; s = f.read_text(encoding='utf8'); m = '/* pictures: written by landing-source/heads.py */\n'; o = m
+    names = ['what-is', *PAGES]
+    rules = lambda pre, end: ''.join(f'{pre}.hd-{n} .hd-art{{background-image:url(../heads/{n}{end}.webp)}}\n' for n in names)
+    auto, dark = ':root:not([data-theme=light]) ', ':root[data-theme=dark] '
+    fine = ['(min-width:1100px) and (min-resolution:1.5dppx)', '(min-width:2100px)']
+    for media, size in ((None, '2048'), (fine, '2880'), (['(max-width:800px)'], 'p')):
+        day = rules('', f'-{size}') + rules(dark, f'-night-{size}')
+        o += f'@media {",".join(media)}{{\n{day}}}\n' if media else day
+        o += '@media ' + ','.join(f'{x} and (prefers-color-scheme:dark)' for x in media or ['screen']) + f'{{\n{rules(auto, f"-night-{size}")}}}\n'
+    f.write_text(s[:s.index(m)] + o, encoding='utf8')
+
+if __name__ == '__main__': main(); specialties(); pictures()
