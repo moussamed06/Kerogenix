@@ -38,6 +38,16 @@ export default function ({ t, ok, open, tmp, axe }) {
     const dead = await p.evaluate(async () => (await Promise.all([...document.querySelectorAll('nav.top a, footer a, link[href], script[src]')].map(async (a) => { const u = new URL(a.href || a.src); return u.origin === location.origin && !(await fetch(u, { method: 'HEAD' })).ok ? u.pathname : '' }))).filter(Boolean)); ok(!dead.length, `every link of the page leads somewhere ${dead}`)
     ok(!errs.length, `no script or security-policy errors ${errs.slice(0, 2).join(' | ')}`); await c.close()
   })
+  t('language: a study moves between languages', async () => {
+    const at = async (l) => { const o = await open(l ? { lang: l } : {}); await o.p.locator('.side .btn.wide').first().click(); await o.p.locator('.sets li.on').waitFor({ timeout: 30000 }); await o.p.locator('#tab-rock').click(); await o.p.waitForTimeout(500); return o }
+    const pay = async (p) => { await p.locator('#tab-rock').click(); await p.waitForTimeout(500); return clean(await p.locator('.stats .stat b').nth(1).textContent()) }
+    const npv = async (p, i) => { await p.locator('#tab-decide').click(); await p.waitForTimeout(400); await p.locator('.body .btn').nth(i).click(); await p.locator('.verdict').waitFor({ timeout: 60000 }); return (await p.locator('tr.main td').allTextContents()).map(clean).join(', ') }
+    await Promise.all([['ar', ''], ['', 'de'], ['fr', 'ar']].map(async ([a, z]) => {
+      const A = await at(a), standard = await pay(A.p); await A.p.locator('.side select').nth(4).selectOption({ index: 1 }); const v = [await pay(A.p), await npv(A.p, 0)], [d] = await Promise.all([A.p.waitForEvent('download'), A.p.locator('.mini').first().click()]), f = resolve(tmp, `study-${a || 'en'}.json`); await d.saveAs(f)
+      const Z = await at(z); await Z.p.locator('input[accept*=json]').setInputFiles(f); await Z.p.waitForTimeout(700); const w = [await pay(Z.p), await npv(Z.p, 1)]
+      ok(v[0] !== standard && v.join() === w.join() && !/[\u200e\u2066-\u2069]/.test(readFileSync(f, 'utf8')), `saved in ${a || 'en'}, opened in ${z || 'en'}: ${v.join(' | ')} and ${w.join(' | ')}`); ok(!A.errs.length && !Z.errs.length, `no script errors ${[...A.errs, ...Z.errs].slice(0, 2)}`); await A.c.close(); await Z.c.close()
+    }))
+  })
   t('language: phone', async () => {
     await Promise.all(['fr', 'de', 'es', 'ar'].map(async (l) => { const { p, c } = await open({ lang: l, ctx: { viewport: { width: 390, height: 844 } } }), wide = []; await p.locator('.side .btn.wide').first().click(); await p.locator('.sets li.on').waitFor({ timeout: 30000 }); for (const k of TABS) { await p.locator(`#tab-${k}`).click(); await p.waitForTimeout(400); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) wide.push(`${k} ${o}`); wide.push(...await crowded(p)); await p.screenshot({ path: resolve(tmp, `phone-${l}-${k}.png`) }) } ok(!wide.length, `${l}: no sideways scrolling on a phone ${wide}`); await c.close() }))
   })
