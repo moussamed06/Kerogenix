@@ -110,10 +110,12 @@ function ground(g,c,I,night){
  [[-1070,-590,-110,210],[560,1030,-52,170],[640,970,110,560],[1126,1296,250,370],[-1152,-1070,-20,190]].forEach(function(q){path([[q[0],G,q[2]],[q[1],G,q[2]],[q[1]+8,G,q[3]],[q[0]-8,G,q[3]]]);g.fill()});
  path(PAD);g.globalAlpha=night?.4:.9;g.fillStyle=g.createPattern(grain,'repeat');g.fill();g.globalAlpha=1;
 }
-window.RIG3D=function(under,over){
+window.RIG3D=function(under,over,top){
  var A=under.getContext('2d'),O=over.getContext('2d');if(!glow)sprite();
- var fine=2,slow=0;
- return {size:function(w,h){var k=Math.min(window.devicePixelRatio||1,fine,2600/w);[under,over].forEach(function(c){c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.width=w+'px';c.style.height=h+'px';c._w=w;c._h=h;c._k=k})},
+ var fine=top||2,slow=0,idle=false;
+ return {size:function(w,h){if(idle)return;var k=Math.min(window.devicePixelRatio||1,fine,2600/w);[under,over].forEach(function(c){c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.width=w+'px';c.style.height=h+'px';c._w=w;c._h=h;c._k=k})},
+  /* once the rig is behind, its two sheets are given back */
+  rest:function(v,w,h){if(v===idle)return;idle=v;if(v)[under,over].forEach(function(c){c.width=c.height=1});else this.size(w,h)},
   /* on a device that cannot keep up, draw with fewer pixels rather than fewer frames */
   pace:function(ms){slow=ms>26?slow+1:Math.max(0,slow-1);if(slow>7&&fine>1){fine=fine>1.4?1.4:1;slow=0;return true}},
   draw:function(c,night,drop,un,ov){var I=INK[night?'night':'day'];[[A,un],[O,ov]].forEach(function(q){if(!q[1])return;var g=q[0],k=g.canvas._k;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,g.canvas._w,g.canvas._h)});

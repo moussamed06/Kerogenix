@@ -76,7 +76,7 @@ ${mk.map(([a,b,c])=>`    <li><a href="#${a}" data-go="${b}"><span>${lang==='ar'?
  <div class="part"><h2>${t.tl[0]}</h2><p>${t.tl[1]}</p><div id="tl-field" class="ff" role="list" aria-label="${t.tl[2]}"></div></div>
  <div class="film" id="promo">
   <div><h2>${t.film[0]}</h2><p>${t.film[1]}</p><a href="${up}assets/video/kerogenix-promo.mp4" download>${t.film[2]}</a></div>
-  <video controls playsinline muted loop preload="metadata" poster="${up}assets/video/kerogenix-promo-poster.jpg" aria-label="${t.film[3]}"><source src="${up}assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
+  <video controls playsinline muted loop preload="none" poster="${up}assets/video/kerogenix-promo-poster.jpg" aria-label="${t.film[3]}"><source src="${up}assets/video/kerogenix-promo.mp4" type="video/mp4"></video>
  </div>
 </div></section>
 </main>

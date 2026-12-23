@@ -10,6 +10,16 @@ const T={
  async weight(){for(const [n,o] of [['desktop',{}],['phone',PH],['4k',{viewport:{width:1920,height:1080},deviceScaleFactor:2}]]){const c=await b.newContext({viewport:{width:1440,height:900},...o}),p=await c.newPage();let first=0,all=0,done=false;
   p.on('response',async r=>{if(!r.url().includes('/assets/home/'))return;const l=+(r.headers()['content-length']||0);all+=l;if(/(s1-|rig-)(?!.*night)/.test(r.url()))first+=l});
   await p.goto(U,{waitUntil:'domcontentloaded'});await p.waitForSelector('html[data-ready]',{state:'attached',timeout:40000});say('weight '+n,first<1e6,`first scene ${(first/1024)|0} KB, all ${(all/1024)|0} KB`)}},
+ /* memory: what is unpacked at every point of the trip, in MB. A phone closes the page when this grows too far. */
+ async memory(){const C={viewport:{width:360,height:720},isMobile:true,hasTouch:true,deviceScaleFactor:2};
+  await Promise.all([['cheap phone',C],['phone on its side',{...C,viewport:{width:720,height:360}}],['phone, night',{...PH,colorScheme:'dark'}],['tablet',{...C,viewport:{width:820,height:1180}}]].map(async([n,o])=>{const max=75,p=await open(o);
+   let top=0,at='',gone=[];for(const dir of [1,-1])for(let i=0;i<=60;i++){const x=(dir>0?i:60-i)/60;await p.evaluate(x=>TRIP.at(x),x);await p.waitForTimeout(120);
+    const r=await p.evaluate(()=>{const u={};let c=0,miss=[];document.querySelectorAll('.trip img').forEach(e=>{if(e.getAttribute('src')&&e.naturalWidth)u[e.currentSrc]=e.naturalWidth*e.naturalHeight*4/1e6;
+      const s=getComputedStyle(e),q=e.getBoundingClientRect();if(s.visibility!=='hidden'&&+s.opacity&&q.width&&q.bottom>0&&q.top<innerHeight&&!(e.complete&&e.naturalWidth))miss.push(e.dataset.l||e.dataset.s)});
+      document.querySelectorAll('.trip canvas').forEach(e=>c+=e.width*e.height*4/1e6);return [Object.values(u).reduce((a,b)=>a+b,0)+c,miss]});if(r[0]>top){top=r[0];at=x.toFixed(2)}if(r[1].length)gone.push(x.toFixed(2)+' '+r[1])}
+   say('memory, '+n,top<max,`${top|0} MB at most (limit ${max}), at ${at}`);say('no picture missing, '+n,!gone.length,gone.join(' | '))}));
+  const p=await open(PH);
+  say('no video is loaded on a phone until it is tapped',await p.evaluate(()=>{const v=document.querySelector('#promo video');return v.preload==='none'&&v.networkState!==2&&v.readyState===0}))},
  async reverse(){const p=await open();const snap=()=>p.evaluate(()=>[...document.querySelectorAll('#stage *')].map(e=>getComputedStyle(e).visibility==='hidden'||(e.closest('.say')&&e.closest('.say').style.opacity==='0')?'':e.style.cssText+e.className).join('|'));let bad=[];const at=[.02,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],f=[];
   for(const x of at){await p.evaluate(x=>TRIP.at(x),x);await p.waitForTimeout(450);f.push(await snap())}
   for(let i=at.length-1;i>=0;i--){await p.evaluate(x=>TRIP.at(x),at[i]);await p.waitForTimeout(450);const s=await snap();if(s!==f[i]){const A=s.split('|'),B=f[i].split('|'),k=A.findIndex((v,j)=>v!==B[j]);bad.push(at[i]+': '+A[k]+' / '+B[k])}}
