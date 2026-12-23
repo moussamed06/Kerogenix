@@ -9,8 +9,8 @@ Counted on 2026-12-23 at commit `4cadd7b` (199 commits), from the files tracked 
 | All code files, with HTML and built files | 419,753 lines |
 | Coding languages | 6 |
 | Site languages | 5 |
-| Direct npm packages | 24 |
-| Pinned Python packages | 9 |
+| npm packages installed | 145 (24 direct, 121 indirect) |
+| Python packages installed | 15 (7 direct, 8 indirect) |
 
 ## Files
 
@@ -53,7 +53,7 @@ The HTML is mostly page and book text, including translations. Source and built 
 
 ## Libraries
 
-Packages that these libraries install for themselves are not counted.
+The packages listed first are the ones the project asks for. The ones they bring in are counted under [Indirect packages](#indirect-packages).
 
 ### npm: 24 direct packages
 
@@ -73,6 +73,30 @@ From `field-lab-source/pipeline/requirements.txt`.
 |---|---|
 | Used directly | `numpy`, `pandas`, `scipy`, `pyproj`, `lasio`, `openpyxl`, `pytest` |
 | Supporting | `certifi`, `et-xmlfile` |
+
+### Indirect packages
+
+These are installed automatically because another package needs them. Each package is counted once in the totals, even when several projects use it.
+
+| | Direct | Indirect | Total installed |
+|---|---|---|---|
+| npm | 24 | 121 | 145 |
+| Python | 7 | 8 | 15 |
+| **Total** | **31** | **129** | **160** |
+
+npm packages by project. The rows overlap, so they add up to more than the total.
+
+| Project | Direct | Indirect | Total installed |
+|---|---|---|---|
+| `field-lab-source` | 13 | 93 | 106 |
+| `journey-source` | 6 | 43 | 49 |
+| `engineering-source` | 9 | 39 | 48 |
+| `book-source/tools` | 7 | 37 | 44 |
+| `field-lab-source/prototypes/physics` | 5 | 16 | 21 |
+
+- The npm numbers come from installing each project from its lockfile on 64-bit Linux. The lockfiles name 225 packages in all (201 indirect), because they also list versions for other systems such as Windows and macOS.
+- The indirect Python packages are `certifi`, `et-xmlfile`, `iniconfig`, `packaging`, `pluggy`, `pygments`, `python-dateutil` and `tzdata`. The first two are pinned in the requirements file. The other six are not, so their versions can change.
+- The tools in the next section are not included, because the repository has no lockfile or pinned list for them.
 
 ### Used outside those lists
 
