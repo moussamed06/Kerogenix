@@ -120,3 +120,28 @@
 .report{max-width:960px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--ink)}.body{padding:16px 12px 24px}.bar{position:static}}
 @media print{nav.top,footer.site,.eng-head,.bar,.noprint,.status,.zones,.tb,#pp-side,.skip{display:none!important}.tw{max-height:none;overflow:visible;border:0}.tw thead th{position:static}#app{border:0;margin:0}body{font-size:12px}.sheet{border:0!important}.panel,tr,figure{break-inside:avoid}}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 24px;align-items:start}
+.mapbox{position:relative;border:1px solid var(--ink);margin:8px 0}
+.mapbox canvas,.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox canvas{image-rendering:pixelated}
+.mapbox svg{touch-action:manipulation}
+.cell{fill:none;stroke:var(--ink);stroke-width:1.5}
+.well circle,.well path{fill:#fff;stroke:#111;stroke-width:2}
+.well.on circle,.well.on path{fill:#ffd400}
+.well text{font:500 15px var(--mono);fill:#111;stroke:#fff;stroke-width:4;paint-order:stroke}
+.ramp{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--sec)}
+.ramp i{width:140px;height:12px;border:1px solid var(--pale)}
+.seg{gap:0!important}.seg .mini{border-radius:0;margin-left:-1px;font-size:13px}
+#app .seg .mini[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.num{min-height:44px;width:84px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--pale);border-radius:4px;padding:0 8px}
+.grow{flex:1}.grow input{width:100%;min-height:44px;accent-color:var(--blue)}
+progress{width:180px;height:14px;accent-color:var(--blue)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmp td{min-width:130px}.tw:has(.cmp){max-height:none}
+.cmp thead th{white-space:normal}.cmp tr.main{background:var(--warm)}.cmp tr.main td{font-size:18px}
+.verdict{border-left:3px solid var(--blue);padding:8px 14px;font-size:16px}
+.torn table{width:100%;border-collapse:collapse;font-size:14px}
+.torn th{text-align:left;font-weight:400;width:130px;padding:4px 8px 4px 0}
+.torn td{width:64px;text-align:right;font-variant-numeric:tabular-nums;padding:4px 8px}.torn td:last-child{text-align:left}
+.torn td.bars{width:auto;padding:0}.torn svg{display:block}.torn .bars svg{width:100%;height:28px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.torn th{width:90px}.torn td{width:48px;padding:4px}}

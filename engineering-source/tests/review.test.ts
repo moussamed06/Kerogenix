@@ -8,6 +8,12 @@ import { sorted, curve } from '../src/core/dataset'
 import { lithology, porosity, rhoMaa } from '../src/petro/methods'
 import { DEFAULTS, evaluate } from '../src/petro/evaluate'
 import { cv, log, ref, volve } from './helpers'
+import { FLOW, type Flow, gridOf, krOf, PATTERNS, planProblems, totals } from '../src/res/plan'
+import { type GridOut, run } from '../src/res/grid'
+import { front, profile } from '../src/res/bl'
+import { permMap } from '../src/res/perm'
+import { linfit } from '../src/core/stats'
+import { dcf, ECON, tornado } from '../src/econ/dcf'
 const x = Array.from({ length: 21 }, (_, i) => 1000 + i), p = { ...DEFAULTS, top: 1000, base: 1020 }
 const mk = (o: Partial<Record<'gr' | 'rhob' | 'nphi' | 'rt', number>> = {}, d = x) => log(d, [cv('GR', d.map(() => o.gr ?? 20), 'API'), cv('RHOB', d.map(() => o.rhob ?? 2.3), 'g/cm3'), cv('NPHI', d.map(() => o.nphi ?? 0.22), 'v/v'), cv('RT', d.map(() => o.rt ?? 100), 'ohmm')])
 describe('review findings', () => {
@@ -21,5 +27,14 @@ describe('review findings', () => {
   it('11: no resistivity means unknown water, no pores is not a missing input', () => { const e = evaluate(mk(), { ...p, rt: '' }); expect(e.net[5]).toBe(3); expect(evaluate(mk({ rhob: 2.7, nphi: 0 }), p).pay.missing).toBe(0) })
   it('12: the page opens its own exports', async () => { for (const d of [await volve().logs('F-12'), await volve().production('F-12')]) { const r = readCsv(datasetCsv(d), 'x.csv'); expect(r.index.data.length).toBe(d.index.data.length); expect(r.index.data[50]).toBeCloseTo(d.index.data[50], 3); const c = d.curves[0]; expect(summed(curve(r, c.id)!.data)).toBeCloseTo(summed(c.data), 2) } expect(cell('GR;=1+1')).toMatch(/^'/) }, 20000)
   it('13: samples at the edge of the interval count', () => { const e = evaluate(mk(), { ...p, top: 1000.3, base: 1002.7 }); expect(e.pay.ntg).toBeCloseTo(1, 9); expect(e.pay.missing).toBe(0) })
+})
+describe('review of flow and money, one test per finding', () => {
+  const go = (f: Partial<Flow>, w = PATTERNS.pair.wells) => run(gridOf({ ...FLOW, n: 15, ...f }, w)), rf = (r: GridOut) => totals(r).rf
+  it('1: a barrier slows the ready patterns but does not swallow a well', () => { for (const [k, q] of Object.entries(PATTERNS)) expect(planProblems({ name: k, flow: { ...FLOW, map: 'barrier' }, wells: q.wells }), k).toEqual([]); expect(rf(go({ map: 'barrier' }, PATTERNS.five.wells))).toBeGreaterThan(0.4); expect(planProblems({ name: '', flow: { ...FLOW, map: 'barrier' }, wells: [{ kind: 'prod', x: 0.66, y: 0.2, from: 0 }] }).join()).toMatch(/inside the barrier/) })
+  it('5: a piston front is drawn as one', () => { const k = { ...krOf(FLOW), no: 1 }, F = front(k, 0.4, 0.61), q = profile(k, 0.4, 0.61, 0.3); expect(q.x[0]).toBe(0); expect(Math.max(...q.x.slice(0, -2))).toBeLessThanOrEqual(0.3 * F.slope + 1e-9); let a = 0; for (let i = 1; i < q.x.length; i++) a += (q.x[i] - q.x[i - 1]) * ((q.s[i] + q.s[i - 1]) / 2 - k.swc); expect(a).toBeCloseTo(0.3, 3) })
+  it('6: gas at a producer is reported although every cell is above the bubble point', () => { const r = go({ lx: 8000, ly: 8000, k: 5, liq: 4000, inj: 4600, bhpP: 100, years: 5 }, PATTERNS.five.wells); expect(r.belowPb).toBeNull(); expect(totals(r).gas).toBe(true) })
+  it('7: rates far beyond tight rock run at the pressure limit', () => { for (const [k, h, liq] of [[1, 1, 5000], [5, 1, 20000], [1, 5, 20000]]) for (const n of [15, 25]) { const a = totals(go({ k, h, liq, n, years: 5 }, PATTERNS.one.wells)).oil, b = totals(go({ k, h, liq: 400, n, years: 5 }, PATTERNS.one.wells)).oil; expect(a / b).toBeCloseTo(1, 1) } }, 30000)
+  it('9: the same pattern number is the same rock on every grid', () => { const a = permMap('patchy', 20, 20, 100, 1, 3), b = permMap('patchy', 40, 40, 100, 1, 3), m = Float64Array.from(a, (_, c) => { const i = c % 20, j = Math.floor(c / 20); let s = 0; for (const d of [0, 1, 40, 41]) s += Math.log(b[2 * j * 40 + 2 * i + d]) / 4; return s }); expect(linfit(Float64Array.from(a, Math.log), m).r).toBeGreaterThan(0.99) })
+  it('11, 13: payback is before closing, no tax above its limit', () => { const v = { oil: [1e5, 1e5, 1e5], water: [0, 0, 0], inj: [0, 0, 0], frac: [1, 1, 1] }; expect(dcf({ ...ECON, well: 0, plant: 0 }, v, [0]).payback).toBe(0); expect(tornado({ ...ECON, tax: 0.78, royalty: 0 }, v, [0], 0.5).find((s) => s.name.startsWith('Tax'))!.high).toBeCloseTo(dcf({ ...ECON, tax: 0.95, royalty: 0 }, v, [0]).npv, 9) })
 })
 const summed = (a: Float64Array) => a.reduce((s, v) => (Number.isFinite(v) ? s + v : s), 0)

@@ -1,9 +1,8 @@
 # Progress: engineering workspace
 
-- **Done:** milestones 1 to 4.
-- **In progress:** milestone 5, module B (flow).
-- **Next step:** the Flow page and its browser checks.
-- **Known problems:** none open.
+- **Done:** milestones 1 to 6.
+- **In progress:** milestone 7, closing report.
+- **Known problems:** none open. Limits are listed in `closing-report.md`.
 
 ## Milestone 2, done 23 December 2026
 
@@ -19,3 +18,10 @@
 - Module A (Data): logs, production histories, simulator summaries, crossplots, histograms, checks, CSV export. Module C (Rock): shale, porosity, water, permeability, lithology, net pay, core against logs, synthetic pore view, comparison with Volve.
 - An independent reviewer checked the methods and found 15 faults, all fixed. The ones with a calculation behind them have a test in `tests/review.test.ts`. The most serious: readings in the wrong unit could become net pay, a wrapped LAS file with one missing value shifted every later row, and hours were read as days.
 - Evidence: 60 unit tests for these modules; 30 of 30 browser checks in Chromium, light and dark accessibility included.
+
+## Milestones 5 and 6, done 23 December 2026
+
+- Module B (Flow): fluid correlations, tank balance, inflow and tubing, Buckley-Leverett, and a two-phase grid model in a worker with maps, time slider and forecasts. Net pay, porosity, water saturation and permeability pass over from Rock.
+- Module D (Decide): up to eight plans side by side, cash flow, net present value, rate of return, oil price needed, tornado chart (money and rock), CO₂ with cited factors. Study files hold flow, plans and money inputs.
+- A second independent review found 15 faults and none in the core of the solver. All are fixed; the calculation faults have tests. The most serious: the barrier map swallowed the default injector, the report could credit a well for values it did not give, and a late result could land on the wrong plan.
+- Two faults were caught by outside references before the review: the rate-of-return search failed when a closing cost was present (numpy-financial), and the first OPM comparison run had time steps that were too long to be a fair referee (now 2 days).

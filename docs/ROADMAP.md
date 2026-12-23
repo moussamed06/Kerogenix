@@ -90,6 +90,7 @@ First step: the inventory, [`field-lab/m2/M2a-inventory-report.md`](field-lab/m2
 - All of these are **synthetic** and clearly marked; they run in Web Workers if needed.
 - Rapier physics may be used here, per ADR-002 and the approved physics architecture. Any scenario ships with its CI validation (closed-form checks, invariants, golden hash).
 - **Depends on:** the M1 simulation layer (G4.5d).
+- **Built, 23 December 2026, as the engineering workspace** in `engineering/` (source in `engineering-source/`), on the branch `claude/eager-babbage-b288gm`: data, rock, flow and decision pages on one shared core. It covers the material balance, PVT, inflow and tubing, and waterflood items above, without Rapier. It is not merged and no live page links to it yet; both wait for the owner. See [`engineering/closing-report.md`](engineering/closing-report.md) and [`engineering/usage.md`](engineering/usage.md).
 
 ### Milestone 4: advanced visualisation and accounts
 

@@ -54,7 +54,7 @@ for (const theme of ['light', 'dark']) t(`accessibility, ${theme}`, async () => 
   for (const q of (await p.getByRole('tab').allTextContents())) { await tab(p, q); await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll('#app details').forEach((d) => { d.open = true })); const r = await p.evaluate(() => axe.run('#app', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); ok(r.violations.length === 0, `${q}: ${r.violations.map((v) => `${v.id} ×${v.nodes.length} ${v.nodes[0].target} ${v.nodes[0].failureSummary?.slice(0, 160)}`).join('; ') || 'no WCAG A or AA violations'}`) }
   await c.close()
 })
-const extra = resolve(import.meta.dirname, 'browser-flow.mjs'); try { const m = await import(extra); m.default({ t, ok, open, load, tab, save, tmp }) } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }
+const extra = resolve(import.meta.dirname, 'browser-flow.mjs'); try { const m = await import(extra); m.default({ t, ok, open, load, tab, save, tmp, axe }) } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }
 // The groups do not depend on each other, so they run at the same time, each in its own browser context.
 await Promise.all(T.filter(([q]) => !process.env.ONLY || q.includes(process.env.ONLY)).map(([name, f]) => buf.run([], async () => { try { await f() } catch (e) { fail++; say('FAIL', name, String(e.message).slice(0, 600)) } console.log([`# ${name}`, ...buf.getStore()].join('\n')) })))
 await b.close(); s.close(); console.log(`${n - fail} of ${n} checks passed in ${kind}`); process.exit(fail ? 1 : 0)

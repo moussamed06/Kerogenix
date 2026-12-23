@@ -3,7 +3,7 @@
 // 1 psi = 6894.757293168 Pa (exact or by definition), 1 bbl = 0.158987294928 m3.
 export type Kind =
   | 'length' | 'dia' | 'area' | 'pressure' | 'perm' | 'visc' | 'density' | 'temp' | 'rate' | 'volume' | 'gasvol' | 'gor' | 'compr'
-  | 'fraction' | 'none' | 'time' | 'gr' | 'res' | 'pi' | 'money' | 'pct' | 'slow' | 'mass' | 'pricevol' | 'grad'
+  | 'musd' | 'bblcost' | 'fraction' | 'none' | 'time' | 'gr' | 'res' | 'pi' | 'money' | 'pct' | 'slow' | 'mass' | 'pricevol' | 'grad'
 interface U { m: string; f: string; k: number; c?: number }
 const FT = 1 / 0.3048, BBL = 1 / 0.158987294928, PSI = 1e5 / 6894.757293168
 export const UNITS: Record<Kind, U> = {
@@ -26,6 +26,8 @@ export const UNITS: Record<Kind, U> = {
   gr: { m: 'API', f: 'API', k: 1 },
   res: { m: 'ohm·m', f: 'ohm·m', k: 1 },
   pi: { m: 'm³/d/bar', f: 'bbl/d/psi', k: BBL / PSI },
+  musd: { m: 'million USD', f: 'million USD', k: 1 },
+  bblcost: { m: 'USD/bbl', f: 'USD/bbl', k: 1 },
   money: { m: 'USD', f: 'USD', k: 1 },
   pct: { m: '%', f: '%', k: 1 },
   slow: { m: 'µs/ft', f: 'µs/ft', k: 1 },

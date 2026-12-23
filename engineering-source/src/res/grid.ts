@@ -15,7 +15,7 @@ export interface GridIn {
   p0: number; sw0: number; pb: number; wells: Well[]; days: number; every: number
 }
 export interface Step { t: number; qo: number; qw: number; qi: number; np: number; wp: number; wi: number; p: number; pmin: number; bhp: number[]; wqo: number[]; wqw: number[] }
-export interface GridOut { steps: Step[]; sw: Float32Array[]; pr: Float32Array[]; ooip: number; pv: number; nsteps: number; errO: number; errW: number; belowPb: number | null; swRange: [number, number]; ms: number }
+export interface GridOut { steps: Step[]; sw: Float32Array[]; pr: Float32Array[]; ooip: number; pv: number; nsteps: number; errO: number; errW: number; belowPb: number | null; /** first time a producer itself is below the bubble point */ gasAtWell: number | null; swRange: [number, number]; ms: number }
 export const LIMITS = { cells: 3600, minN: 1, steps: 60000 }
 
 export function problems(g: GridIn): string[] {
@@ -58,23 +58,25 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
   let slope = 0; for (let i = 1; i < 400; i++) slope = Math.max(slope, dfw(kr, water.mu, oil.mu, kr.swc + ((1 - kr.swc - kr.sor) * i) / 400))
   // ax[c] couples c with c + 1 and is 0 at the end of a row; ay[c] couples c with c + nx. So no row tests are needed.
   /** Conjugate gradients with a modified incomplete Cholesky preconditioner, to an absolute residual `tol` (volume). */
-  const solve = (tol: number) => {
+  const solve = (tol: number): boolean => {
     for (let c = 0; c < n; c++) { let v = diag[c]; if (c) v -= (ax[c - 1] * (ax[c - 1] + 0.95 * ay[c - 1])) / pre[c - 1]; if (c >= nx) v -= (ay[c - nx] * (ay[c - nx] + 0.95 * ax[c - nx])) / pre[c - nx]; pre[c] = v }
     const prec = () => { zz[0] = rr[0] / pre[0]; for (let c = 1; c < n; c++) { let v = rr[c] + ax[c - 1] * zz[c - 1]; if (c >= nx) v += ay[c - nx] * zz[c - nx]; zz[c] = v / pre[c] } for (let c = n - 2; c >= 0; c--) { let v = ax[c] * zz[c + 1]; if (c + nx < n) v += ay[c] * zz[c + nx]; zz[c] += v / pre[c] } }
-    dp.fill(0); let nb = 0; for (let c = 0; c < n; c++) { rr[c] = rhs[c]; nb = Math.max(nb, Math.abs(rhs[c])) } if (nb === 0) return
+    dp.fill(0); let nb = 0; for (let c = 0; c < n; c++) { rr[c] = rhs[c]; nb = Math.max(nb, Math.abs(rhs[c])) } if (nb === 0) return true
     const stop = Math.max(tol, 1e-3 * nb); prec(); dd.set(zz); let rz = 0; for (let c = 0; c < n; c++) rz += rr[c] * zz[c]
     for (let k = 0; k < 2000; k++) {
       let dq = 0; for (let c = 0; c < n; c++) { let v = diag[c] * dd[c]; if (c) v -= ax[c - 1] * dd[c - 1]; if (c + 1 < n) v -= ax[c] * dd[c + 1]; if (c >= nx) v -= ay[c - nx] * dd[c - nx]; if (c + nx < n) v -= ay[c] * dd[c + nx]; qv[c] = v; dq += v * dd[c] }
       const a = rz / dq; let e = 0; for (let c = 0; c < n; c++) { dp[c] += a * dd[c]; const r = rr[c] - a * qv[c]; rr[c] = r; if (r > e) e = r; else if (-r > e) e = -r }
-      if (e <= stop) return
+      if (e <= stop) return true
       prec(); let r2 = 0; for (let c = 0; c < n; c++) r2 += rr[c] * zz[c]; const b = r2 / rz; rz = r2; for (let c = 0; c < n; c++) dd[c] = zz[c] + b * dd[c]
     }
-    throw new Error('The pressure solver did not converge.')
+    return false
   }
   /** One step of length dt from (p, mw, mo) to (pn, mwn, mon). False when it has to be repeated with a shorter step. */
   const step = (dt: number): boolean => {
     for (let c = 0; c < n; c++) { lw[c] = (krw(kr, sw[c]) / water.mu) * invB(water, p[c], pref); lo[c] = (kro(kr, sw[c]) / oil.mu) * invB(oil, p[c], pref) }
     for (let c = 0; c < n; c++) { if ((c + 1) % nx) { const u = p[c] >= p[c + 1] ? c : c + 1; wx[c] = TX[c] * lw[u]; ox[c] = TX[c] * lo[u] } if (c + nx < n) { const u = p[c] >= p[c + nx] ? c : c + nx; wy[c] = TY[c] * lw[u]; oy[c] = TY[c] * lo[u] } }
+    // a rate the well cannot reach from the present pressure starts at the pressure limit
+    for (const w of W) if (w.on && w.mode === 'rate') { const inj = w.kind === 'inj', M = inj ? (krw(kr, sw[w.c]) / water.mu + kro(kr, sw[w.c]) / oil.mu) * invB(water, p[w.c], pref) : lw[w.c] + lo[w.c]; if (w.rate > w.wi * M * Math.max(0, inj ? w.bhp - p[w.c] : p[w.c] - w.bhp)) w.mode = 'bhp' }
     for (let sweep = 0; sweep < 8; sweep++) {
       if (sweep === 0) { const f = Math.min(2, dt / dt0); for (let c = 0; c < n; c++) pn[c] = p[c] + f * (p[c] - po[c]) } let done = false
       for (let it = 0; it < 25 && !done; it++) {
@@ -85,7 +87,7 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
         for (let c = 0; c < n; c++) { const s = Math.min(1, Math.max(0, (mwn[c] / invB(water, pn[c], pref)) / pv0)); diag[c] = pv0 * (g.cf + s * water.c + (1 - s) * oil.c); ax[c] = dt * (wx[c] * water.b + ox[c] * oil.b); ay[c] = dt * (wy[c] * water.b + oy[c] * oil.b) }
         for (let c = 0; c < n; c++) { if ((c + 1) % nx) { diag[c] += ax[c]; diag[c + 1] += ax[c] } if (c + nx < n) { diag[c] += ay[c]; diag[c + nx] += ay[c] } }
         for (const w of W) if (w.on && w.mode === 'bhp') diag[w.c] += dt * w.wi * (w.kind === 'inj' ? (krw(kr, sw[w.c]) / water.mu + kro(kr, sw[w.c]) / oil.mu) : lw[w.c] * water.b + lo[w.c] * oil.b)
-        solve(1e-10 * pv0); for (let c = 0; c < n; c++) pn[c] += dp[c]
+        if (!solve(1e-10 * pv0)) return false; for (let c = 0; c < n; c++) pn[c] += dp[c]
       }
       if (!done) return false
       // well limits: a rate well that would need too much pressure becomes a pressure well, and the other way round
@@ -115,7 +117,7 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
       mwn[w.c] -= dt * w.qw; mon[w.c] -= dt * w.qo
     }
   }
-  const out: GridOut = { steps: [], sw: [], pr: [], ooip: O0, pv: pv0 * n, nsteps: 0, errO: 0, errW: 0, belowPb: null, swRange: [g.sw0, g.sw0], ms: 0 }
+  const out: GridOut = { steps: [], sw: [], pr: [], ooip: O0, pv: pv0 * n, nsteps: 0, errO: 0, errW: 0, belowPb: null, gasAtWell: null, swRange: [g.sw0, g.sw0], ms: 0 }
   let t = 0, np = 0, wp = 0, wi = 0, dt = Math.min(g.every, 1) / 4, next = 0
   const save = () => { let a = 0, m = Infinity, V = 0; for (let c = 0; c < n; c++) { const v = pv0 * pore(g.cf, p[c], pref); a += p[c] * v; V += v; m = Math.min(m, p[c]) } let qo = 0, qw = 0, qi = 0; for (const w of W) { if (w.kind === 'inj') qi -= w.qw; else { qo += w.qo; qw += w.qw } } out.steps.push({ t, qo, qw, qi, np, wp, wi, p: a / V, pmin: m, bhp: W.map((w) => (w.on ? w.now : NaN)), wqo: W.map((w) => w.qo), wqw: W.map((w) => w.qw) }); out.sw.push(Float32Array.from(sw)); out.pr.push(Float32Array.from(p)) }
   save(); next = g.every
@@ -125,6 +127,7 @@ export function run(g: GridIn, progress?: (f: number) => void): GridOut {
     while (!step(d)) { d = Math.min(d / 2, cfl < d ? cfl * 0.95 : d); if (++tries > 40) throw new Error(`The model could not take a stable step at day ${t.toFixed(1)}. Check the rates and the permeability.`) }
     po.set(p); dt0 = d; p.set(pn); mw.set(mwn); mo.set(mon); t = d === left ? stop : t + d; if (++out.nsteps > LIMITS.steps) throw new Error('This case needs too many time steps. Use larger cells, lower rates or a shorter time.')
     for (let c = 0; c < n; c++) { const s = mw[c] / invB(water, p[c], pref) / (pv0 * pore(g.cf, p[c], pref)); sw[c] = s; if (s < out.swRange[0]) out.swRange[0] = s; if (s > out.swRange[1]) out.swRange[1] = s; if (out.belowPb === null && p[c] < g.pb) out.belowPb = t }
+    if (out.gasAtWell === null && W.some((w) => w.on && w.kind === 'prod' && w.qo > 0 && w.now < g.pb)) out.gasAtWell = t
     for (const w of W) if (w.kind === 'inj') wi -= w.qw * d; else { np += w.qo * d; wp += w.qw * d }
     dt = Math.min(1.5 * Math.max(d, dt === d ? d : Math.min(dt, d * 2)), cfl, g.every)
     if (t >= next * (1 - 1e-12) || t >= g.days * (1 - 1e-12)) { save(); next += g.every; progress?.(t / g.days) }

@@ -34,9 +34,9 @@ export function recovery(k: Kr, muw: number, muo: number, pv: number, swi = k.sw
 }
 /** Saturation along the core at `pv` injected: x is the fraction of the length. */
 export function profile(k: Kr, muw: number, muo: number, pv: number, n = 200, swi = k.swc): { x: number[]; s: number[] } {
-  const F = front(k, muw, muo, swi), x: number[] = [], s: number[] = [], top = 1 - k.sor
-  for (let i = 0; i <= n; i++) { const q = top + ((F.sf - top) * i) / n; x.push(Math.min(1, pv * dfw(k, muw, muo, q))); s.push(q) }
-  const xf = pv * F.slope, a = Math.max(swi, k.swc); if (xf < 1) { x.push(xf, 1); s.push(a, a) } return { x, s }
+  const F = front(k, muw, muo, swi), top = 1 - k.sor, x: number[] = [0], s: number[] = [top], xf = pv * F.slope // water behind the front cannot run ahead of it
+  for (let i = 0; i <= n; i++) { const q = top + ((F.sf - top) * i) / n; x.push(Math.min(1, xf, pv * dfw(k, muw, muo, q))); s.push(q) }
+  const a = Math.max(swi, k.swc); if (xf < 1) { x.push(xf, 1); s.push(a, a) } return { x, s }
 }
 /** End-point mobility ratio, water behind over oil ahead. */
 export const mobility = (k: Kr, muw: number, muo: number): number => (k.krw / muw) / (k.kro / muo)

@@ -5,7 +5,7 @@ import { curve } from '../core/dataset'
 import { findFamily } from '../core/families'
 import { finite, quantile } from '../core/stats'
 export interface Study { sys: System; sets: Dataset[]; cur: string; petro: Record<string, PetroParams> }
-export const TABS = [['data', 'Data'], ['rock', 'Rock'], ['report', 'Report']] as const
+export const TABS = [['data', 'Data'], ['rock', 'Rock'], ['flow', 'Flow'], ['decide', 'Decide'], ['report', 'Report']] as const
 export type Tab = string
 /** Parameters published for Volve (see the method cards), as a starting point for its wells. */
 export const VOLVE_PRESET: Partial<PetroParams> = { vsh: 'linear', phi: 'volve', rhoMa: 2.65, rhoFl: 0.9, volveA: 0.4, volveB: 0.01, sw: 'archie', a: 1, m: 1.8, n: 2.45, rw: 0.022, k: 'volve' }
