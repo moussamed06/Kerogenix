@@ -403,14 +403,14 @@ PP.seek=function(){
  function hit(){
   var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null),n,best=null;
   while((n=w.nextNode())){var tx=PP.fold(n.nodeValue).trim();if(!tx||tx.indexOf(want)!==0)continue;
-   var el=n.parentNode;if(!el||!el.getClientRects().length||el.closest('[aria-hidden=true],svg'))continue;
+   var el=n.parentNode;if(!el||!(el.getClientRects().length||el.closest('.fd'))||el.closest('[aria-hidden=true],svg'))continue;
    /* table rows and glossary entries win over logo chips and passing mentions */
    var row=el.closest('tr,.gl-t,dt'),li=!row&&el.closest('li,article'),rank=row?(tx===want?3:2):li?(tx===want?2:0):(tx===want?1:0);row=row||li||el;
    if(!best||rank>best.r)best={el:row,r:rank};if(rank===3)break}
   return best}
  function tryIt(){
   var b=hit(),el=b&&(b.r>=2||tries>=10)?b.el:null;/* give the page's table ~1.6 s to render before settling for a lesser match */
-  if(el){el.scrollIntoView({block:'center'});el.removeAttribute('data-pp-hit');void el.offsetWidth;el.setAttribute('data-pp-hit','');setTimeout(function(){el.removeAttribute('data-pp-hit')},2600);
+  if(el){if(PP.unfold)PP.unfold(el);el.scrollIntoView({block:'center'});el.removeAttribute('data-pp-hit');void el.offsetWidth;el.setAttribute('data-pp-hit','');setTimeout(function(){el.removeAttribute('data-pp-hit')},2600);
    /* some pages draw their tables twice; follow the row if it was replaced */
    if(redo-->0)setTimeout(function(){if(!document.contains(el)){tries=10;tryIt()}},700);return}
   if(++tries<25)setTimeout(tryIt,160)}

@@ -343,6 +343,26 @@ html[dir=rtl] .srch-pan{box-shadow:-6px 6px 0 var(--orange)}
 html[dir=rtl] .srch-q,html[lang=ar] .srch-list,html[lang=ar] .srch-msg,html[lang=ar] .srch-foot,html[lang=ar] .srch-g{letter-spacing:0}
 /* The engineering workspace is offline until a petroleum engineer has checked it. Remove this comment and the rule below to show its menu entry again. */
 li:has(>a[href$="engineering/index.html"]),li>a[href$="engineering/index.html"]{display:none!important}
+/* folded lists on phones (folds.js) */
+@media screen and (max-width:600px){
+ .fd .fd-x{display:none!important}
+ .fd-b{width:100%;justify-content:center;margin-top:14px;color:var(--ink)}
+ .rm-spec .fd-b+.rm-read{margin-top:12px}
+ #rm-specs .rm-spec{margin-top:0;padding-block:28px}
+ #rm-specs .rm-spec.on,#rm-specs .rm-spec:target{padding-inline-start:0;box-shadow:none;border-top-color:var(--blue)}
+ .fd-x:focus{outline:none}
+ tr.fd>td:not(:first-child),tr:not(.fd)>td .fd-s{display:none}
+ tr:has(>td>.fd-r)>td:first-child{position:relative;min-height:45px;padding-inline-end:56px}
+ .stack tr.fd>td:first-child{display:block;border-bottom:0}
+ .stack tr.fd>td:first-child:before{content:none}
+ .fd-s{display:block;margin-top:2px;font:400 12px/1.4 var(--mono);color:var(--sec)}
+ .fd-r{position:absolute;inset-block:0;inset-inline-end:0;width:48px;min-height:44px;border:0;border-inline-start:1px solid var(--edge);background:none;color:var(--blue);font:400 22px/1 var(--mono);cursor:pointer}
+ .fd-r:before{content:"+"}
+ .fd-r[aria-expanded=true]:before{content:"\2212"}
+ .fd-r:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+}
+/* one very long word in a title must not widen the page */
+@media(max-width:360px){h1,h2{overflow-wrap:break-word;hyphens:auto}}
 
 /* a 30 s vertical film on a topic page */
 .vfilm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,80px);align-items:center}

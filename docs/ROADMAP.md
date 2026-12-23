@@ -18,7 +18,7 @@ A free website for every petroleum engineering student. It has two parts:
   - specialties: 7 pages, plus an index;
   - opportunities, tools, leaders, countries, influence;
   - future, sustainability, ai.
-- **Study tools:** glossary, flashcards, quiz, calculators (sliders and a graph on each; `tools/test-calculators.js`), PetroBowl (alone or two teams on one screen), mock exam (definitions, short answers, calculations; `docs/exam-mode.md`), roadmap page, sources.
+- **Study tools:** glossary, flashcards, quiz, calculators (sliders and a graph on each; `tools/test-calculators.js`), PetroBowl (alone or two teams on one screen), mock exam (definitions, short answers, calculations; `docs/exam-mode.md`), roadmap page, sources. On phones the long lists of the roadmap and tools pages are folded (`assets/js/folds.js`, `tools/test-folds.js`).
 - **Book:** *Petroleum Geology, Mineralogy, Petrography*, in HTML chapters and a PDF; French and Arabic editions merged.
 - **Languages:** English, French, Arabic, German and Spanish page sets (`fr/`, `ar/`, `de/`, `es/`).
 - **Fact corrections against primary sources**, merged (PR 39).
