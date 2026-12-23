@@ -2,7 +2,8 @@
 
 - **Done:** milestones 1 to 7. See [`closing-report.md`](closing-report.md).
 - **Decided by the owner on 23 December 2026:** open a pull request, add the menu link, publish in all five languages, and let a petroleum engineer check it before it is published.
-- **Next step:** the engineer's check ([`engineer-check.md`](engineer-check.md)), then the merge by the owner.
+- **23 December 2026:** pull request 74 was merged before the engineer's check. A second pull request takes the page offline until the check is done.
+- **Next step:** the engineer's check ([`engineer-check.md`](engineer-check.md)), then the owner publishes the page again by reverting that pull request.
 - **Known problems:** none open. Limits are listed in `closing-report.md`.
 
 ## Milestone 2, done 23 December 2026

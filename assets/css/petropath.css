@@ -338,3 +338,5 @@ html.srch-on{overflow:hidden}
 @keyframes pp-hit{0%,35%{background:var(--pay);box-shadow:inset 3px 0 0 var(--orange)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
 html[dir=rtl] .srch-pan{box-shadow:-6px 6px 0 var(--orange)}
 html[dir=rtl] .srch-q,html[lang=ar] .srch-list,html[lang=ar] .srch-msg,html[lang=ar] .srch-foot,html[lang=ar] .srch-g{letter-spacing:0}
+/* The engineering workspace is offline until a petroleum engineer has checked it. Remove this comment and the rule below to show its menu entry again. */
+li:has(>a[href$="engineering/index.html"]),li>a[href$="engineering/index.html"]{display:none!important}
