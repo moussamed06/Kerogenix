@@ -14,3 +14,6 @@
 @media(max-width:900px){.cols2{grid-template-columns:1fr}}
 .rev td{overflow-wrap:anywhere}
 .rev td.n{white-space:normal}
+
+/* long German words may break, so the index table fits a tablet and a small phone */
+:lang(de) .idx td:is(:nth-child(3),:nth-child(4)){hyphens:auto}

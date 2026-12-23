@@ -15,17 +15,21 @@ export interface Route {
 type Data = Pick<Route, 'id' | 'stops' | 'stills' | 'parcel' | 'captions' | 'tags' | 'parts' | 'shots' | 'ends' | 'size' | 'colour'> & { seconds: readonly number[]; near(u: number): number }
 /** Seconds a reader needs for one word of a caption, with some time left to look at the picture. */
 export const READ = 0.28
+/** Steps in one stop of the clock's table, and over how many of them a change of pace is spread. */
+const GRID = 200, EASE = 14
 function make(d: Data): Route {
   const n = d.seconds.length, C = d.captions
-  // the story keeps the pace of its stops, but slows down where a caption would pass before it can be read
-  const plain = (u: number) => { const i = Math.min(n - 1, Math.floor(u)); return d.seconds.slice(0, i).reduce((a, b) => a + b, 0) + (u - i) * d.seconds[i] }
-  const slower = C.map((c, i) => Math.max(1, (c.text.split(' ').length * READ) / (plain(C[i + 1]?.u ?? n) - plain(c.u))))
-  const knots = [...new Set([...Array.from({ length: n + 1 }, (_, i) => i), ...C.map((c) => c.u)])].sort((a, b) => a - b), at = [0]
-  for (let i = 1; i < knots.length; i++) at.push(at[i - 1] + (plain(knots[i]) - plain(knots[i - 1])) * slower[C.filter((c) => c.u <= knots[i - 1]).length - 1])
-  const total = at[at.length - 1], parcelAt = (u: number) => O.sample(d.parcel, u)
+  // the story keeps the pace of its stops, but slows down where a caption would pass before it can be read; the pace changes gradually
+  const N = n * GRID, at = new Float64Array(N + 1), slower = C.map(() => 1), first = C.map((c) => Math.round(c.u * GRID)), clock = (u: number) => { const x = u * GRID, i = Math.min(N - 1, Math.floor(x)); return at[i] + (x - i) * (at[i + 1] - at[i]) }
+  for (let round = 0; round < 60; round++) {
+    const pace = Array.from({ length: N }, (_, i) => (d.seconds[Math.floor(i / GRID)] / GRID) * slower[first.filter((f) => f <= i).length - 1])
+    for (let i = 0; i < N; i++) { let sum = 0, w = 0; for (let k = -EASE; k <= EASE; k++) { const h = EASE + 1 - Math.abs(k); sum += h * pace[Math.max(0, Math.min(N - 1, i + k))]; w += h } at[i + 1] = at[i] + sum / w }
+    C.forEach((c, i) => { slower[i] *= Math.max(1, (c.text.split(' ').length * READ) / (clock(C[i + 1]?.u ?? n) - clock(c.u))) })
+  }
+  const total = at[N], parcelAt = (u: number) => O.sample(d.parcel, u)
   return { ...d, n, total, parcelAt, cameraAt: O.camera(d.shots), captionAt: (u) => O.captionIn(d.captions, u), world: () => 3.55,
-    uAt: (s) => { let i = 1; while (i < at.length - 1 && at[i] < s) i++; const k = (s - at[i - 1]) / (at[i] - at[i - 1]); return knots[i - 1] + Math.max(0, Math.min(1, k)) * (knots[i] - knots[i - 1]) },
-    secondsAt: (u) => { let i = 1; while (i < knots.length - 1 && knots[i] < u) i++; return at[i - 1] + ((u - knots[i - 1]) / (knots[i] - knots[i - 1])) * (at[i] - at[i - 1]) },
+    uAt: (s) => { let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (at[m] <= s) lo = m; else hi = m } return (lo + Math.max(0, Math.min(1, (s - at[lo]) / (at[hi] - at[lo])))) / GRID },
+    secondsAt: clock,
     followAt: (u) => { const p = parcelAt(u), r = d.near(u); return { pos: [p[0] + r * 0.28, p[1] + r * 0.3, p[2] + r], look: p } } }
 }
 const s = O.smooth

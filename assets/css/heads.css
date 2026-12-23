@@ -76,6 +76,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 .hd-production .hd-art{background-image:url(../heads/production-2048.webp)}
 .hd-midstream .hd-art{background-image:url(../heads/midstream-2048.webp)}
 .hd-hse .hd-art{background-image:url(../heads/hse-2048.webp)}
+.hd-specialties .hd-art{background-image:url(../heads/specialties-2048.webp)}
 :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
 :root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2048.webp)}
 :root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2048.webp)}
@@ -84,6 +85,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-2048.webp)}
 :root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2048.webp)}
 :root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-2048.webp)}
+:root[data-theme=dark] .hd-specialties .hd-art{background-image:url(../heads/specialties-night-2048.webp)}
 @media screen and (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2048.webp)}
 :root:not([data-theme=light]) .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2048.webp)}
@@ -93,6 +95,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-2048.webp)}
 :root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2048.webp)}
 :root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-2048.webp)}
+:root:not([data-theme=light]) .hd-specialties .hd-art{background-image:url(../heads/specialties-night-2048.webp)}
 }
 @media (min-width:1100px) and (min-resolution:1.5dppx),(min-width:2100px){
 .hd-what-is .hd-art{background-image:url(../heads/what-is-2880.webp)}
@@ -103,6 +106,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 .hd-production .hd-art{background-image:url(../heads/production-2880.webp)}
 .hd-midstream .hd-art{background-image:url(../heads/midstream-2880.webp)}
 .hd-hse .hd-art{background-image:url(../heads/hse-2880.webp)}
+.hd-specialties .hd-art{background-image:url(../heads/specialties-2880.webp)}
 :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
 :root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-2880.webp)}
 :root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-2880.webp)}
@@ -111,6 +115,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-2880.webp)}
 :root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2880.webp)}
 :root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-2880.webp)}
+:root[data-theme=dark] .hd-specialties .hd-art{background-image:url(../heads/specialties-night-2880.webp)}
 }
 @media (min-width:1100px) and (min-resolution:1.5dppx) and (prefers-color-scheme:dark),(min-width:2100px) and (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-2880.webp)}
@@ -121,6 +126,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-2880.webp)}
 :root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-2880.webp)}
 :root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-2880.webp)}
+:root:not([data-theme=light]) .hd-specialties .hd-art{background-image:url(../heads/specialties-night-2880.webp)}
 }
 @media (max-width:800px){
 .hd-what-is .hd-art{background-image:url(../heads/what-is-p.webp)}
@@ -131,6 +137,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 .hd-production .hd-art{background-image:url(../heads/production-p.webp)}
 .hd-midstream .hd-art{background-image:url(../heads/midstream-p.webp)}
 .hd-hse .hd-art{background-image:url(../heads/hse-p.webp)}
+.hd-specialties .hd-art{background-image:url(../heads/specialties-p.webp)}
 :root[data-theme=dark] .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
 :root[data-theme=dark] .hd-geoscience .hd-art{background-image:url(../heads/geoscience-night-p.webp)}
 :root[data-theme=dark] .hd-reservoir .hd-art{background-image:url(../heads/reservoir-night-p.webp)}
@@ -139,6 +146,7 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root[data-theme=dark] .hd-production .hd-art{background-image:url(../heads/production-night-p.webp)}
 :root[data-theme=dark] .hd-midstream .hd-art{background-image:url(../heads/midstream-night-p.webp)}
 :root[data-theme=dark] .hd-hse .hd-art{background-image:url(../heads/hse-night-p.webp)}
+:root[data-theme=dark] .hd-specialties .hd-art{background-image:url(../heads/specialties-night-p.webp)}
 }
 @media (max-width:800px) and (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .hd-what-is .hd-art{background-image:url(../heads/what-is-night-p.webp)}
@@ -149,4 +157,5 @@ tr[id^=p]:target>*{background:var(--pay)}
 :root:not([data-theme=light]) .hd-production .hd-art{background-image:url(../heads/production-night-p.webp)}
 :root:not([data-theme=light]) .hd-midstream .hd-art{background-image:url(../heads/midstream-night-p.webp)}
 :root:not([data-theme=light]) .hd-hse .hd-art{background-image:url(../heads/hse-night-p.webp)}
+:root:not([data-theme=light]) .hd-specialties .hd-art{background-image:url(../heads/specialties-night-p.webp)}
 }

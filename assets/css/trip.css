@@ -40,7 +40,7 @@
 #line{position:absolute;background:linear-gradient(90deg,#24232a 0,#8d8f97 4%,#3b3d47 8%,#c43c00 9%,#ff5600 24%,#ff7a2e 46%,#ff5600 72%,#c43c00 91%,#3b3d47 92%,#8d8f97 96%,#24232a 100%)}
 #s9{background:#0a0d26}
 .globe{transform-origin:50% 50%!important}
-.ring{position:absolute;left:0;top:0;border-radius:50%;background:var(--r)}
+#sun{position:absolute;inset:0}
 #dot{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--oil);box-shadow:0 0 0 6px rgba(255,86,0,.35)}
 #t9{left:max(20px,6vw);top:24vh;width:min(38vw,640px);color:#f6efe2}
 .far{list-style:none;margin:1.1em 0 0;padding:0}

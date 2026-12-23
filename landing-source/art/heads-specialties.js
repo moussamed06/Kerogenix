@@ -210,3 +210,48 @@ ART['hse']={dir:'heads',sizes:HS,boxes:{d:[1920,1360],p:[1080,1700]},q:.74,paint
   const ox=port?190:660,ow=port?150:250;const sp=new Path2D();sp.ellipse(ox,g+15,ow*.8,11,0,0,6.3);P.fill(sp,O[2]);const s2=new Path2D();s2.ellipse(ox-ow*.2,g+12,ow*.36,4.5,0,0,6.3);P.fill(s2,O[1]);
   for(let i=0;i<=24;i++){const a=i/24*Math.PI*2,x=ox+Math.cos(a)*ow,y=g+15+Math.sin(a)*24;P.fill(disc(x,y,port?8:9.5),C.paper);P.line(disc(x,y,port?8:9.5),C.iron,2.2)}
 }};
+
+/* The index page: the path of a barrel, left to right, with one safety fence along all of it.
+   Everything left of x 1000 stays below y 380 on the wide picture: the title is up there. */
+ART['specialties']={dir:'heads',sizes:HS,boxes:{d:[1920,1360],p:[1080,1560]},q:.72,paint(P,C,{w,h,port,night}){const g=port?470:680,r=rng(71),D=DEEP(C),O=C.oil,SH=C.shale,so=C.soil;
+  const X=port?{truck:26,rig:372,comp:560,prod:700,col:985,toe:250}:{truck:110,rig:620,comp:985,prod:1230,col:1640,toe:560},k=port?.62:1,u=port?1.1:1;
+  headSky(P,C,{w,h,g,port,night,r,sx:port?640:1420});
+  /* rock, with one sand full of oil in a gentle arch */
+  const cx=port?480:930,sp=port?520:900,arch=(y,a)=>x=>y-a*Math.exp(-(((x-cx)/sp)**2)),bd=(f,s)=>{const n=roll(0,port?5:7,190,s);return x=>f(x)+n(x)};
+  const y0=port?1140:1060,th=port?190:150,top=bd(arch(y0+110,110),4),bot=bd(arch(y0+110+th*.72,110-th*.28),5);
+  beds(P,[[bd(x=>g,1),so[2],so[4],26,so[5]],[bd(arch(g+(y0-g)*.34+30,30),2),so[4],SH[3],26,so[5]],[bd(arch(g+(y0-g)*.66+70,60),3),SH[1],SH[3],30,SH[3]],[top,O[2],O[3],0,SH[3]],[bot,D[0],D[1],26,D[2]],[bd(x=>h-(port?130:70),6),D[1],D[2],14,D[2]]],80);
+  const a=across(P,top),b=across(P,bot),res=between2(a,b),oy=y0+(port?172:142);
+  P.clip(res,()=>{const wet=rect(0,oy,w,h-oy);P.fill(wet,C.wet[1]);
+    for(let i=0;i<(port?1500:2300);i++){const x=r()*w,y=lerp(top(x),bot(x),r());P.fill(disc(x,y,1.4+r()*2.2),y>oy?hex(C.paper,.25+r()*.3):hex(r()<.6?O[0]:O[3],.3+r()*.4))}
+    /* the simulation grid on the part being studied */
+    const gx=port?[20,235]:[120,520],n=port?4:6;for(let i=0;i<=n;i++){const x=lerp(gx[0],gx[1],i/n);P.line(poly([[x,top(x)],[x+6,bot(x)]],false),hex(C.hole,.85),2.4)}
+    for(let j=1;j<4;j++)P.line(poly(across(P,x=>lerp(top(x),bot(x),j/4),gx[0],gx[1]),false),hex(C.hole,.85),2.4)});
+  P.line(poly(a,false),hex(SH[3],.9),3);
+  gravel(P,C,g,port?.9:1,r);groundLine(P,C,g,night);
+  /* 1: sound goes down from the truck and comes back to the geophones */
+  const tx=X.truck+143*k;for(let i=1;i<6;i++){const R=(port?34:50)*i,q=new Path2D();q.arc(tx,g+8,R,Math.PI*.2,Math.PI*.8);P.line(q,hex(C.paper,.62-i*.09),3.2-i*.3)}
+  vibro(P,C,X.truck,g+4,k);for(let x=X.truck+290*k;x<X.rig-(port?62:110);x+=port?24:36){P.fill(rect(x-4*u,g-9*u,8*u,9*u),C.rig);P.fill(poly([[x-2.5,g],[x+2.5,g],[x,g+13]]),C.rig)}
+  /* wells: cement, steel, inside */
+  const well=(p,c,z=1)=>{P.line(poly(p,false),C.cement,24*z,'butt');P.line(poly(p,false),C.steelD,16*z,'butt');P.line(poly(p,false),C.hole,11*z,'butt');if(c)P.line(poly(p,false),c,6*z,'butt')};
+  /* 3: being drilled, cased part of the way, bit above the sand */
+  const bit=top(X.rig)-(port?120:70);P.line(poly([[X.rig,g],[X.rig,bit]],false),C.hole,13,'butt');P.line(poly([[X.rig,g],[X.rig,bit-10]],false),C.steelL,4.5,'butt');well([[X.rig,g],[X.rig,lerp(g,bit,.45)]],C.steelL,.95);
+  P.fill(poly([[X.rig-9,bit-16],[X.rig+9,bit-16],[X.rig+11,bit],[X.rig,bit+11],[X.rig-11,bit]]),O[1]);
+  /* 4: a lined well turned along the sand and opened to it by fractures */
+  const ly=(top(X.toe+100)+bot(X.toe+100))/2-(port?26:16),R=port?150:200,L=[[X.comp,g]];for(let i=0;i<=16;i++){const t=i/16*Math.PI/2;L.push([X.comp-R+R*Math.cos(t),ly-R+R*Math.sin(t)])}L.push([X.toe,ly]);
+  const heel=X.comp-R-10;for(let i=0;i<4;i++){const x=lerp(X.toe+22,heel-24,i/3);for(const s of [-1,1])for(const d of [-12,0,12]){const l=(port?56:46)*(d?.7:1),q=[[x+d*.4,ly+s*8],[x+d*.9+(r()-.5)*9,ly+s*(8+l*.5)],[x+d*1.7+(r()-.5)*12,ly+s*(8+l)]];P.line(poly(q,false),C.hole,5);P.line(poly(q,false),O[0],2.6)}}
+  well(L,O[1]);tree(P,C,X.comp,g,port?.66:.95);
+  /* 5: pumped */
+  const pb=(top(X.prod)+bot(X.prod))/2+8;well([[X.prod,g],[X.prod,pb]],O[1]);for(let y=top(X.prod)+22;y<pb-6;y+=18)for(const s of [-1,1])P.line(poly([[X.prod+s*11,y],[X.prod+s*26,y]],false),O[0],4);
+  tree(P,C,X.prod,g,port?.24:.32);pumpjack(P,C,X.prod,g,port?.62:.92);
+  /* 6: a buried line to the plant: column, tanks */
+  const py=g+(port?52:62),cw=port?30:46,ch=port?270:430,Cx=X.col,ex=port?X.prod+30:X.prod+40;pipe(P,[[X.prod+10,g+22],[ex,g+22],[ex,py],[Cx-cw*.2,py],[Cx-cw*.2,g]],port?8:10,C,{body:O[1],lit:.3});
+  const col=new Path2D();col.roundRect(Cx-cw,g-ch,2*cw,ch,[cw,cw,0,0]);P.fill(col,C.rig);const ci=new Path2D();ci.roundRect(Cx-cw+5,g-ch+5,2*cw-10,ch-30,[cw-5,cw-5,0,0]);
+  P.clip(ci,()=>{[[0,'#ffd9a3'],[.3,'#ffb35c'],[.52,O[1]],[.76,O[2]],[.9,O[3]]].forEach(([t,c],i,A)=>P.fill(rect(Cx-cw,g-ch+ch*t,2*cw,ch),c));for(let y=g-ch+44;y<g-50;y+=port?30:38)P.line(poly((y/ (port?30:38)|0)%2?[[Cx-cw,y],[Cx+cw*.5,y]]:[[Cx-cw*.5,y],[Cx+cw,y]],false),C.rig,3)});
+  for(const t of [.33,.68]){const y=g-ch*t;P.fill(rect(Cx-cw-12,y,2*cw+24,6),C.rig);P.fill(rect(Cx-cw-12,y-16,2*cw+24,2.5),C.rig);for(let x=-cw-12;x<=cw+10;x+=14)P.fill(rect(Cx+x,y-16,2.5,18),C.rig)}
+  if(!port)for(const [x,H,c,t] of [[1735,.72,'#ffb35c',.62],[1826,.5,O[1],.46]]){const y=g-ch*t;pipe(P,[[Cx+cw,y],[x+36,y],[x+36,g-100]],6,C,{body:c,lit:.3})}
+  if(!port)for(const [x,c,f] of [[1735,'#ffb35c',.7],[1826,O[1],.55]]){P.fill(rect(x-3,g-112,78,112),C.rig);P.fill(poly([[x-6,g-112],[x+36,g-130],[x+78,g-112]]),C.rig);P.fill(rect(x+4,g-104,64,98),C.steelD);P.fill(rect(x+4,g-6-98*f,64,98*f),c)}
+  /* 3 again: the rig, in front of the plain */
+  headRig(P,C,X.rig,g,port?.118:.142,night);
+  /* 7: the fence */
+  const fc=night?'#7f86ff':C.blue,fh=port?26:32;for(const y of [fh,fh*.55])P.line(poly(across(P,x=>g+9-y),false),fc,port?2.4:3.4);for(let x=6;x<w;x+=port?46:48){P.fill(rect(x-2,g+9-fh-5,port?3.5:5,fh+11),fc)}
+}};
