@@ -299,6 +299,8 @@ export class Late {
   line!: THREE.Mesh
   private follow() { const m = new THREE.MeshBasicMaterial({ color: 0xff7a24, transparent: true, opacity: 0, fog: false, toneMapped: false, depthWrite: false, depthTest: false }); this.line = new THREE.Mesh(new THREE.BufferGeometry(), m); this.line.frustumCulled = false; this.root.add(this.line) }
 
+  /** The diesel route has its own ship; the crude tanker makes room. */
+  swap(away: boolean) { this.ship.visible = this.armsA.visible = this.armsB.visible = !away }
   update(u: number, t: number, x: number) {
     this.impeller.rotation.z = -t * 5; for (const f of this.fans) f.rotation.y = t * 6
     const load = smooth(4.57, 4.64, u) * (1 - smooth(4.93, 4.99, u)); this.ship.position.set(shipX(u), 0.26 * (1 - load), -5.65); this.ship.rotation.x = Math.sin(t * 0.7) * 0.006; this.wake.visible = u > 4.63 && u < 4.91; (this.wake.material as M).opacity = smooth(4.63, 4.7, u) * (1 - smooth(4.84, 4.91, u)) * (1 - 0.8 * x); this.U.uX.value = x

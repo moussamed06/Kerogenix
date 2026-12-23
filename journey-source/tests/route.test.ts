@@ -1,3 +1,4 @@
+import { KICK_TAGS } from '../src/kick'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { grain, GAP } from '../src/pore'
@@ -77,7 +78,7 @@ describe('route', () => {
     for (let u = 7.7; u < 7.8; u += 0.01) { const [x, y] = parcelAt(u); expect(Math.abs(y + 2.1)).toBeLessThan(0.89); expect(Math.abs(x - 226)).toBeLessThan(2.4) }
   })
   it('every equipment note can be opened from a label or from the model', () => {
-    const open = new Set(Object.values(ROUTES).flatMap((r) => [...r.tags.map((t) => t.note), ...r.parts.map((q) => q[0])]))
+    const open = new Set([...KICK_TAGS.map((t) => t.note as string | undefined), ...Object.values(ROUTES).flatMap((r) => [...r.tags.map((t) => t.note), ...r.parts.map((q) => q[0])])])
     expect(Object.keys(NOTES).filter((k) => !open.has(k))).toEqual([])
   })
 })

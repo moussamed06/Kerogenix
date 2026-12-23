@@ -340,8 +340,10 @@ def main():
                 p.write_text(new, encoding="utf-8")
     if (ROOT / "field-lab/index.html").exists():  # built by Vite from field-lab-source/, which holds its own head tags
         urls.append(SITE + "/field-lab/index.html")
-    if (ROOT / "journey/index.html").exists():  # written by journey-source/scripts/site.mjs with its own head tags
-        urls.append(SITE + "/journey/index.html")
+    for lang in ("", "fr/", "de/", "es/", "ar/"):  # written by journey-source/scripts/site.mjs with their own head tags; stage.html is the 3D frame
+        for p in sorted((ROOT / lang / "journey").glob("*.html")):
+            if p.name != "stage.html":
+                urls.append(f"{SITE}/{lang}journey/{p.name}")
     for p in sorted((ROOT / "lessons").glob("*.html")):  # written by field-lab-source/scripts/lessons.py with their own head tags
         urls.append(f"{SITE}/lessons/{p.name}")
     for name, content in (("sitemap.xml", sitemap(urls)), ("robots.txt", ROBOTS)):

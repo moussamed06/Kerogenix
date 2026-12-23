@@ -2,25 +2,27 @@
 import * as THREE from 'three'
 import { CREST, RES_THICK, WELL } from './route'
 import { LINE, MAIN } from './gas'
+import { JETLINE } from './fuels'
 import { INJECTOR } from './water'
 import { shade } from './kit'
 import { CELL, GAP, GRAIN_GLSL } from './pore'
 
 const f = (n: number) => { const s = String(n); return /[.e]/.test(s) ? s : s + '.' }
 const col = (h: number) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})` }
-export const U = { uD: { value: new THREE.Vector2() }, uPore: { value: 0 }, uPerf: { value: 0 }, uFlow: { value: 0 }, uT: { value: 0 }, uOWC: { value: CREST }, uExtra: { value: 0 } }
+export const U = { uD: { value: new THREE.Vector2() }, uPore: { value: 0 }, uPerf: { value: 0 }, uFlow: { value: 0 }, uT: { value: 0 }, uOWC: { value: CREST }, uExtra: { value: 0 }, uJet: { value: 0 } }
 export const PERF_GLSL = `
 uniform float uPerf;
 /** Depth into a perforation tunnel: 0 outside, 1 on its axis. The tunnels open one after the other. */
 float tunnel(vec3 P){ if(uPerf<=0.) return 0.; float o=0.; ${WELL.perfs.map((d, i) => `{ float k=clamp(uPerf*${WELL.perfs.length}.-${i}.,0.,1.); float l=.3+(${f(WELL.reach)}-.3)*k; float r=.085*sqrt(clamp(1.-(abs(P.x)-.28)/(l-.27),0.,1.)); if(k>0.&&r>0.) o=max(o,1.-abs(P.y+${f(d)})/r); }`).join(' ')} return max(o,0.); }
 `
 const HEAD = `${PERF_GLSL}${GRAIN_GLSL}
-uniform vec2 uD; uniform float uPore,uFlow,uT,uOWC,uExtra;
+uniform vec2 uD; uniform float uPore,uFlow,uT,uOWC,uExtra,uJet;
 float ar(float x){ return -5.632*(1.-exp(-x*x/256.)); }
 float landY(float x){ return x<78.?0.: x<86.?-(x-78.)*.75: x<128.?-6.: x<134.?x-134.:0.; }
 float bore(float y){ return y>-min(uD.x,${f(WELL.shoe)})?${f(WELL.r1)}: y>-uD.x?${f(WELL.r2)}:0.; }
 /** The second well and the buried gas pipes: open in the rock, so that their own models can sit there. */
 bool buried(vec3 P,float a,float b,float y,float r){ return (P.x<a&&P.x>b&&length(vec2(P.y-y,P.z))<r)||(P.y>y&&min(length(vec2(P.x-a,P.z)),length(vec2(P.x-b,P.z)))<r); }
+bool jet(vec3 P){ float a=${f(JETLINE.a)},y=${f(JETLINE.y)}; return uJet>.5&&P.z>-1.&&((P.x<a&&P.x>${f(JETLINE.b)}&&length(vec2(P.y-y,P.z))<${f(JETLINE.r)})||(P.y>y&&P.y<${f(JETLINE.top)}&&length(vec2(P.x-a,P.z))<${f(JETLINE.r)})); }
 bool extra(vec3 P){ if(uExtra<.5||P.z<-1.||P.x>-11.) return false; if(P.x>-13.) return P.y>-${f(INJECTOR.deep)}&&length(vec2(P.x-(${f(INJECTOR.x)}),P.z))<(P.y>-${f(INJECTOR.shoe)}?${f(INJECTOR.r1)}:${f(INJECTOR.r2)}); return buried(P,${f(LINE.a)},${f(LINE.b)},${f(LINE.y)},${f(LINE.r)})||buried(P,${f(MAIN.a)},${f(MAIN.b)},${f(MAIN.y)},${f(MAIN.r)}); }
 `
 const layers = `
@@ -55,6 +57,6 @@ const TUNNEL = `
 const TRENCH = ` if(uExtra>.5&&dep>.03){ float in1=step(${f(LINE.b)}-.5,P.x)*step(P.x,${f(LINE.a)}+.5)*smoothstep(${f(LINE.y)}-.54,${f(LINE.y)}-.44,P.y), in2=step(${f(MAIN.b)}-.4,P.x)*step(P.x,${f(MAIN.a)}+.4)*smoothstep(${f(MAIN.y)}-.38,${f(MAIN.y)}-.28,P.y); float k=max(in1,in2); c=mix(c,${col(0xc9b189)}*(.7+.45*fbm(P*7.)),k*.8); rel+=k*.01*vn(P*16.)*near1; }`
 /** The ground with the borehole taken out, and the lining of that hole. */
 export function groundMaterials(): { rock: THREE.MeshStandardMaterial; wall: THREE.MeshStandardMaterial } {
-  const mk = (cut: boolean) => shade(new THREE.MeshStandardMaterial({ roughness: 0.96, side: cut ? THREE.FrontSide : THREE.BackSide }), U, HEAD, `${cut ? ' if(P.z>-1.&&length(P.xz)<bore(P.y)) discard; if(extra(P)) discard; if(P.x>222.9&&P.x<229.2&&P.y<-.55&&P.y>-3.4&&P.z>-1.) discard;' : ''}${layers}${cut ? TRENCH + TUNNEL : ' c*=.62; rel+=.012*sin(P.y*34.);'} diffuseColor.rgb=c; hgt=rel;`)
+  const mk = (cut: boolean) => shade(new THREE.MeshStandardMaterial({ roughness: 0.96, side: cut ? THREE.FrontSide : THREE.BackSide }), U, HEAD, `${cut ? ' if(P.z>-1.&&length(P.xz)<bore(P.y)) discard; if(extra(P)||jet(P)) discard; if(P.x>222.9&&P.x<229.2&&P.y<-.55&&P.y>-3.4&&P.z>-1.) discard;' : ''}${layers}${cut ? TRENCH + TUNNEL : ' c*=.62; rel+=.012*sin(P.y*34.);'} diffuseColor.rgb=c; hgt=rel;`)
   return { rock: mk(true), wall: mk(false) }
 }

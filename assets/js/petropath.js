@@ -251,7 +251,7 @@ PP.lang=function(){
  rel=rel.replace(new RegExp('^('+codes.join('|')+')/'),'');
  var cur=PP.LANGS.filter(function(x){return x.l===LANG})[0]||PP.LANGS[1],id='lang-col';
  var w=document.createElement('div');w.className='lang-sw';w.setAttribute('dir','ltr');
- var only=r.getAttribute('data-langs')||(/^(lessons|journey|field-lab)\//.test(rel)?'en':'');only=only&&only.split(' '); /* data-langs="en" on <html>, or a section in English only: not translated yet */
+ var only=r.getAttribute('data-langs')||(/^(lessons|field-lab)\//.test(rel)?'en':'');only=only&&only.split(' '); /* data-langs="en" on <html>, or a section in English only: not translated yet */
  var items=PP.LANGS.map(function(x){
   var me=x.l===LANG,href=me?'#':base+(x.l==='en'?'':x.l+'/')+rel+location.hash;
   var inner=PP.rockIcon(x.l)+'<b class="lc-code">'+x.code+'</b><span class="lc-txt"><span class="lc-name">'+x.name+'</span><span class="lc-rock">'+x.rock+'</span></span>';
