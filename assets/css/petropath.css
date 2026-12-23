@@ -87,8 +87,8 @@ nav.top .links .home-l{display:none}
 }
 .draw{padding:12px 12px 0;display:flex;flex-direction:column;justify-content:space-between}
 .draw svg{width:100%;height:auto;display:block}
-.dwg-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.dwg-hint{display:none;margin:6px 0 8px}
+/* Every drawing has an upright version for phones, made by tools/phone-drawings.py */
+.draw svg.ph{display:none}
 .dwg text{font:400 11px var(--mono);fill:var(--ink)}
 .dwg .sm{font-size:10px;fill:var(--sec)}
 .dwg .bl{fill:var(--blue)}
@@ -154,6 +154,7 @@ nav.top .links .home-l{display:none}
 footer.site{padding:32px 0 48px;color:var(--sec);font-size:14px}
 footer.site .tb{border:1px solid var(--ink);margin-bottom:20px;background:var(--bg)}
 footer.site p{max-width:760px}
+footer.site .kx-line{margin-top:6px}footer.site .kx-line a{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:8px;color:var(--ink);text-underline-offset:3px}
 
 @media(max-width:1200px){.rev td.n{white-space:normal}}
 @media(max-width:900px){
@@ -167,8 +168,8 @@ footer.site p{max-width:760px}
  .tb{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tb div:nth-child(2n){border-right:0}
  .tb div:nth-child(-n+2){border-bottom:1px solid var(--edge)}
- .dwg-scroll svg{min-width:660px}
- .dwg-hint{display:block}
+ .draw svg.ph{display:block}
+ .draw svg:not(.ph):has(~.ph){display:none}
  .idx thead,.stack thead{display:none}
  .idx tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
  .idx td{border:0;padding:2px 0}.idx td.sh{grid-row:span 3}

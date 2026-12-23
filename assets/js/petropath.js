@@ -12,11 +12,11 @@ PP.lang_=LANG;
 PP.pick=function(o){return o[LANG]!=null?o[LANG]:o.en};
 /* Shared UI strings, one set per language */
 PP.t=PP.pick({
- en:{visits:'Visits are counted without cookies.',confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of Kerogenix',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)',lang:'Language',soon:'soon',sources:'Sources we use',join:'Join UGEM'},
- ar:{visits:'نحصي الزيارات دون ملفات تعريف الارتباط.',confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس Kerogenix',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)',lang:'اللغة',soon:'قريبًا',sources:'مصادرنا',join:'الانضمام إلى UGEM'},
- fr:{visits:'Les visites sont comptées sans cookies.',confirm:'à confirmer',confirmTitle:'Pas encore vérifié auprès d’une source primaire',asOf:'À jour au ',loadFail:'Cette partie n’a pas pu se charger. Veuillez actualiser la page.',srcFail:'Les sources n’ont pas pu se charger. Veuillez actualiser la page.',createdBy:'Créé par',thanks:'Remerciements',founder:'Fondateur de Kerogenix',mode:'Mode de couleur',gas:'Gaz : mode clair',oil:'Pétrole : mode sombre',gasVh:'Gaz (mode clair)',oilVh:'Pétrole (mode sombre)',lang:'Langue',soon:'bientôt',sources:'Nos sources',join:'Rejoindre l’UGEM'},
- de:{visits:'Besuche werden ohne Cookies gezählt.',confirm:'zu bestätigen',confirmTitle:'Noch nicht anhand einer Primärquelle geprüft',asOf:'Stand: ',loadFail:'Dieser Teil konnte nicht geladen werden. Bitte lade die Seite neu.',srcFail:'Die Quellen konnten nicht geladen werden. Bitte lade die Seite neu.',createdBy:'Erstellt von',thanks:'Besonderer Dank',founder:'Gründer von Kerogenix',mode:'Farbmodus',gas:'Gas: heller Modus',oil:'Öl: dunkler Modus',gasVh:'Gas (heller Modus)',oilVh:'Öl (dunkler Modus)',lang:'Sprache',soon:'bald',sources:'Unsere Quellen',join:'UGEM beitreten'},
- es:{visits:'Las visitas se cuentan sin cookies.',confirm:'por confirmar',confirmTitle:'Aún no verificado con una fuente primaria',asOf:'Actualizado a ',loadFail:'Esta parte no se pudo cargar. Actualiza la página.',srcFail:'No se pudieron cargar las fuentes. Actualiza la página.',createdBy:'Creado por',thanks:'Agradecimientos especiales',founder:'Fundador de Kerogenix',mode:'Modo de color',gas:'Gas: modo claro',oil:'Petróleo: modo oscuro',gasVh:'Gas (modo claro)',oilVh:'Petróleo (modo oscuro)',lang:'Idioma',soon:'pronto',sources:'Nuestras fuentes',join:'Únete a UGEM'}
+ en:{progress:'My progress',visits:'Visits are counted without cookies.',confirm:'to confirm',confirmTitle:'Not yet checked against a primary source',asOf:'As of ',loadFail:'This part could not load. Please refresh the page.',srcFail:'Sources could not load. Please refresh the page.',createdBy:'Created by',thanks:'Special thanks',founder:'Founder of Kerogenix',mode:'Colour mode',gas:'Gas: light mode',oil:'Oil: dark mode',gasVh:'Gas (light mode)',oilVh:'Oil (dark mode)',lang:'Language',soon:'soon',sources:'Sources we use',join:'Join UGEM'},
+ ar:{progress:'تقدّمي',visits:'نحصي الزيارات دون ملفات تعريف الارتباط.',confirm:'للتأكيد',confirmTitle:'لم يُتحقق منه بعد من مصدر أساسي',asOf:'بتاريخ ',loadFail:'تعذّر تحميل هذا الجزء. يرجى تحديث الصفحة.',srcFail:'تعذّر تحميل المصادر. يرجى تحديث الصفحة.',createdBy:'من إعداد',thanks:'شكر خاص',founder:'مؤسس Kerogenix',mode:'وضع الألوان',gas:'غاز: الوضع الفاتح',oil:'نفط: الوضع الداكن',gasVh:'غاز (الوضع الفاتح)',oilVh:'نفط (الوضع الداكن)',lang:'اللغة',soon:'قريبًا',sources:'مصادرنا',join:'الانضمام إلى UGEM'},
+ fr:{progress:'Ma progression',visits:'Les visites sont comptées sans cookies.',confirm:'à confirmer',confirmTitle:'Pas encore vérifié auprès d’une source primaire',asOf:'À jour au ',loadFail:'Cette partie n’a pas pu se charger. Veuillez actualiser la page.',srcFail:'Les sources n’ont pas pu se charger. Veuillez actualiser la page.',createdBy:'Créé par',thanks:'Remerciements',founder:'Fondateur de Kerogenix',mode:'Mode de couleur',gas:'Gaz : mode clair',oil:'Pétrole : mode sombre',gasVh:'Gaz (mode clair)',oilVh:'Pétrole (mode sombre)',lang:'Langue',soon:'bientôt',sources:'Nos sources',join:'Rejoindre l’UGEM'},
+ de:{progress:'Mein Fortschritt',visits:'Besuche werden ohne Cookies gezählt.',confirm:'zu bestätigen',confirmTitle:'Noch nicht anhand einer Primärquelle geprüft',asOf:'Stand: ',loadFail:'Dieser Teil konnte nicht geladen werden. Bitte lade die Seite neu.',srcFail:'Die Quellen konnten nicht geladen werden. Bitte lade die Seite neu.',createdBy:'Erstellt von',thanks:'Besonderer Dank',founder:'Gründer von Kerogenix',mode:'Farbmodus',gas:'Gas: heller Modus',oil:'Öl: dunkler Modus',gasVh:'Gas (heller Modus)',oilVh:'Öl (dunkler Modus)',lang:'Sprache',soon:'bald',sources:'Unsere Quellen',join:'UGEM beitreten'},
+ es:{progress:'Mi progreso',visits:'Las visitas se cuentan sin cookies.',confirm:'por confirmar',confirmTitle:'Aún no verificado con una fuente primaria',asOf:'Actualizado a ',loadFail:'Esta parte no se pudo cargar. Actualiza la página.',srcFail:'No se pudieron cargar las fuentes. Actualiza la página.',createdBy:'Creado por',thanks:'Agradecimientos especiales',founder:'Fundador de Kerogenix',mode:'Modo de color',gas:'Gas: modo claro',oil:'Petróleo: modo oscuro',gasVh:'Gas (modo claro)',oilVh:'Petróleo (modo oscuro)',lang:'Idioma',soon:'pronto',sources:'Nuestras fuentes',join:'Únete a UGEM'}
 });
 
 PP.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -79,6 +79,12 @@ PP.stackLabels=function(scope){
 PP.nav=function(){
  var nav=document.querySelector('nav.top');if(!nav)return;
  var btn=nav.querySelector('.menu-btn'),links=nav.querySelector('.links');
+ /* My progress: second in the drop-down menu. The one-row menu has no room for it; every footer links it too (reader.js) */
+ if(links&&!links.querySelector('[href$="progress.html"]')){
+  var li=document.createElement('li'),pa=document.createElement('a');
+  pa.className='home-l';pa.href=(root.getAttribute('data-root')||'')+(LANG==='en'?'':LANG+'/')+'progress.html';pa.textContent=PP.t.progress;
+  li.appendChild(pa);links.insertBefore(li,links.children[1]||null);
+ }
  if(btn&&links){
   btn.addEventListener('click',function(){
    var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
@@ -430,7 +436,11 @@ PP.count=function(){
  if(!/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname))return;
  var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);
 };
-function init(){PP.count();PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek();PP.sheetTotal()}
+/* My progress and offline use: assets/js/reader.js, also used by the geology book */
+PP.reader=function(){
+ var s=document.createElement('script');s.src=(root.getAttribute('data-root')||'')+'assets/js/reader.js';document.head.appendChild(s);
+};
+function init(){PP.count();PP.reader();PP.theme();PP.lang();PP.search();PP.nav();PP.stackLabels();PP.board();PP.credit();PP.thanks();PP.seek();PP.sheetTotal()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 

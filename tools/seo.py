@@ -149,7 +149,7 @@ def served_pages():
     out += sorted((ROOT / "book").glob("*.html"))
     for code in BOOK_TRANSLATIONS:  # the French and Arabic editions of the book (book-source/content/i18n/)
         out += sorted((ROOT / code / "book").glob("*.html"))
-    skip = {"_template.html", "404.html"}
+    skip = {"_template.html", "404.html", "offline.html"}
     return [p for p in out if p.name not in skip]
 
 

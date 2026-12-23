@@ -21,3 +21,5 @@ jobs:
         run: node tools/test-petrobowl.js
       - name: Question bank and marking of the mock exam
         run: node tools/test-exam.js
+      - name: Phone drawings match the wide drawings
+        run: python3 tools/phone-drawings.py --check

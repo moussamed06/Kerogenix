@@ -43,7 +43,6 @@
 }
 .dwg .ttl{font-size:16px}
 .dwg .tl{font-size:14px}
-@media(max-width:600px){.dwg svg{min-width:640px}}
 @media(min-width:601px){
  .tl-t{table-layout:fixed;min-width:960px}
  .tl-t th:nth-child(1){width:14%}.tl-t th:nth-child(2){width:14%}.tl-t th:nth-child(3){width:12%}.tl-t th:nth-child(4){width:25%}.tl-t th:nth-child(5){width:13%}.tl-t th:nth-child(6){width:22%}
@@ -54,7 +53,7 @@
 .inst .mono{display:block;margin:0 0 6px;font-size:11px}
 .inst .mono.or{margin-top:8px}
 .cmd{display:flex;align-items:stretch;gap:0;max-width:100%;border:1px solid var(--ink);border-radius:4px;background:var(--bg);overflow:hidden}
-.cmd code{flex:1 1 auto;min-width:0;padding:8px 10px;font:400 13px/1.4 var(--mono);color:var(--ink);overflow-x:auto;white-space:nowrap}
+.cmd code{flex:1 1 auto;min-width:0;padding:8px 10px;font:400 13px/1.4 var(--mono);color:var(--ink);overflow-wrap:anywhere}
 .cmd code::before{content:"$ ";color:var(--blue)}
 .cmd .cp{flex:0 0 auto;min-height:36px;padding:0 12px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--bg);background:var(--ink);border:0;cursor:pointer}
 .cmd .cp:hover,.cmd .cp:focus-visible{background:var(--blue)}

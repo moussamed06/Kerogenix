@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  KEROGENIX OFFLINE PAGE. The service worker (sw.js) shows this file, at the address the student asked for, when there is
+  no internet and that page was never opened before. So every address here starts from the site root.
+  English is written below; the script switches to the language of the address. Lists the pages that do open.
+  After a change here, raise V in sw.js, or visitors keep the old copy.
+-->
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>No internet connection | Kerogenix</title>
+<link rel="stylesheet" href="/assets/css/petropath.css">
+<link rel="stylesheet" href="/assets/css/rtl.css">
+<style>
+.ofl{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,72px) 16px}
+.ofl h1{font-weight:500}
+.ofl .serif{margin:18px 0 24px;font-weight:400}
+.ofl h2{margin:44px 0 10px;font-size:24px;letter-spacing:-.02em}
+.ofl ul{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.ofl li{border-bottom:1px solid var(--edge)}
+.ofl li a{display:flex;align-items:center;min-height:48px;padding:6px 0;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+ <a class="brand" href="/" data-home aria-label="Kerogenix home"><svg class="logo" viewBox="0 0 360 96" role="img" aria-label="Kerogenix"><g transform="translate(10 4) scale(.86)"><rect width="16" height="16" fill="var(--blue)"/><path d="M8 16 V92" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M20 50 L58 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/><path d="M20 37 L48 5 M30 59 L64 20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square" opacity=".55"/><path d="M11 50 C22 50 30 56 38 66 L50 80" stroke="var(--ink)" stroke-width="7" stroke-linecap="square" fill="none"/><path d="M60 74 C60 74 51 85 51 91 A9 9 0 0 0 69 91 C69 85 60 74 60 74 Z" fill="var(--orange)"/></g><text x="92" y="62" font-family="Inter,sans-serif" font-size="46" letter-spacing="-1.4" fill="var(--ink)">Kerogen<tspan fill="var(--orange)">ix</tspan></text></svg></a>
+</nav>
+<main id="main" class="ofl">
+ <h1 data-k="h">No internet connection</h1>
+ <p class="serif" data-k="p">This page has not been opened on this device before, so there is no saved copy. Connect to the internet and try again.</p>
+ <button type="button" class="btn p" data-k="b">Try again</button>
+ <section id="saved" hidden><h2 data-k="l">Pages you can open now</h2><ul></ul></section>
+</main>
+<script>
+(function(){
+var S={
+ fr:{t:'Pas de connexion Internet',p:'Cette page n’a encore jamais été ouverte sur cet appareil, il n’en existe donc pas de copie. Connectez-vous à Internet, puis réessayez.',b:'Réessayer',l:'Pages que vous pouvez ouvrir maintenant'},
+ de:{t:'Keine Internetverbindung',p:'Diese Seite wurde auf diesem Gerät noch nie geöffnet, deshalb gibt es keine gespeicherte Kopie. Stelle eine Internetverbindung her und versuche es noch einmal.',b:'Noch einmal versuchen',l:'Diese Seiten kannst du jetzt öffnen'},
+ es:{t:'Sin conexión a internet',p:'Esta página no se ha abierto antes en este dispositivo, así que no hay una copia guardada. Conéctate a internet e inténtalo de nuevo.',b:'Intentar de nuevo',l:'Páginas que puedes abrir ahora'},
+ ar:{t:'لا يوجد اتصال بالإنترنت',p:'لم تُفتح هذه الصفحة على هذا الجهاز من قبل، لذلك لا توجد نسخة محفوظة منها. اتصل بالإنترنت ثم حاول مرة أخرى.',b:'حاول مرة أخرى',l:'صفحات يمكنك فتحها الآن'}};
+var m=/^\/(fr|de|es|ar)(\/|$)/.exec(location.pathname),l=m?m[1]:'en',T=S[l],d=document;
+if(T){
+ d.documentElement.lang=l;if(l==='ar')d.documentElement.dir='rtl';
+ d.title=T.t+' | Kerogenix';T.h=T.t;
+ d.querySelectorAll('[data-k]').forEach(function(e){e.textContent=T[e.getAttribute('data-k')]});
+ d.querySelector('[data-home]').href='/'+l+'/';
+}
+d.querySelector('button').addEventListener('click',function(){location.reload()});
+addEventListener('online',function(){location.reload()});
+if(!('caches' in window))return;
+/* a page's title is in its first lines: read only that far, chapters are long */
+function title(r){
+ var g=r.body.getReader(),x=new TextDecoder(),s='';
+ return g.read().then(function next(o){
+  if(o.value)s+=x.decode(o.value,{stream:true});
+  var t=/<title>([^<]*)/.exec(s);
+  if(t||o.done||s.length>2e5){g.cancel();var a=d.createElement('textarea');a.innerHTML=t?t[1]:'';return a.value.replace(/ \| Kerogenix$/,'').replace(/ — .*/,'')}
+  return g.read().then(next)});
+}
+caches.open('kx-pages-1').then(function(c){return c.keys().then(function(k){
+ return Promise.all(k.map(function(q){return c.match(q).then(title).then(function(t){return {u:q.url,t:t}})}))})
+}).then(function(L){
+ var mine=function(x){var p=/^\/(fr|de|es|ar)\//.exec(new URL(x.u).pathname);return (p?p[1]:'en')===l?0:1};
+ L=L.filter(function(x){return x.t&&!/\/stage\.html$/.test(x.u)});if(!L.length)return;
+ L.sort(function(a,b){return mine(a)-mine(b)||a.t.localeCompare(b.t,l)});
+ var ul=d.querySelector('#saved ul');
+ L.forEach(function(x){var li=d.createElement('li'),a=d.createElement('a');a.href=x.u;a.textContent=x.t;a.dir='auto';li.appendChild(a);ul.appendChild(li)});
+ d.getElementById('saved').hidden=false;
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
