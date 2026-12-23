@@ -126,13 +126,13 @@ function net(){
 /* keep opened pages for offline use */
 function offline(){
  var sw=navigator.serviceWorker;if(!sw||!G.isSecureContext)return;
- var first=!sw.controller;
- sw.register(ROOT.pathname+'sw.js',{scope:ROOT.pathname}).then(function(){return first?sw.ready:null}).then(function(reg){
-  if(!reg||!reg.active)return;
-  /* the very first page was opened before the worker existed: hand it the list of files already here */
+ sw.register(ROOT.pathname+'sw.js',{scope:ROOT.pathname}).then(function(){return sw.ready}).then(function(reg){
+  /* A page that began to load before the worker was ready did not pass through it. "Is there a worker now?" is the wrong
+     question, it may have started halfway: ask the browser whether this page came through one. If not, hand over the list. */
+  var nav=performance.getEntriesByType('navigation')[0];
   setTimeout(function(){
-   var u=performance.getEntriesByType('resource').map(function(e){return e.name});
-   reg.active.postMessage({page:location.href.split('#')[0],files:u});
+   var u=nav&&nav.workerStart>0?[]:performance.getEntriesByType('resource').map(function(e){return e.name});
+   reg.active.postMessage({page:location.href.split('#')[0],files:u}); /* already saved: nothing happens */
   },2500);
  }).catch(function(e){console.warn('Offline use is not available:',e&&e.message)});
 }

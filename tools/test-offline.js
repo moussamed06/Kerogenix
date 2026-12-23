@@ -51,6 +51,13 @@ const srv=http.createServer((q,r)=>{
  ok('it lists the saved pages: '+L.length,L.length===6&&L.every(x=>x.length>3));
  await p.locator('#saved a').first().click();await p.waitForLoadState();ok('and they open',!/connection/.test(await h1()));
 
+
+ /* the worker starts while the second page is still loading: that page must be saved too */
+ mode='on';{const c2=await b.newContext(),q=await c2.newPage();await c2.route(/^https:/,r=>r.abort());
+  const reg=()=>q.evaluate(()=>{navigator.serviceWorker.register('/sw.js')});
+  await q.goto(U+'/ai.html',{waitUntil:'commit'});await q.waitForLoadState('domcontentloaded');await reg();await q.waitForFunction(()=>navigator.serviceWorker.controller);
+  await q.waitForTimeout(3500);mode='off';await q.goto(U+'/ai.html');ok('a page the worker joined halfway is saved',!/connection/.test(await q.locator('h1').first().innerText()));await c2.close()}
+
  mode='slow';let t=Date.now();await p.goto(U+'/tools.html',{waitUntil:'domcontentloaded'});t=Date.now()-t;
  ok('very slow internet: saved copy after about 5 s ('+t+' ms)',await h1()===title&&t<8500);
  mode='on';edit=['/tools.html',/<h1>/,'<h1>NEW '];
