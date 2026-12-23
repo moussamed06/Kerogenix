@@ -21,6 +21,7 @@ describe('every route', () => {
       r.stops.forEach((n, i) => expect(r.captions.filter((c) => Math.floor(c.u + 0.15) === i).length, n).toBeGreaterThanOrEqual(2))
       for (const c of r.captions) expect(c.text.length, c.text).toBeLessThan(100); for (const t of [...r.captions, ...r.tags]) expect(t.text).not.toMatch(/\d/)
       r.captions.forEach((c, i) => { const next = r.captions[i + 1]?.u ?? r.n; expect((r.secondsAt(next) - r.secondsAt(c.u)) / c.text.split(' ').length, c.text).toBeGreaterThan(READ - 1e-6) }) // time to read
+      const pace = (t: number) => r.uAt(t + 0.05) - r.uAt(t - 0.05); for (let t = 0.2; t < r.total - 0.2; t += 0.1) expect(Math.abs(Math.log(pace(t + 0.1) / pace(t))), `${r.id} changes pace at ${t} s`).toBeLessThan(0.08) // no sudden change of speed
       for (const t of r.tags) { expect(t.to).toBeGreaterThan(t.from); if (t.note) expect(NOTES[t.note], t.text).toBeTruthy() } for (const p of r.parts) expect(NOTES[p[0]], p[0]).toBeTruthy()
     })
   })
