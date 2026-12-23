@@ -29,7 +29,7 @@ export class Early {
 
   // ---- ground --------------------------------------------------------------------------------------------------
   private ground() {
-    const X0 = -60, X1 = 290, D = 34, land = (x: number) => (x < 78 ? 0 : x < 86 ? -(x - 78) * 0.75 : x < 128 ? -6 : x < 134 ? x - 134 : 0), { rock, wall } = groundMaterials(); this.shell(rock)
+    const X0 = -152, X1 = 290, D = 34, land = (x: number) => (x < 78 ? 0 : x < 86 ? -(x - 78) * 0.75 : x < 128 ? -6 : x < 134 ? x - 134 : 0), { rock, wall } = groundMaterials(); this.shell(rock)
     const s = new THREE.Shape(); s.moveTo(X0, -36); s.lineTo(X0, 0); for (const x of [78, 86, 128, 134, X1]) s.lineTo(x, land(x)); s.lineTo(X1, -36); s.closePath()
     const g = this.mesh(new THREE.ExtrudeGeometry(s, { depth: D, bevelEnabled: false }).translate(0, 0, -D), rock); g.castShadow = false
     const half = (r: number) => this.mesh(new THREE.CylinderGeometry(r, r, 1, 40, 1, true, Math.PI / 2, Math.PI).translate(0, -0.5, 0), wall)
@@ -146,9 +146,9 @@ float chev(float x,float y){ float v=fract(y*1.5-abs(x)*2.6); return smoothstep(
     for (let i = 0; i < 220; i++) this.seeds.push([(r() * 2 - 1) * 14, r(), r(), r()])
   }
   private desert() {
-    const r = rng(5), m = this.shell(shade(new THREE.MeshStandardMaterial({ color: 0xab9271, roughness: 1 }), {}, '', ' float n=fbm(P*4.); diffuseColor.rgb*=.75+.45*n; hgt=n*.05;')), o = new THREE.Matrix4(), q = new THREE.Quaternion(), rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 1), m, 420), g = rocks.geometry.attributes.position
+    const r = rng(5), m = this.shell(shade(new THREE.MeshStandardMaterial({ color: 0xab9271, roughness: 1 }), {}, '', ' float n=fbm(P*4.); diffuseColor.rgb*=.75+.45*n; hgt=n*.05;')), o = new THREE.Matrix4(), q = new THREE.Quaternion(), rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 1), m, 620), g = rocks.geometry.attributes.position
     for (let i = 0; i < g.count; i++) { const k = 0.82 + 0.3 * Math.abs(Math.sin(g.getX(i) * 7.1 + g.getY(i) * 5.3 + g.getZ(i) * 9.7)); g.setXYZ(i, g.getX(i) * k, g.getY(i) * k * 0.7, g.getZ(i) * k) } rocks.geometry.computeVertexNormals()
-    for (let i = 0; i < 420; i++) { let x = 0, z = 0; do { x = -58 + r() * 134; z = -0.6 - r() * 33 } while ((x > -16 && x < 14 && z > -14) || (x > 0 && z > -9.6)); const s = 0.05 + 0.34 * r() ** 4; o.compose(new THREE.Vector3(x, s * 0.2, z), q.setFromEuler(new THREE.Euler(r() * 0.5, r() * 6, r() * 0.5)), new THREE.Vector3(s * (1 + r()), s, s)); rocks.setMatrixAt(i, o) }
+    for (let i = 0; i < 620; i++) { let x = 0, z = 0; do { x = i < 420 ? -58 + r() * 134 : -150 + r() * 92; z = -0.6 - r() * 33 } while ((x > -16 && x < 14 && z > -14) || (x > 0 && z > -9.6) || (x < -12 && z > -12.6 && (x > -59 || x < -101)) || (x < -83 && x > -96 && z < -9 && z > -18) || (x < -106 && z > -20)); const s = 0.05 + 0.34 * r() ** 4; o.compose(new THREE.Vector3(x, s * 0.2, z), q.setFromEuler(new THREE.Euler(r() * 0.5, r() * 6, r() * 0.5)), new THREE.Vector3(s * (1 + r()), s, s)); rocks.setMatrixAt(i, o) }
     rocks.castShadow = rocks.receiveShadow = true; this.root.add(rocks)
   }
 

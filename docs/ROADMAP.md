@@ -61,6 +61,8 @@ The Phase 0 report (`field-lab/phase0-report.md`, section "Milestones") set six 
 
 An interactive 3D journey for first-year students: one parcel of oil, nine stops, from the reservoir to a car engine. The owner's brief is in [`journey-brief.md`](journey-brief.md). **All three stages are built** (`journey-source/`; reviews: [stops 1 to 3](journey-stage2-review.md), [stops 4 to 9](journey-stage3-review.md)): nine stops in detail, the X-ray view, and shapes prepared in the background so that nothing stutters. Open: the owner's look, timing on real devices, and a check by a petroleum engineer. The brief's own order: a grey blockout of the whole route, shown to the owner; stops 1 to 3 finished, shown to the owner; then the rest. Every figure needs a source or stays out.
 
+**Gas and water routes** (requested 22 Dec 2026): at the separator the reader can follow the gas through treatment, compression, pipeline and city gate to a kitchen flame (eight stops), or the water through cleaning to an injection well (three stops). Built and reviewed ([review](journey-gas-review.md)); live since 22 Dec 2026. The story now slows down where a caption needs more time to be read. Open: a petroleum engineer's check.
+
 The website page is **live** since 22 Dec 2026: `journey/` (3D journey, the nine stops in words, 46 equipment notes, sources), with a menu entry and a sources link in five languages. The page itself is in English, like the Field Lab.
 
 ### University PDF (requested 21 Dec 2026)

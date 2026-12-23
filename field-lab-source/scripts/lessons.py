@@ -310,7 +310,7 @@ def page(name, title, desc, body, paper=True):
 </html>
 '''
 def lesson(l, key):
-    url = f'{SITE.replace("https://", "")}/field-lab/' + (f'?tour={l["tour"]}' if l['tour'] else '?call=1')
+    url = f'{SITE.replace("https://www.", "")}/field-lab/' + (f'?tour={l["tour"]}' if l['tour'] else '?call=1')
     o, q = [], 0
     for p in l['parts']:
         if p[0] == 'h': o.append(f'<h2>{p[1]}</h2>')
