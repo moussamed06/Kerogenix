@@ -1,6 +1,6 @@
-# Four teasers
+# Eight teasers
 
-Four vertical films, 1080 x 1920 at 60 fps, each with its own look and its own track. Every cut sits on the beat of its music.
+Eight vertical films, 1080 x 1920 at 60 fps, each with its own look and its own track. Every cut sits on the beat of its music.
 
 | File | Subject | Look | Music |
 |---|---|---|---|
@@ -8,14 +8,26 @@ Four vertical films, 1080 x 1920 at 60 fps, each with its own look and its own t
 | `kerogenix-2-it-is-all-text` | The Code page | Shapes built from characters of the site's own source | Jungle, 174 bpm |
 | `kerogenix-3-play` | Glossary, calculators, PetroBowl, exam | Three-ink riso print, slightly out of register | Jersey club, 140 bpm |
 | `kerogenix-4-one-drop` | The oil journey | Black liquid with a thin-film rainbow, ray marched | Industrial techno, 150 bpm |
+| `kerogenix-5-crash-test` | The code and its 548 tests | A crash lab: real pages of the site hit by a steel ball | Industrial bass, 140 bpm |
+| `kerogenix-6-never-dinosaurs` | Kerogen, and where the name comes from | Cyanotype print that turns amber as the rock heats | Psytrance, 145 bpm |
+| `kerogenix-7-departures` | Leading Countries | Airport flap board and a globe of light | Baile funk, 130 bpm |
+| `kerogenix-8-the-kick` | Well control, the journey | Ink and brush comic, red only for gas and danger | Taiko and trap metal, 155 bpm |
 
 ## How they are made
 
 - `engine.js`: easing, camera, point renderer with motion blur, and the finishing effects (bloom, whip pans, RGB split, grain).
-- `f1.js` to `f4.js`: one film each. A frame depends only on its time, so any frame can be drawn alone.
-- `syn.py`: a small synthesiser. `m1.py` to `m4.py`: one track each. Every sound is calculated, so there are no samples to license.
+- `f1.js` to `f8.js`: one film each. A frame depends only on its time, so any frame can be drawn alone.
+- `syn.py`: a small synthesiser. `m1.py` to `m8.py`: one track each. Every sound is calculated, so there are no samples to license.
 - `data.json`: Volve reservoir surface, well paths, gamma-ray log and monthly oil, reduced from the Field Lab data.
 - `src.txt`: pieces of the site's source, used as the letters in film 2.
+- `pg/`: screenshots of the site, broken in film 5 (`shots.js` takes them again).
+- `world.json`: land and country outlines for film 7.
+
+## Figures
+
+- Film 5: 548 automatic tests passed on 24 December 2026 (280 Field Lab, 54 journey, 119 calculation workspace, 95 data programs; 19 more were skipped). The site is broken only in the picture.
+- Film 6: oil begins near 100 °C and peaks near 120 °C, the convention used in the book. Most oil comes from small sea life, not from dinosaurs.
+- Film 7: oil and liquids production in 2024 and world demand in 2025, Energy Institute, as on the Leading Countries page.
 
 ## Rebuild
 
@@ -30,4 +42,4 @@ sh mux.sh 1 kerogenix-1-three-kilometres   # film with sound -> out/
 
 ## Credits
 
-Volve data: Equinor and the former Volve licence partners. Fonts: Michroma, Syncopate, Unbounded, Pixelify Sans, Silkscreen, VT323, Space Mono, Dela Gothic One, Bowlby One, Lalezar and Instrument Serif, all under the SIL Open Font License. Design and direction: Moussa Mohamed Sid'Ahmed.
+Volve data: Equinor and the former Volve licence partners. Fonts: Michroma, Syncopate, Unbounded, Pixelify Sans, Silkscreen, VT323, Space Mono, Dela Gothic One, Bowlby One, Lalezar, Instrument Serif, Big Shoulders Display, IBM Plex Mono, Abril Fatface, La Belle Aurore, B612 Mono, Knewave and Barlow Condensed, under the SIL Open Font License; Rock Salt, under the Apache License 2.0. Map: Natural Earth, public domain. Design and direction: Moussa Mohamed Sid'Ahmed.

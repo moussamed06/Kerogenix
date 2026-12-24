@@ -7,7 +7,7 @@ const ramp=(t,hold=.18)=>{t=cl(t);const a=.36,b=.64;return t<a?(1-Math.pow(1-t/a
 const hs=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}, rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mk=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const cv=document.getElementById('c'),X=cv.getContext('2d',{willReadFrequently:true});cv.width=W;cv.height=H;
-const T1=mk(),x1=T1.getContext('2d'),T2=mk(),x2=T2.getContext('2d'),T3=mk(270,480),x3=T3.getContext('2d');
+const T1=mk(),x1=T1.getContext('2d',{willReadFrequently:true}),T2=mk(),x2=T2.getContext('2d'),T3=mk(270,480),x3=T3.getContext('2d');
 const G=[0,1,2,3].map(k=>{const c=mk(540,960),x=c.getContext('2d'),d=x.createImageData(540,960),r=rnd(k+9);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c});
 // ---- light: additive floating-point points with real motion blur and depth of field
 const L=new Float32Array(W*H*3),I=new ImageData(W,H),TM=new Uint8ClampedArray(4097);for(let i=0;i<4097;i++){const v=i/4096*8;TM[i]=255*Math.pow(1-Math.exp(-v),1/1.9)}
