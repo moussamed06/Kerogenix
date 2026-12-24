@@ -4,10 +4,10 @@ Four vertical films, 1080 x 1920 at 60 fps, each with its own look and its own t
 
 | File | Subject | Look | Music |
 |---|---|---|---|
-| `1-three-kilometres` | Digital Field Lab | Points of light on black, red and violet | Phonk, 160 bpm |
-| `2-it-is-all-text` | The Code page | Shapes built from characters of the site's own source | Jungle, 174 bpm |
-| `3-play` | Glossary, calculators, PetroBowl, exam | Three-ink riso print, slightly out of register | Jersey club, 140 bpm |
-| `4-one-drop` | The oil journey | Black liquid with a thin-film rainbow, ray marched | Industrial techno, 150 bpm |
+| `kerogenix-1-three-kilometres` | Digital Field Lab | Points of light on black, red and violet | Phonk, 160 bpm |
+| `kerogenix-2-it-is-all-text` | The Code page | Shapes built from characters of the site's own source | Jungle, 174 bpm |
+| `kerogenix-3-play` | Glossary, calculators, PetroBowl, exam | Three-ink riso print, slightly out of register | Jersey club, 140 bpm |
+| `kerogenix-4-one-drop` | The oil journey | Black liquid with a thin-film rainbow, ray marched | Industrial techno, 150 bpm |
 
 ## How they are made
 
@@ -25,7 +25,7 @@ Needs Node with Playwright and Chromium, Python with numpy and scipy, and ffmpeg
 node r.js 1 still 3.2,7.6   # single frames, to check a change
 node r.js 1 all             # silent film -> v1.mp4
 python3 m1.py               # track -> m1.wav
-sh mux.sh 1 1-three-kilometres   # film with sound -> out/
+sh mux.sh 1 kerogenix-1-three-kilometres   # film with sound -> out/
 ```
 
 ## Credits
