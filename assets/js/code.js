@@ -1,4 +1,4 @@
-/* Sheet 03A · The code (code.html). Decode effect, tool wall, notes on the samples, live parts and quiz.
+/* Sheet 03A · The code (code.html). Decode effect, seismic model, layers of tools, notes on the samples, live parts and quiz.
    Without JavaScript every explanation is still on the page, one below the other. */
 (function(){
 'use strict';
@@ -7,80 +7,88 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(x,f){var b=el('button','',x);b.type='button';b.onclick=f;return b}
 
-/* ---- decode: letters appear from left to right out of signs. The text stays in place and readable for screen readers. */
+/* ---- decode: a wave runs through the headline. Raw signal goes in, letters come out. The text stays readable for screen readers. */
 var SIGNS='<>/{}[]()=+*#01;:_%&$';
+function sign(){return SIGNS[Math.random()*SIGNS.length|0]}
 function decode(h){
  if(calm||h._d)return;h._d=1;
- var text=h.textContent,kept=[].slice.call(h.childNodes),cells=[],t0=0;h.setAttribute('aria-label',text);h.textContent='';
+ var text=h.textContent,html=h.innerHTML,cells=[],t0=0;h.setAttribute('aria-label',text);h.textContent='';
  text.split(' ').forEach(function(w,i){
   if(i)h.append(' ');var s=el('span','dw');s.setAttribute('aria-hidden','true');
-  w.split('').forEach(function(ch){var c=el('span','dc',ch);c.dataset.g=SIGNS[Math.random()*SIGNS.length|0];s.append(c);cells.push(c)});h.append(s)});
- var each=Math.min(55,900/cells.length),last=0;
+  w.split('').forEach(function(ch){var c=el('span','dc',ch);c.dataset.g=sign();s.append(c);cells.push(c)});h.append(s)});
+ var each=Math.min(42,1000/cells.length),last=0;
  requestAnimationFrame(function f(t){
-  t0=t0||t;var n=Math.floor((t-t0-250)/each),swap=t-last>55;if(swap)last=t;
-  cells.forEach(function(c,i){if(i<=n){if(c.className){c.className='';delete c.dataset.g}}else if(swap)c.dataset.g=SIGNS[Math.random()*SIGNS.length|0]});
-  if(n<cells.length-1)requestAnimationFrame(f);else{h.replaceChildren.apply(h,kept);h.removeAttribute('aria-label');h._d=0}
+  t0=t0||t;var T=t-t0-150,swap=t-last>60,left=0;if(swap)last=t;
+  cells.forEach(function(c,i){
+   var a=T-i*each,w=Math.exp(-Math.abs(a)/170)*Math.sin(a/48);
+   c.style.setProperty('--y',(w*.42).toFixed(3)+'em');
+   if(a<0){left++;if(swap)c.dataset.g=sign();c.dataset.p=w>0?1:0}
+   else if(c.dataset.g){delete c.dataset.g}
+   if(a<700)left++});
+  if(left)requestAnimationFrame(f);else{h.innerHTML=html;h.removeAttribute('aria-label');h._d=0}
  });
 }
 
-/* ---- progress along the top */
-function bar(){var b=$('#cg-bar'),wait=0;function set(){wait=0;var h=D.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
- addEventListener('scroll',function(){if(!wait)wait=requestAnimationFrame(set)},{passive:true});addEventListener('resize',set);set()}
+/* ---- the seismic model: characters of our own files as reflections */
+var TEXT;
+function read(){TEXT= $$('.layer').map(function(l){return $$('.src li:not(.cut) span',l).map(function(x){return x.textContent}).join('').replace(/\s+/g,'')||'code'})}
+function ink(){var p=el('i');p.style.display='none';D.body.append(p);
+ function col(n){p.style.color='var('+n+')';return getComputedStyle(p).color}
+ var o={pos:'#ff5600',neg:col('--blue'),ink:col('--ink'),fill:col('--bg'),text:TEXT};p.remove();return o}
+var redraw=[];
+new MutationObserver(function(){redraw.forEach(function(f){f()})}).observe(D.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){redraw.forEach(function(f){f()})});
 
-/* ---- the hero: deviated wells going down, one reaching its target */
-function wells(){
- var c=$('#wells'),g=c.getContext('2d'),W,H,P,T=0,on=true,raf=0;
- function make(){
-  var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);P=[];
-  var n=W<700?5:9;for(var i=0;i<n;i++){
-   var x=W*(i+.5)/n-(i===n-1?W*.03:0),kick=H*(.12+.3*((i*37)%10)/10),side=i===n-1?-.35:i%2?1:-1,out=W/n*(1+((i*53)%10)/9),p=[];
-   for(var k=0;k<=70;k++){var y=H*(.92-.25*((i*29)%10)/10)*k/70,u=Math.max(0,(y-kick)/(H-kick));p.push([x+side*out*u*u*1.6,y])}
-   P.push({p:p,lag:i*.5,hit:i===n-1})}
- }
- function draw(){
-  g.clearRect(0,0,W,H);P.forEach(function(w){
-   var a=calm?1:Math.max(0,Math.min(1,(T-w.lag)/5)),m=Math.floor(a*70);if(m<1)return;
-   g.beginPath();w.p.slice(0,m+1).forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});
-   g.strokeStyle='rgba(124,130,255,.24)';g.lineWidth=1.2;g.stroke();
-   for(var i=14;i<=m;i+=14){g.fillStyle='rgba(138,144,255,.55)';g.fillRect(w.p[i][0]-1.5,w.p[i][1]-1.5,3,3)}
-   var e=w.p[m];if(a<1||w.hit){g.fillStyle=w.hit?'#ff5600':'#8a90ff';g.beginPath();g.arc(e[0],e[1],w.hit?4:2.5,0,7);g.fill()}
-   if(w.hit&&a===1){g.strokeStyle='rgba(255,86,0,'+(calm?.6:.35+.3*Math.sin(T*2))+')';g.beginPath();g.arc(e[0],e[1],11,0,7);g.stroke()}
-  })
- }
- var last=0;function tick(t){raf=0;if(!on)return;T+=Math.min(.05,(t-last)/1000);last=t;draw();raf=requestAnimationFrame(tick)}
- make();draw();new ResizeObserver(function(){make();draw()}).observe(c);
- if(!calm)new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}}).observe(c);
+function model(){
+ var c=$('#model'),g=c.getContext('2d'),s={yaw:.62,cut:0},on=-1,noise=calm?0:1,W,H,hit,col=ink(),seen=true,held=false,sway=0,cut=$('#cut'),keys=$$('#key a');
+ function shoot(){s.faces=Seis.faces(Object.assign({cols:W<560?66:84,cell:W<560?11:14,noise:noise,seed:Math.random()*9,on:on,cut:s.cut},col));s.ink=col.ink}
+ function draw(){g.setTransform(1,0,0,1,0,0);var d=Math.min(devicePixelRatio||1,2);g.scale(d,d);hit=Seis.cube(g,W,H,s)}
+ function size(){W=c.clientWidth;H=c.clientHeight;if(!W)return;var d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;shoot();draw()}
+ function focus(i){if(i===on)return;on=i;keys.forEach(function(k,n){k.classList.toggle('on',n===i)});shoot();draw()}
+ size();new ResizeObserver(size).observe(c);redraw.push(function(){col=ink();shoot();draw()});
+ D.fonts&&D.fonts.ready.then(function(){shoot();draw()});
+ /* processing: the raw recording becomes an image */
+ function process(){if(calm)return;var t0=0,last=0;noise=1;requestAnimationFrame(function f(t){t0=t0||t;if(t-last>85){last=t;noise=Math.max(0,1-(t-t0-300)/1500);noise=Math.min(1,noise);shoot();draw()}if(noise>0)requestAnimationFrame(f)})}
+ process();$('#again').onclick=function(){if(calm){noise=noise?0:1;shoot();draw()}else process()};
+ cut.oninput=function(){s.cut=cut.value/100;shoot();draw()};
+ var x0=0,y0=0,moved=0;
+ c.onpointerdown=function(e){held=true;x0=e.clientX;moved=0;c.setPointerCapture(e.pointerId)};
+ c.onpointermove=function(e){
+  if(held){moved+=Math.abs(e.clientX-x0);s.yaw=Math.max(.12,Math.min(1.42,s.yaw+(e.clientX-x0)/220));x0=e.clientX;draw()}
+  else if(e.pointerType==='mouse'){var r=c.getBoundingClientRect(),i=hit(e.clientX-r.left,e.clientY-r.top);c.style.cursor=i<0?'grab':'pointer';focus(i)}};
+ c.onpointerup=function(e){if(held&&moved<6){var r=c.getBoundingClientRect(),i=hit(e.clientX-r.left,e.clientY-r.top);if(i>=0){focus(i);keys[i].click()}}held=false};
+ c.onpointercancel=function(){held=false};c.onpointerleave=function(){if(!held)focus(-1)};
+ keys.forEach(function(k,i){k.onmouseenter=k.onfocus=function(){focus(i)};k.onmouseleave=k.onblur=function(){focus(-1)}});
+}
+/* each layer, cut out of the same model */
+function strips(){
+ $$('.layer').forEach(function(l,i){var c=$('.cutout',l),box=$('.sec',l),done=0;
+  function go(){var w=box.clientWidth,k=w<600?7:10,cols=Math.floor(w/k),img=Seis.strip(cols,w<600?14:15,i,Object.assign({cell:k*2,noise:0,on:-1},ink(),{fill:null}));c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0)}
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();done=1;(D.fonts?D.fonts.ready:Promise.resolve()).then(go)}},{rootMargin:'400px'}).observe(box);
+  var W=box.clientWidth;addEventListener('resize',function(){if(done&&box.clientWidth!==W){W=box.clientWidth;go()}});redraw.push(function(){if(done)go()})});
 }
 
-/* ---- the steps of opening a page */
-function trip(){
- var L=$$('#trip li');function open(i){L.forEach(function(l,k){l.classList.toggle('on',k===i);$('button',l).setAttribute('aria-expanded',String(k===i||innerWidth>900))})}
- L.forEach(function(l,i){$('button',l).onclick=function(){open(i)}});open(0);addEventListener('resize',function(){open(Math.max(0,L.findIndex(function(l){return l.classList.contains('on')})))});
-}
-
-/* ---- the wall and its stage */
-var GROUPS=[['','All'],['page','The page'],['app','Apps and 3D'],['data','Data'],['build','Build and test'],['media','Book, film, checks']];
-function wall(){
- var stage=$('#stage'),tiles=$$('#wall .tile'),arts=$$('.tool',stage),chips=$('#chips');
+/* ---- the layers: a tool opens inside its own layer */
+function layers(){
+ var tools=$$('.names a'),arts=$$('.tool');
  function show(id,go){
   var a=D.getElementById(id);if(!a||!a.classList.contains('tool'))return false;
   arts.forEach(function(x){x.classList.toggle('on',x===a)});
-  tiles.forEach(function(t){if(t.dataset.id===id)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+  tools.forEach(function(t){if(t.dataset.id===id)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+  $$('.layer').forEach(function(l){var n=$$('.names a',l),i=n.findIndex(function(t){return t.dataset.id===id});l.classList.toggle('has',i>=0);if(i>=0)$('.sec',l).style.setProperty('--at',(i+.5)/n.length)});
   live(a);if(go){a.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});a.focus({preventScroll:true});decode($('h3',a))}
   return true;
  }
- function filter(g){tiles.forEach(function(t){t.hidden=!!g&&t.dataset.g!==g});$$('button',chips).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.g===g))})}
- GROUPS.forEach(function(g){var b=btn(g[1],function(){filter(g[0])});b.dataset.g=g[0];chips.append(b)});filter('');
  arts.forEach(function(a,i){
-  var s=el('div','step'),L=arts[(i+arts.length-1)%arts.length],N=arts[(i+1)%arts.length];
-  [['← '+$('h3',L).textContent,L],['All tools',null],[$('h3',N).textContent+' →',N]].forEach(function(q){var k=el('a','b',q[0]);k.href=q[1]?'#'+q[1].id:'#toolchain';s.append(k)});a.append(s);
+  var s=el('p','step'),L=arts[(i+arts.length-1)%arts.length],N=arts[(i+1)%arts.length];
+  [['← '+$('h3',L).textContent,L],[$('h3',N).textContent+' →',N]].forEach(function(q){var k=el('a','',q[0]);k.href='#'+q[1].id;s.append(k)});a.append(s);
   /* a note lights its lines, a line lights its note */
   var notes=$$('.notes button',a),lines=$$('.src li',a);
   function light(b){notes.forEach(function(x){x.classList.toggle('on',x===b)});lines.forEach(function(l,k){l.classList.toggle('hl',!!b&&k+1>=+b.dataset.a&&k+1<=+b.dataset.b)})}
   notes.forEach(function(b){b.onmouseenter=b.onfocus=b.onclick=function(){light(b)}});
   lines.forEach(function(l,k){l.onmouseenter=l.onclick=function(){light(notes.find(function(b){return k+1>=+b.dataset.a&&k+1<=+b.dataset.b})||null)}});
  });
- stage.classList.add('live');
+ $('#layers').classList.add('live');
  var first=location.hash.slice(1);if(!show(first,!!first))show('html');
  addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
  /* a second tap on the same link does not change the address, so it is handled here */
@@ -187,7 +195,7 @@ function quiz(){
 }
 
 D.addEventListener('DOMContentLoaded',function(){
- bar();wells();trip();wall();lab();quiz();
+ read();layers();model();strips();lab();quiz();
  var io=new IntersectionObserver(function(L){L.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);decode(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
  (D.fonts?D.fonts.ready:Promise.resolve()).then(function(){$$('[data-decode]').forEach(function(h){io.observe(h)})});
 });

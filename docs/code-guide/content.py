@@ -39,7 +39,7 @@ T('css', 'CSS', 'page', 'css', 'Language', 'The look of a page.',
 …
 .btn.p{background:var(--ink);color:var(--bg)}
 ''', [(1, 1, 'The page supports a light and a dark theme.'), (3, 3, 'A named colour, called a variable: near-black on light, near-white on dark.'), (5, 5, 'Our orange. In the drawings it always marks the target.'), (7, 7, 'The main button uses the names, so it follows the theme by itself.')],
-  [('Any page: try the flame and drop switch', 'index.html')], 'https://developer.mozilla.org/en-US/docs/Web/CSS', 'css')
+  [('Theme switch, on any page', 'index.html')], 'https://developer.mozilla.org/en-US/docs/Web/CSS', 'css')
 T('js', 'JavaScript', 'page', 'javascript', 'Language', 'The behaviour of a page.',
   'JavaScript is the programming language that browsers run. It reacts to clicks and typing, calculates, and changes the page without loading it again.',
   'Menus, search, forms, games, charts, and whole applications inside a browser tab.',
@@ -143,7 +143,7 @@ return <mesh geometry={geom}
 T('glsl', 'GLSL shaders', 'app', 'webgl', 'Language', 'Small programs for the graphics chip.',
   'GLSL is the language of shaders. A vertex shader places every corner of a shape. A fragment shader colours every pixel. The chip runs thousands of them side by side.',
   'Water, light, smoke, and data coloured directly on a 3D surface.',
-  'The sea in the Field Lab moves in a shader. So do the rock textures of the journey.',
+  'The sea in the Field Lab moves in a shader. On the web page of this guide, another one flies thousands of characters of the page’s own source into place.',
   'field-lab-source/src/scene/Objects.tsx', '''
 float h(vec2 p){ return sin(p.x*0.012+uTime*0.6)*0.9
   + sin(p.y*0.017-uTime*0.45)*0.7
