@@ -41,7 +41,7 @@ def bench(B, keys, k, unit, **kw):
     d = sorted([(n, B[i][k]) for n, i in keys], key=lambda x: x[1]); return bars(d, max(x[1] for x in d) * 1.05, unit, hi=('Kerogenix',), rh=20, w=300, lab=104, **kw)
 
 def rivals(B):
-    opener(3, 'd30', 'The competition', 'Fourteen other ways to learn the same subject, from free to several thousand dollars.', 'wh', 'c3')
+    opener(4, 'd30', 'The competition', 'Fourteen other ways to learn the same subject, from free to several thousand dollars.', 'wh', 'c4')
     pg(T('Fourteen alternatives in five groups.', '', 'A student does not choose between websites only. A video, a paid course and a phone app all compete for the same evening.') +
        table(['Group', 'Who', 'What they do best', 'Price to a student'], [
         ['Free learning platforms', 'Oil &amp; Gas Library [16]<br>PetroPrep [17]<br>PetroQube [18]', 'Teach step by step, with simulators, questions or calculators', 'Free'],

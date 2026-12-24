@@ -101,3 +101,5 @@ p+ul{margin-top:1.8mm}
 .cv .logo{display:block;width:84mm;height:auto}.cv .logo .tag{fill:#4d3d30}.dark .cv .logo .tag{fill:#c5c8ec}.cover .cv{top:14mm}.cover .cv h1{margin-top:7mm}.cover .cv .sub{margin-top:4.5mm}.cover .cv .date{margin-top:4mm}
 .qr{position:absolute;right:0;top:0;width:38mm;height:38mm;border-radius:1.6mm}.end h1{max-width:115mm}
 .cv .logo{overflow:visible}
+.top img{object-position:50% 0}
+.srcp .src{font-size:8.1pt;line-height:1.22}.srcp .src li{margin-bottom:.8mm}

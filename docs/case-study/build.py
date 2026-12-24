@@ -1,7 +1,7 @@
 """python3 docs/case-study/build.py  ->  study.html and study-dark.html (then: node make.mjs [dark] -> PDF)"""
 import os, re, json, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
-import lib, part1, part2, part3, part4
+import lib, part1, part2, part3, part4, part5
 def langs():
     U = re.findall('<loc>https://www.kerogenix.site/(.*?)</loc>', open(os.path.join(ROOT, 'sitemap.xml')).read())
     assert len(U) == 239, len(U)
@@ -13,7 +13,7 @@ def langs():
     out = [[g] + [v or '&ndash;' for v in r] for g, r in rows.items()]
     return out + [['<b>Total</b>'] + [f'<b>{sum(r[i] for r in rows.values())}</b>' for i in range(5)]]
 B = json.load(open(os.path.join(HERE, 'bench.json')))
-part1.cover(); part1.front(); part1.need(); part2.product(langs()); part3.rivals(B); part4.position()
+part1.cover(); part1.front(); part1.need(); part2.product(langs()); part5.build(); part3.rivals(B); part4.position()
 N = len(lib.PAGES); where = {}
 for i, (b, c, k, d) in enumerate(lib.PAGES):
     if d: where[d] = i + 1

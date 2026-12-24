@@ -15,7 +15,7 @@ def posmap():
         s += f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="{8 if k else 6}" fill="{"#ff5600" if k else "#0007cb"}" stroke="#fffdf8" stroke-width="2"/><text x="{X(x)+dx:.1f}" y="{Y(y)+dy:.1f}" text-anchor="{a}" class="l{" b" if k else ""}">{n}</text>'
     return f'<svg class="ch map2" viewBox="0 0 {W} {H}" role="img">{s}</svg>'
 def gantt():
-    R = [('Host logos and fonts on the site', 0, 1), ('Lighter home page, under 1 MB', 0, 2), ('Expert review, first 100 terms and all calculators', 1, 4), ('French and Arabic language review', 1, 4), ('Translate four lesson sheets', 2, 4), ('Prepare the pilot with one lecturer', 2, 4), ('Six-week pilot', 4, 6), ('Publish the result', 6, 7), ('Field Lab in French and Arabic', 6, 9), ('Second class, or a partner site', 8, 11), ('Yearly review: continue, change or stop', 11, 12)]
+    R = [('Host logos and fonts on the site', 0, 1), ('Lighter home page, under 1 MB', 0, 2), ('Licence, introduction and link for the public code', 0, 1), ('Expert review, first 100 terms and all calculators', 1, 4), ('French and Arabic language review', 1, 4), ('Translate four lesson sheets', 2, 4), ('Prepare the pilot with one lecturer', 2, 4), ('Six-week pilot', 4, 6), ('Publish the result', 6, 7), ('Field Lab in French and Arabic', 6, 9), ('Second class, or a partner site', 8, 11), ('Yearly review: continue, change or stop', 11, 12)]
     W, L, h = 660, 292, 24; u = (W - L) / 12
     s = ''.join(f'<text x="{L+(i+.5)*u:.0f}" y="12" text-anchor="middle" class="t">{i+1}</text><path d="M{L+i*u:.1f} 20V{20+len(R)*h}" class="gr"/>' for i in range(12))
     for i, (n, a, b) in enumerate(R):
@@ -50,10 +50,13 @@ SRC = [
  ('Oilfield Basics', 'https://www.oilfieldbasics.com/'), ('Uptainers, courses', 'https://www.uptainers.com/courses.php'),
  ('SPE, student membership (search extract)', 'https://www.spe.org/join/'),
  ('Equinor, Volve data sharing', 'https://www.equinor.com/energy/volve-data-sharing'),
- ('Examples of other work on Volve data', 'https://github.com/AndrzejTunkiel/VolveDataExploration')]
+ ('Examples of other work on Volve data', 'https://github.com/AndrzejTunkiel/VolveDataExploration'),
+ ('Kerogenix, The code behind Kerogenix, counted 24 December 2026', 'https://www.kerogenix.site/code'),
+ ('Kerogenix, public repository on GitHub, read 24 December 2026', 'https://github.com/moussamed06/kerogenix'),
+ ('GitHub Docs, Licensing a repository', 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository')]
 
 def position():
-    opener(4, 'd62', 'The position', 'Where Kerogenix stands, what it should refuse to do, and what to do next.', 'ink o4', 'c4')
+    opener(5, 'd62', 'The position', 'Where Kerogenix stands, what it should refuse to do, and what to do next.', 'ink o4', 'c5')
     pg(T('Broad, in more languages.', 'Not the deepest in any one part.') + '<h2>Breadth and languages, seven comparable sites</h2>' + posmap() +
        '<p class="note">Breadth is the sum of the learning, practice and seeing rows of the feature table: 1 for found, 0.5 for in part. Languages are counted on the site; Kerogenix has some pages in English only. This map measures range, not quality, and we chose the rows.</p>' +
        row('<h3>Ahead</h3><ul><li>One path from an idea to a test: read it, see it, practise it, check it.</li><li>A real field with guided exercises.</li><li>A full textbook beside the tools.</li><li>Team practice for PetroBowl.</li><li>Pages that reopen offline, and no account.</li></ul>',
@@ -61,7 +64,7 @@ def position():
            '<h3>Behind</h3><ul><li>Video lectures: none, against 133.</li><li>Questions: 263 in all, against 2,702.</li><li>Calculators: 10, against 101.</li><li>Certificates: none.</li><li>Known audience and reviewers: none.</li></ul>') +
        '<p class="note">263 questions: 193 in the mock exam (127 definitions, 56 short answers, 10 calculations) and 70 for PetroBowl.</p>', C)
     sw = [('Strengths', 's', ['Range of tools that share one vocabulary', 'Real field data, with sources on the page', 'Five languages, Arabic laid out properly', 'Works offline; no account, no advertising', 'Low running cost: the pages are static files']),
-          ('Weaknesses', 'w', ['No outside expert has checked it', 'No measured audience or learning result', 'Best tools are in English only', 'Heavy home page; logos loaded from other sites', 'Depends on very few people']),
+          ('Weaknesses', 'w', ['No outside expert has checked it', 'No measured audience or learning result', 'Best tools are in English only', 'Heavy home page; logos loaded from other sites', 'Depends on very few people; public code has no licence']),
           ('Opportunities', 'o', ['28,600 SPE student members in Africa, the Middle East and North Africa', 'New producers with training plans', 'Universities that need free practice material', 'Partners with video but without field data', 'PetroBowl teams looking for practice']),
           ('Threats', 't', ['Free rivals growing quickly', 'General AI assistants that answer any question', 'Fewer petroleum students when prices fall', 'One serious technical error, shared widely', 'Rules on the use of logos and data'])]
     pg(T('Four sides of the same project.') + '<div class="swot">' + ''.join(f'<section class="{c}"><h2>{h}</h2><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for h, c, L in sw) + '</div>' +
@@ -117,6 +120,6 @@ def position():
            '<h3>What must stay true</h3><ul><li>Students never pay and never see advertising.</li><li>A sponsor never edits content.</li><li>Everything open today stays open.</li><li>Data licences are respected, above all the rule not to sell the Volve data.</li></ul><p>The first year needs time and expertise more than money.</p>') +
        '<p class="state small">We ask for three things: <em>one&nbsp;reviewer</em>, <em>one&nbsp;class</em>, and <em>six&nbsp;weeks</em>.</p>', C)
     def lst(a, b): return f'<ol class="src" start="{a+1}">' + ''.join(f'<li id="s{i+1}"><b>{n}</b><a href="{u}">{u.replace("https://", "").replace("www.", "")[:74] + ("&hellip;" if len(u) > 86 else "")}</a></li>' for i, (n, u) in list(enumerate(SRC))[a:b]) + '</ol>'
-    pg(T('Sources.', 'Read between 23 and 24 December 2026.') + row(lst(0, 15), lst(15, 34)) +
+    pg(T('Sources.', 'Read between 23 and 24 December 2026.') + row(lst(0, 17), lst(17, 37)) +
        '<p class="note">SPE student fees come from a search extract, because the page refused automated visits. Everything said about Kerogenix comes from our own tests on the live site and from its source code. Names of companies, societies and sites belong to their owners. They are used here only to identify them. None of them has reviewed or approved this study. PetroBowl is a trademark of the Society of Petroleum Engineers. Volve data: Equinor and the former Volve licence partners.</p>', 'Sources', 'srcp', id='src')
     pg('<img class="bleed" src="img/n97.jpg" alt=""><div class="cv end"><img class="qr" src="qr.svg" alt="QR code that opens www.kerogenix.site"><h1>See it for yourself.</h1><p class="sub"><a href="https://www.kerogenix.site">www.kerogenix.site</a><br>Free, open, no account.</p><p class="date">Moussa Mohamed Sid&rsquo;Ahmed</p></div>', cls='full back')

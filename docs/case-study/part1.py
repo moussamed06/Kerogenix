@@ -12,7 +12,7 @@ def opener(n, img, title, text, cls='', id=''):
     pg(f'<img class="bleed" src="img/{img}.jpg" alt=""><div class="op"><p class="n">{n}</p><h1>{title}</h1><p>{text}</p></div>', cls='full open ' + cls, id=id)
 
 def front():
-    toc = [('The study in one page', 'sum'), ('How it was done', 'meth'), ('1&ensp;The need', 'c1'), ('2&ensp;The product, tested', 'c2'), ('3&ensp;The competition', 'c3'), ('4&ensp;The position', 'c4'), ('Sources', 'src')]
+    toc = [('The study in one page', 'sum'), ('How it was done', 'meth'), ('1&ensp;The need', 'c1'), ('2&ensp;The product, tested', 'c2'), ('3&ensp;The construction', 'c3'), ('4&ensp;The competition', 'c4'), ('5&ensp;The position', 'c5'), ('Sources', 'src')]
     pg(T('Contents') + '<nav class="toc">' + ''.join(f'<a href="#{i}"><span>{t}</span><b data-ref="{i}"></b></a>' for t, i in toc) + '</nav>' +
        '<div class="author"><img src="img/author.jpg" alt="Portrait of Moussa Mohamed Sid&rsquo;Ahmed"><div><p class="nm">Moussa Mohamed Sid&rsquo;Ahmed</p><p>Creator of Kerogenix and author of this study</p></div></div>' +
        '<div class="foot2">' + row(
@@ -22,9 +22,9 @@ def front():
        facts(('239', 'public pages, all opened on a phone-sized screen'), ('5', 'languages: English, French, Arabic, German, Spanish'), ('31', 'functions tested, all working'), ('14', 'alternatives studied')) +
        row('<h3>What we found</h3>' + '<ul>' + ''.join(f'<li>{x}</li>' for x in [
         '<b>The audience is real and is not where the industry is.</b> Africa holds 28% of the student members of the Society of Petroleum Engineers (SPE) but 10% of its professional members. [1]',
-        '<b>Two free rivals are close.</b> Oil &amp; Gas Library teaches in Arabic, French and English. PetroPrep has 133 video lectures and 2,702 questions. Both are better than Kerogenix at something students want.',
+        '<b>Two free rivals are close.</b> Oil &amp; Gas Library teaches in Arabic, French and English. PetroPrep has 133 video lectures and 2,702 questions.',
         '<b>Kerogenix still has a place of its own.</b> Among the seven sites we compared feature by feature, we found a full field built from published data, a 510-page textbook, PetroBowl practice for two teams and pages that open offline only here. (Offline use was checked on five of the seven.)',
-        '<b>Its largest weakness is trust, not technology.</b> No petroleum engineer has yet reviewed the content, and no class has yet used it.']) + '</ul>',
+        '<b>Its largest weakness is trust, not technology.</b> No petroleum engineer has yet reviewed the content, and no class has yet used it. The code is public, but has no licence.']) + '</ul>',
         '<h3>What we recommend</h3>' + '<ol>' + ''.join(f'<li>{x}</li>' for x in [
         '<b>Get the content reviewed</b> by a petroleum engineer and a native speaker of each main language.',
         '<b>Test it with one class</b> for six weeks and publish the result, good or bad.',
@@ -39,7 +39,8 @@ def front():
         ['Function tests', 'Each function was used and its result checked: a value typed in, a card turned, an exam handed in', '31 functions'],
         ['Accessibility', 'An automated checker (axe-core, WCAG 2.1 A and AA rules) was run on eight kinds of page', '8 pages'],
         ['Rivals', 'Each site was opened, read and, where possible, measured with the same script and the same phone screen', '14 alternatives, 12 home pages measured'],
-        ['Reading', 'Membership, access, job and learning figures were taken from their publishers', '34 numbered sources']], cols=[17, 55, 28]) +
+        ['Construction', 'The public repository was read, its history counted, and its tests run on a clean copy', '2,499 files, 548 tests'],
+        ['Reading', 'Membership, access, job and learning figures were taken from their publishers', '37 numbered sources']], cols=[17, 55, 28]) +
        row('<h3>How sure we are</h3><p>Not every fact weighs the same, so this study keeps three kinds apart.</p>',
            '<p><b class="g t">Tested</b> We did it in a browser and saw the result.</p><p><b class="g p">Stated</b> The publisher says it on its own page. We did not check it.</p><p><b class="g x">Extract</b> We could read it only in a search result, because the page refused automated visits.</p>', cols='1fr 1.7fr', cls='gap') +
        '<h3>What this method cannot show</h3><p>It cannot show whether anyone learns more with Kerogenix. It says nothing about how many people use it: no audience figures are given here because none have been checked. A search can also miss a rival, so &ldquo;not found&rdquo; in this study means not found in the pages we opened, never that it does not exist.</p>', 'Method', id='meth')
