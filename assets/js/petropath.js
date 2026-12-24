@@ -301,6 +301,8 @@ PP.searchIndex=function(){
   PP.pick({en:'Study with flashcards',fr:'Réviser avec les fiches',de:'Mit Lernkarten üben',es:'Estudiar con tarjetas',ar:'ادرس بالبطاقات التعليمية'}),'flashcards spaced repetition',pre+'flashcards.html');
  /* Sheet 09.1 (the CO2 scenes) is in English only and has no menu item */
  if(L==='en')add('page','CO2 injection and the risks of oil','Three interactive scenes','EOR CCS carbon storage spill flare methane earthquakes groundwater',pre+'co2-and-oil.html');
+ /* Sheet 03A (the code) is in English only and has no menu item */
+ if(L==='en')add('page','The code behind Kerogenix','Every language and library, explained','programming web development HTML CSS JavaScript TypeScript Python React Three.js NumPy pandas coding',pre+'code.html');
  var sp=D('data/specialties.json'),spName={};
  ((sp&&sp.specialties)||[]).forEach(function(s){spName[s.id]=s.name;add('spec',s.name,s.summary,(s.what_you_do||[]).join(' '),pre+'specialties/'+s.id+'.html')});
  var to=D('data/tools.json');
