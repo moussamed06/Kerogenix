@@ -87,7 +87,7 @@ def position():
         ['The data licence is broken by a paid product', 'Low', 'High', 'The Volve terms allow commercial use but not selling the data. Take legal advice before any paid edition'],
         ['A rival adds the same features', 'High', 'Low', 'Good for students. Offer to share and link']], cols=[29, 11, 11, 49]) +
        row('<h3>How to read this</h3><p>&ldquo;Likely&rdquo; and &ldquo;harm&rdquo; are our judgement, not a calculation. An outside reader should challenge them.</p>', '<h3>The one to watch</h3><p>Dependence on one person is the risk that good design hides best. It is also the one that a university or an association can reduce most easily.</p>') +
-       fig('sp-hse', 'Risk work in the industry follows the same rule: name it, rank it, put a barrier in front of it.', style='height:62mm'), C)
+       fig('bowtie', 'Risk work in the industry follows the same rule: name it, rank it, put a barrier in front of it.', style='height:62mm'), C)
     pg(T('Twelve months.', 'Trust first, then reach.') + '<h2>Plan by month</h2>' + gantt() + '<p class="note">Orange: review and evidence. Blue: work on the site. Month 1 starts when a reviewer or a lecturer agrees to take part.</p>' +
        table(['Measure', 'Today', 'After 12 months', 'How it is checked'], [
         ['Content reviewed by an engineer', 'None', 'All calculators, 100 terms, one Field Lab tour', 'Signed review notes, published'],
@@ -119,4 +119,4 @@ def position():
     def lst(a, b): return f'<ol class="src" start="{a+1}">' + ''.join(f'<li id="s{i+1}"><b>{n}</b><a href="{u}">{u.replace("https://", "").replace("www.", "")[:74] + ("&hellip;" if len(u) > 86 else "")}</a></li>' for i, (n, u) in list(enumerate(SRC))[a:b]) + '</ol>'
     pg(T('Sources.', 'Read between 23 and 24 December 2026.') + row(lst(0, 15), lst(15, 34)) +
        '<p class="note">SPE student fees come from a search extract, because the page refused automated visits. Everything said about Kerogenix comes from our own tests on the live site and from its source code. Names of companies, societies and sites belong to their owners. They are used here only to identify them. None of them has reviewed or approved this study. PetroBowl is a trademark of the Society of Petroleum Engineers. Volve data: Equinor and the former Volve licence partners.</p>', 'Sources', 'srcp', id='src')
-    pg('<img class="bleed" src="img/n97.jpg" alt=""><div class="cv end"><h1>See it for yourself.</h1><p class="sub"><a href="https://www.kerogenix.site">www.kerogenix.site</a><br>Free, open, no account.</p></div>', cls='full back')
+    pg('<img class="bleed" src="img/n97.jpg" alt=""><div class="cv end"><img class="qr" src="qr.svg" alt="QR code that opens www.kerogenix.site"><h1>See it for yourself.</h1><p class="sub"><a href="https://www.kerogenix.site">www.kerogenix.site</a><br>Free, open, no account.</p><p class="date">Moussa Mohamed Sid&rsquo;Ahmed</p></div>', cls='full back')

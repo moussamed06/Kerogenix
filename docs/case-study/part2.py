@@ -58,7 +58,7 @@ def product(langs):
            '<h3>What it costs</h3><p>It is the heaviest page: 2.2 MB on a phone, more than twice the home page of either close rival. A student on a slow connection meets the heaviest page first. This is the most useful speed work left to do.</p>'), C)
     pg(T('Learn:', 'seven specialties, one shared vocabulary.') +
        '<div class="grid7">' + ''.join(fig('sp-' + a, b) for a, b in [('geoscience', 'Geoscience'), ('reservoir', 'Reservoir'), ('drilling', 'Drilling'), ('completions', 'Completions'), ('production', 'Production'), ('midstream', 'Midstream'), ('hse', 'Health, safety, environment')]) +
-       '<div class="say"><p>Each specialty has its own drawing, daily work, tools, first steps and sources.</p></div></div>' +
+       '<div class="say"><p>Each specialty opens with its own painted scene, then daily work, tools, first steps and sources.</p></div></div>' +
        row('<h3>Glossary</h3><p>227 terms in plain words, searchable, linked to each other and used again by the flashcards and the exam.</p>', '<h3>Software list</h3><p>58 programs by specialty and licence. 20 are open source, so a student without a budget can begin.</p>', '<h3>Roadmap</h3><p>10 foundations, three levels for each specialty, and 17 credentials with a note on what costs money.</p>') +
        fig('tools', 'The software list, filtered to open source. A student can copy the install command.', style='height:66mm'), C)
     pg(T('A 510-page textbook,', 'free, and open to search.', '&ldquo;Petroleum Geology, Mineralogy and Petrography&rdquo; has 21 chapters, exercises and a glossary. It is a book to read online and a PDF to keep.') +

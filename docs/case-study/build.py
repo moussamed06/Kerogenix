@@ -1,4 +1,4 @@
-"""python3 docs/case-study/build.py  ->  study.html (then: node make.mjs -> PDF)"""
+"""python3 docs/case-study/build.py  ->  study.html and study-dark.html (then: node make.mjs [dark] -> PDF)"""
 import os, re, json, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 import lib, part1, part2, part3, part4
@@ -30,4 +30,9 @@ for i, (b, c, k, d) in enumerate(lib.PAGES, 1):
     full = 'full' in k; g = '' if i == 1 or i == N or full else gauge(i, False)
     out.append(f'<section class="pg {k}"{f" id={d}" if d else ""}>' + (b if full else f'<div class="in">{b}</div><div class="ft"><span>{c}</span><span>{i}</span></div>') + g + '</section>')
 html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kerogenix: where we stand. A case study</title><link rel="stylesheet" href="print.css"></head><body>{"".join(out)}</body></html>'
-open(os.path.join(HERE, 'study.html'), 'w').write(html); print(N, 'pages', part2.NF, 'functions', where)
+open(os.path.join(HERE, 'study.html'), 'w').write(html)
+def dark(h):
+    h = re.sub(r'img/([\w-]+)\.jpg', lambda m: f'img-dark/{m[1]}.jpg' if os.path.exists(os.path.join(HERE, 'img-dark', m[1] + '.jpg')) else m[0], h)
+    for a, b in (('#0007cb', '#8f95ff'), ('#14131a', '#eceaf1'), ('#fffdf8', '#111215')): h = h.replace(a, b)
+    return h.replace('<body>', '<body class="dark">')
+open(os.path.join(HERE, 'study-dark.html'), 'w').write(dark(html)); print(N, 'pages', part2.NF, 'functions', where)

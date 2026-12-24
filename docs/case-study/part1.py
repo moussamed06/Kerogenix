@@ -1,17 +1,23 @@
 from lib import *
 import re, collections, os
 HERE = os.path.dirname(os.path.abspath(__file__))
+def logo():
+    # the full logo from the repository root, inlined so that it prints as vectors with our fonts
+    s = open(os.path.join(HERE, '..', '..', 'logo.svg')).read()
+    s = re.sub(r'<metadata>.*?</metadata>|<!--.*?-->', '', s, flags=re.S).replace('#111111', '#14131a').replace('fill="#8a8a8a"', 'class="tag"')
+    return s.replace('<svg ', '<svg class="logo" ', 1).replace('viewBox="0 0 420 112"', 'viewBox="8 4 412 108"')
 def cover():
-    pg('''<img class="bleed" src="img/d00.jpg" alt="Drawing of a drilling rig in a desert at sunrise"><div class="cv"><p class="brand">Kerogenix</p><h1>Where we stand.</h1><p class="sub">A case study of a free petroleum engineering platform: what it does, who else does it, and what should come next.</p><p class="date">December 2026</p></div>''', cls='full cover')
+    pg('''<img class="bleed" src="img/d00.jpg" alt="Drawing of a drilling rig in a desert at sunrise"><div class="cv">''' + logo() + '''<h1>Where we stand.</h1><p class="sub">A case study of a free petroleum engineering platform: what it does, who else does it, and what should come next.</p><p class="date"><b>Moussa Mohamed Sid&rsquo;Ahmed</b><br>December 2026</p></div>''', cls='full cover')
 def opener(n, img, title, text, cls='', id=''):
     pg(f'<img class="bleed" src="img/{img}.jpg" alt=""><div class="op"><p class="n">{n}</p><h1>{title}</h1><p>{text}</p></div>', cls='full open ' + cls, id=id)
 
 def front():
     toc = [('The study in one page', 'sum'), ('How it was done', 'meth'), ('1&ensp;The need', 'c1'), ('2&ensp;The product, tested', 'c2'), ('3&ensp;The competition', 'c3'), ('4&ensp;The position', 'c4'), ('Sources', 'src')]
     pg(T('Contents') + '<nav class="toc">' + ''.join(f'<a href="#{i}"><span>{t}</span><b data-ref="{i}"></b></a>' for t, i in toc) + '</nav>' +
+       '<div class="author"><img src="img/author.jpg" alt="Portrait of Moussa Mohamed Sid&rsquo;Ahmed"><div><p class="nm">Moussa Mohamed Sid&rsquo;Ahmed</p><p>Creator of Kerogenix and author of this study</p></div></div>' +
        '<div class="foot2">' + row(
         '<h3>The line at the edge</h3><p>The scale beside each page is a well. The orange mark goes deeper as you read, from the surface to 3,480 metres, the total depth of the well drawn on the Kerogenix home page. The thick ticks are its casing points.</p>',
-        '<h3>Who wrote this</h3><p>The project wrote this study about itself, with the help of AI tools. It is not an independent audit. To make up for that, each test is described, each outside figure has a numbered source, and the weak points are printed next to the strong ones.</p>') + '</div>', 'Contents')
+        '<h3>Who wrote this</h3><p>The creator of Kerogenix wrote this study, with the help of AI tools. It is not an independent audit. To make up for that, each test is described, each outside figure has a numbered source, and the weak points are printed next to the strong ones.</p>') + '</div>', 'Contents')
     pg(T('The study in one page.', '', 'Kerogenix is a free website that teaches petroleum engineering and petroleum geology to students. We opened every page of it, tested its functions in a browser, and compared it with 14 other ways to learn the same subject.') +
        facts(('239', 'public pages, all opened on a phone-sized screen'), ('5', 'languages: English, French, Arabic, German, Spanish'), ('31', 'functions tested, all working'), ('14', 'alternatives studied')) +
        row('<h3>What we found</h3>' + '<ul>' + ''.join(f'<li>{x}</li>' for x in [
