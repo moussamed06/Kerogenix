@@ -39,7 +39,7 @@ T('css', 'CSS', 'page', 'css', 'Language', 'The look of a page.',
 …
 .btn.p{background:var(--ink);color:var(--bg)}
 ''', [(1, 1, 'The page supports a light and a dark theme.'), (3, 3, 'A named colour, called a variable: near-black on light, near-white on dark.'), (5, 5, 'Our orange. In the drawings it always marks the target.'), (7, 7, 'The main button uses the names, so it follows the theme by itself.')],
-  [('Any page: try the flame and drop switch', 'index.html')], 'https://developer.mozilla.org/en-US/docs/Web/CSS', 'css')
+  [('Theme switch, on any page', 'index.html')], 'https://developer.mozilla.org/en-US/docs/Web/CSS', 'css')
 T('js', 'JavaScript', 'page', 'javascript', 'Language', 'The behaviour of a page.',
   'JavaScript is the programming language that browsers run. It reacts to clicks and typing, calculates, and changes the page without loading it again.',
   'Menus, search, forms, games, charts, and whole applications inside a browser tab.',
