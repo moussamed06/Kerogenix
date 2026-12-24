@@ -17,6 +17,7 @@
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/petropath.js" defer></script>
 <script src="assets/js/seis.js" defer></script>
+<script src="assets/js/show.js" defer></script>
 <script src="assets/js/code.js" defer></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.kerogenix.site/code.html">
@@ -57,6 +58,12 @@
    <ol id="key"><li><a href="#layer-page" data-g="page"><b>1</b>The page</a></li><li><a href="#layer-app" data-g="app"><b>2</b>Apps and 3D</a></li><li><a href="#layer-data" data-g="data"><b>3</b>Data</a></li><li><a href="#layer-build" data-g="build"><b>4</b>Build and test</a></li><li><a href="#layer-media" data-g="media"><b>5</b>Book, film and checks</a></li></ol>
    <label for="cut">Cut into the model</label><input type="range" id="cut" min="0" max="80" value="0"><button type="button" class="btn s" id="again">Process it again</button></div></div>
 </div></div></div>
+
+<section id="show" aria-label="An animation made of this page’s own code" hidden><div class="pin"><canvas aria-hidden="true"></canvas>
+ <p class="cap">This is the source of the page you are reading.</p>
+ <p class="cap">Every character knows where to go.</p>
+ <p class="cap"><b class="n">Thousands of</b> characters. No video, no library.</p>
+ <p class="cap">That is web development. <a href="#glsl">How is this made?</a></p></div></section>
 
 <section class="band" id="web"><div class="wrap"><div class="chap"><h2 data-decode>What web development is</h2><p class="serif" style="margin:0">Web development is the work of making websites and web apps: programs that open in a browser, with nothing to install.</p></div>
  <div class="duo2"><div><h3>The front end</h3><p>What runs on your device: the text, the look, the buttons, the 3D. Kerogenix is nearly all front end.</p></div><div><h3>The back end</h3><p>What runs on a server: accounts, payments, a database. Kerogenix has none. It hands out files, and your progress stays in your own browser.</p></div></div>
@@ -130,7 +137,7 @@
  <p class="more"><a href="field-lab/index.html">Digital Field Lab</a><a href="https://r3f.docs.pmnd.rs/" target="_blank" rel="noopener">Official documentation<span class="vh"> (opens in a new tab)</span>&nbsp;↗</a></p>
 </article><article class="tool" id="glsl" tabindex="-1">
  <header><p class="mono">Language</p><h3>GLSL shaders</h3><p class="pale lead">Small programs for the graphics chip.</p></header>
- <div class="cols"><div class="txt"><h4>What it is</h4><p>GLSL is the language of shaders. A vertex shader places every corner of a shape. A fragment shader colours every pixel. The chip runs thousands of them side by side.</p><h4>What it is used for</h4><p>Water, light, smoke, and data coloured directly on a 3D surface.</p><h4>What we did with it</h4><p>The sea in the Field Lab moves in a shader. So do the rock textures of the journey.</p></div>
+ <div class="cols"><div class="txt"><h4>What it is</h4><p>GLSL is the language of shaders. A vertex shader places every corner of a shape. A fragment shader colours every pixel. The chip runs thousands of them side by side.</p><h4>What it is used for</h4><p>Water, light, smoke, and data coloured directly on a 3D surface.</p><h4>What we did with it</h4><p>The sea in the Field Lab moves in a shader. On the web page of this guide, another one flies thousands of characters of the page’s own source into place.</p></div>
  <div class="code"><p class="file">field-lab-source/src/scene/Objects.tsx</p><ol class="src" tabindex="0" aria-label="Code sample"><li data-n="1"><span><i class="k">float</i> h(<i class="k">vec2</i> p){ <i class="k">return</i> sin(p.x*<i class="n">0.012</i>+uTime*<i class="n">0.6</i>)*<i class="n">0.9</i></span></li><li data-n="2"><span>  + sin(p.y*<i class="n">0.017</i>-uTime*<i class="n">0.45</i>)*<i class="n">0.7</i></span></li><li data-n="3"><span>  + sin((p.x+p.y)*<i class="n">0.006</i>+uTime*<i class="n">0.3</i>)*<i class="n">1.2</i>; }</span></li></ol><ul class="notes"><li><button type="button" data-a="1" data-b="1"><b>1</b><span>h gives the height of the sea at a point p. The first wave runs along x.</span></button></li><li><button type="button" data-a="2" data-b="2"><b>2</b><span>A second wave runs along y, at another speed.</span></button></li><li><button type="button" data-a="3" data-b="3"><b>3</b><span>A third runs diagonally. Added together, they look like a calm sea. uTime makes them move.</span></button></li></ul></div></div>
  <div class="demo" data-demo="glsl"></div><p class="more"><a href="field-lab/index.html">Digital Field Lab</a><a href="https://thebookofshaders.com/" target="_blank" rel="noopener">Official documentation<span class="vh"> (opens in a new tab)</span>&nbsp;↗</a></p>
 </article></div></section><section class="layer" id="layer-data" aria-labelledby="h-data"><div class="sec" aria-hidden="true"><canvas class="cutout"></canvas></div>

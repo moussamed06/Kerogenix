@@ -30,7 +30,7 @@ for name, v, _, _ in REGISTER:
 if bad: sys.exit('\n\n'.join(bad))
 
 # ---- how much source there is, by language (generated files, data and copied libraries left out)
-SKIP = re.compile(r'^(book|engineering|field-lab|journey|lessons|docs/code-guide|(fr|de|es|ar))/|\.min\.|three\.module|^assets/js/(data|code|seis)|^code\.html|^assets/css/pages/code\.css|_template|src/lang/')
+SKIP = re.compile(r'^(book|engineering|field-lab|journey|lessons|docs/code-guide|(fr|de|es|ar))/|\.min\.|three\.module|^assets/js/(data|code|seis|show)|^code\.html|^assets/css/pages/code\.css|_template|src/lang/')
 def lines(*ext):
     fs = [f for f in subprocess.run(['git', 'ls-files', *('*.' + e for e in ext)], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\n') if f and not SKIP.search(f)]
     if ext == ('html',): fs = [f for f in fs if '/' not in f or f.startswith('specialties/')]
@@ -93,6 +93,12 @@ main = f'''<main id="main" class="cg">
    <label for="cut">Cut into the model</label><input type="range" id="cut" min="0" max="80" value="0"><button type="button" class="btn s" id="again">Process it again</button></div></div>
 </div></div></div>
 
+<section id="show" aria-label="An animation made of this page’s own code" hidden><div class="pin"><canvas aria-hidden="true"></canvas>
+ <p class="cap">This is the source of the page you are reading.</p>
+ <p class="cap">Every character knows where to go.</p>
+ <p class="cap"><b class="n">Thousands of</b> characters. No video, no library.</p>
+ <p class="cap">That is web development. <a href="#glsl">How is this made?</a></p></div></section>
+
 <section class="band" id="web"><div class="wrap"><div class="chap"><h2 data-decode>What web development is</h2><p class="serif" style="margin:0">{esc(WEB[0])}</p></div>
  <div class="duo2">{''.join(f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in WEB[1])}</div>
  <h3 class="h">What happens when you open a page <span class="pale">Five signals, one after another.</span></h3>
@@ -147,7 +153,7 @@ page = f'''<!DOCTYPE html>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/petropath.js" defer></script>
 <script src="assets/js/seis.js" defer></script>
-<script src="assets/js/code.js" defer></script>
+<script src="assets/js/show.js" defer></script>\n<script src="assets/js/code.js" defer></script>
 {seo}
 </head>
 <body>

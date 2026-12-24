@@ -143,7 +143,7 @@ return <mesh geometry={geom}
 T('glsl', 'GLSL shaders', 'app', 'webgl', 'Language', 'Small programs for the graphics chip.',
   'GLSL is the language of shaders. A vertex shader places every corner of a shape. A fragment shader colours every pixel. The chip runs thousands of them side by side.',
   'Water, light, smoke, and data coloured directly on a 3D surface.',
-  'The sea in the Field Lab moves in a shader. So do the rock textures of the journey.',
+  'The sea in the Field Lab moves in a shader. On the web page of this guide, another one flies thousands of characters of the page’s own source into place.',
   'field-lab-source/src/scene/Objects.tsx', '''
 float h(vec2 p){ return sin(p.x*0.012+uTime*0.6)*0.9
   + sin(p.y*0.017-uTime*0.45)*0.7
