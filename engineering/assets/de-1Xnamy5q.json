@@ -1019,6 +1019,7 @@
 "Well logs. Scrolls sideways on a narrow screen.": "Bohrlochlogs. Auf schmalen Bildschirmen seitlich scrollbar.",
 "Well logs from {0} to {1} {2}: {3}. Up and down arrows read the values.": "Bohrlochlogs von {0} bis {1} {2}: {3}. Pfeiltasten nach oben und unten lesen die Werte ab.",
 "Point at the logs, or use the arrow keys, to read values.": "Zeige auf die Logs oder nutze die Pfeiltasten, um Werte abzulesen.",
+"Not yet checked by a petroleum engineer. Software tests and an AI reviewer have checked this part. Use it to learn, and check important results with your teacher.": "Noch nicht von einem Erdölingenieur geprüft. Softwaretests und eine KI haben diesen Teil geprüft. Nutze ihn zum Lernen und prüfe wichtige Ergebnisse mit deiner Lehrkraft.",
 "Decide": "Entscheiden",
 "Report": "Bericht",
 "Engineering workspace: logs, reservoir and economics | Kerogenix": "Engineering-Arbeitsplatz: Logs, Lagerstätte und Wirtschaftlichkeit | Kerogenix",

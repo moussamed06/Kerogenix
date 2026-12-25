@@ -6,6 +6,7 @@ export default function ({ t, ok, open, load, tab, save, tmp, axe }) {
   const ran = (p) => p.getByText('The results below belong to these inputs').waitFor({ timeout: 60000 })
   t('flow', async () => {
     const { p, errs, out, c } = await open(); await tab(p, 'Flow'); await ran(p)
+    { const seen = []; for (const k of ['Data', 'Rock', 'Decide', 'Flow']) { await tab(p, k); await p.waitForTimeout(150); if (await p.getByText('Not yet checked by a petroleum engineer').isVisible()) seen.push(k) } ok(seen.join() === 'Decide,Flow', `Flow and Decide say that no engineer has checked them: ${seen}`) }
     ok(await p.getByText('EDUCATIONAL MODEL').first().isVisible(), 'the model is called educational'); const rf = Number(await stat(p, 'Recovery factor').textContent()); ok(rf > 30 && rf < 71, `recovery is below the movable share (${rf}%)`)
     const bal = await p.getByText(/Balance error/).textContent(); ok(/oil \d\.\de-1\d|oil \d\.\de-9/.test(bal), bal.slice(0, 60))
     await p.screenshot({ path: resolve(tmp, 'flow.png'), fullPage: true })

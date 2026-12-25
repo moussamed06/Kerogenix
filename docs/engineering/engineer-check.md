@@ -1,6 +1,6 @@
 # Check by a petroleum engineer: Flow and Decide
 
-**Status: open.** The owner decided on 23 December 2026 that the page goes live only after a petroleum engineer has checked **Flow** and **Decide**. So far only software and an AI reviewer have checked them.
+**Status: open.** The owner decided on 23 December 2026 that the page goes live only after a petroleum engineer has checked **Flow** and **Decide**. So far only software and an AI reviewer have checked them. The page was published on 25 December 2026, before this check. Flow and Decide carry a notice that says so; it is removed when this check is done (`engineering-source/src/ui/App.tsx`, `.unchecked` in `styles.css`, and one text in each language file).
 
 - **Who:** someone who has worked with reservoir simulation or field economics. One person can do both parts.
 - **Where:** `engineering/index.html` in a preview of the site (the owner sends the address), tabs Flow and Decide. No account, nothing to install.
