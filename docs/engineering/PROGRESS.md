@@ -3,8 +3,8 @@
 - **Done:** milestones 1 to 7. See [`closing-report.md`](closing-report.md).
 - **Decided by the owner on 23 December 2026:** open a pull request, add the menu link, publish in all five languages, and let a petroleum engineer check it before it is published.
 - **23 December 2026:** pull request 74 was merged before the engineer's check. Pull request 75 took the page offline until the check is done.
-- **25 December 2026:** the owner asked for the pull request that publishes the page again. The engineer's check was still open on that day.
-- **Next step:** the engineer's check ([`engineer-check.md`](engineer-check.md)), then the owner merges the pull request of 25 December.
+- **25 December 2026:** the owner asked for the pull request that publishes the page again. It was merged the same day (pull request 86), with the engineer's check still open, so Flow and Decide now carry a notice that says so.
+- **Next step:** the engineer's check ([`engineer-check.md`](engineer-check.md)), then the notice is removed.
 - **Known problems:** none open. Limits are listed in `closing-report.md`.
 
 ## Milestone 2, done 23 December 2026

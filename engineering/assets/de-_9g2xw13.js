@@ -1,1 +1,0 @@
-var e=new URL(`de-CnmH4cYQ.json`,import.meta.url).href;export{e as default};

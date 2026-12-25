@@ -1019,6 +1019,7 @@
 "Well logs. Scrolls sideways on a narrow screen.": "Registros de pozo. Se desplazan lateralmente en una pantalla estrecha.",
 "Well logs from {0} to {1} {2}: {3}. Up and down arrows read the values.": "Registros de pozo de {0} a {1} {2}: {3}. Las flechas arriba y abajo leen los valores.",
 "Point at the logs, or use the arrow keys, to read values.": "Apunta a los registros, o usa las flechas, para leer los valores.",
+"Not yet checked by a petroleum engineer. Software tests and an AI reviewer have checked this part. Use it to learn, and check important results with your teacher.": "Aún no lo ha comprobado ningún ingeniero de petróleos. Pruebas de software y un revisor de IA han comprobado esta parte. Úsala para aprender y comprueba los resultados importantes con tu docente.",
 "Decide": "Decidir",
 "Report": "Informe",
 "Engineering workspace: logs, reservoir and economics | Kerogenix": "Espacio de ingeniería: registros, yacimiento y economía | Kerogenix",

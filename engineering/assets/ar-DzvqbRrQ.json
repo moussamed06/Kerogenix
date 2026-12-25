@@ -1019,6 +1019,7 @@
 "Well logs. Scrolls sideways on a narrow screen.": "سجلات الآبار. تُمرَّر جانبياً على الشاشة الضيقة.",
 "Well logs from {0} to {1} {2}: {3}. Up and down arrows read the values.": "سجلات الآبار من {0} إلى {1} {2}: {3}. سهما الأعلى والأسفل يقرآن القيم.",
 "Point at the logs, or use the arrow keys, to read values.": "أشر إلى السجلات، أو استخدم مفاتيح الأسهم، لقراءة القيم.",
+"Not yet checked by a petroleum engineer. Software tests and an AI reviewer have checked this part. Use it to learn, and check important results with your teacher.": "لم يراجع هذا الجزء مهندس بترول بعد. راجعته اختبارات برمجية ومراجع يعمل بالذكاء الاصطناعي. استخدمه للتعلم، وتحقق من النتائج المهمة مع أستاذك.",
 "Decide": "القرار",
 "Report": "التقرير",
 "Engineering workspace: logs, reservoir and economics | Kerogenix": "مساحة العمل الهندسية: السجلات والمكمن والاقتصاد | Kerogenix",
