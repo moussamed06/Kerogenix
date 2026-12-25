@@ -90,7 +90,7 @@ This is what pull request 75 did, and what the pull request of 25 December 2026 
 
 - `vercel.json`: two redirects send the page's addresses to the home page, on the live addresses only. Previews of a branch still show the page. The redirects are temporary, so browsers do not remember them.
 - `assets/css/petropath.css`: the last rule hides the menu entry.
-- `sitemap.xml`: the five addresses are taken out.
+- `tools/seo.py` and `sitemap.xml`: the five addresses are taken out.
 
 ## Ideas for later
 
