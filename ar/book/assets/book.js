@@ -158,7 +158,7 @@
   });
 
   /* ------------------------------------------------ visitor counts: no cookies, live addresses only */
-  if (/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname)) {
+  if (/^(www\.)?kerogenix\.site$/.test(location.hostname)) {
     var count = document.createElement("script"); count.defer = true; count.src = "/_vercel/insights/script.js"; document.head.appendChild(count);
   }
 

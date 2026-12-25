@@ -435,7 +435,7 @@ PP.sheetTotal=function(){
 };
 /* Visitor counts: Vercel Web Analytics, no cookies, and only on the live addresses (not previews or local copies) */
 PP.count=function(){
- if(!/^(www\.)?kerogenix\.site$|^kerogenix\.vercel\.app$/.test(location.hostname))return;
+ if(!/^(www\.)?kerogenix\.site$/.test(location.hostname))return;
  var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);
 };
 /* My progress and offline use: assets/js/reader.js, also used by the geology book */

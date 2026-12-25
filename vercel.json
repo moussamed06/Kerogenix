@@ -2,6 +2,12 @@
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "redirects": [
   {
+   "source": "/:path(.*)",
+   "has": [{ "type": "host", "value": "kerogenix-(git-main-)?moussa-med\\.vercel\\.app" }],
+   "destination": "https://www.kerogenix.site/:path",
+   "permanent": true
+  },
+  {
    "source": "/:dir(fr|ar|de|es|book|journey|lessons|field-lab|engineering|specialties)",
    "destination": "/:dir/",
    "permanent": true

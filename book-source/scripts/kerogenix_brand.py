@@ -1,7 +1,7 @@
 # Kerogenix brand pieces shared by both editions (cover, mark, QR). Loaded by build.py.
 import random, base64, pathlib
 
-BOOK_URL = "kerogenix.site/book"
+BOOK_URL = "www.kerogenix.site/book"
 
 def KMARK(w=32, ink="#f4f1ea", blue="#1f2bff", drop="#ff5600"):
     """The Kerogenix K: blue surface square, wellbore stem, dipping strata arm, sidetrack to an orange drop."""
