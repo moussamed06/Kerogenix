@@ -1,0 +1,4 @@
+#!/bin/sh
+# muxq.sh <n> <name> [peak limit, 0.84] [low-pass Hz]; film 2 uses 0.55, film 3 uses 0.65 17000: film + scan card + both tracks -> out/name.mp4 (H.264, 60 fps, AAC 256k)
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 v$1.mp4); MS=$(echo "$D*1000/1"|bc); E=$(echo "$D+2.8"|bc)
+ffmpeg -y -loglevel error -i v$1.mp4 -i tail$1-0.mp4 -i tail$1-1.mp4 -i m$1.wav -i q$1.wav -filter_complex "[0:v][1:v][2:v]concat=n=3:v=1:a=0,format=yuv420p[v];[3:a]apad[a];[4:a]volume=-3dB,adelay=$MS|$MS,apad[b];[a][b]amix=2:normalize=0:duration=first,atrim=0:$E,volume=-1dB,lowpass=f=${4:-23000},alimiter=limit=${3:-0.84}:level=0,afade=t=out:st=$(echo "$E-0.3"|bc):d=0.3[s]" -map "[v]" -map "[s]" -t $E -c:v libx264 -preset veryfast -crf 20 -maxrate 10M -bufsize 16M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -ar 48000 -b:a 256k -movflags +faststart out/$2.mp4 && echo done $2

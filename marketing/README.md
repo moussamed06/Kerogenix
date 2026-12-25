@@ -17,8 +17,8 @@ This folder holds the promo video, the Facebook and Instagram posters, the capti
 | `video/kerogenix-inside-v2/post-text.md` | Ready-to-paste English post text for each of the seven videos |
 | `video/kerogenix-inside-v2/notes.md` | How the seven videos were made and what to check before posting |
 | `source/inside-v2/` | HyperFrames source for the seven videos (`f1` to `f7`, shared `kit/`, `music.py`); see its README to render again |
-| `video/teasers/` | Eight fast release teasers with music (1080x1920, 60 fps, 17 to 21 s): Field Lab, Code page, games, oil journey, tests, kerogen, countries, well control. Each has its own look on purpose |
-| `source/teasers/` | Source for the eight teasers: pictures, tracks and how to render them again |
+| `video/teasers/` | Eleven fast release teasers with music (1080x1920, 60 fps, 20 to 24 s), each closing on a QR code for its page: Field Lab, Code page, games, oil journey, tests, kerogen, countries, well control, the whole site, mock exam, Field Lab again. Each has its own look on purpose |
+| `source/teasers/` | Source for the eleven teasers: pictures, tracks and how to render them again |
 
 The posters are numbered 1 to 4: the well, tools, specialties, and free in two languages.
 
