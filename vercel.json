@@ -2,18 +2,6 @@
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "redirects": [
   {
-   "source": "/engineering(/.*)?",
-   "has": [{ "type": "host", "value": "(?:(www\\.)?kerogenix\\.site|(kerogenix|petropath|kerogenix-moussa-med|kerogenix-git-main-moussa-med)\\.vercel\\.app)" }],
-   "destination": "/",
-   "permanent": false
-  },
-  {
-   "source": "/(fr|ar|de|es)/engineering(/.*)?",
-   "has": [{ "type": "host", "value": "(?:(www\\.)?kerogenix\\.site|(kerogenix|petropath|kerogenix-moussa-med|kerogenix-git-main-moussa-med)\\.vercel\\.app)" }],
-   "destination": "/$1/",
-   "permanent": false
-  },
-  {
    "source": "/:dir(fr|ar|de|es|book|journey|lessons|field-lab|engineering|specialties)",
    "destination": "/:dir/",
    "permanent": true
