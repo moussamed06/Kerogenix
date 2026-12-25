@@ -1,4 +1,5 @@
-"""Facebook posts for the eleven teasers, written for an international audience.
+"""Facebook posts for the sixteen teasers, written for an international audience.
+The first eleven are scheduled; the last five are ready but wait for the owner's go-ahead.
 
 16:00 UTC: 21:30 in India, 19:00 or 20:00 in the Gulf, 17:00 in Lagos and Paris, 10:00 in Houston, 13:00 in Rio.
 Each entry: film, date, title, text, page, extra hashtags.
@@ -28,6 +29,16 @@ P = [
   "I hit my own website with a steel ball.\n\nOnly in the film. The real crash test is 548 automatic checks, and the page below explains how the site is built.\n\nWhat should I try to break next?", "code", "#WebDevelopment"),
  ("9-open", "2027-01-14", "Petroleum, opened up",
   "A rock, a rig, a drill bit and a barrel, opened up.\n\nKerogenix is my free guide to petroleum engineering for students anywhere in the world: lessons, 3D models, calculators and a mock exam.\n\nWhat should I open up next?", "", "#STEM"),
+ ("12-oil-on-canvas", "2027-01-16", "Oil on canvas",
+  "It starts as mud. It ends as oil.\n\nThe whole story, painted in oil and played by Beethoven. The book behind it has 21 chapters and 509 pages on petroleum geology, and it is free to read.\n\nWhich painting would you hang on your wall?", "book", "#Geology #Beethoven"),
+ ("13-walk", "2027-01-18", "Walk with me",
+  "Cairo at sunset, Paris at midnight, one walk.\n\nKerogenix is free, in Arabic and in English.\n\nWhich language do you study in?", "", "#Cairo #Paris"),
+ ("14-one-well", "2027-01-20", "Seven specialties, one well",
+  "Geologist, reservoir, driller, completions, production, facilities, HSE. Which one are you?\n\nEight questions, no wrong answers. It's a starting point, not a verdict.\n\nTell me your result below.", "quiz", "#EngineeringCareers #Comics"),
+ ("15-neon", "2027-01-22", "58 tools on one street",
+  "58 programs that petroleum engineers use, on one wet street.\n\nSee what each one does, who makes it and whether there is a free or student licence.\n\nWhich one did you learn first?", "tools", "#Software #Cyberpunk"),
+ ("16-snap", "2027-01-24", "See the problem another way",
+  "Stuck on a problem? Look at it another way.\n\nTen free calculators that show the formula, the units and a field tip with every answer.\n\nWhich formula gives you the most trouble?", "calculators", "#ExamPrep #Animation"),
 ]
 def when(i): return calendar.timegm(D.datetime.fromisoformat(P[i][1] + "T16:00:00").timetuple())
 def text(i):

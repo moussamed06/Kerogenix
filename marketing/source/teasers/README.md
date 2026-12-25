@@ -1,6 +1,6 @@
-# Eleven teasers
+# Sixteen teasers
 
-Eleven vertical films, 1080 x 1920 at 60 fps, each with its own look and its own track. Every cut sits on the beat of its music.
+Sixteen vertical films, 1080 x 1920 at 60 fps, each with its own look and its own track. Every cut sits on the beat of its music.
 
 | File | Subject | Look | Music |
 |---|---|---|---|
@@ -15,14 +15,21 @@ Eleven vertical films, 1080 x 1920 at 60 fps, each with its own look and its own
 | `kerogenix-9-open` | The whole site: oil taken apart and put back | A porcelain figure made of thread, lacquer doors, crimson and gold | Koto, choir and brass, 150 bpm |
 | `kerogenix-10-again` | The mock exam: fail, heal, go again | A red sea under a pale moon, ray marched | Organ, bell and drum and bass, 172 bpm |
 | `kerogenix-11-how-deep-it-goes` | Digital Field Lab | Green rain made of petroleum equations | Big beat, 132 bpm |
+| `kerogenix-12-oil-on-canvas` | The geology book | Oil painting: thousands of brush strokes in every frame, lit from the side | Beethoven: Symphony no. 5, Moonlight Sonata, Ode to Joy, 108 bpm |
+| `kerogenix-13-walk` | The site in Arabic and in English | Gouache: one walker, Cairo at sunset, a bridge, Paris at night | An original tarab piece in maqam Rast, 112 bpm |
+| `kerogenix-14-one-well` | The career quiz | A printed comic: dots, panels, pages that turn | Spy-surf big band, 150 bpm |
+| `kerogenix-15-neon` | The 58 tools | A cyberpunk street in the rain, one sign per tool | Dark synth, 140 bpm |
+| `kerogenix-16-snap` | The calculators | One fight, redrawn in another art style at every snap of the fingers | One tune, a new band per style, 128 bpm |
 
-Films 9 to 11 nod to the mood of anime finishing moves and code-rain films. Every figure, picture, word and sound in them is our own.
+Films 9 to 11 nod to the mood of anime finishing moves and code-rain films. Film 16 nods to anime fights that change art style mid-blow. Every character, picture and sound is our own. Beethoven's music is in the public domain and the performance is calculated here; film 13 quotes no existing song.
 
 ## How they are made
 
 - `engine.js`: easing, camera, point renderer with motion blur, and the finishing effects (bloom, whip pans, RGB split, grain).
-- `f1.js` to `f11.js`: one film each. A frame depends only on its time, so any frame can be drawn alone.
-- `syn.py`: a small synthesiser. `m1.py` to `m11.py`: one track each. Every sound is calculated, so there are no samples to license.
+- `f1.js` to `f16.js`: one film each. A frame depends only on its time, so any frame can be drawn alone.
+- `syn.py`: a small synthesiser. `orch.py`: orchestra, takht and band instruments for films 12 to 16. `m1.py` to `m16.py`: one track each. Every sound is calculated, so there are no samples to license.
+- `g3.js`: a small 3D engine for films 13 to 16. A posable figure and solids go into one buffer, and one pass draws that same scene as clay, flat colour, print dots, blueprint, pixels, chalk, spray paint, neon, gouache or cut paper.
+- `tools.json`: a copy of `data/tools.json`, for the signs in film 15.
 - `data.json`: Volve reservoir surface, well paths, gamma-ray log and monthly oil, reduced from the Field Lab data.
 - `src.txt`: pieces of the site's source, used as the letters in film 2.
 - `pg/`: screenshots of the site, broken in film 5 (`shots.js` takes them again).
@@ -35,6 +42,10 @@ Films 9 to 11 nod to the mood of anime finishing moves and code-rain films. Ever
 - Film 5: 548 automatic tests passed on 24 December 2026 (280 Field Lab, 54 journey, 119 calculation workspace, 95 data programs; 19 more were skipped). The site is broken only in the picture.
 - Film 6: oil begins near 100 °C and peaks near 120 °C, the convention used in the book. Most oil comes from small sea life, not from dinosaurs.
 - Film 7: oil and liquids production in 2024 and world demand in 2025, Energy Institute, as on the Leading Countries page.
+
+- Film 12: 21 chapters and 509 pages, as on the book page.
+- Film 14: seven specialties and eight questions, as in the quiz.
+- Film 15: 58 tools, from `data/tools.json`.
 
 ## Rebuild
 
@@ -51,4 +62,4 @@ mkdir -p out && sh muxq.sh 1 kerogenix-1-three-kilometres   # everything togethe
 
 ## Credits
 
-Volve data: Equinor and the former Volve licence partners. Fonts: Michroma, Syncopate, Unbounded, Pixelify Sans, Silkscreen, VT323, Space Mono, Dela Gothic One, Bowlby One, Lalezar, Instrument Serif, Big Shoulders Display, IBM Plex Mono, Abril Fatface, La Belle Aurore, B612 Mono, Knewave, Barlow Condensed, Shippori Mincho B1, Yuji Boku, Share Tech Mono and Cormorant Garamond, under the SIL Open Font License; Rock Salt, under the Apache License 2.0. Map: Natural Earth, public domain. Design and direction: Moussa Mohamed Sid'Ahmed.
+Volve data: Equinor and the former Volve licence partners. Fonts: Michroma, Syncopate, Unbounded, Pixelify Sans, Silkscreen, VT323, Space Mono, Dela Gothic One, Bowlby One, Lalezar, Instrument Serif, Big Shoulders Display, IBM Plex Mono, Abril Fatface, La Belle Aurore, B612 Mono, Knewave, Barlow Condensed, Shippori Mincho B1, Yuji Boku, Share Tech Mono, Cormorant Garamond, Bangers, Anton, Bungee, Orbitron, Rajdhani, Playfair Display and Rakkas, under the SIL Open Font License; Rock Salt, under the Apache License 2.0. Map: Natural Earth, public domain. Design and direction: Moussa Mohamed Sid'Ahmed.

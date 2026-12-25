@@ -16,7 +16,7 @@ def sweep(x,f0,f1,k='low',n=48,q=1.0):
         y=filt(s,f0*(f1/f0)**(np.clip(i/n,0,1)**q),k,2);st=max(0,a);y=y[st-max(0,a-2000):];ww=w[st-a:st-a+len(y)];out[st:st+len(y)]+=y*ww
     return out[:L]
 def env(n,a=.002,r=.01):
-    e=np.ones(n);i=max(1,int(a*SR));j=max(1,int(r*SR));e[:i]=np.linspace(0,1,i);e[-j:]*=np.linspace(1,0,j);return e
+    e=np.ones(n);i=min(n,max(1,int(a*SR)));j=min(n,max(1,int(r*SR)));e[:i]=np.linspace(0,1,i);e[-j:]*=np.linspace(1,0,j);return e
 sat=lambda x,g:np.tanh(x*g)/np.tanh(g)
 noise=lambda s:rng.standard_normal(int(s*SR))
 class Mix:
