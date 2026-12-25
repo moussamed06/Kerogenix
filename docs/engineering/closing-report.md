@@ -1,6 +1,6 @@
 # Engineering workspace: closing report
 
-23 December 2026. Branch `claude/eager-babbage-b288gm`. Pull request 74 put the workspace, its menu link and its five languages on the live site on that day. A second pull request takes it offline until a petroleum engineer has checked it; see [How it is kept offline](#how-it-is-kept-offline).
+23 December 2026. Branch `claude/eager-babbage-b288gm`. Pull request 74 put the workspace, its menu link and its five languages on the live site on that day. Pull request 75 took it offline; the pull request of 25 December 2026 publishes it again. See [How to take it offline](#how-to-take-it-offline).
 
 - Audit: [`audit.md`](audit.md). Roadmap: [`roadmap.md`](roadmap.md). Decisions: [`decisions/`](decisions/README.md). Use: [`usage.md`](usage.md).
 - The page: `engineering/index.html`, and in French, German, Spanish and Arabic `fr/`, `de/`, `es/` and `ar/engineering/index.html`. Its source: `engineering-source/`.
@@ -84,13 +84,13 @@ The page's own script is 382 kB, 128 kB when compressed; its two workers add 34 
 
 All of it reached the live site with pull request 74.
 
-## How it is kept offline
+## How to take it offline
 
-- `vercel.json`: the first two redirects send the page's addresses to the home page, on the live addresses only. Previews of a branch still show the page. The redirects are temporary, so browsers do not remember them.
+This is what pull request 75 did, and what the pull request of 25 December 2026 undoes. Reverting that one takes the page offline again.
+
+- `vercel.json`: two redirects send the page's addresses to the home page, on the live addresses only. Previews of a branch still show the page. The redirects are temporary, so browsers do not remember them.
 - `assets/css/petropath.css`: the last rule hides the menu entry.
-- `sitemap.xml`: the five addresses are taken out.
-
-To publish the page again, revert the pull request that did this.
+- `tools/seo.py` and `sitemap.xml`: the five addresses are taken out.
 
 ## Ideas for later
 
@@ -103,4 +103,4 @@ Decided on 23 December 2026: a pull request, a menu link, all five languages, an
 1. The engineer's check of Flow and Decide: [`engineer-check.md`](engineer-check.md).
 2. Native speakers for the four translations.
 3. A run in Firefox and Safari.
-4. Publishing the page again. Only the owner decides that.
+4. Merging the pull request that publishes the page again. Only the owner decides that.

@@ -344,6 +344,8 @@ def main():
         for p in sorted((ROOT / lang / "journey").glob("*.html")):
             if p.name != "stage.html":
                 urls.append(f"{SITE}/{lang}journey/{p.name}")
+        if (ROOT / lang / "engineering/index.html").exists():  # built by Vite from engineering-source/
+            urls.append(f"{SITE}/{lang}engineering/index.html")
     for p in sorted((ROOT / "lessons").glob("*.html")):  # written by field-lab-source/scripts/lessons.py with their own head tags
         urls.append(f"{SITE}/lessons/{p.name}")
     for name, content in (("sitemap.xml", sitemap(urls)), ("robots.txt", ROBOTS)):
