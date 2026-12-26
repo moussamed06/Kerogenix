@@ -346,14 +346,14 @@ T('actions', 'GitHub Actions and YAML', 'build', 'githubactions', 'Service and f
 T('vercel', 'Vercel', 'build', 'vercel', 'Online service', 'From files to a public address.',
   'Vercel is a host: it keeps the files of a site and sends them to visitors. When the main version changes on GitHub, it publishes the new one.',
   'Putting a website online without running your own server.',
-  'It serves kerogenix.site. Each branch also gets its own preview address. This setting keeps other sites from framing our pages.',
+  'It serves www.kerogenix.site. Each branch also gets its own preview address. This setting keeps other sites from framing our pages.',
   'vercel.json', '''
 "source": "/(.*)",
 "headers": [
  { "key": "X-Content-Type-Options", "value": "nosniff" },
  { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
 ''', [(1, 1, 'For every page of the site.'), (3, 3, 'Tell browsers not to guess file types.'), (4, 4, 'Allow only our own pages to show a page inside a frame.')],
-  [('kerogenix.site', 'index.html')], 'https://vercel.com/docs')
+  [('www.kerogenix.site', 'index.html')], 'https://vercel.com/docs')
 T('bash', 'Bash and FFmpeg', 'media', 'gnubash', 'Language and program', 'Commands, in order.',
   'Bash is the language of the terminal: a script lists commands to run one after another. FFmpeg is a command-line program that converts and joins video and sound.',
   'Repeating a chain of steps exactly the same way each time.',
@@ -451,7 +451,7 @@ REGISTER = [
 WEB = ('Web development is the work of making websites and web apps: programs that open in a browser, with nothing to install.',
  [('The front end', 'What runs on your device: the text, the look, the buttons, the 3D. Kerogenix is nearly all front end.'),
   ('The back end', 'What runs on a server: accounts, payments, a database. Kerogenix has none. It hands out files, and your progress stays in your own browser.')])
-TRIP = [('Ask', 'You open kerogenix.site. The browser asks the internet which computer holds that name.', 'GET /tools.html'),
+TRIP = [('Ask', 'You open www.kerogenix.site. The browser asks the internet which computer holds that name.', 'GET /tools.html'),
         ('Answer', 'The server sends back the HTML file. It is text.', '200 OK · text/html'),
         ('Build', 'The browser reads the HTML from top to bottom and builds the page. It finds links to more files and asks for those too.', '<link rel="stylesheet" …>'),
         ('Paint', 'The CSS arrives. The browser works out where everything goes and colours the pixels.', '.btn.p{background:var(--ink)…'),

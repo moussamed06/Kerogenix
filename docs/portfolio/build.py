@@ -265,7 +265,7 @@ page(D, 'Sources and credits', '''
 <div><h3>Independence</h3><p>Kerogenix is an independent student project. Neither Equinor nor any other company or authority named here has sponsored, reviewed or endorsed it. Product names belong to their owners and are used only to identify them.</p></div></div>
 <div class="two" style="margin-top:7mm"><div><h3>Evidence</h3><p>Figures for the checks come from the project’s gate reports G1 to G5, kept with the code. Counts for the guide and the book were taken from the site’s own files on 22 December 2026. Figures 1 to 9, 11 and 12 are drawn by a script from the published data files, the site’s own program and those reports, so they can be made again.</p></div>
 <div><h3>Units</h3><p>Sm³: cubic metre at standard surface conditions. mD: millidarcy. MD: depth measured along the well. TVT: true vertical thickness. RMS: root mean square. Ma: million years ago.</p></div></div>
-<div class="push" style="border-top:.25mm solid #1f1f1d;padding-top:3mm;display:flex;justify-content:space-between;font-size:8pt"><span><b style="font-weight:600">Kerogenix</b><br>Moussa Mohamed Sid’Ahmed</span><span style="text-align:right">kerogenix.vercel.app<br>December 2026</span></div>''', 'Sources and credits')
+<div class="push" style="border-top:.25mm solid #1f1f1d;padding-top:3mm;display:flex;justify-content:space-between;font-size:8pt"><span><b style="font-weight:600">Kerogenix</b><br>Moussa Mohamed Sid’Ahmed</span><span style="text-align:right">www.kerogenix.site<br>December 2026</span></div>''', 'Sources and credits')
 
 n0 = 2  # cover and summary come first
 num = {t: i + 1 for t, i in toc}

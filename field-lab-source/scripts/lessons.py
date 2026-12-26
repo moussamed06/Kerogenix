@@ -310,7 +310,7 @@ def page(name, title, desc, body, paper=True):
 </html>
 '''
 def lesson(l, key):
-    url = f'{SITE.replace("https://www.", "")}/field-lab/' + (f'?tour={l["tour"]}' if l['tour'] else '?call=1')
+    url = f'{SITE.replace("https://", "")}/field-lab/' + (f'?tour={l["tour"]}' if l['tour'] else '?call=1')
     o, q = [], 0
     for p in l['parts']:
         if p[0] == 'h': o.append(f'<h2>{p[1]}</h2>')
@@ -323,7 +323,7 @@ def lesson(l, key):
     head = f'<header class="lh"><p class="mono">{"Answer key" if key else "Exercise sheet"} {l["no"]} of 4 · Digital Field Lab, Volve</p><h1>{l["title"]}</h1>' + \
         ('' if key else '<p class="who"><span>Name</span><span>Date</span></p>') + f'<p class="lead">{l["aim"]}</p>' + \
         f'<p class="cap"><b>You need:</b> {l["need"]} <br><b>Address:</b> <span class="url">{url}</span></p>' + (f'<p class="cap"><b>Note:</b> {l["note"]}</p>' if l.get('note') else '') + '</header>'
-    foot = f'<p class="cap end">Data: {l["cls"]}. Source: Equinor, Volve data, under the Equinor Open Data Licence; adapted by Kerogenix. ' + (f'Read more: {", ".join(books)}. ' if books else '') + 'kerogenix.site/lessons</p>'
+    foot = f'<p class="cap end">Data: {l["cls"]}. Source: Equinor, Volve data, under the Equinor Open Data Licence; adapted by Kerogenix. ' + (f'Read more: {", ".join(books)}. ' if books else '') + 'www.kerogenix.site/lessons</p>'
     other = f'<a class="btn" href="{l["id"]}.html">Exercise sheet</a>' if key else f'<a class="btn" href="{l["id"]}-key.html">Answer key</a>'
     lab = f'<a class="btn" href="{LAB}?{"tour=" + l["tour"] + "&amp;step=1" if l["tour"] else "call=1"}">Open in the Field Lab</a>'
     return f'<div class="wrap"><p class="bar"><button type="button" class="btn p" data-print>Print or save as PDF</button>{other}{lab}<a class="btn" href="index.html">All sheets</a></p>\n<article class="paper{" key" if key else ""}" data-lesson="{l["id"]}">{head}\n' + '\n'.join(o) + f'\n{foot}</article></div>'

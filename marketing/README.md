@@ -1,6 +1,6 @@
 # PetroPath marketing kit (internal)
 
-This folder holds the promo video, the Facebook and Instagram posters, the captions, and the source files used to make them. It is excluded from the website through `.vercelignore`, so nothing here is published on petropath.vercel.app.
+This folder holds the promo video, the Facebook and Instagram posters, the captions, and the source files used to make them. It is excluded from the website through `.vercelignore`, so nothing here is published on www.kerogenix.site.
 
 ## What's here
 
@@ -30,7 +30,7 @@ These are what Moussa approved after earlier versions were rejected.
 - **Short text.** Each poster gets a headline and one line under it. Each caption is one or two sentences.
 - **Sizes.** "Facebook" means 4:5 (1080x1350). Reels and Stories are 9:16 (1080x1920). Export at 2x.
 - **Fonts.** Inter for headlines, Source Serif 4 for the line under them, IBM Plex Mono for labels, and IBM Plex Sans Arabic for Arabic.
-- **Every piece ends on the URL** `petropath.vercel.app`, plus the credit "Moussa Mohamed Sid'Ahmed". Keep his name in Latin script, in the Arabic versions too.
+- **Every piece ends on the URL** `www.kerogenix.site`, plus the credit "Moussa Mohamed Sid'Ahmed". Keep his name in Latin script, in the Arabic versions too.
 
 ## Arabic versions
 
@@ -64,7 +64,7 @@ Check these numbers against `data/` before reusing them.
 
 Start with this context, then add the ask:
 
-> Make a PetroPath [poster / reel scene / caption]. Follow `marketing/README.md`: dark background with orange and blue accents, the engineering-drawing look, short text, an English and an Arabic version, and end on petropath.vercel.app with the credit. Build it from `marketing/source/...` so it stays consistent.
+> Make a PetroPath [poster / reel scene / caption]. Follow `marketing/README.md`: dark background with orange and blue accents, the engineering-drawing look, short text, an English and an Arabic version, and end on www.kerogenix.site with the credit. Build it from `marketing/source/...` so it stays consistent.
 
 Examples:
 
@@ -76,7 +76,7 @@ Examples:
 
 Things to tell Claude up front, because they come up every time:
 - Claude can't hear audio. Listen to every music change yourself and say exactly what to change.
-- Claude's cloud machine can't open petropath.vercel.app or Wikimedia logos. It has to build from the repo files instead.
+- Claude's cloud machine can't open Wikimedia logos. It has to build from the repo files instead.
 
 ## Rebuilding
 

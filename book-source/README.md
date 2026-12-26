@@ -2,9 +2,9 @@
 
 An integrated university textbook in two editions, a print PDF and a website, built from one shared source.
 
-- **Website:** published inside Kerogenix at `kerogenix.site/book/` (the built files live in `../book/`)
+- **Website:** published inside Kerogenix at `www.kerogenix.site/book/` (the built files live in `../book/`)
 - **Print edition:** `../book/Petroleum-Geology-Mineralogy-Petrography.pdf` (A4, 510 pages, English only)
-- **French and Arabic websites:** `kerogenix.site/fr/book/` and `/ar/book/` (built into `../fr/book/` and `../ar/book/`)
+- **French and Arabic websites:** `www.kerogenix.site/fr/book/` and `/ar/book/` (built into `../fr/book/` and `../ar/book/`)
 - **Production and QA report:** `reports/production-and-QA-report.md`
 
 ## Repository layout
@@ -68,4 +68,4 @@ Since December 2026 the book is published by [Kerogenix](https://www.kerogenix.s
 Ink and Bone colours with a rare Orange accent, Source Serif 4 for text, Inter for headings, Cormorant Garamond
 for display lines and IBM Plex Mono for labels. The brand layer sits at the end of `themes/print.css` and
 `themes/web.css`; the cover art, K logo and QR code come from `scripts/kerogenix_brand.py`. The website is also
-published inside Kerogenix at `kerogenix.site/book/`.
+published inside Kerogenix at `www.kerogenix.site/book/`.
