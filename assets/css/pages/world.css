@@ -53,3 +53,35 @@
 .co-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 td a.src{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;white-space:nowrap}
 html[dir=rtl] td a.src{font-family:inherit;text-transform:none;font-size:12px}
+/* countries: satellite maps of oil fields (tools/field-maps.py). Fixed colours on the pictures: they are the same in both themes */
+.satmap{margin:0}
+.sat{position:relative;border:1px solid var(--ink)}
+.sat img,.sat svg{display:block;width:100%;height:auto}
+.sat svg{position:absolute;inset:0;height:100%}
+.sat text{font:500 24px Inter,"IBM Plex Sans Arabic",sans-serif;fill:#fff;paint-order:stroke;stroke:#06142e;stroke-width:5px;stroke-linejoin:round}
+.sat .scl{font-size:20px}
+.sat .sea{font-style:italic;font-weight:400}
+.sat .land{font-size:28px;letter-spacing:.3em}
+.sat .sn{font-size:20px;letter-spacing:.2em}
+.sat .key path{stroke:#fff;stroke-width:4;fill:#fff;filter:drop-shadow(0 0 2px #06142e)}
+.sat.sm{width:100%}
+.sat.sm text{font-size:34px;stroke-width:7px}
+.sat.sm .scl,.sat.sm .city{font-size:28px}
+.sat.sm .land{font-size:30px;letter-spacing:.15em}
+html[dir=rtl] .sat .land{letter-spacing:0}
+.fields{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:clamp(16px,2vw,28px)}
+.fields.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fields li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--bg);border:1px solid var(--ink);padding:16px}
+.fields i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);margin-inline-end:8px;background:#ffd23f}
+.fields i.oil{background:#ff5600}
+.fields .pos{font:500 13px var(--mono);margin-top:auto}
+@media(max-width:1000px){.fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.fields.two,.fields.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .fields.four{grid-template-columns:minmax(0,1fr)}
+ .sat text{font-size:38px;stroke-width:8px}
+ .sat .land{font-size:38px;letter-spacing:.1em}
+ .sat .sn,.sat .scl{font-size:32px}
+}
