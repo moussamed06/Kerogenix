@@ -77,6 +77,10 @@ html[dir=rtl] .sat .land{letter-spacing:0}
 .fields i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);margin-inline-end:8px;background:#ffd23f}
 .fields i.oil{background:#ff5600}
 .fields .pos{font:500 13px var(--mono);margin-top:auto}
+.fields .top3{align-self:stretch;margin:4px 0 0;padding:0;list-style:none;counter-reset:f}
+.fields .top3 li{counter-increment:f;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:none;border:0;border-top:1px solid var(--line);padding:12px 0}
+.fields .top3 li::before{content:counter(f);font:500 13px var(--mono);padding-top:4px}
+.fields .top3 li>*{grid-column:2;margin:0;justify-self:start}
 @media(max-width:1000px){.fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.fields.two,.fields.three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
