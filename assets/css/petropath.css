@@ -192,6 +192,13 @@ footer.site .credit div{display:flex;flex-direction:column;gap:2px}
 footer.site .credit-k{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
 footer.site .credit b{font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 footer.site .credit-s{font-size:13px;color:var(--sec)}
+footer.site .credit .give{flex-direction:row;align-items:center;gap:18px;margin-inline-start:auto}
+footer.site .give div{align-items:flex-start;gap:8px;max-width:30ch}
+footer.site .give p{margin:0;font-size:14px;color:var(--ink)}
+footer.site .give a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 15px Inter,system-ui,sans-serif}
+footer.site .give a:hover{background:var(--ink);color:var(--bg)}
+footer.site .credit .give img{width:128px;height:128px;border-radius:0;background:#fff}
+@media(max-width:760px){footer.site .credit{flex-wrap:wrap}footer.site .credit .give{flex-basis:100%;justify-content:space-between;margin-top:10px}}
 /* special thanks: the last strip on every page */
 footer.site .thanks{max-width:1240px;margin:20px auto 0;padding:16px 16px 0;border-top:1px solid var(--edge)}
 footer.site .th-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
