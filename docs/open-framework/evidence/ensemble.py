@@ -11,7 +11,7 @@ def template():
     a=SRC.index("NX = NY"); b=SRC.index("out = {")
     ns={"math":math,"np":np}; exec(SRC[a:b],ns)
     d=ns["deck"]("BHP 5* 200")
-    return re.sub(r"TSTEP\n 899\*2 /","TSTEP\n 59*30 /",d).replace("TSTEP\n 2 /","TSTEP\n 30 /"), ns["perm"]
+    return re.sub(r"TSTEP\n 899\*2 /","RPTRST\n BASIC=2 /\nTSTEP\n 59*30 /",d).replace("TSTEP\n 2 /","TSTEP\n 30 /"), ns["perm"]
 def case(i):
     if time.time()-T0>LIMIT: return i,None,"not started: time limit"
     import resfo
@@ -25,7 +25,7 @@ def case(i):
     dt=time.time()-t
     kw=[k.decode().strip() for k in dict((k.strip(),v) for k,v in resfo.read(str(w/"OPM.SMSPEC")))["KEYWORDS"]]
     P=[v for k,v in resfo.read(str(w/"OPM.UNSMRY")) if k.strip()=="PARAMS"][-1]
-    return i,dict(days=float(P[0]),fopt=float(P[kw.index("FOPT")]),mult=mult,por=por,sec=dt,rc=rc),None
+    return i,dict(id=i,days=float(P[0]),fopt=float(P[kw.index("FOPT")]),mult=mult,por=por,sec=dt,rc=rc),None
 if __name__=="__main__":
     with ProcessPoolExecutor(4,mp_context=mp.get_context("spawn"),max_tasks_per_child=1) as ex: R=list(ex.map(case,range(N)))
     ok=[r for _,r,e in R if r and abs(r["days"]-1800)<1]
