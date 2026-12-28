@@ -512,7 +512,7 @@ def dot(kind):
 
 # the page on both seas has its own words (tools/two_seas/), this one only links to it
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-SEAS = {l: importlib.import_module('two_seas.' + l).T for l in ('en', 'fr', 'de', 'es', 'ar')}
+SEAS, MAURITANIA = ({l: importlib.import_module(f'{p}.{l}').T for l in ('en', 'fr', 'de', 'es', 'ar')} for p in ('two_seas', 'mauritania'))
 
 
 def sections(lang):
@@ -528,7 +528,8 @@ def sections(lang):
       [(*p, s, n, k) for p, s, n, k in zip(pos, 'ltt', [chin, banda, t['gta']], kinds)], (19.55, -18.0, t['sea']), t['n'])
     a = shell('mauritania', lang == 'en', t, f'  <figure class="satmap">{pic}<figcaption class="note">{t["cap"]}</figcaption></figure>\n'
       + cards([f'<p class="mono">{dot(kinds[i])}{t["kind"][i]}</p><h3>{names[i]}</h3><p>{t["say"][i]}</p>{position(lang, *pos[i], names[i])}' for i in range(3)], 'three')
-      + f'  <p class="note">{links(lang, c["src"], zip(names, (WB, MIGA, BP)))} <a href="{DECOM}" {EXT}>{t["st"]}</a>. {c["pic"]}</p>\n')
+      + f'  <p class="note">{links(lang, c["src"], zip(names, (WB, MIGA, BP)))} <a href="{DECOM}" {EXT}>{t["st"]}</a>. {c["pic"]}</p>\n'
+      + f'  <p class="more-seas">{MAURITANIA[lang]["back"]} <a class="btn s" href="mauritania-reservoirs.html">{MAURITANIA[lang]["backb"]}</a></p>\n')
     # North Sea
     t = SEA[lang]
     pic = satmap(NS, root, t['alt'], [(56.75, -4.4, t['lands'][0], 'land'), (60.6, 8.3, t['lands'][1], 'land')],
