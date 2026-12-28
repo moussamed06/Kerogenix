@@ -299,6 +299,10 @@ PP.searchIndex=function(){
  /* Sheet 11.1 (flashcards) has no menu item, so it is listed here */
  add('page',PP.pick({en:'Glossary flashcards',fr:'Fiches de révision du glossaire',de:'Lernkarten zum Glossar',es:'Tarjetas del glosario',ar:'البطاقات التعليمية للمسرد'}),
   PP.pick({en:'Study with flashcards',fr:'Réviser avec les fiches',de:'Mit Lernkarten üben',es:'Estudiar con tarjetas',ar:'ادرس بالبطاقات التعليمية'}),'flashcards spaced repetition',pre+'flashcards.html');
+ /* Sheet 06.1 (the two seas) has no menu item */
+ add('page',PP.pick({en:'The North Sea and the Barents Sea',fr:'La mer du Nord et la mer de Barents',de:'Nordsee und Barentssee',es:'El mar del Norte y el mar de Barents',ar:'بحر الشمال وبحر بارنتس'}),
+  PP.pick({en:'Formation, tectonic maps, fields',fr:'Formation, cartes tectoniques, gisements',de:'Entstehung, tektonische Karten, Felder',es:'Formación, mapas tectónicos, yacimientos',ar:'النشأة والخرائط التكتونية والحقول'}),
+  'geology rift graben Norway UK Russia Troll Ekofisk Johan Sverdrup Shtokman Snøhvit future fields',pre+'north-sea-and-barents.html');
  /* Sheet 09.1 (the CO2 scenes) is in English only and has no menu item */
  if(L==='en')add('page','CO2 injection and the risks of oil','Three interactive scenes','EOR CCS carbon storage spill flare methane earthquakes groundwater',pre+'co2-and-oil.html');
  /* Sheet 03A (the code) is in English only and has no menu item */

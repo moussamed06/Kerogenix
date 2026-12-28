@@ -10,7 +10,7 @@ Names are SVG text over the picture, so they translate and stay readable on a ph
 Every position is a published one; its source is the last item of the field's row. Tiof and BirAllah (Mauritania)
 are left out on purpose: no reliable published position was found (27 Dec 2026).
 """
-import io, json, math, pathlib, re, sys, urllib.request
+import importlib, io, json, math, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ('en', 'fr', 'de', 'es', 'ar')
 WB = 'https://documents1.worldbank.org/curated/en/503821468056369578/pdf/E14870v10CD0En1rt0with0Appendices01.pdf'
@@ -510,6 +510,11 @@ def dot(kind):
     return f'<i class="{kind}" aria-hidden="true"></i>'
 
 
+# the page on both seas has its own words (tools/two_seas/), this one only links to it
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+SEAS = {l: importlib.import_module('two_seas.' + l).T for l in ('en', 'fr', 'de', 'es', 'ar')}
+
+
 def sections(lang):
     root = '' if lang == 'en' else '../'
     c = COMMON[lang]
@@ -532,7 +537,8 @@ def sections(lang):
     lab = f'<a href="{root}field-lab/index.html">{t["lab"]}</a>'
     b = shell('north-sea', lang != 'en', t, f'  <figure class="satmap">{pic}<figcaption class="note">{t["cap"]}</figcaption></figure>\n'
       + cards([f'<p class="mono">{dot("oil")}{t["kind"][i]}</p><h3>{t["names"][i]}</h3><p>{t["say"][i]}</p>{"<p>" + lab + "</p>" if i == 0 else ""}{position(lang, *NSF[i][:2], t["names"][i])}' for i in range(4)], 'four')
-      + f'  <p class="note">{links(lang, c["src"], [(n, f[3]) for n, f in zip(t["names"], NSF)])} {links(lang, c["facts"], [(n, f[4]) for n, f in zip(t["names"], NSF)])} {c["pic"]}</p>\n')
+      + f'  <p class="note">{links(lang, c["src"], [(n, f[3]) for n, f in zip(t["names"], NSF)])} {links(lang, c["facts"], [(n, f[4]) for n, f in zip(t["names"], NSF)])} {c["pic"]}</p>\n'
+      + f'  <p class="more-seas">{SEAS[lang]["back"]} <a class="btn s" href="north-sea-and-barents.html">{SEAS[lang]["backb"]}</a></p>\n')
     # top ten oil and gas producers
     t = BIG[lang]
     out = a + b

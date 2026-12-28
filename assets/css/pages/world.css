@@ -55,6 +55,7 @@ td a.src{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:upp
 html[dir=rtl] td a.src{font-family:inherit;text-transform:none;font-size:12px}
 /* countries: satellite maps of oil fields (tools/field-maps.py). Fixed colours on the pictures: they are the same in both themes */
 .satmap{margin:0}
+.more-seas{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--ink)}.more-seas .btn{flex:none}
 .sat{position:relative;border:1px solid var(--ink)}
 .sat img,.sat svg{display:block;width:100%;height:auto}
 .sat svg{position:absolute;inset:0;height:100%}
