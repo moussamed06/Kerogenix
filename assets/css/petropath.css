@@ -38,6 +38,7 @@ nav.top .links a{display:flex;align-items:center;min-height:44px;font-size:13.5p
 nav.top .links a:hover{background:var(--warm)}
 nav.top .links a[aria-current=page]{border-bottom-color:var(--blue);color:var(--blue)}
 nav.top .links .home-l{display:none}
+@media(min-width:1321px){nav.top:not(.compact) .links a[aria-current=true]{border-bottom-color:var(--blue);color:var(--blue)}}
 .menu-btn{display:none;margin-left:auto;min-height:44px;min-width:44px;padding:0 12px;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;font:400 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .menu-btn i{display:block;width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
 .menu-btn i:after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid currentColor}
