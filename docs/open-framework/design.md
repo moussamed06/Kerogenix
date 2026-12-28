@@ -1,0 +1,117 @@
+# Open subsurface framework: design for version 0.1
+
+28 December 2026. Status: draft for the owner's decision. No framework code exists yet.
+
+## Goal
+
+A free framework that joins open tools into complete workflows, with the potential to be **better than paid software**, written in Python wherever Python is good enough.
+
+"Better" must be measured, never only claimed. The framework does not try to beat every feature of Petrel, Techlog or Eclipse. It aims to win on the points below and to state plainly where it loses.
+
+## Where it can win
+
+| Aim | Why paid suites are open to it | Target for 0.1 |
+|---|---|---|
+| **Uncertainty as the default** | Concurrent runs can need extra licences: SLB's Intersect 2017.1 notes ask for one `ix_mr` licence per running realization | Every forecast is a range from at least 100 cases, not one line |
+| **Repeatable** | Work done by hand in a desktop project is hard to repeat exactly | One command rebuilds the study; same machine and versions give the same numbers |
+| **Traceable** | Method and version are often lost between programs | Every number in the report leads to its input file, method, tool version and data class |
+| **Checked in public** | Users cannot read closed code | Each method is published with its reference test and its known error |
+| **Open to change** | Extensions depend on the vendor's interface and licence | A new method is one Python function and one test |
+| **No lock-in** | Projects sit in vendor formats | Open formats only; results still open without the framework |
+
+## Where it will not win soon
+
+- Seismic interpretation and faulted 3D modelling by hand, as in Petrel.
+- Image logs and special logging tools, as in Techlog.
+- Vendor support, training, certification and decades of field use.
+- Raw simulator speed: not measured against Eclipse or Intersect, so no claim is made.
+
+## First evidence
+
+Run on 28 December 2026 with [`evidence/ensemble.py`](evidence/ensemble.py): 100 waterflood cases in OPM Flow 2026.10, installed with pip and run from Python, on 4 processor cores.
+
+| | Result |
+|---|---|
+| Cases finished | 100 of 100 |
+| Total time | 73 s (middle solver time 2.8 s a case) |
+| Oil after 1,800 days, 10th / 50th / 90th percentile | 138,466 / 152,164 / 160,453 Sm³ |
+
+Limits: a small synthetic model (20 × 20 × 1 cells), 30-day steps, with only a permeability multiplier and porosity varied. It shows that the method works without licences. It says nothing about speed on a real field, and it is not a comparison with a paid simulator.
+
+## Where Python fits
+
+Python does the project format, methods, workflows, checks and reports. NumPy and SciPy are fast enough for logs, fluids, wells and economics. Heavy solvers stay in the compiled code of existing tools (OPM Flow is C++), started from Python. Rewriting them in Python would be slower and less proven.
+
+## Design
+
+```
+ project folder  ->  workflow  ->  adapters  ->  tools (lasio, OPM Flow, ...)
+       ^                |
+       +--- results + provenance ---> report, website viewer
+```
+
+**1. Project folder.** Plain files: `project.toml` (units, coordinate system, depth reference), `data/` (originals, never changed), `results/` (Parquet tables and Eclipse files) and `provenance.jsonl`. A missing unit or depth reference stops the run. The seven data classes of ADR-E3 carry over. Internal units follow ADR-E5.
+
+**2. Adapters.** One small module per tool, all with the same three functions: `check()` (is the tool installed, which version), `run(inputs)` and `read(outputs)`. Tools can then be swapped and compared.
+
+**3. Workflows.** Ordered steps in Python. A step reruns only if its inputs, settings or tool version changed.
+
+**4. Uncertainty.** Any input may be a value or a distribution, with a fixed seed. A failed case is reported, never dropped in silence.
+
+**5. Trust report.** For each result: inputs, method, source, version, test evidence, limits.
+
+### Licences
+
+Our code: Apache-2.0 proposed. Tools under GPL (OPM Flow, ResInsight, OpendTect) run as **separate programs** that exchange files; they are neither copied nor bundled. The evidence script imports OPM's Python module directly, so it is a test only: the real adapter must start the separate `flow` program. LGPL libraries (dlisio, XTGeo) are optional installs. A lawyer should confirm this before anything is sold.
+
+## Version 0.1: one chain on Volve
+
+> logs → net pay → simple grid → OPM Flow → forecast range → economics → report
+
+| Step | Source | Work |
+|---|---|---|
+| Logs, net pay | `engineering-source/src/petro/` | Port to Python; the existing reference values become its tests |
+| Grid | new | Box grid from well averages; no faults |
+| Simulation | `engineering-source/reference/make_opm.py` | Turn into an adapter |
+| Economics | `engineering-source/src/econ/dcf.ts` | Port; test against numpy-financial |
+| Report | new | HTML with the trust report |
+
+The model is simplified. It is not a history-matched Volve model, and the report must say so.
+
+### Accepted when
+
+1. A clean Linux machine installs it and runs the study by following only the README.
+2. Two runs on that machine give identical tables.
+3. The Python port matches the TypeScript results on the same inputs to 1 part in 10⁶.
+4. The forecast uses at least 100 cases, and failed cases are listed.
+5. Every number in the report has a provenance record.
+6. A petroleum engineer outside the project has reviewed the method and the report.
+
+Windows is tested after 0.1; OPM Flow's Windows route has not been checked.
+
+## After 0.1
+
+Each step names what it must be compared with. Published cases come first; results from paid software are used only where someone with a licence whose terms allow it provides them.
+
+| Version | Adds | Compared with |
+|---|---|---|
+| 0.2 | Well and pipeline flow (Marlim3, NeqSim) | Published flow measurements |
+| 0.3 | Well tests; history matching with ERT | Published examples; Volve production |
+| 0.4 | Geological model to simulation grid (GemPy, XTGeo) | Volve's published model |
+| Later | Seismic (OpendTect, segyio) | To be decided |
+
+The step in 0.4 is the hardest and the biggest gap in the free tools.
+
+## Risks
+
+- **Permeability is weak:** our log estimate is 1 to 9 times too high against Equinor's curves. In 0.1 it enters as a wide distribution, and core data should narrow it.
+- **Volve only:** one field proves little. A second open field is needed before any general claim.
+- **Tools change or stop:** versions are pinned and each adapter has its own test.
+- **Upkeep:** each adapter costs time for ever, so few and well tested beats many.
+
+## Decisions for the owner
+
+1. **Repository:** a separate one (recommended, so that engineers can install it without the website) or a folder here.
+2. **Licence:** Apache-2.0 (recommended: free for all, including companies) or GPL (changes that are distributed must stay open).
+3. **Name.**
+4. **Reviewer:** which petroleum engineer checks 0.1.
