@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs'
+const E = createRequire(import.meta.url)('./ecl.js'), c = process.argv[2], R = JSON.parse(fs.readFileSync(c + '.ref.json')), src = async e => E.source(await fs.openAsBlob(c + '.' + e)); let bad = 0
+const say = (n, ok, x = '') => { console.log(ok ? 'ok  ' : 'FAIL', n, x); if (!ok) bad++ }, near = (a, b, t) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= t * Math.max(1, Math.abs(b[i]))), ms = async (n, f) => { const t = performance.now(), r = await f(); console.log('     ', n, Math.round(performance.now() - t), 'ms'); return r }
+const g = await ms('open grid', async () => E.grid(await src('EGRID'))); say('size and active cells', near([g.nx, g.ny, g.nz, g.na], [...R.dims, R.active], 0), g.na)
+let worst = 0; for (const q of R.cells) for (let k = 0; k < 8; k++) { const p = E.corner(g, q.cell, k, []); for (let d = 0; d < 3; d++) worst = Math.max(worst, Math.abs(p[d] - q.xyz[3 * k + d])) } say('corners of 300 cells against XTGeo', worst < 0.01, worst.toExponential(1) + ' m')
+const all = new Uint8Array(g.na).fill(1), f = await ms('all faces', () => E.faces(g, all)), z = await ms('fault faces', () => E.faces(g, all, true)); say('fault faces against XTGeo', z.n === R.faults, `${z.n} / ${R.faults}`); say('hidden faces left out', f.n < 6 * g.na, `${f.n} of ${6 * g.na}`)
+const rs = await src('UNRST'), st = await ms('list restart steps', () => E.restart(rs)), s = st[R.step], P = await E.load(rs, s.kw.PRESSURE); say('pressure against resfo', near([...P].filter((_, i) => i % 997 === 0), R.pressure, 0), `${st.length} steps, ${(rs.size / 1e6).toFixed(0)} MB`)
+for (const i of [0, 999, 1000, 1001, g.na - 1]) say('one value read alone, ' + i, (await E.one(rs, s.kw.PRESSURE, i)) === P[i])
+const is = await src('INIT'), ii = await E.index(is), k = await E.load(is, ii.find(e => e.n === 'PERMX')); say('permeability against resfo', near([...k].filter((_, i) => i % 997 === 0), R.perm, 0))
+const w = await E.wells(rs, s, g); say('wells', w.length > 0 && w.length <= R.wells, `${w.length} with connections of ${R.wells}`); say('wells touch active cells', w.every(q => q.cells.some(x => g.toAct[x.cell] >= 0)))
+if (R.fopr.length) { const S = await E.summary(await src('SMSPEC'), await src('UNSMRY')), v = await S.read(S.cols.find(q => q.k === 'FOPR').i); say('field oil rate against resfo', near([...v], R.fopr, 0), v.length + ' times') }
+process.exit(bad ? 1 : 0)

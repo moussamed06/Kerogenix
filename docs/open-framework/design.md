@@ -1,6 +1,6 @@
 # Open subsurface framework: design for version 0.1
 
-28 December 2026. Status: draft for the owner's decision. No framework code exists yet.
+28 December 2026. Status: draft for the owner's decision. The 3D viewer and two proofs run; the framework around them does not exist yet.
 
 ## Goal
 
@@ -75,19 +75,55 @@ Pictures are part of every step, not an export at the end. There are three level
 |---|---|---|
 | **1. Study page** | Reading and sharing: forecasts, maps, inputs, logs | One HTML file written by Python; opens offline in a browser |
 | **2. Notebook** | Working: a `plot()` for each result | The same charts, inside Jupyter |
-| **3. 3D model** | Grids, faults, well paths | ResInsight, which has a Python interface, for full models; later a light web view based on the Field Lab's 3D code |
+| **3. 3D model** | Grids, faults, wells, comparing runs | Our own browser viewer, [`viewer/`](viewer/); ResInsight stays an option for what ours lacks |
 
 | Data | Views in 0.1 | Later |
 |---|---|---|
 | Logs | Log tracks with net pay and data class | Crossplots, well correlation |
 | Forecast | Range of all cases with one case on top | Comparison of plans |
-| Reservoir | Map with a day slider; **chance map** over all cases | 3D grid, cross-sections |
+| Reservoir | 3D grid with slices, filters and a date slider; **chance map** over all cases | Sections along any line or well |
 | Inputs | Which input drives the result | Full sensitivity ranking |
 | Wells, tests, seismic | none | Well and pressure plots; seismic stays in OpendTect |
 
 Rules: every chart states its unit and data class; an uncertain result is drawn as a range; colours are safe for colour-blind readers; each chart has a table or a text reading.
 
-**Working proof.** [`evidence/view.py`](evidence/view.py) turns the 100 cases into one 4 MB page with no paid or outside software. It links the forecast range, the map over time, the chance that water has arrived, and the two inputs. It draws one layer only and stops with a message if a model has more. The 3D level, the notebook level and the log tracks are not built.
+**Working proof.** [`evidence/view.py`](evidence/view.py) turns the 100 cases into one 4 MB page with no paid or outside software. It links the forecast range, the map over time, the chance that water has arrived, and the two inputs. It draws one layer only. The notebook level and the log tracks are not built.
+
+### The 3D viewer against ResInsight
+
+Goal set by the owner: at least a competitor of ResInsight. The first version runs. It covers the daily work of looking at simulation results, but **not yet all of ResInsight**. The ResInsight column comes from its public documentation (v2026.11.1); the two were not run side by side.
+
+| | ResInsight | Our viewer |
+|---|---|---|
+| Start | Download and install on a computer | **Open a web page**; also on a phone |
+| Share a model | The other person needs ResInsight and the files | **One HTML file** (Norne: 4.4 MB) that works offline |
+| Eclipse and OPM grids, properties, dates | Yes | Yes, unformatted EGRID, INIT, UNRST |
+| Faults, slices, value filter, picking a cell | Yes | Yes; one filter at a time |
+| Well curves with history | Yes, with a full plot editor | Yes, one curve at a time |
+| Many runs | Yes, strong ensemble tools | Chance, average, spread and difference in 3D; all runs on one curve plot |
+| Export | Many formats | Picture and CSV |
+| Python | Controls the program | Makes the page; no control of an open page |
+| Sections along a line or well, contour maps | Yes | **No** |
+| Local grid refinements, dual porosity | Yes | **No**; the viewer says so |
+| Well paths from surveys, completions, fractures | Yes | **No**; wells are drawn through their connected cells |
+| Flow diagnostics, geomechanics, seismic | Yes | **No** |
+
+**Tested on** 28 December 2026 in Chromium only:
+
+| Test | Result |
+|---|---|
+| Geometry, against XTGeo | 300 cells and all fault faces of three fields agree (Norne, Reek, one Intersect model) |
+| Values, against resfo | Pressure, permeability, change, filter and chance over 100 runs agree |
+| Files from Eclipse 100, Eclipse 300, Intersect and OPM Flow | Open correctly; dual-porosity files are refused with a message |
+| Norne, 44,431 active cells, 65 dates, 303 MB | A new date takes about 20 ms, without drawing time |
+| Synthetic grid, 2 million cells | Opens in 1.9 s; slices and filters take 0.8 to 2.3 s |
+| 100 small runs | Open in 7 s |
+
+Not tested: Firefox, Safari, a real phone, drawing speed on a real graphics card, more than 2 million cells.
+
+**Norne in OPM Flow.** The full nine years ran in 7.5 minutes. The simulated oil total is 67.2 million Sm³ against 72.5 million Sm³ in the recorded history, 7% low. Water is 43% high.
+
+Next, in this order: sections along a line or well; local grid refinements; several filters together; well paths from surveys; flow diagnostics.
 
 ## Version 0.1: one chain on Volve
 
@@ -131,7 +167,7 @@ The step in 0.4 is the hardest and the biggest gap in the free tools.
 ## Risks
 
 - **Permeability is weak:** our log estimate is 1 to 9 times too high against Equinor's curves. In 0.1 it enters as a wide distribution, and core data should narrow it.
-- **Volve only:** one field proves little. A second open field is needed before any general claim.
+- **Volve only:** one field proves little. Norne, now running in OPM Flow, can be the second.
 - **Tools change or stop:** versions are pinned and each adapter has its own test.
 - **Upkeep:** each adapter costs time for ever, so few and well tested beats many.
 
