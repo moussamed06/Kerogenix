@@ -303,6 +303,10 @@ PP.searchIndex=function(){
  add('page',PP.pick({en:'The North Sea and the Barents Sea',fr:'La mer du Nord et la mer de Barents',de:'Nordsee und Barentssee',es:'El mar del Norte y el mar de Barents',ar:'بحر الشمال وبحر بارنتس'}),
   PP.pick({en:'Formation, tectonic maps, fields',fr:'Formation, cartes tectoniques, gisements',de:'Entstehung, tektonische Karten, Felder',es:'Formación, mapas tectónicos, yacimientos',ar:'النشأة والخرائط التكتونية والحقول'}),
   'geology rift graben Norway UK Russia Troll Ekofisk Johan Sverdrup Shtokman Snøhvit future fields',pre+'north-sea-and-barents.html');
+ /* Sheet 06.2 (Mauritania) has no menu item */
+ add('page',PP.pick({en:'Mauritania’s reservoirs',fr:'Les réservoirs de Mauritanie',de:'Mauretaniens Lagerstätten',es:'Los yacimientos de Mauritania',ar:'مكامن موريتانيا'}),
+  PP.pick({en:'Geology, the Chinguetti story, gas fields, calculator',fr:'Géologie, l’histoire de Chinguetti, champs de gaz, calculateur',de:'Geologie, die Geschichte von Chinguetti, Gasfelder, Rechner',es:'Geología, la historia de Chinguetti, campos de gas, calculadora',ar:'الجيولوجيا وقصة شنقيط وحقول الغاز وحاسبة'}),
+  'Mauritania Chinguetti Tortue GTA BirAllah Banda Tiof Taoudeni Nouakchott volume in place STOIIP GIIP',pre+'mauritania-reservoirs.html');
  /* Sheet 09.1 (the CO2 scenes) is in English only and has no menu item */
  if(L==='en')add('page','CO2 injection and the risks of oil','Three interactive scenes','EOR CCS carbon storage spill flare methane earthquakes groundwater',pre+'co2-and-oil.html');
  /* Sheet 03A (the code) is in English only and has no menu item */

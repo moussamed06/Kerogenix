@@ -144,10 +144,13 @@ def spaced(lang, v):
 
 
 class Page:
+    WORDS, SRC, MAPS, PAGE, SHEET, SCRIPT = 'two_seas', SRC, MAPS, PAGE, '06.1', ''      # tools/mauritania-page.py sets its own
+    NEXT = None                                      # the page the last link goes to, if not the usual one
+
     def __init__(self, lang):
         self.lang, self.used = lang, []
         self.root = '' if lang == 'en' else '../'
-        mod = load(HERE / 'two_seas' / f'{lang}.py', 'seas_' + lang)
+        mod = load(HERE / self.WORDS / f'{lang}.py', f'{self.WORDS}_{lang}')
         self.t, self.n = mod.T, mod.N
         self.go = 0
 
@@ -155,7 +158,7 @@ class Page:
     def cite(self, s):
         def one(m):
             k = m.group(1)
-            SRC[k]                                   # a wrong key stops here
+            self.SRC[k]                              # a wrong key stops here
             if k not in self.used:
                 self.used.append(k)
             i = self.used.index(k) + 1
@@ -206,7 +209,7 @@ class Page:
 
     # pictures ---------------------------------------------------------------
     def frame(self, pic, alt, inside, cls='', lazy=True):
-        m = MAPS.FRAMES[pic]
+        m = self.MAPS.FRAMES[pic]
         km = m.km * m.k
         y = m.H - 28
         inside += (f'<g class="key"><path d="M30 {y}H{30+km:g}"/></g><text class="scl" x="30" y="{y-14}">{m.km} km</text>')
@@ -279,6 +282,50 @@ class Page:
         return f'<figure class="chart seas-chart">{rows}<figcaption>{self.cite(t["left_cap"])}</figcaption></figure>'
 
     # page ---------------------------------------------------------------
+    def top(self, pic, alt, inside, links, credit):
+        """The first screen: words on one side, the map with its title block on the other."""
+        t = self.t
+        zones = re.search(r'  <div class="zones t".*?\n', self.shell).group(0)
+        return f'''<div class="wrap">
+ <div class="sheet">
+{zones}  <header class="inner">
+   <div class="copy">
+    <p class="mono" style="margin:0">{t["kick"]}</p>
+    <h1>{t["h1"]} <span class="pale">{t["p1"]}</span></h1>
+    <p class="serif">{t["intro"]}</p>
+    <div class="acts"><a class="btn p" href="#{links[0]}">{t["go_map"]}</a><a class="btn s" href="#{links[1]}">{t["go_next"]}</a></div>
+   </div>
+   <div class="draw">
+    {self.frame(pic, alt, inside, "ov", False)}
+    <div class="tb">
+     <div><span>{t["proj"]}</span><b>Kerogenix</b></div>
+     <div><span>{t["sheet"]}</span><b>{self.SHEET}</b></div>
+     <div><span>{t["titleb"]}</span><b>{t["tb"]}</b></div>
+     <div><span>{t["scale"]}</span><b>{t["tbs"]}</b></div>
+    </div>
+   </div>
+  </header>
+ </div>
+ {credit}
+</div>
+'''
+
+    def end(self):
+        """The numbered sources and the links to the pages before and after."""
+        t = self.t
+        end = self.note(t['src_note'])
+        lis = ''.join(f'<li id="s{i+1}"><span><a href="{self.SRC[k][1].replace("&", "&amp;")}" {FM.EXT} lang="en" dir="ltr">{self.SRC[k][0].replace("&", "&amp;")}</a></span></li>\n' for i, k in enumerate(self.used))
+        out = self.section('sources', f'{self.head("src_k", "src_h", "src_p")}\n  <ol class="sources">\n{lis}</ol>\n{end}')
+        unused = set(self.SRC) - set(self.used)
+        assert not unused, f'{self.lang}: sources never cited: {unused}'
+        nxt = f'  <a href="{self.NEXT or ("sustainability.html" if self.lang != "en" else "co2-and-oil.html")}" rel="next"><span class="mono">{t["next"]}</span><span class="nm">{t["nextn"]}</span></a>\n'
+        return out + f'''<nav class="wrap" aria-label="{self.pn}" style="margin-top:56px">
+ <div class="pn">
+  <a href="countries.html" rel="prev"><span class="mono">{t["prev"]}</span><span class="nm">{t["prevn"]}</span></a>
+{nxt} </div>
+</nav>
+'''
+
     def main(self):
         t = self.t
         ov = MAPS.OV
@@ -287,30 +334,7 @@ class Page:
         inside += self.text(ov, 78.3, 14.5, t['lands']['sv'], 'isl') + self.text(ov, 73.6, 58.5, t['lands']['nz'], 'isl')
         inside += self.text(ov, 56.6, 3.0, t['north'], 'big') + self.text(ov, 74.6, 36, t['barents'], 'big') + self.text(ov, 72.4, 35.2, t['bnd'], 'scl', 'r', 18)
         table = lambda rows: self.table([t['fact'], t['north'], t['barents']], [[a, self.cite(b), self.cite(c)] for a, b, c in rows], 'three')
-        zones = re.search(r'  <div class="zones t".*?\n', self.shell).group(0)
-        out = f'''<div class="wrap">
- <div class="sheet">
-{zones}  <header class="inner">
-   <div class="copy">
-    <p class="mono" style="margin:0">{t["kick"]}</p>
-    <h1>{t["h1"]} <span class="pale">{t["p1"]}</span></h1>
-    <p class="serif">{t["intro"]}</p>
-    <div class="acts"><a class="btn p" href="#tectonics-north">{t["go_map"]}</a><a class="btn s" href="#future">{t["go_next"]}</a></div>
-   </div>
-   <div class="draw">
-    {self.frame("both-seas", t["ov_alt"], inside, "ov", False)}
-    <div class="tb">
-     <div><span>{t["proj"]}</span><b>Kerogenix</b></div>
-     <div><span>{t["sheet"]}</span><b>06.1</b></div>
-     <div><span>{t["titleb"]}</span><b>{t["tb"]}</b></div>
-     <div><span>{t["scale"]}</span><b>{t["tbs"]}</b></div>
-    </div>
-   </div>
-  </header>
- </div>
- {self.note(t["credit"])}
-</div>
-'''
+        out = self.top('both-seas', t['ov_alt'], inside, ('tectonics-north', 'future'), self.note(t['credit']))
         # Sections follow the story: formation, tectonics, oil, fields, future, people, sea.
         out += self.section('numbers', self.head('numbers_k', 'numbers_h', 'numbers_p') + table(t['numbers']) + self.note(t['numbers_n']))
         for s in 'nb':
@@ -339,18 +363,10 @@ class Page:
         out += self.section('after-oil', f'<div>{self.head("after_k", "after_h", "after_p")}</div>\n{self.bullets(t["after_list"])}', True)
         out += self.section('sea', f'<div>{self.head("life_k", "life_h", "life_p")}</div>\n{self.bullets(t["life_list"])}', True)
         out += self.section('takeaways', f'<div>{self.head("take_k", "take_h", "take_p")}</div>\n{self.bullets(t["take"])}', True)
-        end = self.note(t['src_note'])
-        lis = ''.join(f'<li id="s{i+1}"><span><a href="{SRC[k][1].replace("&", "&amp;")}" {FM.EXT} lang="en" dir="ltr">{SRC[k][0].replace("&", "&amp;")}</a></span></li>\n' for i, k in enumerate(self.used))
-        out += self.section('sources', f'{self.head("src_k", "src_h", "src_p")}\n  <ol class="sources">\n{lis}</ol>\n{end}')
-        unused = set(SRC) - set(self.used)
-        assert not unused, f'{self.lang}: sources never cited: {unused}'
-        nxt = f'  <a href="{"sustainability.html" if self.lang != "en" else "co2-and-oil.html"}" rel="next"><span class="mono">{t["next"]}</span><span class="nm">{t["nextn"]}</span></a>\n'
-        return out + f'''<nav class="wrap" aria-label="{self.pn}" style="margin-top:56px">
- <div class="pn">
-  <a href="countries.html" rel="prev"><span class="mono">{t["prev"]}</span><span class="nm">{t["prevn"]}</span></a>
-{nxt} </div>
-</nav>
-'''
+        return out + self.end()
+
+    def script(self):
+        return f'<script src="{self.root}assets/js/{self.SCRIPT}" defer></script>\n' if self.SCRIPT else ''
 
     def build(self):
         t = self.t
@@ -361,21 +377,21 @@ class Page:
         foot = rest.split('</main>', 1)[1].split('<script>', 1)[0]
         head = re.sub(r'<title>.*?</title>', lambda _: f'<title>{t["title"]} | Kerogenix</title>', head)
         head = re.sub(r'<meta name="description" content="[^"]*">', lambda _: f'<meta name="description" content="{t["desc"]}">', head, count=1)
-        head = re.sub(r'(<link rel="alternate"[^>]*?)countries\.html', rf'\1{PAGE}', head)
+        head = re.sub(r'(<link rel="alternate"[^>]*?)countries\.html', rf'\1{self.PAGE}', head)
         head = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->', '<!-- seo:start -->\n<!-- seo:end -->', head, flags=re.S)
         head = re.sub(r'<link rel="stylesheet" href="[^"]*logos\.css">\n', '', head)
         head = head.replace('world.css">', f'world.css">\n<link rel="stylesheet" href="{self.root}assets/css/pages/seas.css">')
         # the language links in the menu point to this page's twins
-        head = re.sub(r'(<a [^>]*?href="(?:\.\./)?(?:(?:fr|de|es|ar)/)?)countries\.html("[^>]*?(?:hreflang|lang)=)', rf'\1{PAGE}\2', head)
+        head = re.sub(r'(<a [^>]*?href="(?:\.\./)?(?:(?:fr|de|es|ar)/)?)countries\.html("[^>]*?(?:hreflang|lang)=)', rf'\1{self.PAGE}\2', head)
         body = '<main id="main">\n' + self.main() + '</main>'
-        cells = [(t['proj'], 'Kerogenix'), (t["sheet"], "06.1"), (t['titleb'], t['tbf']), (t['rev'], 'A'), (t['asof'], t['date'])]
+        cells = [(t['proj'], 'Kerogenix'), (t["sheet"], self.SHEET), (t['titleb'], t['tbf']), (t['rev'], 'A'), (t['asof'], t['date'])]
         five = ''.join(f'   <div><span>{a}</span><b>{b}</b></div>\n' for a, b in cells)
         foot = re.sub(r'(<div class="tb five"[^>]*>\n).*?(  </div>)', lambda m: m.group(1) + five + m.group(2), foot, flags=re.S)
         if self.lang == 'fr':                             # French marks never start a line
             body = re.sub(r'(?<=[\w)»]) (?=[:?!;%](?:[\s<]|$))', '\u00a0', body)
         if self.lang in ('de', 'es'):
             body = re.sub(r'(?<=\d) %', '\u00a0%', body)
-        (d / PAGE).write_text(head + body + foot + '</body>\n</html>\n', encoding='utf-8')
+        (d / self.PAGE).write_text(head + body + foot + self.script() + '</body>\n</html>\n', encoding='utf-8')
 
 
 # Formation drawings: simple cross-sections, 300 by 170. Class u-<rock> gives the colour (seas.css).
@@ -409,7 +425,8 @@ DRAW = dict(
     draw('water M0 52H300V72H0Z', 'ice M96 42Q200 8 300 30V70H96Z', 'old M0 70H300V170H0Z', 'mud M0 70H60L88 92H40Z', 'sand M60 69H300V84H92L86 92Z', 'source M40 92H88L98 83H126L122 91H102L92 104H44Z', 'old M0 70L44 104H92L98 90L102 84H300V170H0Z', 'gas M150 71H196L188 79H158Z', 'oil M158 78H188L182 84H164Z', line('M0 70L36 150M98 83L74 150'), line('M178 70Q172 60 180 52T176 38', 'lk'), arrow(230, 160, 0, -44))],
 )
 
-if __name__ == '__main__':
+def run(Page):
+    """Checks that every language says the same things with the same sources, then writes the pages."""
     pages = [Page(l) for l in (sys.argv[1:] or FM.LANGS)]
     shape = lambda v: {k: shape(x) for k, x in v.items()} if isinstance(v, dict) else [shape(x) for x in v] if isinstance(v, (list, tuple)) else (sorted(re.findall(r'\[[a-z0-9]+\]', v)), v.count('{}')) if isinstance(v, str) else v
     base = Page('en')
@@ -421,3 +438,7 @@ if __name__ == '__main__':
     for p in pages:
         p.build()
         print(p.lang, len(p.used), 'sources')
+
+
+if __name__ == '__main__':
+    run(Page)

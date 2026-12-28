@@ -56,6 +56,32 @@ def uk_class(name):                                  # the UK layer has names on
     return 'platform'
 
 
+def satellite(m, pw, ph):
+    """The NASA picture in the projection of frame m, as an array of ph by pw pixels."""
+    import numpy as np
+    from PIL import Image
+    get = lambda url: urllib.request.urlopen(url, timeout=180).read()
+    # every pixel looks up its own place in the NASA picture
+    yy, xx = np.mgrid[0:ph, 0:pw]
+    x = (xx + .5) / 1.5 / m.k - m.west
+    y = m.north - (yy + .5) / 1.5 / m.k
+    r = np.hypot(x, y) + 1e-9
+    c = 2 * np.arcsin(np.clip(r / 2 / R, 0, 1))
+    la = np.degrees(np.arcsin(np.cos(c) * math.sin(m.la0) + y * np.sin(c) * math.cos(m.la0) / r))
+    lo = np.degrees(m.lo0 + np.arctan2(x * np.sin(c), r * math.cos(m.la0) * np.cos(c) - y * math.sin(m.la0) * np.sin(c)))
+    w, e, s, n = math.floor(lo.min()), math.ceil(lo.max()), math.floor(la.min()), min(90, math.ceil(la.max()))
+    gw, gh = 4000, min(4000, round(4000 * (n - s) / (e - w) * 1.9))
+    src = np.asarray(Image.open(io.BytesIO(get(
+        'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0'
+        '&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&FORMAT=image/png'
+        f'&BBOX={s},{w},{n},{e}&WIDTH={gw}&HEIGHT={gh}'))).convert('RGB')).astype('f4')
+    u, v = (lo - w) / (e - w) * gw - .5, (n - la) / (n - s) * gh - .5
+    u0, v0 = np.clip(u.astype(int), 0, gw - 2), np.clip(v.astype(int), 0, gh - 2)
+    fu, fv = np.clip(u - u0, 0, 1)[..., None], np.clip(v - v0, 0, 1)[..., None]
+    px = (src[v0, u0] * (1 - fu) + src[v0, u0 + 1] * fu) * (1 - fv) + (src[v0 + 1, u0] * (1 - fu) + src[v0 + 1, u0 + 1] * fu) * fv
+    return px
+
+
 def main():
     import numpy as np
     from PIL import Image, ImageDraw
@@ -118,24 +144,7 @@ def main():
                     if near(ring):
                         d.polygon(to(ring), fill='#a9aca6', outline='#4b4f4b')
         else:
-            # every pixel looks up its own place in the NASA picture
-            yy, xx = np.mgrid[0:ph, 0:pw]
-            x = (xx + .5) / 1.5 / m.k - m.west
-            y = m.north - (yy + .5) / 1.5 / m.k
-            r = np.hypot(x, y) + 1e-9
-            c = 2 * np.arcsin(np.clip(r / 2 / R, 0, 1))
-            la = np.degrees(np.arcsin(np.cos(c) * math.sin(m.la0) + y * np.sin(c) * math.cos(m.la0) / r))
-            lo = np.degrees(m.lo0 + np.arctan2(x * np.sin(c), r * math.cos(m.la0) * np.cos(c) - y * math.sin(m.la0) * np.sin(c)))
-            w, e, s, n = math.floor(lo.min()), math.ceil(lo.max()), math.floor(la.min()), min(90, math.ceil(la.max()))
-            gw, gh = 4000, min(4000, round(4000 * (n - s) / (e - w) * 1.9))
-            src = np.asarray(Image.open(io.BytesIO(get(
-                'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0'
-                '&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&FORMAT=image/png'
-                f'&BBOX={s},{w},{n},{e}&WIDTH={gw}&HEIGHT={gh}'))).convert('RGB')).astype('f4')
-            u, v = (lo - w) / (e - w) * gw - .5, (n - la) / (n - s) * gh - .5
-            u0, v0 = np.clip(u.astype(int), 0, gw - 2), np.clip(v.astype(int), 0, gh - 2)
-            fu, fv = np.clip(u - u0, 0, 1)[..., None], np.clip(v - v0, 0, 1)[..., None]
-            px = (src[v0, u0] * (1 - fu) + src[v0, u0 + 1] * fu) * (1 - fv) + (src[v0 + 1, u0] * (1 - fu) + src[v0 + 1, u0 + 1] * fu) * fv
+            px = satellite(m, pw, ph)
             im = Image.fromarray(px.round().astype('uint8')).resize((pw * S, ph * S), Image.LANCZOS)
             d = ImageDraw.Draw(im)
             for g in land:

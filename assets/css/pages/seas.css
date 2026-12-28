@@ -67,3 +67,40 @@ html[dir=rtl] .sat.ov .land,html[dir=rtl] .seas-map .sat .land{letter-spacing:0}
 @media(min-width:901px){.chap.wide{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3vw,48px)}}
 .rev.seas.fl th:last-child,.rev.seas.fu th:last-child{width:11%}
 .head2+.rev.seas{margin-top:28px}
+/* the Mauritania page (tools/mauritania-page.py) */
+.rev.seas.four{table-layout:fixed}
+.rev.seas.six{margin-top:32px}
+@media(min-width:601px){
+ .rev.seas.when th:first-child{width:32%}
+ .rev.seas.four th:first-child{width:14%}
+ .rev.seas.six th:first-child{width:16%}
+ .rev.seas.nx th:first-child{width:18%}
+}
+.seas-steps.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+.seas-dr .wl{fill:none;stroke:#111;stroke-width:3}
+.seas-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.rv{border:1px solid var(--ink);background:var(--bg);padding:clamp(16px,2.4vw,26px)}
+.rv-top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.rv-top .acts{margin:0}
+.rv-kind{display:flex;gap:18px}
+.rv-kind label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.rv-kind input{accent-color:var(--blue);width:18px;height:18px}
+.rv-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+.rv-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.rv-in[hidden]{display:none}
+.rv-in output{font:500 15px var(--mono)}
+.rv-in input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--blue);cursor:pointer}
+.rv-in input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.rv-out{background:var(--warm);border:1px solid var(--edge);padding:16px}
+.rv-out dl{margin:0}
+.rv-out dl>div{padding:10px 0;border-bottom:1px solid var(--edge)}
+.rv-out dt{font-size:14px;color:var(--sec)}
+.rv-out dd{margin:0;font-size:15px}
+.rv-out dd b{font:500 26px var(--mono)}
+.rv-out dl>div:last-child b{color:var(--blue)}
+.rv-out small{display:block;font-size:13px;color:var(--sec)}
+.rv-bars{display:grid;gap:4px;margin:16px 0}
+.rv-bars span{display:block;height:12px;background:var(--pale)}
+.rv-bars span:last-child{background:var(--blue)}
+@media(max-width:900px){.rv-two,.seas-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.seas-steps.pair{grid-template-columns:minmax(0,1fr)}.rv-top .btn{width:100%}}
