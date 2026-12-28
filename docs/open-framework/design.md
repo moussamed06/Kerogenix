@@ -118,6 +118,7 @@ Goal set by the owner: at least a competitor of ResInsight. The first version ru
 | Norne, 44,431 active cells, 65 dates, 303 MB | A new date takes about 20 ms, without drawing time |
 | Synthetic grid, 2 million cells | Opens in 1.9 s; slices and filters take 0.8 to 2.3 s |
 | 100 small runs | Open in 7 s |
+| Two full Norne runs, second with 40% lower permeability | Pressure difference agrees with the raw files; oil total 5% lower |
 
 Not tested: Firefox, Safari, a real phone, drawing speed on a real graphics card, more than 2 million cells.
 
