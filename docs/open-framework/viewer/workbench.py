@@ -234,7 +234,7 @@ def decline(well="", start=0, end=0, years=10, limit=0):
     if w.sum() < 6: raise ValueError("Fewer than six rates above zero lie between these days.")
     x, y = t[w] - t[w][0], q[w]; p, _ = curve_fit(lambda x, a, d, b: np.log(np.maximum(arps(x, a, d, b), 1e-30)), x, np.log(y), [y[0], 1 / (x[-1] + 1), 0.5], bounds=([y.max() * 1e-3, 1e-9, 0], [y.max() * 100, 1, 1]), max_nfev=5000)
     f = np.linspace(t[w][0], end + years * YEAR, 400); g = arps(f - t[w][0], *p); g = np.where(g >= limit, g, np.nan); late = f >= end; r = np.where(np.isfinite(g), g, 0)[late]; add = float(np.sum((r[1:] + r[:-1]) / 2 * np.diff(f[late])))
-    X = np.r_[t, f]; o = np.argsort(X, kind="stable"); u = "stb" if m.field_units else "Sm³"; plot(X[o], {"Rate": np.r_[q, np.full(400, np.nan)][o], "Fit and forecast": np.r_[np.full(len(t), np.nan), g][o]}, "Days", f"Oil, {u}/day", points=("Rate",))
+    X = np.r_[t, f]; o = np.argsort(X, kind="stable"); line = arps(np.maximum(X[o] - t[w][0], 0), *p); line = np.where((X[o] >= t[w][0]) & (line >= limit), line, np.nan); u = "stb" if m.field_units else "Sm³"; plot(X[o], {"Rate": np.r_[q, np.full(400, np.nan)][o], "Fit and forecast": line}, "Days", f"Oil, {u}/day", points=("Rate",))
     table([["Starting rate", p[0], f"{u}/day"], ["Decline at the start", 100 * (1 - math.exp(-p[1] * YEAR)) if p[1] * YEAR < 700 else 100.0, "% a year"], ["Exponent b", p[2], ""], [f"Oil in the next {years:g} years", add / 1e6, f"M {u}"]], ["Result", "Value", "Unit"])
     note("A decline curve holds only while the wells run as they did in the fitted period."); return None
 
