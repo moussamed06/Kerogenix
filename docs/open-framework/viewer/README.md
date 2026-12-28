@@ -1,7 +1,7 @@
 # Reservoir grid viewer, tools and Python
 
 Opens Eclipse, Intersect and OPM Flow models in 3D, with engineering tools and a Python editor beside them. Files stay on the computer.
-This will move to its own repository. Working name: Litholoom (not decided).
+This will move to its own repository. Its name is not decided.
 
 ```
 pip install numpy resfo
