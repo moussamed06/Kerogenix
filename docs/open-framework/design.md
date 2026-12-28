@@ -126,6 +126,21 @@ Not tested: Firefox, Safari, a real phone, drawing speed on a real graphics card
 
 Next, in this order: sections along a line or well; local grid refinements; several filters together; well paths from surveys; flow diagnostics.
 
+### Python and tools inside the viewer
+
+The viewer now holds a Python editor and eight tools, all working on the open model. One Python file serves both the browser and the computer version. OPM Flow runs only in the computer version. How to run both: [`viewer/README.md`](viewer/README.md).
+
+| Check, 28 December 2026 | Result |
+|---|---|
+| Log methods against the website's TypeScript, 600 combinations | Same to 12 digits |
+| Gas factor and cash flow against scipy | Same |
+| Tubing pressure against exact friction | Within 0.2% |
+| Cell centres against XTGeo, Norne | Same |
+| Every tool and example, browser and computer version | Run without errors in Chromium |
+| OPM Flow started from the viewer | SPE1 only, a 300-cell test case |
+
+Not tested: Firefox, Safari, Windows, macOS, NeqSim, and Python inside a claude.ai page. The tools have not been reviewed by a petroleum engineer.
+
 ## Version 0.1: one chain on Volve
 
 > logs → net pay → simple grid → OPM Flow → forecast range → economics → report
