@@ -1,0 +1,69 @@
+/* The North Sea and Barents Sea page (tools/north-sea-page.py). The maps use .sat from world.css. */
+.seas-intro{max-width:720px;margin-bottom:28px}
+.seas-gap{height:28px}
+.seas-h3{margin:32px 0 12px}
+.cite{font:500 11px var(--mono);text-decoration:none;color:var(--blue);padding:2px;white-space:nowrap}
+.cite:hover{text-decoration:underline}
+.seas .bullets,.chap .bullets{margin-top:0}
+.chap>div>.bullets{margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* tables */
+.rev.seas th[scope=row]{font:500 15px/1.35 Inter,"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;text-transform:none;background:none}
+.rev.seas i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);margin-inline-end:8px;background:#ffd23f}
+.rev.seas i.oil{background:#ff5600}
+.rev.seas.three{table-layout:fixed}
+.rev.seas.three th:first-child{width:20%}
+.rev.seas.fl th:first-child,.rev.seas.fu th:first-child{width:17%}
+.rev.seas.hi th:first-child{width:14%;white-space:nowrap}
+.rev.seas.hi td:nth-child(2){width:16%;color:var(--sec)}
+.chap+.rev.seas{margin-top:32px}
+/* maps */
+.seas-map .sat{width:100%}
+.sat.ov .big{font-size:46px;font-weight:500}
+.sat.ov text{font-size:30px;stroke-width:6px}
+.sat.ov .land{font-size:30px;letter-spacing:.12em}
+.sat.ov .sn{font-size:24px;letter-spacing:.06em}
+.seas-map .sat text{font-size:36px;stroke-width:7px}
+.seas-map .sat .land{font-size:32px;letter-spacing:.12em}
+.sat .nxt{font-style:italic}
+html[dir=rtl] .sat.ov .land,html[dir=rtl] .seas-map .sat .land{letter-spacing:0}
+.seas-map .sat.tect text{fill:#111;stroke:#fff;font-size:30px;stroke-width:7px}
+.sat.tect .key path{stroke:#111;fill:#111;filter:none}
+.sat.tect .ring{fill:none;stroke:#a01717;stroke-width:3}
+/* colour keys */
+.seas-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.seas-key li{display:flex;align-items:center;gap:8px}
+.seas-key i{width:18px;height:12px;border:1px solid var(--ink);flex:none}
+.seas-key i.ln,.seas-key i.bd{height:0;border:0;border-top:2px solid var(--ink)}
+.seas-key i.bd{border-top:3px dashed #d03a3a}
+/* formation drawings: fixed rock colours, the same in both themes */
+.seas-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.seas-steps li{background:var(--bg);border:1px solid var(--ink);padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.seas-steps li>*{margin:0}
+.seas-steps h3{font-size:20px}
+.seas-dr{display:block;width:calc(100% + 32px);margin:0 -16px 6px!important;background:#eef3f7;border-bottom:1px solid var(--ink)}
+.u-water,.k-water{fill:#7fb2dd;background:#7fb2dd}.u-sand,.k-sand{fill:#ecc76a;background:#ecc76a}.u-salt,.k-salt{fill:#f3a9c0;background:#f3a9c0}
+.u-source,.k-source{fill:#1c1c1c;background:#1c1c1c}.u-mud,.k-mud{fill:#8a8f86;background:#8a8f86}.u-chalk,.k-chalk{fill:#e5efd2;background:#e5efd2}
+.u-old,.k-old{fill:#a5694a;background:#a5694a}.u-oil,.k-oil{fill:#ff5600;background:#ff5600}.u-gas,.k-gas{fill:#ffd23f;background:#ffd23f}.u-ice,.k-ice{fill:#fff;background:#fff}
+.seas-dr [class^=u-]{stroke:#2a2a2a;stroke-width:.8;stroke-linejoin:round}
+.seas-dr .f{fill:none;stroke:#111;stroke-width:1.6}
+.seas-dr .ar{fill:none;stroke:#c4161c;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.seas-dr .lk{fill:none;stroke:#b98a00;stroke-width:2;stroke-dasharray:3 3}
+.seas-chart h3{margin-top:18px}
+.seas-chart h3:first-child{margin-top:4px}
+@media(max-width:1000px){.seas-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .seas-steps{grid-template-columns:minmax(0,1fr)}
+ .rev.seas.stack th:first-child,.rev.seas.stack td:nth-child(2){width:auto}
+ .sat.ov text{font-size:38px;stroke-width:8px}.sat.ov .big{font-size:58px}.sat.ov .land{font-size:36px}.sat.ov .sn{font-size:32px}
+ .seas-map .sat text{font-size:46px;stroke-width:9px}.seas-map .sat .land{font-size:40px}
+ .seas-map .sat.tect text{font-size:38px;stroke-width:9px}
+}
+@media(max-width:600px){
+ .rev.seas.stack th[scope=row]{display:block;border:0;border-bottom:1px solid var(--edge);width:auto;font-size:17px;background:var(--chalk)}
+ .rev.seas.stack td{width:auto}
+}
+.wrap>.seas-intro{margin-top:22px}
+@media(min-width:901px){.chap.wide{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3vw,48px)}}
+.rev.seas.fl th:last-child,.rev.seas.fu th:last-child{width:11%}
+.head2+.rev.seas{margin-top:28px}
