@@ -129,7 +129,7 @@ def build_html():
         return f"""<a class="ribbon" href="{ribbon_href}">{esc(ribbon_text)}</a>
 <footer class="foot"><div class="in">{EMBLEM_SVG.replace('class="mark"', 'class="mark"')}
 <nav aria-label="{U["footer_aria"]}"><a href="index.html#contents">{U["contents"]}</a><a href="index.html#conventions">{U["howto"]}</a><a href="ch21.html">{U["cases"]}</a><a href="ch22.html">{U["exercises"]}</a><a href="ch23.html">{U["glossary"]}</a>{pdfl}</nav>
-<div class="legal"><span>{esc(title)} · {esc(BOOK['edition'])} · {esc(BOOK['date'])}</span><span>{esc(BOOK['author_role'])}: {esc(BOOK['author'])}</span></div></div></footer>
+<div class="legal"><span>{esc(title)} · {esc(BOOK['edition'])} · {esc(BOOK['date'])}</span><span>{esc(BOOK['web_author_label'])}: {esc(BOOK['author'])}</span></div></div></footer>
 {SEARCH}<script src="assets/book.js" defer></script></body></html>"""
 
     index_entries = []
@@ -266,7 +266,7 @@ def build_html():
 <h1>{esc(title)}</h1>
 <p class="lead">{U["l_lead"]}</p>
 <div class="acts"><a class="btn primary lg" href="ch01.html">{U["start"]}</a>{pdf_btn}<button class="btn lg" type="button" data-open-search>{ICON_SEARCH}{U["search_aria"]}</button></div>
-<div class="kx-author"><img class="ph" src="{IMG('author.jpg')}" alt="{U["portrait"].format(a=esc(BOOK['author']))}" width="64" height="80"><div><b>{esc(BOOK['author'])}</b><span>{esc(BOOK['author_role'])} · {esc(BOOK.get('affiliation',''))}</span></div><img class="uni" src="{IMG('uni-nouakchott.jpg')}" alt="{U["uni"]}" width="56" height="58"></div>
+<div class="kx-author"><img class="ph" src="{IMG('author.jpg')}" alt="{U["portrait"].format(a=esc(BOOK['author']))}" width="64" height="80"><div><b>{esc(BOOK['author'])}</b><span>{esc(BOOK['web_author_role'])} · {esc(BOOK.get('affiliation',''))}</span></div></div>
 <div class="invite" aria-hidden="true"><span class="hand">{U["l_hand"]}</span>
 <svg viewBox="0 0 150 70"><path d="M8 6 C 40 2, 92 6, 118 26 C 132 37, 136 50, 131 62" fill="none" stroke="#ff5600" stroke-width="2" stroke-linecap="round"/>
 <path d="M122 54 L131 63 L139 53" fill="none" stroke="#ff5600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
