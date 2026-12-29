@@ -85,6 +85,14 @@ PP.nav=function(){
   pa.className='home-l';pa.href=(root.getAttribute('data-root')||'')+(LANG==='en'?'':LANG+'/')+'progress.html';pa.textContent=PP.t.progress;
   li.appendChild(pa);links.insertBefore(li,links.children[1]||null);
  }
+ /* The two close-up pages (sheets 06.1 and 06.2): under Countries, in the drop-down menu only, for the same reason */
+ var land=links&&links.querySelector('[href$="countries.html"]');
+ if(land)[['mauritania-reservoirs',{en:'Mauritania',fr:'Mauritanie',de:'Mauretanien',es:'Mauritania',ar:'موريتانيا'}],
+  ['north-sea-and-barents',{en:'North Sea and Barents Sea',fr:'Mer du Nord et mer de Barents',de:'Nordsee und Barentssee',es:'Mar del Norte y mar de Barents',ar:'بحر الشمال وبحر بارنتس'}]].reduce(function(after,x){
+  var l=document.createElement('li'),a=document.createElement('a');
+  a.className='home-l close-up';a.href=(root.getAttribute('data-root')||'')+(LANG==='en'?'':LANG+'/')+x[0]+'.html';a.textContent=PP.pick(x[1]);
+  l.appendChild(a);links.insertBefore(l,after.nextSibling);return l;
+ },land.parentNode);
  if(btn&&links){
   btn.addEventListener('click',function(){
    var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
@@ -99,6 +107,8 @@ PP.nav=function(){
   var p=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
   if(p===here||(/\/specialties\/$/.test(p)&&here.indexOf(p)===0))a.setAttribute('aria-current','page');
  });
+ /* on a close-up page Countries is the section, not the page itself */
+ if(land&&links.querySelector('.close-up[aria-current]'))land.setAttribute('aria-current','true');
  /* above 1320px the menu is one row; when its labels do not fit (longer translations), switch to the menu button */
  if(btn&&links){
   var fit=function(){
@@ -294,7 +304,7 @@ PP.searchIndex=function(){
  function add(g,t,sub,body,href){if(!t)return;var k=g+'|'+t;if(seen[k])return;seen[k]=1;out.push({g:g,t:String(t),s:sub?String(sub):'',h:href,ft:PP.fold(t),fs:PP.fold(sub),fb:PP.fold(body)})}
  function find(p,n){return pre+p+'#find='+encodeURIComponent(n)}
  /* pages: read from the nav, already in this page's language */
- document.querySelectorAll('nav.top .links a').forEach(function(a){
+ document.querySelectorAll('nav.top .links a:not(.close-up)').forEach(function(a){   /* the close-up pages are listed below, with keywords */
   add('page',a.textContent.trim(),'','',a.href)});
  /* Sheet 11.1 (flashcards) has no menu item, so it is listed here */
  add('page',PP.pick({en:'Glossary flashcards',fr:'Fiches de révision du glossaire',de:'Lernkarten zum Glossar',es:'Tarjetas del glosario',ar:'البطاقات التعليمية للمسرد'}),
