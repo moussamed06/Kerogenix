@@ -32,10 +32,11 @@ LANGS = ["en", "fr", "de", "es", "ar"]
 # Pages with no card of their own (a new page, flashcards, petrobowl) use "default". 404 pages get no card.
 SHARE_DIR = "assets/og"
 SHARE_W, SHARE_H = 1200, 630
-SHARE_KEYS = {"default", "what-is", "specialties", "tools", "opportunities", "leaders", "countries", "future", "influence", "sustainability", "ai", "glossary", "roadmap", "quiz", "calculators", "book"}
+SHARE_KEYS = {"default", "home", "what-is", "specialties", "tools", "opportunities", "leaders", "countries", "future", "influence", "sustainability", "ai", "glossary", "roadmap", "quiz", "calculators", "book"}
 # Alt text for each card, written by the Designer. FR, DE, ES and AR await the Translator's native check.
 SHARE_ALT = {
     "en": {
+        "home": "Every drop of oil was once alive. The word Kerogenix written in glowing plankton in a deep green sea.",
         "default": "Scrolling drills the well. A free guide for petroleum engineering students. Engineering drawing of a well section with its casing strings. Kerogenix",
         "what-is": "What is petroleum engineering? Getting energy out of rock, safely. Engineering drawing of an oil trap under an anticline. Kerogenix",
         "specialties": "Seven specialties, one path from rock to market. Engineering drawing of the seven specialties as numbered steps. Kerogenix",
@@ -54,6 +55,7 @@ SHARE_ALT = {
         "book": "Petroleum geology, the whole textbook, free. Engineering drawing of an open book with a rock column. Kerogenix",
     },
     "fr": {
+        "home": "Chaque goutte de pétrole a été vivante. Le mot Kerogenix écrit en plancton lumineux dans une mer vert profond.",
         "default": "Faire défiler, c’est forer le puits. Un guide gratuit pour les étudiants en ingénierie pétrolière. Dessin technique : une coupe de puits avec ses tubages. Kerogenix",
         "what-is": "Qu’est-ce que l’ingénierie pétrolière ? Extraire l’énergie de la roche, en toute sécurité. Dessin technique : un piège pétrolier sous un anticlinal. Kerogenix",
         "specialties": "Sept spécialités, un seul chemin de la roche au marché. Dessin technique : les sept spécialités en étapes numérotées. Kerogenix",
@@ -72,6 +74,7 @@ SHARE_ALT = {
         "book": "La géologie pétrolière, tout le manuel, gratuit. Dessin technique : un livre ouvert avec une colonne stratigraphique. Kerogenix",
     },
     "de": {
+        "home": "Jeder Tropfen Öl war einmal lebendig. Das Wort Kerogenix aus leuchtendem Plankton in einem tiefgrünen Meer.",
         "default": "Beim Scrollen wird gebohrt. Ein kostenloser Leitfaden für Studierende der Erdöl- und Erdgastechnik. Technische Zeichnung: ein Bohrlochschnitt mit seinen Verrohrungen. Kerogenix",
         "what-is": "Was ist Erdöl- und Erdgastechnik? Energie sicher aus dem Gestein holen. Technische Zeichnung: eine Erdölfalle unter einer Antiklinale. Kerogenix",
         "specialties": "Sieben Fachgebiete, ein Weg vom Gestein zum Markt. Technische Zeichnung: die sieben Fachgebiete als nummerierte Schritte. Kerogenix",
@@ -90,6 +93,7 @@ SHARE_ALT = {
         "book": "Erdölgeologie, das ganze Lehrbuch, kostenlos. Technische Zeichnung: ein offenes Buch mit einer Gesteinssäule. Kerogenix",
     },
     "es": {
+        "home": "Cada gota de petróleo estuvo viva. La palabra Kerogenix escrita con plancton luminoso en un mar verde profundo.",
         "default": "Haz scroll y perfora el pozo. Una guía gratuita para estudiantes de ingeniería de petróleos. Dibujo técnico: una sección de pozo con sus tuberías de revestimiento. Kerogenix",
         "what-is": "¿Qué es la ingeniería de petróleos? Sacar energía de la roca, con seguridad. Dibujo técnico: una trampa de petróleo bajo un anticlinal. Kerogenix",
         "specialties": "Siete especialidades, un solo camino de la roca al mercado. Dibujo técnico: las siete especialidades como pasos numerados. Kerogenix",
@@ -108,6 +112,7 @@ SHARE_ALT = {
         "book": "Geología del petróleo, el libro completo, gratis. Dibujo técnico: un libro abierto con una columna estratigráfica. Kerogenix",
     },
     "ar": {
+        "home": "كل قطرة نفط كانت يومًا حيّة. كلمة Kerogenix مكتوبة بعوالق مضيئة في بحر أخضر عميق.",
         "default": "التمرير يحفر البئر. دليل مجاني لطلاب هندسة البترول. رسم هندسي: مقطع بئر مع أنابيب التغليف. Kerogenix",
         "what-is": "ما هي هندسة البترول؟ استخراج الطاقة من الصخور بأمان. رسم هندسي: مصيدة نفطية تحت طية محدبة. Kerogenix",
         "specialties": "سبعة تخصصات، مسار واحد من الصخر إلى السوق. رسم هندسي: التخصصات السبعة في خطوات مرقمة. Kerogenix",
@@ -252,7 +257,7 @@ def jsonld(rel, lang, url, title, desc, book):
 
 def share_key(rel):
     """Which card a page uses: specialties pages share one, the book page and chapters share one,
-    the homepage and sources use the default, every other page uses its own file stem if a card exists."""
+    the homepage has its own card ("home"), sources and drill.html use the default, every other page uses its own file stem if a card exists."""
     parts = rel.split("/")
     if parts[0] in LANGS[1:]:
         parts = parts[1:]
@@ -260,6 +265,8 @@ def share_key(rel):
         return "specialties"
     if parts[0] == "book" or parts[-1] == "book.html":
         return "book"
+    if parts == ["index.html"]:
+        return "home"
     stem = parts[-1][: -len(".html")]
     return stem if stem in SHARE_KEYS and stem != "default" else "default"
 

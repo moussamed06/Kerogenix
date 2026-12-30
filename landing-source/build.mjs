@@ -3,7 +3,7 @@
 import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import TEXT from './text.mjs';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const img=(a,c='fr')=>`<img class="${c}" ${a} alt="">`,L=(n,x='')=>img(`data-l="${n}"${x}`),S=(n,x='')=>img(`data-s="${n}"${x}`,'sp');
-for(const [lang,t] of Object.entries(TEXT)){const en=lang==='en',file=path.join(root,en?'':lang,'index.html'),up=en?'':'../';let h=fs.readFileSync(file,'utf8');
+for(const [lang,t] of Object.entries(TEXT)){const en=lang==='en',file=path.join(root,en?'':lang,'drill.html'),up=en?'':'../';let h=fs.readFileSync(file,'utf8');
  const nav=h.match(/<ul class="links"[^>]*>([\s\S]*?)<\/ul>/)[1].replace(/ class="home-l"| aria-current="page"/g,''),logo=h.match(/<svg class="logo"[\s\S]*?<\/svg>/)[0],num=x=>lang==='ar'?x.replace(/(\d+[⅜⅝]?″)/g,'\u2066$1\u2069'):x;
  const say=(id,x,href)=>`   <article class="say" id="${id}">\n    <h2>${x[0]}</h2>\n    <p>${num(x[1])}</p>${href?`\n    <a class="more" href="${href}">${x[2]}</a>`:''}\n   </article>\n`;
  const li=(names,urls)=>names.map((n,i)=>`<li><a href="${urls[i]}"${/^\.\.\//.test(urls[i])?' hreflang="en"':''}>${n}</a></li>`).join('');
