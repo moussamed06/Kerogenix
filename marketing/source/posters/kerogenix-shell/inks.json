@@ -1,0 +1,196 @@
+{
+ "dark": {
+  "sky": {
+   "night": 1,
+   "ink": {
+    "sky": [
+     "#03021a",
+     "#04032a",
+     "#070446",
+     "#0a0668",
+     "#0e0a94",
+     "#1611b4"
+    ],
+    "sun": "#ff5a0a",
+    "sunSh": "#d92a00",
+    "mesa": "#1a12a8",
+    "mesaSh": "#0c0768",
+    "d1": [
+     "#4a4dff",
+     "#1c10b0"
+    ],
+    "d2": [
+     "#3a34ea",
+     "#120a86"
+    ],
+    "d3": [
+     "#2419b8",
+     "#0b0560"
+    ],
+    "glow": "#4b48f0"
+   }
+  },
+  "soil": {
+   "night": 1,
+   "ink": {
+    "soil": [
+     "#2a1ec4",
+     "#2116a6",
+     "#4438e6",
+     "#190f86",
+     "#120a68",
+     "#3a2ee0"
+    ]
+   }
+  },
+  "water": {
+   "night": 1,
+   "ink": {
+    "wet": [
+     "#0a6cff",
+     "#005aeb",
+     "#3a90ff"
+    ],
+    "blue": "#9fe8ff"
+   }
+  },
+  "shale": {
+   "night": 1,
+   "ink": {
+    "shale": [
+     "#12093a",
+     "#1d1056",
+     "#0a0526",
+     "#3a22a0"
+    ]
+   }
+  },
+  "deep": {
+   "night": 1,
+   "ink": {
+    "shale": [
+     "#a80f4e",
+     "#c61a5e",
+     "#8a083c",
+     "#ff4d86"
+    ]
+   }
+  },
+  "rock": {
+   "night": 0,
+   "ink": {
+    "sand": [
+     "#ffb03a",
+     "#ff9a1f",
+     "#ffc65e",
+     "#f07800"
+    ],
+    "orange": "#ff5600"
+   }
+  },
+  "rig": {
+   "night": 1,
+   "ink": {
+    "rig": "#02020e",
+    "rigB": "#1c17a0",
+    "rim": "#ffd9a0"
+   }
+  }
+ },
+ "light": {
+  "sky": {
+   "night": 0,
+   "ink": {
+    "sky": [
+     "#ff8a4c",
+     "#ff9f58",
+     "#ffb35e",
+     "#ffc266",
+     "#ffcf72",
+     "#ffe09a"
+    ],
+    "sun": "#fffbee",
+    "sunSh": "#ffe0a6",
+    "mesa": "#f0713f",
+    "mesaSh": "#d4502e",
+    "d1": [
+     "#ffc070",
+     "#e0743a"
+    ],
+    "d2": [
+     "#ffa94e",
+     "#c8492a"
+    ],
+    "d3": [
+     "#f2803a",
+     "#93291f"
+    ],
+    "glow": "#ffe9b8"
+   }
+  },
+  "soil": {
+   "night": 0,
+   "ink": {
+    "soil": [
+     "#ffc04a",
+     "#ffae2e",
+     "#ffd47c",
+     "#ea8d1c",
+     "#c96f14",
+     "#ffb840"
+    ]
+   }
+  },
+  "water": {
+   "night": 0,
+   "ink": {
+    "wet": [
+     "#4d9bff",
+     "#2f86ff",
+     "#7db8ff"
+    ]
+   }
+  },
+  "shale": {
+   "night": 0,
+   "ink": {
+    "shale": [
+     "#1c1466",
+     "#2a1f88",
+     "#110b47",
+     "#4a3cc4"
+    ]
+   }
+  },
+  "deep": {
+   "night": 0,
+   "ink": {
+    "shale": [
+     "#a3123c",
+     "#c01d4a",
+     "#860a2e",
+     "#f04b72"
+    ]
+   }
+  },
+  "rock": {
+   "night": 0,
+   "ink": {
+    "sand": [
+     "#ffb03a",
+     "#ff9a1f",
+     "#ffc65e",
+     "#f07800"
+    ],
+    "orange": "#ff5600"
+   }
+  },
+  "rig": {
+   "night": 0,
+   "ink": {
+    "rig": "#170b1c",
+    "rigB": "#6b2430"
+   }
+  }
+ }
+}

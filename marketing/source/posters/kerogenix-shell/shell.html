@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+body{margin:0;width:1654px;position:relative;overflow:hidden;font-family:I;color:#111}div,canvas{position:absolute}canvas{left:0;top:0;width:1654px}
+.t{left:72px;font-weight:700;letter-spacing:-.055em;line-height:.95;white-space:nowrap}#u{left:60px;font-weight:700;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.p{left:72px;font-weight:600;letter-spacing:-.022em;line-height:1.3;white-space:nowrap}
+</style><body><canvas id="c"></canvas><div class="t" id="t">Seven specialties.<br>One free site.</div>
+<div id="u">kerogenix.site</div><div class="p" id="p"></div>
+<div id="me" style="background:#0007cb;overflow:hidden"><img src="me.png" style="position:absolute;width:147.6%;left:-22.2%;bottom:-23%"></div>
+<div id="mn" style="font-weight:700;letter-spacing:-.035em;line-height:1.04;white-space:nowrap"><span style="font-weight:600;font-size:.66em;letter-spacing:-.02em;display:block;margin-bottom:.35em">Made by</span>Moussa<br>Mohamed<br>Sid’Ahmed</div>
+<div id="q" style="background:#fff"><img src="qrk.svg" style="width:100%;display:block"></div>
+<script>
+const Q=new URLSearchParams(location.search),DK=(Q.get('m')||'dark')=='dark',FB=!!Q.get('f'),W=1654,H=FB?2068:2339,S=3,$=i=>document.getElementById(i);
+const L=FB?{R:865,cx:634,cy:760,band:1500,t:[1240,124],u:1546,p:[1768,41],me:[1770,232,72]}:{R:905,cx:642,cy:790,band:1688,t:[1376,138],u:1738,p:[1975,40]};
+const INK=DK?'#02020e':'#14081c',PAP='#fff4dc',BG=DK?['#1a16c4','#0a0660','#04032a']:['#fff0c4','#ffc95e','#ffa62e'];
+const ld=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+// name, scene, scene width on the poster at R=905, focus point in the scene
+const CH=[['Geoscience','geoscience-light',700,.70,.60],['Reservoir','reservoir-dark',900,.44,.62],['Drilling','drilling-light',900,.70,.32],['Completions','completions-dark',980,.55,.68],['Production','production-light',1120,.55,.47],['Midstream','midstream-dark',1180,.77,.45],['HSE','hse-light',1370,.722,.47]];
+(async()=>{await Promise.all([document.fonts.load('700 50px I'),document.fonts.load('600 50px I')]);
+const im=await Promise.all(CH.map(c=>ld('A/'+c[1]+'.webp'))),c=$('c'),x=c.getContext('2d');c.width=W*S;c.height=H*S;c.style.height=document.body.style.height=H+'px';x.scale(S,S);
+const {R,cx,cy,band}=L,T=2*Math.PI,g=3,b=Math.log(g)/T,rad=a=>R*Math.exp(b*a),P=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+let G=x.createRadialGradient(cx,cy,60,cx,cy,1500);BG.forEach((k,i)=>G.addColorStop([0,.55,1][i],k));x.fillStyle=G;x.fillRect(0,0,W,H);
+// rings, as in the site's skies
+for(let i=0;i<4;i++){x.beginPath();x.arc(cx+40,cy-20,1330-i*190,0,T);x.fillStyle=DK?'rgba(60,60,255,.13)':'rgba(255,250,225,.2)';x.fill()}
+let s=7;const rn=()=>(s=(s*16807)%2147483647)/2147483647;if(DK)for(let i=0;i<150;i++){x.beginPath();x.arc(rn()*W,rn()*band,.8+rn()*1.9,0,T);x.fillStyle=`rgba(255,244,220,${.25+rn()*.7})`;x.fill()}
+// a septum between the whorl's inner and outer wall, bowed forward like the real shell
+const sep=(a,n=26,bow=.2)=>{const o=[];for(let i=0;i<=n;i++){const u=i/n,aa=a+bow*Math.sin(u*Math.PI)*(1-.25*u),ri=rad(aa-T),ro=rad(aa);o.push(P(aa,ri+(ro-ri)*u))}return o};
+const cell=(a0,a1)=>{const p=new Path2D,N=50,A=sep(a0),B=sep(a1);A.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));for(let i=1;i<=N;i++){const a=a0+(a1-a0)*i/N;p.lineTo(...P(a,rad(a)))}B.reverse().forEach(q=>p.lineTo(...q));for(let i=N-1;i>=0;i--){const a=a0+(a1-a0)*i/N;p.lineTo(...P(a,rad(a-T)))}p.closePath();return p};
+// angles: the seven chambers fill the last whorl, wider where the shell is small
+const w=[1.12,1.06,1.03,1,.97,.94,.9],sw=w.reduce((a,v)=>a+v),E=[-T];w.forEach(v=>E.push(E.at(-1)+v/sw*T));E[7]=0;
+// oil running from the mouth into the band
+const mL=cx+R/3,mR=cx+R,wv=X=>band+7*Math.sin(X/170)+4*Math.sin(X/67+1);
+x.fillStyle='#ff5600';x.beginPath();x.moveTo(0,H);x.lineTo(0,wv(0));for(let X=0;X<=W;X+=6)x.lineTo(X,wv(X));x.lineTo(W,H);x.fill();
+{const m0=mL+72,m1=mR-14,h=band-cy,mid=(m0+m1)/2+30,wd=74;x.beginPath();x.moveTo(m0,cy-60);x.lineTo(m0,cy+70);
+x.bezierCurveTo(m0+4,cy+150,m0+58,cy+150,m0+62,cy+90);x.bezierCurveTo(m0+66,cy+50,m0+100,cy+50,m0+104,cy+100);x.lineTo(m0+104,cy+235);x.bezierCurveTo(m0+108,cy+290,m0+158,cy+290,m0+162,cy+235);x.bezierCurveTo(m0+162,cy+140,mid-wd-6,cy+110,mid-wd,cy+230);
+x.lineTo(mid-wd,band-120);x.bezierCurveTo(mid-wd,band-40,mid-wd-60,band-2,mid-wd-150,band+30);x.lineTo(mid+wd+150,band+30);x.bezierCurveTo(mid+wd+60,band-2,mid+wd,band-40,mid+wd,band-120);x.lineTo(mid+wd,cy+210);
+x.bezierCurveTo(mid+wd+4,cy+110,m1-92,cy+110,m1-88,cy+170);x.lineTo(m1-88,cy+300);x.bezierCurveTo(m1-84,cy+350,m1-42,cy+350,m1-38,cy+300);x.lineTo(m1-38,cy+130);x.bezierCurveTo(m1-34,cy+100,m1,cy+110,m1,cy+60);x.lineTo(m1,cy-60);x.closePath();
+x.fill();x.lineCap='round';x.strokeStyle='#ffa04a';x.lineWidth=13;x.beginPath();x.moveTo(mid-wd+30,cy+250);x.lineTo(mid-wd+30,band-150);x.stroke();x.beginPath();x.moveTo(m0+122,cy+150);x.lineTo(m0+122,cy+225);x.moveTo(m1-72,cy+180);x.lineTo(m1-72,cy+290);x.lineWidth=8;x.stroke()}
+// inner whorls: oil getting lighter toward the first chamber
+const pal=['#ff5600','#ff7a1a','#ffa02e','#0a5bff','#ff5600','#ffb84a','#2a1ec4'];
+for(let k=0,a=-T;a>-T*4.2;k++){const a0=a-T/(12+k*.12),p=cell(a0,a);x.fillStyle=pal[k%7];x.fill(p);x.strokeStyle=INK;x.lineWidth=Math.max(1,rad(a)*.022);x.lineJoin='round';x.stroke(p);a=a0}
+x.beginPath();x.arc(cx,cy,rad(-T*4)*1.6,0,T);x.fillStyle=PAP;x.fill();
+const k=R/905;CH.forEach((d,i)=>{const p=cell(E[i],E[i+1]),am=(E[i]+E[i+1])/2+.08,[mx,my]=P(am,(rad(am)+rad(am-T))/2),I=im[i],iw=d[2]*k,ih=iw*I.height/I.width;x.save();x.clip(p);x.fillStyle=i%2?'#04032a':'#ffc266';x.fillRect(0,0,W,H);x.drawImage(I,mx-iw*d[3],my-ih*d[4],iw,ih);x.restore();x.strokeStyle=INK;x.lineWidth=13;x.lineJoin='round';x.stroke(p)});
+// shell edge
+x.beginPath();for(let a=-T;a<=0.001;a+=.02)x.lineTo(...P(a,rad(a)+9));x.strokeStyle=DK?PAP:INK;x.lineWidth=9;x.lineCap='round';x.stroke();
+// names round the shell
+CH.forEach((d,i)=>{const am=(E[i]+E[i+1])/2,fs=Math.max(35,Math.min(50,28+i*4));x.font=`700 ${fs}px I`;x.fillStyle=DK?PAP:'#111';x.textAlign='center';const low=Math.sin(am)>.15,ls=-.02*fs,ch=[...((i+1)+'  '+d[0])],ws=ch.map(v=>x.measureText(v).width+ls),tot=ws.reduce((p,v)=>p+v),off=low?fs*.98+14:28,rr=rad(am)+off;let a=am+(low?1:-1)*tot/2/rr;ch.forEach((v,j)=>{const da=ws[j]/2/rr*(low?-1:1);a+=da;const r=rad(a)+off;x.save();x.translate(...P(a,r));x.rotate(a+(low?-1:1)*Math.PI/2+(low?-1:1)*0+Math.atan(b)*-1*1);x.fillText(v,0,0);x.restore();a+=da})});
+const fit=(e,w)=>{e.style.fontSize='100px';e.style.fontSize=100*w/e.offsetWidth+'px'};
+$('t').style.cssText=`top:${L.t[0]}px;font-size:${L.t[1]}px;color:${DK?PAP:'#0007cb'}`;$('u').style.top=L.u+'px';fit($('u'),FB?1130:1140);
+const big=FB?272:302;$('q').style.cssText+=`;right:72px;top:${L.u+4}px;width:${big}px;height:${big}px`;
+$('p').style.cssText=`top:${L.p[0]}px;font-size:${L.p[1]}px`;$('p').innerHTML=FB?'58 programs, 40 companies, 227 terms<br>A real oil field in 3D, 10 calculators<br>A geology book, 21 chapters<br>Five languages. No account.':'58 programs, 40 companies, 227 terms explained<br>A real oil field in 3D, a career quiz, 10 calculators<br>A geology book with 21 chapters<br>Mock exam and 70 PetroBowl questions<br>Five languages. No account.';
+const ms=FB?184:206,my=FB?1838:H-66-206;$('me').style.cssText+=`;left:${W-72-ms-(FB?222:258)}px;top:${my}px;width:${ms}px;height:${ms}px`;$('mn').style.cssText+=`;left:${W-72-(FB?202:236)}px;top:${my+(FB?20:16)}px;font-size:${FB?38:44}px`;
+document.title='ready'})()</script>
