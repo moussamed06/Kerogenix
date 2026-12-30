@@ -47,8 +47,10 @@
 #clock button{width:46px;height:46px;border:2px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;padding:0;font:600 14px/1 var(--f)}
 #clock button:hover{background:var(--t);color:var(--ti);border-color:var(--t)}
 #clock svg{display:block;margin:auto;width:18px;height:18px;fill:currentColor}
-#clock #snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-#snd circle{fill:currentColor;stroke:none}#snd[aria-pressed=true] .off{display:none}
+#clock :is(#snd,#mot) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+#snd circle{fill:currentColor;stroke:none}:is(#snd,#mot)[aria-pressed=true] .off{display:none}
+#mot-t{min-height:46px;padding:0;border:0;background:none;color:inherit;font:600 17px/1.2 var(--f);text-align:start;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.26em;cursor:pointer}#mot-t:hover{text-decoration-thickness:4px}
+#mot-t[hidden],html:is(:not(.js),.nogl) #mot-t{display:none}
 #auto .b,#auto[aria-pressed=true] .a{display:none}#auto[aria-pressed=true] .b{display:block}
 #when{flex:none;min-width:12.5em;font-weight:700;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #ticks{flex:1;list-style:none;display:flex;margin:0;padding:0;position:relative}
@@ -107,7 +109,7 @@ html:is(:not(.js),.nogl) :is(#s8 .go,#s8 .far){justify-content:flex-start}
  .far{margin-top:.5em;display:flex;flex-wrap:wrap;gap:0 20px}
  .far a{min-height:44px;font-size:18px}
  #s8 .far{gap:0 18px}
- #ticks{display:none}#clock{gap:16px}#when{font-size:16px;min-width:0}
+ #ticks{display:none}#clock{gap:12px}#ctl{gap:3px}#when{flex:1;font-size:16px;line-height:1.2;min-width:0}
 }
 /* a phone on its side */
 @media(min-aspect-ratio:1/1) and (max-height:520px){
