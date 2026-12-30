@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/css/petropath.css">
 <link rel="stylesheet" href="../assets/css/logos.css">
 <link rel="stylesheet" href="../assets/css/time.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');var kx;try{kx=localStorage.getItem('kx-flat')}catch(e){}if(kx!=='0')document.documentElement.classList.add('flat')</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
 <script src="../assets/js/data.js" defer></script>
 <script src="../assets/js/data-de.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
@@ -57,20 +57,51 @@
 
 <main id="main">
 <section id="trip" aria-label="150 Millionen Jahre, vom lebenden Plankton bis zur Bohrung">
-<div id="stage">
- <canvas id="gl" aria-hidden="true"></canvas>
- <button id="flat" type="button" hidden><span class="to-flat">Statische Version</span><span class="to-live">Animierte Version</span></button>
- <article class="say" id="s0"><h1><span class="vh">Kerogenix. </span>Jeder Tropfen Öl war einmal lebendig.</h1><div><p>Lerne Erdöl- und Erdgastechnik, kostenlos. Scroll durch die 150 Millionen Jahre, die diesen Beruf möglich gemacht haben.</p><div class="go"><button class="act" type="button" data-go="1">Zeitreise starten</button><a href="quiz.html">Karriere-Quiz starten</a></div></div></article>
+<div class="scene" id="scene-1">
+ <canvas aria-hidden="true"></canvas>
+ <article class="say" id="s0"><h1><span class="vh">Kerogenix. </span>Jeder Tropfen Öl war einmal lebendig.</h1><div><p>Lerne Erdöl- und Erdgastechnik, kostenlos. Scroll durch die 150 Millionen Jahre, die diesen Beruf möglich gemacht haben.</p><div class="go"><a class="act" href="#scene-2">Die Geschichte beginnen</a><a href="quiz.html">Karriere-Quiz starten</a></div></div></article>
+ <p class="age">Vor 150 Millionen Jahren</p>
+</div>
+<div class="scene" id="scene-2">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s1"><h2>Am Anfang steht Plankton.</h2><p>Vor etwa 150 Millionen Jahren war die junge Nordsee voller Leben, zu klein für das Auge. Das hier ist ein Strahlentierchen: eine einzige Zelle in einem Skelett aus Glas.</p><a class="more" href="what-is.html">Mit den Grundlagen beginnen</a></article>
+ <p class="age">Vor 150 Millionen Jahren</p>
+</div>
+<div class="scene" id="scene-3">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s2"><h2>Es starb, sank und wurde begraben.</h2><p>Totes Plankton sank in stillen Schlamm ohne Sauerstoff. Schicht um Schicht presste ihn zu Gestein, und aus den Resten des Lebens wurde Kerogen. Von diesem Wort kommt unser Name.</p><a class="more" href="book.html">Das Geologiebuch lesen</a></article>
+ <p class="age">Vor 140 Millionen Jahren</p>
+</div>
+<div class="scene" id="scene-4">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s3"><h2>Hitze machte Öl daraus.</h2><p>Einige Kilometer tief, bei rund 100 °C, zerfällt Kerogen langsam in kleinere Moleküle. Dieses hier ist Oktan. Wann und wo das geschah, berechnet man mit Software.</p><a class="more" href="tools.html">Werkzeuge durchsuchen</a></article>
+ <p class="age">Vor 60 Millionen Jahren</p>
+</div>
+<div class="scene" id="scene-5">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s4"><h2>Es stieg, bis Gestein es aufhielt.</h2><p>Öl ist leichter als Wasser, also steigt es von Pore zu Pore. Unter einer Kuppel aus dichtem Gestein geht es nicht mehr weiter.</p><a class="more" href="../field-lab/index.html" hreflang="en">Ein echtes Ölfeld in 3D öffnen</a></article>
+ <p class="age">Vor 30 Millionen Jahren</p>
+</div>
+<div class="scene" id="scene-6">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s5"><h2>Jetzt braucht es jemanden wie dich.</h2><p>Jemand muss diese Falle finden, sie anbohren und das Öl sicher fördern. Praktika, Traineeprogramme und Stipendien sind der Weg hinein.</p><ul class="far"><li><a href="opportunities.html">Chancen finden</a></li><li><a href="leaders.html">Branchenführer kennenlernen</a></li><li><a href="drill.html">Selbst bohren</a></li></ul></article>
+ <p class="age">Heute</p>
+</div>
+<div class="scene" id="scene-7">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s6"><h2>Sieben Fachleute, eine Bohrung. Wer bist du?</h2><p>Wähle einen Tropfen oder <a href="specialties/index.html">sieh dir alle Fachgebiete an</a>.</p></article>
  <ol id="seven"><li><a href="specialties/geoscience.html"><b>Geowissen­schaften</b><small>Finden das Ziel im Gestein</small></a></li><li><a href="specialties/reservoir.html"><b>Lagerstätte</b><small>Prognostiziert, wie viel und wie schnell</small></a></li><li><a href="specialties/drilling.html"><b>Bohren</b><small>Baut das Bohrloch sicher</small></a></li><li><a href="specialties/completions.html"><b>Komplettie­rung</b><small>Verbindet Gestein und Rohr</small></a></li><li><a href="specialties/production.html"><b>Förderung</b><small>Hält die Bohrung am Fließen</small></a></li><li><a href="specialties/midstream.html"><b>Midstream</b><small>Transportiert und bereitet Fluide auf</small></a></li><li><a href="specialties/hse.html"><b>HSE</b><small>Schützt Menschen und Umwelt</small></a></li></ol>
+ <p class="age">Heute</p>
+</div>
+<div class="scene" id="scene-8">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s7"><h2>Eine Bohrung und die Welt um sie herum.</h2><p>Die zehn Länder mit der größten Ölförderung leuchten orange. Folge dem Barrel von hier aus.</p><ul class="far"><li><a href="countries.html">Länder</a></li><li><a href="future.html">Die Zukunft</a></li><li><a href="influence.html">Globaler Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li></ul></article>
+ <p class="age">Heute</p>
+</div>
+<div class="scene" id="scene-9">
+ <canvas aria-hidden="true"></canvas>
  <article class="say" id="s8"><h2>150 Millionen Jahre bis hierher. Jetzt du.</h2><div class="go"><a class="act" href="quiz.html">Karriere-Quiz starten</a></div><ul class="far"><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="exam.html">Probeklausur</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="journey/index.html">Reise des Öls</a></li><li><a href="engineering/index.html">Engineering</a></li><li><a href="book.html">Buch</a></li></ul></article>
- <div id="clock"><div id="ctl"><button id="auto" type="button" aria-pressed="false" aria-label="Geschichte abspielen" title="Geschichte abspielen" data-off="Geschichte abspielen" data-on="Geschichte anhalten"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="a" d="M4 1.5v15l12-7.5z"/><path class="b" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button><button type="button" id="spd" data-word="Geschwindigkeit" aria-label="Geschwindigkeit 1×" title="Geschwindigkeit">1×</button><button type="button" id="snd" data-src="../assets/audio/journey.mp3" aria-pressed="false" aria-label="Musik" title="Musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button></div><div id="when" data-many="Vor {n} Millionen Jahren" data-one="Vor 1 Million Jahren" data-now="Heute">Vor 150 Millionen Jahren</div><ol id="ticks" aria-label="Stationen der Geschichte"><li><a href="#s0" data-go="0"><span>Das Meer</span></a></li><li><a href="#s1" data-go="1"><span>Plankton</span></a></li><li><a href="#s2" data-go="2"><span>Begraben</span></a></li><li><a href="#s3" data-go="3"><span>Hitze</span></a></li><li><a href="#s4" data-go="4"><span>Die Falle</span></a></li><li><a href="#s5" data-go="5"><span>Der Bohrturm</span></a></li><li><a href="#s6" data-go="6"><span>Sieben Fachgebiete</span></a></li><li><a href="#s7" data-go="7"><span>Die Welt</span></a></li><li><a href="#s8" data-go="8"><span>Jetzt du</span></a></li><i id="bead" aria-hidden="true"></i></ol></div>
+ <p class="age">Heute</p>
 </div>
 </section>
 
@@ -89,11 +120,5 @@
  <p>Kostenlos für alle Studierenden der Erdöl- und Erdgastechnik. Die Fakten stammen aus den Quellen auf jeder Seite. Danke fürs Lesen und Weitersagen.</p>
  <nav aria-label="Alle Seiten"><ul><li><a href="index.html">Startseite</a></li><li><a href="what-is.html">Was ist PE</a></li><li><a href="specialties/index.html">Fachgebiete</a></li><li><a href="tools.html">Werkzeuge</a></li><li><a href="opportunities.html">Chancen</a></li><li><a href="leaders.html">Branchenführer</a></li><li><a href="countries.html">Länder</a></li><li><a href="future.html">Zukunft</a></li><li><a href="influence.html">Einfluss</a></li><li><a href="sustainability.html">Nachhaltigkeit</a></li><li><a href="ai.html">KI</a></li><li><a href="roadmap.html">Lernpfad</a></li><li><a href="glossary.html">Glossar</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="calculators.html">Rechner</a></li><li><a href="../field-lab/index.html" hreflang="en">3D-Labor</a></li><li><a href="journey/index.html">Reise des Öls</a></li><li><a href="engineering/index.html">Engineering</a></li><li><a href="book.html">Buch</a></li><li><a href="sources.html">Quellen</a></li></ul></nav>
 </div></footer>
-<script>
-/* A paused video still holds about 70 MB. Nothing is loaded until it is nearly on screen, and on a phone not until it is tapped. */
-(function(){var v=document.querySelector('#promo video');if(!v||!('IntersectionObserver' in window)||matchMedia('(pointer: coarse)').matches||document.documentElement.classList.contains('flat'))return;
-v.muted=true;v.loop=true;v.setAttribute('muted','');
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused){v.pause()}})},{threshold:0.5}).observe(v)})();
-</script>
 </body>
 </html>
