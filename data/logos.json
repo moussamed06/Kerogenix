@@ -567,6 +567,11 @@
       "src": "assets/logos/equinor.webp",
       "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg",
       "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Equinor.svg/250px-Equinor.svg.png"
+    },
+    "arderica": {
+      "src": "assets/logos/arderica.webp",
+      "source_url": "https://arderica.site/",
+      "original": "https://arderica.site/favicon.svg"
     }
   },
   "vendors": {},

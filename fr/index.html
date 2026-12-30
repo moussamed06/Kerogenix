@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/css/petropath.css">
 <link rel="stylesheet" href="../assets/css/logos.css">
 <link rel="stylesheet" href="../assets/css/time.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(localStorage.getItem('kx-flat')==='1')document.documentElement.classList.add('flat')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');var kx;try{kx=localStorage.getItem('kx-flat')}catch(e){}if(kx!=='0')document.documentElement.classList.add('flat')</script>
 <script src="../assets/js/data.js" defer></script>
 <script src="../assets/js/data-fr.js" defer></script>
 <script src="../assets/js/petropath.js" defer></script>
@@ -76,7 +76,7 @@
 
 <section class="after"><div class="wrap">
  <div class="part"><h2>Les entreprises qui forent les puits</h2><p>Chaque nom ouvre le site de l’entreprise.</p><div id="co-field" class="ff" role="list" aria-label="Entreprises leaders du secteur"></div></div>
- <div class="part"><h2>Les logiciels sur chaque bureau</h2><p><b id="toolcount">58</b> outils. Chaque nom ouvre la page de l’outil, ou <a href="tools.html">voir le tableau complet par spécialité</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Outils d’ingénierie"></div></div>
+ <div class="part"><h2>Les logiciels sur chaque bureau</h2><p><b id="toolcount">59</b> outils. Chaque nom ouvre la page de l’outil, ou <a href="tools.html">voir le tableau complet par spécialité</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Outils d’ingénierie"></div></div>
  <div class="film" id="promo">
   <div><h2>Kerogenix en 44 secondes</h2><p>La vidéo peut être publiée librement. Partagez-la avec votre promotion.</p><a href="../assets/video/kerogenix-promo.mp4" download>Télécharger la vidéo (MP4, 7,6 Mo)</a></div>
   <video controls playsinline muted loop preload="none" poster="../assets/video/kerogenix-promo-poster.jpg" aria-label="Vidéo de présentation de Kerogenix, 44 secondes"><source src="../assets/video/kerogenix-promo.mp4" type="video/mp4"></video>

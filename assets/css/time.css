@@ -72,7 +72,6 @@
 .scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flat :is(.say,#seven){opacity:1}.flat :is(.say,#seven a){pointer-events:auto}
 .age{position:absolute;z-index:2;inset-inline-start:max(20px,6vw);bottom:18px;margin:0;font-weight:700;font-size:18px;line-height:46px;letter-spacing:-.02em}
-.flat .sb-track,.flat .logo-field .lg{animation:none!important}.flat .sb-win{overflow-x:auto}
 
 /* no script or no WebGL: the same words, in order, on a plain page */
 html:is(:not(.js),.nogl) :is(#trip,#stage){height:auto;position:static;background:var(--bg);color:var(--ink)}

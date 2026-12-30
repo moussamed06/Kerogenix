@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/css/petropath.css">
 <link rel="stylesheet" href="assets/css/logos.css">
 <link rel="stylesheet" href="assets/css/time.css">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(localStorage.getItem('kx-flat')==='1')document.documentElement.classList.add('flat')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');var kx;try{kx=localStorage.getItem('kx-flat')}catch(e){}if(kx!=='0')document.documentElement.classList.add('flat')</script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/petropath.js" defer></script>
 <script src="assets/js/fields.js" defer></script>
@@ -75,7 +75,7 @@
 
 <section class="after"><div class="wrap">
  <div class="part"><h2>The companies that drill the wells</h2><p>Each name opens the company’s own site.</p><div id="co-field" class="ff" role="list" aria-label="Sector leader companies"></div></div>
- <div class="part"><h2>The software on every desk</h2><p><b id="toolcount">58</b> tools. Each name opens the tool’s own page, or <a href="tools.html">see the full table by specialty</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Engineering tools"></div></div>
+ <div class="part"><h2>The software on every desk</h2><p><b id="toolcount">59</b> tools. Each name opens the tool’s own page, or <a href="tools.html">see the full table by specialty</a>.</p><div id="tl-field" class="ff" role="list" aria-label="Engineering tools"></div></div>
  <div class="film" id="promo">
   <div><h2>Kerogenix in 44 seconds</h2><p>The video is free to post. Share it with your class.</p><a href="assets/video/kerogenix-promo.mp4" download>Download the video (MP4, 7.6 MB)</a></div>
   <video controls playsinline muted loop preload="none" poster="assets/video/kerogenix-promo-poster.jpg" aria-label="Kerogenix promo video, 44 seconds"><source src="assets/video/kerogenix-promo.mp4" type="video/mp4"></video>

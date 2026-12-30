@@ -644,6 +644,30 @@
       }
     },
     {
+      "id": "arderica",
+      "name": "Arderica",
+      "vendor": "Moussa Mohamed Sid’Ahmed",
+      "specialties": [
+        "reservoir",
+        "production"
+      ],
+      "category": "عرض نماذج المكامن وتحليلها",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "مجاني (في المتصفح أو بالتثبيت على Windows وMac وLinux)",
+      "what_it_does": "يفتح نماذج Eclipse وIntersect وOPM Flow بالأبعاد الثلاثة، ومعه ثماني أدوات هندسية وPython.",
+      "industry_standard": false,
+      "url": "https://arderica.site/",
+      "verified": true,
+      "note": "نسخة أولية. يذكر الموقع أن أي مهندس بترول لم يراجع الأدوات بعد، فلا تعتمد عليها وحدها في القرارات. من إنشاء مؤسس Kerogenix.",
+      "install": {
+        "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+        "docs": "https://arderica.site/",
+        "note": "الصق السطر في Terminal على Mac أو Linux. أمر Windows موجود في الموقع. أو استخدمه في المتصفح دون تثبيت.",
+        "alt": ""
+      }
+    },
+    {
       "id": "opendtect",
       "name": "OpendTect",
       "vendor": "dGB Earth Sciences",

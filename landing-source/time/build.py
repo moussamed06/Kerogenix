@@ -157,9 +157,9 @@ def page(lang):
     s = re.sub(r'<script src="[^"]*rig3d\.js" defer></script>\n', "", s)
     s = s.replace('<body class="home">', '<body class="home time">')
     s = s.replace('class="home-l">', 'class="home-l" aria-current="page">', 1)
-    # the static version is chosen before the first paint; the video then waits for a tap
+    # the static version is the default, set before the first paint; the animated one is remembered once chosen; the video then waits for a tap
     n = s.count("classList.add('rm')</script>"); assert n == 1
-    s = s.replace("classList.add('rm')</script>", "classList.add('rm');try{if(localStorage.getItem('kx-flat')==='1')document.documentElement.classList.add('flat')}catch(e){}</script>")
+    s = s.replace("classList.add('rm')</script>", "classList.add('rm');var kx;try{kx=localStorage.getItem('kx-flat')}catch(e){}if(kx!=='0')document.documentElement.classList.add('flat')</script>")
     n = s.count("matchMedia('(pointer: coarse)').matches)return;"); assert n == 1
     s = s.replace("matchMedia('(pointer: coarse)').matches)return;", "matchMedia('(pointer: coarse)').matches||document.documentElement.classList.contains('flat'))return;")
     (d / "index.html").write_text(s, encoding="utf-8")

@@ -644,6 +644,30 @@
       }
     },
     {
+      "id": "arderica",
+      "name": "Arderica",
+      "vendor": "Moussa Mohamed Sid’Ahmed",
+      "specialties": [
+        "reservoir",
+        "production"
+      ],
+      "category": "visualisation et analyse de modèles de réservoir",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "gratuit (dans le navigateur ou installé sur Windows, Mac et Linux)",
+      "what_it_does": "Ouvre en 3D les modèles Eclipse, Intersect et OPM Flow, avec huit outils d’ingénierie et Python à côté.",
+      "industry_standard": false,
+      "url": "https://arderica.site/",
+      "verified": true,
+      "note": "Version précoce. Son site précise qu’aucun ingénieur pétrolier n’a encore relu les outils : ne fondez pas de décisions sur eux seuls. Créé par l’auteur de Kerogenix.",
+      "install": {
+        "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+        "docs": "https://arderica.site/",
+        "note": "À coller dans le Terminal sur Mac ou Linux. La commande Windows est sur le site. Ou utilisez-le dans le navigateur, sans installation.",
+        "alt": ""
+      }
+    },
+    {
       "id": "opendtect",
       "name": "OpendTect",
       "vendor": "dGB Earth Sciences",
