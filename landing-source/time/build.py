@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://www.kerogenix.site/"
+AGE = [150, 150, 140, 60, 30, 0, 0, 0, 0]  # million years ago in each scene
 SPEC = ["geoscience", "reservoir", "drilling", "completions", "production", "midstream", "hse"]
 WORLD = ["countries.html", "future.html", "influence.html", "sustainability.html", "ai.html"]
 
@@ -24,10 +25,10 @@ C = {
      "Someone has to find that trap, drill to it and bring the oil up safely. Internships, graduate programmes and scholarships are the way in.",
      "Choose a drop, or <a href=\"specialties/index.html\">see all the specialties</a>.",
      "The ten countries that produce the most oil glow orange. Follow the barrel from here."],
-  start="Start the clock", more=["Start with the basics", "Read the geology book", "Browse the tools", "Open a real field in 3D"],
+  start="Start the story", more=["Start with the basics", "Read the geology book", "Browse the tools", "Open a real field in 3D"],
   rig=["Find opportunities", "Meet the leaders", "Drill the well yourself"],
-  journey="Oil journey", eng="Engineering", ticks=["The sea", "Plankton", "Burial", "Heat", "The trap", "The rig", "Seven specialties", "The world", "Your turn"], tl="Moments in the story",
-  flat=["Static version", "Animated version"], play="Play the story", stop="Pause the story", when=dict(many="{n} million years ago", one="1 million years ago", now="Today")),
+  journey="Oil journey", eng="Engineering",
+  when=dict(many="{n} million years ago", now="Today")),
 "fr": dict(
   title="Chaque goutte de pétrole a été vivante", desc="Un guide gratuit pour les étudiants en ingénierie pétrolière. Parcourez 150 millions d’années, du plancton vivant jusqu’au puits, et trouvez votre place dans ce métier.",
   aria="150 millions d’années, du plancton vivant jusqu’au puits",
@@ -40,10 +41,10 @@ C = {
      "Il faut trouver ce piège, forer jusqu’à lui et remonter le pétrole en toute sécurité. Stages, programmes jeunes diplômés et bourses ouvrent la porte.",
      "Choisissez une goutte, ou <a href=\"specialties/index.html\">voyez toutes les spécialités</a>.",
      "Les dix pays qui produisent le plus de pétrole brillent en orange. Suivez le baril à partir d’ici."],
-  start="Lancer l’horloge", more=["Commencer par les bases", "Lire le livre de géologie", "Parcourir les outils", "Ouvrir un vrai gisement en 3D"],
+  start="Commencer l’histoire", more=["Commencer par les bases", "Lire le livre de géologie", "Parcourir les outils", "Ouvrir un vrai gisement en 3D"],
   rig=["Trouver des opportunités", "Découvrir les acteurs majeurs", "Forer le puits vous-même"],
-  journey="Le voyage du pétrole", eng="Ingénierie", ticks=["La mer", "Le plancton", "L’enfouissement", "La chaleur", "Le piège", "L’appareil de forage", "Sept spécialités", "Le monde", "À vous"], tl="Les moments de l’histoire",
-  flat=["Version statique", "Version animée"], play="Lancer l’histoire", stop="Mettre l’histoire en pause", when=dict(many="Il y a {n} millions d’années", one="Il y a 1 million d’années", now="Aujourd’hui")),
+  journey="Le voyage du pétrole", eng="Ingénierie",
+  when=dict(many="Il y a {n} millions d’années", now="Aujourd’hui")),
 "de": dict(
   title="Jeder Tropfen Öl war einmal lebendig", desc="Ein kostenloser Leitfaden für Studierende der Erdöl- und Erdgastechnik. Scroll durch 150 Millionen Jahre, vom lebenden Plankton bis zur Bohrung, und finde deinen Platz im Beruf.",
   aria="150 Millionen Jahre, vom lebenden Plankton bis zur Bohrung",
@@ -56,10 +57,10 @@ C = {
      "Jemand muss diese Falle finden, sie anbohren und das Öl sicher fördern. Praktika, Traineeprogramme und Stipendien sind der Weg hinein.",
      "Wähle einen Tropfen oder <a href=\"specialties/index.html\">sieh dir alle Fachgebiete an</a>.",
      "Die zehn Länder mit der größten Ölförderung leuchten orange. Folge dem Barrel von hier aus."],
-  start="Zeitreise starten", more=["Mit den Grundlagen beginnen", "Das Geologiebuch lesen", "Werkzeuge durchsuchen", "Ein echtes Ölfeld in 3D öffnen"],
+  start="Die Geschichte beginnen", more=["Mit den Grundlagen beginnen", "Das Geologiebuch lesen", "Werkzeuge durchsuchen", "Ein echtes Ölfeld in 3D öffnen"],
   rig=["Chancen finden", "Branchenführer kennenlernen", "Selbst bohren"],
-  journey="Die Reise des Öls", eng="Engineering", ticks=["Das Meer", "Plankton", "Begraben", "Hitze", "Die Falle", "Der Bohrturm", "Sieben Fachgebiete", "Die Welt", "Jetzt du"], tl="Stationen der Geschichte",
-  flat=["Statische Version", "Animierte Version"], play="Geschichte abspielen", stop="Geschichte anhalten", when=dict(many="Vor {n} Millionen Jahren", one="Vor 1 Million Jahren", now="Heute")),
+  journey="Die Reise des Öls", eng="Engineering",
+  when=dict(many="Vor {n} Millionen Jahren", now="Heute")),
 "es": dict(
   title="Cada gota de petróleo estuvo viva", desc="Una guía gratuita para estudiantes de ingeniería de petróleos. Recorre 150 millones de años, del plancton vivo hasta el pozo, y encuentra tu lugar en el oficio.",
   aria="150 millones de años, del plancton vivo hasta el pozo",
@@ -72,10 +73,10 @@ C = {
      "Alguien tiene que encontrar esa trampa, perforar hasta ella y sacar el petróleo con seguridad. Las prácticas, los programas para graduados y las becas son la puerta de entrada.",
      "Elige una gota o <a href=\"specialties/index.html\">mira todas las especialidades</a>.",
      "Los diez países que más petróleo producen brillan en naranja. Sigue el barril desde aquí."],
-  start="Poner en marcha el reloj", more=["Empezar por lo básico", "Leer el libro de geología", "Explorar las herramientas", "Abrir un campo real en 3D"],
+  start="Empezar la historia", more=["Empezar por lo básico", "Leer el libro de geología", "Explorar las herramientas", "Abrir un campo real en 3D"],
   rig=["Buscar oportunidades", "Conocer a los líderes", "Perfora tú el pozo"],
-  journey="El viaje del petróleo", eng="Ingeniería", ticks=["El mar", "El plancton", "El entierro", "El calor", "La trampa", "La torre", "Siete especialidades", "El mundo", "Te toca"], tl="Momentos de la historia",
-  flat=["Versión estática", "Versión animada"], play="Reproducir la historia", stop="Pausar la historia", when=dict(many="Hace {n} millones de años", one="Hace 1 millón de años", now="Hoy")),
+  journey="El viaje del petróleo", eng="Ingeniería",
+  when=dict(many="Hace {n} millones de años", now="Hoy")),
 "ar": dict(
   title="كل قطرة نفط كانت يومًا حيّة", desc="دليل مجاني لطلاب هندسة البترول. مرّر عبر 150 مليون سنة، من العوالق الحية إلى البئر، واعثر على مكانك في هذه المهنة.",
   aria="150 مليون سنة، من العوالق الحية إلى البئر",
@@ -88,10 +89,10 @@ C = {
      "لا بد من أن يجد أحدهم هذه المصيدة ويحفر إليها ويُخرج النفط بأمان. التدريب وبرامج الخريجين والمنح هي باب الدخول.",
      "اختر قطرة، أو <a href=\"specialties/index.html\">اطّلع على كل التخصصات</a>.",
      "الدول العشر الأكثر إنتاجًا للنفط تتوهج بالبرتقالي. تتبّع البرميل من هنا."],
-  start="ابدأ الرحلة", more=["ابدأ بالأساسيات", "اقرأ كتاب الجيولوجيا", "تصفّح الأدوات", "افتح حقلًا حقيقيًا ثلاثي الأبعاد"],
+  start="ابدأ القصة", more=["ابدأ بالأساسيات", "اقرأ كتاب الجيولوجيا", "تصفّح الأدوات", "افتح حقلًا حقيقيًا ثلاثي الأبعاد"],
   rig=["ابحث عن الفرص", "تعرّف على الشركات الرائدة", "احفر البئر بنفسك"],
-  journey="رحلة النفط", eng="الهندسة", ticks=["البحر", "العوالق", "الدفن", "الحرارة", "المصيدة", "الحفّارة", "سبعة تخصصات", "العالم", "دورك"], tl="لحظات القصة",
-  flat=["نسخة ثابتة", "نسخة متحركة"], play="شغّل القصة", stop="أوقف القصة مؤقتًا", when=dict(many="قبل {n} مليون سنة", few="قبل {n} ملايين سنة", two="قبل مليوني سنة", one="قبل مليون سنة", now="اليوم")),
+  journey="رحلة النفط", eng="الهندسة",
+  when=dict(many="قبل {n} مليون سنة", now="اليوم")),
 }
 
 
@@ -117,12 +118,10 @@ def page(lang):
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
     lab = f'{up}field-lab/index.html"' + (' hreflang="en' if up else "") + '"'
     links = ["what-is.html\"", "book.html\"", "tools.html\"", lab]
-    spd, snd = one(r'<button type="button" id="spd".*?</button>', src).group(0), one(r'<button type="button" id="snd".*?</button>', src).group(0)
-    when = " ".join(f'data-{k}="{A(v)}"' for k, v in c["when"].items())
     say = []
     for i, h in enumerate(c["h"]):
         if i == 0:
-            body = f'<h1><span class="vh">Kerogenix. </span>{h}</h1><div><p>{c["p"][0]}</p><div class="go"><button class="act" type="button" data-go="1">{c["start"]}</button><a href="quiz.html">{quiz}</a></div></div>'
+            body = f'<h1><span class="vh">Kerogenix. </span>{h}</h1><div><p>{c["p"][0]}</p><div class="go"><a class="act" href="#scene-2">{c["start"]}</a><a href="quiz.html">{quiz}</a></div></div>'
         else:
             body = f"<h2>{h}</h2>" + (f"<p>{c['p'][i]}</p>" if i < len(c["p"]) else "")
             if i <= 4:
@@ -133,17 +132,12 @@ def page(lang):
                 body += f'<ul class="far">{li(world)}</ul>'
             elif i == 8:
                 body += f'<div class="go"><a class="act" href="quiz.html">{quiz}</a></div><ul class="far">{li(turn)}</ul>'
-        say.append(f' <article class="say" id="s{i}">{body}</article>')
         if i == 6:
-            say.append(' <ol id="seven">' + li(f'<a href="specialties/{s}.html"><b>{n}</b><small>{w}</small></a>' for s, (n, w) in zip(SPEC, names)) + "</ol>")
-    ticks = "".join(f'<li><a href="#s{i}" data-go="{i}"><span>{t}</span></a></li>' for i, t in enumerate(c["ticks"]))
+            seven = '\n <ol id="seven">' + li(f'<a href="specialties/{s}.html"><b>{n}</b><small>{w}</small></a>' for s, (n, w) in zip(SPEC, names)) + "</ol>"
+        age = c["when"]["many"].replace("{n}", str(AGE[i])) if AGE[i] else c["when"]["now"]
+        say.append(f'<div class="scene" id="scene-{i + 1}">\n <canvas aria-hidden="true"></canvas>\n <article class="say" id="s{i}">{body}</article>{seven if i == 6 else ""}\n <p class="age">{age}</p>\n</div>')
     story = f'''<section id="trip" aria-label="{A(c["aria"])}">
-<div id="stage">
- <canvas id="gl" aria-hidden="true"></canvas>
- <button id="flat" type="button" hidden><span class="to-flat">{c["flat"][0]}</span><span class="to-live">{c["flat"][1]}</span></button>
 {chr(10).join(say)}
- <div id="clock"><div id="ctl"><button id="auto" type="button" aria-pressed="false" aria-label="{A(c["play"])}" title="{A(c["play"])}" data-off="{A(c["play"])}" data-on="{A(c["stop"])}"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="a" d="M4 1.5v15l12-7.5z"/><path class="b" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>{spd}{snd}</div><div id="when" {when}>{c["when"]["many"].replace("{n}", "150")}</div><ol id="ticks" aria-label="{A(c["tl"])}">{ticks}<i id="bead" aria-hidden="true"></i></ol></div>
-</div>
 </section>
 '''
     s = src
@@ -157,11 +151,9 @@ def page(lang):
     s = re.sub(r'<script src="[^"]*rig3d\.js" defer></script>\n', "", s)
     s = s.replace('<body class="home">', '<body class="home time">')
     s = s.replace('class="home-l">', 'class="home-l" aria-current="page">', 1)
-    # the static version is the default, set before the first paint; the animated one is remembered once chosen; the video then waits for a tap
-    n = s.count("classList.add('rm')</script>"); assert n == 1
-    s = s.replace("classList.add('rm')</script>", "classList.add('rm');var kx;try{kx=localStorage.getItem('kx-flat')}catch(e){}if(kx!=='0')document.documentElement.classList.add('flat')</script>")
-    n = s.count("matchMedia('(pointer: coarse)').matches)return;"); assert n == 1
-    s = s.replace("matchMedia('(pointer: coarse)').matches)return;", "matchMedia('(pointer: coarse)').matches||document.documentElement.classList.contains('flat'))return;")
+    # the video waits for a tap
+    s, n = re.subn(r"<script>\n/\* A paused video.*?</script>\n", "", s, flags=re.S)
+    assert n == 1
     (d / "index.html").write_text(s, encoding="utf-8")
 
 
