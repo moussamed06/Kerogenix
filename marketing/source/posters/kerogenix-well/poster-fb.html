@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Kerogenix poster</title>
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-600.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1654px;height:2068px;position:relative;overflow:hidden;font-family:Inter;color:#111;background:#ff5600;-webkit-font-smoothing:antialiased}
+body>*{position:absolute}canvas{inset:0;width:1654px;height:2068px}
+.w{font-weight:700;color:#0007cb;letter-spacing:-.065em;white-space:nowrap;line-height:1}
+.l{font-weight:700;font-size:64px;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.h{left:64px;width:620px;font-weight:700;font-size:67px;line-height:1.02;letter-spacing:-.035em}
+.i{left:1002px;width:600px;font-weight:600;font-size:44px;line-height:1.24;letter-spacing:-.015em;white-space:nowrap}.i b{font-weight:700}
+.d{font:600 25px/1 Plex;white-space:nowrap;transform:translateX(-100%)}
+.k{color:#f6efe2}
+.dark .l,.dark .n1{color:#fff4dc}.k{color:#fff4dc}
+</style><body><canvas id="c"></canvas>
+<div class="l" style="left:64px;top:428px">Seven specialties,</div><div class="l" style="right:64px;top:428px">one well.</div>
+<div class="h n1" style="top:711px">Start here</div><div class="i n1" style="top:682px">A roadmap from zero<br><b>227</b> terms explained</div>
+<div class="h n1" style="top:875px">Find your place</div><div class="i n1" style="top:846px"><b>7</b> specialties compared<br><b>8</b>-question career quiz</div>
+<div class="h k" style="top:1043px">Meet the tools</div><div class="i k" style="top:1014px"><b>58</b> programs, <b>10</b> calculators<br><b>40</b> companies</div>
+<div class="h k" style="top:1209px">Test yourself</div><div class="i k" style="top:1180px">Mock exam, flashcards<br><b>70</b> PetroBowl questions</div>
+<div class="h" style="top:1377px">Hit the reservoir</div><div class="i" style="left:64px;top:1454px;line-height:1.28">A real oil field in 3D<br>The oil journey<br>A book, <b>21</b> chapters</div>
+<div style="left:1002px;top:1372px;width:248px;height:248px;background:#0007cb;overflow:hidden"><img src="me.png" style="position:absolute;width:366px;left:-55px;bottom:-57px"></div>
+<div style="left:1278px;top:1436px;font-weight:600;font-size:32px">Made by</div><div style="left:1278px;top:1478px;font-weight:700;font-size:49px;line-height:1.02;letter-spacing:-.035em;white-space:nowrap">Moussa<br>Mohamed<br>Sid’Ahmed</div>
+<div id="u" style="left:56px;top:1712px;font-weight:700;letter-spacing:-.055em;line-height:1;white-space:nowrap">kerogenix.site</div>
+<div style="left:64px;top:1910px;font-weight:600;font-size:45px;line-height:1.24;letter-spacing:-.025em">Petroleum engineering, free for<br>every student. Five languages.</div>
+<div style="right:64px;top:1716px;width:300px;height:300px;background:#fff"><img src="qrk.svg" style="width:300px;height:300px;display:block"></div>
+<script>
+const M=new URLSearchParams(location.search).get('m')||'light',DK=M=='dark';document.body.className=M;
+const S=3,W=1654,H=2068,CX=827,cv=document.getElementById('c');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.scale(S,S);x.imageSmoothingQuality='high';
+const im=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(s);i.src=(/^cas/.test(s)?'L/':M+'/')+s});
+const wv=(y,a,p)=>X=>y+a*Math.sin(X/310+p)+a*.45*Math.sin(X/131+p*2.3);
+const band=(f,b)=>{const p=new Path2D();p.moveTo(-5,f(-5));for(let X=0;X<=W+5;X+=5)p.lineTo(X,f(X));p.lineTo(W+5,b);p.lineTo(-5,b);p.closePath();return p};
+const line=(f)=>{const p=new Path2D();for(let X=-5;X<=W+5;X+=5)X<0?p.moveTo(X,f(X)):p.lineTo(X,f(X));return p};
+(async()=>{await Promise.all(['500','600','700'].map(w=>document.fonts.load(w+' 40px Inter')).concat(document.fonts.load('600 20px Plex')));
+ const c=document.createElement('canvas').getContext('2d');
+ const [sky,mid,soil,water,shale,deep,rock,mast,base,bit,pipe,c30,c20,c13,c9]=await Promise.all('sky.jpg mid.png soil.jpg water.jpg shale.jpg deep.jpg rock.jpg rig-mast.png rig-base.png bit26.png pipe.png cas30.png cas20.png cas13.png cas9.png'.split(' ').map(im));
+ x.drawImage(sky,0,-125,W,800);
+ // the name, behind the rig as on the home page
+ const u=document.createElement('canvas');u.width=W*S;u.height=800*S;c.font='700 100px Inter';c.letterSpacing='-6.5px';
+ {const m=c.measureText('Kerogenix'),k=1520/(m.actualBoundingBoxRight+m.actualBoundingBoxLeft);x.font=`700 ${100*k}px Inter`;x.letterSpacing=(-6.5*k)+'px';x.fillStyle=DK?'#fff4dc':'#0007cb';x.fillText('Kerogenix',67+m.actualBoundingBoxLeft*k,330);x.letterSpacing='0px'}
+ x.drawImage(mid,0,-125,W,800);
+ const G=[[soil,wv(646,5,1),DK?'#02020e':'#5a1c1c'],[water,wv(824,7,2.4),DK?'#9fe8ff':'#0007cb'],[shale,wv(990,7,.4),null],[deep,wv(1158,7,3.1),null],[rock,wv(1326,7,1.7),null]];
+ for(const[i,f,l]of G){x.save();x.clip(band(f,1680));const y=f===G[0][1]?634:f(0)-24;x.drawImage(i,0,y,W,i.height*W/i.width);x.restore();if(l){x.strokeStyle=l;x.lineWidth=4;x.stroke(line(f))}}
+ // well: open hole, casing strings inside each other, pipe, bit
+ const hole=(w,a,b)=>{const p=new Path2D(),L=[],R=[];for(let y=a;y<=b;y+=9){const j=Math.sin(y*.21)*3+Math.sin(y*.47)*2.4;L.push([CX-w/2-j,y]);R.push([CX+w/2+Math.sin(y*.19+2)*3+Math.sin(y*.51)*2.4,y])}[...L,...R.reverse()].forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));p.closePath();x.fillStyle='#2a1c18';x.fill(p)};
+ hole(134,1290,1590);
+ const cas=(i,w,b)=>{const h=w*i.height/i.width;x.save();x.beginPath();x.rect(CX-w,642,2*w,b-642);x.clip();for(let y=b-h;y>642-h;y-=h-14)x.drawImage(i,CX-w/2,y,w,h);x.restore()};
+ const steel=(w,b)=>{for(const q of[-1,1]){const X=CX+q*(w/2-15.5),g=x.createLinearGradient(X-4.5,0,X+4.5,0);g.addColorStop(0,'#3b3d47');g.addColorStop(.38,'#d9d6cf');g.addColorStop(1,'#3b3d47');x.fillStyle=g;x.fillRect(X-4.5,644,9,b-644);x.fillStyle='#24232a';x.beginPath();x.moveTo(X-q*4.5,b);x.lineTo(X+q*17,b);x.lineTo(X-q*4.5,b-26);x.fill()}};
+ cas(c30,238,812);steel(238,812);cas(c20,196,972);steel(196,972);cas(c13,155,1140);steel(155,1140);cas(c9,114,1300);
+ const pw=25,ph=pw*pipe.height/pipe.width;x.save();x.beginPath();x.rect(0,642,W,840);x.clip();for(let y=1470;y>200;y-=ph)x.drawImage(pipe,CX-pw/2,y-ph,pw,ph);x.restore();
+ // reservoir floor: the oil
+ x.fillStyle='#ff5600';x.fill(band(wv(1662,6,.9),H+5));
+ const bw=196;x.drawImage(bit,CX-bw/2,1412,bw,bw*bit.height/bit.width);
+ // rig
+ const k=.40;x.drawImage(base,CX-1150*k,650-430*k,2300*k,430*k);const mh=478,mw=mh*mast.width/mast.height;x.drawImage(mast,CX-mw/2,10,mw,mh);
+ const e=document.getElementById('u');c.font='700 100px Inter';c.letterSpacing='-5.5px';e.style.fontSize=(1160/c.measureText('kerogenix.site').width*100)+'px';
+ document.title='ready'})().catch(e=>console.log('FAIL',e));
+</script>

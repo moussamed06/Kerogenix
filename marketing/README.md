@@ -9,6 +9,8 @@ This folder holds the promo video, the Facebook and Instagram posters, the capti
 | `video/petropath-motion-1080x1920-60fps.mp4` | 19 s vertical reel for Reels, Stories and TikTok, with music |
 | `video/petropath-motion-1080x1920-60fps-silent.mp4` | The same reel without sound, for adding a track from the app's library |
 | `posters/facebook-4x5/petropath-fb-{1-4}-{en,ar}.png` | 4 posters in English and Arabic, 4:5 (rendered at 2160x2700) |
+| `posters/kerogenix-well/` | The Kerogenix poster, dark and light: A2 for print (PDF and JPG, 300 dpi) and Facebook 4:5 (2160x2700). The home page's well, with what the site offers at each depth |
+| `source/posters/kerogenix-well/` | Its source; `go.sh` repaints the home page art in stronger colours (`inks.json`) and exports both sizes |
 | `captions.md` | Short post text for the video and each poster, in English and Arabic |
 | `source/video/` | `mg.html` (the animation; `render(t)` draws the frame at time t), `rend.js` (frame capture), `music2.py` (the soundtrack) |
 | `source/posters/` | `posters.html` (all 8 posters; open with `?p=1&l=en` up to `?p=4&l=ar`), `shoot.js` (export) |
