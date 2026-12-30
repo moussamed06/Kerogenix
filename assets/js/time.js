@@ -6,18 +6,17 @@ const root=document.documentElement,trip=document.getElementById('trip'),$=i=>do
 root.classList.add('home-js');
 const LAND='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQVVUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAqqqqqlBVVVVVVVUBFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACqCqiqQlVVVVVVVVUVAAAAAAAAVQUAAIACAAAAAAAAqAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIoKKooqoCVFVVVVVVVVUVAAAAAABVAQAAAAAAAAAAAAAAAIAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAqCoAUFVVVVVVVVUVAAAAAABUAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCKAiqgAAIAAABVVVVVVVUVAAAAAAAAAAAAAAAAgCoAAAAAoKqqqgAAAACqAAAAAAAAAAAAAAAAAAAAqAAAAAAAAAAAAABQVVVVVVUFAAAAAAAAAAAAAAAAKAAAAACgqqqqAgAAAAAAAAAAAAAAAAAAAAAAAAAAqKIiCioKqgoAAABAVVVVVVUBAAAAAAAAAAAAAACAAgCgAKCqqqqqqqqqCgAoAAAAAAAACgAAgAAAAAAAIKCqCgAKqqqqAAAAVFVVVVUBAAAAAAAAAAAAAACACgCoqKqqqqqqqqqqCqqqqgIAAACAAACAqqqqCgCqIKCqqiIKgACqKgAAVVVVVVUAAAAAAAAAVFUJAAAAAAKoqKqqqqqqqqqqqqqqqqoKAKgKCgCoqqqqqqqqqqoACqCoggKAKgAAVFVVVQAAAAAAAABQVZWqCiigqKqioqqqqqqqqqqqqqqqqqqqqqqqKgoAqqqqqqqqqqqqqqqqqgKAqioAVVVVAQAAAAAAAABUVVWqKqCqqqqqqKqqqqqqqqqqqqqqqqqqqqqqgAKoqqqqqqqqqqqqqqqqigCqKggAVFUBAABUFQAAAABVBVQqgKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAqKqqqqqqqqqqqqqqoCgAqgIAUFUBAABQAAAAAFBVQVWqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoqAACgqqqqqqqqqqqqqqoKAAIqoAAAQFUAAAAAAAAAAFVVUFWpqqqqqqqqqqqqqqqqqqqqqqqqqqqqoqoKAACgqqqiqqqqqqqqqqoCAACqCgAAABQAAAAAAAAAQFVVUJWqqqqqqqqqqqqqqqqqqqqqqqqqqqoAqAoAAAAAqgIAgKqqqqqqqqoCAACqCgoAAAAAAAAAAAAAAFVVAJWqqqqqqqqqqqqqqqqqqqqqqqqqICiAAgAAAAAAgAoAAICqqqqqqqoKAACoqioAAAAAAAAAAAABAAAVAKWqqqqqqqqqqqqqqqqqqqqqqqoCAACoAAAAAAAACAAAAACqqqqqqqqqCgCoqioAAAAAAAAAAAAFABQVUJWqqqqqqqqqqqqqqqqqqqqqqqoAAACqAgAAAAAgAAAAAACoqqqqqqqqqoKqqqoKAAAAAAAAAEAUABBAaFWpqqqqqqqVqqqqqqqqqqqqqgoAAACqAAAAAAAAAAAAAICgqqqqqqqqqoKqqqoqAAAAAAAAAFBUQFVVVVWlqqqqqlZVVaqqqqqqqqqqqqoqAAAqAAAAAAAAAAAAAACAqqqqqqqqqoqqqqoKAAAAAAAAAABUQVVVVVWVqqqqqlVVVamqqqqqqqqqqqoqAAACAAAAAAAAAAAAAACAqqqqqqqqqqqqqqAAAAAAAAAAAAAFVFVVVVVVqapVVVVVVVWqlVaZqqqqqqqKAAAAAAAAAAAAAAAAAAAAqqqqqqqqqqqqigKoAAAAAAAAAABEVVVVVVVVpWpVVVVVVVVlVVVVVamqqqoCAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqqqqgIAAgAAAAAAAABQVVVVVVVVqapVVVVVVZWpVVVVVVWqqqoCAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqqqqqoAAAAAAAAAAABAVVVVVVUgqKpAVVVVVZWqVVVVVamqqqoAAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqqqCgIAAAAAAAAAAABAVVVQVRUAoCpQVVVVVaWqqlVVpaqqqipQAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqqqAgAAAAAAAAAAAFBVBUABVRUAAKlAVVVVVamqqlVVqaqqqgBUAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqqqAAAAAAAAAAAAAFBVAQAUVBVUQVUBVVVVVaqqqqqqqqqqBQAAAAAAAAAAAAAAAAAAAAAAqKqqqqqqqqoqAAAAAAAAAAAAAFBVAAAQFFBVVVUBVVVVqaqqqqqqqqpIAQAUAAAAAAAAAAAAAAAAAAAAoKqqqqqqqqoKAAAAAAAAAAAAAFBVAAAQUFBVVaUCVVVVpaqqqqqqqipABQAEAAAAAAAAAAAAAAAAAAAAgKqqqqqqqqoCAAAAAAAAAAAAAAAVEBUAAFBVVaqqqlVVlaqqqqqqqqoCBUAFAAAAAAAAAAAAAAAAAAAAgKqqqqqqqqoCAAAAAAAAAAAAAABFVRUAAAUQVaqqqlZVVaqqqqqqqqoABVUFAAAAAAAAAAAAAAAAAAAAAKiqqqqqqqoAAAAAAAAAAAAAAEBVVRUAAAAApaqqqlVVVamqqqqqqqoAABUAAAAAAAAAAAAAAAAAAAAAAFCqqqqqqgoAAAAAAAAAAAAAAFBVVVUFFABApaqqqlZVVaqqqqqqqqoCQAAAAAAAAAAAAAAAAAAAAAAAAEBUpaqqqgoAAAAAAAAAAAAAAFBVVVVVVFVVqaqqqlZVVamqqqqqqqoCAAAAAAAAAAAAAAAAAAAAAAAAAEBUVamCAAgAAAAAAAAAAAAAAFRVVVVVVVWVqqqgqlZVVVWqqqqqqqoCAAAAAAAAAAAAAAAAAAAAAAAAAEBRVSUAAAgAAAAAAAAAAAAAQFVVVVVVVVUFqqqCqlpVVVVVVamqqqoCAAAAAAAAAAAAAAAAAAAAAAAAAABEVSUAACgBAAAAAAAAAAAAUFVVVVVVVVUVqqoCpFZVVVVVVaWqqqoAAAAAAAAAAAAAAAAAAAAAAAAAAAAEVRUAAAAAAAAAAAAAAAAAUFVVVVVVVVUVqKoKBgBUVVVVVamqqioAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVBUAAAAAAAAAAAAAAAAAVFVVVVVVVVVVoKqqFgBQVVVVVaWqqgoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBUAAEAAAAAAAAAAAAAAVFVVVVVVVVVVoaqqVgBQVVUVVJVVKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBUABQAVAAAAAAAAAAAAVFVVVVVVVVVVgaqqFgAAVFUFUFUVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFVABQAABQAAAAAAAAAAVFVVVVVVVVVVgapWBQAAVFUAQFUVCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRVAQAAAAAAAAAAAAAAVFVVVVVVVVVVBZZVAQAAVBUAQFUVAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBQVQAAAAAAAAAAAAAAVFVVVVVVVVVVBVUVAAAAVAUAQFRVAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAVQEAAAAAAAAAAAAAVFVVVVVVVVVVVVQBAAAAUAEAAFRVAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVFVVVVVVVVVVVQUAAAAAUAEAAFBVAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABABAAAAAAAAAAAUFVVVVVVVVVVVQEFAAAAQAEAAABUAABEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQVBUAAAAAAAAAQFVVVVVVVVVVVVUFAAAAQAEAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARVVVUAAAAAAAAAQFVVVVVVVVVVVVUBAAAAAAQAABQAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVUBAAAAAAAAAFVVVVVVVVVVVVUBAAAAAAQAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVAQAAAAAAAFBVQFVVVVVVVVUAAAAAAAAAAEEBABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUValVCQAAAAAAAAAAAFBVVVVVVVUAAAAAAAAAAEUBAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVaWVCQAAAAAAAAAAAFBVVVVVVRUAAAAAAAAAABQBUBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVpaqqKgAAAAAAAAAAAFBVVVVVVQEAAAAAAAAAAFABVBUVBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVpaqqqgIAAAAAAAAAAFBVVVVVVQAAAAAAAAAAAEABVAUABAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVpaqqqgoAAAAAAAAAAFBVVVVVFQAAAAAAAAAAAEAFVEUBAEQBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVqaqqqqoKAAAAAAAAAEBVVVVVFQAAAAAAAAAAAAAVAAEEAVRVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCVqqqqqqqqAAAAAAAAAABVVVVVBQAAAAAAAAAAAAAUAAAAAABVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAFCVqqqqqqqqAgAAAAAAAABVVVVVBQAAAAAAAAAAAABQEAAAAARVBQABAAAAAAAAAAAAAAAAAAAAAAAAAECVqqqqqqqqAgAAAAAAAABUVVVVBQAAAAAAAAAAAAAAUAEAAABVFAAQAAAAAAAAAAAAAAAAAAAAAAAAAABVqqqqqqqqAAAAAAAAAABUVVVVFQAAAAAAAAAAAAAAAAAQAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVaqqqqoqAAAAAAAAAABUVVVVFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUVaWqqqoqAAAAAAAAAABUVVVVFQAAAAAAAAAAAAAAAAAAQBVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUVVWqqqoKAAAAAAAAAABVVVVVFQABAAAAAAAAAAAAAAAAURVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQVVWqqqoKAAAAAAAAAABVVVVVFUAFAAAAAAAAAAAAAABAVRVQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVWpqqoKAAAAAAAAAABVVVVVAVQBAAAAAAAAAAAAAABQVVVRAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFWlqqoKAAAAAAAAAABVVVVVAFQBAAAAAAAAAAAAAABUVVVVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFWpqqoCAAAAAAAAAABUVVUVAFAAAAAAAAAAAAAAAEBVVVVVFQAABAAAAAAAAAAAAAAAAAAAAAAAAAAAVFWpqqoCAAAAAAAAAABUVVVVAFQAAAAAAAAAAAAAAFRVVVVVVQAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAVFWVqioAAAAAAAAAAABQVVVVAFQAAAAAAAAAAAAAAFVVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVqgAAAAAAAAAAAABQVVUVABQAAAAAAAAAAAAAAFVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFVVqgAAAAAAAAAAAABQVVUFAAAAAAAAAAAAAAAAAFVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFWVqgAAAAAAAAAAAABQVVUFAAAAAAAAAAAAAAAAAFVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVWlKgAAAAAAAAAAAABAVVUBAAAAAAAAAAAAAAAAAFRVVVVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVWVCgAAAAAAAAAAAAAAVVUAAAAAAAAAAAAAAAAAAFRVVVVVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVAgAAAAAAAAAAAAAAVRUAAAAAAAAAAAAAAAAAAFRVAVRVVQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVAAAAAAAAAAAAAAAAVQEAAAAAAAAAAAAAAAAAAFQVABBVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVVUFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVQAAAEAAAAAAAAAAAAAAAAAAAAAAAABAVVUFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUVQAAAAABAAAAAAAAAAAAAAAAAAAAAABAVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQBAAAAAAVAAAAAAAAAAAAAAAAAAAAAABAVRUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAABAVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAABAAAAAAAAAAAAAAAAAAAAAABAVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAFAAAAAAAAAAAAAAAAAAAAAAAABQVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAABQFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAUAAAAAAAAAAAAAAAAAAAAAAABQVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQBUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEAAAAAAAAAAAAAAAAAAAAAAABQBQAAAAAQAEAVVAVUVRUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAFRVVVUFAFRVVVVVVVVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVQUAAAAAAAAAAAAAAAAAAABUVVVVVVUFUFVVVVVVVVVVVVVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAAABARRUAAAAAAAAAAEBQVFVVVVVVVVVVVVUFVVVVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAQAAQBUAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAFQBAFRVVVVVVRUAAAAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAABQVVVVVVVVVVVVVVVVFQAAAAAAAABQVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAAAAEAVVVVVVVVVVVVVVVVUFAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAABAAVVVVVVVVVVVVVVVVVUAAAAAQBUAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAABQVVVVVVVVVVVVVVUFAEAAVQUAAFRVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUVAAAAAAAAAFRVVVVVVVVVVVVVVVVVVQUAQAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAFBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAVVUFAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 const still=matchMedia('(prefers-reduced-motion: reduce)'),dark=matchMedia('(prefers-color-scheme: dark)'),rtl=root.dir==='rtl'?-1:1;
-/* calm: the picture changes only with the scroll. Chosen by the visitor and remembered, or asked for by the device */
-let quiet=false;try{quiet=localStorage.getItem('kx-motion')==='off'}catch(e){}
-const calm=()=>quiet||still.matches;
+/* the static version: every scene is one still picture in an ordinary scrolling page. The button in the top bar switches, and the choice is remembered */
+const flat=root.classList.contains('flat');
 const isNight=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':dark.matches};
 const nav=document.querySelector('nav.top'),stage=$('stage'),says=[...document.querySelectorAll('.say')],LAST=says.length-1;
 /* million years ago at each stop */
 const AGE=[150,150,140,60,30,0,0,0,0];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
-const past=()=>nav.classList.toggle('past',root.classList.contains('nogl')||trip.getBoundingClientRect().bottom<70);
+const past=()=>nav.classList.toggle('past',root.classList.contains('nogl')||flat||trip.getBoundingClientRect().bottom<70);
 addEventListener('scroll',past,{passive:true});
 const gl=$('gl').getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
-const plain=()=>{root.classList.add('nogl');past();root.setAttribute('data-ready','')};
+const plain=()=>{root.classList.remove('flat');root.classList.add('nogl');past();root.setAttribute('data-ready','')};
 if(!gl)plain();else try{start()}catch(e){plain();console.error(e)}
 past();
 
@@ -152,6 +151,10 @@ gl.bindVertexArray(vao);const bufs=[...Array(LAST+2)].map(()=>gl.createBuffer())
 const put=(i,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,bufs[i]);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)};
 const use=(at,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,bufs[i]);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,4,gl.FLOAT,false,0,0)};
 
+/* the age, in the page's language */
+const when=$('when'),W1=when.dataset;
+const say=n=>n<1?W1.now:(n===1?W1.one:n===2&&W1.two||n<11&&W1.few||W1.many).replace('{n}',n);
+
 const hex=c=>[(c>>16&255)/255,(c>>8&255)/255,(c&255)/255];
 /* sky per stop, top to bottom: by day, by night. The last one is the page's own paper, so the story runs into the rest of the page */
 const DAY=[[0x1f9c92,0x07585e,0x032229],[0x0f6f6f,0x053f47,0x02181e],[0x1b4d4b,0x3b2a20,0x160e0a],[0x240705,0x6a1606,0xc93f08],[0x14141c,0x0b0b10,0x040405],[0xff6a10,0xffa03c,0xff5600],[0xff5600,0xff5600,0xff5600],[0x0007cb,0x0007cb,0x0007cb],[0xffffff,0xffffff,0xffffff]].map(s=>s.map(hex));
@@ -163,18 +166,20 @@ const YAW=[.1,.12,.32,.1,.4,.45,0,.12,.08],PIT=[0,.08,.2,.05,.16,.08,0,.32,0];
 const WIDE=[[0,0,1],[.36,0,1.12],[.3,-.2,1],[.34,.02,1.1],[.3,-.1,1.08],[.36,-.17,.98],[0,0,1],[.36,-.02,1.12],[0,0,1]].map(p=>[p[0]*rtl,p[1],p[2]]);
 const TALL=[[0,0,1],[0,.32,.6],[0,.36,.62],[0,.36,.52],[0,.34,.6],[0,.34,.5],[0,0,1],[0,.36,.62],[0,0,1]];
 
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,coarse?2:1.5);if(!w||!h)return;const nw=Math.round(w*d),nh=Math.round(h*d);if(nw===W&&nh===H)return;
+const scenes=flat?says.map((s,k)=>{const d=document.createElement('div'),p=document.createElement('p'),n=when.dataset;d.className='scene';d.appendChild(document.createElement('canvas'));s.before(d);d.append(s);if(k===6)d.append($('seven'));p.className='age';p.textContent=say(AGE[k]);d.append(p);return d}):[];
+const room=flat?scenes[0]:stage;
+const size=()=>{const w=room.clientWidth,h=room.clientHeight,d=Math.min(devicePixelRatio||1,coarse?2:1.5);if(!w||!h)return;const nw=Math.round(w*d),nh=Math.round(h*d);if(nw===W&&nh===H)return;
  const a0=asp,t0=tall;W=$('gl').width=nw;H=$('gl').height=nh;asp=W/H;tall=innerWidth<=760||asp<=1;if(Math.abs(asp-a0)>.02||tall!==t0){put(0,word());put(6,drops());put(8,word(1))}wake()};
 put(LAST+1,shape(()=>[R(),R(),R(),R()]));put(1,radiolarian());put(2,strata());put(3,octane());put(4,trap());put(5,rig());put(7,globe());
 
-let hov=-1,ptr=[9,9],aim=[9,9],push=0,last=0,time=calm()?4:0,on=true,playing=false,at=null,speed=1,slow=0,frames=0,raf=0,night=isNight()?1:0,want=night,air=1;
-stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();if(calm())return;aim=[(e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2];if(ptr[0]>5)ptr=[...aim];push=Math.min(1,push+.12);wake()});
-[...$('seven').querySelectorAll('a')].forEach((a,i)=>{for(const e of['pointerenter','focus'])a.addEventListener(e,()=>{hov=i;wake()});for(const e of['pointerleave','blur'])a.addEventListener(e,()=>{hov=-1;wake()})});
+let todo=[],hov=-1,ptr=[9,9],aim=[9,9],push=0,last=0,time=flat||still.matches?4:0,on=true,playing=false,at=null,speed=1,slow=0,frames=0,raf=0,night=isNight()?1:0,want=night,air=1;
+stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();if(flat)return;aim=[(e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2];if(ptr[0]>5)ptr=[...aim];push=Math.min(1,push+.12);wake()});
+[...$('seven').querySelectorAll('a')].forEach((a,i)=>{for(const e of['pointerenter','focus'])a.addEventListener(e,()=>{if(!flat){hov=i;wake()}});for(const e of['pointerleave','blur'])a.addEventListener(e,()=>{if(!flat){hov=-1;wake()}})});
 const span=()=>trip.offsetHeight-stage.clientHeight,topY=()=>trip.getBoundingClientRect().top+scrollY;
-const go=(i,now)=>scrollTo({top:topY()+span()*i/LAST,behavior:now||still.matches?'instant':'smooth'});
+const go=(i,now)=>scrollTo({top:flat?scenes[i].getBoundingClientRect().top+scrollY:topY()+span()*i/LAST,behavior:now||still.matches?'instant':'smooth'});
 for(const a of document.querySelectorAll('[data-go]'))a.addEventListener('click',e=>{e.preventDefault();play(false);go(+a.dataset.go)});
 /* tabbing to a link brings its stop with it */
-stage.addEventListener('focusin',e=>{const s=e.target.closest('.say,#seven');if(s&&!s.classList.contains('on')){play(false);go(s.id==='seven'?6:says.indexOf(s),true)}stage.scrollTop=stage.scrollLeft=0});
+stage.addEventListener('focusin',e=>{if(flat)return;const s=e.target.closest('.say,#seven');if(s&&!s.classList.contains('on')){play(false);go(s.id==='seven'?6:says.indexOf(s),true)}stage.scrollTop=stage.scrollLeft=0});
 
 const auto=$('auto'),spd=$('spd'),snd=$('snd');
 const play=v=>{playing=v;at=null;auto.setAttribute('aria-pressed',v);auto.setAttribute('aria-label',v?auto.dataset.on:auto.dataset.off);auto.title=auto.getAttribute('aria-label');wake()};
@@ -182,9 +187,6 @@ auto.addEventListener('click',()=>{if(playing)return play(false);if(scrollY>=top
 spd.addEventListener('click',()=>{speed=speed===1?2:speed===2?.5:1;spd.textContent=(speed===.5?'½':speed)+'×';spd.setAttribute('aria-label',spd.dataset.word+' '+speed+'×')});
 for(const e of['wheel','touchstart','keydown'])addEventListener(e,ev=>{if(playing&&!ev.target.closest?.('#ctl'))play(false)},{passive:true});
 if(still.matches)auto.hidden=spd.hidden=true;
-/* the moving picture, on or off; play, speed and music work either way */
-{const mot=$('mot'),txt=$('mot-t'),show=()=>{mot.setAttribute('aria-pressed',!quiet);txt.textContent=quiet?txt.dataset.on:txt.dataset.off};
- for(const b of[mot,txt]){b.hidden=still.matches;b.addEventListener('click',()=>{quiet=!quiet;try{localStorage.setItem('kx-motion',quiet?'off':'on')}catch(e){}ptr=[9,9];aim=[9,9];push=frames=slow=last=0;show();wake()})}show()}
 
 /* music: off until asked for, and only fetched then; softer underground */
 {const AC=window.AudioContext||window.webkitAudioContext,m={on:false};if(!AC)snd.hidden=true;
@@ -198,40 +200,47 @@ if(still.matches)auto.hidden=spd.hidden=true;
  document.addEventListener('visibilitychange',()=>{if(m.ctx&&m.on)document.hidden?m.ctx.suspend():m.ctx.resume()});
  start.air=v=>{if(m.on&&Math.abs(v-air)>.02){air=v;m.f.frequency.setTargetAtTime(mix(2600,15000,v),m.ctx.currentTime,.25)}}}
 
-/* the age, in the page's language */
-const when=$('when'),W1=when.dataset;
-const say=n=>n<1?W1.now:(n===1?W1.one:n===2&&W1.two||n<11&&W1.few||W1.many).replace('{n}',n);
 
-addEventListener('scroll',()=>wake(),{passive:true});
+if(!flat)addEventListener('scroll',()=>wake(),{passive:true});
 new IntersectionObserver(e=>{on=e[0].isIntersecting;last=0;wake()}).observe(stage);
 still.addEventListener('change',()=>wake());
 const theme=()=>{want=isNight()?1:0;if(still.matches)night=want;wake()};
 new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});dark.addEventListener('change',theme);
-function wake(){if(!raf&&on)raf=requestAnimationFrame(frame)}
+function wake(){if(flat){const y=e=>Math.abs(scenes[e].getBoundingClientRect().top);todo=scenes.map((_,k)=>k).sort((a,b)=>y(a)-y(b));if(!raf)raf=requestAnimationFrame(still1)}else if(!raf&&on)raf=requestAnimationFrame(frame)}
+/* static version: draw one scene, copy it into its own place in the page, then the next */
+function still1(){raf=0;const k=todo.shift();if(k===undefined)return;const d=scenes[k],c=d.firstChild,i=Math.min(LAST-1,k),ink=want?0:INK[k];night=want;
+ d.style.setProperty('--t',ink?'#141210':k>4?'#f6efe2':'#f3fff9');d.style.setProperty('--ti',ink?'#fffaf0':'#141210');
+ if(k===6)seat(d);paint(i,k-i,boxOf(says[k],d));c.width=W;c.height=H;c.getContext('2d').drawImage($('gl'),0,0);if(todo.length)raf=requestAnimationFrame(still1)}
+const boxOf=(s,r)=>{const b=s.getBoundingClientRect(),g=r.getBoundingClientRect();return[(b.left-g.left)/g.width*2-1,1-(b.bottom-g.top)/g.height*2,(b.right-g.left)/g.width*2-1,1-(b.top-g.top)/g.height*2]};
+const seat=r=>{const sv=$('seven'),gw=r.clientWidth,gh=r.clientHeight;sv.style.setProperty('--w',(tall?gw*.42:gw*.125)+'px');sv.style.setProperty('--h',(tall?gh*.165:Math.min(gh*.44,gw*.215))+'px');
+  sv.querySelectorAll('a').forEach((a,k)=>{const q=spots[k];a.style.transform=`translate(${(q[0]*F/DIST/asp+1)*gw/2}px,${(1-q[1]*F/DIST)*gh/2}px)`})};
 let pair=-1,clock='';
 
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);
  /* a slow machine draws fewer particles, never fewer scenes */
- if(!calm()&&last&&!document.hidden){frames++;slow+=now-last;if(frames===40){if(slow/40>26&&draw>N*.3&&!start.keep)draw=draw*.75|0;frames=slow=0}}
- last=now;if(!calm())time+=dt;
+ if(!still.matches&&last&&!document.hidden){frames++;slow+=now-last;if(frames===40){if(slow/40>26&&draw>N*.3&&!start.keep)draw=draw*.75|0;frames=slow=0}}
+ last=now;if(!still.matches)time+=dt;
  night+=clamp(want-night,-dt*2.5,dt*2.5);
  if(playing){if(at===null)at=scrollY;at+=dt*speed*span()/52;const end=topY()+span();scrollTo({top:Math.min(at,end),behavior:'instant'});if(at>=end)play(false)}
  const raw=clamp(-trip.getBoundingClientRect().top/Math.max(1,span()))*LAST,i=Math.min(LAST-1,Math.floor(raw)),f=raw-i;
  const e=clamp((f-.26)/.5),T=i+e;                       // each shape holds, then the next one forms
- const m=k=>mix(k(i),k(i+1),ss(0,1,e)),P=tall?TALL:WIDE;
  ptr=ptr.map((v,j)=>mix(v,aim[j],.14));push*=.965;
- const day=ss(4.45,4.7,T),n=Math.round(T),ink=want?0:INK[n];
+ const n=Math.round(T),ink=want?0:INK[n];
  document.body.style.setProperty('--t',ink?'#141210':n>4?'#f6efe2':'#f3fff9');document.body.style.setProperty('--ti',ink?'#fffaf0':'#141210');
  let box=[9,9,9,9];
  says.forEach((s,k)=>{const o=k===LAST&&raw>LAST-.2?1:clamp(1.9-Math.abs(raw-k)/.36*1.55);s.style.opacity=o;s.classList.toggle('on',o>.5)});
- const near=says[Math.round(raw)];if(+near.style.opacity>.05){const b=near.getBoundingClientRect(),g=stage.getBoundingClientRect();box=[(b.left-g.left)/g.width*2-1,1-(b.bottom-g.top)/g.height*2,(b.right-g.left)/g.width*2-1,1-(b.top-g.top)/g.height*2]}
+ const near=says[Math.round(raw)];if(+near.style.opacity>.05)box=boxOf(near,stage);
  const so=ss(5.62,5.95,T)*(1-ss(6.02,6.2,T)),sv=$('seven');sv.style.opacity=so;sv.classList.toggle('on',so>.5);
- if(so>0){const gw=stage.clientWidth,gh=stage.clientHeight;sv.style.setProperty('--w',(tall?gw*.42:gw*.125)+'px');sv.style.setProperty('--h',(tall?gh*.165:Math.min(gh*.44,gw*.215))+'px');
-  sv.querySelectorAll('a').forEach((a,k)=>{const q=spots[k];a.style.transform=`translate(${(q[0]*F/DIST/asp+1)*gw/2}px,${(1-q[1]*F/DIST)*gh/2}px)`})}
+ if(so>0)seat(stage);
  const c=say(Math.round(mix(AGE[i],AGE[i+1],e)));if(c!==clock)when.textContent=clock=c;
  $('bead').style.transform=`translateX(${raw/LAST*($('ticks').clientWidth-28)*rtl}px)`;
  start.air(1-ss(1.2,2,T)+ss(4.3,5,T));
 
+ paint(i,e,box);
+ if(!still.matches||playing||night!==want)wake()}
+
+/* the picture between stop i and the next, e of the way */
+function paint(i,e,box){const T=i+e,m=k=>mix(k(i),k(i+1),ss(0,1,e)),P=tall?TALL:WIDE,day=ss(4.45,4.7,T);
  gl.viewport(0,0,W,H);gl.disable(gl.BLEND);gl.useProgram(bg.p);gl.bindVertexArray(none);
  const v3=(name,j)=>gl.uniform3fv(bg.u[name],[0,1,2].map(c=>m(k=>mix(DAY[k][j][c],NIGHT[k][j][c],night))));
  gl.uniform2f(bg.u.res,W,H);gl.uniform1f(bg.u.time,time);v3('top',0);v3('mid',1);v3('bot',2);
@@ -241,15 +250,21 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);
  gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(pts.p);gl.bindVertexArray(vao);const u=pts.u;
  if(pair!==i){use(0,i);use(1,i+1);use(2,LAST+1);pair=i}
- gl.uniform1f(u.T,T);gl.uniform1f(u.time,time);gl.uniform1f(u.asp,asp);gl.uniform1f(u.day,day);gl.uniform1f(u.night,night);gl.uniform1f(u.hov,hov);gl.uniform1f(u.calm,calm()?0:1);
+ gl.uniform1f(u.T,T);gl.uniform1f(u.time,time);gl.uniform1f(u.asp,asp);gl.uniform1f(u.day,day);gl.uniform1f(u.night,night);gl.uniform1f(u.hov,hov);gl.uniform1f(u.calm,flat||still.matches?0:1);
  gl.uniform1f(u.px,H/900*(tall?2.5:2.7)*Math.sqrt(N/draw)*(coarse?1.25:1));
  gl.uniform2f(u.rot,m(k=>YAW[k])*Math.sin(time*.22+.6)+(ptr[0]<5?ptr[0]*.1*m(k=>k===6?0:1):0),m(k=>PIT[k]));
- gl.uniform2f(u.off,ox,oy);gl.uniform2f(u.scl,m(k=>P[k][2]),1);gl.uniform2f(u.ptr,ptr[0],ptr[1]);gl.uniform1f(u.push,calm()?0:push*.16);gl.uniform4fv(u.box,box);
- gl.drawArrays(gl.POINTS,0,draw);
- if(!calm()||playing||night!==want)wake()}
+ gl.uniform2f(u.off,ox,oy);gl.uniform2f(u.scl,m(k=>P[k][2]),1);gl.uniform2f(u.ptr,ptr[0],ptr[1]);gl.uniform1f(u.push,still.matches?0:push*.16);gl.uniform4fv(u.box,box);
+ gl.drawArrays(gl.POINTS,0,draw)}
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();on=false;plain()});
 size();new ResizeObserver(size).observe(stage);
 document.fonts?.load('800 280px Inter').then(()=>{put(0,word());put(8,word(1));wake()}).catch(()=>{});
+/* the switch between the animated and the static version sits in the top bar; the page reloads at the same scene */
+{const b=$('flat'),sw=nav.querySelector('.srch-btn')||nav.querySelector('.lang-sw')||nav.querySelector('.theme-sw');nav.insertBefore(b,sw);b.hidden=false;dispatchEvent(new Event('resize'));
+ const first=()=>nav.classList.toggle('away',scrollY>innerHeight*.4);addEventListener('scroll',first,{passive:true});first();
+ b.addEventListener('click',()=>{const r=trip.getBoundingClientRect(),i=flat?Math.round(-r.top/room.clientHeight):Math.round(clamp(-r.top/span())*LAST);
+  try{localStorage.setItem('kx-flat',flat?'0':'1');sessionStorage.setItem('kx-at',r.bottom<innerHeight*.5?'d'+Math.round(-r.bottom):clamp(i,0,LAST))}catch(e){}
+  b.disabled=true;history.scrollRestoration='manual';location.reload()});
+ try{const a=sessionStorage.getItem('kx-at');if(a!==null){sessionStorage.removeItem('kx-at');a[0]==='d'?scrollTo({top:topY()+trip.offsetHeight+ +a.slice(1),behavior:'instant'}):go(+a,true);b.focus({preventScroll:true});addEventListener('pagehide',()=>{if(!b.disabled)history.scrollRestoration='auto'})}}catch(e){}}
 root.setAttribute('data-ready','');
 window.TIME={all:()=>{start.keep=true;draw=N},at:i=>go(i,true)};
 }

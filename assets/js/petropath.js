@@ -492,7 +492,7 @@ PP.logos=function(el,items,logoMap,opts){
    After the last row it returns to the first. Pauses on hover, keyboard focus, or when off screen. Reduced motion keeps the static wall. */
 PP.escalator=function(el,rows,speed){
   if(!el||el.classList.contains('esc'))return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.documentElement.classList.contains('flat')||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   speed=speed||38;var GAP=14;
   var src=[].slice.call(el.querySelectorAll('.lg'));if(!src.length)return;
   el.classList.add('esc');el.innerHTML='';
