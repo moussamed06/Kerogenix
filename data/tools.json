@@ -407,7 +407,7 @@
     {
       "id": "fracpro",
       "name": "FracPro",
-      "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+      "vendor": "LINQX",
       "specialties": [
         "completions"
       ],
@@ -417,9 +417,9 @@
       "student_access": "none known",
       "what_it_does": "Hydraulic fracture design and analysis software.",
       "industry_standard": false,
-      "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+      "url": "https://linqx.io/solutions/fracpro/",
       "verified": true,
-      "note": "Page names FracPro and is published by GTI Energy. Current product owner not stated; do not claim CARBO ownership as current."
+      "note": "fracpro.com now opens the LINQX site, which sells FracPro (checked 30 December 2026)."
     },
     {
       "id": "aspen-hysys",
@@ -468,7 +468,7 @@
       "student_access": "university licence programme (unconfirmed)",
       "what_it_does": "Process simulator for design and operations, similar to HYSYS.",
       "industry_standard": true,
-      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite",
       "verified": true,
       "note": "Broken: Honeywell URL returns 404 page (fetched 2026-12-05). Honeywell copyright confirmed on the page but not the product. Replacement URL needed."
     },

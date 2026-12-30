@@ -1,391 +1,572 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-30",
   "companies": {
     "Saudi Aramco": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Saudi_Aramco_logo.svg/250px-Saudi_Aramco_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Saudi_Aramco_logo.svg"
+      "src": "assets/logos/saudi-aramco.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Saudi_Aramco_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Saudi_Aramco_logo.svg/250px-Saudi_Aramco_logo.svg.png"
     },
     "ADNOC": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1c/Abu_Dhabi_National_Oil_Company_logo.svg/250px-Abu_Dhabi_National_Oil_Company_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Abu_Dhabi_National_Oil_Company_logo.svg"
+      "src": "assets/logos/adnoc.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Abu_Dhabi_National_Oil_Company_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1c/Abu_Dhabi_National_Oil_Company_logo.svg/250px-Abu_Dhabi_National_Oil_Company_logo.svg.png"
     },
     "QatarEnergy": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/QatarEnergy_logo.svg/250px-QatarEnergy_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:QatarEnergy_logo.svg"
+      "src": "assets/logos/qatarenergy.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:QatarEnergy_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/QatarEnergy_logo.svg/250px-QatarEnergy_logo.svg.png"
     },
     "Sonatrach": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sonatrach.svg/250px-Sonatrach.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Sonatrach.svg"
+      "src": "assets/logos/sonatrach.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sonatrach.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sonatrach.svg/250px-Sonatrach.svg.png"
     },
     "Kuwait Petroleum Corporation": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kuwait_Petroleum_Corporation_Logo.svg/250px-Kuwait_Petroleum_Corporation_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Kuwait_Petroleum_Corporation_Logo.svg"
+      "src": "assets/logos/kuwait-petroleum-corporation.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kuwait_Petroleum_Corporation_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kuwait_Petroleum_Corporation_Logo.svg/250px-Kuwait_Petroleum_Corporation_Logo.svg.png"
     },
     "NIOC (National Iranian Oil Company)": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/National_Iranian_Oil_Company_logo.svg/250px-National_Iranian_Oil_Company_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:National_Iranian_Oil_Company_logo.svg"
+      "src": "assets/logos/nioc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:National_Iranian_Oil_Company_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/National_Iranian_Oil_Company_logo.svg/250px-National_Iranian_Oil_Company_logo.svg.png"
     },
     "Petrobras": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Petrobras_horizontal_logo.svg/250px-Petrobras_horizontal_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg"
+      "src": "assets/logos/petrobras.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Petrobras_horizontal_logo.svg/250px-Petrobras_horizontal_logo.svg.png"
     },
     "Petronas": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/PETRONAS_Logo_%282013%29.png/250px-PETRONAS_Logo_%282013%29.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:PETRONAS_Logo_%282013%29.png"
+      "src": "assets/logos/petronas.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PETRONAS_Logo_%282013%29.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/PETRONAS_Logo_%282013%29.png/250px-PETRONAS_Logo_%282013%29.png"
     },
     "CNPC / PetroChina": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/Petrochina_logo.svg/250px-Petrochina_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Petrochina_logo.svg"
+      "src": "assets/logos/cnpc-petrochina.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Petrochina_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/Petrochina_logo.svg/250px-Petrochina_logo.svg.png"
     },
     "Sinopec": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6f/Sinopec_logo.svg/250px-Sinopec_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Sinopec_logo.svg"
+      "src": "assets/logos/sinopec.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Sinopec_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6f/Sinopec_logo.svg/250px-Sinopec_logo.svg.png"
     },
     "CNOOC": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/CNOOC_Logo.svg/250px-CNOOC_Logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:CNOOC_Logo.svg"
+      "src": "assets/logos/cnooc.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:CNOOC_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/CNOOC_Logo.svg/250px-CNOOC_Logo.svg.png"
     },
     "Equinor": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Equinor.svg/250px-Equinor.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg"
+      "src": "assets/logos/equinor.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Equinor.svg/250px-Equinor.svg.png"
     },
     "ExxonMobil": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/ExxonMobil_Logo.svg/250px-ExxonMobil_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:ExxonMobil_Logo.svg"
+      "src": "assets/logos/exxonmobil.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ExxonMobil_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/ExxonMobil_Logo.svg/250px-ExxonMobil_Logo.svg.png"
     },
     "Chevron": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chevron_Logo.svg/250px-Chevron_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg"
+      "src": "assets/logos/chevron.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chevron_Logo.svg/250px-Chevron_Logo.svg.png"
     },
     "Shell": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e8/Shell_logo.svg/250px-Shell_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Shell_logo.svg"
+      "src": "assets/logos/shell.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Shell_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e8/Shell_logo.svg/250px-Shell_logo.svg.png"
     },
     "TotalEnergies": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Logo_TotalEnergies_%282021%29.png/250px-Logo_TotalEnergies_%282021%29.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_TotalEnergies_%282021%29.png"
+      "src": "assets/logos/totalenergies.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_TotalEnergies_%282021%29.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Logo_TotalEnergies_%282021%29.png/250px-Logo_TotalEnergies_%282021%29.png"
     },
     "BP": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d2/BP_Helios_logo.svg/250px-BP_Helios_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:BP_Helios_logo.svg"
+      "src": "assets/logos/bp.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:BP_Helios_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d2/BP_Helios_logo.svg/250px-BP_Helios_logo.svg.png"
     },
     "Eni": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Eni_wordmark.svg/250px-Eni_wordmark.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Eni_wordmark.svg"
+      "src": "assets/logos/eni.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eni_wordmark.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Eni_wordmark.svg/250px-Eni_wordmark.svg.png"
     },
     "ConocoPhillips": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ConocoPhillips_Logo.svg/250px-ConocoPhillips_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:ConocoPhillips_Logo.svg"
+      "src": "assets/logos/conocophillips.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ConocoPhillips_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ConocoPhillips_Logo.svg/250px-ConocoPhillips_Logo.svg.png"
     },
     "SLB": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "Halliburton": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "Baker Hughes": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Baker_Hughes_logo.svg/250px-Baker_Hughes_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg"
+      "src": "assets/logos/baker-hughes.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Baker_Hughes_logo.svg/250px-Baker_Hughes_logo.svg.png"
     },
     "Weatherford": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Weatherford_International_Logo.svg/250px-Weatherford_International_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Weatherford_International_Logo.svg"
+      "src": "assets/logos/weatherford.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Weatherford_International_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Weatherford_International_Logo.svg/250px-Weatherford_International_Logo.svg.png"
     },
     "NOV (National Oilwell Varco)": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/National-Oilwell-Varco-Logo.svg/250px-National-Oilwell-Varco-Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:National-Oilwell-Varco-Logo.svg"
+      "src": "assets/logos/nov.webp",
+      "source_url": "https://www.nov.com/",
+      "original": "https://assets.nov.com/NCP4N68N/at/7ttsnzbtbzs8wv7pqx4rgr7m/nov-red-and-grey-logo.svg"
     },
     "Transocean": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Transocean_logo.svg/250px-Transocean_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Transocean_logo.svg"
+      "src": "assets/logos/transocean.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Transocean_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Transocean_logo.svg/250px-Transocean_logo.svg.png"
     },
     "Valaris": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Valaris_logo.svg/250px-Valaris_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Valaris_logo.svg"
+      "src": "assets/logos/valaris.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Valaris_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Valaris_logo.svg/250px-Valaris_logo.svg.png"
     },
     "Nabors": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Nabors_Industries_logo.svg/250px-Nabors_Industries_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Nabors_Industries_logo.svg"
+      "src": "assets/logos/nabors.webp",
+      "source_url": "https://www.nabors.com/",
+      "original": "https://www.nabors.com/wp-content/uploads/2021/11/cropped-cropped-favicon2-192x192.png"
     },
     "ADES Holding": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/ADES_Logo_Pantone_V2020.svg/250px-ADES_Logo_Pantone_V2020.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:ADES_Logo_Pantone_V2020.svg"
+      "src": "assets/logos/ades.webp",
+      "source_url": "https://adesgroup.com/",
+      "original": "https://adesgroup.com/wp-content/uploads/2023/08/ADES-Holding-colors-png.png"
     },
     "Saipem": {
-      "src": "https://www.saipem.com/themes/custom/saipem_theme/overrides-logo-colored.svg",
-      "source_url": "https://www.saipem.com/en"
+      "src": "assets/logos/saipem.webp",
+      "source_url": "https://www.saipem.com/en",
+      "original": "https://www.saipem.com/themes/custom/saipem_theme/overrides-logo-colored.svg"
     },
     "TechnipFMC": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TechnipFMC_logo.svg/250px-TechnipFMC_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:TechnipFMC_logo.svg"
+      "src": "assets/logos/technipfmc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TechnipFMC_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TechnipFMC_logo.svg/250px-TechnipFMC_logo.svg.png"
     },
     "Technip Energies": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/TECHNIP_ENERGIES_LOGO.png/250px-TECHNIP_ENERGIES_LOGO.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:TECHNIP_ENERGIES_LOGO.png"
+      "src": "assets/logos/technip-energies.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TECHNIP_ENERGIES_LOGO.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/TECHNIP_ENERGIES_LOGO.png/250px-TECHNIP_ENERGIES_LOGO.png"
     },
     "Viridien": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Viridien_Logo_2024.svg/250px-Viridien_Logo_2024.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Viridien_Logo_2024.svg"
+      "src": "assets/logos/viridien.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Viridien_Logo_2024.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Viridien_Logo_2024.svg/250px-Viridien_Logo_2024.svg.png"
     },
     "TGS": {
-      "src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/TGS_Logo.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:TGS_Logo.jpg"
+      "src": "assets/logos/tgs.webp",
+      "source_url": "https://www.tgs.com/",
+      "original": "https://www.tgs.com/hubfs/2478981/raw_assets/public/2023-tgs-main/images/tgs-logo-2024-blue.png"
     },
     "Enbridge": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Enbridge_Inc%2C_Logo_2022.svg/250px-Enbridge_Inc%2C_Logo_2022.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Enbridge_Inc%2C_Logo_2022.svg"
+      "src": "assets/logos/enbridge.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Enbridge_Inc%2C_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Enbridge_Inc%2C_Logo_2022.svg/250px-Enbridge_Inc%2C_Logo_2022.svg.png"
     },
     "Kinder Morgan": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2f/Kinder_Morgan_logo.svg/250px-Kinder_Morgan_logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Kinder_Morgan_logo.svg"
+      "src": "assets/logos/kinder-morgan.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Kinder_Morgan_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2f/Kinder_Morgan_logo.svg/250px-Kinder_Morgan_logo.svg.png"
     },
     "Honeywell": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Honeywell_logo.svg/250px-Honeywell_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Honeywell_logo.svg"
+      "src": "assets/logos/honeywell.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Honeywell_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Honeywell_logo.svg/250px-Honeywell_logo.svg.png"
     },
     "AspenTech": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg"
+      "src": "assets/logos/aspentech.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png"
     },
     "KBC": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png/250px-KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png"
+      "src": "assets/logos/kbc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png/250px-KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png"
     },
     "Wolters Kluwer": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wolters_Kluwer_Logo.svg/250px-Wolters_Kluwer_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Wolters_Kluwer_Logo.svg"
+      "src": "assets/logos/wolters-kluwer.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wolters_Kluwer_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wolters_Kluwer_Logo.svg/250px-Wolters_Kluwer_Logo.svg.png"
     },
     "Cloud Software Group": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Spotfire_logo.png/250px-Spotfire_logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Spotfire_logo.png"
+      "src": "assets/logos/cloud-software-group.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spotfire_logo.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Spotfire_logo.png/250px-Spotfire_logo.png"
     },
     "Esri": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ArcGIS_Logo_2026.svg/250px-ArcGIS_Logo_2026.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:ArcGIS_Logo_2026.svg"
+      "src": "assets/logos/esri.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ArcGIS_Logo_2026.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ArcGIS_Logo_2026.svg/250px-ArcGIS_Logo_2026.svg.png"
     },
     "Python Software Foundation": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/250px-Python-logo-notext.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Python-logo-notext.svg"
+      "src": "assets/logos/python-software-foundation.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Python-logo-notext.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/250px-Python-logo-notext.svg.png"
     },
     "Project Jupyter": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/250px-Jupyter_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Jupyter_logo.svg"
+      "src": "assets/logos/project-jupyter.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jupyter_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/250px-Jupyter_logo.svg.png"
     },
     "QGIS.org / OSGeo": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/QGIS_logo%2C_2017.svg/250px-QGIS_logo%2C_2017.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:QGIS_logo%2C_2017.svg"
+      "src": "assets/logos/qgis-org-osgeo.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:QGIS_logo%2C_2017.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/QGIS_logo%2C_2017.svg/250px-QGIS_logo%2C_2017.svg.png"
     },
     "_openfoam": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/OpenFOAM_logo.svg/250px-OpenFOAM_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg"
+      "src": "assets/logos/openfoam.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/OpenFOAM_logo.svg/250px-OpenFOAM_logo.svg.png"
     },
     "pandas development team": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pandas_logo.svg/250px-Pandas_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Pandas_logo.svg"
+      "src": "assets/logos/pandas-development-team.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pandas_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pandas_logo.svg/250px-Pandas_logo.svg.png"
     },
     "scikit-learn developers": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/250px-Scikit_learn_logo_small.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Scikit_learn_logo_small.svg"
+      "src": "assets/logos/scikit-learn-developers.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Scikit_learn_logo_small.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/250px-Scikit_learn_logo_small.svg.png"
     },
     "Open Porous Media Initiative": {
-      "src": "https://avatars.githubusercontent.com/OPM?s=96",
-      "source_url": "https://github.com/OPM"
+      "src": "assets/logos/open-porous-media-initiative.webp",
+      "source_url": "https://github.com/OPM",
+      "original": "https://avatars.githubusercontent.com/OPM?s=96"
     },
     "dGB Earth Sciences": {
-      "src": "https://avatars.githubusercontent.com/dgbes?s=96",
-      "source_url": "https://github.com/dgbes"
+      "src": "assets/logos/dgb.webp",
+      "source_url": "https://www.dgbes.com/",
+      "original": "https://www.dgbes.com/assets/dgb-logo-DZHlUiRv.svg"
     },
     "Devito Codes": {
-      "src": "https://avatars.githubusercontent.com/devitocodes?s=96",
-      "source_url": "https://github.com/devitocodes"
+      "src": "assets/logos/devito-codes.webp",
+      "source_url": "https://github.com/devitocodes",
+      "original": "https://avatars.githubusercontent.com/devitocodes?s=96"
     },
     "GIMLi developers": {
-      "src": "https://avatars.githubusercontent.com/gimli-org?s=96",
-      "source_url": "https://github.com/gimli-org"
+      "src": "assets/logos/gimli-developers.webp",
+      "source_url": "https://github.com/gimli-org",
+      "original": "https://avatars.githubusercontent.com/gimli-org?s=96"
     },
     "Helmerich & Payne": {
-      "src": "https://www.hpinc.com/wp-content/uploads/2025/06/HP.svg",
-      "source_url": "https://www.hpinc.com/"
+      "src": "assets/logos/helmerich-payne.webp",
+      "source_url": "https://www.hpinc.com/",
+      "original": "https://www.hpinc.com/wp-content/uploads/2025/06/HP.svg"
     },
     "SMH (Société Mauritanienne des Hydrocarbures)": {
-      "src": "https://smh.mr/wp-content/uploads/2024/02/Logo-SMH-1.png",
-      "source_url": "https://smh.mr/"
+      "src": "assets/logos/smh.webp",
+      "source_url": "https://smh.mr/",
+      "original": "https://smh.mr/wp-content/uploads/2024/02/Logo-SMH-1.png"
     },
     "Gazprom": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/11/Gazprom-Logo.svg/250px-Gazprom-Logo.svg.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Gazprom-Logo.svg"
+      "src": "assets/logos/gazprom.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Gazprom-Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/11/Gazprom-Logo.svg/250px-Gazprom-Logo.svg.png"
     },
     "Kosmos Energy": {
-      "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Kosmos-Energy-logo.png/250px-Kosmos-Energy-logo.png",
-      "source_url": "https://en.wikipedia.org/wiki/File:Kosmos-Energy-logo.png"
+      "src": "assets/logos/kosmos-energy.webp",
+      "source_url": "https://en.wikipedia.org/wiki/File:Kosmos-Energy-logo.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Kosmos-Energy-logo.png/250px-Kosmos-Energy-logo.png"
     },
     "Novatek": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Novatek_Logo_latin.svg/250px-Novatek_Logo_latin.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Novatek_Logo_latin.svg"
+      "src": "assets/logos/novatek.webp",
+      "source_url": "https://www.novatek.ru/en/",
+      "original": "https://www.novatek.ru/common/img/logo-en.png"
     }
   },
   "tools": {
     "petrel": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "techlog": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "eclipse": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "intersect": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "pipesim": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "olga": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "ofm": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "drillplan": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "drillbench": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "decisionspace-365": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "nexus": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "compass": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "wellplan": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "wellcat": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "stresscheck": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "kingdom": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "gohfer": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+      "src": "assets/logos/halliburton.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Halliburton_logo.svg/250px-Halliburton_logo.svg.png"
     },
     "aspen-hysys": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg"
+      "src": "assets/logos/aspentech.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png"
     },
     "aspen-plus": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg"
+      "src": "assets/logos/aspentech.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aspen_Technology_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aspen_Technology_logo.svg/250px-Aspen_Technology_logo.svg.png"
     },
     "unisim-design": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Honeywell_logo.svg/250px-Honeywell_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Honeywell_logo.svg"
+      "src": "assets/logos/honeywell.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Honeywell_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Honeywell_logo.svg/250px-Honeywell_logo.svg.png"
     },
     "petro-sim": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png/250px-KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png"
+      "src": "assets/logos/kbc.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png/250px-KBC%2C_a_Yokogawa_company_%E2%80%93_logo.png"
     },
     "bowtiexp": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wolters_Kluwer_Logo.svg/250px-Wolters_Kluwer_Logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Wolters_Kluwer_Logo.svg"
+      "src": "assets/logos/wolters-kluwer.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wolters_Kluwer_Logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wolters_Kluwer_Logo.svg/250px-Wolters_Kluwer_Logo.svg.png"
     },
     "spotfire": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Spotfire_logo.png/250px-Spotfire_logo.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Spotfire_logo.png"
+      "src": "assets/logos/cloud-software-group.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spotfire_logo.png",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Spotfire_logo.png/250px-Spotfire_logo.png"
     },
     "arcgis": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ArcGIS_Logo_2026.svg/250px-ArcGIS_Logo_2026.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:ArcGIS_Logo_2026.svg"
+      "src": "assets/logos/esri.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ArcGIS_Logo_2026.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ArcGIS_Logo_2026.svg/250px-ArcGIS_Logo_2026.svg.png"
     },
     "jutuldarcy": {
-      "src": "https://raw.githubusercontent.com/sintefmath/JutulDarcy.jl/main/docs/src/assets/logo.png",
-      "source_url": "https://github.com/sintefmath/JutulDarcy.jl"
+      "src": "assets/logos/jutuldarcy.webp",
+      "source_url": "https://github.com/sintefmath/JutulDarcy.jl",
+      "original": "https://raw.githubusercontent.com/sintefmath/JutulDarcy.jl/main/docs/src/assets/logo.png"
     },
     "qgis": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/QGIS_logo%2C_2017.svg/250px-QGIS_logo%2C_2017.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:QGIS_logo%2C_2017.svg"
+      "src": "assets/logos/qgis-org-osgeo.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:QGIS_logo%2C_2017.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/QGIS_logo%2C_2017.svg/250px-QGIS_logo%2C_2017.svg.png"
     },
     "openfoam": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/OpenFOAM_logo.svg/250px-OpenFOAM_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg"
+      "src": "assets/logos/openfoam.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:OpenFOAM_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/OpenFOAM_logo.svg/250px-OpenFOAM_logo.svg.png"
     },
     "python": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/250px-Python-logo-notext.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Python-logo-notext.svg"
+      "src": "assets/logos/python-software-foundation.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Python-logo-notext.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/250px-Python-logo-notext.svg.png"
     },
     "jupyterlab": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/250px-Jupyter_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Jupyter_logo.svg"
+      "src": "assets/logos/project-jupyter.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jupyter_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/250px-Jupyter_logo.svg.png"
     },
     "pandas": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pandas_logo.svg/250px-Pandas_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Pandas_logo.svg"
+      "src": "assets/logos/pandas-development-team.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pandas_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pandas_logo.svg/250px-Pandas_logo.svg.png"
     },
     "scikit-learn": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/250px-Scikit_learn_logo_small.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Scikit_learn_logo_small.svg"
+      "src": "assets/logos/scikit-learn-developers.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Scikit_learn_logo_small.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/250px-Scikit_learn_logo_small.svg.png"
     },
     "mfrac": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Baker_Hughes_logo.svg/250px-Baker_Hughes_logo.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg"
+      "src": "assets/logos/baker-hughes.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Baker_Hughes_logo.svg/250px-Baker_Hughes_logo.svg.png"
     },
     "kinetix": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png",
-      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+      "src": "assets/logos/slb.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/SLB_Logo_2022.svg/250px-SLB_Logo_2022.svg.png"
     },
     "opm-flow": {
-      "src": "https://avatars.githubusercontent.com/OPM?s=96",
-      "source_url": "https://github.com/OPM"
+      "src": "assets/logos/open-porous-media-initiative.webp",
+      "source_url": "https://github.com/OPM",
+      "original": "https://avatars.githubusercontent.com/OPM?s=96"
     },
     "resinsight": {
-      "src": "https://raw.githubusercontent.com/OPM/ResInsight/dev/ApplicationExeCode/Resources/AppLogo48x48.png",
-      "source_url": "https://github.com/OPM/ResInsight"
+      "src": "assets/logos/resinsight.webp",
+      "source_url": "https://github.com/OPM/ResInsight",
+      "original": "https://raw.githubusercontent.com/OPM/ResInsight/dev/ApplicationExeCode/Resources/AppLogo48x48.png"
     },
     "opendtect": {
-      "src": "https://avatars.githubusercontent.com/dgbes?s=96",
-      "source_url": "https://github.com/dgbes"
+      "src": "assets/logos/dgb.webp",
+      "source_url": "https://www.dgbes.com/",
+      "original": "https://www.dgbes.com/assets/dgb-logo-DZHlUiRv.svg"
     },
     "madagascar": {
-      "src": "https://avatars.githubusercontent.com/ahay?s=96",
-      "source_url": "https://github.com/ahay"
+      "src": "assets/logos/madagascar.webp",
+      "source_url": "https://github.com/ahay",
+      "original": "https://avatars.githubusercontent.com/ahay?s=96"
     },
     "devito": {
-      "src": "https://avatars.githubusercontent.com/devitocodes?s=96",
-      "source_url": "https://github.com/devitocodes"
+      "src": "assets/logos/devito-codes.webp",
+      "source_url": "https://github.com/devitocodes",
+      "original": "https://avatars.githubusercontent.com/devitocodes?s=96"
     },
     "gempy": {
-      "src": "https://avatars.githubusercontent.com/gempy-project?s=96",
-      "source_url": "https://github.com/gempy-project"
+      "src": "assets/logos/gempy.webp",
+      "source_url": "https://github.com/gempy-project",
+      "original": "https://avatars.githubusercontent.com/gempy-project?s=96"
     },
     "pygimli": {
-      "src": "https://avatars.githubusercontent.com/gimli-org?s=96",
-      "source_url": "https://github.com/gimli-org"
+      "src": "assets/logos/gimli-developers.webp",
+      "source_url": "https://github.com/gimli-org",
+      "original": "https://avatars.githubusercontent.com/gimli-org?s=96"
+    },
+    "cmg-imex": {
+      "src": "assets/logos/cmg.webp",
+      "source_url": "https://www.cmgl.ca/",
+      "original": "https://www.cmgl.ca/wp-content/uploads/2023/06/CMG-Logo.svg"
+    },
+    "cmg-gem": {
+      "src": "assets/logos/cmg.webp",
+      "source_url": "https://www.cmgl.ca/",
+      "original": "https://www.cmgl.ca/wp-content/uploads/2023/06/CMG-Logo.svg"
+    },
+    "cmg-stars": {
+      "src": "assets/logos/cmg.webp",
+      "source_url": "https://www.cmgl.ca/",
+      "original": "https://www.cmgl.ca/wp-content/uploads/2023/06/CMG-Logo.svg"
+    },
+    "tnavigator": {
+      "src": "assets/logos/tnavigator.webp",
+      "source_url": "https://www.rfdyn.com/",
+      "original": "https://www.rfdyn.com/wp-content/uploads/2025/04/cropped-tN-Desktop-Colourful-Tab-192x192.png"
+    },
+    "petex-ipm": {
+      "src": "assets/logos/petex.webp",
+      "source_url": "https://www.petex.com/",
+      "original": "https://www.petex.com/media/favicon.svg"
+    },
+    "interactive-petrophysics": {
+      "src": "assets/logos/interactive-petrophysics.webp",
+      "source_url": "https://www.geoactive.com/interactive-petrophysics",
+      "original": "https://www.geoactive.com/hs-fs/hubfs/Ip%20logo%20space%20down.png"
+    },
+    "fracpro": {
+      "src": "assets/logos/linqx.webp",
+      "source_url": "https://linqx.io/solutions/fracpro/",
+      "original": "https://linqx.io/wp-content/uploads/2025/09/Linqx_Logo_Green-Horizontal.png"
+    },
+    "synergi-pipeline": {
+      "src": "assets/logos/dnv.webp",
+      "source_url": "https://www.dnv.com/",
+      "original": "https://www.dnv.com/assets/images/DNV_logo_RGB_tcm8-197625.png"
+    },
+    "phast-safeti": {
+      "src": "assets/logos/dnv.webp",
+      "source_url": "https://www.dnv.com/",
+      "original": "https://www.dnv.com/assets/images/DNV_logo_RGB_tcm8-197625.png"
+    },
+    "flacs": {
+      "src": "assets/logos/gexcon.webp",
+      "source_url": "https://www.gexcon.com/",
+      "original": "https://www.gexcon.com/wp-content/uploads/2025/02/Gexcon_Logo_2024_Colour.svg"
+    },
+    "mrst": {
+      "src": "assets/logos/mrst.webp",
+      "source_url": "https://github.com/SINTEF-AppliedCompSci/MRST",
+      "original": "https://raw.githubusercontent.com/SINTEF-AppliedCompSci/MRST/HEAD/mrst.png"
+    },
+    "seismic-unix": {
+      "src": "assets/logos/colorado-school-of-mines.webp",
+      "source_url": "https://cwp.mines.edu/software/",
+      "original": "https://sites.mines.edu/wp-content/uploads/2026/08/mines-institutional-mark.png"
+    },
+    "geostatspy": {
+      "src": "assets/logos/geostatspy.webp",
+      "source_url": "https://github.com/GeostatsGuy/GeostatsPy",
+      "original": "https://raw.githubusercontent.com/GeostatsGuy/GeostatsPy/HEAD/geostatspy_logo.png"
+    },
+    "dwsim": {
+      "src": "assets/logos/dwsim.webp",
+      "source_url": "https://github.com/DanWBR/dwsim",
+      "original": "https://raw.githubusercontent.com/DanWBR/dwsim/HEAD/DWSIM/Resources/DWSIM_ico.png"
+    },
+    "stimplan": {
+      "src": "assets/logos/nsi-technologies.webp",
+      "source_url": "https://www.nsitech.com/",
+      "original": "https://www.nsitech.com/site_theme/images/Logo.png"
+    },
+    "resfrac": {
+      "src": "assets/logos/resfrac.webp",
+      "source_url": "https://www.resfrac.com/",
+      "original": "https://www.resfrac.com/wp-content/uploads/2021/04/ResFrac-logo-fullcolour.svg"
+    },
+    "segyio": {
+      "src": "assets/logos/equinor.webp",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Equinor.svg",
+      "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Equinor.svg/250px-Equinor.svg.png"
     }
   },
   "vendors": {},
