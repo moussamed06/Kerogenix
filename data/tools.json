@@ -407,7 +407,7 @@
     {
       "id": "fracpro",
       "name": "FracPro",
-      "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+      "vendor": "LINQX",
       "specialties": [
         "completions"
       ],
@@ -417,9 +417,9 @@
       "student_access": "none known",
       "what_it_does": "Hydraulic fracture design and analysis software.",
       "industry_standard": false,
-      "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+      "url": "https://linqx.io/solutions/fracpro/",
       "verified": true,
-      "note": "Page names FracPro and is published by GTI Energy. Current product owner not stated; do not claim CARBO ownership as current."
+      "note": "fracpro.com now opens the LINQX site, which sells FracPro (checked 30 December 2026)."
     },
     {
       "id": "aspen-hysys",
@@ -468,7 +468,7 @@
       "student_access": "university licence programme (unconfirmed)",
       "what_it_does": "Process simulator for design and operations, similar to HYSYS.",
       "industry_standard": true,
-      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite",
       "verified": true,
       "note": "Broken: Honeywell URL returns 404 page (fetched 2026-12-05). Honeywell copyright confirmed on the page but not the product. Replacement URL needed."
     },
@@ -640,6 +640,30 @@
         "cmd": "pip install rips",
         "docs": "https://api.resinsight.org/en/main/Installation.html",
         "note": "This installs rips, the Python API for ResInsight; install ResInsight itself from its site.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "arderica",
+      "name": "Arderica",
+      "vendor": "Moussa Mohamed Sid’Ahmed",
+      "specialties": [
+        "reservoir",
+        "production"
+      ],
+      "category": "visualisation and engineering analysis of reservoir models",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "free (runs in the browser or installs on Windows, Mac and Linux)",
+      "what_it_does": "Opens Eclipse, Intersect and OPM Flow models in 3D, with eight engineering tools and Python beside them.",
+      "industry_standard": false,
+      "url": "https://arderica.site/",
+      "verified": true,
+      "note": "Early version. Its site says no petroleum engineer has reviewed the tools yet, so do not base decisions on them alone. Made by the creator of Kerogenix.",
+      "install": {
+        "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+        "docs": "https://arderica.site/",
+        "note": "Paste in Terminal on Mac or Linux. The Windows command is on the site. Or use it in the browser without installing.",
         "alt": ""
       }
     },
@@ -1080,6 +1104,40 @@
       "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
       "verified": true,
       "note": "SLB Kinetix page fetched and names Kinetix stimulation software. Student access not confirmed."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "specialties": [
+        "data"
+      ],
+      "category": "AI assistant",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "free plan with usage limits; paid plans",
+      "what_it_does": "Explains concepts, helps write and check code, and reads documents you give it.",
+      "industry_standard": false,
+      "url": "https://claude.ai",
+      "verified": true,
+      "note": "It can be wrong: check its answers against a source."
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "vendor": "Vercel Inc.",
+      "specialties": [
+        "data"
+      ],
+      "category": "web hosting",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "free Hobby plan for personal, non-commercial use",
+      "what_it_does": "Puts a website or web app online, with a new version at each change in the code.",
+      "industry_standard": false,
+      "url": "https://vercel.com",
+      "verified": true,
+      "note": "General web tool, not made for petroleum engineering."
     }
   ]
 }

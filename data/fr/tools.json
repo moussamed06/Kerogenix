@@ -407,7 +407,7 @@
     {
       "id": "fracpro",
       "name": "FracPro",
-      "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+      "vendor": "LINQX",
       "specialties": [
         "completions"
       ],
@@ -417,9 +417,9 @@
       "student_access": "aucun connu",
       "what_it_does": "Logiciel de conception et d’analyse de fracturation hydraulique.",
       "industry_standard": false,
-      "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+      "url": "https://linqx.io/solutions/fracpro/",
       "verified": true,
-      "note": "La page nomme FracPro et est publiée par GTI Energy. Le propriétaire actuel du produit n’est pas précisé ; ne pas présenter CARBO comme propriétaire actuel."
+      "note": "fracpro.com ouvre désormais le site de LINQX, qui vend FracPro (vérifié le 30 décembre 2026)."
     },
     {
       "id": "aspen-hysys",
@@ -468,7 +468,7 @@
       "student_access": "programme de licences universitaires (non confirmé)",
       "what_it_does": "Simulateur de procédés pour la conception et l’exploitation, similaire à HYSYS.",
       "industry_standard": true,
-      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite",
       "verified": true,
       "note": "Défaillant : l’URL de Honeywell renvoie une page 404 (consultée le 2026-12-05). Le copyright Honeywell est confirmé sur la page, mais pas le produit. URL de remplacement nécessaire."
     },
@@ -640,6 +640,30 @@
         "cmd": "pip install rips",
         "docs": "https://api.resinsight.org/en/main/Installation.html",
         "note": "Cela installe rips, l’API Python de ResInsight ; installez ResInsight lui-même depuis son site.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "arderica",
+      "name": "Arderica",
+      "vendor": "Moussa Mohamed Sid’Ahmed",
+      "specialties": [
+        "reservoir",
+        "production"
+      ],
+      "category": "visualisation et analyse de modèles de réservoir",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "gratuit (dans le navigateur ou installé sur Windows, Mac et Linux)",
+      "what_it_does": "Ouvre en 3D les modèles Eclipse, Intersect et OPM Flow, avec huit outils d’ingénierie et Python à côté.",
+      "industry_standard": false,
+      "url": "https://arderica.site/",
+      "verified": true,
+      "note": "Version précoce. Son site précise qu’aucun ingénieur pétrolier n’a encore relu les outils : ne fondez pas de décisions sur eux seuls. Créé par l’auteur de Kerogenix.",
+      "install": {
+        "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+        "docs": "https://arderica.site/",
+        "note": "À coller dans le Terminal sur Mac ou Linux. La commande Windows est sur le site. Ou utilisez-le dans le navigateur, sans installation.",
         "alt": ""
       }
     },
@@ -1080,6 +1104,40 @@
       "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
       "verified": true,
       "note": "Page SLB Kinetix consultée ; nomme le logiciel de stimulation Kinetix. Accès étudiant non confirmé."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "specialties": [
+        "data"
+      ],
+      "category": "assistant IA",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "formule gratuite avec limites d’usage ; formules payantes",
+      "what_it_does": "Explique des notions, aide à écrire et vérifier du code, et lit les documents que vous lui donnez.",
+      "industry_standard": false,
+      "url": "https://claude.ai",
+      "verified": true,
+      "note": "Il peut se tromper : vérifiez ses réponses avec une source."
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "vendor": "Vercel Inc.",
+      "specialties": [
+        "data"
+      ],
+      "category": "hébergement web",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "formule Hobby gratuite pour un usage personnel et non commercial",
+      "what_it_does": "Met en ligne un site ou une application web, avec une nouvelle version à chaque changement du code.",
+      "industry_standard": false,
+      "url": "https://vercel.com",
+      "verified": true,
+      "note": "Outil web général, non conçu pour l’ingénierie pétrolière."
     }
   ]
 }

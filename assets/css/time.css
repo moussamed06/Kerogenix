@@ -1,0 +1,134 @@
+/* The landing page: 150 million years in one scroll. time.js draws the picture; every word is ordinary text above it. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.time{--t:#f3fff9;--ti:#141210}
+#trip{--f:Inter,system-ui,sans-serif;position:relative;height:1000vh;background:#032229}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--t);font-family:var(--f)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage a{color:inherit;text-underline-offset:.26em;text-decoration-thickness:2px}
+#stage a:hover{text-decoration-thickness:4px}
+#stage :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* the site menu and the logo stay in sight all the way down */
+.js.home-js .time nav.top{position:fixed;z-index:30;left:0;right:0;top:0;background:transparent;border-bottom:0}
+.js.home-js .time nav.top.past{background:var(--bg);border-bottom:1px solid var(--edge)}
+.time nav.top .brand{margin-inline-start:-10px;padding:0 10px;border-radius:3px;background:var(--bg)}
+.time nav.top:not(.past) :is(.menu-btn,.lang-btn,.theme-sw,button:not([aria-pressed=true])){background-color:var(--bg)}
+.js.home-js .time nav.top:not(.past):not(.open) .links a{color:var(--t);border-bottom-color:transparent}
+.js.home-js .time nav.top:not(.past):not(.open) .links a:hover{background:none;border-bottom-color:currentColor}
+.js.home-js .time nav.top.open .links{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain}
+
+.say{position:absolute;z-index:2;inset-inline-start:max(20px,6vw);top:52%;translate:0 -50%;width:min(40vw,600px);opacity:0;pointer-events:none}
+.say.on{pointer-events:auto}
+.say h1,.say h2{font-family:var(--f);font-weight:800;font-size:clamp(36px,min(5.2vw,9.2vh),86px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.say p{margin-top:.95em;font-weight:500;font-size:clamp(17px,min(1.35vw,2.5vh),21px);line-height:1.48;max-width:28em;text-wrap:pretty}
+.say .go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:18px}
+.say .go a,.more{display:inline-flex;align-items:center;min-height:46px;font-weight:600;font-size:17px}
+#stage .act{font:600 17px/1.2 var(--f);min-height:50px;padding:8px 22px;border:0;border-radius:3px;background:var(--t);color:var(--ti);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+#stage .act:hover{text-decoration:underline;text-decoration-thickness:2px}
+.far{list-style:none;margin:1em 0 0;padding:0}
+.far a{display:inline-flex;align-items:center;min-height:46px;font-weight:600;font-size:clamp(19px,min(1.8vw,3.2vh),28px);letter-spacing:-.02em}
+#s0{top:auto;bottom:104px;translate:none;width:min(88vw,1320px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+#s0 p{margin:0}
+#s6{top:clamp(84px,13vh,136px);translate:none;width:min(88vw,1040px)}
+#s6 h2{font-size:clamp(32px,min(4.7vw,8vh),76px)}
+#s8{top:auto;bottom:104px;translate:none;inset-inline:max(20px,8vw);width:auto;text-align:center}
+#s8 .go{justify-content:center}
+#s8 .far{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:.4em}
+#seven{position:absolute;inset:0;z-index:2;list-style:none;margin:0;padding:0;opacity:0;pointer-events:none}
+#seven a{position:absolute;left:0;top:0;width:var(--w,150px);height:var(--h,240px);margin:calc(var(--h,240px)*-.42) 0 0 calc(var(--w,150px)*-.5);display:flex;flex-direction:column;justify-content:flex-end;text-align:center;text-decoration:none;line-height:1.25}
+#seven.on a{pointer-events:auto}
+#seven b{display:block;font-weight:700;font-size:clamp(17px,1.45vw,22px);letter-spacing:-.03em}
+#seven small{display:block;min-height:2.6em;font-size:14.5px;font-weight:500;line-height:1.3}
+#seven a:hover b,#seven a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px}
+
+/* the clock */
+#clock{position:absolute;z-index:3;inset-inline:clamp(20px,4vw,58px);bottom:18px;display:flex;align-items:center;gap:18px 28px}
+#ctl{flex:none;display:flex;gap:4px}
+#clock button{width:46px;height:46px;border:2px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;padding:0;font:600 14px/1 var(--f)}
+#clock button:hover{background:var(--t);color:var(--ti);border-color:var(--t)}
+#clock svg{display:block;margin:auto;width:18px;height:18px;fill:currentColor}
+#clock #snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+#snd circle{fill:currentColor;stroke:none}#snd[aria-pressed=true] .off{display:none}
+#auto .b,#auto[aria-pressed=true] .a{display:none}#auto[aria-pressed=true] .b{display:block}
+#when{flex:none;min-width:12.5em;font-weight:700;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#ticks{flex:1;list-style:none;display:flex;margin:0;padding:0;position:relative}
+#ticks:before{content:"";position:absolute;inset-inline:0;top:21px;height:2px;background:currentColor;opacity:.45}
+#ticks li{flex:1}#ticks li:last-of-type{flex:none;width:28px}
+#ticks a{display:block;width:44px;height:44px;margin-inline-start:-16px;position:relative}
+#ticks a:after{content:"";position:absolute;left:16px;top:16px;width:12px;height:12px;border-radius:50%;background:currentColor}
+#ticks span{position:absolute;bottom:42px;left:22px;translate:-50% 0;white-space:nowrap;font-size:14px;font-weight:600;line-height:1.2;padding:5px 9px;border-radius:3px;background:var(--t);color:var(--ti);visibility:hidden}
+#ticks li:last-of-type span{left:auto;right:0;translate:none}
+[dir=rtl] #ticks li:last-of-type span{left:0;right:auto}
+#ticks a:hover span,#ticks a:focus-visible span{visibility:visible}
+#bead{position:absolute;inset-inline-start:0;top:11px;width:22px;height:22px;margin-inline-start:-5px;border:3px solid currentColor;border-radius:50%;pointer-events:none}
+
+/* the static version: one still scene after another, in ordinary scrolling */
+#flat{flex:none;min-height:42px;padding:0 13px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font:600 14px/1.2 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#flat:hover{background:var(--ink)!important;color:var(--bg)}#flat[hidden]{display:none}
+#flat:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.flat #trip{height:auto;background:none}.flat #stage{position:static;height:auto;overflow:visible}
+.flat :is(#gl,#clock){display:none}
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden;color:var(--t)}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flat :is(.say,#seven){opacity:1}.flat :is(.say,#seven a){pointer-events:auto}
+.age{position:absolute;z-index:2;inset-inline-start:max(20px,6vw);bottom:18px;margin:0;font-weight:700;font-size:18px;line-height:46px;letter-spacing:-.02em}
+
+/* no script or no WebGL: the same words, in order, on a plain page */
+html:is(:not(.js),.nogl) :is(#trip,#stage){height:auto;position:static;background:var(--bg);color:var(--ink)}
+html:is(:not(.js),.nogl) #stage{padding:90px max(20px,6vw) 32px;--t:var(--ink);--ti:var(--bg)}
+html:is(:not(.js),.nogl) :is(#gl,#clock){display:none}
+html:is(:not(.js),.nogl) :is(.say,#seven){position:static;translate:none;opacity:1;pointer-events:auto;width:auto;display:block;text-align:start;margin-bottom:44px}
+html:is(:not(.js),.nogl) #seven a{position:static;transform:none!important;pointer-events:auto;display:block;width:auto;height:auto;margin:0;padding:10px 0;text-align:start}
+html:is(:not(.js),.nogl) :is(#s8 .go,#s8 .far){justify-content:flex-start}
+
+/* after the story: plain and short */
+.after{padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,72px);overflow:hidden}
+.after h2{font-size:clamp(26px,2.6vw,40px);font-weight:700;letter-spacing:-.04em;margin:0 0 6px}
+.after p{margin:0;font-size:17px;line-height:1.5;color:var(--sec);max-width:44em}
+.after .part{margin-bottom:clamp(32px,4vw,56px)}
+.after .ff{padding:18px 0 0}.ff .lg{min-height:48px}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.film video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
+.film a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--ink)}
+.foot{border-top:1px solid var(--edge);padding:32px 0 40px;background:var(--bg)}
+.foot .logo{height:36px;width:auto;display:block;margin-inline-start:-6px}
+.foot p{margin:10px 0 14px;max-width:46em;font-size:16px;line-height:1.5;color:var(--sec)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px}
+.foot li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:.25em}
+@media(max-width:760px){.film{grid-template-columns:1fr}}
+@media(max-width:800px){.ff{gap:10px}.ff .lg{padding:8px 12px;min-height:44px;font-size:15px}.ff .lg small{display:none}}
+@media(pointer:coarse){.after .part{content-visibility:auto;contain-intrinsic-size:auto 320px}}
+
+[dir=rtl] #trip{--f:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif}
+[dir=rtl] .say :is(h1,h2){line-height:1.2;font-weight:700;font-size:clamp(32px,min(4.5vw,8vh),74px)}
+[dir=rtl] .say p{line-height:1.7}
+[dir=rtl] .after h2{line-height:1.3}
+:lang(de) .say :is(h1,h2){font-size:clamp(32px,min(4.5vw,8vh),74px)}
+:lang(de) .say p{hyphens:auto}
+
+@media(max-width:620px){#flat{position:absolute;top:calc(100% + 10px);inset-inline-end:8px}nav.top:is(.away,.open) #flat{display:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .age{inset-inline-start:20px;font-size:16px}
+ #trip .say{inset-inline:20px;width:auto;top:auto;bottom:86px;translate:none}
+ #trip .say :is(h1,h2){font-size:clamp(29px,min(9.2vw,5.6vh),62px)}
+ .say p{margin-top:.65em;font-size:clamp(16px,2.3vh,22px)}
+ .say .go{gap:2px 20px;margin-top:10px}
+ #s0{display:block}#s0 p{margin-top:.65em}
+ #trip #s6{top:78px;bottom:auto}#s6 p{margin-top:.4em}
+ #trip #s6 h2{font-size:clamp(25px,min(7.6vw,4.4vh),52px)}
+ #seven b{font-size:16px}#seven small{display:none}
+ .far{margin-top:.5em;display:flex;flex-wrap:wrap;gap:0 20px}
+ .far a{min-height:44px;font-size:18px}
+ #s8 .far{gap:0 18px}
+ #ticks{display:none}#clock{gap:16px}#when{font-size:16px;min-width:0}
+}
+/* a phone on its side */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+ #trip .say p{display:none}#s6 p{display:none}
+ #trip #s0,#trip #s8{bottom:70px}#clock,.age{bottom:8px}
+ #trip .say :is(h1,h2){font-size:30px}
+ .say .far a,#s8 .far a{font-size:16px;min-height:44px}
+ .far{display:flex;flex-wrap:wrap;gap:0 18px}
+ #seven small{display:none}#seven b{font-size:14px}
+}
+.to-live,.flat .to-flat{display:none}.flat .to-live{display:inline}

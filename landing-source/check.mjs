@@ -3,7 +3,7 @@ import {createRequire} from 'module';import {spawn} from 'child_process';import 
 const {chromium}=createRequire(import.meta.url)('playwright'),root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const port=9000+Math.floor(Math.random()*800),srv=spawn('python3',['-m','http.server',port,'-d',root],{stdio:'ignore'});await new Promise(r=>setTimeout(r,700));
 const L=process.argv[3]||'en',STOPS=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'];
-const b=await chromium.launch(),U=`http://127.0.0.1:${port}/${L==='en'?'':L+'/'}index.html`,say=(n,ok,x='')=>console.log(ok?'ok  ':'FAIL',n,x);
+const b=await chromium.launch(),U=`http://127.0.0.1:${port}/${L==='en'?'':L+'/'}drill.html`,say=(n,ok,x='')=>console.log(ok?'ok  ':'FAIL',n,x);
 const open=async(o={},wait='html[data-ready]')=>{const c=await b.newContext({viewport:{width:1440,height:900},...o}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(U,{waitUntil:'domcontentloaded'});if(wait)await p.waitForSelector(wait,{state:'attached',timeout:40000});return p};
 const PH={viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3};
 const T={

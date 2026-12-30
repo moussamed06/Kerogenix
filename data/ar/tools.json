@@ -407,7 +407,7 @@
     {
       "id": "fracpro",
       "name": "FracPro",
-      "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+      "vendor": "LINQX",
       "specialties": [
         "completions"
       ],
@@ -417,9 +417,9 @@
       "student_access": "لا يوجد معروف",
       "what_it_does": "برنامج لتصميم التكسير الهيدروليكي وتحليله.",
       "industry_standard": false,
-      "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+      "url": "https://linqx.io/solutions/fracpro/",
       "verified": true,
-      "note": "تذكر الصفحة FracPro وتنشرها GTI Energy. ولم يُذكر المالك الحالي للمنتج؛ فلا يُنسب إلى CARBO كمالك حالي."
+      "note": "يفتح fracpro.com الآن موقع LINQX التي تبيع FracPro (تم التحقق في 30 ديسمبر 2026)."
     },
     {
       "id": "aspen-hysys",
@@ -468,7 +468,7 @@
       "student_access": "برنامج ترخيص جامعي (غير مؤكد)",
       "what_it_does": "محاكي عمليات للتصميم والتشغيل، يشبه HYSYS.",
       "industry_standard": true,
-      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+      "url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite",
       "verified": true,
       "note": "معطّل: يعيد رابط Honeywell صفحة 404 (جُلب بتاريخ ⁦2026-12⁩-05). تأكد حق النشر لـ Honeywell في الصفحة لكن دون المنتج. يلزم رابط بديل."
     },
@@ -640,6 +640,30 @@
         "cmd": "pip install rips",
         "docs": "https://api.resinsight.org/en/main/Installation.html",
         "note": "يثبّت هذا rips، وهي واجهة Python لبرنامج ResInsight؛ ثبّت ResInsight نفسه من موقعه.",
+        "alt": ""
+      }
+    },
+    {
+      "id": "arderica",
+      "name": "Arderica",
+      "vendor": "Moussa Mohamed Sid’Ahmed",
+      "specialties": [
+        "reservoir",
+        "production"
+      ],
+      "category": "عرض نماذج المكامن وتحليلها",
+      "licence": "open-source",
+      "licence_name": "Apache-2.0",
+      "student_access": "مجاني (في المتصفح أو بالتثبيت على Windows وMac وLinux)",
+      "what_it_does": "يفتح نماذج Eclipse وIntersect وOPM Flow بالأبعاد الثلاثة، ومعه ثماني أدوات هندسية وPython.",
+      "industry_standard": false,
+      "url": "https://arderica.site/",
+      "verified": true,
+      "note": "نسخة أولية. يذكر الموقع أن أي مهندس بترول لم يراجع الأدوات بعد، فلا تعتمد عليها وحدها في القرارات. من إنشاء مؤسس Kerogenix.",
+      "install": {
+        "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+        "docs": "https://arderica.site/",
+        "note": "الصق السطر في Terminal على Mac أو Linux. أمر Windows موجود في الموقع. أو استخدمه في المتصفح دون تثبيت.",
         "alt": ""
       }
     },
@@ -1080,6 +1104,40 @@
       "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
       "verified": true,
       "note": "جُلبت صفحة SLB Kinetix وهي تذكر برنامج التحفيز Kinetix. الوصول للطلاب غير مؤكد."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "specialties": [
+        "data"
+      ],
+      "category": "مساعد ذكاء اصطناعي",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "خطة مجانية بحدود استخدام، وخطط مدفوعة",
+      "what_it_does": "يشرح المفاهيم، ويساعد في كتابة الشيفرة ومراجعتها، ويقرأ المستندات التي تقدمها له.",
+      "industry_standard": false,
+      "url": "https://claude.ai",
+      "verified": true,
+      "note": "قد يخطئ: راجع إجاباته مع مصدر موثوق."
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "vendor": "Vercel Inc.",
+      "specialties": [
+        "data"
+      ],
+      "category": "استضافة الويب",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "خطة Hobby مجانية للاستخدام الشخصي غير التجاري",
+      "what_it_does": "ينشر موقعًا أو تطبيق ويب، مع نسخة جديدة عند كل تغيير في الشيفرة.",
+      "industry_standard": false,
+      "url": "https://vercel.com",
+      "verified": true,
+      "note": "أداة ويب عامة، غير مصممة لهندسة البترول."
     }
   ]
 }

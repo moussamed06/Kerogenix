@@ -407,7 +407,7 @@
   {
    "id": "fracpro",
    "name": "FracPro",
-   "vendor": "Unclear (CARBO Ceramics acquired it in 2010)",
+   "vendor": "LINQX",
    "specialties": [
     "completions"
    ],
@@ -417,9 +417,9 @@
    "student_access": "ninguno conocido",
    "what_it_does": "Software de diseño y análisis de fracturamiento hidráulico.",
    "industry_standard": false,
-   "url": "https://gti.energy/fracpro-fracture-design-modeling-software",
+   "url": "https://linqx.io/solutions/fracpro/",
    "verified": true,
-   "note": "La página nombra FracPro y la publica GTI Energy. No se indica el propietario actual del producto; no afirmar que CARBO es el propietario actual."
+   "note": "fracpro.com abre ahora el sitio de LINQX, que vende FracPro (comprobado el 30 de diciembre de 2026)."
   },
   {
    "id": "aspen-hysys",
@@ -468,7 +468,7 @@
    "student_access": "programa de licencias universitarias (sin confirmar)",
    "what_it_does": "Simulador de procesos para diseño y operación, similar a HYSYS.",
    "industry_standard": true,
-   "url": "https://process.honeywell.com/us/en/products/industrial-software/process-design-and-simulation/unisim-design-suite",
+   "url": "https://process.honeywell.com/us/en/products/industrial-software/process-optimization/unisim-design-suite",
    "verified": true,
    "note": "Roto: la URL de Honeywell devuelve una página 404 (consultada el 2026-12-05). El copyright de Honeywell se confirmó en la página, pero no el producto. Se necesita una URL de reemplazo."
   },
@@ -640,6 +640,30 @@
     "cmd": "pip install rips",
     "docs": "https://api.resinsight.org/en/main/Installation.html",
     "note": "Esto instala rips, la API de Python de ResInsight; instala ResInsight en sí desde su sitio.",
+    "alt": ""
+   }
+  },
+  {
+   "id": "arderica",
+   "name": "Arderica",
+   "vendor": "Moussa Mohamed Sid’Ahmed",
+   "specialties": [
+    "reservoir",
+    "production"
+   ],
+   "category": "visualización y análisis de modelos de yacimientos",
+   "licence": "open-source",
+   "licence_name": "Apache-2.0",
+   "student_access": "gratis (en el navegador o instalado en Windows, Mac y Linux)",
+   "what_it_does": "Abre en 3D modelos de Eclipse, Intersect y OPM Flow, con ocho herramientas de ingeniería y Python al lado.",
+   "industry_standard": false,
+   "url": "https://arderica.site/",
+   "verified": true,
+   "note": "Versión inicial. Su sitio indica que ningún ingeniero de petróleos ha revisado aún las herramientas: no bases decisiones solo en ellas. Hecho por el creador de Kerogenix.",
+   "install": {
+    "cmd": "curl -LsSf https://arderica.site/install.sh | sh",
+    "docs": "https://arderica.site/",
+    "note": "Pega la línea en el Terminal de Mac o Linux. El comando de Windows está en el sitio. O úsalo en el navegador sin instalar nada.",
     "alt": ""
    }
   },
@@ -1080,6 +1104,40 @@
    "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
    "verified": true,
    "note": "Página de SLB Kinetix consultada; nombra el software de estimulación Kinetix. Acceso para estudiantes sin confirmar."
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "vendor": "Anthropic",
+   "specialties": [
+    "data"
+   ],
+   "category": "asistente de IA",
+   "licence": "commercial",
+   "licence_name": "",
+   "student_access": "plan gratuito con límites de uso; planes de pago",
+   "what_it_does": "Explica conceptos, ayuda a escribir y revisar código y lee los documentos que le des.",
+   "industry_standard": false,
+   "url": "https://claude.ai",
+   "verified": true,
+   "note": "Puede equivocarse: comprueba sus respuestas con una fuente."
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "vendor": "Vercel Inc.",
+   "specialties": [
+    "data"
+   ],
+   "category": "alojamiento web",
+   "licence": "commercial",
+   "licence_name": "",
+   "student_access": "plan Hobby gratuito para uso personal y no comercial",
+   "what_it_does": "Pone en línea un sitio o una aplicación web, con una versión nueva en cada cambio del código.",
+   "industry_standard": false,
+   "url": "https://vercel.com",
+   "verified": true,
+   "note": "Herramienta web general, no hecha para la ingeniería de petróleos."
   }
  ]
 }
