@@ -1104,6 +1104,40 @@
       "url": "https://www.slb.com/products-and-services/innovating-in-oil-and-gas/completions/stimulation/stimulation-optimization/kinetix-reservoir-centric-stimulation-to-production-software",
       "verified": true,
       "note": "SLB Kinetix page fetched and names Kinetix stimulation software. Student access not confirmed."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "specialties": [
+        "data"
+      ],
+      "category": "AI assistant",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "free plan with usage limits; paid plans",
+      "what_it_does": "Explains concepts, helps write and check code, and reads documents you give it.",
+      "industry_standard": false,
+      "url": "https://claude.ai",
+      "verified": true,
+      "note": "It can be wrong: check its answers against a source."
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "vendor": "Vercel Inc.",
+      "specialties": [
+        "data"
+      ],
+      "category": "web hosting",
+      "licence": "commercial",
+      "licence_name": "",
+      "student_access": "free Hobby plan for personal, non-commercial use",
+      "what_it_does": "Puts a website or web app online, with a new version at each change in the code.",
+      "industry_standard": false,
+      "url": "https://vercel.com",
+      "verified": true,
+      "note": "General web tool, not made for petroleum engineering."
     }
   ]
 }

@@ -572,6 +572,14 @@
       "src": "assets/logos/arderica.webp",
       "source_url": "https://arderica.site/",
       "original": "https://arderica.site/favicon.svg"
+    },
+    "claude": {
+      "src": "assets/logos/claude.webp",
+      "source_url": "https://claude.ai"
+    },
+    "vercel": {
+      "src": "assets/logos/vercel.webp",
+      "source_url": "https://vercel.com"
     }
   },
   "vendors": {},

@@ -203,13 +203,15 @@ footer.site .credit .give img{width:128px;height:128px;border-radius:0;backgroun
 /* two more sites by the same creator: the last strip on every page */
 footer.site .more-sites{max-width:1240px;margin:20px auto 0;padding:16px 16px 0;border-top:1px solid var(--edge)}
 footer.site .ms-k{margin:0 0 12px;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sec)}
-footer.site .ms-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
-footer.site .ms-row a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-family:Inter,system-ui,sans-serif}
-footer.site .ms-row a:hover{border-color:var(--ink);background:var(--warm)}
-footer.site .ms-row a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
-footer.site .ms-row svg{flex:none;width:32px;height:32px;display:block}
-footer.site .ms-row b{display:block;font-size:17px;font-weight:600}
-footer.site .ms-row small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--sec)}
+.ms-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.ms-row a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-family:Inter,system-ui,sans-serif}
+.ms-row a:hover{border-color:var(--ink);background:var(--warm)}
+.ms-row a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
+.ms-row :is(svg,img){flex:none;width:32px;height:32px;display:block}
+.ms-row img{border-radius:50%}
+.head2+.ms-row{margin-top:28px}
+.ms-row b{display:block;font-size:17px;font-weight:600}
+.ms-row small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--sec)}
 /* closing band: cross-section with the well at TD */
 footer.site .endband{max-width:1240px;margin:28px auto 0;padding:0 16px}
 footer.site .eb-fig{position:relative;border:1px solid var(--ink);background:var(--bg);overflow:hidden}
