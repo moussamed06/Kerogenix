@@ -78,7 +78,7 @@ def pulse(i, n=5):  # a flat trace with one wavelet, later for every step
     for x in range(0, 601, 4):
         d = (x - c) / 17; pts.append(f'{x},{30 - 25 * (1 - 2 * d * d) * math.exp(-d * d) - 1.6 * math.sin(x * .19 + i):.1f}')
     return f'<svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="{" ".join(pts)}"/></svg>'
-SMALL = 'The code of Kerogenix was written with Claude, an AI system made by Anthropic, under the direction of Moussa Mohamed Sid’Ahmed. The samples are real; long lines are wrapped and “…” marks lines left out. The seismic model is an illustration, not a real survey. Volve data: Equinor and the former Volve licence partners. Product names belong to their owners.'
+SMALL = 'The samples are real; long lines are wrapped and “…” marks lines left out. The seismic model is an illustration, not a real survey. Volve data: Equinor and the former Volve licence partners. Product names belong to their owners.'
 TOP = max(c[2] for c in CORE)
 zones = ''.join(f'<div class="zones {k}" aria-hidden="true">{"".join(f"<span>{x}</span>" for x in v)}</div>' for k, v in (('t', '123456'), ('b', '123456'), ('l', 'ABCD'), ('r', 'ABCD')))
 main = f'''<main id="main" class="cg">
