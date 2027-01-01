@@ -490,16 +490,19 @@ PP.escalator=function(el,rows,speed){
   var items=[],L=0,W=0,s0=0,last=0,paused=false,visible=true;
   function mk(node,hidden){var n=node.cloneNode(true);if(hidden){n.setAttribute('aria-hidden','true');n.setAttribute('tabindex','-1')}return n}
   function build(){
-    items.forEach(function(it){it.a.remove();it.b.remove()});items=[];W=el.clientWidth;
+    if(ro)ro.disconnect();items.forEach(function(it){it.a.remove();it.b.remove()});items=[];W=el.clientWidth;
     var set=0;L=0;
     while(set<1||L<rows*W+600){src.forEach(function(t){var a=mk(t,set>0),b=mk(t,true);rowEls[0].appendChild(a);rowEls[0].appendChild(b);items.push({a:a,b:b,w:0,r:0,rb:0})});set++;
       measure();if(set>6)break}
     // fix up fallback-image errors on clones
     el.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){var ic=img.parentNode;if(ic&&ic.classList&&ic.classList.contains('ic')){ic.classList.add('tint');var b=document.createElement('b');b.textContent=ic.getAttribute('data-m');img.replaceWith(b);return}var sp=document.createElement('i');sp.className='sq';img.replaceWith(sp)})});
     place();
+    if(ro)items.forEach(function(it){ro.observe(it.a);ro.observe(it.b)});
   }
   function measure(){L=0;items.forEach(function(it){it.w=Math.max(it.a.offsetWidth,it.b.offsetWidth);L+=it.w+GAP;it.off=L})}
-  var mt;function remeasure(){clearTimeout(mt);mt=setTimeout(function(){measure();place()},60)}
+  /* a tile grows when its logo or font arrives: measure again, or the next tile covers it. The tile nearest the start of row 1 keeps its place */
+  function remeasure(){var k=null,ks=Infinity;items.forEach(function(it){var s=((it.off+s0)%L+L)%L;if(s<ks){ks=s;k=it}});measure();if(k)s0=ks-k.off;place()}
+  var ro='ResizeObserver' in window?new ResizeObserver(remeasure):null;
   function put(n,row,x,show){if(!show){n.style.visibility='hidden';return}
     if(n.parentNode!==rowEls[row])rowEls[row].appendChild(n);n.style.visibility='';n.style.transform='translate3d('+x.toFixed(1)+'px,0,0)'}
   function place(){
